@@ -1,7 +1,7 @@
 {
   "id": "5a0f331d2847",
   "created_at": "2026-11-29T08:41:42.661913+00:00",
-  "status": "approved_script",
+  "status": "published",
   "origin": "analysis",
   "format": "reel",
   "script_status": "ready",
@@ -1815,5 +1815,12 @@
     "- 🔤 نُطقت أسماء أجنبية برسمها الأصلي: عباس عراقجي ← Abbas Araghchi",
     "- 💵 كلفة الريل: 1.73$ — المقاطع والأسئلة 0.86$ · السيناريو 0.67$ · التركيب 0.21$ (Sonnet 0.40$ · Opus 0.13$ · Haiku 0.02$ · Gemini 1.13$ · صوت 0.06$ · بروكسي 71 MB) · البروكسي خارج المجموع"
   ],
-  "reel_review_issue": 2066
+  "reel_review_issue": 2066,
+  "published_at": "2026-11-29T11:58:19.973734+00:00",
+  "facebook": {
+    "post_id": "29923633217222802",
+    "kind": "reel",
+    "url": "https://www.facebook.com/reel/29923633217222802"
+  },
+  "reel_seconds": 118
 }

@@ -26113,5 +26113,26 @@
   "has_photo": true,
   "state_media": false,
   "created_hour": 11
+ },
+ {
+  "id": "5a0f331d2847",
+  "created_at": "2026-11-29T08:41:42.661913+00:00",
+  "decided_at": "2026-11-29T11:58:20.495452+00:00",
+  "decision": "published",
+  "reject_tag": null,
+  "origin": "analysis",
+  "category": "تحليل",
+  "angle": "",
+  "urgent": false,
+  "bucket": "",
+  "region": "",
+  "score": 0.0,
+  "trend_score": 0.0,
+  "velocity": 0.0,
+  "source_count": 9,
+  "body_len": 0,
+  "has_photo": true,
+  "state_media": false,
+  "created_hour": 8
  }
 ]
