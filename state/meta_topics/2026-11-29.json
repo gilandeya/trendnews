@@ -307,7 +307,701 @@
     }
    ],
    "qa_requested_at": "2026-11-29T08:08:02.246210+00:00",
-   "selected_from": 2062
+   "selected_from": 2062,
+   "topic_issue": 2064,
+   "qa": {
+    "attempts": 1,
+    "at": "2026-11-29T08:10:57.889694+00:00",
+    "videos": [
+     {
+      "video_id": "zovizCNIl7M",
+      "channel": "سكاي نيوز عربية",
+      "bloc": "arabic",
+      "minutes": 99.8,
+      "bites": 3,
+      "rejected": 0
+     },
+     {
+      "video_id": "s7AW93-gCA8",
+      "channel": "CNN Türk",
+      "bloc": "turkish",
+      "minutes": 57.7,
+      "bites": 0,
+      "rejected": 0,
+      "error": "Gemini HTTP 503: {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spike"
+     },
+     {
+      "video_id": "7uwh-OPA1HM",
+      "channel": "BBC Persian",
+      "bloc": "persian",
+      "minutes": 28.4,
+      "bites": 1,
+      "rejected": 0
+     },
+     {
+      "video_id": "9mW3he9soK0",
+      "channel": "Fox News",
+      "bloc": "english",
+      "minutes": 8.9,
+      "bites": 10,
+      "rejected": 0
+     },
+     {
+      "video_id": "lsUiIwCE120",
+      "channel": "العربية",
+      "bloc": "arabic",
+      "minutes": 51.0,
+      "bites": 1,
+      "rejected": 0
+     },
+     {
+      "video_id": "cZX8PQllRtU",
+      "channel": "Iran International",
+      "bloc": "persian",
+      "minutes": 8.0,
+      "bites": 1,
+      "rejected": 0
+     },
+     {
+      "video_id": "dbjR2OaUbPA",
+      "channel": "الميادين",
+      "bloc": "arabic",
+      "minutes": 17.5,
+      "bites": 0,
+      "rejected": 0,
+      "error": "Gemini HTTP 503: {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spike"
+     },
+     {
+      "video_id": "zhTBMZItHEI",
+      "channel": "CNN Türk",
+      "bloc": "turkish",
+      "minutes": 47.1,
+      "bites": 12,
+      "rejected": 0,
+      "extra": true
+     }
+    ],
+    "video_scores": {
+     "5MX21Y0IMTU": 0,
+     "C1RAqSGMx6w": 2,
+     "7uwh-OPA1HM": 2,
+     "AC1I8X6OvtA": 1,
+     "4SDBhsfdfdU": 2,
+     "Tiy-MdM1PWU": 2,
+     "_InegRa8o_M": 1,
+     "WUtZcrzEmec": 1,
+     "1sURhiCgSx4": 1,
+     "zhTBMZItHEI": 2,
+     "mXGj6O_UfgA": 2,
+     "aCI4aCyQ6wU": 2,
+     "s7AW93-gCA8": 3,
+     "lgXL8yp0ZG0": 2,
+     "9mW3he9soK0": 1,
+     "rP2_VtAE1t0": 1,
+     "SQtoCunWYwA": 1,
+     "LNhhX7gm5mg": 2,
+     "ue5ERx9_vDA": 1,
+     "cZX8PQllRtU": 2,
+     "BwX_p6RpViw": 1,
+     "SehE3g_nwf4": 0,
+     "YsKUs2xZ3Vc": 3,
+     "rTbOlrxpWfw": 1,
+     "lsUiIwCE120": 3,
+     "LKTMfafPPtI": 1,
+     "MVBsD4KWbP8": 0,
+     "MmDbdtUR6fY": 1,
+     "cR-LyWsWwq0": 2,
+     "FqIuWd5Za48": 1,
+     "VP_T5hjcCsk": 2,
+     "Bx34XJ78QI8": 2,
+     "KumC103WOvI": 2,
+     "nczFA5wVMrM": 3,
+     "dbjR2OaUbPA": 3,
+     "YovMPFgHPJ0": 2,
+     "RleQmsCnd9M": 2,
+     "-JJqEMOg6f8": 2,
+     "0-E54VqfVBA": 3,
+     "zovizCNIl7M": 3
+    },
+    "gemini_cost": 0.8081,
+    "gemini_rejected": 0,
+    "channels": 6,
+    "answer_channels": 4,
+    "originals": [
+     {
+      "bite_id": "zovizCNIl7M:g301",
+      "source_channel": "",
+      "found": false,
+      "queries": [
+       "عباس عراقچی تنگه هرمز مذاکرات",
+       "Abbas Araghchi Strait of Hormuz press conference",
+       "عباس عراقچی خطاب تنگه هرمز آمریکا",
+       "Abbas Araghchi"
+      ],
+      "candidate": "A2hUDWXeYWM",
+      "candidates": [
+       "S-cb6NaaZVk",
+       "LX-OSfc4788",
+       "A2hUDWXeYWM"
+      ],
+      "reason": "لم يُعثر على الكلام"
+     },
+     {
+      "bite_id": "7uwh-OPA1HM:g192",
+      "source_channel": "IRIB",
+      "found": false,
+      "queries": [
+       "شهرام ایرانی قائد نیروی دریایی ارتش مضیق هرمز",
+       "شهرام ایرانی خطاب مضیق هرمز عملیات",
+       "شهرام ایرانی IRIB",
+       "شهرام ایرانی"
+      ],
+      "reason": "لا مرشّح من قناة المصدر"
+     },
+     {
+      "bite_id": "9mW3he9soK0:g86",
+      "source_channel": "",
+      "found": false,
+      "queries": [
+       "ترامب مضيق هرمز النصر في متناول أيدينا",
+       "Trump speech Iran Hormuz \"maybe they are crazy\"",
+       "Donald Trump"
+      ],
+      "candidate": "_TOE847XiV0",
+      "candidates": [
+       "86Y1L5ToOn4",
+       "-TmVzlKdvDw",
+       "_TOE847XiV0"
+      ],
+      "reason": "لم يُعثر على الكلام"
+     },
+     {
+      "bite_id": "cZX8PQllRtU:g1087",
+      "source_channel": "",
+      "found": false,
+      "queries": [
+       "شهرام ایرانی قائد نیروی دریایی ارتش تنگه هرمز",
+       "Shahram Irani navy commander Strait of Hormuz statement",
+       "شهرام ایرانی"
+      ],
+      "candidate": "zATNKTJtJEE",
+      "candidates": [
+       "XE4lE4P5m5Q",
+       "ASa5b07166k",
+       "zATNKTJtJEE"
+      ],
+      "reason": "لم يُعثر على الكلام"
+     }
+    ],
+    "originals_found": 0,
+    "source": "gemini",
+    "failures": [
+     {
+      "video_id": "s7AW93-gCA8",
+      "channel": "CNN Türk",
+      "reason": "Gemini HTTP 503: {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spike"
+     },
+     {
+      "video_id": "dbjR2OaUbPA",
+      "channel": "الميادين",
+      "reason": "Gemini HTTP 503: {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spike"
+     }
+    ],
+    "plan": {
+     "attempts": [
+      {
+       "model": "claude-sonnet-5",
+       "stop_reason": "tool_use",
+       "bites": 23,
+       "rows": 5,
+       "raw_type": "list",
+       "answers": 18,
+       "bad_n": 0,
+       "error": ""
+      }
+     ]
+    },
+    "verify": {
+     "checked": 21,
+     "ok": 4,
+     "no_match": 3,
+     "failed": 14,
+     "no_text": 0,
+     "left": 0,
+     "audio_seconds": 421,
+     "skipped": "",
+     "cut_off": 2,
+     "seconds": 301
+    },
+    "capped": 5,
+    "echo": {
+     "stop_reason": "tool_use",
+     "rows": 1,
+     "questions": 1,
+     "per_question": [
+      {
+       "q": 1,
+       "rejected": {
+        "overlap": 1
+       },
+       "spans": 5,
+       "answers": 3,
+       "shared": 1,
+       "reason": ""
+      }
+     ]
+    },
+    "selected_seconds": 114.2,
+    "status": "ready",
+    "titles": [
+     "هل يتجه مضيق هرمز نحو حرب شاملة؟",
+     "كيف ترد إيران على الحصار الأمريكي؟",
+     "لماذا يتجنب الطرفان إعلان الحرب المباشرة؟"
+    ],
+    "questions": [
+     {
+      "text": "كيف سترد إيران على الحصار والضربات الأمريكية؟",
+      "answers": [
+       {
+        "n": 5,
+        "fit": "direct",
+        "view": "إيران قادرة على استهداف الحصار",
+        "side": "إيران",
+        "view_count": 1,
+        "echo_role": "primary",
+        "echo_rank": 0,
+        "echo_count": 1,
+        "selected": true,
+        "bite_id": "zhTBMZItHEI:g203"
+       },
+       {
+        "n": 7,
+        "fit": "direct",
+        "view": "استهداف القوات الأمريكية مباشرة خيار محفوف بالمخاطر",
+        "side": "إيران",
+        "view_count": 1,
+        "echo_role": "echo",
+        "echo_of": "zhTBMZItHEI:g203",
+        "echo_idea": "إيران قد تستهدف الحصار مباشرة بالمسيرات والصواريخ",
+        "selected": true,
+        "bite_id": "zhTBMZItHEI:g852"
+       },
+       {
+        "n": 1,
+        "fit": "direct",
+        "view": "إيران سترفض الاستسلام وتصعّد",
+        "side": "إيران",
+        "view_count": 1,
+        "selected": true,
+        "bite_id": "9mW3he9soK0:g363"
+       }
+      ],
+      "echo": {
+       "masters": [
+        {
+         "n": 5,
+         "side": "b",
+         "rank": "primary",
+         "echo_count": 1,
+         "bite_id": "zhTBMZItHEI:g203",
+         "segments": [
+          {
+           "idea": 3,
+           "label": "إيران قد تستهدف الحصار مباشرة بالمسيرات والصواريخ"
+          }
+         ]
+        }
+       ],
+       "echoes": [
+        {
+         "n": 7,
+         "of": 5,
+         "idea": 3,
+         "label": "إيران قد تستهدف الحصار مباشرة بالمسيرات والصواريخ",
+         "bite_id": "zhTBMZItHEI:g852",
+         "of_bite": "zhTBMZItHEI:g203"
+        }
+       ]
+      }
+     },
+     {
+      "text": "من المسؤول عن بدء الحصار والهجمات في مضيق هرمز؟",
+      "answers": [
+       {
+        "n": 8,
+        "fit": "direct",
+        "view": "الولايات المتحدة بدأت الحصار والهجوم",
+        "side": "إيران",
+        "view_count": 1,
+        "selected": true,
+        "bite_id": "zhTBMZItHEI:g1673"
+       },
+       {
+        "n": 10,
+        "fit": "direct",
+        "view": "ترامب رد بحصار مضاد على حصار إيران",
+        "side": "الولايات المتحدة",
+        "view_count": 1,
+        "selected": true,
+        "bite_id": "zhTBMZItHEI:g2427"
+       }
+      ]
+     },
+     {
+      "text": "ما الهدف الحقيقي لإيران من التصعيد في مضيق هرمز؟",
+      "answers": [
+       {
+        "n": 11,
+        "fit": "direct",
+        "view": "الردع ورفع التكلفة لإجبار التفاوض",
+        "side": "إيران",
+        "view_count": 1,
+        "selected": false,
+        "bite_id": "zhTBMZItHEI:g2723"
+       },
+       {
+        "n": 4,
+        "fit": "weak",
+        "view": "الملف النووي يُهمَّش لصالح أزمة هرمز",
+        "side": "الولايات المتحدة",
+        "view_count": 1,
+        "selected": false,
+        "bite_id": "9mW3he9soK0:g821"
+       }
+      ]
+     },
+     {
+      "text": "هل ستشن إيران هجومًا عسكريًا في المدى القريب؟",
+      "answers": [
+       {
+        "n": 9,
+        "fit": "direct",
+        "view": "إيران لن تهاجم قبل منتصف ديسمبر",
+        "side": "إيران",
+        "view_count": 1,
+        "selected": false,
+        "bite_id": "zhTBMZItHEI:g2023"
+       },
+       {
+        "n": 6,
+        "fit": "direct",
+        "view": "إيران أرسلت سفينتها متعمدة لاستفزاز رد",
+        "side": "إيران",
+        "view_count": 1,
+        "selected": false,
+        "bite_id": "zhTBMZItHEI:g527"
+       }
+      ]
+     },
+     {
+      "text": "ما التداعيات المحتملة لأي تسوية أو اتفاق أمريكي مع إيران؟",
+      "answers": [
+       {
+        "n": 3,
+        "fit": "direct",
+        "view": "أي اتفاق سيكلف أرواحًا مستقبلية أكثر",
+        "side": "الولايات المتحدة",
+        "view_count": 1,
+        "selected": false,
+        "bite_id": "9mW3he9soK0:g775"
+       },
+       {
+        "n": 2,
+        "fit": "weak",
+        "view": "تصفية القادة قد تزيد التطرف",
+        "side": "إيران",
+        "view_count": 1,
+        "selected": false,
+        "bite_id": "9mW3he9soK0:g453"
+       }
+      ]
+     }
+    ],
+    "context": [
+     {
+      "n": 12,
+      "selected": true,
+      "bite_id": "9mW3he9soK0:g176"
+     },
+     {
+      "n": 13,
+      "selected": true,
+      "bite_id": "zovizCNIl7M:g301"
+     }
+    ],
+    "bites": [
+     {
+      "bite_id": "9mW3he9soK0:g363",
+      "video_id": "9mW3he9soK0",
+      "channel": "Fox News",
+      "bloc": "english",
+      "orientation": "أمريكي محافظ",
+      "speaker": "داني سيترينوفيتش",
+      "speaker_original": "Danny Citrinowicz",
+      "speaker_role": "خبير أمني واستخباراتي إسرائيلي في معهد دراسات الأمن القومي",
+      "is_host": false,
+      "type": "opinion",
+      "start": 363.0,
+      "end": 384.0,
+      "summary_ar": "داني سيترينوفيتش يرى أن الحصار الأمريكي يلحق ضررًا كبيرًا بإيران لكنه يتوقع لجوء طهران إلى التصعيد بدل الاستسلام.",
+      "setting": "studio",
+      "source_channel": "",
+      "voice": "analyst",
+      "original_of": null,
+      "heard": null
+     },
+     {
+      "bite_id": "9mW3he9soK0:g453",
+      "video_id": "9mW3he9soK0",
+      "channel": "Fox News",
+      "bloc": "english",
+      "orientation": "أمريكي محافظ",
+      "speaker": "داني سيترينوفيتش",
+      "speaker_original": "Danny Citrinowicz",
+      "speaker_role": "خبير أمني واستخباراتي إسرائيلي في معهد دراسات الأمن القومي",
+      "is_host": false,
+      "type": "opinion",
+      "start": 453.0,
+      "end": 476.0,
+      "summary_ar": "داني سيترينوفيتش يرى أن اغتيال القادة الإيرانيين لا يغير مسار النظام بل قد يقوده نحو مواقف أكثر تطرفًا وسلبية.",
+      "setting": "studio",
+      "source_channel": "",
+      "voice": "analyst",
+      "original_of": null,
+      "heard": null
+     },
+     {
+      "bite_id": "9mW3he9soK0:g775",
+      "video_id": "9mW3he9soK0",
+      "channel": "Fox News",
+      "bloc": "english",
+      "orientation": "أمريكي محافظ",
+      "speaker": "مايك ساريلي",
+      "speaker_original": "Mike Sarraille",
+      "speaker_role": "ضابط سابق في القوات الخاصة للبحرية الأمريكية",
+      "is_host": false,
+      "type": "forecast",
+      "start": 775.0,
+      "end": 799.0,
+      "summary_ar": "مايك ساريلي يتوقع إجبار ترامب على تسوية سياسية مع طهران محذرًا من أن أي اتفاق سيكلف أرواحًا أكثر في المستقبل.",
+      "setting": "studio",
+      "source_channel": "",
+      "voice": "analyst",
+      "original_of": null,
+      "heard": null
+     },
+     {
+      "bite_id": "9mW3he9soK0:g821",
+      "video_id": "9mW3he9soK0",
+      "channel": "Fox News",
+      "bloc": "english",
+      "orientation": "أمريكي محافظ",
+      "speaker": "مايك ساريلي",
+      "speaker_original": "Mike Sarraille",
+      "speaker_role": "ضابط سابق في القوات الخاصة للبحرية الأمريكية",
+      "is_host": false,
+      "type": "opinion",
+      "start": 821.0,
+      "end": 851.0,
+      "summary_ar": "مايك ساريلي يحذر من تراجع أولوية الملف النووي في المحادثات مؤكدًا أن إيران لن تلتزم بأي اتفاق وتورث الأزمة للأجيال القادمة.",
+      "setting": "studio",
+      "source_channel": "",
+      "voice": "analyst",
+      "original_of": null,
+      "heard": null
+     },
+     {
+      "bite_id": "zhTBMZItHEI:g203",
+      "video_id": "zhTBMZItHEI",
+      "channel": "CNN Türk",
+      "bloc": "turkish",
+      "orientation": "قريب من الحكومة",
+      "speaker": "غونغور يافوز أصلان",
+      "speaker_original": "Güngör Yavuzaslan",
+      "speaker_role": "صحفي تركي",
+      "is_host": false,
+      "type": "opinion",
+      "start": 203.46,
+      "end": 226.68,
+      "summary_ar": "يوضح غونغور يافوز أصلان قدرة إيران على استهداف الحصار الأمريكي وتداعيات اعتراض السفن في المنطقة.",
+      "setting": "studio",
+      "source_channel": "",
+      "voice": "analyst",
+      "original_of": null,
+      "heard": true
+     },
+     {
+      "bite_id": "zhTBMZItHEI:g527",
+      "video_id": "zhTBMZItHEI",
+      "channel": "CNN Türk",
+      "bloc": "turkish",
+      "orientation": "قريب من الحكومة",
+      "speaker": "غونغور يافوز أصلان",
+      "speaker_original": "Güngör Yavuzaslan",
+      "speaker_role": "صحفي تركي",
+      "is_host": false,
+      "type": "opinion",
+      "start": 527.0,
+      "end": 542.0,
+      "summary_ar": "يؤكد غونغور يافوز أصلان أن إيران أرسلت السفينة وهي تعلم يقينًا أنها ستُستهدف من القوات الأمريكية.",
+      "setting": "studio",
+      "source_channel": "",
+      "voice": "analyst",
+      "original_of": null,
+      "heard": null
+     },
+     {
+      "bite_id": "zhTBMZItHEI:g852",
+      "video_id": "zhTBMZItHEI",
+      "channel": "CNN Türk",
+      "bloc": "turkish",
+      "orientation": "قريب من الحكومة",
+      "speaker": "محمد آغايورلو",
+      "speaker_original": "Muhammed Ağaryolu",
+      "speaker_role": "مراسل صحفي في إيران",
+      "is_host": false,
+      "type": "opinion",
+      "start": 852.0,
+      "end": 881.0,
+      "summary_ar": "يستعرض محمد آغايورلو استراتيجية استهداف القوات الأمريكية مباشرة كخيار أول لكسر الحصار.",
+      "setting": "studio",
+      "source_channel": "",
+      "voice": "analyst",
+      "original_of": null,
+      "heard": null
+     },
+     {
+      "bite_id": "zhTBMZItHEI:g1673",
+      "video_id": "zhTBMZItHEI",
+      "channel": "CNN Türk",
+      "bloc": "turkish",
+      "orientation": "قريب من الحكومة",
+      "speaker": "معصوم توركر",
+      "speaker_original": "Masum Türker",
+      "speaker_role": "وزير دولة تركي سابق",
+      "is_host": false,
+      "type": "opinion",
+      "start": 1673.0,
+      "end": 1688.0,
+      "summary_ar": "يرى معصوم توركر أن الولايات المتحدة هي البادئة بفرض الحصار وشن الهجمات في المنطقة.",
+      "setting": "studio",
+      "source_channel": "",
+      "voice": "analyst",
+      "original_of": null,
+      "heard": null
+     },
+     {
+      "bite_id": "zhTBMZItHEI:g2023",
+      "video_id": "zhTBMZItHEI",
+      "channel": "CNN Türk",
+      "bloc": "turkish",
+      "orientation": "قريب من الحكومة",
+      "speaker": "معصوم توركر",
+      "speaker_original": "Masum Türker",
+      "speaker_role": "وزير دولة تركي سابق",
+      "is_host": false,
+      "type": "forecast",
+      "start": 2023.0,
+      "end": 2044.0,
+      "summary_ar": "يتوقع معصوم توركر امتناع إيران عن شن أي هجوم عسكري حتى منتصف ديسمبر.",
+      "setting": "studio",
+      "source_channel": "",
+      "voice": "analyst",
+      "original_of": null,
+      "heard": null
+     },
+     {
+      "bite_id": "zhTBMZItHEI:g2427",
+      "video_id": "zhTBMZItHEI",
+      "channel": "CNN Türk",
+      "bloc": "turkish",
+      "orientation": "قريب من الحكومة",
+      "speaker": "آدم كليتش",
+      "speaker_original": "Adem Kılıç",
+      "speaker_role": "باحث في العلوم السياسية وكاتب تركي",
+      "is_host": false,
+      "type": "opinion",
+      "start": 2427.0,
+      "end": 2453.0,
+      "summary_ar": "يرى آدم كليتش أن ترامب واجه الحصار الإيراني في مضيق هرمز باستراتيجية حصار أمريكي مضاد.",
+      "setting": "studio",
+      "source_channel": "",
+      "voice": "analyst",
+      "original_of": null,
+      "heard": null
+     },
+     {
+      "bite_id": "zhTBMZItHEI:g2723",
+      "video_id": "zhTBMZItHEI",
+      "channel": "CNN Türk",
+      "bloc": "turkish",
+      "orientation": "قريب من الحكومة",
+      "speaker": "آدم كليتش",
+      "speaker_original": "Adem Kılıç",
+      "speaker_role": "باحث في العلوم السياسية وكاتب تركي",
+      "is_host": false,
+      "type": "opinion",
+      "start": 2723.0,
+      "end": 2741.0,
+      "summary_ar": "يؤكد آدم كليتش أن استراتيجية إيران تقتصر على تحقيق الردع ورفع التكلفة للوصول للتفاوض.",
+      "setting": "studio",
+      "source_channel": "",
+      "voice": "analyst",
+      "original_of": null,
+      "heard": null
+     },
+     {
+      "bite_id": "9mW3he9soK0:g176",
+      "video_id": "9mW3he9soK0",
+      "channel": "Fox News",
+      "bloc": "english",
+      "orientation": "أمريكي محافظ",
+      "speaker": "دونالد ترامب",
+      "speaker_original": "Donald Trump",
+      "speaker_role": "الرئيس الأمريكي",
+      "is_host": false,
+      "type": "opinion",
+      "start": 176.2,
+      "end": 192.52,
+      "summary_ar": "الرئيس الأمريكي دونالد ترامب يهدد باستهداف موقع جبل الفأس في إيران مؤكدًا عجزها عن الرد وتفضيله إبرام اتفاق.",
+      "setting": "external",
+      "source_channel": "",
+      "voice": "actor",
+      "original_of": null,
+      "heard": true
+     },
+     {
+      "bite_id": "zovizCNIl7M:g301",
+      "video_id": "zovizCNIl7M",
+      "channel": "سكاي نيوز عربية",
+      "bloc": "arabic",
+      "orientation": "إماراتي",
+      "speaker": "عباس عراقجي",
+      "speaker_original": "Abbas Araghchi",
+      "speaker_role": "وزير الخارجية الإيراني",
+      "is_host": false,
+      "type": "fact",
+      "start": 300.92,
+      "end": 322.68,
+      "summary_ar": "وزير الخارجية الإيراني يربط بين فتح مضيق هرمز وتنفيذ مطالب بلاده خلال المفاوضات.",
+      "setting": "external",
+      "source_channel": "",
+      "voice": "actor",
+      "original_of": null,
+      "heard": true
+     }
+    ],
+    "error": "",
+    "extracted": 23,
+    "cost": {
+     "claude": {
+      "claude-haiku-5-5": 0.00215,
+      "claude-sonnet-5": 0.04857
+     },
+     "gemini": 0.8081,
+     "proxy_bytes": 16289898
+    }
+   }
   },
   {
    "id": "35934dea24ed",
