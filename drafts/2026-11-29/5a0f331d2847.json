@@ -1,0 +1,838 @@
+{
+  "id": "5a0f331d2847",
+  "created_at": "2026-11-29T08:41:42.661913+00:00",
+  "status": "pending",
+  "origin": "analysis",
+  "format": "reel",
+  "script_status": "ready",
+  "title": "التوتر الأمريكي الإيراني في مضيق هرمز",
+  "event": "التوتر الأمريكي الإيراني في مضيق هرمز",
+  "tier": 4,
+  "blocs": [
+    "arabic",
+    "english",
+    "persian",
+    "turkish"
+  ],
+  "channels": [
+    "BBC News",
+    "BBC Persian",
+    "CNN Türk",
+    "Fox News",
+    "Iran International",
+    "الجزيرة",
+    "العربية",
+    "الميادين",
+    "سكاي نيوز عربية"
+  ],
+  "agreement": "",
+  "score": 0,
+  "warnings": [
+    "اسم لم يُحسم: غونغور يافوز أصلان (Gündoğar Yavuz Aslan) — لا رسم مرشّح ظهر في 2 نطاقات عربية مستقلة (أقصى ما وُجد: 0)",
+    "🔧 تُرك مقطع سياق بعد فحص قائلي المقاطع: دونالد ترامب",
+    "⏱️ السياق 47 كلمة (الحد 37) فقُبل كما هو لأن المادة من اختيارك — راجعه",
+    "✏️ صيغ السؤال 2 ليتصل بالسياق: كان «من المسؤول عن بدء الحصار والهجمات في مضيق هرمز؟» صار «من بدأ الحصار والهجمات، إيران أم الولايات المتحدة؟»",
+    "✏️ صيغ سؤال الهوك: كان «هل يتجه مضيق هرمز نحو حرب شاملة؟» صار «هل تتحول المواجهة الأمريكية الإيرانية في مضيق هرمز إلى حرب شاملة؟»"
+  ],
+  "run_date": "2026-11-29",
+  "topic_date": "2026-11-29",
+  "arabic": {
+    "post_title": "هل يتجه مضيق هرمز نحو حرب شاملة؟",
+    "urgent": false,
+    "category": "تحليل"
+  },
+  "source": {
+    "link": "",
+    "publishers": [
+      "BBC News",
+      "BBC Persian",
+      "CNN Türk",
+      "Fox News",
+      "Iran International",
+      "الجزيرة",
+      "العربية",
+      "الميادين",
+      "سكاي نيوز عربية"
+    ]
+  },
+  "source_videos": [],
+  "meta_topic_id": "c08b6d3b662b",
+  "meta_issue": 2064,
+  "hook_pick": 3,
+  "cost_qa": {
+    "claude": {
+      "claude-haiku-5-5": 0.00215,
+      "claude-sonnet-5": 0.04857
+    },
+    "gemini": 0.8081,
+    "proxy_bytes": 16289898
+  },
+  "clip_audit": {
+    "error": "",
+    "rows": [
+      {
+        "point_id": "b87e89bda226",
+        "speaker_said_it": "yes",
+        "other_name": "",
+        "faithful": true,
+        "quote_arabic_fixed": "",
+        "complete": "yes",
+        "incomplete_reason": "",
+        "channel": "سي إن إن ترك"
+      },
+      {
+        "point_id": "13a79acab137",
+        "speaker_said_it": "yes",
+        "other_name": "",
+        "faithful": false,
+        "quote_arabic_fixed": "يمكن لإيران أن تسعى لكسر هذا الحصار بإحدى استراتيجيتين: الأولى استهداف الحصار مباشرة، والثانية استهداف منطقه. في الخيار الأول ستستهدف إيران القوات الأمريكية المرابطة على خط الحصار مباشرة، وهي استراتيجية محفوفة بالمخاطر لأن نتيجتها غير مضمونة، وربما تطول وتستمر طويلاً في مواجهة بحرية.",
+        "complete": "yes",
+        "incomplete_reason": "",
+        "channel": "سي إن إن ترك"
+      },
+      {
+        "point_id": "99a41c123d80",
+        "speaker_said_it": "yes",
+        "other_name": "",
+        "faithful": true,
+        "quote_arabic_fixed": "",
+        "complete": "yes",
+        "incomplete_reason": "",
+        "channel": "سي إن إن ترك"
+      },
+      {
+        "point_id": "9328ae0e0f8c",
+        "speaker_said_it": "yes",
+        "other_name": "",
+        "faithful": false,
+        "quote_arabic_fixed": "أنا أنفذ حصاراً منذ شهرين، ولا أسمح لأي دولة من دول المنطقة بإخراج النفط من مضيق هرمز أو الغاز المسال أو أي منتج آخر، لرفع تكلفة الحرب في المنطقة. وقد اتخذ ترامب للمرة الأولى، خلال هذين الشهرين ونصف، خطوة ذكية، إذ اتبع استراتيجية حصار على الحصار.",
+        "complete": "yes",
+        "incomplete_reason": "",
+        "channel": "سي إن إن ترك"
+      },
+      {
+        "point_id": "8e7c9ebea470",
+        "speaker_said_it": "no",
+        "other_name": "<UNKNOWN>",
+        "faithful": true,
+        "quote_arabic_fixed": "",
+        "complete": "yes",
+        "incomplete_reason": "",
+        "channel": "فوكس نيوز"
+      },
+      {
+        "point_id": "6704428af04e",
+        "speaker_said_it": "yes",
+        "other_name": "",
+        "faithful": true,
+        "quote_arabic_fixed": "",
+        "complete": "yes",
+        "incomplete_reason": "",
+        "channel": "سكاي نيوز عربية"
+      }
+    ]
+  },
+  "quote_retranslated": [
+    "13a79acab137",
+    "9328ae0e0f8c"
+  ],
+  "clip_dropped": [
+    {
+      "point_id": "8e7c9ebea470",
+      "channel": "فوكس نيوز",
+      "reason": "ملخّص النقطة ينسبها إلى شخص آخر: <UNKNOWN>"
+    }
+  ],
+  "name_unresolved": [
+    {
+      "arabic": "غونغور يافوز أصلان",
+      "latin": "Gündoğar Yavuz Aslan",
+      "reason": "لا رسم مرشّح ظهر في 2 نطاقات عربية مستقلة (أقصى ما وُجد: 0)"
+    }
+  ],
+  "names_audit": [
+    {
+      "arabic": "غونغور يافوز أصلان",
+      "latin": "Gündoğar Yavuz Aslan"
+    },
+    {
+      "arabic": "محمد آغايورلو",
+      "latin": "Mehmet Ağaoğlu"
+    },
+    {
+      "arabic": "معصوم توركر",
+      "latin": "Masum Türker"
+    },
+    {
+      "arabic": "آدم كليتش",
+      "latin": ""
+    },
+    {
+      "arabic": "عباس عراقجي",
+      "latin": "Abbas Araghchi"
+    }
+  ],
+  "script_attempts": [
+    {
+      "attempt": 1,
+      "reasons": [
+        "السياق أطول من 37 كلمة (47)"
+      ]
+    }
+  ],
+  "headlines": [
+    "هل تتحول المواجهة الأمريكية الإيرانية في مضيق هرمز إلى حرب شاملة؟",
+    "هل يتجه مضيق هرمز نحو حرب شاملة؟",
+    "كيف ترد إيران على الحصار الأمريكي؟"
+  ],
+  "headline_selected": 0,
+  "script": {
+    "version": 2,
+    "narrator": "female",
+    "title": "هل تتحول المواجهة الأمريكية الإيرانية في مضيق هرمز إلى حرب شاملة؟",
+    "question": "هل تُفتح مسارات التفاوض قبل أن يشتعل الرد الإيراني؟",
+    "event": "",
+    "scenes": [
+      {
+        "kind": "title_card",
+        "text": "هل تتحول المواجهة الأمريكية الإيرانية في مضيق هرمز إلى حرب شاملة؟"
+      },
+      {
+        "kind": "narration",
+        "role": "context",
+        "text": "منذ شهرين تغلق إيران مضيق هرمز أمام شحنات النفط والغاز المسال، وردّت الولايات المتحدة بحصار مضاد في بحر عمان واعتراض السفن المتجهة إلى إيران."
+      },
+      {
+        "kind": "narration",
+        "role": "context",
+        "text": "ومن طهران، ربط وزير الخارجية الإيراني عباس عراقجي فتح المضيق بتنفيذ مطالب بلاده خلال المفاوضات."
+      },
+      {
+        "kind": "clip",
+        "role": "context",
+        "point_id": "6704428af04e",
+        "q": "c0",
+        "stance": "",
+        "angle": "",
+        "repeats": false,
+        "video_url": "https://www.youtube.com/watch?v=zovizCNIl7M",
+        "start": 299.9,
+        "end": 322.7,
+        "speaker_name": "عباس عراقجي",
+        "speaker_role": "وزير الخارجية الإيراني",
+        "speaker_verified": true,
+        "speaker_verified_from": "gemini",
+        "speaker_name_latin": "Abbas Araghchi",
+        "channel_display": "سكاي نيوز عربية",
+        "channel_original": "سكاي نيوز عربية",
+        "quote_arabic": "لا توجد نتيجة محددة بعد، بل طرحت بعض الأفكار وهناك وجهات نظر، وبرأيي يمكن فتح بعض المسارات وهذه الأمور قيد الدراسة، لكن موقفنا المبدئي لم يتغير: لدينا مجموعة من المطالب ويجب أن تنفذ ليفتح بعد ذلك مضيق هرمز، ويستمر التفاوض من أجل التوصل إلى اتفاق نهائي.",
+        "quote_original": "لا توجد نتيجة محددة بعد، بل طرحت بعض الأفكار وهناك وجهات نظر. برأيي يمكن فتح بعض المسارات وهذه الأمور قيد الدراسة، لكن موقفنا المبدئي لم يتغير: لدينا مجموعة من المطالب ويجب أن تنفذ ليفتح بعد ذلك مضيق هرمز، ويستمر التفاوض من أجل التوصل إلى اتفاق نهائي.",
+        "language": "ar",
+        "video_published": "2026-11-27T15:30:08Z",
+        "relay": "external",
+        "relay_source": "",
+        "exclusive": false,
+        "hide_channel": true
+      },
+      {
+        "kind": "narration",
+        "role": "context",
+        "text": "وبين الحصارين، يبقى السؤال عن الخطوة الإيرانية المقبلة."
+      },
+      {
+        "kind": "narration",
+        "role": "question",
+        "qrole": "",
+        "q": 0,
+        "text": "كيف سترد إيران على الحصار والضربات الأمريكية؟"
+      },
+      {
+        "kind": "clip",
+        "point_id": "b87e89bda226",
+        "q": 0,
+        "stance": "",
+        "angle": "",
+        "repeats": false,
+        "video_url": "https://www.youtube.com/watch?v=zhTBMZItHEI",
+        "start": 202.5,
+        "end": 226.7,
+        "speaker_name": "غونغور يافوز أصلان",
+        "speaker_role": "صحفي تركي",
+        "speaker_verified": true,
+        "speaker_verified_from": "gemini",
+        "speaker_name_latin": "Güngör Yavuzaslan",
+        "channel_display": "سي إن إن ترك",
+        "channel_original": "CNN Türk",
+        "quote_arabic": "تستطيع إيران فعل ذلك بما تملكه من مسيرات وصواريخ. وتوجد في المنطقة ثلاث حاملات طائرات ومجموعات هجومية لم نرها من قبل، وهي متمركزة هناك حاليا. وتتمركز في هذا الموقع على خط الحصار الأمريكي، حيث توقف كل سفينة متجهة إلى إيران أو خارجة منها. واليوم جرى التدخل ضد إحدى السفن، وستقول إيران في تصريحاتها إن سفينتنا التجارية تعرضت لتدخل من جانب الولايات المتحدة، وهذا سبب لاستئناف الحرب.",
+        "quote_original": "İran elindeki SİHA ve füzelerle bunu yapabilir. Bugüne kadar görmediğimiz bölgede üç tane uçak gemisi ve taarruz grubu var. Şu anda konuşlanmış durumda. Bu gördüğümüz lokasyonda, ABD blokajı üzerinde duruyorlar. İran'a giden ve çıkan her türlü gemiyi durduruyorlar. Bugün bir gemiye müdahale geldi. Şimdi İran şunu diyecektir açıklamalarda: Ticari gemimize müdahale oldu, bunu ABD yaptı, bu bir savaşın tekrar başlama nedeni.",
+        "language": "tr",
+        "video_published": "2026-11-27T22:16:41Z",
+        "relay": "",
+        "relay_source": "",
+        "exclusive": true,
+        "echo": {
+          "role": "primary",
+          "order": 0,
+          "segments": [
+            {
+              "idea": 3,
+              "label": "إيران قد تستهدف الحصار مباشرة بالمسيرات والصواريخ",
+              "sub_original": "İran elindeki SİHA ve füzelerle bunu yapabilir. Bugüne kadar görmediğimiz bölgede üç tane uçak gemisi ve taarruz grubu var. Şu anda konuşlanmış durumda. Bu gördüğümüz lokasyonda, ABD blokajı üzerinde duruyorlar. İran'a giden ve çıkan her türlü gemiyi durduruyorlar. Bugün bir gemiye müdahale geldi. Şimdi İran şunu diyecektir açıklamalarda: Ticari gemimize müdahale oldu, bunu ABD yaptı, bu bir savaşın tekrar başlama nedeni.",
+              "text_ar": "تستطيع إيران فعل ذلك بما تملكه من مسيرات وصواريخ. وتوجد في المنطقة ثلاث حاملات طائرات ومجموعات هجومية لم نرها من قبل، وهي متمركزة هناك حاليا. وتتمركز في هذا الموقع على خط الحصار الأمريكي، حيث توقف كل سفينة متجهة إلى إيران أو خارجة منها. واليوم جرى التدخل ضد إحدى السفن، وستقول إيران في تصريحاتها إن سفينتنا التجارية تعرضت لتدخل من جانب الولايات المتحدة، وهذا سبب لاستئناف الحرب."
+            }
+          ]
+        }
+      },
+      {
+        "kind": "clip",
+        "point_id": "13a79acab137",
+        "q": 0,
+        "stance": "",
+        "angle": "",
+        "repeats": false,
+        "video_url": "https://www.youtube.com/watch?v=zhTBMZItHEI",
+        "start": 851.0,
+        "end": 881.0,
+        "speaker_name": "محمد آغايورلو",
+        "speaker_role": "مراسل صحفي في إيران",
+        "speaker_verified": true,
+        "speaker_verified_from": "gemini",
+        "speaker_name_latin": "Muhammed Ağaryolu",
+        "channel_display": "سي إن إن ترك",
+        "channel_original": "CNN Türk",
+        "quote_arabic": "يمكن لإيران أن تسعى لكسر هذا الحصار بإحدى استراتيجيتين: الأولى استهداف الحصار مباشرة، والثانية استهداف منطقه. في الخيار الأول ستستهدف إيران القوات الأمريكية المرابطة على خط الحصار مباشرة، وهي استراتيجية محفوفة بالمخاطر لأن نتيجتها غير مضمونة، وربما تطول وتستمر طويلاً في مواجهة بحرية.",
+        "quote_original": "İki stratejiyle İran bu ablukayı kırmaya kalkabilir: Bir, direkt ablukayı hedef almak, iki, ablukanın mantığını hedef almak. Neyi söylemek istiyorum? Birinci seçenekte İran doğrudan ABD'nin abluka hattındaki güçlerini hedef alacaktır. Bu birinci strateji ama biraz tehlikelidir çünkü sonucu belli değil, muhtemelen uzun zaman sürecektir bunun böyle bir denizde çatışma.",
+        "language": "tr",
+        "video_published": "2026-11-27T22:16:41Z",
+        "relay": "",
+        "relay_source": "",
+        "exclusive": true,
+        "echo": {
+          "role": "echo",
+          "of": "b87e89bda226",
+          "idea": 3,
+          "label": "إيران قد تستهدف الحصار مباشرة بالمسيرات والصواريخ",
+          "sub_original": "İki stratejiyle İran bu ablukayı kırmaya kalkabilir: Bir, direkt ablukayı hedef almak,",
+          "text_ar": "يمكن لإيران أن تسعى لكسر الحصار عبر استراتيجيتين: الأولى باستهداف الحصار مباشرة،"
+        }
+      },
+      {
+        "kind": "narration",
+        "role": "question",
+        "qrole": "",
+        "q": 1,
+        "text": "من بدأ الحصار والهجمات، إيران أم الولايات المتحدة؟"
+      },
+      {
+        "kind": "clip",
+        "point_id": "99a41c123d80",
+        "q": 1,
+        "stance": "",
+        "angle": "",
+        "repeats": false,
+        "video_url": "https://www.youtube.com/watch?v=zhTBMZItHEI",
+        "start": 1672.0,
+        "end": 1688.0,
+        "speaker_name": "معصوم توركر",
+        "speaker_role": "وزير دولة تركي سابق",
+        "speaker_verified": true,
+        "speaker_verified_from": "gemini",
+        "speaker_name_latin": "Masum Türker",
+        "channel_display": "سي إن إن ترك",
+        "channel_original": "CNN Türk",
+        "quote_arabic": "إيران هي من يفرض الحصار في مضيق هرمز، والولايات المتحدة هي من تفرضه في بحر عمان. ولكن دعونا من الحصار الأول، فالولايات المتحدة هي التي بدأت بالحصار الفعلي وهي التي شنت الهجوم الأول.",
+        "quote_original": "Bakın Hürmüz'deki ablukayı koyan İran, Umman Denizi'nde ablukayı koyan ABD. Şimdi ne yapıyor? İlk ablukayı bırak, ilk ablukayı Amerika yaptı. İlk saldırıyı Amerika yaptı.",
+        "language": "tr",
+        "video_published": "2026-11-27T22:16:41Z",
+        "relay": "",
+        "relay_source": "",
+        "exclusive": true
+      },
+      {
+        "kind": "clip",
+        "point_id": "9328ae0e0f8c",
+        "q": 1,
+        "stance": "",
+        "angle": "",
+        "repeats": false,
+        "video_url": "https://www.youtube.com/watch?v=zhTBMZItHEI",
+        "start": 2426.0,
+        "end": 2453.0,
+        "speaker_name": "آدم كليتش",
+        "speaker_role": "باحث في العلوم السياسية وكاتب تركي",
+        "speaker_verified": true,
+        "speaker_verified_from": "gemini",
+        "speaker_name_latin": "Adem Kılıç",
+        "channel_display": "سي إن إن ترك",
+        "channel_original": "CNN Türk",
+        "quote_arabic": "أنا أنفذ حصاراً منذ شهرين، ولا أسمح لأي دولة من دول المنطقة بإخراج النفط من مضيق هرمز أو الغاز المسال أو أي منتج آخر، لرفع تكلفة الحرب في المنطقة. وقد اتخذ ترامب للمرة الأولى، خلال هذين الشهرين ونصف، خطوة ذكية، إذ اتبع استراتيجية حصار على الحصار.",
+        "quote_original": "Ben iki aydır bir abluka yürütüyorum. Bölgedeki savaşın maliyetini artırmak için bölge ülkelerinin hiçbirinin bu Hürmüz Boğazı'ndan petrol çıkarmasına, LNG çıkarmasına ya da başka bir ürün çıkarmasına izin vermiyorum dedi. Ve Trump ilk defa, o iki iki buçuk ay içerisinde ilk defa akıllıca bir adım attı. Abluka üzerine bir abluka stratejisi izledi.",
+        "language": "tr",
+        "video_published": "2026-11-27T22:16:41Z",
+        "relay": "",
+        "relay_source": "",
+        "exclusive": true
+      },
+      {
+        "kind": "question",
+        "text": "هل تُفتح مسارات التفاوض قبل أن يشتعل الرد الإيراني؟"
+      },
+      {
+        "kind": "outro"
+      }
+    ],
+    "trimmed": [],
+    "narrator_voices": [
+      {
+        "id": "s7VusoUfleDWGRQNqsF6",
+        "name": "Woman2",
+        "gender": "female"
+      },
+      {
+        "id": "imSStoespHEDicyPMZ3i",
+        "name": "Man2",
+        "gender": "male"
+      }
+    ]
+  },
+  "editor_revision": {
+    "at": "2026-11-29T08:42:02.249085+00:00",
+    "applied": true,
+    "error": null,
+    "before": [
+      {
+        "category": "name_doubtful",
+        "severity": "high",
+        "location": "body",
+        "original": "غونغور يافوز أصلان · صحفي تركي · سي إن إن ترك",
+        "fix": "",
+        "note": "رسم الاسم (Gündoğar Yavuz Aslan) غير مؤكد عربيًا؛ لم يظهر أي رسم مرشّح في نطاقين عربيين مستقلين، ما يستدعي التحقق قبل النشر.",
+        "sources": [],
+        "video": ""
+      },
+      {
+        "category": "other",
+        "severity": "high",
+        "location": "body",
+        "original": "ومن طهران، ربط وزير الخارجية الإيراني عباس عراقجي فتح المضيق بما يجري على طاولة المفاوضات.",
+        "fix": "",
+        "note": "جملة السياق [3] جيدة لكنها ضمن مجموعة سياق (2،3،5) تجاوزت الحد المسموح للسياق (حتى 25 كلمة و3 جمل)؛ إجمالي السطور يبلغ 47 كلمة كما أشارت تنبيهات المسودة، وهذا يخالف قواعد السيناريو الملزمة.",
+        "sources": []
+      },
+      {
+        "category": "other",
+        "severity": "low",
+        "location": "body",
+        "original": "منذ شهرين تغلق إيران مضيق هرمز أمام شحنات النفط والغاز المسال، وردّت الولايات المتحدة بحصار مضاد في بحر عمان واعتراض السفن المتجهة إلى إيران.",
+        "fix": "",
+        "note": "عبارة 'منذ شهرين' زمن نسبي غير دقيق قد يصبح قديمًا بسرعة؛ يفضّل ذكر تاريخ أو شهر صريح بدل العبارة النسبية.",
+        "sources": []
+      }
+    ],
+    "unresolved": [
+      {
+        "n": 1,
+        "reason": "الشريط موثَّق باسم 'غونغور يافوز أصلان' من قناة سي إن إن ترك نفسها (مصدر موثوق وحيد متاح لدي)، ولا تتوفر لديّ مصادر عربية إضافية للتحقق من رسم الاسم أو تصحيحه؛ يتطلب الأمر مراجعة بشرية من فريق التحرير قبل النشر كما أوصت الملاحظة، إذ لا يمكنني اختراع رسم بديل."
+      },
+      {
+        "n": 2,
+        "reason": "تعذر الإصلاح: تقليص مجموعة السياق (2+3+5) إلى 25 كلمة/3 جمل يستلزم حذف أو دمج سطور، وهو ما يخالف قاعدة الحفاظ على بنية السطور وعددها (لا حذف ولا دمج للسطور [n])؛ أي تعديل نصي بديل يبقي العدد عند 47 كلمة تقريبًا دون حذف سطر كامل."
+      }
+    ]
+  },
+  "editor_review": {
+    "at": "2026-11-29T08:42:02.249085+00:00",
+    "applied": [],
+    "notes": [
+      {
+        "category": "name_doubtful",
+        "severity": "high",
+        "location": "body",
+        "original": "غونغور يافوز أصلان · صحفي تركي · سي إن إن ترك",
+        "fix": "",
+        "note": "رسم الاسم (Gündoğar Yavuz Aslan) غير مؤكد عربيًا؛ لم يظهر أي رسم مرشّح في نطاقين عربيين مستقلين، ما يستدعي التحقق قبل النشر.",
+        "sources": [],
+        "video": ""
+      },
+      {
+        "category": "other",
+        "severity": "high",
+        "location": "body",
+        "original": "ومن طهران، ربط وزير الخارجية الإيراني عباس عراقجي فتح المضيق بما يجري على طاولة المفاوضات.",
+        "fix": "",
+        "note": "جملة السياق [3] جيدة لكنها ضمن مجموعة سياق (2،3،5) تجاوزت الحد المسموح للسياق (حتى 25 كلمة و3 جمل)؛ إجمالي السطور يبلغ 47 كلمة كما أشارت تنبيهات المسودة، وهذا يخالف قواعد السيناريو الملزمة.",
+        "sources": []
+      }
+    ],
+    "error": null,
+    "searches": 0,
+    "search_skipped": null,
+    "speaker_unresolved": [
+      "غونغور يافوز أصلان"
+    ]
+  },
+  "reel_quote": {
+    "status": "ready",
+    "tried": [
+      {
+        "name": "توماس شيلينغ",
+        "lang": "ar",
+        "reason": "لا صفحة"
+      },
+      {
+        "name": "توماس شيلينغ",
+        "lang": "en",
+        "reason": "طول الاقتباس 60 كلمة خارج الحد"
+      },
+      {
+        "name": "ألفريد ماهان",
+        "lang": "ar",
+        "reason": "لا صفحة"
+      },
+      {
+        "name": "كارل فون كلاوزفيتز",
+        "lang": "ar",
+        "reason": "لا صفحة"
+      },
+      {
+        "name": "كارل فون كلاوزفيتز",
+        "lang": "en",
+        "reason": "طول الاقتباس 50 كلمة خارج الحد"
+      },
+      {
+        "name": "هنري كيسنجر",
+        "lang": "en",
+        "reason": "طول الاقتباس 31 كلمة خارج الحد"
+      },
+      {
+        "name": "ابن خلدون",
+        "lang": "en",
+        "reason": "طول الاقتباس 65 كلمة خارج الحد"
+      }
+    ],
+    "candidates": 3,
+    "speaker_ar": "ألفريد ماهان",
+    "speaker_en": "Alfred Thayer Mahan",
+    "url": "https://en.wikiquote.org/wiki/Alfred_Thayer_Mahan",
+    "why": "يربط التنافس على الممرات البحرية بالانزلاق إلى الحرب، وهذا هو الخطر الذي يحمله الحصاران المتقابلان في مضيق هرمز وبحر عمان.",
+    "quote": "The history of Sea Power is largely, though by no means solely, a narrative of contests between nations, of mutual rivalries, of violence frequently culminating in war.",
+    "text_ar": "تاريخ القوة البحرية هو إلى حد كبير، وإن لم يكن حصرًا، سردٌ للصراعات بين الأمم، وللتنافسات المتبادلة، وللعنف الذي كثيرًا ما ينتهي بالحرب.",
+    "lang": "en",
+    "fit": 2,
+    "cartoon": {
+      "path": "drafts/2026-11-29/5a0f331d2847-thinker.png",
+      "cost_usd": 0.0433
+    }
+  },
+  "hook_cartoon": {
+    "status": "ready",
+    "idea_ar": "حبل مشدود في مضيق هرمز بين ترامب الممسك بحصار بحري (سفن حربية أمريكية) وبين عراقجي الممسك بحصار مقابل (صواريخ ومسيرات إيرانية)، والمضيق نفسه خط التماس المتوتر بينهما دون أن يجرّ أحدهما الآخر.",
+    "basis_ar": "1، 2، 3، 4",
+    "prompt_en": "A tense editorial cartoon set at the Strait of Hormuz, drawn as a narrow blue waterway dividing the scene. On the left side stands Donald Trump, recognizable caricature, in a dark suit, gripping one end of a taut rope that stretches across the strait; behind him a row of small American naval warships (grey hulls marked subtly with US flag colors on their smokestacks) line up along his side of the water, representing the US blockade. On the right side stands Abbas Araghchi, Iranian Foreign Minister, recognizable caricature, in formal attire, gripping the other end of the same taut rope; behind him a cluster of Iranian missiles and drones (painted with Iranian flag colors) stand ready on his side of the water, representing Iran's counter-blockade. The rope between Trump and Araghchi is pulled equally tight, straight and horizontal, with neither side winning or pulling the other forward — pure standoff tension. No ships cross the strait line. Clean minimal background, no extra symbols, no text, no numbers.",
+    "relations": [
+      {
+        "a_ar": "ترامب",
+        "verb_ar": "يمسك طرف الحبل ويحاصر عبر سفنه الحربية",
+        "b_ar": "الحبل الممتد نحو عراقجي",
+        "basis": [
+          3,
+          4
+        ],
+        "accusatory": true
+      },
+      {
+        "a_ar": "عراقجي",
+        "verb_ar": "يمسك الطرف الآخر من الحبل ويحاصر عبر صواريخه ومسيراته",
+        "b_ar": "الحبل الممتد نحو ترامب",
+        "basis": [
+          1,
+          2,
+          3
+        ],
+        "accusatory": true
+      },
+      {
+        "a_ar": "ترامب",
+        "verb_ar": "يشد الحبل في مواجهة متكافئة دون حسم",
+        "b_ar": "عراقجي",
+        "basis": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "accusatory": false
+      }
+    ],
+    "model": "gemini-3.1-flash-image",
+    "scene_pieces": [
+      {
+        "name_ar": "ترامب ممسكًا بالحصار الأمريكي",
+        "element_en": "Donald Trump in a dark suit holding one end of a taut rope, with small American warships lined behind him",
+        "trigger_ar": "الأمريكية",
+        "enter": "left",
+        "z": 3
+      },
+      {
+        "name_ar": "عراقجي ممسكًا بالحصار الإيراني",
+        "element_en": "Abbas Araghchi in formal attire holding the other end of the taut rope, with Iranian missiles and drones lined behind him",
+        "trigger_ar": "الإيرانية",
+        "enter": "right",
+        "z": 3
+      },
+      {
+        "name_ar": "مضيق هرمز",
+        "element_en": "a narrow blue strait of water running vertically between the two sides, marking the line of confrontation",
+        "trigger_ar": "هرمز",
+        "enter": "bottom",
+        "z": 1
+      }
+    ],
+    "reading": {
+      "reading": "يظهر رجل غربي (يُعرف بشعره الأشقر وملامحه) يقف بجانب سفن حربية تحمل علم أمريكا، ورجل آخر (ذو لحية قصيرة) يقف بجانب صواريخ وطائرات مسيّرة تحمل ألوان علم إيران، وكلاهما يشدّان حبلًا متقابلين فوق قناة مائية في شد حبل، ولا يظهر من يغلب حتى الآن لأن الحبل في المنتصف.",
+      "unknown": "لا يُعرف من سيفوز في هذا الشد، ولا سبب النزاع أو مكانه بالتحديد.",
+      "verdict": "match",
+      "reason": "المشاهد فهم طرفي الحبل المشدود (أمريكا بسفنها الحربية وإيران بصواريخها ومسيراتها) وأن النتيجة لم تُحسم بعد، وهو جوهر الفكرة المقصودة، رغم عدم معرفته بموقع المضيق تحديدًا وهو تفصيل ثانوي لا يغيّر الفهم الأساسي.",
+      "attempts": 1
+    },
+    "layers": [
+      {
+        "name_ar": "مضيق هرمز",
+        "ok": true,
+        "retried": false,
+        "reasons": []
+      },
+      {
+        "name_ar": "ترامب ممسكًا بالحصار الأمريكي",
+        "ok": true,
+        "retried": false,
+        "reasons": []
+      },
+      {
+        "name_ar": "عراقجي ممسكًا بالحصار الإيراني",
+        "ok": true,
+        "retried": false,
+        "reasons": []
+      }
+    ],
+    "cost_usd": 0.1739,
+    "scene_path": "drafts/2026-11-29/5a0f331d2847-cartoon-scene.png",
+    "scene_check": {
+      "reasons": [],
+      "inside": [
+        0.999,
+        0.909,
+        0.977
+      ],
+      "share": [
+        0.774,
+        0.378,
+        0.624
+      ],
+      "iou": 0.957,
+      "diff": 5.0
+    },
+    "mode": "scene",
+    "pieces": [
+      {
+        "name_ar": "مضيق هرمز",
+        "person_ar": "",
+        "element_en": "a narrow blue strait of water running vertically between the two sides, marking the line of confrontation",
+        "trigger_ar": "هرمز",
+        "enter": "bottom",
+        "z": 1,
+        "path": "drafts/2026-11-29/5a0f331d2847-cartoon-0.png",
+        "canvas": true
+      },
+      {
+        "name_ar": "ترامب ممسكًا بالحصار الأمريكي",
+        "person_ar": "دونالد ترامب",
+        "element_en": "Donald Trump in a dark suit holding one end of a taut rope, with small American warships lined behind him",
+        "trigger_ar": "الأمريكية",
+        "enter": "left",
+        "z": 3,
+        "path": "drafts/2026-11-29/5a0f331d2847-cartoon-1.png",
+        "canvas": true
+      },
+      {
+        "name_ar": "عراقجي ممسكًا بالحصار الإيراني",
+        "person_ar": "عباس عراقجي",
+        "element_en": "Abbas Araghchi in formal attire holding the other end of the taut rope, with Iranian missiles and drones lined behind him",
+        "trigger_ar": "الإيرانية",
+        "enter": "right",
+        "z": 3,
+        "path": "drafts/2026-11-29/5a0f331d2847-cartoon-2.png",
+        "canvas": true
+      }
+    ],
+    "path": "drafts/2026-11-29/5a0f331d2847-cartoon.png"
+  },
+  "reel_bg": {
+    "url": "https://media.gemini.media/img/large/2026/11/28/2026_11_28_18_35_34_75.webp",
+    "kind": "news_photo",
+    "publisher": "Masrawy",
+    "shows": "مضيق هرمز عند الغروب، ناقلات نفط وسفن عسكرية في المياه، وعلم إيران يرفرف على تلة صخرية مطلة على المضيق",
+    "text_checked": true,
+    "judged": true,
+    "rejected": [
+      {
+        "url": "https://cdn.algomhor.com/UploadCache/libfiles/70/3/1200x675o/35.webp",
+        "shows": "سفن وقوارب متناثرة في مياه زرقاء مفتوحة قرب سواحل جبلية صحراوية، على الأرجح مضيق هرمز أو بحر عمان",
+        "reason": "عليها نص مركَّب والجزء الخالي منه صغير (1200×506 بكسل)"
+      }
+    ]
+  },
+  "hook_candidates": [
+    {
+      "video_id": "4qU9V5pvFQs",
+      "title": "\"المسار غير المصرح به مفخخ بألغام شديدة التدمير\".. بحرية الحرس الثوري تعلن انفجار ناقلات في هرمز",
+      "channel": "العربي - أخبار ",
+      "views": 5646,
+      "duration": 51,
+      "published": "2026-11-28T01:40:19Z",
+      "views_per_hour": 181.6,
+      "gemini": {
+        "start": 21,
+        "end": 26,
+        "impact": 3,
+        "desc": "نيران وانفجار يشتعلان في عرض البحر ليلاً على متن ناقلة نفط قبالة مضيق هرمز"
+      }
+    },
+    {
+      "video_id": "OQrLm_yjZm0",
+      "title": "الحرس الثوري يعلن احتراق سفينة وإبعاد طائرة أمريكية في هرمز",
+      "channel": "AlJazeera Arabic  قناة الجزيرة",
+      "views": 11993,
+      "duration": 179,
+      "published": "2026-11-27T14:50:37Z",
+      "views_per_hour": 286.1
+    },
+    {
+      "video_id": "CuHsjFfqqs0",
+      "title": "عاجل | بحرية الحرس الثوري الإيراني: انفجار ناقلة نفط جراء اصطدامها بلغم بحري في مضيق هرمز",
+      "channel": "العربي - أخبار ",
+      "views": 2431,
+      "duration": 25,
+      "published": "2026-11-27T11:34:43Z",
+      "views_per_hour": 53.8
+    },
+    {
+      "video_id": "7czlhq4yua4",
+      "title": "بحرية الحرس الثوري الإيراني تعلن انفجار ناقلة نفط جراء اصطدامها بلغم بحري في مضيق هرمز",
+      "channel": "العربي - أخبار ",
+      "views": 1677,
+      "duration": 71,
+      "published": "2026-11-27T11:53:29Z",
+      "views_per_hour": 37.4
+    }
+  ],
+  "hook_search": {
+    "attempts": [
+      {
+        "broad": false,
+        "window": [
+          "2026-11-27T00:00:00Z",
+          "2026-12-01T00:00:00Z"
+        ],
+        "queries": [
+          {
+            "query": "ناقلات نفط تعبر مضيق هرمز",
+            "raw": 30,
+            "channel_ok": 6
+          },
+          {
+            "query": "Tankers crossing Strait of Hormuz at dawn",
+            "raw": 8,
+            "channel_ok": 0
+          },
+          {
+            "query": "سفن حربية أمريكية في بحر عمان",
+            "raw": 4,
+            "channel_ok": 0
+          }
+        ],
+        "duration_ok": 6,
+        "judged_ok": 6,
+        "rejected_channels": [
+          "Intereconomía News",
+          "BBN CHANNEL",
+          "شبكة أورنا الإخبارية",
+          "THE WORLD NEWS",
+          "ANIL DIGITAL STUDY",
+          "Radio Free Europe/Radio Liberty",
+          "W360News",
+          "حمد الكلباني 🌊🚢"
+        ]
+      }
+    ],
+    "gemini_vet": {
+      "checked": 4,
+      "ok": 1,
+      "rejected": [
+        {
+          "video_id": "OQrLm_yjZm0",
+          "reason": "الفيديو يقتصر على الاستوديو ومداخلة المراسل، واللقطات الميدانية تظهر فقط ضمن نوافذ مصغرة مجزأة بجانب المراسل وليست ملء الإطار."
+        },
+        {
+          "video_id": "CuHsjFfqqs0",
+          "reason": "الفيديو بالكامل عبارة عن مذيعة داخل الأستوديو تقرأ خبراً عاجلاً ولا يتضمن أي لقطات ميدانية."
+        },
+        {
+          "video_id": "7czlhq4yua4",
+          "reason": "الفيديو عبارة عن حديث مراسل على كامل الشاشة، ثم شاشة منقسمة يظهر فيها المراسل في النصف العلوي بينما تظهر مشاهد السفينة في النصف السفلي فقط دون لقطة ميدانية تملأ"
+        }
+      ],
+      "errors": 0,
+      "cost": 0.0128
+    },
+    "picked": [
+      "4qU9V5pvFQs",
+      "OQrLm_yjZm0",
+      "CuHsjFfqqs0",
+      "7czlhq4yua4"
+    ]
+  },
+  "broll_plan": [
+    {
+      "scene": 1,
+      "sentence": 0,
+      "text": "منذ شهرين تغلق إيران مضيق هرمز أمام شحنات النفط والغاز المسال، وردّت الولايات المتحدة بحصار مضاد في بحر عمان واعتراض السفن المتجهة إلى إيران.",
+      "visual": ""
+    },
+    {
+      "scene": 2,
+      "sentence": 0,
+      "text": "ومن طهران، ربط وزير الخارجية الإيراني عباس عراقجي فتح المضيق بتنفيذ مطالب بلاده خلال المفاوضات.",
+      "visual": ""
+    },
+    {
+      "scene": 4,
+      "sentence": 0,
+      "text": "وبين الحصارين، يبقى السؤال عن الخطوة الإيرانية المقبلة.",
+      "visual": ""
+    },
+    {
+      "scene": 5,
+      "sentence": 0,
+      "text": "كيف سترد إيران على الحصار والضربات الأمريكية؟",
+      "visual": ""
+    },
+    {
+      "scene": 8,
+      "sentence": 0,
+      "text": "من بدأ الحصار والهجمات، إيران أم الولايات المتحدة؟",
+      "visual": ""
+    }
+  ],
+  "cost_script": {
+    "claude": {
+      "claude-haiku-5-5": 0.00363,
+      "claude-sonnet-5": 0.3068,
+      "claude-opus-5": 0.12126,
+      "claude-opus-5-5": 0.00695
+    },
+    "gemini": 0.23
+  },
+  "review_issue": 2065,
+  "stage2_issue": 2065
+}
