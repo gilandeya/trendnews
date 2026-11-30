@@ -1856,7 +1856,941 @@
     }
    ],
    "qa_requested_at": "2026-11-30T08:18:03.099777+00:00",
-   "selected_from": 2068
+   "selected_from": 2068,
+   "topic_issue": 2073,
+   "qa": {
+    "attempts": 1,
+    "at": "2026-11-30T08:21:07.860201+00:00",
+    "videos": [
+     {
+      "video_id": "Nc2Q7OWdijQ",
+      "channel": "سكاي نيوز عربية",
+      "bloc": "arabic",
+      "minutes": 23.1,
+      "bites": 8,
+      "rejected": 0
+     },
+     {
+      "video_id": "He-pxpNR4po",
+      "channel": "الميادين",
+      "bloc": "arabic",
+      "minutes": 17.5,
+      "bites": 9,
+      "rejected": 0
+     },
+     {
+      "video_id": "kNbj_hYAbJE",
+      "channel": "العربية",
+      "bloc": "arabic",
+      "minutes": 13.3,
+      "bites": 5,
+      "rejected": 0
+     },
+     {
+      "video_id": "4tqGyojc77o",
+      "channel": "الجزيرة",
+      "bloc": "arabic",
+      "minutes": 4.9,
+      "bites": 10,
+      "rejected": 0
+     },
+     {
+      "video_id": "L1nUgqGKzjU",
+      "channel": "سكاي نيوز عربية",
+      "bloc": "arabic",
+      "minutes": 10.5,
+      "bites": 2,
+      "rejected": 1,
+      "rejected_why": {
+       "المدة N ث خارج [N، N]": 1
+      }
+     },
+     {
+      "video_id": "iAZtb9Ksc_8",
+      "channel": "الميادين",
+      "bloc": "arabic",
+      "minutes": 16.9,
+      "bites": 4,
+      "rejected": 0
+     },
+     {
+      "video_id": "aQu7caRHINo",
+      "channel": "العربية",
+      "bloc": "arabic",
+      "minutes": 10.3,
+      "bites": 10,
+      "rejected": 0
+     }
+    ],
+    "video_scores": {
+     "k_Ma06ZYrnU": 0,
+     "c1MbHTs2ca4": 0,
+     "4tqGyojc77o": 2,
+     "5HUQ6KCTi0U": 0,
+     "MQnOnBrlqmc": 1,
+     "COUFw5QEJAs": 1,
+     "GYdH-grfmGw": 1,
+     "9sWTWvk0gYk": 1,
+     "ts1F8OyVvRM": 1,
+     "kNbj_hYAbJE": 2,
+     "aQu7caRHINo": 2,
+     "RleQmsCnd9M": 0,
+     "He-pxpNR4po": 2,
+     "-JJqEMOg6f8": 0,
+     "iAZtb9Ksc_8": 2,
+     "Nc2Q7OWdijQ": 3,
+     "dwZdtKhtDh0": 0,
+     "RweHWElUjX0": 3,
+     "L1nUgqGKzjU": 3
+    },
+    "gemini_cost": 0.6754,
+    "gemini_rejected": 1,
+    "channels": 4,
+    "answer_channels": 4,
+    "originals": [
+     {
+      "bite_id": "He-pxpNR4po:g146",
+      "source_channel": "",
+      "found": false,
+      "queries": [
+       "محمد مخبر مستشار خامنئي العراق الحدود",
+       "محمد مخبر سرنوشت مشترک همسایگان سیاست خارجی ایران",
+       "محمد مخبر"
+      ],
+      "candidate": "LP1FZvfjDh0",
+      "candidates": [
+       "k9IIGUa7jK0",
+       "qwzs7DgNDgo",
+       "LP1FZvfjDh0"
+      ],
+      "reason": "لم يُعثر على الكلام"
+     },
+     {
+      "bite_id": "He-pxpNR4po:g428",
+      "source_channel": "",
+      "found": false,
+      "queries": [
+       "محسن رضائی امنیت مرزی عراق قاچاق نفت",
+       "Mohsen Rezaei Iraq border security oil smuggling speech",
+       "محسن رضائي"
+      ],
+      "candidate": "LX-OSfc4788",
+      "candidates": [
+       "V7SQSns8OYU",
+       "NUmuuCq63bI",
+       "LX-OSfc4788"
+      ],
+      "reason": "Gemini HTTP 503"
+     },
+     {
+      "bite_id": "He-pxpNR4po:g454",
+      "source_channel": "",
+      "found": false,
+      "queries": [
+       "قاسم العبودي مستشار الأمن القومي الحدود الإيرانية",
+       "قاسم العبودي خطاب مستشار الأمن القومي",
+       "قاسم العبودي"
+      ],
+      "candidate": "tW6F0Mv3HBY",
+      "candidates": [
+       "C_rI27ArEfE",
+       "XTDV_ry7rf4",
+       "tW6F0Mv3HBY"
+      ],
+      "reason": "لم يُعثر على الكلام"
+     },
+     {
+      "bite_id": "kNbj_hYAbJE:g78",
+      "source_channel": "",
+      "found": false,
+      "queries": [
+       "حيدر العبودي مؤتمر صحفي الإجراءات داخل حدود العراق",
+       "حيدر العبودي"
+      ],
+      "candidate": "_ouCghL09zU",
+      "candidates": [
+       "TSqjoXNE9ws",
+       "ETQAuZrwfeo",
+       "_ouCghL09zU"
+      ],
+      "reason": "لم يُعثر على الكلام"
+     }
+    ],
+    "originals_found": 0,
+    "read_dropped": 6,
+    "read_dropped_speakers": [
+     "حيدر العبودي",
+     "قاسم العبودي",
+     "محسن رضائي",
+     "محمد مخبر",
+     "هادي السلامي"
+    ],
+    "source": "gemini",
+    "failures": [],
+    "not_analysts": {
+     "kind": 1
+    },
+    "plan": {
+     "attempts": [
+      {
+       "model": "claude-sonnet-5",
+       "stop_reason": "tool_use",
+       "bites": 38,
+       "rows": 5,
+       "raw_type": "list",
+       "answers": 27,
+       "bad_n": 0,
+       "error": ""
+      }
+     ]
+    },
+    "verify": {
+     "checked": 25,
+     "ok": 12,
+     "no_match": 0,
+     "failed": 13,
+     "no_text": 0,
+     "left": 4,
+     "audio_seconds": 788,
+     "skipped": "",
+     "cut_off": 3,
+     "download_error": "ClipDownloadError: فشلت كل الدرجات: ERROR: ffmpeg exited with code 8",
+     "seconds": 481
+    },
+    "capped": 6,
+    "echo": {
+     "stop_reason": "tool_use",
+     "rows": 5,
+     "questions": 0,
+     "per_question": [
+      {
+       "q": 1,
+       "rejected": {
+        "overlap": 3
+       },
+       "spans": 6,
+       "answers": 5,
+       "shared": 0,
+       "reason": "no_shared"
+      },
+      {
+       "q": 2,
+       "rejected": {
+        "overlap": 1
+       },
+       "spans": 5,
+       "answers": 5,
+       "shared": 0,
+       "reason": "no_shared"
+      },
+      {
+       "q": 3,
+       "rejected": {
+        "overlap": 2
+       },
+       "spans": 5,
+       "answers": 5,
+       "shared": 0,
+       "reason": "no_shared"
+      },
+      {
+       "q": 4,
+       "rejected": {
+        "overlap": 1
+       },
+       "spans": 3,
+       "answers": 2,
+       "reason": "one_per_side"
+      },
+      {
+       "q": 5,
+       "rejected": {},
+       "spans": 5,
+       "answers": 3,
+       "shared": 0,
+       "reason": "no_shared"
+      }
+     ]
+    },
+    "selected_seconds": 106.1,
+    "status": "ready",
+    "titles": [
+     "لماذا يغلق العراق منافذه الحدودية مع إيران الآن؟",
+     "هل تضع واشنطن العراق أداة في حصارها لطهران؟",
+     "من يملك القرار في ملف تهريب النفط العراقي؟"
+    ],
+    "questions": [
+     {
+      "text": "لماذا تشدد الحكومة العراقية إجراءاتها على الحدود مع إيران الآن؟",
+      "answers": [
+       {
+        "n": 8,
+        "fit": "direct",
+        "view": "تحصين عسكري ميداني لضبط الحدود",
+        "side": "العراق",
+        "view_count": 1,
+        "selected": false,
+        "bite_id": "4tqGyojc77o:g87"
+       },
+       {
+        "n": 9,
+        "fit": "direct",
+        "view": "خطوة لمكافحة الفساد وحصر السلاح",
+        "side": "العراق",
+        "view_count": 1,
+        "selected": true,
+        "bite_id": "4tqGyojc77o:g301"
+       },
+       {
+        "n": 3,
+        "fit": "direct",
+        "view": "استعادة هيمنة الدولة على النفط",
+        "side": "العراق",
+        "view_count": 1,
+        "selected": false,
+        "bite_id": "Nc2Q7OWdijQ:g638"
+       },
+       {
+        "n": 20,
+        "fit": "direct",
+        "view": "إجراء سيادي صائب لا اعتراض عليه",
+        "side": "العراق",
+        "view_count": 1,
+        "selected": false,
+        "bite_id": "aQu7caRHINo:g438"
+       },
+       {
+        "n": 17,
+        "fit": "weak",
+        "view": "لا مبرر أمني لهذا التشديد",
+        "side": "إيران",
+        "view_count": 1,
+        "selected": true,
+        "bite_id": "iAZtb9Ksc_8:g1672"
+       }
+      ]
+     },
+     {
+      "text": "هل العراق أداة أمريكية لتشديد الحصار على إيران؟",
+      "answers": [
+       {
+        "n": 7,
+        "fit": "direct",
+        "view": "العراق ليس أداة لأي دولة",
+        "side": "العراق",
+        "view_count": 1,
+        "selected": true,
+        "bite_id": "kNbj_hYAbJE:g610"
+       },
+       {
+        "n": 21,
+        "fit": "direct",
+        "view": "القرار العراقي مستقل لا يرتهن لأحد",
+        "side": "العراق",
+        "view_count": 1,
+        "selected": false,
+        "bite_id": "aQu7caRHINo:g568"
+       },
+       {
+        "n": 11,
+        "fit": "direct",
+        "view": "الإجراءات لحماية الأمن لا تنفيذ مخطط خارجي",
+        "side": "العراق",
+        "view_count": 1,
+        "selected": false,
+        "bite_id": "4tqGyojc77o:g440"
+       },
+       {
+        "n": 2,
+        "fit": "direct",
+        "view": "واشنطن تسعى لفصل العراق عن النفوذ الإيراني",
+        "view_count": 1,
+        "selected": true,
+        "bite_id": "Nc2Q7OWdijQ:g529"
+       },
+       {
+        "n": 15,
+        "fit": "direct",
+        "view": "أمريكا تضغط على جيران إيران لحصارها",
+        "side": "إيران",
+        "view_count": 1,
+        "selected": false,
+        "bite_id": "iAZtb9Ksc_8:g1520"
+       }
+      ]
+     },
+     {
+      "text": "ما مخاوف إيران من إغلاق العراق منافذه الحدودية؟",
+      "answers": [
+       {
+        "n": 13,
+        "fit": "direct",
+        "view": "إغلاق المنافذ يفاقم أثر العقوبات عليها",
+        "side": "إيران",
+        "view_count": 1,
+        "selected": false,
+        "bite_id": "4tqGyojc77o:g566"
+       },
+       {
+        "n": 19,
+        "fit": "direct",
+        "view": "تضرر مصالحها التجارية مع العراق",
+        "side": "إيران",
+        "view_count": 1,
+        "selected": false,
+        "bite_id": "aQu7caRHINo:g217"
+       },
+       {
+        "n": 12,
+        "fit": "direct",
+        "view": "قلق من نشاط المعارضة الكردية الإيرانية",
+        "side": "إيران",
+        "view_count": 1,
+        "selected": false,
+        "bite_id": "4tqGyojc77o:g464"
+       },
+       {
+        "n": 5,
+        "fit": "direct",
+        "view": "خشية تحول العراق أداة لإغلاق حدودها",
+        "side": "إيران",
+        "view_count": 1,
+        "selected": false,
+        "bite_id": "He-pxpNR4po:g374"
+       },
+       {
+        "n": 16,
+        "fit": "weak",
+        "view": "ضبط الحدود تحول لإغلاق المعابر الشرعية",
+        "side": "إيران",
+        "view_count": 1,
+        "selected": false,
+        "bite_id": "iAZtb9Ksc_8:g1547"
+       }
+      ]
+     },
+     {
+      "text": "ما مسارات تهريب النفط العراقي وأطرافه؟",
+      "answers": [
+       {
+        "n": 14,
+        "fit": "direct",
+        "view": "التهريب يمتد عبر إيران إلى أفغانستان",
+        "view_count": 1,
+        "selected": false,
+        "bite_id": "L1nUgqGKzjU:g448"
+       },
+       {
+        "n": 1,
+        "fit": "direct",
+        "view": "إيران تستغل التهريب لدعم الحرس الثوري",
+        "view_count": 1,
+        "selected": false,
+        "bite_id": "Nc2Q7OWdijQ:g436"
+       },
+       {
+        "n": 18,
+        "fit": "weak",
+        "view": "جدل بين بغداد وأربيل حول الأحقية",
+        "view_count": 1,
+        "selected": false,
+        "bite_id": "aQu7caRHINo:g145"
+       }
+      ]
+     },
+     {
+      "text": "هل تعاون بغداد وطهران الأمني يبدد مخاوف إيران من ضبط الحدود؟",
+      "answers": [
+       {
+        "n": 10,
+        "fit": "direct",
+        "view": "الزيارة لطمأنة إيران وتنسيق ضبط الحدود",
+        "side": "العراق",
+        "view_count": 1,
+        "selected": false,
+        "bite_id": "4tqGyojc77o:g384"
+       },
+       {
+        "n": 6,
+        "fit": "direct",
+        "view": "زيارة لطمأنة إيران لا للتضييق عليها",
+        "side": "العراق",
+        "view_count": 1,
+        "selected": false,
+        "bite_id": "kNbj_hYAbJE:g138"
+       },
+       {
+        "n": 4,
+        "fit": "direct",
+        "view": "انتشار الجيش ضمن اتفاق أمني مشترك",
+        "side": "إيران",
+        "view_count": 1,
+        "selected": false,
+        "bite_id": "He-pxpNR4po:g281"
+       }
+      ]
+     }
+    ],
+    "context": [
+     {
+      "n": 22,
+      "selected": true,
+      "bite_id": "aQu7caRHINo:g103"
+     }
+    ],
+    "bites": [
+     {
+      "bite_id": "Nc2Q7OWdijQ:g436",
+      "video_id": "Nc2Q7OWdijQ",
+      "channel": "سكاي نيوز عربية",
+      "bloc": "arabic",
+      "orientation": "إماراتي",
+      "speaker": "مهند العزاوي",
+      "speaker_original": "مهند العزاوي",
+      "speaker_role": "محلل الشؤون السياسية والعسكرية في سكاي نيوز عربية",
+      "is_host": false,
+      "type": "opinion",
+      "start": 436.48,
+      "end": 463.12,
+      "summary_ar": "العزاوي يوضح أن إيران جعلت من العراق منصة لأعمال الحرس الثوري وتغلت فيه عسكريًا واقتصاديًا.",
+      "setting": "studio",
+      "source_channel": "",
+      "voice": "analyst",
+      "original_of": null,
+      "heard": true
+     },
+     {
+      "bite_id": "Nc2Q7OWdijQ:g529",
+      "video_id": "Nc2Q7OWdijQ",
+      "channel": "سكاي نيوز عربية",
+      "bloc": "arabic",
+      "orientation": "إماراتي",
+      "speaker": "مهند العزاوي",
+      "speaker_original": "مهند العزاوي",
+      "speaker_role": "محلل الشؤون السياسية والعسكرية في سكاي نيوز عربية",
+      "is_host": false,
+      "type": "forecast",
+      "start": 530.76,
+      "end": 557.02,
+      "summary_ar": "العزاوي يرى أن واشنطن عازمة على فصل العراق عن النفوذ الإيراني رغم حساسية وصعوبة المهمة.",
+      "setting": "studio",
+      "source_channel": "",
+      "voice": "analyst",
+      "original_of": null,
+      "heard": true
+     },
+     {
+      "bite_id": "Nc2Q7OWdijQ:g638",
+      "video_id": "Nc2Q7OWdijQ",
+      "channel": "سكاي نيوز عربية",
+      "bloc": "arabic",
+      "orientation": "إماراتي",
+      "speaker": "مهند العزاوي",
+      "speaker_original": "مهند العزاوي",
+      "speaker_role": "محلل الشؤون السياسية والعسكرية في سكاي نيوز عربية",
+      "is_host": false,
+      "type": "fact",
+      "start": 638.0,
+      "end": 669.0,
+      "summary_ar": "العزاوي يؤكد أن النفط هو المورد الرئيسي للعراق وأن الفساد والتهريب أضرا بسيادة الدولة لسنوات.",
+      "setting": "studio",
+      "source_channel": "",
+      "voice": "analyst",
+      "original_of": null,
+      "heard": null
+     },
+     {
+      "bite_id": "He-pxpNR4po:g281",
+      "video_id": "He-pxpNR4po",
+      "channel": "الميادين",
+      "bloc": "arabic",
+      "orientation": "مقربة من النظام الإيراني",
+      "speaker": "حسين رويوران",
+      "speaker_original": "",
+      "speaker_role": "كاتب ومحلل في الشؤون السياسية",
+      "is_host": false,
+      "type": "opinion",
+      "start": 281.0,
+      "end": 312.0,
+      "summary_ar": "يوضح رويوران أن انتشار الجيش العراقي على الحدود يهدف لتثبيت السيادة ومنع تسلل المعارضة الكردية إلى إيران.",
+      "setting": "studio",
+      "source_channel": "",
+      "voice": "analyst",
+      "original_of": null,
+      "heard": null
+     },
+     {
+      "bite_id": "He-pxpNR4po:g374",
+      "video_id": "He-pxpNR4po",
+      "channel": "الميادين",
+      "bloc": "arabic",
+      "orientation": "مقربة من النظام الإيراني",
+      "speaker": "حسين رويوران",
+      "speaker_original": "",
+      "speaker_role": "كاتب ومحلل في الشؤون السياسية",
+      "is_host": false,
+      "type": "opinion",
+      "start": 374.0,
+      "end": 408.0,
+      "summary_ar": "يشدد رويوران على تأييد طهران لسيادة العراق مع تحذيرها من تحوله لأداة أمريكية لإغلاق الحدود.",
+      "setting": "studio",
+      "source_channel": "",
+      "voice": "analyst",
+      "original_of": null,
+      "heard": null
+     },
+     {
+      "bite_id": "kNbj_hYAbJE:g138",
+      "video_id": "kNbj_hYAbJE",
+      "channel": "العربية",
+      "bloc": "arabic",
+      "orientation": "سعودي",
+      "speaker": "نبيل العزاوي",
+      "speaker_original": "نبيل العزاوي",
+      "speaker_role": "باحث سياسي عراقي",
+      "is_host": false,
+      "type": "opinion",
+      "start": 138.28,
+      "end": 173.04,
+      "summary_ar": "سياسة العراق الحدودية متوازنة وليست استفزازية ولا ترتهن للولايات المتحدة لتضييق الخناق على طهران.",
+      "setting": "studio",
+      "source_channel": "",
+      "voice": "analyst",
+      "original_of": null,
+      "heard": true
+     },
+     {
+      "bite_id": "kNbj_hYAbJE:g610",
+      "video_id": "kNbj_hYAbJE",
+      "channel": "العربية",
+      "bloc": "arabic",
+      "orientation": "سعودي",
+      "speaker": "نبيل العزاوي",
+      "speaker_original": "نبيل العزاوي",
+      "speaker_role": "باحث سياسي عراقي",
+      "is_host": false,
+      "type": "opinion",
+      "start": 611.72,
+      "end": 639.78,
+      "summary_ar": "العراق لن يكون أداة لأي دولة ولا محورًا ضد طهران استنادًا للدستور وموقف الحكومة.",
+      "setting": "studio",
+      "source_channel": "",
+      "voice": "analyst",
+      "original_of": null,
+      "heard": true
+     },
+     {
+      "bite_id": "4tqGyojc77o:g87",
+      "video_id": "4tqGyojc77o",
+      "channel": "الجزيرة",
+      "bloc": "arabic",
+      "orientation": "قطري",
+      "speaker": "سامر الكبيسي",
+      "speaker_original": "سامر الكبيسي",
+      "speaker_role": "مراسل الجزيرة في بغداد",
+      "is_host": false,
+      "type": "fact",
+      "start": 87.42,
+      "end": 111.64,
+      "summary_ar": "الجيش العراقي يبني ساترًا ترابيًا بطول 50 كيلومترًا في البصرة وميسان لتحصين الحدود ومكافحة تهريب النفط والمنافذ غير الرسمية.",
+      "setting": "studio",
+      "source_channel": "",
+      "voice": "analyst",
+      "original_of": null,
+      "heard": true
+     },
+     {
+      "bite_id": "4tqGyojc77o:g301",
+      "video_id": "4tqGyojc77o",
+      "channel": "الجزيرة",
+      "bloc": "arabic",
+      "orientation": "قطري",
+      "speaker": "طارق الزبيدي",
+      "speaker_original": "طارق الزبيدي",
+      "speaker_role": "أستاذ العلوم السياسية في جامعة بغداد",
+      "is_host": false,
+      "type": "opinion",
+      "start": 301.04,
+      "end": 324.76,
+      "summary_ar": "إجراءات الحكومة العراقية لمكافحة تهريب النفط تمثل خطوة أساسية لمكافحة الفساد ولكنها تتطلب تنسيقًا مع إقليم كردستان العراق.",
+      "setting": "studio",
+      "source_channel": "",
+      "voice": "analyst",
+      "original_of": null,
+      "heard": true
+     },
+     {
+      "bite_id": "4tqGyojc77o:g384",
+      "video_id": "4tqGyojc77o",
+      "channel": "الجزيرة",
+      "bloc": "arabic",
+      "orientation": "قطري",
+      "speaker": "ضياء الوكيل",
+      "speaker_original": "ضياء الوكيل",
+      "speaker_role": "خبير في شؤون الأمن والدفاع",
+      "is_host": false,
+      "type": "opinion",
+      "start": 383.52,
+      "end": 419.32,
+      "summary_ar": "زيارة الوفد العراقي لطهران تأتي ضمن التنسيق لضبط الحدود وطمأنة الجانب الإيراني بشأن حماية ثروات العراق.",
+      "setting": "studio",
+      "source_channel": "",
+      "voice": "analyst",
+      "original_of": null,
+      "heard": true
+     },
+     {
+      "bite_id": "4tqGyojc77o:g440",
+      "video_id": "4tqGyojc77o",
+      "channel": "الجزيرة",
+      "bloc": "arabic",
+      "orientation": "قطري",
+      "speaker": "ضياء الوكيل",
+      "speaker_original": "ضياء الوكيل",
+      "speaker_role": "خبير في شؤون الأمن والدفاع",
+      "is_host": false,
+      "type": "opinion",
+      "start": 440.12,
+      "end": 458.76,
+      "summary_ar": "الزيارة العراقية لطهران توضح أن إجراءات ضبط الحدود هي لحماية الأمن وليست استجابة لمخططات أمريكية أو خارجية.",
+      "setting": "studio",
+      "source_channel": "",
+      "voice": "analyst",
+      "original_of": null,
+      "heard": true
+     },
+     {
+      "bite_id": "4tqGyojc77o:g464",
+      "video_id": "4tqGyojc77o",
+      "channel": "الجزيرة",
+      "bloc": "arabic",
+      "orientation": "قطري",
+      "speaker": "ضياء الوكيل",
+      "speaker_original": "ضياء الوكيل",
+      "speaker_role": "خبير في شؤون الأمن والدفاع",
+      "is_host": false,
+      "type": "opinion",
+      "start": 464.44,
+      "end": 501.22,
+      "summary_ar": "إيران لا تزال قلقة من تحركات المعارضة الكردية الإيرانية في إقليم كردستان العراق رغم الاتفاق الأمني وانتشار القوات العراقية.",
+      "setting": "studio",
+      "source_channel": "",
+      "voice": "analyst",
+      "original_of": null,
+      "heard": true
+     },
+     {
+      "bite_id": "4tqGyojc77o:g566",
+      "video_id": "4tqGyojc77o",
+      "channel": "الجزيرة",
+      "bloc": "arabic",
+      "orientation": "قطري",
+      "speaker": "طارق الزبيدي",
+      "speaker_original": "طارق الزبيدي",
+      "speaker_role": "أستاذ العلوم السياسية في جامعة بغداد",
+      "is_host": false,
+      "type": "opinion",
+      "start": 566.7,
+      "end": 590.76,
+      "summary_ar": "إيران تتخوف من أن يؤدي إغلاق المعابر الحدودية والمطارات العراقية إلى تشديد أثر العقوبات عليها لكون العراق متنفسها الاقتصادي.",
+      "setting": "studio",
+      "source_channel": "",
+      "voice": "analyst",
+      "original_of": null,
+      "heard": true
+     },
+     {
+      "bite_id": "L1nUgqGKzjU:g448",
+      "video_id": "L1nUgqGKzjU",
+      "channel": "سكاي نيوز عربية",
+      "bloc": "arabic",
+      "orientation": "إماراتي",
+      "speaker": "بسام القزويني",
+      "speaker_original": "بسام القزويني",
+      "speaker_role": "كاتب وباحث سياسي عراقي",
+      "is_host": false,
+      "type": "fact",
+      "start": 448.2,
+      "end": 480.48,
+      "summary_ar": "القزويني يشير إلى أن تهريب النفط يمتد عبر إيران إلى أفغانستان وقد يورط مسؤولين كبارًا قادمًا.",
+      "setting": "studio",
+      "source_channel": "",
+      "voice": "analyst",
+      "original_of": null,
+      "heard": true
+     },
+     {
+      "bite_id": "iAZtb9Ksc_8:g1520",
+      "video_id": "iAZtb9Ksc_8",
+      "channel": "الميادين",
+      "bloc": "arabic",
+      "orientation": "مقربة من النظام الإيراني",
+      "speaker": "مسعود أسد اللهي",
+      "speaker_original": "مسعود أسد اللهي",
+      "speaker_role": "خبير في الشؤون العسكرية والسياسية",
+      "is_host": false,
+      "type": "opinion",
+      "start": 1520.0,
+      "end": 1547.0,
+      "summary_ar": "يوضح أن الولايات المتحدة تضغط على دول الجوار لفرض حصار بري وبحري على إيران.",
+      "setting": "studio",
+      "source_channel": "",
+      "voice": "analyst",
+      "original_of": null,
+      "heard": null
+     },
+     {
+      "bite_id": "iAZtb9Ksc_8:g1547",
+      "video_id": "iAZtb9Ksc_8",
+      "channel": "الميادين",
+      "bloc": "arabic",
+      "orientation": "مقربة من النظام الإيراني",
+      "speaker": "مسعود أسد اللهي",
+      "speaker_original": "مسعود أسد اللهي",
+      "speaker_role": "خبير في الشؤون العسكرية والسياسية",
+      "is_host": false,
+      "type": "opinion",
+      "start": 1547.0,
+      "end": 1576.0,
+      "summary_ar": "ينتقد تحول دعاوى ضبط الحدود من الجانب العراقي إلى إغلاق للمعابر الشرعية مع إيران.",
+      "setting": "studio",
+      "source_channel": "",
+      "voice": "analyst",
+      "original_of": null,
+      "heard": null
+     },
+     {
+      "bite_id": "iAZtb9Ksc_8:g1672",
+      "video_id": "iAZtb9Ksc_8",
+      "channel": "الميادين",
+      "bloc": "arabic",
+      "orientation": "مقربة من النظام الإيراني",
+      "speaker": "مسعود أسد اللهي",
+      "speaker_original": "مسعود أسد اللهي",
+      "speaker_role": "خبير في الشؤون العسكرية والسياسية",
+      "is_host": false,
+      "type": "opinion",
+      "start": 1672.0,
+      "end": 1700.0,
+      "summary_ar": "يرى عدم وجود مبرر للإجراءات الأمنية المشددة على الحدود الإيرانية في وسط العراق وجنوبه.",
+      "setting": "studio",
+      "source_channel": "",
+      "voice": "analyst",
+      "original_of": null,
+      "heard": null
+     },
+     {
+      "bite_id": "aQu7caRHINo:g145",
+      "video_id": "aQu7caRHINo",
+      "channel": "العربية",
+      "bloc": "arabic",
+      "orientation": "سعودي",
+      "speaker": "عدنان السراج",
+      "speaker_original": "",
+      "speaker_role": "رئيس المركز العراقي للتنمية الإعلامية",
+      "is_host": false,
+      "type": "opinion",
+      "start": 145.0,
+      "end": 174.0,
+      "summary_ar": "رئيس المركز العراقي للتنمية الإعلامية يوضح ردود الفعل وتداعيات الإجراءات الحكومية لمكافحة تهريب النفط.",
+      "setting": "studio",
+      "source_channel": "",
+      "voice": "analyst",
+      "original_of": null,
+      "heard": null
+     },
+     {
+      "bite_id": "aQu7caRHINo:g217",
+      "video_id": "aQu7caRHINo",
+      "channel": "العربية",
+      "bloc": "arabic",
+      "orientation": "سعودي",
+      "speaker": "عدنان السراج",
+      "speaker_original": "",
+      "speaker_role": "رئيس المركز العراقي للتنمية الإعلامية",
+      "is_host": false,
+      "type": "opinion",
+      "start": 217.0,
+      "end": 242.0,
+      "summary_ar": "رئيس المركز العراقي للتنمية الإعلامية يوضح أن القلق الإيراني مرتبط بالحسابات التجارية للحدود.",
+      "setting": "studio",
+      "source_channel": "",
+      "voice": "analyst",
+      "original_of": null,
+      "heard": null
+     },
+     {
+      "bite_id": "aQu7caRHINo:g438",
+      "video_id": "aQu7caRHINo",
+      "channel": "العربية",
+      "bloc": "arabic",
+      "orientation": "سعودي",
+      "speaker": "عدنان السراج",
+      "speaker_original": "",
+      "speaker_role": "رئيس المركز العراقي للتنمية الإعلامية",
+      "is_host": false,
+      "type": "opinion",
+      "start": 438.0,
+      "end": 466.0,
+      "summary_ar": "رئيس المركز العراقي للتنمية الإعلامية يعتبر إغلاق المعابر غير الرسمية في كردستان إجراءً سيادياً صائباً.",
+      "setting": "studio",
+      "source_channel": "",
+      "voice": "analyst",
+      "original_of": null,
+      "heard": null
+     },
+     {
+      "bite_id": "aQu7caRHINo:g568",
+      "video_id": "aQu7caRHINo",
+      "channel": "العربية",
+      "bloc": "arabic",
+      "orientation": "سعودي",
+      "speaker": "عدنان السراج",
+      "speaker_original": "",
+      "speaker_role": "رئيس المركز العراقي للتنمية الإعلامية",
+      "is_host": false,
+      "type": "opinion",
+      "start": 568.0,
+      "end": 590.0,
+      "summary_ar": "عدنان السراج يشدد على استقلالية القرار العراقي ورفض الارتهان لأي طرف خارجي.",
+      "setting": "studio",
+      "source_channel": "",
+      "voice": "analyst",
+      "original_of": null,
+      "heard": null
+     },
+     {
+      "bite_id": "aQu7caRHINo:g103",
+      "video_id": "aQu7caRHINo",
+      "channel": "العربية",
+      "bloc": "arabic",
+      "orientation": "سعودي",
+      "speaker": "حيدر العبودي",
+      "speaker_original": "",
+      "speaker_role": "المتحدث باسم الحكومة العراقية",
+      "is_host": false,
+      "type": "fact",
+      "start": 103.0,
+      "end": 112.0,
+      "summary_ar": "المتحدث باسم الحكومة العراقية يؤكد أن ضبط الحدود شأن داخلي بحت.",
+      "setting": "studio",
+      "source_channel": "",
+      "voice": "actor",
+      "original_of": null,
+      "heard": null
+     }
+    ],
+    "error": "",
+    "extracted": 38,
+    "cost": {
+     "claude": {
+      "claude-haiku-5-5": 0.00153,
+      "claude-sonnet-5": 0.10219
+     },
+     "gemini": 0.6754,
+     "proxy_bytes": 22928979
+    }
+   }
   },
   {
    "id": "b1e1e1fa66e5",
