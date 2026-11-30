@@ -1,0 +1,699 @@
+{
+  "id": "dba53e5c1da3",
+  "created_at": "2026-11-30T05:36:32.543670+00:00",
+  "status": "pending",
+  "origin": "analysis",
+  "format": "reel",
+  "script_status": "ready",
+  "title": "الانتخابات التشريعية المبكرة في إسبانيا",
+  "event": "الانتخابات التشريعية المبكرة في إسبانيا",
+  "tier": 5,
+  "blocs": [
+    "arabic",
+    "english",
+    "french",
+    "russian",
+    "turkish"
+  ],
+  "channels": [
+    "BBC News",
+    "FRANCE 24",
+    "Habertürk",
+    "Дождь",
+    "الجزيرة",
+    "العربية",
+    "الميادين",
+    "سكاي نيوز عربية",
+    "فرانس 24 عربي"
+  ],
+  "agreement": "",
+  "score": 0,
+  "warnings": [
+    "✏️ صيغ السؤال 1 ليتصل بالسياق: كان «ما الأسباب التي دفعت بيدرو سانشيز للدعوة إلى انتخابات مبكرة؟» صار «ما الأسباب التي دفعت سانشيز إلى الدعوة لهذه الانتخابات؟»",
+    "✏️ صيغ السؤال 2 ليتصل بالسياق: كان «ما العوامل التي أضعفت شعبية بيدرو سانشيز قبل الانتخابات؟» صار «ما العوامل التي أضعفت شعبية سانشيز قبل الانتخابات؟»",
+    "✏️ صيغ سؤال الهوك: كان «لماذا دعا رئيس الحكومة الإسبانية بيدرو سانشيز لانتخابات مبكرة؟» صار «لماذا دعا رئيس الحكومة الإسبانية بيدرو سانشيز إلى انتخابات مبكرة؟»"
+  ],
+  "run_date": "2026-11-30",
+  "topic_date": "2026-11-30",
+  "arabic": {
+    "post_title": "لماذا دعا رئيس الحكومة الإسبانية بيدرو سانشيز لانتخابات مبكرة؟",
+    "urgent": false,
+    "category": "تحليل"
+  },
+  "source": {
+    "link": "",
+    "publishers": [
+      "BBC News",
+      "FRANCE 24",
+      "Habertürk",
+      "Дождь",
+      "الجزيرة",
+      "العربية",
+      "الميادين",
+      "سكاي نيوز عربية",
+      "فرانس 24 عربي"
+    ]
+  },
+  "source_videos": [],
+  "meta_topic_id": "f1d549e79f5d",
+  "meta_issue": 2069,
+  "hook_pick": 3,
+  "cost_qa": {
+    "claude": {
+      "claude-haiku-5-5": 0.00141,
+      "claude-sonnet-5": 0.12354
+    },
+    "gemini": 1.1088,
+    "proxy_bytes": 15584197
+  },
+  "clip_audit": {
+    "error": "",
+    "rows": [
+      {
+        "point_id": "38923ee2f88d",
+        "speaker_said_it": "yes",
+        "other_name": "",
+        "faithful": false,
+        "quote_arabic_fixed": "رأى بيدرو سانشيز أنه بالنظر إلى الصدمة التي سببتها أزمة السكن، وبما أن مجلس النواب رفض حزمة الإجراءات كاملة التي أعدتها الحكومة لمواجهتها، فإن الأمر كان محفوفًا بالمخاطر، لكنه لم يكن أمامه على الأرجح خيارات كثيرة، إذ أدرك أن بقاءه في السلطة ستة أشهر إضافية لن يحسّن من إنهاك السلطة وتآكلها على أي حال.",
+        "complete": "yes",
+        "incomplete_reason": "",
+        "channel": "فرانس 24 الفرنسية"
+      },
+      {
+        "point_id": "f2111b791605",
+        "speaker_said_it": "yes",
+        "other_name": "",
+        "faithful": false,
+        "quote_arabic_fixed": "الأمر أن الكم الهائل من المشاكل التي واجهها رئيس الوزراء الإسباني في السنوات الأخيرة مرتبط تحديدًا بأنه في عام 2023، أي بنتيجة الانتخابات الأخيرة، التي حصل فيها على الأغلبية بالفعل، ألبيرتو نونييس، أي زعيم الحزب الشعبي، الذي لا يزال حتى الآن المنافس الرئيسي للسيد سانشيز، ومع ذلك شكّل بيدرو سانشيز حكومته في تلك الفترة بالاعتماد كليًا على عدد هائل من التحالفات.",
+        "complete": "yes",
+        "incomplete_reason": "",
+        "channel": "تلفزيون دوشد"
+      },
+      {
+        "point_id": "1ec771b235c8",
+        "speaker_said_it": "yes",
+        "other_name": "",
+        "faithful": false,
+        "quote_arabic_fixed": "كان لديه ضده عدد من حالات عدم الرضا الاجتماعي، وإنهاك السلطة، عندما يكون المرء ثماني سنوات في الحكم، لكن يصعب أن يخوض حملة يقول فيها إنه غير مسؤول عمّا يحدث. ثم إننا نعلم أن الحملة تأثرت على أي حال بالكارثة الجوية... بالكارثة الفاجعة للقطار في أوتريرا التي أعادت إلى الضوء كارثة أداموز التي وقعت في شهر يناير.",
+        "complete": "no",
+        "incomplete_reason": "",
+        "channel": "فرانس 24 الفرنسية"
+      },
+      {
+        "point_id": "ec9aa4427b28",
+        "speaker_said_it": "yes",
+        "other_name": "",
+        "faithful": false,
+        "quote_arabic_fixed": "وفي النهاية، اعترف سانشيز بنفسه وأقرّ بذلك. وخاصة مسألة سوق الإسكان، كما ذكر قبل قليل عزيزي الأستاذ، وضيق المعيشة، وهناك أيضًا مسألة الفساد، والقضايا المرتبطة باسم زوجته وغيرها... لم نرَ أنه أنتج أجوبة عن هذه الأمور. وكل هذا يُظهر لنا أن الحزب الاشتراكي سيغادر بالهزيمة في صناديق الاقتراع، لأن هناك قناعة شائعة يتشاركها الناس في إسبانيا بأن الناخبين يميلون نحو الطرف الآخر.",
+        "complete": "yes",
+        "incomplete_reason": "",
+        "channel": "هابر ترك"
+      },
+      {
+        "point_id": "4fb935933c06",
+        "speaker_said_it": "yes",
+        "other_name": "",
+        "faithful": true,
+        "quote_arabic_fixed": "",
+        "complete": "yes",
+        "incomplete_reason": "",
+        "channel": "الميادين"
+      }
+    ]
+  },
+  "quote_retranslated": [
+    "38923ee2f88d",
+    "f2111b791605",
+    "ec9aa4427b28"
+  ],
+  "clip_dropped": [
+    {
+      "point_id": "1ec771b235c8",
+      "channel": "فرانس 24 الفرنسية",
+      "reason": "اقتباس مبتور — —"
+    }
+  ],
+  "names_audit": [
+    {
+      "arabic": "بيدرو سانشيز",
+      "latin": "Pedro Sanchez"
+    },
+    {
+      "arabic": "بونوا بيليستراندي",
+      "latin": "Benoît Pellistrandi"
+    },
+    {
+      "arabic": "ديمتري كوجورين",
+      "latin": ""
+    },
+    {
+      "arabic": "نوري سالك",
+      "latin": ""
+    },
+    {
+      "arabic": "سانشيز",
+      "latin": "Sanchez"
+    }
+  ],
+  "headlines": [
+    "لماذا دعا رئيس الحكومة الإسبانية بيدرو سانشيز إلى انتخابات مبكرة؟",
+    "لماذا دعا رئيس الحكومة الإسبانية بيدرو سانشيز لانتخابات مبكرة؟"
+  ],
+  "headline_selected": 0,
+  "script": {
+    "version": 2,
+    "narrator": "female",
+    "title": "لماذا دعا رئيس الحكومة الإسبانية بيدرو سانشيز إلى انتخابات مبكرة؟",
+    "question": "هل تعيد هذه الانتخابات سانشيز إلى الحكم أم تطيح به؟",
+    "event": "",
+    "scenes": [
+      {
+        "kind": "title_card",
+        "text": "لماذا دعا رئيس الحكومة الإسبانية بيدرو سانشيز إلى انتخابات مبكرة؟"
+      },
+      {
+        "kind": "narration",
+        "role": "context",
+        "text": "رفض البرلمان الإسباني حزمة قوانين طرحها رئيس الحكومة بيدرو سانشيز لمعالجة أزمة السكن، فدعا سانشيز إلى انتخابات تشريعية مبكرة."
+      },
+      {
+        "kind": "clip",
+        "role": "context",
+        "point_id": "4fb935933c06",
+        "q": "c0",
+        "stance": "",
+        "angle": "",
+        "repeats": false,
+        "video_url": "https://www.youtube.com/watch?v=O6e1L9r9sF0",
+        "start": 152.9,
+        "end": 182.9,
+        "speaker_name": "بيدرو سانشيز",
+        "speaker_role": "رئيس الحكومة الإسبانية",
+        "speaker_verified": true,
+        "speaker_verified_from": "gemini",
+        "speaker_name_latin": "Pedro Sánchez",
+        "channel_display": "الميادين",
+        "channel_original": "الميادين",
+        "quote_arabic": "سنبعث برسالة واضحة بشأن الاتجاه الذي ستسلكه الحكومة المقبلة، وآمل أن تكون الرسالة التي سنوجهها إلى باقي أوروبا هي ما دافعنا عنه وما أنجزناه خلال السنوات الثماني الماضية، إلى جانب ما طرحناه للسنوات الأربع المقبلة. الأمر الأهم هو الاعتراف بالنتائج؛ فلدينا نظام انتخابي نزيه يوفر الحماية، وستعبر أصوات الناخبين عن إرادة الشعب.",
+        "quote_original": "سنبعث برسالة واضحة بشأن الاتجاه الذي ستسلكه الحكومة المقبلة وآمل أن تكون الرسالة التي سنوجهها إلى باقي أوروبا هي ما دافعنا عنه وما أنجزناه خلال السنوات الثماني الماضية إلى جانب ما طرحناه للسنوات الأربع المقبلة الأمر الأهم هو الاعتراف بالنتائج لدينا نظام انتخابي نزيه ويوفر الحماية وستعبر أصوات الناخبين عن إرادة الشعب",
+        "language": "ar",
+        "video_published": "2026-11-29T18:59:11Z",
+        "relay": "external",
+        "relay_source": "",
+        "exclusive": false,
+        "hide_channel": true
+      },
+      {
+        "kind": "narration",
+        "role": "context",
+        "text": "واجه سانشيز استياءً اجتماعيًا متزايدًا وحوادث قطارات مميتة أضعفت موقفه السياسي."
+      },
+      {
+        "kind": "narration",
+        "role": "question",
+        "qrole": "",
+        "q": 0,
+        "text": "ما الأسباب التي دفعت سانشيز إلى الدعوة لهذه الانتخابات؟"
+      },
+      {
+        "kind": "clip",
+        "point_id": "38923ee2f88d",
+        "q": 0,
+        "stance": "",
+        "angle": "",
+        "repeats": false,
+        "video_url": "https://www.youtube.com/watch?v=fniYC1FIO-Q",
+        "start": 775.0,
+        "end": 805.0,
+        "speaker_name": "بونوا بيليستراندي",
+        "speaker_role": "مؤرخ",
+        "speaker_verified": true,
+        "speaker_verified_from": "title",
+        "speaker_name_latin": "Benoît Pellistrandi",
+        "channel_display": "فرانس 24 الفرنسية",
+        "channel_original": "FRANCE 24",
+        "quote_arabic": "رأى بيدرو سانشيز أنه بالنظر إلى الصدمة التي سببتها أزمة السكن، وبما أن مجلس النواب رفض حزمة الإجراءات كاملة التي أعدتها الحكومة لمواجهتها، فإن الأمر كان محفوفًا بالمخاطر، لكنه لم يكن أمامه على الأرجح خيارات كثيرة، إذ أدرك أن بقاءه في السلطة ستة أشهر إضافية لن يحسّن من إنهاك السلطة وتآكلها على أي حال.",
+        "quote_original": "Pedro Sanchez s'est dit que finalement vu le comment dire le traumatisme qui avait été causé par cette crise du logement vu que le Congrès des députés avait refusé tout le paquet de mesures préparé par le gouvernement pour essayer d'y faire face, c'était à la fois risqué mais il a sans doute dû se dire qu'il n'avait pas tellement d'autres choix en sachant que de toute façon s'il était resté 6 mois de plus au pouvoir le côté usure du pouvoir ça ne se serait pas de toute façon amélioré.",
+        "language": "fr",
+        "video_published": "2026-11-29T20:22:02Z",
+        "relay": "",
+        "relay_source": "",
+        "exclusive": true
+      },
+      {
+        "kind": "clip",
+        "point_id": "f2111b791605",
+        "q": 0,
+        "stance": "",
+        "angle": "",
+        "repeats": false,
+        "video_url": "https://www.youtube.com/watch?v=7Lduaj8GvAU",
+        "start": 2383.0,
+        "end": 2417.0,
+        "speaker_name": "ديمتري كوجورين",
+        "speaker_role": "صحفي ومحلل سياسي مقيم في إسبانيا",
+        "speaker_verified": true,
+        "speaker_verified_from": "gemini",
+        "speaker_name_latin": "Дмитрий Кожурин",
+        "channel_display": "تلفزيون دوشد",
+        "channel_original": "Дождь",
+        "quote_arabic": "الأمر أن الكم الهائل من المشاكل التي واجهها رئيس الوزراء الإسباني في السنوات الأخيرة مرتبط تحديدًا بأنه في عام 2023، أي بنتيجة الانتخابات الأخيرة، التي حصل فيها على الأغلبية بالفعل، ألبيرتو نونييس، أي زعيم الحزب الشعبي، الذي لا يزال حتى الآن المنافس الرئيسي للسيد سانشيز، ومع ذلك شكّل بيدرو سانشيز حكومته في تلك الفترة بالاعتماد كليًا على عدد هائل من التحالفات.",
+        "quote_original": "Дело в том, что, конечно, огромное количество проблем, с которыми столкнулся испанский премьер в последние годы, связаны именно с тем, что в двадцать третьем году, то есть в результате последних выборов, на которых, кстати, большинство-то, на самом деле, и тогда уже получил Альберто Нуньес, то есть глава Partido Popular, Народной партии, которая и сейчас является основным соперником господина Санчеса, но тем не менее на тот момент Педро Санчес сформировал свое правительство исключительно на огромном количестве коалиций.",
+        "language": "ru",
+        "video_published": "2026-11-29T16:03:58Z",
+        "relay": "",
+        "relay_source": "",
+        "exclusive": true
+      },
+      {
+        "kind": "narration",
+        "role": "question",
+        "qrole": "",
+        "q": 1,
+        "text": "ما العوامل التي أضعفت شعبية سانشيز قبل الانتخابات؟"
+      },
+      {
+        "kind": "clip",
+        "point_id": "ec9aa4427b28",
+        "q": 1,
+        "stance": "",
+        "angle": "",
+        "repeats": false,
+        "video_url": "https://www.youtube.com/watch?v=v94PS4ObOiQ",
+        "start": 340.0,
+        "end": 368.0,
+        "speaker_name": "نوري سالك",
+        "speaker_role": "أستاذ مشارك في جامعة أنقرة يلدرم بيازيد",
+        "speaker_verified": true,
+        "speaker_verified_from": "gemini",
+        "speaker_name_latin": "Nuri Salık",
+        "channel_display": "هابر ترك",
+        "channel_original": "Habertürk",
+        "quote_arabic": "وفي النهاية، اعترف سانشيز بنفسه وأقرّ بذلك. وخاصة مسألة سوق الإسكان، كما ذكر قبل قليل عزيزي الأستاذ، وضيق المعيشة، وهناك أيضًا مسألة الفساد، والقضايا المرتبطة باسم زوجته وغيرها... لم نرَ أنه أنتج أجوبة عن هذه الأمور. وكل هذا يُظهر لنا أن الحزب الاشتراكي سيغادر بالهزيمة في صناديق الاقتراع، لأن هناك قناعة شائعة يتشاركها الناس في إسبانيا بأن الناخبين يميلون نحو الطرف الآخر.",
+        "quote_original": "Sonuç olarak Sanchez'in kendi de itiraf etti, kabul etti. Özellikle bu konut piyasasındaki mesele, az önce değerli hocam da ifade etti, bu geçim sıkıntısı, bir de yolsuzluklar meselesi var, eşinin adının karıştığı vesaire... Bunlara da cevap üretemediğini görüyoruz. Bütün bunlar da Sosyalist Parti'nin sandıktan mağlubiyetle ayrılacağını bize gösteriyor. Çünkü seçmenin diğer tarafa doğru bir teveccühü olduğu yaygın bir kanaat olarak paylaşılıyor Ahmet Bey İspanya'da.",
+        "language": "tr",
+        "video_published": "2026-11-29T20:59:16Z",
+        "relay": "",
+        "relay_source": "",
+        "exclusive": true
+      },
+      {
+        "kind": "question",
+        "text": "هل تعيد هذه الانتخابات سانشيز إلى الحكم أم تطيح به؟"
+      },
+      {
+        "kind": "outro"
+      }
+    ],
+    "trimmed": [],
+    "narrator_voices": [
+      {
+        "id": "s7VusoUfleDWGRQNqsF6",
+        "name": "Woman2",
+        "gender": "female"
+      },
+      {
+        "id": "imSStoespHEDicyPMZ3i",
+        "name": "Man2",
+        "gender": "male"
+      }
+    ]
+  },
+  "editor_revision": {
+    "at": "2026-11-30T05:36:53.924044+00:00",
+    "applied": true,
+    "error": null,
+    "before": [
+      {
+        "category": "other",
+        "severity": "high",
+        "location": "body",
+        "original": "وسجلت إسبانيا في هذه الانتخابات نسبة مشاركة قياسية.",
+        "fix": "واجه سانشيز استياءً اجتماعيًا متزايدًا وحوادث قطارات مميتة أضعفت موقفه السياسي.",
+        "note": "مشهد السياق [4] يفترض أنه يسرد وقيعة فعلية، لكنه يذكر معلومة (نسبة مشاركة قياسية) غير واردة في وقائع الحدث المرفقة، ولا يصف ما حدث فعلاً بحسب المصدر، وهو استعراض المؤرخ للعوامل التي أضعفت موقف سانشيز (استياء اجتماعي وحوادث قطارات مميتة). يجب استبداله بجملة تصف الحدث الفعلي من الوقائع المرفقة.",
+        "sources": []
+      }
+    ],
+    "unresolved": []
+  },
+  "editor_review": {
+    "at": "2026-11-30T05:36:53.924044+00:00",
+    "applied": [
+      {
+        "category": "headline_contradicts",
+        "severity": "high",
+        "location": "headline_3",
+        "original": "هل يحسم تحالف الحزب الشعبي مع فوكس مصير الحكم في إسبانيا؟",
+        "fix": "",
+        "note": "هذا العنوان يطرح موضوعًا (تحالف الحزب الشعبي مع فوكس) لا وجود له إطلاقًا في متن المقال ولا في أقوال المتحدثين المرفقة؛ المتن يتحدث عن أسباب دعوة سانشيز لانتخابات مبكرة والعوامل التي أضعفت موقفه، لا عن تحالفات حزبية لتحديد الحكم.",
+        "sources": []
+      }
+    ],
+    "notes": [],
+    "error": null,
+    "searches": 0,
+    "search_skipped": null,
+    "speaker_unresolved": []
+  },
+  "reel_quote": {
+    "status": "none",
+    "tried": [
+      {
+        "name": "نيكولو مكيافيلي",
+        "lang": "ar",
+        "reason": "لم يجد النموذج جملة تناسب"
+      },
+      {
+        "name": "ماكس فيبر",
+        "lang": "ar",
+        "reason": "لا صفحة"
+      },
+      {
+        "name": "ماكس فيبر",
+        "lang": "en",
+        "reason": "لم يجد النموذج جملة تناسب"
+      },
+      {
+        "name": "أوتو فون بسمارك",
+        "lang": "ar",
+        "reason": "لا صفحة"
+      },
+      {
+        "name": "ألكسيس دو توكفيل",
+        "lang": "ar",
+        "reason": "لا صفحة"
+      },
+      {
+        "name": "ألكسيس دو توكفيل",
+        "lang": "en",
+        "reason": "لم يجد النموذج جملة تناسب"
+      },
+      {
+        "name": "Eva Estrada Kalaw",
+        "lang": "en",
+        "reason": "لم يجد النموذج جملة تناسب"
+      },
+      {
+        "name": "Alexis Tsipras",
+        "lang": "en",
+        "reason": "طول الاقتباس 39 كلمة خارج الحد"
+      },
+      {
+        "name": "—",
+        "lang": "",
+        "reason": "أقوى صلة 1 دون 2"
+      }
+    ],
+    "candidates": 2
+  },
+  "hook_cartoon": {
+    "status": "none",
+    "idea_ar": "سانشيز يقف أمام صندوق اقتراع فارغ وخلفه برلمان إسباني يرفض حزمة قوانين الإسكان، وبيت مهدم يمثل أزمة السكن يثقل كاهله، بينما يبرز منافسه ألبيرتو نونيز فيخا يراقب من بعيد بثقة.",
+    "basis_ar": "1، 2، 3",
+    "prompt_en": "A political cartoon scene: In the center, Spanish Prime Minister Pedro Sánchez stands with a tense, cornered expression, holding a ballot box with a red and yellow Spanish flag stripe on it, placing a ballot into it himself, as if forced to call an election. Behind him to the right, a stylized Spanish Parliament building (Congreso de los Diputados) with its doors firmly shut, a stack of housing-crisis law papers being pushed back out of its doors, rejected. To the left, a cracked, crumbling small house (symbolizing the housing crisis) leans and presses down on Sánchez's shoulder, weighing him down. In the background on the left side, Alberto Núñez Feijóo, leader of the Partido Popular, stands calmly with arms crossed, watching Sánchez with a confident, expectant expression, positioned as the rival benefiting from the situation. No text, no numbers, no additional background symbols, plain neutral background.",
+    "relations": [
+      {
+        "a_ar": "البرلمان الإسباني",
+        "verb_ar": "يرفض ويعيد",
+        "b_ar": "حزمة قوانين الإسكان",
+        "basis": [
+          1
+        ],
+        "accusatory": false
+      },
+      {
+        "a_ar": "المنزل المتصدع (أزمة السكن)",
+        "verb_ar": "يثقل كاهل",
+        "b_ar": "بيدرو سانشيز",
+        "basis": [
+          1,
+          3
+        ],
+        "accusatory": false
+      },
+      {
+        "a_ar": "بيدرو سانشيز",
+        "verb_ar": "يضع ورقة في",
+        "b_ar": "صندوق الاقتراع",
+        "basis": [
+          1
+        ],
+        "accusatory": false
+      },
+      {
+        "a_ar": "ألبيرتو نونيز فيخو",
+        "verb_ar": "يراقب بثقة",
+        "b_ar": "بيدرو سانشيز",
+        "basis": [
+          2,
+          3
+        ],
+        "accusatory": false
+      }
+    ],
+    "model": "gemini-3.1-flash-image",
+    "scene_pieces": [
+      {
+        "name_ar": "بيدرو سانشيز يحمل صندوق الاقتراع",
+        "element_en": "Pedro Sánchez holding a ballot box with Spanish flag colors",
+        "trigger_ar": "سانشيز",
+        "enter": "bottom",
+        "z": 3
+      },
+      {
+        "name_ar": "البرلمان الإسباني يرفض حزمة القوانين",
+        "element_en": "Spanish Parliament building pushing back a stack of rejected law papers",
+        "trigger_ar": "الحكومة",
+        "enter": "right",
+        "z": 2
+      },
+      {
+        "name_ar": "المنزل المتصدع يثقل كاهل سانشيز",
+        "element_en": "a cracked crumbling small house pressing on Sánchez's shoulder",
+        "trigger_ar": "مبكرة",
+        "enter": "left",
+        "z": 2
+      },
+      {
+        "name_ar": "ألبيرتو نونيز فيخو يراقب بثقة",
+        "element_en": "Alberto Núñez Feijóo standing with arms crossed watching confidently",
+        "trigger_ar": "انتخابات",
+        "enter": "left",
+        "z": 1
+      }
+    ],
+    "reading": {
+      "reading": "رجل بملامح جدية يضع ورقة في صندوق اقتراع يحمل ألوان علم إسباني، بجانب منزل متصدّع يكاد ينهار، أمام مبنى حكومي كبير عليه علم إسبانيا تتطاير منه أوراق، ورجل آخر واقف بعيدًا بذراعين متكتفتين يراقب المشهد دون أن يشارك فيه.",
+      "unknown": "لا يُعرف من هما الشخصان بالاسم، ولا سبب تصدع المنزل، ولا نتيجة التصويت.",
+      "verdict": "unclear",
+      "reason": "المشاهد لا يعرف هوية الشخصين (سانشيز وفيخو) ولا يفهم أن المنزل المتصدع يمثل أزمة الإسكان أو أن البرلمان يرفض قوانينها، فتغيب عنه الأطراف والعلاقات الأساسية للفكرة.",
+      "attempts": 2
+    },
+    "cost_usd": 0.0881,
+    "error": "رُسم المشهد مرتين وفهمه المشاهد غير المقصود: رجل بملامح جدية يضع ورقة في صندوق اقتراع يحمل ألوان علم إسباني، بجانب منزل متصدّع يكاد ينهار، أمام مبنى حكومي كبير عليه علم إسبانيا تتطاير منه أوراق، ورجل آخر واقف بعيدًا بذراعين متكتفتين يراقب المشهد دون أن يشارك فيه. (المشاهد لا يعرف هوية الشخصين (سانشيز وفيخو) ولا يفهم أن المنزل المتصدع يمثل أزمة الإسكان أو أن البرلمان يرفض قوانينها، فتغيب عنه الأطراف والعلاقات الأساسية للفكرة.)"
+  },
+  "reel_bg": {
+    "url": "https://alsaudi.news/wp-content/uploads/2026/11/article-642998.webp",
+    "kind": "web_search",
+    "publisher": "alsaudi.news",
+    "shows": "مواطن يدلي بصوته في مركز اقتراع إسباني، مع موظفين يشرفون على التصويت وصفوف من الناخبين في الخلفية",
+    "crop": [
+      0.0,
+      0.0,
+      1.0,
+      0.68
+    ],
+    "text_checked": true,
+    "judged": true,
+    "rejected": [
+      {
+        "url": "https://elsiyasa.com/uploads/9138806406626-11-300a753c2f6eef839cd9f49326cbb3ecc2488ea77a.jpg",
+        "shows": "رجل بربطة عنق داكنة يضع ورقة في صندوق اقتراع، تحيط به حشود وصحفيون، وامرأة ترتدي الأحمر تلتقط صورة؛ المشهد داخل مركز اقت",
+        "reason": "عليها نص مركَّب والجزء الخالي منه صغير (475×240 بكسل)"
+      }
+    ]
+  },
+  "hook_candidates": [
+    {
+      "video_id": "2RRmiJGNKRo",
+      "title": "Spain votes in snap election: PM Sanchez fights to stay in power • FRANCE 24 English",
+      "channel": "FRANCE 24 English",
+      "views": 34335,
+      "duration": 254,
+      "published": "2026-11-29T12:21:57Z",
+      "views_per_hour": 1984.8,
+      "gemini": {
+        "start": 45,
+        "end": 53,
+        "impact": 1,
+        "desc": "توافد الناخبين الإسبان واصطفافهم أمام لجان الاقتراع للإدلاء بأصواتهم في الانتخابات المبكرة."
+      }
+    },
+    {
+      "video_id": "R3L4byFmJZY",
+      "title": "Informe desde Madrid: así avanza la decisiva jornada electoral en España • FRANCE 24 Español",
+      "channel": "FRANCE 24 Español",
+      "views": 85034,
+      "duration": 241,
+      "published": "2026-11-29T15:45:16Z",
+      "views_per_hour": 6113.0
+    },
+    {
+      "video_id": "-wQCIepMOic",
+      "title": "Pedro Sánchez concedes Spain election to the centre-right",
+      "channel": "Sky News",
+      "views": 33208,
+      "duration": 404,
+      "published": "2026-11-29T22:58:55Z",
+      "views_per_hour": 4969.1
+    },
+    {
+      "video_id": "TI1RQNAdueI",
+      "title": "بدء التصويت في انتخابات إسبانيا المبكرة .. سانشيز يواجه نونيز للبقاء في الحكم",
+      "channel": "العربي - أخبار ",
+      "views": 31880,
+      "duration": 530,
+      "published": "2026-11-29T08:21:16Z",
+      "views_per_hour": 1496.0
+    }
+  ],
+  "hook_search": {
+    "attempts": [
+      {
+        "broad": false,
+        "window": [
+          "2026-11-28T00:00:00Z",
+          "2026-12-02T00:00:00Z"
+        ],
+        "queries": [
+          {
+            "query": "بيدرو سانشيز يعلن الانتخابات المبكرة",
+            "raw": 3,
+            "channel_ok": 0
+          },
+          {
+            "query": "ناخبون إسبان يدلون بأصواتهم في مركز اقتراع",
+            "raw": 0,
+            "channel_ok": 0
+          },
+          {
+            "query": "Spanish voters queue at polling station Madrid",
+            "raw": 7,
+            "channel_ok": 0
+          }
+        ],
+        "duration_ok": 0,
+        "judged_ok": 0,
+        "rejected_channels": [
+          "مرآة الأخبار",
+          "News24",
+          "Valence News",
+          "Balkan Report",
+          "On the Hour News",
+          "El Mundo",
+          "LA REALIDAD LA VERDAD",
+          "The Desk Take"
+        ]
+      },
+      {
+        "broad": true,
+        "window": [
+          "2026-11-26T00:00:00Z",
+          "2026-12-03T00:00:00Z"
+        ],
+        "queries": [
+          {
+            "query": "انتخابات إسبانيا المبكرة",
+            "raw": 30,
+            "channel_ok": 20
+          },
+          {
+            "query": "Spain early elections Sanchez",
+            "raw": 30,
+            "channel_ok": 9
+          },
+          {
+            "query": "elecciones anticipadas España Sánchez",
+            "raw": 30,
+            "channel_ok": 14
+          }
+        ],
+        "duration_ok": 43,
+        "judged_ok": 43,
+        "rejected_channels": [
+          "MEDI1 TV",
+          "Hespress",
+          "Shams TV",
+          "CNBC-TV18",
+          "USA TODAY",
+          "NMás",
+          "AlQahera News -  القاهرة الإخبارية",
+          "DWS News"
+        ]
+      }
+    ],
+    "gemini_vet": {
+      "checked": 4,
+      "ok": 1,
+      "rejected": [
+        {
+          "video_id": "R3L4byFmJZY",
+          "reason": "الفيديو عبارة عن شاشة مقسمة يظهر فيها المراسل والأستوديو طوال الوقت، ولا توجد لقطة ميدانية كاملة تملأ الشاشة دون مذيع أو مراسل."
+        },
+        {
+          "video_id": "-wQCIepMOic",
+          "reason": "الفيديو عبارة عن خطاب سياسي يلقيه بيدرو سانشيز من المنصة مع لقطات للحضور داخل القاعة، ولا يحتوي على مشاهد ميدانية خارجية."
+        },
+        {
+          "video_id": "TI1RQNAdueI",
+          "reason": "الفيديو عبارة عن تغطية إخبارية تقتصر على المذيع في الأستوديو والمراسلين وشاشات منقسمة دون أي لقطة ميدانية كاملة تملأ الشاشة بمفردها."
+        }
+      ],
+      "errors": 0,
+      "cost": 0.0464
+    },
+    "picked": [
+      "2RRmiJGNKRo",
+      "R3L4byFmJZY",
+      "-wQCIepMOic",
+      "TI1RQNAdueI"
+    ]
+  },
+  "broll_plan": [
+    {
+      "scene": 1,
+      "sentence": 0,
+      "text": "رفض البرلمان الإسباني حزمة قوانين طرحها رئيس الحكومة بيدرو سانشيز لمعالجة أزمة السكن، فدعا سانشيز إلى انتخابات تشريعية مبكرة.",
+      "visual": ""
+    },
+    {
+      "scene": 3,
+      "sentence": 0,
+      "text": "واجه سانشيز استياءً اجتماعيًا متزايدًا وحوادث قطارات مميتة أضعفت موقفه السياسي.",
+      "visual": ""
+    },
+    {
+      "scene": 4,
+      "sentence": 0,
+      "text": "ما الأسباب التي دفعت سانشيز إلى الدعوة لهذه الانتخابات؟",
+      "visual": ""
+    },
+    {
+      "scene": 7,
+      "sentence": 0,
+      "text": "ما العوامل التي أضعفت شعبية سانشيز قبل الانتخابات؟",
+      "visual": ""
+    }
+  ],
+  "cost_script": {
+    "claude": {
+      "claude-haiku-5-5": 0.00499,
+      "claude-sonnet-5": 0.32201,
+      "claude-opus-5": 0.12158,
+      "claude-opus-5-5": 0.00623
+    },
+    "gemini": 0.1345
+  },
+  "review_issue": 2070,
+  "stage2_issue": 2070
+}
