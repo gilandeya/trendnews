@@ -511,7 +511,8 @@
         "shows": "رجل بربطة عنق داكنة يضع ورقة في صندوق اقتراع، تحيط به حشود وصحفيون، وامرأة ترتدي الأحمر تلتقط صورة؛ المشهد داخل مركز اقت",
         "reason": "عليها نص مركَّب والجزء الخالي منه صغير (475×240 بكسل)"
       }
-    ]
+    ],
+    "layout": "A"
   },
   "hook_candidates": [
     {
@@ -654,10 +655,7 @@
       "cost": 0.0464
     },
     "picked": [
-      "2RRmiJGNKRo",
-      "R3L4byFmJZY",
-      "-wQCIepMOic",
-      "TI1RQNAdueI"
+      "2RRmiJGNKRo"
     ]
   },
   "broll_plan": [
@@ -697,7 +695,1061 @@
   },
   "review_issue": 2070,
   "stage2_issue": 2070,
-  "render_status": "queued",
+  "render_status": "rendered",
   "approved_script_at": "2026-11-30T05:46:09.708794+00:00",
-  "hook_picked": 0
+  "hook_picked": 0,
+  "hook_video": {
+    "video_id": "2RRmiJGNKRo",
+    "start": 45,
+    "end": 53,
+    "channel": "FRANCE 24 English",
+    "title": "Spain votes in snap election: PM Sanchez fights to stay in power • FRANCE 24 English",
+    "source": "auto",
+    "views": 34335,
+    "impact": 1,
+    "pre_ok": false,
+    "strong_start": 45,
+    "reason": "لقطة وجدها Gemini: توافد الناخبين الإسبان واصطفافهم أمام لجان الاقتراع للإدلاء بأصواتهم في الانتخابات المبكرة.",
+    "gemini": true,
+    "render_version": 98
+  },
+  "reel_file": "reels/2026-11-30/dba53e5c1da3.mp4",
+  "reel_gif": "reels/2026-11-30/dba53e5c1da3.gif",
+  "duration_seconds": 168.3,
+  "render_version": 98,
+  "render_attempts": 0,
+  "reel_music": "sigmamusicart-breaking-news-551355.mp3",
+  "render_sources": "الميادين، فرانس 24 الفرنسية، تلفزيون دوشد، هابر ترك، FRANCE 24 English، FRANCE 24 Español، Sky News",
+  "render_crops": {
+    "2": {
+      "x": 584,
+      "source": "speaker_motion_override",
+      "speaker_score": 1.79,
+      "tracks": 5,
+      "vision": {
+        "pick": 2,
+        "agree": 3,
+        "archive": [],
+        "overridden_by": 1
+      },
+      "gate": {
+        "start": 0.88,
+        "end": 30.12,
+        "source": "transcript"
+      },
+      "exact": {
+        "t0": 153.92,
+        "t1": 182.92,
+        "ratio": 0.885,
+        "source": "words",
+        "saved": true
+      },
+      "faces": {
+        "samples": [
+          [
+            12.28,
+            811
+          ],
+          [
+            12.913,
+            815
+          ],
+          [
+            14.18,
+            818
+          ],
+          [
+            14.813,
+            817
+          ],
+          [
+            15.447,
+            817
+          ],
+          [
+            16.08,
+            811
+          ],
+          [
+            16.713,
+            811
+          ],
+          [
+            17.347,
+            811
+          ],
+          [
+            17.98,
+            814
+          ],
+          [
+            18.613,
+            816
+          ],
+          [
+            19.247,
+            819
+          ],
+          [
+            23.68,
+            820
+          ],
+          [
+            24.313,
+            822
+          ],
+          [
+            30.013,
+            818
+          ]
+        ],
+        "cuts": [],
+        "identity": {
+          "ref": 13,
+          "matched": 16,
+          "path": 0,
+          "single": 0
+        }
+      },
+      "panel_q": "c0",
+      "tile_crop": null,
+      "frame_crop": {
+        "x": 442,
+        "y": 0,
+        "w": 412,
+        "h": 480,
+        "mode": "full_height"
+      },
+      "bars": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "ticker": false,
+      "lower_graphics": {
+        "top": 1,
+        "source": "model",
+        "clamped": false,
+        "frames": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "quote_sync": "words",
+      "quote_mode": "word",
+      "frame_check": {
+        "samples": 62,
+        "lost": [
+          [
+            3.0,
+            4.5
+          ],
+          [
+            6.0,
+            11.0
+          ],
+          [
+            15.5,
+            30.5
+          ]
+        ]
+      }
+    },
+    "5": {
+      "x": 841,
+      "source": "speaker_motion_override",
+      "speaker_score": 1.04,
+      "tracks": 5,
+      "vision": {
+        "pick": 5,
+        "agree": 3,
+        "archive": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "overridden_by": 3
+      },
+      "gate": {
+        "start": 0.88,
+        "end": 29.78,
+        "source": "transcript"
+      },
+      "exact": {
+        "t0": 775.48,
+        "t1": 804.14,
+        "ratio": 0.923,
+        "source": "words"
+      },
+      "faces": {
+        "samples": [],
+        "cuts": [],
+        "identity": {
+          "ref": 5,
+          "matched": 5,
+          "path": 2,
+          "single": 0
+        }
+      },
+      "panel_q": 0,
+      "tile_crop": {
+        "x": 648,
+        "y": 0,
+        "w": 632,
+        "h": 562,
+        "mode": "full_height"
+      },
+      "frame_crop": {
+        "x": 796,
+        "y": 0,
+        "w": 484,
+        "h": 562,
+        "mode": "full_height"
+      },
+      "bars": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "ticker": true,
+      "lower_graphics": {
+        "top": 0.78,
+        "source": "model",
+        "clamped": false,
+        "frames": [
+          0.8,
+          0.8,
+          0.8
+        ]
+      },
+      "quote_sync": "words",
+      "quote_mode": "line",
+      "frame_check": {
+        "samples": 59,
+        "lost": [
+          [
+            0.45,
+            11.95
+          ],
+          [
+            12.95,
+            14.95
+          ],
+          [
+            15.95,
+            29.45
+          ]
+        ]
+      }
+    },
+    "6": {
+      "x": 0,
+      "source": "speaker_vision",
+      "speaker_score": 0.85,
+      "tracks": 4,
+      "vision": {
+        "pick": 4,
+        "agree": 3,
+        "archive": [
+          1,
+          2,
+          3
+        ]
+      },
+      "gate": {
+        "start": 0.88,
+        "end": 32.36,
+        "source": "transcript"
+      },
+      "exact": {
+        "t0": 2384.3,
+        "t1": 2415.54,
+        "ratio": 0.921,
+        "source": "words"
+      },
+      "faces": {
+        "samples": [
+          [
+            1.9,
+            120
+          ],
+          [
+            3.133,
+            117
+          ],
+          [
+            4.367,
+            119
+          ],
+          [
+            5.6,
+            122
+          ],
+          [
+            6.833,
+            119
+          ],
+          [
+            8.067,
+            118
+          ],
+          [
+            9.3,
+            123
+          ],
+          [
+            10.533,
+            116
+          ],
+          [
+            11.767,
+            118
+          ],
+          [
+            13.0,
+            122
+          ],
+          [
+            14.233,
+            119
+          ],
+          [
+            15.467,
+            119
+          ],
+          [
+            16.7,
+            117
+          ],
+          [
+            17.933,
+            118
+          ],
+          [
+            19.167,
+            116
+          ],
+          [
+            20.4,
+            124
+          ],
+          [
+            21.633,
+            121
+          ],
+          [
+            22.867,
+            119
+          ],
+          [
+            24.1,
+            108
+          ],
+          [
+            25.333,
+            115
+          ],
+          [
+            26.567,
+            116
+          ],
+          [
+            27.8,
+            119
+          ],
+          [
+            29.033,
+            115
+          ],
+          [
+            30.267,
+            108
+          ],
+          [
+            31.5,
+            114
+          ]
+        ],
+        "cuts": [
+          2.3,
+          6.467,
+          15.867,
+          28.1,
+          31.567
+        ],
+        "identity": {
+          "ref": 46,
+          "matched": 59,
+          "path": 0,
+          "single": 0
+        }
+      },
+      "panel_q": 0,
+      "tile_crop": {
+        "x": 0,
+        "y": 0,
+        "w": 420,
+        "h": 374,
+        "mode": "full_height"
+      },
+      "frame_crop": {
+        "x": 0,
+        "y": 0,
+        "w": 322,
+        "h": 374,
+        "mode": "full_height"
+      },
+      "bars": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "ticker": true,
+      "lower_graphics": {
+        "top": 0.78,
+        "source": "model",
+        "clamped": false,
+        "frames": [
+          0.8,
+          0.8,
+          0.8
+        ]
+      },
+      "quote_sync": "words",
+      "quote_mode": "line",
+      "frame_check": {
+        "samples": 65,
+        "lost": []
+      }
+    },
+    "8": {
+      "x": 0,
+      "source": "speaker_vision",
+      "speaker_score": 0.76,
+      "tracks": 4,
+      "vision": {
+        "pick": 3,
+        "agree": 2,
+        "archive": [
+          1
+        ]
+      },
+      "gate": {
+        "start": 0.63,
+        "end": 28.13,
+        "source": "silence"
+      },
+      "exact": {
+        "t0": 341.04,
+        "t1": 368.06,
+        "ratio": 0.984,
+        "source": "words"
+      },
+      "faces": {
+        "samples": [
+          [
+            0.76,
+            174
+          ],
+          [
+            1.36,
+            175
+          ],
+          [
+            1.96,
+            176
+          ],
+          [
+            2.56,
+            176
+          ],
+          [
+            3.16,
+            175
+          ],
+          [
+            3.76,
+            174
+          ],
+          [
+            4.36,
+            175
+          ],
+          [
+            4.96,
+            175
+          ],
+          [
+            5.56,
+            174
+          ],
+          [
+            6.16,
+            175
+          ],
+          [
+            10.96,
+            174
+          ],
+          [
+            13.36,
+            175
+          ],
+          [
+            16.96,
+            176
+          ],
+          [
+            18.76,
+            176
+          ],
+          [
+            19.36,
+            176
+          ],
+          [
+            19.96,
+            176
+          ],
+          [
+            20.56,
+            177
+          ],
+          [
+            21.16,
+            176
+          ],
+          [
+            21.76,
+            176
+          ],
+          [
+            24.16,
+            178
+          ],
+          [
+            24.76,
+            177
+          ],
+          [
+            25.36,
+            174
+          ],
+          [
+            26.56,
+            175
+          ],
+          [
+            27.76,
+            175
+          ]
+        ],
+        "cuts": [],
+        "identity": {
+          "ref": 35,
+          "matched": 35,
+          "path": 0,
+          "single": 0
+        }
+      },
+      "panel_q": 1,
+      "tile_crop": null,
+      "frame_crop": {
+        "x": 0,
+        "y": 0,
+        "w": 500,
+        "h": 582,
+        "mode": "full_height"
+      },
+      "bars": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "ticker": true,
+      "lower_graphics": {
+        "top": 0.81,
+        "source": "model",
+        "clamped": false,
+        "frames": [
+          0.83,
+          0.83,
+          0.83
+        ]
+      },
+      "quote_sync": "words",
+      "quote_mode": "line",
+      "frame_check": {
+        "samples": 58,
+        "lost": []
+      }
+    },
+    "closing": {
+      "source": "continuous"
+    }
+  },
+  "render_speakers": {
+    "2": {
+      "accepted": false,
+      "source": "gemini"
+    },
+    "5": {
+      "name_original": "",
+      "name_arabic": "",
+      "role_arabic": "",
+      "is_presenter": false,
+      "frames_agreeing": 0,
+      "rejected": "",
+      "accepted": false,
+      "headline_frames": 3
+    },
+    "6": {
+      "accepted": false,
+      "source": "gemini"
+    },
+    "8": {
+      "accepted": false,
+      "source": "gemini"
+    }
+  },
+  "render_figures": [
+    {
+      "scene": 1,
+      "sentence": 0,
+      "name": "بيدرو سانشيز",
+      "how": "auto",
+      "source": "event",
+      "channel": "الميادين",
+      "video_id": "O6e1L9r9sF0"
+    },
+    {
+      "scene": 3,
+      "sentence": 0,
+      "name": "بيدرو سانشيز",
+      "how": "auto",
+      "source": "event",
+      "channel": "الميادين",
+      "video_id": "O6e1L9r9sF0"
+    }
+  ],
+  "render_gemini_speakers": [
+    {
+      "point_id": "4fb935933c06",
+      "video_id": "O6e1L9r9sF0",
+      "start": 153.9,
+      "end": 182.9,
+      "name": "بيدرو سانشيز",
+      "source": "introduced",
+      "is_host": false,
+      "applied": true
+    },
+    {
+      "point_id": "38923ee2f88d",
+      "video_id": "fniYC1FIO-Q",
+      "start": 775.5,
+      "end": 804.1,
+      "name": "برونو دارو",
+      "source": "",
+      "is_host": false,
+      "applied": false,
+      "off_screen": true,
+      "evidence": "يواصل حديثه بصوته معلّقًا على لقطات لمكاتب الاقتراع في مدريد قبل أن تقاطعه المذيعة في نهاية النافذة",
+      "off_screen_overruled": "extract"
+    },
+    {
+      "point_id": "f2111b791605",
+      "video_id": "7Lduaj8GvAU",
+      "start": 2384.3,
+      "end": 2415.5,
+      "name": "دمتري كوجورين",
+      "source": "chyron",
+      "is_host": false,
+      "applied": true
+    },
+    {
+      "point_id": "ec9aa4427b28",
+      "video_id": "v94PS4ObOiQ",
+      "start": 341.0,
+      "end": 368.1,
+      "name": "نوري سالك",
+      "source": "chyron",
+      "is_host": false,
+      "applied": true
+    }
+  ],
+  "render_gemini_cost": 0.1189,
+  "render_bg_track": {
+    "continuous": true,
+    "pieces": [
+      {
+        "t0": 0.0,
+        "t1": 8.0,
+        "src": "footage",
+        "video_id": "2RRmiJGNKRo",
+        "start": 45.0,
+        "channel": "FRANCE 24 English",
+        "how": "hook"
+      },
+      {
+        "t0": 8.0,
+        "t1": 19.59,
+        "src": "footage",
+        "video_id": "R3L4byFmJZY",
+        "start": 2,
+        "channel": "FRANCE 24 Español",
+        "how": "spare"
+      },
+      {
+        "t0": 19.59,
+        "t1": 26.46,
+        "src": "footage",
+        "video_id": "-wQCIepMOic",
+        "start": 76,
+        "channel": "Sky News",
+        "how": "spare"
+      },
+      {
+        "t0": 26.46,
+        "t1": 31.54,
+        "src": "footage",
+        "video_id": "2RRmiJGNKRo",
+        "start": 230.59,
+        "channel": "FRANCE 24 English",
+        "how": "assigned"
+      },
+      {
+        "t0": 31.54,
+        "t1": 35.73,
+        "src": "footage",
+        "video_id": "2RRmiJGNKRo",
+        "start": 179.03,
+        "channel": "FRANCE 24 English",
+        "how": "assigned",
+        "joined": false
+      }
+    ],
+    "base": 35.73,
+    "need": 189.88
+  },
+  "render_exact_selfcheck": {
+    "ok": true,
+    "reason": ""
+  },
+  "render_broll": [
+    {
+      "scene": 1,
+      "sentence": 0,
+      "figure": true
+    },
+    {
+      "scene": 3,
+      "sentence": 0,
+      "figure": true
+    },
+    {
+      "scene": 4,
+      "sentence": 0,
+      "video_id": "2RRmiJGNKRo",
+      "start": 230.585,
+      "end": 235.415,
+      "channel": "FRANCE 24 English",
+      "desc": "ناخبون داخل مركز اقتراع في مدريد، صندوق اقتراع وأوراق على الطاولة · ناخب يقترب من صندوق الاقتراع في مركز اقتراع بمدريد · ناخبون يدلون بأصواتهم في مركز اقتراع، أوراق على الطاولة",
+      "fallback": true
+    },
+    {
+      "scene": 7,
+      "sentence": 0,
+      "video_id": "2RRmiJGNKRo",
+      "start": 179.03,
+      "end": 182.97,
+      "channel": "FRANCE 24 English",
+      "desc": "داخل مركز اقتراع في مدريد، ناخبون وصناديق اقتراع، شريط علوي وترجمة سفلية · داخل مركز اقتراع، ناخبون يتحركون بين الطاولات وشاشة مكتب التصويت · مركز اقتراع هادئ، ناخبون عند طاولة التسجيل",
+      "fallback": true
+    }
+  ],
+  "broll_scan": {
+    "videos": {
+      "2RRmiJGNKRo": {
+        "downloaded": 254,
+        "classified": 254,
+        "sheets": 11,
+        "kinds": {
+          "studio": 2,
+          "anchor": 178,
+          "event_footage": 74
+        },
+        "footage_relevant": 74,
+        "footage_other": 0,
+        "chains": 4,
+        "longest": 34
+      },
+      "R3L4byFmJZY": {
+        "downloaded": 240,
+        "classified": 240,
+        "sheets": 10,
+        "kinds": {
+          "anchor": 210,
+          "event_footage": 28,
+          "text_heavy": 2
+        },
+        "footage_relevant": 28,
+        "footage_other": 0,
+        "chains": 2,
+        "longest": 22
+      },
+      "-wQCIepMOic": {
+        "downloaded": 404,
+        "classified": 216,
+        "sheets": 9,
+        "kinds": {
+          "event_footage": 36,
+          "anchor": 180
+        },
+        "footage_relevant": 36,
+        "footage_other": 0,
+        "chains": 3,
+        "longest": 18
+      }
+    },
+    "sheets_used": 30,
+    "chains": [
+      {
+        "video_id": "2RRmiJGNKRo",
+        "start": 16,
+        "end": 24,
+        "desc": "ناخبون في مركز اقتراع في إسبانيا · ناخبون في مركز اقتراع، مراسلة تتحدث · حشد من الناخبين يتحركون داخل مركز الاقتراع",
+        "channel": "FRANCE 24 English",
+        "relevant": true
+      },
+      {
+        "video_id": "2RRmiJGNKRo",
+        "start": 120,
+        "end": 126,
+        "desc": "ناخبون في مراكز اقتراع داخل قاعة، شاشة مقسومة تعرض مشاهد الاقتراع · ناخبون في مراكز اقتراع، شاشة مقسومة من أربع لقطات · ناخبون يدلون بأصواتهم في مراكز اقتراع، شاشة مقسومة",
+        "channel": "FRANCE 24 English",
+        "relevant": true
+      },
+      {
+        "video_id": "2RRmiJGNKRo",
+        "start": 168,
+        "end": 194,
+        "desc": "داخل مركز اقتراع في مدريد، ناخبون وصناديق اقتراع، شريط علوي وترجمة سفلية · داخل مركز اقتراع، ناخبون يتحركون بين الطاولات وشاشة مكتب التصويت · مركز اقتراع هادئ، ناخبون عند طاولة التسجيل",
+        "channel": "FRANCE 24 English",
+        "relevant": true
+      },
+      {
+        "video_id": "2RRmiJGNKRo",
+        "start": 216,
+        "end": 250,
+        "desc": "ناخبون داخل مركز اقتراع في مدريد، صندوق اقتراع وأوراق على الطاولة · ناخب يقترب من صندوق الاقتراع في مركز اقتراع بمدريد · ناخبون يدلون بأصواتهم في مركز اقتراع، أوراق على الطاولة",
+        "channel": "FRANCE 24 English",
+        "relevant": true
+      },
+      {
+        "video_id": "R3L4byFmJZY",
+        "start": 2,
+        "end": 24,
+        "desc": "ناخبون أمام مركز اقتراع، المراسلة تتحدث بالميكروفون · مراسلة أمام مركز اقتراع وحشد من الناخبين يمرون · مراسلة أمام مركز اقتراع مع ناخبين في الخلفية",
+        "channel": "FRANCE 24 Español",
+        "relevant": true
+      },
+      {
+        "video_id": "R3L4byFmJZY",
+        "start": 96,
+        "end": 102,
+        "desc": "ناخبون يدخلون مركز اقتراع في مدريد · ناخبة تضع ورقة الاقتراع في الصندوق",
+        "channel": "FRANCE 24 Español",
+        "relevant": true
+      },
+      {
+        "video_id": "-wQCIepMOic",
+        "start": 0,
+        "end": 8,
+        "desc": "حشد من أنصار الحزب في قاعة حمراء، تبدو الكاميرا من خلف الجمهور · حشد من أنصار الحزب يتجمعون أمام المنصة · حشد من أنصار الحزب في القاعة قبل ظهور المتحدث",
+        "channel": "Sky News",
+        "relevant": true
+      },
+      {
+        "video_id": "-wQCIepMOic",
+        "start": 76,
+        "end": 94,
+        "desc": "أنصار يصفقون داخل قاعة الحزب الاشتراكي · أنصار يصفقون في القاعة · أنصار يصفقون ويبتسمون في القاعة",
+        "channel": "Sky News",
+        "relevant": true
+      },
+      {
+        "video_id": "-wQCIepMOic",
+        "start": 114,
+        "end": 124,
+        "desc": "ناخبون في طابور داخل قاعة يدلون بأصواتهم أمام صناديق الاقتراع · ناخب يضع ورقة الاقتراع في الصندوق أمام حشد من الحاضرين · ناخبة تضع ورقة في صندوق الاقتراع داخل القاعة",
+        "channel": "Sky News",
+        "relevant": true
+      }
+    ],
+    "assign": []
+  },
+  "render_timing": {
+    "minutes": 32.1,
+    "stages": [
+      [
+        "clips",
+        0.0
+      ],
+      [
+        "clip 2 الميادين",
+        0.4
+      ],
+      [
+        "clip 5 فرانس 24 الفرنسية",
+        2.6
+      ],
+      [
+        "clip 6 تلفزيون دوشد",
+        4.1
+      ],
+      [
+        "clip 8 هابر ترك",
+        12.2
+      ],
+      [
+        "background",
+        13.4
+      ],
+      [
+        "hook_scan",
+        13.4
+      ],
+      [
+        "broll",
+        13.4
+      ],
+      [
+        "assemble",
+        17.0
+      ],
+      [
+        "speakers",
+        17.0
+      ],
+      [
+        "maps",
+        18.8
+      ],
+      [
+        "figures",
+        18.8
+      ],
+      [
+        "scene 0 title_card",
+        25.3
+      ],
+      [
+        "scene 1 narration",
+        25.5
+      ],
+      [
+        "scene 2 clip",
+        25.6
+      ],
+      [
+        "scene 3 narration",
+        26.6
+      ],
+      [
+        "scene 4 narration",
+        26.7
+      ],
+      [
+        "scene 5 clip",
+        26.8
+      ],
+      [
+        "scene 6 clip",
+        29.2
+      ],
+      [
+        "scene 7 narration",
+        29.2
+      ],
+      [
+        "scene 8 clip",
+        29.3
+      ],
+      [
+        "scene 9 question",
+        30.2
+      ],
+      [
+        "join",
+        30.4
+      ],
+      [
+        "final",
+        31.3
+      ]
+    ],
+    "left_minutes": 21.5
+  },
+  "render_dropped": [],
+  "render_approx": [
+    {
+      "point_id": "f2111b791605",
+      "kind": "clip",
+      "start": 2383,
+      "end": 2417,
+      "reason": "الاقتباس غير موجود في النص المجلوب — نافذة تقريبية من طابع النقطة",
+      "aligned": true
+    }
+  ],
+  "rendered_at": "2026-11-30T06:20:37.216971+00:00",
+  "cost_renders": [
+    {
+      "claude": {
+        "claude-haiku-5-5": 0.02716,
+        "claude-sonnet-5": 0.03942
+      },
+      "gemini": 0.1189,
+      "tts": 0.0455,
+      "proxy_bytes": 76016341,
+      "at": "2026-11-30T06:20:37.217021+00:00"
+    }
+  ],
+  "render_notes": [
+    "### 🎬 تركيب الريل",
+    "- ⏱️ المدة: 168.3 ث",
+    "- 🎞️ [الملف](https://github.com/gilandeya/trendnews-data/blob/main/reels/2026-11-30/dba53e5c1da3.mp4) · [المعاينة](https://github.com/gilandeya/trendnews-data/blob/main/reels/2026-11-30/dba53e5c1da3.gif)",
+    "- ⏱️ نافذة مقطع الميادين مُدّت إلى مدته المعروفة (30 ث) — موضع الاقتباس في النص تقديري",
+    "- ⏱️ نافذة مقطع هابر ترك مُدّت إلى مدته المعروفة (28 ث) — موضع الاقتباس في النص تقديري",
+    "- 🎞️ لقطة الهوك: FRANCE 24 English — [Spain votes in snap election: PM Sanchez fights to stay in power • FRANCE 24 English](https://www.youtube.com/watch?v=2RRmiJGNKRo&t=45) (45–53 ث) · 34,335 مشاهدة",
+    "- ✅ Gemini يؤكد المتكلم: بيدرو سانشيز (الميادين)",
+    "- 🎥 قال Gemini إن برونو دارو لا يظهر وهو يتكلم في مقطع فرانس 24 الفرنسية، وخالفه حكم الاستخراج (يظهر) — بقي المقطع",
+    "- 📰 أسفل الشاشة في فرانس 24 الفرنسية عنوان خبر لا اسم المتكلم — لم يُعتمد اسمًا له",
+    "- ✅ Gemini يؤكد المتكلم: ديمتري كوجورين (تلفزيون دوشد)",
+    "- ✅ Gemini يؤكد المتكلم: نوري سالك (هابر ترك)",
+    "- 🧑 صور الأشخاص خلف جملهم: بيدرو سانشيز (من الحدث: الميادين) · بيدرو سانشيز (من الحدث: الميادين)",
+    "- ✂️ أُخفي شريط القناة في FRANCE 24 English: قُصّ أسفل 31%",
+    "- 🎞️ لقطات الحدث: 2 من 4 جمل (منها 2 احتياطية) (FRANCE 24 English ×2) — 0 بالصورة",
+    "- ✂️ أُخفي شريط القناة في FRANCE 24 Español: قُصّ أسفل 28%",
+    "- ✂️ أُخفي شريط القناة في Sky News: قُصّ أسفل 22%",
+    "- 🎞️ خلفية واحدة متصلة: فيديو 36 ث (FRANCE 24 English، FRANCE 24 Español، Sky News) يتكرر بتلاشٍ بين نهايته وبدايته",
+    "- 🎯 مقطع الميادين: 5 وجوه — المتكلم بالرؤية مع تغليب الحركة الجسدية",
+    "- ⚠️ نافذة مقطع الميادين بلا وجه كامل للمتحدث في الثواني 3–4، 6–11، 16–30 من مقطعه — راجعها",
+    "- 🎯 مقطع فرانس 24 الفرنسية: 5 وجوه — المتكلم بالرؤية مع تغليب الحركة الجسدية",
+    "- ✂️ أُخفي شريط القناة في فرانس 24 الفرنسية: قُصّ أسفل 22%",
+    "- 🎯 مقطع تلفزيون دوشد: 4 وجوه — المتكلم بالرؤية",
+    "- ✂️ أُخفي شريط القناة في تلفزيون دوشد: قُصّ أسفل 22%",
+    "- ⚠️ نافذة مقطع فرانس 24 الفرنسية بلا وجه كامل للمتحدث في الثواني 0–12، 13–15، 16–29 من مقطعه — راجعها",
+    "- 🎯 مقطع هابر ترك: 4 وجوه — المتكلم بالرؤية",
+    "- ✂️ أُخفي شريط القناة في هابر ترك: قُصّ أسفل 19%",
+    "- 🎙️ الصوت: ElevenLabs (باقي الرصيد نحو ? حرف)",
+    "- 🔤 نُطقت أسماء أجنبية برسمها الأصلي: بيدرو سانشيز ← Pedro Sánchez، سانشيز ← Sánchez",
+    "- 💵 كلفة الريل: 2.05$ — المقاطع والأسئلة 1.23$ · السيناريو 0.59$ · التركيب 0.23$ (Sonnet 0.48$ · Opus 0.13$ · Haiku 0.03$ · Gemini 1.36$ · صوت 0.05$ · بروكسي 92 MB) · البروكسي خارج المجموع"
+  ],
+  "reel_review_issue": 2071
 }
