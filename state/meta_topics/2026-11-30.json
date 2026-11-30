@@ -140,7 +140,942 @@
     }
    ],
    "qa_requested_at": "2026-11-30T05:10:19.816073+00:00",
-   "selected_from": 2067
+   "selected_from": 2067,
+   "topic_issue": 2069,
+   "qa": {
+    "attempts": 1,
+    "at": "2026-11-30T05:12:35.218744+00:00",
+    "videos": [
+     {
+      "video_id": "O6e1L9r9sF0",
+      "channel": "الميادين",
+      "bloc": "arabic",
+      "minutes": 49.9,
+      "bites": 13,
+      "rejected": 0
+     },
+     {
+      "video_id": "fniYC1FIO-Q",
+      "channel": "FRANCE 24",
+      "bloc": "french",
+      "minutes": 13.8,
+      "bites": 24,
+      "rejected": 0
+     },
+     {
+      "video_id": "v94PS4ObOiQ",
+      "channel": "Habertürk",
+      "bloc": "turkish",
+      "minutes": 13.3,
+      "bites": 8,
+      "rejected": 0
+     },
+     {
+      "video_id": "7Lduaj8GvAU",
+      "channel": "Дождь",
+      "bloc": "russian",
+      "minutes": 10.0,
+      "bites": 9,
+      "rejected": 0
+     },
+     {
+      "video_id": "GRoWkjMZhxQ",
+      "channel": "فرانس 24 عربي",
+      "bloc": "arabic",
+      "minutes": 14.8,
+      "bites": 7,
+      "rejected": 0
+     },
+     {
+      "video_id": "LPYcHTAwl4Q",
+      "channel": "سكاي نيوز عربية",
+      "bloc": "arabic",
+      "minutes": 13.1,
+      "bites": 3,
+      "rejected": 0
+     },
+     {
+      "video_id": "YS3hEfFr96c",
+      "channel": "الجزيرة",
+      "bloc": "arabic",
+      "minutes": 19.9,
+      "bites": 11,
+      "rejected": 0
+     }
+    ],
+    "video_scores": {
+     "y8PkWn7Aj6c": 0,
+     "k1h07EDWQEY": 2,
+     "fniYC1FIO-Q": 3,
+     "PClM2doCuO8": 2,
+     "Uszy5qrXhDw": 2,
+     "v94PS4ObOiQ": 3,
+     "gJmIESM-ZvY": 0,
+     "7Lduaj8GvAU": 1,
+     "h6owWLfGIxU": 1,
+     "L76nrlpC3tw": 1,
+     "YS3hEfFr96c": 2,
+     "u_ZO0mKJEnI": 2,
+     "O6e1L9r9sF0": 3,
+     "fIuQWdg5I00": 1,
+     "LPYcHTAwl4Q": 3,
+     "GRoWkjMZhxQ": 3
+    },
+    "gemini_cost": 1.1088,
+    "gemini_rejected": 0,
+    "channels": 7,
+    "answer_channels": 7,
+    "originals": [
+     {
+      "bite_id": "O6e1L9r9sF0:g154",
+      "source_channel": "",
+      "found": false,
+      "queries": [
+       "Pedro Sánchez elecciones generales anticipadas declaración",
+       "Pedro Sánchez snap election Spain statement results",
+       "Pedro Sánchez discurso elecciones generales anticipadas",
+       "Pedro Sánchez"
+      ],
+      "candidate": "8fvaM7AREb4",
+      "candidates": [
+       "yRqqK-Ssdlg",
+       "kMydIoqGKn0",
+       "8fvaM7AREb4"
+      ],
+      "reason": "لم يُعثر على الكلام"
+     },
+     {
+      "bite_id": "O6e1L9r9sF0:g662",
+      "source_channel": "",
+      "found": false,
+      "queries": [
+       "موسى عاصي إسبانيا الانتخابات التشريعية المبكرة",
+       "Musa Assi Spain early elections Sánchez Israel",
+       "Musa Assi محلل الميادين بيدرو سانشيز إسرائيل خطاب",
+       "موسى عاصي"
+      ],
+      "candidate": "niUaJTZeLtM",
+      "candidates": [
+       "fIuQWdg5I00",
+       "YovMPFgHPJ0",
+       "niUaJTZeLtM"
+      ],
+      "reason": "لم يُعثر على الكلام"
+     },
+     {
+      "bite_id": "O6e1L9r9sF0:g1054",
+      "source_channel": "",
+      "found": false,
+      "queries": [
+       "قاسم عز الدين الانتخابات الإسبانية التغيير",
+       "Qassem Ezzeddine Spain elections change Al Mayadeen",
+       "قاسم عز الدين تحليل الانتخابات التشريعية المبكرة إسبانيا",
+       "قاسم عز الدين"
+      ],
+      "candidate": "He-pxpNR4po",
+      "candidates": [
+       "iAZtb9Ksc_8",
+       "xGaUPuxow20",
+       "He-pxpNR4po"
+      ],
+      "reason": "لم يُعثر على الكلام"
+     },
+     {
+      "bite_id": "O6e1L9r9sF0:g2002",
+      "source_channel": "",
+      "found": false,
+      "queries": [
+       "علي حجازي إسبانيا الانتخابات التشريعية",
+       "علي حجازي الميادين مدريد ناخبون فوكس",
+       "Ali Hijazi Al Mayadeen Spain elections Vox voters",
+       "علي حجازي"
+      ],
+      "candidate": "pQAmKZMC2lI",
+      "candidates": [
+       "RleQmsCnd9M",
+       "RFoZ8nyPQmI",
+       "pQAmKZMC2lI"
+      ],
+      "reason": "لم يُعثر على الكلام"
+     }
+    ],
+    "originals_found": 0,
+    "read_dropped": 9,
+    "read_dropped_speakers": [
+     "بيدرو سانشيز",
+     "سمير سكاف",
+     "علي حجازي",
+     "قاسم عز الدين",
+     "مود بوتي جوفيه",
+     "موسى عاصي"
+    ],
+    "source": "gemini",
+    "failures": [],
+    "not_analysts": {
+     "kind": 1
+    },
+    "plan": {
+     "attempts": [
+      {
+       "model": "claude-sonnet-5",
+       "stop_reason": "tool_use",
+       "bites": 64,
+       "rows": 6,
+       "raw_type": "list",
+       "answers": 26,
+       "bad_n": 0,
+       "error": ""
+      }
+     ]
+    },
+    "verify": {
+     "checked": 26,
+     "ok": 10,
+     "no_match": 0,
+     "failed": 16,
+     "no_text": 0,
+     "left": 0,
+     "audio_seconds": 584,
+     "skipped": "",
+     "cut_off": 4,
+     "seconds": 334
+    },
+    "capped": 4,
+    "echo": {
+     "stop_reason": "tool_use",
+     "rows": 5,
+     "questions": 0,
+     "per_question": [
+      {
+       "q": 1,
+       "rejected": {
+        "side": 1
+       },
+       "spans": 4,
+       "answers": 4,
+       "shared": 0,
+       "reason": "no_shared"
+      },
+      {
+       "q": 2,
+       "rejected": {},
+       "spans": 4,
+       "answers": 3,
+       "shared": 0,
+       "reason": "no_shared"
+      },
+      {
+       "q": 3,
+       "rejected": {},
+       "spans": 5,
+       "answers": 4,
+       "shared": 0,
+       "reason": "no_shared"
+      },
+      {
+       "q": 4,
+       "rejected": {},
+       "spans": 5,
+       "answers": 5,
+       "shared": 0,
+       "reason": "no_shared"
+      },
+      {
+       "q": 5,
+       "rejected": {
+        "bad_units": 4
+       },
+       "spans": 3,
+       "answers": 3,
+       "shared": 0,
+       "reason": "no_shared"
+      }
+     ]
+    },
+    "selected_seconds": 118.0,
+    "status": "ready",
+    "titles": [
+     "لماذا دعا رئيس الحكومة الإسبانية بيدرو سانشيز لانتخابات مبكرة؟",
+     "هل يحسم تحالف الحزب الشعبي مع فوكس مصير الحكم في إسبانيا؟",
+     "كيف يغيّر صعود فوكس اليميني المتطرف مستقبل إسبانيا؟"
+    ],
+    "questions": [
+     {
+      "text": "ما الأسباب التي دفعت بيدرو سانشيز للدعوة إلى انتخابات مبكرة؟",
+      "answers": [
+       {
+        "n": 11,
+        "fit": "direct",
+        "view": "رفض البرلمان قانون الإسكان",
+        "side": "الحزب الاشتراكي (سانشيز)",
+        "view_count": 2,
+        "selected": false,
+        "bite_id": "v94PS4ObOiQ:g216"
+       },
+       {
+        "n": 9,
+        "fit": "direct",
+        "view": "رفض البرلمان قانون الإسكان",
+        "side": "الحزب الاشتراكي (سانشيز)",
+        "view_count": 2,
+        "selected": true,
+        "bite_id": "fniYC1FIO-Q:g776"
+       },
+       {
+        "n": 8,
+        "fit": "weak",
+        "view": "استياء اجتماعي وحوادث قطارات",
+        "view_count": 1,
+        "selected": false,
+        "bite_id": "fniYC1FIO-Q:g571"
+       },
+       {
+        "n": 15,
+        "fit": "weak",
+        "view": "هشاشة تحالفه الحكومي الواسع",
+        "view_count": 1,
+        "selected": true,
+        "bite_id": "7Lduaj8GvAU:g2384"
+       },
+       {
+        "n": 3,
+        "fit": "direct",
+        "view": "أزمة السكن وعرقلة اليمين",
+        "side": "الحزب الاشتراكي (سانشيز)",
+        "view_count": 1,
+        "selected": false,
+        "bite_id": "O6e1L9r9sF0:g1154"
+       }
+      ]
+     },
+     {
+      "text": "ما العوامل التي أضعفت شعبية بيدرو سانشيز قبل الانتخابات؟",
+      "answers": [
+       {
+        "n": 8,
+        "fit": "direct",
+        "view": "استياء اجتماعي وحوادث قطارات",
+        "side": "تحالف اليمين (الحزب الشعبي وفوكس)",
+        "view_count": 1,
+        "selected": true,
+        "bite_id": "fniYC1FIO-Q:g571"
+       },
+       {
+        "n": 13,
+        "fit": "direct",
+        "view": "أزمة سكن وغلاء وفساد",
+        "side": "تحالف اليمين (الحزب الشعبي وفوكس)",
+        "view_count": 1,
+        "selected": true,
+        "bite_id": "v94PS4ObOiQ:g341"
+       },
+       {
+        "n": 16,
+        "fit": "direct",
+        "view": "تسوية أوضاع المهاجرين",
+        "side": "تحالف اليمين (الحزب الشعبي وفوكس)",
+        "view_count": 1,
+        "selected": false,
+        "bite_id": "7Lduaj8GvAU:g2470"
+       }
+      ]
+     },
+     {
+      "text": "هل سيتحالف الحزب الشعبي مع فوكس لتشكيل الحكومة؟",
+      "answers": [
+       {
+        "n": 12,
+        "fit": "direct",
+        "view": "تحالف مرجح استمرارا للتعاون المحلي",
+        "side": "تحالف اليمين (الحزب الشعبي وفوكس)",
+        "view_count": 1,
+        "selected": false,
+        "bite_id": "v94PS4ObOiQ:g294"
+       },
+       {
+        "n": 5,
+        "fit": "direct",
+        "view": "لا بديل لنيل الأغلبية المطلقة",
+        "side": "تحالف اليمين (الحزب الشعبي وفوكس)",
+        "view_count": 1,
+        "selected": false,
+        "bite_id": "fniYC1FIO-Q:g212"
+       },
+       {
+        "n": 17,
+        "fit": "direct",
+        "view": "فوز فيخو مرهون بالتحالف مع فوكس",
+        "side": "تحالف اليمين (الحزب الشعبي وفوكس)",
+        "view_count": 1,
+        "selected": false,
+        "bite_id": "7Lduaj8GvAU:g2582"
+       },
+       {
+        "n": 6,
+        "fit": "direct",
+        "view": "تحالف وطني غير مسبوق يخشاه اليسار",
+        "side": "الحزب الاشتراكي (سانشيز)",
+        "view_count": 1,
+        "selected": false,
+        "bite_id": "fniYC1FIO-Q:g407"
+       }
+      ]
+     },
+     {
+      "text": "كيف سينعكس دخول فوكس في الحكومة على سياسات إسبانيا؟",
+      "answers": [
+       {
+        "n": 10,
+        "fit": "direct",
+        "view": "مطالبة فوكس بحقائب وزارية",
+        "side": "تحالف اليمين (الحزب الشعبي وفوكس)",
+        "view_count": 2,
+        "selected": false,
+        "bite_id": "fniYC1FIO-Q:g1135"
+       },
+       {
+        "n": 18,
+        "fit": "direct",
+        "view": "مطالبة فوكس بحقائب وزارية",
+        "side": "الحزب الاشتراكي (سانشيز)",
+        "view_count": 2,
+        "selected": false,
+        "bite_id": "7Lduaj8GvAU:g2687"
+       },
+       {
+        "n": 14,
+        "fit": "direct",
+        "view": "تراجع دعم القضية الفلسطينية",
+        "side": "تحالف اليمين (الحزب الشعبي وفوكس)",
+        "view_count": 1,
+        "selected": false,
+        "bite_id": "v94PS4ObOiQ:g1139"
+       },
+       {
+        "n": 19,
+        "fit": "direct",
+        "view": "تقليص الميزانية وضرر اجتماعي",
+        "side": "تحالف اليمين (الحزب الشعبي وفوكس)",
+        "view_count": 1,
+        "selected": false,
+        "bite_id": "GRoWkjMZhxQ:g698"
+       },
+       {
+        "n": 21,
+        "fit": "weak",
+        "view": "برنامج هجرة فوكس غير واقعي",
+        "view_count": 1,
+        "selected": false,
+        "bite_id": "YS3hEfFr96c:g835"
+       }
+      ]
+     },
+     {
+      "text": "ما دلالة ارتفاع نسبة المشاركة في الانتخابات الإسبانية؟",
+      "answers": [
+       {
+        "n": 1,
+        "fit": "direct",
+        "view": "نسبة تاريخية تعكس انقساما حادا",
+        "view_count": 2,
+        "selected": false,
+        "bite_id": "O6e1L9r9sF0:g212"
+       },
+       {
+        "n": 2,
+        "fit": "direct",
+        "view": "نسبة تاريخية تعكس انقساما حادا",
+        "view_count": 2,
+        "selected": false,
+        "bite_id": "O6e1L9r9sF0:g462"
+       },
+       {
+        "n": 4,
+        "fit": "direct",
+        "view": "رقم قياسي منذ 1996",
+        "view_count": 1,
+        "selected": false,
+        "bite_id": "fniYC1FIO-Q:g154"
+       },
+       {
+        "n": 7,
+        "fit": "direct",
+        "view": "تعبئة كبرى تسبق تناوبا على السلطة",
+        "view_count": 1,
+        "selected": false,
+        "bite_id": "fniYC1FIO-Q:g525"
+       },
+       {
+        "n": 20,
+        "fit": "weak",
+        "view": "استقطاب حاد حفز الناخبين",
+        "view_count": 1,
+        "selected": false,
+        "bite_id": "YS3hEfFr96c:g461"
+       }
+      ]
+     }
+    ],
+    "context": [
+     {
+      "n": 22,
+      "selected": true,
+      "bite_id": "O6e1L9r9sF0:g154"
+     }
+    ],
+    "bites": [
+     {
+      "bite_id": "O6e1L9r9sF0:g212",
+      "video_id": "O6e1L9r9sF0",
+      "channel": "الميادين",
+      "bloc": "arabic",
+      "orientation": "مقربة من النظام الإيراني",
+      "speaker": "علي حجازي",
+      "speaker_original": "علي حجازي",
+      "speaker_role": "موفد الميادين إلى إسبانيا",
+      "is_host": false,
+      "type": "fact",
+      "start": 212.84,
+      "end": 239.38,
+      "summary_ar": "يوضح مراسل الميادين علي حجازي أن نسبة الإقبال على التصويت في إسبانيا تاريخية ولم تسجل منذ السبعينيات وتدل على انقسام حاد.",
+      "setting": "studio",
+      "source_channel": "",
+      "voice": "analyst",
+      "original_of": null,
+      "heard": true
+     },
+     {
+      "bite_id": "O6e1L9r9sF0:g462",
+      "video_id": "O6e1L9r9sF0",
+      "channel": "الميادين",
+      "bloc": "arabic",
+      "orientation": "مقربة من النظام الإيراني",
+      "speaker": "موسى عاصي",
+      "speaker_original": "موسى عاصي",
+      "speaker_role": "محلل الميادين للشؤون الأوروبية والدولية",
+      "is_host": false,
+      "type": "fact",
+      "start": 457.98,
+      "end": 483.56,
+      "summary_ar": "يؤكد المحلل موسى عاصي أن نسبة التصويت كسرت الرقم القياسي المسجل عام 1993 بفضل استجابة القواعد اليسارية لدعوة سانشيز.",
+      "setting": "studio",
+      "source_channel": "",
+      "voice": "analyst",
+      "original_of": null,
+      "heard": true
+     },
+     {
+      "bite_id": "O6e1L9r9sF0:g1154",
+      "video_id": "O6e1L9r9sF0",
+      "channel": "الميادين",
+      "bloc": "arabic",
+      "orientation": "مقربة من النظام الإيراني",
+      "speaker": "علي حجازي",
+      "speaker_original": "علي حجازي",
+      "speaker_role": "موفد الميادين إلى إسبانيا",
+      "is_host": false,
+      "type": "opinion",
+      "start": 1154.0,
+      "end": 1185.0,
+      "summary_ar": "يذكر مراسل الميادين علي حجازي أن أزمة السكن كانت العامل الحاسم في الدعوة لانتخابات مبكرة بعد عرقلة اليمين لمشروع القانون.",
+      "setting": "studio",
+      "source_channel": "",
+      "voice": "analyst",
+      "original_of": null,
+      "heard": null
+     },
+     {
+      "bite_id": "fniYC1FIO-Q:g154",
+      "video_id": "fniYC1FIO-Q",
+      "channel": "FRANCE 24",
+      "bloc": "french",
+      "orientation": "فرنسي حكومي",
+      "speaker": "مود بوتي جوفيه",
+      "speaker_original": "Maude Petit-Jové",
+      "speaker_role": "مراسلة القناة في إسبانيا",
+      "is_host": false,
+      "type": "fact",
+      "start": 154.38,
+      "end": 179.98,
+      "summary_ar": "المراسلة تشير إلى تسجيل نسبة مشاركة قياسية في الانتخابات الإسبانية تعد الأعلى منذ عام 1996.",
+      "setting": "studio",
+      "source_channel": "",
+      "voice": "analyst",
+      "original_of": null,
+      "heard": true
+     },
+     {
+      "bite_id": "fniYC1FIO-Q:g212",
+      "video_id": "fniYC1FIO-Q",
+      "channel": "FRANCE 24",
+      "bloc": "french",
+      "orientation": "فرنسي حكومي",
+      "speaker": "مود بوتي جوفيه",
+      "speaker_original": "Maude Petit-Jové",
+      "speaker_role": "مراسلة القناة في إسبانيا",
+      "is_host": false,
+      "type": "opinion",
+      "start": 212.8,
+      "end": 230.68,
+      "summary_ar": "المراسلة ترى أن تصدر الحزب الشعبي يرجح تحالفه مع فوكس لعدم وجود بديل لنيل الأغلبية المطلقة.",
+      "setting": "studio",
+      "source_channel": "",
+      "voice": "analyst",
+      "original_of": null,
+      "heard": true
+     },
+     {
+      "bite_id": "fniYC1FIO-Q:g407",
+      "video_id": "fniYC1FIO-Q",
+      "channel": "FRANCE 24",
+      "bloc": "french",
+      "orientation": "فرنسي حكومي",
+      "speaker": "بولين غودار",
+      "speaker_original": "Pauline Godart",
+      "speaker_role": "موفدة خاصة للقناة إلى إسبانيا",
+      "is_host": false,
+      "type": "opinion",
+      "start": 406.34,
+      "end": 419.72,
+      "summary_ar": "الموفدة الخاصة توضح أن التحالف بين الحزب الشعبي وفوكس سيكون الأول من نوعه على المستوى الوطني.",
+      "setting": "studio",
+      "source_channel": "",
+      "voice": "analyst",
+      "original_of": null,
+      "heard": true
+     },
+     {
+      "bite_id": "fniYC1FIO-Q:g525",
+      "video_id": "fniYC1FIO-Q",
+      "channel": "FRANCE 24",
+      "bloc": "french",
+      "orientation": "فرنسي حكومي",
+      "speaker": "بينوا بيليستراندي",
+      "speaker_original": "Benoît Pellistrandi",
+      "speaker_role": "مؤرخ وباحث فرنسي متخصص في الشأن الإسباني",
+      "is_host": false,
+      "type": "opinion",
+      "start": 525.0,
+      "end": 548.0,
+      "summary_ar": "المؤرخ يوضح أن التعبئة الكبيرة في الانتخابات الإسبانية كانت تاريخيا تؤدي دوما إلى التناوب على السلطة.",
+      "setting": "studio",
+      "source_channel": "",
+      "voice": "analyst",
+      "original_of": null,
+      "heard": null
+     },
+     {
+      "bite_id": "fniYC1FIO-Q:g571",
+      "video_id": "fniYC1FIO-Q",
+      "channel": "FRANCE 24",
+      "bloc": "french",
+      "orientation": "فرنسي حكومي",
+      "speaker": "بينوا بيليستراندي",
+      "speaker_original": "Benoît Pellistrandi",
+      "speaker_role": "مؤرخ وباحث فرنسي متخصص في الشأن الإسباني",
+      "is_host": false,
+      "type": "fact",
+      "start": 571.0,
+      "end": 600.0,
+      "summary_ar": "المؤرخ يستعرض العوامل التي أضعفت موقف سانشيز ومنها استياء اجتماعي وحوادث قطارات مميتة.",
+      "setting": "studio",
+      "source_channel": "",
+      "voice": "analyst",
+      "original_of": null,
+      "heard": null
+     },
+     {
+      "bite_id": "fniYC1FIO-Q:g776",
+      "video_id": "fniYC1FIO-Q",
+      "channel": "FRANCE 24",
+      "bloc": "french",
+      "orientation": "فرنسي حكومي",
+      "speaker": "برونو دارو",
+      "speaker_original": "Bruno Daroux",
+      "speaker_role": "محلل القناة للشؤون الدولية",
+      "is_host": false,
+      "type": "opinion",
+      "start": 776.0,
+      "end": 805.0,
+      "summary_ar": "المحلل يرى أن رفض البرلمان لقوانين الإسكان لم يترك خيارا لسانشيز سوى الدعوة لانتخابات مبكرة.",
+      "setting": "studio",
+      "source_channel": "",
+      "voice": "analyst",
+      "original_of": null,
+      "heard": null
+     },
+     {
+      "bite_id": "fniYC1FIO-Q:g1135",
+      "video_id": "fniYC1FIO-Q",
+      "channel": "FRANCE 24",
+      "bloc": "french",
+      "orientation": "فرنسي حكومي",
+      "speaker": "بينوا بيليستراندي",
+      "speaker_original": "Benoît Pellistrandi",
+      "speaker_role": "مؤرخ وباحث فرنسي متخصص في الشأن الإسباني",
+      "is_host": false,
+      "type": "forecast",
+      "start": 1135.0,
+      "end": 1158.0,
+      "summary_ar": "المؤرخ يتوقع أن يطالب حزب فوكس بحقائب وزارية بعد تحقيقه فوزا معنويا كبيرا في الانتخابات.",
+      "setting": "studio",
+      "source_channel": "",
+      "voice": "analyst",
+      "original_of": null,
+      "heard": null
+     },
+     {
+      "bite_id": "v94PS4ObOiQ:g216",
+      "video_id": "v94PS4ObOiQ",
+      "channel": "Habertürk",
+      "bloc": "turkish",
+      "orientation": "قريب من الحكومة",
+      "speaker": "نوري سالك",
+      "speaker_original": "Nuri Salık",
+      "speaker_role": "أستاذ مشارك في جامعة أنقرة يلدرم بيازيد",
+      "is_host": false,
+      "type": "fact",
+      "start": 216.0,
+      "end": 248.0,
+      "summary_ar": "يوضح نوري سالك أن خروج أزمة السكن عن السيطرة ورفض البرلمان لمشاريع قوانين بيدرو سانشيز دفعاه للدعوة إلى انتخابات مبكرة في إسبانيا.",
+      "setting": "studio",
+      "source_channel": "",
+      "voice": "analyst",
+      "original_of": null,
+      "heard": null
+     },
+     {
+      "bite_id": "v94PS4ObOiQ:g294",
+      "video_id": "v94PS4ObOiQ",
+      "channel": "Habertürk",
+      "bloc": "turkish",
+      "orientation": "قريب من الحكومة",
+      "speaker": "نوري سالك",
+      "speaker_original": "Nuri Salık",
+      "speaker_role": "أستاذ مشارك في جامعة أنقرة يلدرم بيازيد",
+      "is_host": false,
+      "type": "forecast",
+      "start": 294.0,
+      "end": 325.0,
+      "summary_ar": "يرجح نوري سالك تحالف الحزب الشعبي المحافظ مع حزب فوكس اليميني المتطرف لتشكيل حكومة في إسبانيا بناءً على تعاونهما المحلي في أربعة أقاليم.",
+      "setting": "studio",
+      "source_channel": "",
+      "voice": "analyst",
+      "original_of": null,
+      "heard": null
+     },
+     {
+      "bite_id": "v94PS4ObOiQ:g341",
+      "video_id": "v94PS4ObOiQ",
+      "channel": "Habertürk",
+      "bloc": "turkish",
+      "orientation": "قريب من الحكومة",
+      "speaker": "نوري سالك",
+      "speaker_original": "Nuri Salık",
+      "speaker_role": "أستاذ مشارك في جامعة أنقرة يلدرم بيازيد",
+      "is_host": false,
+      "type": "opinion",
+      "start": 341.0,
+      "end": 368.0,
+      "summary_ar": "يرى نوري سالك أن عجز بيدرو سانشيز عن معالجة أزمة السكن وغلاء المعيشة وقضايا الفساد يجعل هزيمة حزبه الاشتراكي في الانتخابات الإسبانية أمرًا حتميًا.",
+      "setting": "studio",
+      "source_channel": "",
+      "voice": "analyst",
+      "original_of": null,
+      "heard": null
+     },
+     {
+      "bite_id": "v94PS4ObOiQ:g1139",
+      "video_id": "v94PS4ObOiQ",
+      "channel": "Habertürk",
+      "bloc": "turkish",
+      "orientation": "قريب من الحكومة",
+      "speaker": "نوري سالك",
+      "speaker_original": "Nuri Salık",
+      "speaker_role": "أستاذ مشارك في جامعة أنقرة يلدرم بيازيد",
+      "is_host": false,
+      "type": "forecast",
+      "start": 1139.0,
+      "end": 1165.0,
+      "summary_ar": "يرى نوري سالك أن وصول حكومة يمينية محافظة بمشاركة اليمين المتطرف في إسبانيا قد يؤدي إلى تراجع اهتمام مدريد ودعمها للقضية الفلسطينية.",
+      "setting": "studio",
+      "source_channel": "",
+      "voice": "analyst",
+      "original_of": null,
+      "heard": null
+     },
+     {
+      "bite_id": "7Lduaj8GvAU:g2384",
+      "video_id": "7Lduaj8GvAU",
+      "channel": "Дождь",
+      "bloc": "russian",
+      "orientation": "معارض في المنفى",
+      "speaker": "ديمتري كوجورين",
+      "speaker_original": "Дмитрий Кожурин",
+      "speaker_role": "صحفي ومحلل سياسي مقيم في إسبانيا",
+      "is_host": false,
+      "type": "opinion",
+      "start": 2384.0,
+      "end": 2417.0,
+      "summary_ar": "يرى الصحفي ديمتري كوجورين أن التحديات التي واجهت رئيس الوزراء الإسباني بيدرو سانشيز تعود لاعتماده على تحالف عريض ومعقد.",
+      "setting": "studio",
+      "source_channel": "",
+      "voice": "analyst",
+      "original_of": null,
+      "heard": null
+     },
+     {
+      "bite_id": "7Lduaj8GvAU:g2470",
+      "video_id": "7Lduaj8GvAU",
+      "channel": "Дождь",
+      "bloc": "russian",
+      "orientation": "معارض في المنفى",
+      "speaker": "ديمتري كوجورين",
+      "speaker_original": "Дмитрий Кожурин",
+      "speaker_role": "صحفي ومحلل سياسي مقيم في إسبانيا",
+      "is_host": false,
+      "type": "opinion",
+      "start": 2470.0,
+      "end": 2500.0,
+      "summary_ar": "يشير الصحفي ديمتري كوجورين إلى أن قرار تسوية أوضاع المهاجرين غير النظاميين لعب دورًا رئيسيًا في تصاعد أزمات سانشيز.",
+      "setting": "studio",
+      "source_channel": "",
+      "voice": "analyst",
+      "original_of": null,
+      "heard": null
+     },
+     {
+      "bite_id": "7Lduaj8GvAU:g2582",
+      "video_id": "7Lduaj8GvAU",
+      "channel": "Дождь",
+      "bloc": "russian",
+      "orientation": "معارض في المنفى",
+      "speaker": "ديمتري كوجورين",
+      "speaker_original": "Дмитрий Кожурин",
+      "speaker_role": "صحفي ومحلل سياسي مقيم في إسبانيا",
+      "is_host": false,
+      "type": "opinion",
+      "start": 2582.0,
+      "end": 2613.0,
+      "summary_ar": "يرى الصحفي ديمتري كوجورين أن فوز زعيم الحزب الشعبي ألبرتو نونييث فيخو برئاسة الحكومة الإسبانية مرهون بالتحالف مع حزب فوكس.",
+      "setting": "studio",
+      "source_channel": "",
+      "voice": "analyst",
+      "original_of": null,
+      "heard": null
+     },
+     {
+      "bite_id": "7Lduaj8GvAU:g2687",
+      "video_id": "7Lduaj8GvAU",
+      "channel": "Дождь",
+      "bloc": "russian",
+      "orientation": "معارض في المنفى",
+      "speaker": "ديمتري كوجورين",
+      "speaker_original": "Дмитрий Кожурин",
+      "speaker_role": "صحفي ومحلل سياسي مقيم في إسبانيا",
+      "is_host": false,
+      "type": "opinion",
+      "start": 2687.0,
+      "end": 2711.0,
+      "summary_ar": "يلفت الصحفي ديمتري كوجورين إلى أن تحالف اليمين قد يمنح حزب فوكس حقائب وزارية في إسبانيا لأول مرة وبصورة علنية.",
+      "setting": "studio",
+      "source_channel": "",
+      "voice": "analyst",
+      "original_of": null,
+      "heard": null
+     },
+     {
+      "bite_id": "GRoWkjMZhxQ:g698",
+      "video_id": "GRoWkjMZhxQ",
+      "channel": "فرانس 24 عربي",
+      "bloc": "arabic",
+      "orientation": "فرنسي حكومي",
+      "speaker": "عدنان الأيوبي",
+      "speaker_original": "عدنان الأيوبي",
+      "speaker_role": "صحفي من مدريد",
+      "is_host": false,
+      "type": "opinion",
+      "start": 697.58,
+      "end": 714.62,
+      "summary_ar": "رغبة حزب فوكس الإسباني في تقليص الميزانية العامة بنحو 122 مليار يورو ستنعكس سلبًا على الخدمات الاجتماعية والصحية.",
+      "setting": "studio",
+      "source_channel": "",
+      "voice": "analyst",
+      "original_of": null,
+      "heard": true
+     },
+     {
+      "bite_id": "YS3hEfFr96c:g461",
+      "video_id": "YS3hEfFr96c",
+      "channel": "الجزيرة",
+      "bloc": "arabic",
+      "orientation": "قطري",
+      "speaker": "كارميلو إنسيناس",
+      "speaker_original": "Carmelo Encinas",
+      "speaker_role": "محلل سياسي إسباني",
+      "is_host": false,
+      "type": "opinion",
+      "start": 461.95,
+      "end": 483.96,
+      "summary_ar": "تفسير الإقبال الكبير يعود لحالة الاستقطاب ومحاولة المرشحين حشد ناخبيهم بخطابات قوية.",
+      "setting": "studio",
+      "source_channel": "",
+      "voice": "analyst",
+      "original_of": null,
+      "heard": true
+     },
+     {
+      "bite_id": "YS3hEfFr96c:g835",
+      "video_id": "YS3hEfFr96c",
+      "channel": "الجزيرة",
+      "bloc": "arabic",
+      "orientation": "قطري",
+      "speaker": "ميغيل دورس بياريخو",
+      "speaker_original": "Miguel D'Ors Villarejo",
+      "speaker_role": "خبير اقتصادي ومحلل سياسي إسباني",
+      "is_host": false,
+      "type": "opinion",
+      "start": 834.9,
+      "end": 860.54,
+      "summary_ar": "طرح حزب فوكس لتغيير جذري في ملف الهجرة غير واقعي لأن إسبانيا لا يمكنها الاستغناء عنها.",
+      "setting": "studio",
+      "source_channel": "",
+      "voice": "analyst",
+      "original_of": null,
+      "heard": true
+     },
+     {
+      "bite_id": "O6e1L9r9sF0:g154",
+      "video_id": "O6e1L9r9sF0",
+      "channel": "الميادين",
+      "bloc": "arabic",
+      "orientation": "مقربة من النظام الإيراني",
+      "speaker": "بيدرو سانشيز",
+      "speaker_original": "Pedro Sánchez",
+      "speaker_role": "رئيس الحكومة الإسبانية",
+      "is_host": false,
+      "type": "opinion",
+      "start": 153.92,
+      "end": 182.92,
+      "summary_ar": "يؤكد رئيس الحكومة الإسبانية بيدرو سانشيز أن الانتخابات توجه رسالة واضحة لأوروبا ويدعو لقبول إرادة الشعب.",
+      "setting": "external",
+      "source_channel": "",
+      "voice": "actor",
+      "original_of": null,
+      "heard": true
+     }
+    ],
+    "error": "",
+    "extracted": 64,
+    "cost": {
+     "claude": {
+      "claude-haiku-5-5": 0.00141,
+      "claude-sonnet-5": 0.12354
+     },
+     "gemini": 1.1088,
+     "proxy_bytes": 15584197
+    }
+   }
   },
   {
    "id": "61bd4f0d3ce1",
