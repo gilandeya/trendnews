@@ -730,7 +730,810 @@
     }
    ],
    "qa_requested_at": "2026-12-01T10:55:40.057093+00:00",
-   "selected_from": 2078
+   "selected_from": 2078,
+   "topic_issue": 2083,
+   "qa": {
+    "attempts": 1,
+    "at": "2026-12-01T10:58:16.133315+00:00",
+    "videos": [
+     {
+      "video_id": "zgYotPzyUrU",
+      "channel": "العربية",
+      "bloc": "arabic",
+      "minutes": 21.1,
+      "bites": 12,
+      "rejected": 0
+     },
+     {
+      "video_id": "59NRunR1gPY",
+      "channel": "ILTV",
+      "bloc": "israeli",
+      "minutes": 12.5,
+      "bites": 8,
+      "rejected": 0
+     },
+     {
+      "video_id": "SNXKQX51vpE",
+      "channel": "BBC Persian",
+      "bloc": "persian",
+      "minutes": 13.7,
+      "bites": 3,
+      "rejected": 8,
+      "rejected_why": {
+       "ترجمة صوتية بلغة غير العربية فوق المتحدث": 8
+      }
+     },
+     {
+      "video_id": "dJM8_smdUrg",
+      "channel": "凤凰卫视",
+      "bloc": "chinese",
+      "minutes": 3.5,
+      "bites": 1,
+      "rejected": 0
+     },
+     {
+      "video_id": "FzDW3lB2XfQ",
+      "channel": "سكاي نيوز عربية",
+      "bloc": "arabic",
+      "minutes": 11.7,
+      "bites": 6,
+      "rejected": 0
+     },
+     {
+      "video_id": "JCKOjvFoTms",
+      "channel": "الجزيرة",
+      "bloc": "arabic",
+      "minutes": 6.4,
+      "bites": 5,
+      "rejected": 0
+     },
+     {
+      "video_id": "UC5gaSWMx0w",
+      "channel": "الميادين",
+      "bloc": "arabic",
+      "minutes": 16.8,
+      "bites": 4,
+      "rejected": 0
+     }
+    ],
+    "video_scores": {
+     "dOONN2Udzy8": 0,
+     "SNXKQX51vpE": 1,
+     "v94PS4ObOiQ": 0,
+     "DuwqRS2urAE": 2,
+     "59NRunR1gPY": 3,
+     "ZLFrxKmcPTM": 1,
+     "wyJ-nn_KX44": 2,
+     "SRkl0y6f7gk": 0,
+     "5Y4fj9Z9oyM": 0,
+     "2MxF8sQFFKE": 0,
+     "VInBChOVQ6k": 3,
+     "CYLyor4lFC8": 3,
+     "JCKOjvFoTms": 3,
+     "L8Sv4BMDsBU": 3,
+     "zgYotPzyUrU": 3,
+     "ts1F8OyVvRM": 2,
+     "rZZuqqgT0v4": 3,
+     "lEBRKeev__w": 1,
+     "3qwfUiM12Gw": 0,
+     "UC5gaSWMx0w": 1,
+     "FzDW3lB2XfQ": 3,
+     "jUzPUdfHXJU": 2,
+     "OA-Y9En-l40": 1,
+     "dJM8_smdUrg": 1
+    },
+    "gemini_cost": 0.4966,
+    "gemini_rejected": 8,
+    "channels": 7,
+    "answer_channels": 6,
+    "originals": [
+     {
+      "bite_id": "zgYotPzyUrU:g46",
+      "source_channel": "",
+      "found": false,
+      "queries": [
+       "בנימין נתניהו"
+      ],
+      "candidate": "tXTYmL93ylI",
+      "candidates": [
+       "i9QdthvVDHY",
+       "0ig1Tpsywno",
+       "tXTYmL93ylI"
+      ],
+      "reason": "لم يُعثر على الكلام"
+     },
+     {
+      "bite_id": "zgYotPzyUrU:g276",
+      "source_channel": "",
+      "found": false,
+      "queries": [
+       "גדי איזנקוט"
+      ],
+      "candidate": "6CXXWm6Wdtw",
+      "candidates": [
+       "oafPZXmZFBM",
+       "DC_hcg6yQ8A",
+       "6CXXWm6Wdtw"
+      ],
+      "reason": "لم يُعثر على الكلام"
+     }
+    ],
+    "originals_found": 0,
+    "read_dropped": 4,
+    "read_dropped_speakers": [
+     "بنيامين نتنياهو",
+     "غادي آيزنكوت"
+    ],
+    "source": "gemini",
+    "failures": [],
+    "not_analysts": {
+     "kind": 1
+    },
+    "plan": {
+     "attempts": [
+      {
+       "model": "claude-sonnet-5",
+       "stop_reason": "tool_use",
+       "bites": 34,
+       "rows": 5,
+       "raw_type": "list",
+       "answers": 22,
+       "bad_n": 0,
+       "error": ""
+      }
+     ]
+    },
+    "verify": {
+     "checked": 22,
+     "ok": 15,
+     "no_match": 3,
+     "failed": 4,
+     "no_text": 0,
+     "left": 0,
+     "audio_seconds": 1049,
+     "skipped": "",
+     "cut_off": 2,
+     "seconds": 398
+    },
+    "capped": 4,
+    "echo": {
+     "stop_reason": "tool_use",
+     "rows": 3,
+     "questions": 3,
+     "per_question": [
+      {
+       "q": 1,
+       "rejected": {},
+       "spans": 6,
+       "answers": 4,
+       "shared": 1,
+       "reason": ""
+      },
+      {
+       "q": 2,
+       "rejected": {},
+       "spans": 6,
+       "answers": 4,
+       "shared": 1,
+       "reason": ""
+      },
+      {
+       "q": 3,
+       "rejected": {},
+       "spans": 8,
+       "answers": 3,
+       "shared": 2,
+       "reason": ""
+      }
+     ]
+    },
+    "selected_seconds": 113.3,
+    "status": "ready",
+    "titles": [
+     "لماذا فشلت مفاوضات نتنياهو وآيزنكوت لتشكيل حكومة وحدة؟",
+     "ما البديل أمام آيزنكوت بعد انهيار خيار الوحدة مع نتنياهو؟",
+     "كيف يناور نتنياهو لعرقلة حكومة آيزنكوت؟"
+    ],
+    "questions": [
+     {
+      "text": "لماذا يرفض آيزنكوت الدخول في ائتلاف مع نتنياهو؟",
+      "answers": [
+       {
+        "n": 3,
+        "fit": "direct",
+        "view": "رفض التخلي عن حلفائه السياسيين",
+        "side": "آيزنكوت",
+        "view_count": 1,
+        "echo_role": "primary",
+        "echo_rank": 0,
+        "echo_count": 1,
+        "selected": true,
+        "bite_id": "59NRunR1gPY:g88"
+       },
+       {
+        "n": 7,
+        "fit": "weak",
+        "view": "رفض ليبرمان وجود نتنياهو معهم",
+        "side": "آيزنكوت",
+        "view_count": 1,
+        "echo_role": "echo",
+        "echo_of": "59NRunR1gPY:g88",
+        "echo_idea": "مشكلة ليبرمان وبينيت تحديدا",
+        "selected": true,
+        "bite_id": "FzDW3lB2XfQ:g96"
+       },
+       {
+        "n": 10,
+        "fit": "direct",
+        "view": "فقدان الثقة لنقضه اتفاقات سابقة",
+        "side": "آيزنكوت",
+        "view_count": 1,
+        "selected": true,
+        "bite_id": "JCKOjvFoTms:g449"
+       },
+       {
+        "n": 8,
+        "fit": "direct",
+        "view": "انعدام ثقة شخصية متبادلة بينهما",
+        "side": "آيزنكوت",
+        "view_count": 1,
+        "selected": true,
+        "bite_id": "FzDW3lB2XfQ:g262"
+       }
+      ],
+      "echo": {
+       "masters": [
+        {
+         "n": 3,
+         "side": "a",
+         "rank": "primary",
+         "echo_count": 1,
+         "bite_id": "59NRunR1gPY:g88",
+         "segments": [
+          {
+           "idea": 1,
+           "label": "آيزنكوت متمسك بشركائه الحاليين"
+          },
+          {
+           "idea": 2,
+           "label": "مشكلة ليبرمان وبينيت تحديدا"
+          }
+         ]
+        }
+       ],
+       "echoes": [
+        {
+         "n": 7,
+         "of": 3,
+         "idea": 2,
+         "label": "مشكلة ليبرمان وبينيت تحديدا",
+         "bite_id": "FzDW3lB2XfQ:g96",
+         "of_bite": "59NRunR1gPY:g88"
+        }
+       ]
+      }
+     },
+     {
+      "text": "ما الذي يدفع نتنياهو للإصرار على البقاء في السلطة؟",
+      "answers": [
+       {
+        "n": 14,
+        "fit": "direct",
+        "view": "تكتيك لبقائه السياسي لا الاستقرار",
+        "side": "نتنياهو",
+        "view_count": 1,
+        "echo_role": "primary",
+        "echo_rank": 0,
+        "echo_count": 1,
+        "selected": false,
+        "bite_id": "UC5gaSWMx0w:g1829"
+       },
+       {
+        "n": 12,
+        "fit": "direct",
+        "view": "حماية مصيره الشخصي لا الإرث",
+        "side": "نتنياهو",
+        "view_count": 1,
+        "echo_role": "echo",
+        "echo_of": "UC5gaSWMx0w:g1829",
+        "echo_idea": "إرثه السياسي ومكاسبه الحزبية",
+        "selected": false,
+        "bite_id": "JCKOjvFoTms:g868"
+       },
+       {
+        "n": 1,
+        "fit": "direct",
+        "view": "الخوف من السجن لا السياسة فقط",
+        "side": "نتنياهو",
+        "view_count": 1,
+        "selected": false,
+        "bite_id": "zgYotPzyUrU:g605"
+       },
+       {
+        "n": 2,
+        "fit": "weak",
+        "view": "استغلال الحوادث الأمنية لتأجيل المحاكمة",
+        "side": "نتنياهو",
+        "view_count": 1,
+        "selected": false,
+        "bite_id": "zgYotPzyUrU:g1099"
+       }
+      ],
+      "echo": {
+       "masters": [
+        {
+         "n": 14,
+         "side": "a",
+         "rank": "primary",
+         "echo_count": 1,
+         "bite_id": "UC5gaSWMx0w:g1829",
+         "segments": [
+          {
+           "idea": 2,
+           "label": "إرثه السياسي ومكاسبه الحزبية"
+          },
+          {
+           "idea": 4,
+           "label": "التناوب مع آيزنكوت تكتيك للبقاء السياسي"
+          }
+         ]
+        }
+       ],
+       "echoes": [
+        {
+         "n": 12,
+         "of": 14,
+         "idea": 2,
+         "label": "إرثه السياسي ومكاسبه الحزبية",
+         "bite_id": "JCKOjvFoTms:g868",
+         "of_bite": "UC5gaSWMx0w:g1829"
+        }
+       ]
+      }
+     },
+     {
+      "text": "ما البديل المطروح أمام آيزنكوت بعد فشل خيار الوحدة؟",
+      "answers": [
+       {
+        "n": 4,
+        "fit": "direct",
+        "view": "حكومة أقلية بدعم عربي",
+        "side": "آيزنكوت",
+        "view_count": 1,
+        "echo_role": "primary",
+        "echo_rank": 0,
+        "echo_count": 2,
+        "selected": false,
+        "bite_id": "59NRunR1gPY:g164"
+       },
+       {
+        "n": 9,
+        "fit": "direct",
+        "view": "حكومة أقلية مفضلة منذ البداية",
+        "side": "آيزنكوت",
+        "view_count": 1,
+        "echo_role": "echo",
+        "echo_of": "59NRunR1gPY:g164",
+        "echo_idea": "التوجه لتشكيل حكومة أقلية",
+        "selected": false,
+        "bite_id": "FzDW3lB2XfQ:g314"
+       },
+       {
+        "n": 15,
+        "fit": "direct",
+        "view": "حكومة أقلية بالحريديم لا العرب",
+        "side": "آيزنكوت",
+        "view_count": 1,
+        "echo_role": "echo",
+        "echo_of": "59NRunR1gPY:g164",
+        "echo_idea": "التوجه لتشكيل حكومة أقلية",
+        "selected": false,
+        "bite_id": "UC5gaSWMx0w:g1890"
+       }
+      ],
+      "echo": {
+       "masters": [
+        {
+         "n": 4,
+         "side": "a",
+         "rank": "primary",
+         "echo_count": 2,
+         "bite_id": "59NRunR1gPY:g164",
+         "segments": [
+          {
+           "idea": 1,
+           "label": "فشل خيار حكومة الوحدة مع نتنياهو"
+          },
+          {
+           "idea": 2,
+           "label": "التوجه لتشكيل حكومة أقلية"
+          },
+          {
+           "idea": 3,
+           "label": "الاعتماد على الحريديم لا العرب"
+          }
+         ]
+        }
+       ],
+       "echoes": [
+        {
+         "n": 9,
+         "of": 4,
+         "idea": 2,
+         "label": "التوجه لتشكيل حكومة أقلية",
+         "bite_id": "FzDW3lB2XfQ:g314",
+         "of_bite": "59NRunR1gPY:g164"
+        },
+        {
+         "n": 15,
+         "of": 4,
+         "idea": 2,
+         "label": "التوجه لتشكيل حكومة أقلية",
+         "bite_id": "UC5gaSWMx0w:g1890",
+         "of_bite": "59NRunR1gPY:g164"
+        }
+       ]
+      }
+     },
+     {
+      "text": "كيف يناور نتنياهو لعرقلة تشكيل حكومة آيزنكوت؟",
+      "answers": [
+       {
+        "n": 6,
+        "fit": "direct",
+        "view": "عرض التناوب للضغط على آيزنكوت",
+        "side": "نتنياهو",
+        "view_count": 1,
+        "selected": false,
+        "bite_id": "59NRunR1gPY:g477"
+       },
+       {
+        "n": 11,
+        "fit": "direct",
+        "view": "استخدام ورقة التناوب لتعطيل المفاوضات",
+        "side": "نتنياهو",
+        "view_count": 1,
+        "selected": false,
+        "bite_id": "JCKOjvFoTms:g524"
+       }
+      ]
+     },
+     {
+      "text": "ما دلالة تكرار فشل مفاوضات حكومة الوحدة على المشهد الإسرائيلي؟",
+      "answers": [
+       {
+        "n": 5,
+        "fit": "direct",
+        "view": "موقف استعراضي غير نهائي وسط تقلبات",
+        "view_count": 1,
+        "selected": false,
+        "bite_id": "59NRunR1gPY:g403"
+       },
+       {
+        "n": 13,
+        "fit": "direct",
+        "view": "يعكس أزمة بنيوية وقانونية عميقة",
+        "view_count": 1,
+        "selected": false,
+        "bite_id": "UC5gaSWMx0w:g1797"
+       }
+      ]
+     }
+    ],
+    "context": [],
+    "bites": [
+     {
+      "bite_id": "zgYotPzyUrU:g605",
+      "video_id": "zgYotPzyUrU",
+      "channel": "العربية",
+      "bloc": "arabic",
+      "orientation": "سعودي",
+      "speaker": "عقيل عباس",
+      "speaker_original": "عقيل عباس",
+      "speaker_role": "خبير وباحث سياسي",
+      "is_host": false,
+      "type": "opinion",
+      "start": 604.38,
+      "end": 616.34,
+      "summary_ar": "يرى عقيل عباس أن دافع بنيامين نتنياهو للجرأة والمناورة هو الخوف من السجن وليس فقط مستقبله السياسي.",
+      "setting": "studio",
+      "source_channel": "",
+      "voice": "analyst",
+      "original_of": null,
+      "heard": true
+     },
+     {
+      "bite_id": "zgYotPzyUrU:g1099",
+      "video_id": "zgYotPzyUrU",
+      "channel": "العربية",
+      "bloc": "arabic",
+      "orientation": "سعودي",
+      "speaker": "محمود المجالي",
+      "speaker_original": "محمود المجالي",
+      "speaker_role": "صحفي في شبكة العربية",
+      "is_host": false,
+      "type": "opinion",
+      "start": 1098.8,
+      "end": 1113.0,
+      "summary_ar": "يؤكد محمود المجالي استغلال بنيامين نتنياهو لأي تصعيد أمني لإبعاد المحاكمة وتأجيل الانتخابات الإسرائيلية.",
+      "setting": "studio",
+      "source_channel": "",
+      "voice": "analyst",
+      "original_of": null,
+      "heard": true
+     },
+     {
+      "bite_id": "59NRunR1gPY:g88",
+      "video_id": "59NRunR1gPY",
+      "channel": "ILTV",
+      "bloc": "israeli",
+      "orientation": "يمين",
+      "speaker": "راشيل سافدي",
+      "speaker_original": "Rachel Safdie",
+      "speaker_role": "صحفية في قناة ILTV",
+      "is_host": false,
+      "type": "fact",
+      "start": 88.4,
+      "end": 118.9,
+      "summary_ar": "سافدي توضح رفض آيزنكوت التخلي عن حلفائه السياسيين وتناقض مواقفهم تجاه نتنياهو والأحزاب الأخرى.",
+      "setting": "studio",
+      "source_channel": "",
+      "voice": "analyst",
+      "original_of": null,
+      "heard": true
+     },
+     {
+      "bite_id": "59NRunR1gPY:g164",
+      "video_id": "59NRunR1gPY",
+      "channel": "ILTV",
+      "bloc": "israeli",
+      "orientation": "يمين",
+      "speaker": "راشيل سافدي",
+      "speaker_original": "Rachel Safdie",
+      "speaker_role": "صحفية في قناة ILTV",
+      "is_host": false,
+      "type": "forecast",
+      "start": 162.62,
+      "end": 183.22,
+      "summary_ar": "سافدي ترجح إمكانية لجوء آيزنكوت لتشكيل حكومة أقلية بدعم عربي بعد انهيار خيار الوحدة.",
+      "setting": "studio",
+      "source_channel": "",
+      "voice": "analyst",
+      "original_of": null,
+      "heard": true
+     },
+     {
+      "bite_id": "59NRunR1gPY:g403",
+      "video_id": "59NRunR1gPY",
+      "channel": "ILTV",
+      "bloc": "israeli",
+      "orientation": "يمين",
+      "speaker": "أليكس ترايمان",
+      "speaker_original": "Alex Traiman",
+      "speaker_role": "الرئيس التنفيذي ومدير مكتب القدس في شبكة JNS",
+      "is_host": false,
+      "type": "opinion",
+      "start": 403.0,
+      "end": 434.0,
+      "summary_ar": "ترايمان يرى أن موقف آيزنكوت برفض حكومة الوحدة استعراضي وسط تقلبات المشهد السياسي.",
+      "setting": "studio",
+      "source_channel": "",
+      "voice": "analyst",
+      "original_of": null,
+      "heard": null
+     },
+     {
+      "bite_id": "59NRunR1gPY:g477",
+      "video_id": "59NRunR1gPY",
+      "channel": "ILTV",
+      "bloc": "israeli",
+      "orientation": "يمين",
+      "speaker": "أليكس ترايمان",
+      "speaker_original": "Alex Traiman",
+      "speaker_role": "الرئيس التنفيذي ومدير مكتب القدس في شبكة JNS",
+      "is_host": false,
+      "type": "opinion",
+      "start": 477.0,
+      "end": 499.0,
+      "summary_ar": "ترايمان يوضح أن موافقة نتنياهو على التناوب الثاني شكلت ضغطًا تكتيكيًا ذكيًا على آيزنكوت.",
+      "setting": "studio",
+      "source_channel": "",
+      "voice": "analyst",
+      "original_of": null,
+      "heard": null
+     },
+     {
+      "bite_id": "FzDW3lB2XfQ:g96",
+      "video_id": "FzDW3lB2XfQ",
+      "channel": "سكاي نيوز عربية",
+      "bloc": "arabic",
+      "orientation": "إماراتي",
+      "speaker": "أكرم حسون",
+      "speaker_original": "Akram Hasson",
+      "speaker_role": "نائب رئيس الكنيست الإسرائيلي السابق",
+      "is_host": false,
+      "type": "opinion",
+      "start": 95.58,
+      "end": 124.08,
+      "summary_ar": "اجتماع نتنياهو وآيزنكوت كان غير مثمر بسبب مشاكل عالقة ورفض ليبرمان وجود نتنياهو في حكومة وحدة.",
+      "setting": "studio",
+      "source_channel": "",
+      "voice": "analyst",
+      "original_of": null,
+      "heard": true
+     },
+     {
+      "bite_id": "FzDW3lB2XfQ:g262",
+      "video_id": "FzDW3lB2XfQ",
+      "channel": "سكاي نيوز عربية",
+      "bloc": "arabic",
+      "orientation": "إماراتي",
+      "speaker": "ألون أفيطار",
+      "speaker_original": "Alon Eviatar",
+      "speaker_role": "مستشار سابق في وزارة الدفاع الإسرائيلية",
+      "is_host": false,
+      "type": "opinion",
+      "start": 262.2,
+      "end": 291.88,
+      "summary_ar": "انعدام الثقة الشخصية بين نتنياهو وآيزنكوت هو القضية الجوهرية المعطلة للمحادثات المباشرة بينهما.",
+      "setting": "studio",
+      "source_channel": "",
+      "voice": "analyst",
+      "original_of": null,
+      "heard": true
+     },
+     {
+      "bite_id": "FzDW3lB2XfQ:g314",
+      "video_id": "FzDW3lB2XfQ",
+      "channel": "سكاي نيوز عربية",
+      "bloc": "arabic",
+      "orientation": "إماراتي",
+      "speaker": "ألون أفيطار",
+      "speaker_original": "Alon Eviatar",
+      "speaker_role": "مستشار سابق في وزارة الدفاع الإسرائيلية",
+      "is_host": false,
+      "type": "opinion",
+      "start": 313.94,
+      "end": 340.5,
+      "summary_ar": "آيزنكوت لم يكن مقتنعًا منذ البداية بجدية تشكيل حكومة وحدة ويفضل حكومة أقلية.",
+      "setting": "studio",
+      "source_channel": "",
+      "voice": "analyst",
+      "original_of": null,
+      "heard": true
+     },
+     {
+      "bite_id": "JCKOjvFoTms:g449",
+      "video_id": "JCKOjvFoTms",
+      "channel": "الجزيرة",
+      "bloc": "arabic",
+      "orientation": "قطري",
+      "speaker": "أنس أبو عرقوب",
+      "speaker_original": "أنس أبو عرقوب",
+      "speaker_role": "خبير بالشأن الإسرائيلي",
+      "is_host": false,
+      "type": "opinion",
+      "start": 448.96,
+      "end": 473.58,
+      "summary_ar": "نتنياهو فقد مصداقيته تماما أمام آيزنكوت بسبب تاريخه الحافل بنقض الاتفاقات.",
+      "setting": "studio",
+      "source_channel": "",
+      "voice": "analyst",
+      "original_of": null,
+      "heard": true
+     },
+     {
+      "bite_id": "JCKOjvFoTms:g524",
+      "video_id": "JCKOjvFoTms",
+      "channel": "الجزيرة",
+      "bloc": "arabic",
+      "orientation": "قطري",
+      "speaker": "نهرو جمهور",
+      "speaker_original": "نهرو جمهور",
+      "speaker_role": "خبير بالشأن الإسرائيلي",
+      "is_host": false,
+      "type": "opinion",
+      "start": 523.58,
+      "end": 549.7,
+      "summary_ar": "نتنياهو استنفد أوراقه بعد فشل عرض التناوب ويسعى لإفشال مهلة آيزنكوت.",
+      "setting": "studio",
+      "source_channel": "",
+      "voice": "analyst",
+      "original_of": null,
+      "heard": true
+     },
+     {
+      "bite_id": "JCKOjvFoTms:g868",
+      "video_id": "JCKOjvFoTms",
+      "channel": "الجزيرة",
+      "bloc": "arabic",
+      "orientation": "قطري",
+      "speaker": "أنس أبو عرقوب",
+      "speaker_original": "أنس أبو عرقوب",
+      "speaker_role": "خبير بالشأن الإسرائيلي",
+      "is_host": false,
+      "type": "opinion",
+      "start": 868.38,
+      "end": 892.42,
+      "summary_ar": "نتنياهو يسخر كل أدوات التحريض لعرقلة حكومة آيزنكوت حماية لمصيره الشخصي.",
+      "setting": "studio",
+      "source_channel": "",
+      "voice": "analyst",
+      "original_of": null,
+      "heard": true
+     },
+     {
+      "bite_id": "UC5gaSWMx0w:g1797",
+      "video_id": "UC5gaSWMx0w",
+      "channel": "الميادين",
+      "bloc": "arabic",
+      "orientation": "مقربة من النظام الإيراني",
+      "speaker": "نيفين أبو رحمون",
+      "speaker_original": "نيفين أبو رحمون",
+      "speaker_role": "خبيرة في الشؤون الإسرائيلية",
+      "is_host": false,
+      "type": "opinion",
+      "start": 1797.43,
+      "end": 1829.42,
+      "summary_ar": "نيفين أبو رحمون ترى أن تكرار فشل مفاوضات حكومة الوحدة يعكس عمق الأزمة البنيوية والقانونية في إسرائيل.",
+      "setting": "studio",
+      "source_channel": "",
+      "voice": "analyst",
+      "original_of": null,
+      "heard": true
+     },
+     {
+      "bite_id": "UC5gaSWMx0w:g1829",
+      "video_id": "UC5gaSWMx0w",
+      "channel": "الميادين",
+      "bloc": "arabic",
+      "orientation": "مقربة من النظام الإيراني",
+      "speaker": "نيفين أبو رحمون",
+      "speaker_original": "نيفين أبو رحمون",
+      "speaker_role": "خبيرة في الشؤون الإسرائيلية",
+      "is_host": false,
+      "type": "opinion",
+      "start": 1830.54,
+      "end": 1863.8,
+      "summary_ar": "نيفين أبو رحمون تؤكد أن حسابات نتنياهو الشخصية والسياسية تعطّل الاستقرار الداخلي، وأن مقترح التناوب كان مجرد تكتيك لبقائه السياسي.",
+      "setting": "studio",
+      "source_channel": "",
+      "voice": "analyst",
+      "original_of": null,
+      "heard": true
+     },
+     {
+      "bite_id": "UC5gaSWMx0w:g1890",
+      "video_id": "UC5gaSWMx0w",
+      "channel": "الميادين",
+      "bloc": "arabic",
+      "orientation": "مقربة من النظام الإيراني",
+      "speaker": "نيفين أبو رحمون",
+      "speaker_original": "نيفين أبو رحمون",
+      "speaker_role": "خبيرة في الشؤون الإسرائيلية",
+      "is_host": false,
+      "type": "opinion",
+      "start": 1890.02,
+      "end": 1922.46,
+      "summary_ar": "نيفين أبو رحمون توضح أن إصرار آيزنكوت على حكومة ضيقة مرده الحفاظ على جمهوره اليميني المعتدل ورفض منحه نتنياهو استثماراً في الشارع.",
+      "setting": "studio",
+      "source_channel": "",
+      "voice": "analyst",
+      "original_of": null,
+      "heard": true
+     }
+    ],
+    "error": "",
+    "extracted": 34,
+    "cost": {
+     "claude": {
+      "claude-haiku-5-5": 0.0014,
+      "claude-sonnet-5": 0.07861
+     },
+     "gemini": 0.4966,
+     "proxy_bytes": 35210607
+    }
+   }
   },
   {
    "id": "1be8c394275a",
