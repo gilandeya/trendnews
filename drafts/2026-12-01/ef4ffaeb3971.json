@@ -1,0 +1,602 @@
+{
+  "id": "ef4ffaeb3971",
+  "created_at": "2026-12-01T11:26:20.886714+00:00",
+  "status": "pending",
+  "origin": "analysis",
+  "format": "reel",
+  "script_status": "ready",
+  "title": "فشل مفاوضات نتنياهو وآيزنكوت لتشكيل حكومة وحدة",
+  "event": "فشل مفاوضات نتنياهو وآيزنكوت لتشكيل حكومة وحدة",
+  "tier": 6,
+  "blocs": [
+    "arabic",
+    "chinese",
+    "israeli",
+    "persian",
+    "russian",
+    "turkish"
+  ],
+  "channels": [
+    "BBC Persian",
+    "Habertürk",
+    "ILTV",
+    "Дождь",
+    "ערוץ 14",
+    "الجزيرة",
+    "العربية",
+    "الميادين",
+    "سكاي نيوز عربية",
+    "凤凰卫视"
+  ],
+  "agreement": "",
+  "score": 0,
+  "warnings": [
+    "اسم لم يُحسم: نهرو جمهور (بلا أصل لاتيني) — لا رسم مرشّح ظهر في 2 نطاقات عربية مستقلة (أقصى ما وُجد: 0)",
+    "🔧 راشيل سافدي أجاب سؤالًا سابقًا فتُركت إجابته عن: ما البديل المطروح أمام آيزنكوت بعد فشل خيار الوحدة؟",
+    "⭐ الإجابة الأم (راشيل سافدي) تُعرض إجابة عادية لأن صداها لم يُعلَّم أو سقط بعد فحص المقاطع — في سؤال: لماذا يرفض آيزنكوت الدخول في ائتلاف مع نتنياهو؟",
+    "✏️ صيغ سؤال الهوك: كان «كيف يناور نتنياهو لعرقلة حكومة آيزنكوت؟» صار «كيف يناور نتنياهو لعرقلة تشكيل حكومة آيزنكوت؟»"
+  ],
+  "run_date": "2026-12-01",
+  "topic_date": "2026-12-01",
+  "arabic": {
+    "post_title": "كيف يناور نتنياهو لعرقلة حكومة آيزنكوت؟",
+    "urgent": false,
+    "category": "تحليل"
+  },
+  "source": {
+    "link": "",
+    "publishers": [
+      "BBC Persian",
+      "Habertürk",
+      "ILTV",
+      "Дождь",
+      "ערוץ 14",
+      "الجزيرة",
+      "العربية",
+      "الميادين",
+      "سكاي نيوز عربية",
+      "凤凰卫视"
+    ]
+  },
+  "source_videos": [],
+  "meta_topic_id": "ba631690c77f",
+  "meta_issue": 2083,
+  "hook_pick": 3,
+  "cost_qa": {
+    "claude": {
+      "claude-haiku-5-5": 0.0014,
+      "claude-sonnet-5": 0.07861
+    },
+    "gemini": 0.4966,
+    "proxy_bytes": 35210607
+  },
+  "clip_audit": {
+    "error": "",
+    "rows": [
+      {
+        "point_id": "94e532c43d67",
+        "speaker_said_it": "yes",
+        "other_name": "",
+        "faithful": true,
+        "quote_arabic_fixed": "",
+        "complete": "yes",
+        "incomplete_reason": "",
+        "channel": "ILTV"
+      },
+      {
+        "point_id": "903200e6444b",
+        "speaker_said_it": "yes",
+        "other_name": "",
+        "faithful": true,
+        "quote_arabic_fixed": "",
+        "complete": "yes",
+        "incomplete_reason": "",
+        "channel": "سكاي نيوز عربية"
+      },
+      {
+        "point_id": "7e00409e8727",
+        "speaker_said_it": "yes",
+        "other_name": "",
+        "faithful": false,
+        "quote_arabic_fixed": "ربما هو الخيار الوحيد المتاح الآن أمام نتنياهو، فقد فقد عمليا الدعم الأمريكي، فقد كل شيء، يعني حتى بالأمس استخدم الورقة الثقيلة إن صح التعبير وهي موضوع التناوب، وأن يكون هو الثاني، وكان يحاول أن يضرب عمليا المفاوضات مع الحريديم مع غادي آيزنكوت وحتى مفاوضات تشكيل الحكومة، لكن المهم أن غادي آيزنكوت إذا لم يقدم الحكومة خلال هذا الأسبوع ممكن لنتنياهو أن يجد هذه الألاعيب وأن تكون الفرصة أكبر لنتنياهو.",
+        "complete": "yes",
+        "incomplete_reason": "",
+        "channel": "الجزيرة"
+      }
+    ]
+  },
+  "quote_retranslated": [
+    "7e00409e8727"
+  ],
+  "name_unresolved": [
+    {
+      "arabic": "نهرو جمهور",
+      "latin": "",
+      "reason": "لا رسم مرشّح ظهر في 2 نطاقات عربية مستقلة (أقصى ما وُجد: 0)"
+    }
+  ],
+  "names_audit": [
+    {
+      "arabic": "راشيل سافدي",
+      "latin": "Rachel Saf"
+    },
+    {
+      "arabic": "ألون أفيطار",
+      "latin": ""
+    },
+    {
+      "arabic": "نهرو جمهور",
+      "latin": ""
+    },
+    {
+      "arabic": "نتنياهو",
+      "latin": "Netanyahu"
+    },
+    {
+      "arabic": "غادي آيزنكوت",
+      "latin": "Eisenkot"
+    }
+  ],
+  "headlines": [
+    "كيف يناور نتنياهو لعرقلة تشكيل حكومة آيزنكوت؟",
+    "كيف يناور نتنياهو لعرقلة حكومة آيزنكوت؟",
+    "لماذا فشلت مفاوضات نتنياهو وآيزنكوت لتشكيل حكومة وحدة؟"
+  ],
+  "headline_selected": 0,
+  "script": {
+    "version": 2,
+    "narrator": "female",
+    "title": "كيف يناور نتنياهو لعرقلة تشكيل حكومة آيزنكوت؟",
+    "question": "هل ينجح آيزنكوت في تشكيل حكومته قبل انتهاء المهلة؟",
+    "event": "",
+    "scenes": [
+      {
+        "kind": "title_card",
+        "text": "كيف يناور نتنياهو لعرقلة تشكيل حكومة آيزنكوت؟"
+      },
+      {
+        "kind": "narration",
+        "role": "context",
+        "text": "رفض غادي آيزنكوت التخلي عن حلفائه بينيت وليبرمان وغولان رغم تناقض مواقفهم تجاه نتنياهو والأحزاب الأخرى."
+      },
+      {
+        "kind": "narration",
+        "role": "question",
+        "qrole": "",
+        "q": 0,
+        "text": "لماذا يرفض آيزنكوت الدخول في ائتلاف مع نتنياهو؟"
+      },
+      {
+        "kind": "clip",
+        "point_id": "94e532c43d67",
+        "q": 0,
+        "stance": "",
+        "angle": "",
+        "repeats": false,
+        "video_url": "https://www.youtube.com/watch?v=59NRunR1gPY",
+        "start": 87.4,
+        "end": 118.9,
+        "speaker_name": "راشيل سافدي",
+        "speaker_role": "صحفية في قناة ILTV",
+        "speaker_verified": true,
+        "speaker_verified_from": "gemini",
+        "speaker_name_latin": "Rachel Safdie",
+        "channel_display": "ILTV",
+        "channel_original": "ILTV",
+        "quote_arabic": "عقب هذا الاجتماع صرّح آيزنكوت بأنه غير مستعد للتخلي عن شركائه السياسيين الحاليين، وتحديدًا بينيت وليبرمان ويائير غولان. في السابق، رأينا بينيت يبدي اهتمامًا بإمكانية دعم حكومة وحدة مع بنيامين نتنياهو، في حين رأينا غولان يفضل الجلوس مع الأحزاب العربية وليبرمان يفضل الجلوس مع الحريديم، ولكنهما يعارضان صراحة الجلوس مع بنيامين نتنياهو.",
+        "quote_original": "It was after this meeting that Eisenkot came out and said that he is not willing to abandon his current political partners, namely Bennett, Liberman, and Yair Golan. Now in the past, we've seen Bennett signaling interest, a possibility of supporting a unity government with Netanyahu, while we saw Liberman and Golan, Golan wanting to sit with the Arabs and Liberman wanting to sit with the Haredis, but not specifically opposing sitting with Netanyahu.",
+        "language": "en",
+        "video_published": "2026-11-29T18:00:21Z",
+        "relay": "",
+        "relay_source": "",
+        "exclusive": true
+      },
+      {
+        "kind": "clip",
+        "point_id": "903200e6444b",
+        "q": 0,
+        "stance": "",
+        "angle": "",
+        "repeats": false,
+        "video_url": "https://www.youtube.com/watch?v=FzDW3lB2XfQ",
+        "start": 261.2,
+        "end": 291.9,
+        "speaker_name": "ألون أفيطار",
+        "speaker_role": "مستشار سابق في وزارة الدفاع الإسرائيلية",
+        "speaker_verified": true,
+        "speaker_verified_from": "gemini",
+        "speaker_name_latin": "Alon Eviatar",
+        "channel_display": "سكاي نيوز عربية",
+        "channel_original": "سكاي نيوز عربية",
+        "quote_arabic": "القضية المركزية هي انعدام الثقة الشخصية المتبادلة بين نتنياهو وآيزنكوت. فمن ناحية آيزنكوت لا توجد أي ثقة بأن نتنياهو يخوض هذه المحادثات بينهما بنهج مستقيم ومباشر دون محاولات للمناورة السياسية والتكتيكية.",
+        "quote_original": "القضيه المركزيه سيدتي اظني هي عدم الثقه، عدم ثقه بين شخصيه بين نتنياهو وبين ايزنكوت، وبالعكس كمان اكيد. من ناحيه ايزنكوت ما في اي ثقه انه نتنياهو رايح لهذه او يمشي بهذه المحادثات بين الشخصيتين بشكل دغري، مباشر، بدون اي محاولات لمناورات سياسيه وتكتيكيه من ناحيته.",
+        "language": "ar",
+        "video_published": "2026-11-29T17:00:39Z",
+        "relay": "",
+        "relay_source": "",
+        "exclusive": true
+      },
+      {
+        "kind": "narration",
+        "role": "question",
+        "qrole": "",
+        "q": 1,
+        "text": "كيف يناور نتنياهو لعرقلة تشكيل حكومة آيزنكوت؟"
+      },
+      {
+        "kind": "clip",
+        "point_id": "7e00409e8727",
+        "q": 1,
+        "stance": "",
+        "angle": "",
+        "repeats": false,
+        "video_url": "https://www.youtube.com/watch?v=JCKOjvFoTms",
+        "start": 522.6,
+        "end": 549.7,
+        "speaker_name": "نهرو جمهور",
+        "speaker_role": "خبير بالشأن الإسرائيلي",
+        "speaker_verified": true,
+        "speaker_verified_from": "gemini",
+        "speaker_name_latin": "نهرو جمهور",
+        "channel_display": "الجزيرة",
+        "channel_original": "الجزيرة",
+        "quote_arabic": "ربما هو الخيار الوحيد المتاح الآن أمام نتنياهو، فقد فقد عمليا الدعم الأمريكي، فقد كل شيء، يعني حتى بالأمس استخدم الورقة الثقيلة إن صح التعبير وهي موضوع التناوب، وأن يكون هو الثاني، وكان يحاول أن يضرب عمليا المفاوضات مع الحريديم مع غادي آيزنكوت وحتى مفاوضات تشكيل الحكومة، لكن المهم أن غادي آيزنكوت إذا لم يقدم الحكومة خلال هذا الأسبوع ممكن لنتنياهو أن يجد هذه الألاعيب وأن تكون الفرصة أكبر لنتنياهو.",
+        "quote_original": "ربما هو الخيار الوحيد المتاح الآن أمام نتنياهو، نتنياهو فقد عمليا الدعم الأمريكي، فقد كل شيء، يعني حتى بالأمس استخدم الورقة الثقيلة إن صح التعبير وهي موضوع التناوب، وأن يكون هو الثاني، وكان يحاول أن يضرب عمليا المفاوضات مع الحريديم مع غادي آيزنكوت وحتى مفاوضات تشكيل الحكومة، لكن المهم أن غادي آيزنكوت إذا لم يقدم الحكومة خلال هذا الأسبوع ممكن لنتنياهو أن يجد هذه الألاعيب وأن تكون الفرصة أكبر لنتنياهو.",
+        "language": "ar",
+        "video_published": "2026-11-29T18:15:06Z",
+        "relay": "",
+        "relay_source": "",
+        "exclusive": true
+      },
+      {
+        "kind": "question",
+        "text": "هل ينجح آيزنكوت في تشكيل حكومته قبل انتهاء المهلة؟"
+      },
+      {
+        "kind": "outro"
+      }
+    ],
+    "trimmed": [],
+    "narrator_voices": [
+      {
+        "id": "s7VusoUfleDWGRQNqsF6",
+        "name": "Woman2",
+        "gender": "female"
+      },
+      {
+        "id": "imSStoespHEDicyPMZ3i",
+        "name": "Man2",
+        "gender": "male"
+      }
+    ]
+  },
+  "editor_revision": {
+    "at": "2026-12-01T11:26:35.125376+00:00",
+    "applied": true,
+    "error": null,
+    "before": [
+      {
+        "category": "name_doubtful",
+        "severity": "high",
+        "location": "body",
+        "original": "نهرو جمهور · خبير بالشأن الإسرائيلي · الجزيرة",
+        "fix": "",
+        "note": "اسم المتحدث (نهرو جمهور) غير موثّق؛ لم يظهر رسم مرشّح له في مصادر عربية مستقلة، ما يستدعي التحقق قبل النشر.",
+        "sources": [],
+        "video": ""
+      },
+      {
+        "category": "other",
+        "severity": "high",
+        "location": "body",
+        "original": "في إسرائيل فشل اجتماع رئيس الوزراء بنيامين نتنياهو مع غادي آيزنكوت حول حكومة وحدة. وأمام آيزنكوت مهلة لتشكيل حكومته هذا الأسبوع.",
+        "fix": "رفض غادي آيزنكوت التخلي عن حلفائه بينيت وليبرمان وغولان رغم تناقض مواقفهم تجاه نتنياهو والأحزاب الأخرى.",
+        "note": "جملة السياق تصف نتيجة عامة للاجتماع دون ذكر الواقعة المحددة من وقائع الحدث المرفقة (رفض آيزنكوت التخلي عن حلفائه السياسيين وتناقض مواقفهم)، بل تكرر وصف فشل الاجتماع العام الذي يكاد يطابق ما يقوله المتحدثون لاحقًا دون إضافة الحدث الفعلي.",
+        "sources": []
+      }
+    ],
+    "unresolved": [
+      {
+        "n": 1,
+        "reason": "اسم المتحدث (نهرو جمهور) في مقطع [7] غير موثّق ولا يمكن تصحيحه من المصادر المرفقة؛ يستدعي الأمر حذف المقطع من السيناريو أو التحقق من الاسم الصحيح خارج نطاق هذه الأداة، لأن الحقل القابل للتصحيح هنا (body) لا يتضمن أصلاً سطر الشريط الخاص بالمقطع [7] (سطور المقاطع للقراءة فقط ولا يجوز تعديلها)."
+      }
+    ]
+  },
+  "editor_review": {
+    "at": "2026-12-01T11:26:35.125376+00:00",
+    "applied": [],
+    "notes": [
+      {
+        "category": "name_doubtful",
+        "severity": "high",
+        "location": "body",
+        "original": "نهرو جمهور · خبير بالشأن الإسرائيلي · الجزيرة",
+        "fix": "",
+        "note": "اسم المتحدث (نهرو جمهور) غير موثّق؛ لم يظهر رسم مرشّح له في مصادر عربية مستقلة، ما يستدعي التحقق قبل النشر.",
+        "sources": [],
+        "video": ""
+      }
+    ],
+    "error": null,
+    "searches": 0,
+    "search_skipped": null,
+    "speaker_unresolved": [
+      "نهرو جمهور"
+    ]
+  },
+  "reel_quote": {
+    "status": "none",
+    "tried": [
+      {
+        "name": "نيكولو مكيافيلي",
+        "lang": "ar",
+        "reason": "لم يجد النموذج جملة تناسب"
+      },
+      {
+        "name": "نيكولو مكيافيلي",
+        "lang": "en",
+        "reason": "طول الاقتباس 31 كلمة خارج الحد"
+      },
+      {
+        "name": "ابن خلدون",
+        "lang": "en",
+        "reason": "لم يجد النموذج جملة تناسب"
+      },
+      {
+        "name": "توماس شيلينغ",
+        "lang": "ar",
+        "reason": "لا صفحة"
+      },
+      {
+        "name": "توماس شيلينغ",
+        "lang": "en",
+        "reason": "طول الاقتباس 60 كلمة خارج الحد"
+      },
+      {
+        "name": "صن تزو",
+        "lang": "ar",
+        "reason": "لا صفحة"
+      },
+      {
+        "name": "صن تزو",
+        "lang": "en",
+        "reason": "طول الاقتباس 1 كلمة خارج الحد"
+      },
+      {
+        "name": "وليام رايكر",
+        "lang": "ar",
+        "reason": "لا صفحة"
+      },
+      {
+        "name": "وليام رايكر",
+        "lang": "en",
+        "reason": "لم يجد النموذج جملة تناسب"
+      },
+      {
+        "name": "—",
+        "lang": "",
+        "reason": "أقوى صلة 1 دون 2"
+      }
+    ],
+    "candidates": 1
+  },
+  "hook_cartoon": {
+    "status": "none",
+    "idea_ar": "نتنياهو يمسك ورقة \"التناوب\" محاولًا بها عرقلة لقاء آيزنكوت ببينيت وليبرمان وغولان المتشابكي الأيدي حول طاولة تشكيل الحكومة",
+    "basis_ar": "1، 2، 3",
+    "prompt_en": "A political cartoon in flat editorial style, no text, no numbers. On the right side, Benjamin Netanyahu stands with a smug expression, holding up a large folded paper (representing the 'rotation' political maneuver card) like a trump card, trying to insert it between himself and a round negotiation table. In the center-left, Gadi Eisenkot stands behind a round table with his hand resting firmly on it, flanked on either side by Naftali Bennett and Avigdor Liberman, their hands linked together over the table in a show of alliance, while Yair Golan stands close by also with a hand on the table joining the group. The group's linked hands show unity around the table despite their differing postures, symbolizing Eisenkot's refusal to abandon his allies. Netanyahu's paper card hovers near the table edge, creating tension, but does not touch or overturn it, showing an unresolved standoff. Clean minimal background, no decorative elements, no flags, no symbols, full bodies visible, caricature likeness of recognizable political figures, formal attire.",
+    "relations": [
+      {
+        "a_ar": "نتنياهو",
+        "verb_ar": "يحاول عرقلة",
+        "b_ar": "آيزنكوت وحلفائه حول الطاولة",
+        "basis": [
+          3
+        ],
+        "accusatory": true
+      },
+      {
+        "a_ar": "آيزنكوت",
+        "verb_ar": "يضع يده متضامنًا مع",
+        "b_ar": "بينيت وليبرمان وغولان",
+        "basis": [
+          1
+        ],
+        "accusatory": false
+      },
+      {
+        "a_ar": "بينيت",
+        "verb_ar": "يشتبك يده مع",
+        "b_ar": "ليبرمان وغولان",
+        "basis": [
+          1
+        ],
+        "accusatory": false
+      }
+    ],
+    "model": "gemini-3.1-flash-image",
+    "scene_pieces": [
+      {
+        "name_ar": "نتنياهو ممسكًا ورقة التناوب",
+        "element_en": "Netanyahu holding a large folded 'rotation' paper card",
+        "trigger_ar": "نتنياهو",
+        "enter": "right",
+        "z": 4
+      },
+      {
+        "name_ar": "آيزنكوت واضعًا يده على الطاولة",
+        "element_en": "Gadi Eisenkot standing behind a round table with his hand on it",
+        "trigger_ar": "آيزنكوت",
+        "enter": "left",
+        "z": 3
+      },
+      {
+        "name_ar": "بينيت وليبرمان متشابكا الأيدي",
+        "element_en": "Naftali Bennett and Avigdor Liberman standing side by side with linked hands over the table",
+        "trigger_ar": "حكومة",
+        "enter": "left",
+        "z": 2
+      },
+      {
+        "name_ar": "يائير غولان واضعًا يده على الطاولة",
+        "element_en": "Yair Golan standing close to the group with a hand joining on the table",
+        "trigger_ar": "تشكيل",
+        "enter": "bottom",
+        "z": 1
+      }
+    ],
+    "reading": {
+      "reading": "مجموعة من الرجال في بدلات رسمية يقف أربعة منهم حول طاولة مستديرة متحدين أيديهم فوقها في إشارة إلى اتفاق أو تحالف بينهم، بينما يقف رجل خامس منفردًا على الجانب الآخر ممزقًا ورقة بيديه، في إشارة إلى أنه يرفض الاتفاق أو يحاول إفساده وهو خارج دائرة التحالف",
+      "unknown": "لا يُعرف من هم هؤلاء الأشخاص تحديدًا، ولا ما هو مضمون الورقة الممزقة، ولا البلد أو الجهة التي يمثلونها",
+      "verdict": "unclear",
+      "reason": "المشاهد يفهم بنية الصراع العامة (تحالف أربعة ضد شخص منفرد يفسد الاتفاق) لكنه لا يعرف هوية أي طرف أساسي (نتنياهو، آيزنكوت، بينيت، ليبرمان، غولان) ولا مضمون الورقة الممزقة (ورقة التناوب)، فالفكرة السياسية المحددة تضيع تمامًا دون النص.",
+      "attempts": 2
+    },
+    "cost_usd": 0.0904,
+    "error": "رُسم المشهد مرتين وفهمه المشاهد غير المقصود: مجموعة من الرجال في بدلات رسمية يقف أربعة منهم حول طاولة مستديرة متحدين أيديهم فوقها في إشارة إلى اتفاق أو تحالف بينهم، بينما يقف رجل خامس منفردًا على الجانب الآخر ممزقًا ورقة بيديه، في إشارة إلى أنه يرفض الاتفاق أو يحاول إفساده وهو خارج دائرة التحالف (المشاهد يفهم بنية الصراع العامة (تحالف أربعة ضد شخص منفرد يفسد الاتفاق) لكنه لا يعرف هوية أي طرف أساسي (نتنياهو، آيزنكوت، بينيت، ليبرمان، غولان) ولا مضمون الورقة الممزقة (ورقة التناوب)، فالفكرة السياسية المحددة تضيع تمامًا دون النص.)"
+  },
+  "reel_bg": {
+    "url": "",
+    "kind": "none",
+    "publisher": "",
+    "judged": true
+  },
+  "hook_candidates": [
+    {
+      "video_id": "fIFSV7CTPAw",
+      "title": "كواليس انهيار مفاوضات نتنياهو وآيزنكوت ومصير ضربة إيران وفريق «أبو شباب» جديد في غزة|قراءة وائل عواد",
+      "channel": "Alghad TV - قناة الغد",
+      "views": 93422,
+      "duration": 896,
+      "published": "2026-11-30T21:15:44Z",
+      "views_per_hour": 6565.7
+    },
+    {
+      "video_id": "Ck3ycf3FEhU",
+      "title": "«لن يعود إلى أي جلسة مع الليكود».. آيزنكوت يقرر التوجه إلى حكومة أقلية ونتنياهو يصعد هجومه",
+      "channel": "Alghad TV - قناة الغد",
+      "views": 2740,
+      "duration": 323,
+      "published": "2026-11-29T13:19:06Z",
+      "views_per_hour": 59.3
+    },
+    {
+      "video_id": "VInBChOVQ6k",
+      "title": "איזנקוט פוצץ את המו\"מ עם נתניהו: \"מעניין אותם דבר אחד - רק לא ביבי\"",
+      "channel": "ערוץ 14",
+      "views": 3467,
+      "duration": 613,
+      "published": "2026-11-30T10:00:12Z",
+      "source": "topic"
+    },
+    {
+      "video_id": "CYLyor4lFC8",
+      "title": "بعد فشل لقائه مع نتنياهو.. هل ينجح آيزنكوت في تشكيل حكومة أقلية؟ - ركن النقاش",
+      "channel": "الجزيرة",
+      "views": 22037,
+      "duration": 747,
+      "published": "2026-11-29T16:30:21Z",
+      "source": "topic"
+    }
+  ],
+  "hook_search": {
+    "attempts": [
+      {
+        "broad": false,
+        "window": [
+          "2026-11-29T00:00:00Z",
+          "2026-12-03T00:00:00Z"
+        ],
+        "queries": [
+          {
+            "query": "نتنياهو يتحدث للصحفيين في الكنيست",
+            "raw": 2,
+            "channel_ok": 2
+          },
+          {
+            "query": "غانتس وآيزنكوت في مؤتمر صحفي بتل أبيب",
+            "raw": 0,
+            "channel_ok": 0
+          },
+          {
+            "query": "Benny Gantz Eisenkot press conference Tel Aviv",
+            "raw": 1,
+            "channel_ok": 0
+          }
+        ],
+        "duration_ok": 2,
+        "judged_ok": 2,
+        "rejected_channels": [
+          "ScoopFeeds"
+        ]
+      }
+    ],
+    "topic_fallback": [
+      "VInBChOVQ6k",
+      "CYLyor4lFC8",
+      "rZZuqqgT0v4",
+      "jUzPUdfHXJU"
+    ],
+    "gemini_vet": {
+      "checked": 4,
+      "ok": 0,
+      "rejected": [
+        {
+          "video_id": "fIFSV7CTPAw",
+          "reason": "يظهر المذيع في الأستوديو طوال مدة الفيديو، وتُعرض كافة المشاهد الإخبارية داخل شاشة مقسمة مقتطعة بجانبه دون أن تملأ الإطار كاملاً."
+        },
+        {
+          "video_id": "Ck3ycf3FEhU",
+          "reason": "الفيديو عبارة عن حوار بين مذيعة الاستوديو والمراسلة مع نوافذ أرشيفية مقتطعة بجانب المراسلة، ولا توجد أي لقطات ميدانية كاملة الإطار."
+        },
+        {
+          "video_id": "VInBChOVQ6k",
+          "reason": "الفيديو عبارة عن حوار كامل داخل أستوديو إخباري مع رسوم بيانية ومقاطع داخل نوافذ مدمجة بجانب الضيوف، دون أي لقطة ميدانية كاملة الإطار لمدة 3 ثوانٍ متصلة."
+        },
+        {
+          "video_id": "CYLyor4lFC8",
+          "reason": "الفيديو عبارة عن حوار إخباري في الأستوديو ومع ضيوف عبر الأقمار الاصطناعية، ويتخلله فواصل ورسومات صور مقصوصة دون أي لقطات ميدانية كاملة الإطار تزيد عن 3 ثوانٍ."
+        }
+      ],
+      "errors": 0,
+      "cost": 0.0767
+    },
+    "picked": [
+      "fIFSV7CTPAw",
+      "Ck3ycf3FEhU",
+      "VInBChOVQ6k",
+      "CYLyor4lFC8"
+    ]
+  },
+  "broll_plan": [
+    {
+      "scene": 1,
+      "sentence": 0,
+      "text": "رفض غادي آيزنكوت التخلي عن حلفائه بينيت وليبرمان وغولان رغم تناقض مواقفهم تجاه نتنياهو والأحزاب الأخرى.",
+      "visual": "اجتماع سياسي في مقر حزب إسرائيلي"
+    },
+    {
+      "scene": 2,
+      "sentence": 0,
+      "text": "لماذا يرفض آيزنكوت الدخول في ائتلاف مع نتنياهو؟",
+      "visual": ""
+    },
+    {
+      "scene": 5,
+      "sentence": 0,
+      "text": "كيف يناور نتنياهو لعرقلة تشكيل حكومة آيزنكوت؟",
+      "visual": ""
+    }
+  ],
+  "cost_script": {
+    "claude": {
+      "claude-haiku-5-5": 0.00244,
+      "claude-sonnet-5": 0.28788,
+      "claude-opus-5": 0.09372,
+      "claude-opus-5-5": 0.00721
+    },
+    "gemini": 0.1671
+  },
+  "review_issue": 2084,
+  "stage2_issue": 2084
+}
