@@ -538,7 +538,8 @@
         "shows": "مجموعة رجال أمام شاحنات تجارية (Neycom وHIGHLINE) مع لافتة نصية بالفارسية",
         "reason": "الصورة تُظهر احتجاجاً لسائقي شاحنات لا علاقة لها مباشرة بانهيار الريال أو بتصريحات محسن رضائي، وعليها لافتة نص بالفارسية."
       }
-    ]
+    ],
+    "layout": "A"
   },
   "hook_candidates": [
     {
@@ -683,10 +684,7 @@
       "cost": 0.0703
     },
     "picked": [
-      "U72ZJTCX_KQ",
-      "UhfJsx3tB7s",
-      "eUPgHtrjdTQ",
-      "V_TjvXHao74"
+      "U72ZJTCX_KQ"
     ]
   },
   "broll_plan": [
@@ -745,7 +743,1563 @@
   },
   "review_issue": 2080,
   "stage2_issue": 2080,
-  "render_status": "queued",
+  "render_status": "rendered",
   "approved_script_at": "2026-12-01T06:04:50.355344+00:00",
-  "hook_picked": 0
+  "hook_picked": 0,
+  "hook_video": {
+    "video_id": "U72ZJTCX_KQ",
+    "start": 505,
+    "end": 517,
+    "channel": "AlArabiya العربية",
+    "title": "الأسبوع وما بعد | آثار الحصار تتكشف يومياً.. اقتصاد إيران يواجه انهياراً متسارعاً",
+    "source": "auto",
+    "views": 80089,
+    "impact": 1,
+    "pre_ok": false,
+    "strong_start": 505,
+    "reason": "لقطة وجدها Gemini: مواطن إيراني يعد كميات هائلة من رزم العملة الورقية في متجر لشراء سلع محدودة جراء التضخم وانهيار الريال",
+    "gemini": true,
+    "render_version": 98
+  },
+  "reel_file": "reels/2026-12-01/3979daf08224.mp4",
+  "reel_gif": "reels/2026-12-01/3979daf08224.gif",
+  "duration_seconds": 179.9,
+  "render_version": 98,
+  "render_attempts": 0,
+  "reel_music": "nastelbom-news-501715.mp3",
+  "render_sources": "إيران إنترناشيونال، بي بي سي فارسي، AlArabiya العربية",
+  "render_crops": {
+    "3": {
+      "x": 518,
+      "source": "speaker",
+      "speaker_score": 1.04,
+      "tracks": 1,
+      "gate": {
+        "start": 0.88,
+        "end": 20.35,
+        "source": "silence"
+      },
+      "exact": {
+        "t0": 179.32,
+        "t1": 198.68,
+        "ratio": 0.744,
+        "source": "words",
+        "saved": true
+      },
+      "faces": {
+        "samples": [
+          [
+            0.997,
+            722
+          ],
+          [
+            1.48,
+            722
+          ],
+          [
+            1.963,
+            726
+          ],
+          [
+            2.447,
+            723
+          ],
+          [
+            2.93,
+            722
+          ],
+          [
+            3.413,
+            723
+          ],
+          [
+            3.897,
+            723
+          ],
+          [
+            4.38,
+            728
+          ],
+          [
+            4.863,
+            728
+          ],
+          [
+            5.347,
+            724
+          ],
+          [
+            5.83,
+            722
+          ],
+          [
+            6.313,
+            720
+          ],
+          [
+            6.797,
+            731
+          ],
+          [
+            7.28,
+            727
+          ],
+          [
+            7.763,
+            725
+          ],
+          [
+            8.247,
+            710
+          ],
+          [
+            8.73,
+            700
+          ],
+          [
+            9.213,
+            689
+          ],
+          [
+            9.697,
+            691
+          ],
+          [
+            10.18,
+            696
+          ],
+          [
+            10.663,
+            700
+          ],
+          [
+            11.147,
+            700
+          ],
+          [
+            11.63,
+            703
+          ],
+          [
+            12.113,
+            707
+          ],
+          [
+            12.597,
+            706
+          ],
+          [
+            13.08,
+            708
+          ],
+          [
+            13.563,
+            712
+          ],
+          [
+            14.047,
+            710
+          ],
+          [
+            14.53,
+            716
+          ],
+          [
+            15.013,
+            721
+          ],
+          [
+            15.497,
+            723
+          ],
+          [
+            15.98,
+            720
+          ],
+          [
+            16.463,
+            716
+          ],
+          [
+            16.947,
+            714
+          ],
+          [
+            17.43,
+            711
+          ],
+          [
+            17.913,
+            712
+          ],
+          [
+            18.397,
+            708
+          ],
+          [
+            18.88,
+            719
+          ],
+          [
+            19.363,
+            729
+          ],
+          [
+            19.847,
+            730
+          ],
+          [
+            20.33,
+            731
+          ]
+        ],
+        "cuts": [],
+        "identity": {
+          "ref": 53,
+          "matched": 53,
+          "path": 0,
+          "single": 0
+        }
+      },
+      "panel_q": "c0",
+      "tile_crop": null,
+      "frame_crop": {
+        "x": 472,
+        "y": 0,
+        "w": 496,
+        "h": 576,
+        "mode": "full_height"
+      },
+      "bars": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "ticker": true,
+      "lower_graphics": {
+        "top": 0.8,
+        "source": "model",
+        "clamped": false,
+        "frames": [
+          0.82,
+          0.82,
+          0.82
+        ]
+      },
+      "quote_sync": "words",
+      "quote_mode": "line",
+      "frame_check": {
+        "samples": 43,
+        "lost": []
+      }
+    },
+    "6": {
+      "x": 471,
+      "source": "speaker",
+      "speaker_score": 0.91,
+      "tracks": 1,
+      "gate": {
+        "start": 1.06,
+        "end": 22.47,
+        "source": "silence"
+      },
+      "exact": {
+        "t0": 208.06,
+        "t1": 229.58,
+        "ratio": 0.8,
+        "source": "words",
+        "saved": true
+      },
+      "faces": {
+        "samples": [
+          [
+            1.99,
+            671
+          ],
+          [
+            3.04,
+            688
+          ],
+          [
+            4.09,
+            700
+          ],
+          [
+            5.14,
+            703
+          ],
+          [
+            6.19,
+            700
+          ],
+          [
+            7.24,
+            696
+          ],
+          [
+            8.29,
+            671
+          ],
+          [
+            9.34,
+            671
+          ],
+          [
+            10.39,
+            651
+          ],
+          [
+            11.44,
+            663
+          ],
+          [
+            12.49,
+            673
+          ],
+          [
+            13.54,
+            683
+          ],
+          [
+            14.59,
+            676
+          ],
+          [
+            15.64,
+            662
+          ],
+          [
+            16.69,
+            650
+          ],
+          [
+            17.74,
+            660
+          ],
+          [
+            18.79,
+            658
+          ],
+          [
+            19.84,
+            660
+          ],
+          [
+            20.89,
+            666
+          ],
+          [
+            21.94,
+            656
+          ]
+        ],
+        "cuts": [],
+        "identity": {
+          "ref": 60,
+          "matched": 52,
+          "path": 0,
+          "single": 0
+        }
+      },
+      "panel_q": 0,
+      "tile_crop": {
+        "x": 268,
+        "y": 0,
+        "w": 810,
+        "h": 720,
+        "mode": "full_height"
+      },
+      "frame_crop": {
+        "x": 364,
+        "y": 0,
+        "w": 620,
+        "h": 720,
+        "mode": "full_height"
+      },
+      "bars": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "ticker": false,
+      "lower_graphics": {
+        "top": 1,
+        "source": "model",
+        "clamped": false,
+        "frames": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "quote_sync": "words",
+      "quote_mode": "line",
+      "frame_check": {
+        "samples": 45,
+        "lost": []
+      }
+    },
+    "7": {
+      "x": 0,
+      "source": "speaker_vision",
+      "speaker_score": 1.3,
+      "tracks": 2,
+      "vision": {
+        "pick": 2,
+        "agree": 2,
+        "archive": [
+          1
+        ]
+      },
+      "gate": {
+        "start": 0.78,
+        "end": 31.3,
+        "source": "silence"
+      },
+      "exact": {
+        "t0": 212.26,
+        "t1": 242.44,
+        "ratio": 0.773,
+        "source": "words",
+        "saved": true
+      },
+      "faces": {
+        "samples": [
+          [
+            1.407,
+            316
+          ],
+          [
+            2.073,
+            633
+          ],
+          [
+            2.74,
+            632
+          ],
+          [
+            3.407,
+            630
+          ],
+          [
+            4.073,
+            632
+          ],
+          [
+            4.74,
+            632
+          ],
+          [
+            5.407,
+            630
+          ],
+          [
+            6.073,
+            632
+          ],
+          [
+            6.74,
+            631
+          ],
+          [
+            7.407,
+            631
+          ],
+          [
+            8.073,
+            632
+          ],
+          [
+            8.74,
+            631
+          ],
+          [
+            9.407,
+            633
+          ],
+          [
+            10.073,
+            631
+          ],
+          [
+            10.74,
+            634
+          ],
+          [
+            11.407,
+            629
+          ],
+          [
+            12.073,
+            628
+          ],
+          [
+            12.74,
+            629
+          ],
+          [
+            13.407,
+            631
+          ],
+          [
+            14.073,
+            632
+          ],
+          [
+            14.74,
+            630
+          ],
+          [
+            15.407,
+            631
+          ],
+          [
+            16.073,
+            631
+          ],
+          [
+            16.74,
+            197
+          ],
+          [
+            17.407,
+            181
+          ],
+          [
+            18.073,
+            185
+          ],
+          [
+            18.74,
+            183
+          ],
+          [
+            19.407,
+            187
+          ],
+          [
+            20.073,
+            189
+          ],
+          [
+            20.74,
+            187
+          ],
+          [
+            21.407,
+            177
+          ],
+          [
+            22.073,
+            178
+          ],
+          [
+            22.74,
+            189
+          ],
+          [
+            23.407,
+            187
+          ],
+          [
+            24.073,
+            182
+          ],
+          [
+            24.74,
+            185
+          ],
+          [
+            25.407,
+            177
+          ],
+          [
+            26.073,
+            180
+          ],
+          [
+            26.74,
+            180
+          ],
+          [
+            27.407,
+            180
+          ],
+          [
+            28.073,
+            180
+          ],
+          [
+            28.74,
+            181
+          ],
+          [
+            29.407,
+            180
+          ],
+          [
+            30.073,
+            182
+          ],
+          [
+            30.74,
+            188
+          ]
+        ],
+        "cuts": [
+          2.02,
+          24.22
+        ],
+        "identity": {
+          "ref": 38,
+          "matched": 60,
+          "path": 0,
+          "single": 0
+        }
+      },
+      "panel_q": 0,
+      "tile_crop": {
+        "x": 322,
+        "y": 0,
+        "w": 624,
+        "h": 554,
+        "mode": "full_height"
+      },
+      "frame_crop": {
+        "x": 396,
+        "y": 0,
+        "w": 476,
+        "h": 554,
+        "mode": "full_height"
+      },
+      "bars": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "ticker": true,
+      "lower_graphics": {
+        "top": 0.77,
+        "source": "model",
+        "clamped": false,
+        "frames": [
+          0.79,
+          0.79,
+          0.79
+        ]
+      },
+      "follow": {
+        "keys": [
+          [
+            0.0,
+            396
+          ],
+          [
+            16.74,
+            396
+          ],
+          [
+            17.54,
+            0
+          ]
+        ],
+        "moves": 1
+      },
+      "quote_sync": "words",
+      "quote_mode": "line",
+      "frame_check": {
+        "samples": 62,
+        "lost": []
+      }
+    },
+    "9": {
+      "x": 313,
+      "source": "speaker_vision",
+      "speaker_score": 0.77,
+      "tracks": 3,
+      "vision": {
+        "pick": 2,
+        "agree": 2,
+        "archive": [
+          1,
+          2,
+          3
+        ]
+      },
+      "gate": {
+        "start": 0.66,
+        "end": 19.61,
+        "source": "silence"
+      },
+      "exact": {
+        "t0": 504.52,
+        "t1": 523.26,
+        "ratio": 0.822,
+        "source": "words"
+      },
+      "faces": {
+        "samples": [
+          [
+            3.88,
+            303
+          ],
+          [
+            4.897,
+            307
+          ],
+          [
+            5.913,
+            303
+          ],
+          [
+            6.93,
+            299
+          ],
+          [
+            7.947,
+            302
+          ],
+          [
+            8.963,
+            297
+          ],
+          [
+            9.98,
+            296
+          ],
+          [
+            10.997,
+            285
+          ],
+          [
+            12.013,
+            276
+          ],
+          [
+            13.03,
+            263
+          ],
+          [
+            14.047,
+            495
+          ],
+          [
+            15.063,
+            500
+          ],
+          [
+            16.08,
+            525
+          ],
+          [
+            17.097,
+            511
+          ],
+          [
+            18.113,
+            532
+          ],
+          [
+            19.13,
+            507
+          ]
+        ],
+        "cuts": [
+          14.313
+        ],
+        "identity": {
+          "ref": 32,
+          "matched": 50,
+          "path": 2,
+          "single": 0
+        }
+      },
+      "panel_q": 1,
+      "tile_crop": {
+        "x": 0,
+        "y": 0,
+        "w": 736,
+        "h": 654,
+        "mode": "full_height"
+      },
+      "frame_crop": {
+        "x": 26,
+        "y": 0,
+        "w": 562,
+        "h": 654,
+        "mode": "full_height"
+      },
+      "bars": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "ticker": true,
+      "lower_graphics": {
+        "top": 0.91,
+        "source": "model",
+        "clamped": false,
+        "frames": [
+          0.93,
+          0.93,
+          0.93
+        ]
+      },
+      "follow": {
+        "keys": [
+          [
+            0.0,
+            26
+          ],
+          [
+            14.047,
+            26
+          ],
+          [
+            14.847,
+            220
+          ]
+        ],
+        "moves": 1
+      },
+      "quote_sync": "words",
+      "quote_mode": "line",
+      "frame_check": {
+        "samples": 39,
+        "lost": [
+          [
+            0.45,
+            8.95
+          ]
+        ]
+      }
+    },
+    "10": {
+      "x": 0,
+      "source": "speaker",
+      "speaker_score": 1.06,
+      "tracks": 1,
+      "gate": {
+        "start": 0.88,
+        "end": 35.74,
+        "source": "transcript"
+      },
+      "exact": {
+        "t0": 276.62,
+        "t1": 311.24,
+        "ratio": 0.733,
+        "source": "words",
+        "saved": true,
+        "tail_extended": 2
+      },
+      "faces": {
+        "samples": [
+          [
+            1.513,
+            179
+          ],
+          [
+            2.28,
+            193
+          ],
+          [
+            3.047,
+            189
+          ],
+          [
+            3.813,
+            186
+          ],
+          [
+            4.58,
+            191
+          ],
+          [
+            5.347,
+            180
+          ],
+          [
+            6.113,
+            211
+          ],
+          [
+            6.88,
+            208
+          ],
+          [
+            7.647,
+            170
+          ],
+          [
+            8.413,
+            204
+          ],
+          [
+            9.18,
+            202
+          ],
+          [
+            9.947,
+            196
+          ],
+          [
+            10.713,
+            198
+          ],
+          [
+            11.48,
+            194
+          ],
+          [
+            12.247,
+            216
+          ],
+          [
+            13.013,
+            179
+          ],
+          [
+            13.78,
+            216
+          ],
+          [
+            14.547,
+            189
+          ],
+          [
+            15.313,
+            197
+          ],
+          [
+            16.08,
+            206
+          ],
+          [
+            16.847,
+            189
+          ],
+          [
+            17.613,
+            180
+          ],
+          [
+            18.38,
+            194
+          ],
+          [
+            19.147,
+            195
+          ],
+          [
+            19.913,
+            221
+          ],
+          [
+            20.68,
+            210
+          ],
+          [
+            21.447,
+            205
+          ],
+          [
+            22.213,
+            181
+          ],
+          [
+            22.98,
+            181
+          ],
+          [
+            23.747,
+            188
+          ],
+          [
+            24.513,
+            209
+          ],
+          [
+            25.28,
+            179
+          ],
+          [
+            26.047,
+            212
+          ],
+          [
+            26.813,
+            177
+          ],
+          [
+            27.58,
+            220
+          ],
+          [
+            28.347,
+            223
+          ],
+          [
+            29.113,
+            205
+          ],
+          [
+            29.88,
+            176
+          ],
+          [
+            30.647,
+            187
+          ],
+          [
+            31.413,
+            229
+          ],
+          [
+            32.18,
+            245
+          ],
+          [
+            32.947,
+            204
+          ],
+          [
+            33.713,
+            198
+          ],
+          [
+            34.48,
+            191
+          ],
+          [
+            35.247,
+            189
+          ]
+        ],
+        "cuts": [
+          18.02,
+          24.5
+        ],
+        "identity": {
+          "ref": 60,
+          "matched": 60,
+          "path": 0,
+          "single": 0
+        }
+      },
+      "panel_q": 1,
+      "tile_crop": {
+        "x": 0,
+        "y": 0,
+        "w": 720,
+        "h": 640,
+        "mode": "full_height"
+      },
+      "frame_crop": {
+        "x": 0,
+        "y": 0,
+        "w": 550,
+        "h": 640,
+        "mode": "full_height"
+      },
+      "bars": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "ticker": true,
+      "lower_graphics": {
+        "top": 0.89,
+        "source": "model",
+        "clamped": false,
+        "frames": [
+          0.91,
+          0.91,
+          0.91
+        ]
+      },
+      "quote_sync": "words",
+      "quote_mode": "line",
+      "frame_check": {
+        "samples": 72,
+        "lost": []
+      }
+    },
+    "closing": {
+      "source": "continuous"
+    }
+  },
+  "render_speakers": {
+    "3": {
+      "accepted": false,
+      "source": "gemini"
+    },
+    "6": {
+      "accepted": false,
+      "source": "gemini"
+    },
+    "7": {
+      "accepted": false,
+      "source": "gemini"
+    },
+    "9": {
+      "accepted": false,
+      "source": "gemini"
+    },
+    "10": {
+      "accepted": false,
+      "source": "gemini"
+    }
+  },
+  "render_maps": [
+    {
+      "scene": 1,
+      "sentence": 0,
+      "map": "إيران"
+    }
+  ],
+  "render_figures": [
+    {
+      "scene": 2,
+      "sentence": 0,
+      "name": "محسن رضائي",
+      "how": "plan",
+      "source": "event",
+      "channel": "إيران إنترناشيونال",
+      "video_id": "Bax5uDHfYQk"
+    },
+    {
+      "scene": 4,
+      "sentence": 0,
+      "name": "محسن رضائي",
+      "how": "plan",
+      "source": "event",
+      "channel": "إيران إنترناشيونال",
+      "video_id": "Bax5uDHfYQk"
+    }
+  ],
+  "render_gemini_speakers": [
+    {
+      "point_id": "3af73cf7e825",
+      "video_id": "Bax5uDHfYQk",
+      "start": 179.3,
+      "end": 198.7,
+      "name": "محسن رضائي",
+      "source": "chyron",
+      "is_host": false,
+      "applied": true
+    },
+    {
+      "point_id": "21aa8fd16317",
+      "video_id": "dOONN2Udzy8",
+      "start": 208.1,
+      "end": 229.6,
+      "name": "بهرنگ تاج‌دین",
+      "source": "introduced",
+      "is_host": false,
+      "applied": true
+    },
+    {
+      "point_id": "dda68c2c0709",
+      "video_id": "loPzV8fxZVE",
+      "start": 212.3,
+      "end": 242.4,
+      "name": "سارا بازوبندي",
+      "source": "chyron",
+      "is_host": false,
+      "applied": true
+    },
+    {
+      "point_id": "8c02bdb527d3",
+      "video_id": "SNXKQX51vpE",
+      "start": 504.5,
+      "end": 523.3,
+      "name": "مولود حاجي زاده",
+      "source": "chyron",
+      "is_host": false,
+      "applied": true
+    },
+    {
+      "point_id": "ce9a814893aa",
+      "video_id": "nmdy_Nmures",
+      "start": 276.6,
+      "end": 311.2,
+      "name": "أشكان نظام آبادي",
+      "source": "chyron",
+      "is_host": false,
+      "applied": true
+    }
+  ],
+  "render_gemini_cost": 0.0611,
+  "render_bg_track": {
+    "continuous": true,
+    "pieces": [
+      {
+        "t0": 0.0,
+        "t1": 12.0,
+        "src": "footage",
+        "video_id": "U72ZJTCX_KQ",
+        "start": 505.0,
+        "channel": "AlArabiya العربية",
+        "how": "hook"
+      },
+      {
+        "t0": 12.0,
+        "t1": 19.24,
+        "src": "footage",
+        "video_id": "UhfJsx3tB7s",
+        "start": 6,
+        "channel": "AlArabiya العربية",
+        "how": "spare"
+      },
+      {
+        "t0": 19.24,
+        "t1": 26.48,
+        "src": "footage",
+        "video_id": "UhfJsx3tB7s",
+        "start": 13.24,
+        "channel": "AlArabiya العربية",
+        "how": "continue",
+        "joined": true
+      },
+      {
+        "t0": 26.48,
+        "t1": 31.7,
+        "src": "footage",
+        "video_id": "U72ZJTCX_KQ",
+        "start": 66,
+        "channel": "AlArabiya العربية",
+        "how": "spare"
+      },
+      {
+        "t0": 31.7,
+        "t1": 36.11,
+        "src": "footage",
+        "video_id": "UhfJsx3tB7s",
+        "start": 211.92,
+        "channel": "AlArabiya العربية",
+        "how": "assigned"
+      },
+      {
+        "t0": 36.11,
+        "t1": 41.62,
+        "src": "footage",
+        "video_id": "UhfJsx3tB7s",
+        "start": 241.54,
+        "channel": "AlArabiya العربية",
+        "how": "assigned",
+        "joined": false
+      }
+    ],
+    "base": 41.62,
+    "need": 200.0
+  },
+  "render_exact_selfcheck": {
+    "ok": true,
+    "reason": ""
+  },
+  "render_broll": [
+    {
+      "scene": 1,
+      "sentence": 0,
+      "map": true
+    },
+    {
+      "scene": 2,
+      "sentence": 0,
+      "figure": true
+    },
+    {
+      "scene": 4,
+      "sentence": 0,
+      "figure": true
+    },
+    {
+      "scene": 5,
+      "sentence": 0,
+      "video_id": "UhfJsx3tB7s",
+      "start": 211.92,
+      "end": 216.08,
+      "channel": "AlArabiya العربية",
+      "desc": "يد تحمل أوراق نقد إيرانية بالقرب من محل صرافة · رجل يتابع لوحة أسعار الصرف أمام مكتب صرافة · مارة في شارع مزدحم قرب مكتب صرافة"
+    },
+    {
+      "scene": 8,
+      "sentence": 0,
+      "video_id": "UhfJsx3tB7s",
+      "start": 241.545,
+      "end": 246.455,
+      "channel": "AlArabiya العربية",
+      "desc": "يد تعد أوراق نقد إيرانية (تومان/ريال) عن قرب · يدان تعدان أوراق نقد إيرانية عن قرب · محل صرافة يعرض أسعار الدولار على شاشة رقمية، رجل ينظر إلى الهاتف",
+      "fallback": true
+    }
+  ],
+  "broll_scan": {
+    "videos": {
+      "U72ZJTCX_KQ": {
+        "downloaded": 600,
+        "classified": 360,
+        "sheets": 15,
+        "kinds": {
+          "anchor": 192,
+          "studio": 106,
+          "event_footage": 22,
+          "text_heavy": 36,
+          "other": 4
+        },
+        "footage_relevant": 0,
+        "footage_other": 22,
+        "chains": 1,
+        "longest": 20
+      },
+      "UhfJsx3tB7s": {
+        "downloaded": 496,
+        "classified": 360,
+        "sheets": 15,
+        "kinds": {
+          "anchor": 208,
+          "event_footage": 88,
+          "studio": 48,
+          "text_heavy": 12,
+          "graphic": 4
+        },
+        "footage_relevant": 66,
+        "footage_other": 22,
+        "chains": 4,
+        "longest": 44
+      }
+    },
+    "sheets_used": 30,
+    "chains": [
+      {
+        "video_id": "U72ZJTCX_KQ",
+        "start": 66,
+        "end": 86,
+        "desc": "مشهد داخلي لمكتب، رجال يتحركون؛ الشريط السفلي يتحدث عن اعتراف عناصر بحزب الله بمحافظة السحل؛ لا صلة بسؤال الريال الإيراني · مكتب داخلي وحركة رجال؛ الشريط عن محافظة السحل والعناصر الحوثيين، لا صلة بالريال الإيراني · رجل جالس خلف مكتب في مكان مغلق؛ الشريط عن اعتراف عناصر حوثيين، لا صلة بالريال الإيراني",
+        "channel": "AlArabiya العربية",
+        "relevant": false
+      },
+      {
+        "video_id": "UhfJsx3tB7s",
+        "start": 6,
+        "end": 28,
+        "desc": "سفينة تنبعث منها سحابة دخان أسود في البحر، والشريط الإخباري مكتوب في الأعلى · سفينة تنبعث منها سحابة دخان أسود، مع نافذة مذيع صغيرة في الزاوية · سفينة تحترق وتنبعث منها سحابة دخان كثيفة في البحر",
+        "channel": "AlArabiya العربية",
+        "relevant": false
+      },
+      {
+        "video_id": "UhfJsx3tB7s",
+        "start": 192,
+        "end": 236,
+        "desc": "يد تحمل أوراق نقد إيرانية بالقرب من محل صرافة · رجل يتابع لوحة أسعار الصرف أمام مكتب صرافة · مارة في شارع مزدحم قرب مكتب صرافة",
+        "channel": "AlArabiya العربية",
+        "relevant": false
+      },
+      {
+        "video_id": "UhfJsx3tB7s",
+        "start": 240,
+        "end": 248,
+        "desc": "يد تعد أوراق نقد إيرانية (تومان/ريال) عن قرب · يدان تعدان أوراق نقد إيرانية عن قرب · محل صرافة يعرض أسعار الدولار على شاشة رقمية، رجل ينظر إلى الهاتف",
+        "channel": "AlArabiya العربية",
+        "relevant": true
+      },
+      {
+        "video_id": "UhfJsx3tB7s",
+        "start": 310,
+        "end": 324,
+        "desc": "ترامب في مؤتمر صحفي، لا علاقة بالريال الإيراني ولا بالتصعيد المطروح · مبنى مؤسسات بمدينة، شارع وأشجار، مشهد ميداني هادئ · بوابة مبنى مع سيارة تمر أمامها",
+        "channel": "AlArabiya العربية",
+        "relevant": false
+      }
+    ],
+    "assign": [
+      {
+        "n": 4,
+        "chain": 3
+      }
+    ]
+  },
+  "render_timing": {
+    "minutes": 39.5,
+    "stages": [
+      [
+        "clips",
+        0.0
+      ],
+      [
+        "clip 3 إيران إنترناشيونال",
+        0.4
+      ],
+      [
+        "clip 6 بي بي سي فارسي",
+        1.4
+      ],
+      [
+        "clip 7 إيران إنترناشيونال",
+        4.5
+      ],
+      [
+        "clip 9 بي بي سي فارسي",
+        5.4
+      ],
+      [
+        "clip 10 إيران إنترناشيونال",
+        11.4
+      ],
+      [
+        "background",
+        12.6
+      ],
+      [
+        "hook_scan",
+        12.7
+      ],
+      [
+        "broll",
+        12.7
+      ],
+      [
+        "assemble",
+        20.5
+      ],
+      [
+        "speakers",
+        20.5
+      ],
+      [
+        "maps",
+        22.0
+      ],
+      [
+        "figures",
+        22.4
+      ],
+      [
+        "scene 0 title_card",
+        29.2
+      ],
+      [
+        "scene 1 narration",
+        29.4
+      ],
+      [
+        "scene 2 narration",
+        29.6
+      ],
+      [
+        "scene 3 clip",
+        29.7
+      ],
+      [
+        "scene 4 narration",
+        30.6
+      ],
+      [
+        "scene 5 narration",
+        30.7
+      ],
+      [
+        "scene 6 clip",
+        30.8
+      ],
+      [
+        "scene 7 clip",
+        33.7
+      ],
+      [
+        "scene 8 narration",
+        33.7
+      ],
+      [
+        "scene 9 clip",
+        33.8
+      ],
+      [
+        "scene 10 clip",
+        36.8
+      ],
+      [
+        "scene 11 question",
+        36.8
+      ],
+      [
+        "join",
+        37.2
+      ],
+      [
+        "final",
+        38.4
+      ]
+    ],
+    "left_minutes": 13.6
+  },
+  "render_dropped": [],
+  "render_approx": [
+    {
+      "point_id": "21aa8fd16317",
+      "kind": "clip",
+      "start": 207,
+      "end": 230,
+      "reason": "تعذّر جلب نص الفيديو: لا نص متاح: Could not retrieve a transcript for the video https://www.youtube.com/watch?v=dOONN2Udzy8! This is most likely caused by: Subtitles are disabled for this video If you are sure that the des",
+      "aligned": true
+    },
+    {
+      "point_id": "8c02bdb527d3",
+      "kind": "clip",
+      "start": 503,
+      "end": 524,
+      "reason": "تعذّر جلب نص الفيديو: لا نص متاح: Could not retrieve a transcript for the video https://www.youtube.com/watch?v=SNXKQX51vpE! This is most likely caused by: Subtitles are disabled for this video If you are sure that the des",
+      "aligned": true
+    }
+  ],
+  "rendered_at": "2026-12-01T06:47:01.390443+00:00",
+  "cost_renders": [
+    {
+      "claude": {
+        "claude-haiku-5-5": 0.02421,
+        "claude-sonnet-5": 0.04456
+      },
+      "gemini": 0.0611,
+      "tts": 0.05089,
+      "proxy_bytes": 89583994,
+      "at": "2026-12-01T06:47:01.390496+00:00"
+    }
+  ],
+  "render_notes": [
+    "### 🎬 تركيب الريل",
+    "- ⏱️ المدة: 179.9 ث",
+    "- 🎞️ [الملف](https://github.com/gilandeya/trendnews-data/blob/main/reels/2026-12-01/3979daf08224.mp4) · [المعاينة](https://github.com/gilandeya/trendnews-data/blob/main/reels/2026-12-01/3979daf08224.gif)",
+    "- ⏱️ نافذة مقطع إيران إنترناشيونال مُدّت إلى مدته المعروفة (20 ث) — موضع الاقتباس في النص تقديري",
+    "- ⏱️ نافذة مقطع إيران إنترناشيونال مُدّت إلى مدته المعروفة (31 ث) — موضع الاقتباس في النص تقديري",
+    "- 📏 آخر اقتباس مقطع إيران إنترناشيونال لم يطابق التفريغ فمُدّ المقطع 2 كلمات مسموعة بعده كي لا يُقطع الكلام",
+    "- 🎞️ لقطة الهوك: AlArabiya العربية — [الأسبوع وما بعد | آثار الحصار تتكشف يومياً.. اقتصاد إيران يواجه انهياراً متسارعاً](https://www.youtube.com/watch?v=U72ZJTCX_KQ&t=505) (505–517 ث) · 80,089 مشاهدة",
+    "- ✅ Gemini يؤكد المتكلم: محسن رضائي (إيران إنترناشيونال)",
+    "- 🏷️ سمّى Gemini متكلم مقطع بي بي سي فارسي: بهرنگ تاج‌دین",
+    "- ✅ Gemini يؤكد المتكلم: سارا بازوبندي (إيران إنترناشيونال)",
+    "- ✅ Gemini يؤكد المتكلم: مولود حاجي زاده (بي بي سي فارسي)",
+    "- ✅ Gemini يؤكد المتكلم: أشكان نظام آبادي (إيران إنترناشيونال)",
+    "- 🗺️ خرائط السياق: 1 — إيران",
+    "- 🧑 صور الأشخاص خلف جملهم: محسن رضائي (من الحدث: إيران إنترناشيونال) · محسن رضائي (من الحدث: إيران إنترناشيونال)",
+    "- ✂️ أُخفي شريط القناة في AlArabiya العربية: قُصّ أسفل 24%",
+    "- 🎞️ لقطات الحدث: 2 من 5 جمل (منها 1 احتياطية) (AlArabiya العربية ×2) — 0 بالصورة",
+    "- ✂️ أُخفي شريط القناة في AlArabiya العربية: قُصّ أسفل 24%",
+    "- 🎞️ خلفية واحدة متصلة: فيديو 42 ث (AlArabiya العربية) يتكرر بتلاشٍ بين نهايته وبدايته",
+    "- ✂️ أُخفي شريط القناة في إيران إنترناشيونال: قُصّ أسفل 20%",
+    "- 🎯 مقطع إيران إنترناشيونال: 2 وجوه — المتكلم بالرؤية",
+    "- ✂️ أُخفي شريط القناة في إيران إنترناشيونال: قُصّ أسفل 23%",
+    "- 🎥 نافذة مقطع إيران إنترناشيونال تتبع المتحدث: 1 حركة",
+    "- 🎯 مقطع بي بي سي فارسي: 3 وجوه — المتكلم بالرؤية",
+    "- ✂️ أُخفي شريط القناة في بي بي سي فارسي: قُصّ أسفل 9%",
+    "- 🎥 نافذة مقطع بي بي سي فارسي تتبع المتحدث: 1 حركة",
+    "- ✂️ أُخفي شريط القناة في إيران إنترناشيونال: قُصّ أسفل 11%",
+    "- ⚠️ نافذة مقطع بي بي سي فارسي بلا وجه كامل للمتحدث في الثواني 0–9 من مقطعه — راجعها",
+    "- 🎙️ الصوت: ElevenLabs (باقي الرصيد نحو ? حرف)",
+    "- 🔤 نُطقت أسماء أجنبية برسمها الأصلي: محسن رضائي ← Mohsen Rezaei",
+    "- 💵 كلفة الريل: 1.98$ — المقاطع والأسئلة 1.13$ · السيناريو 0.67$ · التركيب 0.18$ (Sonnet 0.45$ · Opus 0.13$ · Haiku 0.03$ · Gemini 1.32$ · صوت 0.05$ · بروكسي 127 MB) · البروكسي خارج المجموع"
+  ],
+  "reel_review_issue": 2081
 }
