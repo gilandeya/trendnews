@@ -1,0 +1,747 @@
+{
+  "id": "3979daf08224",
+  "created_at": "2026-12-01T05:49:36.588911+00:00",
+  "status": "pending",
+  "origin": "analysis",
+  "format": "reel",
+  "script_status": "ready",
+  "title": "انهيار الريال الإيراني وتجاوز الدولار 300 ألف تومان",
+  "event": "انهيار الريال الإيراني وتجاوز الدولار 300 ألف تومان",
+  "tier": 4,
+  "blocs": [
+    "arabic",
+    "chinese",
+    "persian",
+    "russian"
+  ],
+  "channels": [
+    "BBC Persian",
+    "Iran International",
+    "RTVI",
+    "TVBS新聞",
+    "Дождь",
+    "العربية",
+    "سكاي نيوز عربية"
+  ],
+  "agreement": "",
+  "score": 0,
+  "warnings": [
+    "⏱️ السياق 39 كلمة (الحد 37) فقُبل كما هو لأن المادة من اختيارك — راجعه",
+    "✏️ صيغ السؤال 2 ليتصل بالسياق: كان «هل العقوبات الأمريكية وحدها مسؤولة عن انهيار الريال أم سوء إدارة الحكومة الإيرانية؟» صار «هل العقوبات وحدها مسؤولة عن الانهيار أم سوء الحوكمة؟»"
+  ],
+  "run_date": "2026-12-01",
+  "topic_date": "2026-12-01",
+  "arabic": {
+    "post_title": "لماذا ينهار الريال الإيراني أمام الدولار بلا توقف؟",
+    "urgent": false,
+    "category": "تحليل"
+  },
+  "source": {
+    "link": "",
+    "publishers": [
+      "BBC Persian",
+      "Iran International",
+      "RTVI",
+      "TVBS新聞",
+      "Дождь",
+      "العربية",
+      "سكاي نيوز عربية"
+    ]
+  },
+  "source_videos": [],
+  "meta_topic_id": "1be8c394275a",
+  "meta_issue": 2079,
+  "hook_pick": 3,
+  "cost_qa": {
+    "claude": {
+      "claude-haiku-5-5": 0.00166,
+      "claude-sonnet-5": 0.07426
+    },
+    "gemini": 1.0568,
+    "proxy_bytes": 37709899
+  },
+  "clip_audit": {
+    "error": "",
+    "rows": [
+      {
+        "point_id": "21aa8fd16317",
+        "speaker_said_it": "yes",
+        "other_name": "",
+        "faithful": false,
+        "quote_arabic_fixed": "المسألة هي أنكم إذا قارنتم الوضع بما كان عليه قبل أكثر من عامين بقليل، سترون أن السعر تضاعف خمس مرات خلال هذه المدة، وهذا في الواقع نتيجة رئيسية لتلك القضايا السياسية كالحرب والعقوبات والحصار البحري وتراجع العائدات الإيرانية من النقد الأجنبي.",
+        "complete": "yes",
+        "incomplete_reason": "",
+        "channel": "بي بي سي فارسي"
+      },
+      {
+        "point_id": "dda68c2c0709",
+        "speaker_said_it": "yes",
+        "other_name": "",
+        "faithful": false,
+        "quote_arabic_fixed": "العامل الأساسي في هذا السقوط الحر لقيمة الريال هو تجسيد وانعكاس للسياسات الاقتصادية والمالية لحكومة الجمهورية الإسلامية، فالسياسة الاقتصادية وسياسة الموازنة في إيران كانتا دائما على هذا النهج، إذ تعتمد الحكومة على الصادرات، نفطية كانت أو غير نفطية، في تأمين الجزء الأكبر من إيراداتها.",
+        "complete": "yes",
+        "incomplete_reason": "",
+        "channel": "إيران إنترناشيونال"
+      },
+      {
+        "point_id": "8c02bdb527d3",
+        "speaker_said_it": "yes",
+        "other_name": "",
+        "faithful": true,
+        "quote_arabic_fixed": "",
+        "complete": "yes",
+        "incomplete_reason": "",
+        "channel": "بي بي سي فارسي"
+      },
+      {
+        "point_id": "ce9a814893aa",
+        "speaker_said_it": "yes",
+        "other_name": "",
+        "faithful": true,
+        "quote_arabic_fixed": "",
+        "complete": "yes",
+        "incomplete_reason": "",
+        "channel": "إيران إنترناشيونال"
+      },
+      {
+        "point_id": "3af73cf7e825",
+        "speaker_said_it": "yes",
+        "other_name": "",
+        "faithful": false,
+        "quote_arabic_fixed": "أمام مفتاح أحد السادة قلت للشعب: إن عملتنا الوطنية في خطر، ولذلك أعتبر هذا من واجباتي، وأتعهد للشعب الإيراني بأن حكومتنا ستعزز العملة الوطنية، وتثبت قيمتها، وتمنع تراجعها.",
+        "complete": "yes",
+        "incomplete_reason": "",
+        "channel": "إيران إنترناشيونال"
+      }
+    ]
+  },
+  "quote_retranslated": [
+    "21aa8fd16317",
+    "dda68c2c0709",
+    "3af73cf7e825"
+  ],
+  "names_audit": [
+    {
+      "arabic": "سارا بازوبندي",
+      "latin": ""
+    },
+    {
+      "arabic": "مولود حاجي زاده",
+      "latin": ""
+    },
+    {
+      "arabic": "أشكان نظام آبادي",
+      "latin": ""
+    },
+    {
+      "arabic": "محسن رضائي",
+      "latin": ""
+    },
+    {
+      "arabic": "محسن رضائي",
+      "latin": "Mohsen Rezaei"
+    }
+  ],
+  "script_attempts": [
+    {
+      "attempt": 1,
+      "reasons": [
+        "السياق أطول من 37 كلمة (39)"
+      ]
+    }
+  ],
+  "headlines": [
+    "لماذا ينهار الريال الإيراني أمام الدولار بلا توقف؟",
+    "هل يستطيع البنك المركزي الإيراني إنقاذ العملة؟",
+    "إلى أين يصل الدولار في إيران العام المقبل؟"
+  ],
+  "headline_selected": 0,
+  "script": {
+    "version": 2,
+    "narrator": "female",
+    "title": "لماذا ينهار الريال الإيراني أمام الدولار بلا توقف؟",
+    "question": "هل تملك الحكومة الإيرانية أدوات حقيقية لوقف انهيار الريال؟",
+    "event": "",
+    "scenes": [
+      {
+        "kind": "title_card",
+        "text": "لماذا ينهار الريال الإيراني أمام الدولار بلا توقف؟"
+      },
+      {
+        "kind": "narration",
+        "role": "context",
+        "text": "في إيران تجاوز سعر الدولار ثلاثمئة ألف تومان، بعدما تضاعف خمس مرات خلال عامين ونصف."
+      },
+      {
+        "kind": "narration",
+        "role": "context",
+        "text": "أمين مجمع تشخيص مصلحة النظام الإيراني محسن رضائي تعهد بتعزيز العملة الوطنية ومنع تراجعها."
+      },
+      {
+        "kind": "clip",
+        "role": "context",
+        "point_id": "3af73cf7e825",
+        "q": "c0",
+        "stance": "",
+        "angle": "",
+        "repeats": false,
+        "video_url": "https://www.youtube.com/watch?v=Bax5uDHfYQk",
+        "start": 178.3,
+        "end": 198.7,
+        "speaker_name": "محسن رضائي",
+        "speaker_role": "أمين مجمع تشخيص مصلحة النظام الإيراني",
+        "speaker_verified": true,
+        "speaker_verified_from": "gemini",
+        "speaker_name_latin": "محسن رضایی",
+        "channel_display": "إيران إنترناشيونال",
+        "channel_original": "Iran International",
+        "quote_arabic": "أمام مفتاح أحد السادة قلت للشعب: إن عملتنا الوطنية في خطر، ولذلك أعتبر هذا من واجباتي، وأتعهد للشعب الإيراني بأن حكومتنا ستعزز العملة الوطنية، وتثبت قيمتها، وتمنع تراجعها.",
+        "quote_original": "در مقابل کلید یکی از آقایان گفتم مردم این پول ملی ما در خطره و لذا جزو وظایف خودم می‌دونم من به ملت ایران تعهد می‌دم که دولت ما پول ملی رو تقویت خواهد کرد ارزششو تثبیت می‌کنه و از کاهش اون جلوگیری",
+        "language": "fa",
+        "video_published": "2026-11-29T22:37:00Z",
+        "relay": "external",
+        "relay_source": "",
+        "exclusive": false,
+        "hide_channel": true
+      },
+      {
+        "kind": "narration",
+        "role": "context",
+        "text": "تصريح محسن رضائي أعاد السؤال عن جذور هذا التراجع المستمر."
+      },
+      {
+        "kind": "narration",
+        "role": "question",
+        "qrole": "",
+        "q": 0,
+        "text": "ما سبب الانهيار المتسارع في قيمة الريال الإيراني؟"
+      },
+      {
+        "kind": "clip",
+        "point_id": "21aa8fd16317",
+        "q": 0,
+        "stance": "",
+        "angle": "",
+        "repeats": false,
+        "video_url": "https://www.youtube.com/watch?v=dOONN2Udzy8",
+        "start": 207.1,
+        "end": 229.6,
+        "speaker_name": "",
+        "speaker_role": "",
+        "speaker_verified": false,
+        "speaker_verified_from": "",
+        "speaker_name_latin": "",
+        "channel_display": "بي بي سي فارسي",
+        "channel_original": "BBC Persian",
+        "quote_arabic": "المسألة هي أنكم إذا قارنتم الوضع بما كان عليه قبل أكثر من عامين بقليل، سترون أن السعر تضاعف خمس مرات خلال هذه المدة، وهذا في الواقع نتيجة رئيسية لتلك القضايا السياسية كالحرب والعقوبات والحصار البحري وتراجع العائدات الإيرانية من النقد الأجنبي.",
+        "quote_original": "به هر حال مسئله اینه که اگه با دو سال پیش، با دو سال و اندی پیش مقایسه کنید می‌بینید که نرخ تو این مدت پنج برابر شده که خب این نتیجه اصلی اون مسائل سیاسی مثل جنگه و تحریمه و محاصره دریاییه و کاهش در واقع درآمدهای ارزی ایران.",
+        "language": "fa",
+        "video_published": "2026-11-29T17:13:06Z",
+        "relay": "",
+        "relay_source": "",
+        "exclusive": true
+      },
+      {
+        "kind": "clip",
+        "point_id": "dda68c2c0709",
+        "q": 0,
+        "stance": "",
+        "angle": "",
+        "repeats": false,
+        "video_url": "https://www.youtube.com/watch?v=loPzV8fxZVE",
+        "start": 211.3,
+        "end": 242.4,
+        "speaker_name": "سارا بازوبندي",
+        "speaker_role": "باحثة وخبيرة اقتصادية",
+        "speaker_verified": true,
+        "speaker_verified_from": "gemini",
+        "speaker_name_latin": "سارا بازوبندی",
+        "channel_display": "إيران إنترناشيونال",
+        "channel_original": "Iran International",
+        "quote_arabic": "العامل الأساسي في هذا السقوط الحر لقيمة الريال هو تجسيد وانعكاس للسياسات الاقتصادية والمالية لحكومة الجمهورية الإسلامية، فالسياسة الاقتصادية وسياسة الموازنة في إيران كانتا دائما على هذا النهج، إذ تعتمد الحكومة على الصادرات، نفطية كانت أو غير نفطية، في تأمين الجزء الأكبر من إيراداتها.",
+        "quote_original": "درود بر شما، ببینین عامل اصلی واقعاً این هست که این اتفاقی که داره می‌افته و این سقوط آزاد ارزش ریال نماد و ظهور سیاست‌های اقتصادی دولت جمهوری اسلامی‌ست. یعنی سیاست اقتصادی و سیاست بودجه‌ای ایران دولت جمهوری اسلامی همیشه بر این منوال بوده که صادرات انجام می‌شه، حالا چه صادرات نفتی هستن چه غیرنفتی، بخش عمده‌ای از درآمدهای دولت رو این درآمدهای صادراتی فراهم می‌کنند.",
+        "language": "fa",
+        "video_published": "2026-11-29T16:31:13Z",
+        "relay": "",
+        "relay_source": "",
+        "exclusive": true
+      },
+      {
+        "kind": "narration",
+        "role": "question",
+        "qrole": "",
+        "q": 1,
+        "text": "هل العقوبات وحدها مسؤولة عن الانهيار أم سوء الحوكمة؟"
+      },
+      {
+        "kind": "clip",
+        "point_id": "8c02bdb527d3",
+        "q": 1,
+        "stance": "",
+        "angle": "",
+        "repeats": false,
+        "video_url": "https://www.youtube.com/watch?v=SNXKQX51vpE",
+        "start": 503.0,
+        "end": 524.0,
+        "speaker_name": "مولود حاجي زاده",
+        "speaker_role": "روزنامه‌نگار",
+        "speaker_verified": true,
+        "speaker_verified_from": "description",
+        "speaker_name_latin": "مولود حاجی‌زاده",
+        "channel_display": "بي بي سي فارسي",
+        "channel_original": "BBC Persian",
+        "quote_arabic": "لا أريد القول إن العقوبات وحدها هي التي منعتهم، فلدينا أيضًا مشكلة ضعف الحوكمة؛ فالسنوات الطويلة أظهرت أنه لا فرق بين مختلف الحكومات الإيرانية، فهم لا يريدون تحمل تكلفة الإصلاحات الاقتصادية ولا يملكون القدرة على ذلك.",
+        "quote_original": "یعنی من نمی‌خوام بگم که این تحریم باعث شده که نتونستن، ما مسئله ضعف حکمرانی هم داریم، یعنی سال‌های سال نشون دادن که در دولت‌های مختلف اصلاً تفاوتی نمی‌کنه که چه دولتی باشه، این هزینه اصلاحات اقتصادی رو نمی‌خوان بپذیرند و توانش رو هم ندارند.",
+        "language": "fa",
+        "video_published": "2026-11-29T19:31:40Z",
+        "relay": "",
+        "relay_source": "",
+        "exclusive": true
+      },
+      {
+        "kind": "clip",
+        "point_id": "ce9a814893aa",
+        "q": 1,
+        "stance": "",
+        "angle": "",
+        "repeats": false,
+        "video_url": "https://www.youtube.com/watch?v=nmdy_Nmures",
+        "start": 275.6,
+        "end": 310.7,
+        "speaker_name": "أشكان نظام آبادي",
+        "speaker_role": "صحفي اقتصادي إيراني",
+        "speaker_verified": true,
+        "speaker_verified_from": "gemini",
+        "speaker_name_latin": "اشکان نظام‌آبادی",
+        "channel_display": "إيران إنترناشيونال",
+        "channel_original": "Iran International",
+        "quote_arabic": "حين يدعي رضائي أن الشعب يعلم أن أمريكا تقف وراء هذا الوضع، فهو يتهرب من الإجابة عن دور عجز الموازنة وخلق السيولة النقدية في سعر الدولار، وعن دور منظومة الصرف المليئة بالريع والفساد؛ فاستيلاء الوسطاء على مئة مليار دولار دون إعادتها ليس ذنب أمريكا، وفساد شركة شاي دبش ووصول قطاع الطاقة للإفلاس ليسا بسبب أمريكا.",
+        "quote_original": "در واقع وقتی رضایی داره مدعی می‌شه که مردم می‌دونن که آمریکا پشت این وضعیت هست، داره از پاسخ به این پرسش فرار می‌کنه که پس نقش کسر بودجه، خلق نقدینگی در این نرخ دلار چیه؟ نقش نظام ارزی که پر از رانت و فساد بوده چیه؟ اون ۱۰۰ میلیارد دلاری که تراستی‌ها بردند و پس ندادند این که دیگه تقصیر آمریکا نیست. چای دبش که تقصیر آمریکا نبوده. اینکه شما بزرگترین منابع ترکیبی نفت و گاز جهان رو به ورشکستگی انرژی کشوندید تقصیر آمریکا نیست.",
+        "language": "fa",
+        "video_published": "2026-11-30T15:35:09Z",
+        "relay": "",
+        "relay_source": "",
+        "exclusive": true
+      },
+      {
+        "kind": "question",
+        "text": "هل تملك الحكومة الإيرانية أدوات حقيقية لوقف انهيار الريال؟"
+      },
+      {
+        "kind": "outro"
+      }
+    ],
+    "trimmed": [],
+    "narrator_voices": [
+      {
+        "id": "s7VusoUfleDWGRQNqsF6",
+        "name": "Woman2",
+        "gender": "female"
+      },
+      {
+        "id": "imSStoespHEDicyPMZ3i",
+        "name": "Man2",
+        "gender": "male"
+      }
+    ]
+  },
+  "editor_revision": {
+    "at": "2026-12-01T05:49:53.485651+00:00",
+    "applied": true,
+    "error": null,
+    "before": [
+      {
+        "category": "other",
+        "severity": "high",
+        "location": "body",
+        "original": "في إيران تجاوز سعر الدولار ثلاثمئة ألف تومان، بعدما تضاعف خمس مرات خلال عامين ونصف.",
+        "fix": "",
+        "note": "هذا السطر [2] يصف الحدث نفسه وهو مقبول، لكن السطر [3] يصف تصريح رضائي دون ذكر ما قاله فعليًا (محتوى كلامه)، بل فقط أنه 'خرج متحدثًا عن حال العملة'، وهذا وصف للنقاش لا للواقعة الفعلية وفق النص الحرفي في [4] حيث يتعهد بتعزيز العملة. يجب أن يذكر السياق ماذا قال رضائي تحديدًا.",
+        "sources": []
+      },
+      {
+        "category": "other",
+        "severity": "high",
+        "location": "body",
+        "original": "أمين مجمع تشخيص مصلحة النظام الإيراني محسن رضائي خرج متحدثًا عن حال العملة الوطنية.",
+        "fix": "أمين مجمع تشخيص مصلحة النظام الإيراني محسن رضائي تعهد بتعزيز العملة الوطنية ومنع تراجعها.",
+        "note": "مشهد السياق [3] يصف فعل التحدث بشكل عام دون ذكر مضمون ما قاله (التعهد بتعزيز العملة ومنع تراجعها)، وهذا وصف للحدث منقوص أقرب لوصف 'نقاش' دون تفاصيل الواقعة.",
+        "sources": []
+      },
+      {
+        "category": "other",
+        "severity": "low",
+        "location": "body",
+        "original": "تصريح محسن رضائي أعاد السؤال عن جذور هذا التراجع المستمر.",
+        "fix": "",
+        "note": "سطر سياق [5] عام جدًا ولا يضيف واقعة جديدة، لكنه ليس وصفًا لنقاش محللين فقط فتبقى الملاحظة منخفضة الخطورة.",
+        "sources": []
+      }
+    ],
+    "unresolved": []
+  },
+  "editor_review": {
+    "at": "2026-12-01T05:49:53.485651+00:00",
+    "applied": [],
+    "notes": [],
+    "error": null,
+    "searches": 0,
+    "search_skipped": null,
+    "speaker_unresolved": []
+  },
+  "reel_quote": {
+    "status": "ready",
+    "tried": [
+      {
+        "name": "ميلتون فريدمان",
+        "lang": "ar",
+        "reason": "لا صفحة"
+      },
+      {
+        "name": "ميلتون فريدمان",
+        "lang": "en",
+        "reason": "طول الاقتباس 83 كلمة خارج الحد"
+      },
+      {
+        "name": "فريدريش هايك",
+        "lang": "ar",
+        "reason": "لا صفحة"
+      },
+      {
+        "name": "فريدريش هايك",
+        "lang": "en",
+        "reason": "طول الاقتباس 68 كلمة خارج الحد"
+      },
+      {
+        "name": "ابن خلدون",
+        "lang": "en",
+        "reason": "طول الاقتباس 33 كلمة خارج الحد"
+      },
+      {
+        "name": "جون ماينارد كينز",
+        "lang": "ar",
+        "reason": "لا صفحة"
+      },
+      {
+        "name": "جون ماينارد كينز",
+        "lang": "en",
+        "reason": "طول الاقتباس 41 كلمة خارج الحد"
+      },
+      {
+        "name": "توماس سويل",
+        "lang": "ar",
+        "reason": "لا صفحة"
+      }
+    ],
+    "candidates": 2,
+    "speaker_ar": "توماس سويل",
+    "speaker_en": "Thomas Sowell",
+    "url": "https://en.wikiquote.org/wiki/Thomas_Sowell",
+    "why": "يلمّح إلى أن وعود محسن رضائي، أمين مجمع تشخيص مصلحة النظام الإيراني، بإنقاذ العملة لا تكفي في اقتصاد مركزي يعتمد على قرارات من في القمة.",
+    "quote": "The greatness of a free-market economy is that it does not depend upon the wisdom of those who happen to be on top at the moment.",
+    "text_ar": "عظمة اقتصاد السوق الحرة أنها لا تعتمد على حكمة أولئك الذين يتصادف وجودهم في القمة في تلك اللحظة.",
+    "lang": "en",
+    "fit": 2,
+    "cartoon": {
+      "path": "drafts/2026-12-01/3979daf08224-thinker.png",
+      "cost_usd": 0.0429
+    }
+  },
+  "hook_cartoon": {
+    "status": "none",
+    "idea_ar": "ميزان قديم يهبط فيه كفة الريال الإيراني إلى أسفل بثقل الدولار الصاعد، وخلف الكفة الهابطة يد تمثل العقوبات والحصار تضغط عليها من جهة، ويد أخرى تمثل الفساد والسياسات الحكومية الداخلية تضغط عليها من الجهة الأخرى، في توتر بلا حسم",
+    "basis_ar": "1، 2، 3، 4",
+    "prompt_en": "A vintage two-pan balance scale stands centered in an empty background with no decorations. On the left pan sits a coin symbol representing the Iranian rial, marked with Iran's flag colors (green, white, red) on its edge, and it is pressed down heavily, sinking toward the bottom. On the right pan sits a coin representing the US dollar with green dollar-sign coloring, rising high up. Behind the sinking left pan, two separate large symbolic hands push down on it from opposite sides, creating tension without either fully winning: one hand labeled by a chain made of oil barrels and a ship's anchor icon (symbolizing sanctions and naval blockade), colored in muted international grey tones with no national flag (so it does not represent a country directly, representing abstract sanctions/blockade pressure), pushes from the left. The other hand, emerging from a cracked government ledger/briefcase with coins spilling out (symbolizing budget deficit, corruption, mismanagement), pushes from the right, closer to the Iran-colored coin, in the same color tones as the rial coin to show it is an internal Iranian institutional element. The scale's fulcrum is center, everything frozen in tense equilibrium of downward pressure, no text, no numbers, no extra background elements.",
+    "relations": [
+      {
+        "a_ar": "يد العقوبات والحصار",
+        "verb_ar": "تضغط على",
+        "b_ar": "كفة الريال الإيراني",
+        "basis": [
+          1
+        ],
+        "accusatory": false
+      },
+      {
+        "a_ar": "يد سوء الحوكمة الداخلية",
+        "verb_ar": "تضغط على",
+        "b_ar": "كفة الريال الإيراني",
+        "basis": [
+          2,
+          3,
+          4
+        ],
+        "accusatory": false
+      },
+      {
+        "a_ar": "كفة الدولار",
+        "verb_ar": "ترتفع في مقابل",
+        "b_ar": "كفة الريال الإيراني",
+        "basis": [
+          1,
+          2
+        ],
+        "accusatory": false
+      }
+    ],
+    "model": "gemini-3.1-flash-image",
+    "scene_pieces": [
+      {
+        "name_ar": "كفة الريال الإيراني",
+        "element_en": "scale pan holding a coin with Iran flag colors on its edge, sinking down",
+        "trigger_ar": "الريال",
+        "enter": "left",
+        "z": 1
+      },
+      {
+        "name_ar": "كفة الدولار",
+        "element_en": "scale pan holding a green dollar-sign coin, risen high",
+        "trigger_ar": "الدولار",
+        "enter": "right",
+        "z": 1
+      },
+      {
+        "name_ar": "يد العقوبات والحصار",
+        "element_en": "grey symbolic hand emerging from a chain of oil barrels and an anchor icon, pressing down on the left pan",
+        "trigger_ar": "توقف",
+        "enter": "left",
+        "z": 2
+      },
+      {
+        "name_ar": "يد سوء الحوكمة الداخلية",
+        "element_en": "hand emerging from a cracked government ledger with spilling coins, pressing down on the left pan from the other side",
+        "trigger_ar": "ينهار",
+        "enter": "bottom",
+        "z": 2
+      }
+    ],
+    "reading": {
+      "reading": "ميزان يقارن بين عملتين: كفة العملة الإيرانية (الريال) منخفضة وثقيلة ومثقوبة تتساقط منها عملات معدنية، وتضربها قبضة مكسوة بألوان العلم الإيراني فتكسر حقيبة مال فوقها، بينما ذراع معدنية مقيدة بسلسلة وثقل (مرساة وبرميل نفط) تجذب كفتها للأسفل أيضًا. في المقابل كفة الدولار الأمريكي مرتفعة وخفيفة. المعنى العام: الريال الإيراني يخسر ويتدهور أمام الدولار الذي يعلو ويربح.",
+      "unknown": "لا يظهر في الرسم سبب محدد لرمز القيد والمرساة والنفط (هل هو عقوبات أم قيود أخرى)، ولا الجهة التي توجه القبضة بالضبط.",
+      "verdict": "unclear",
+      "reason": "المشاهد يفهم أن الريال ينهار أمام الدولار، لكنه لا يميّز الطرفين الأساسيين وراء الضغط: لا يفهم أن القبضة والقيد يمثلان تحديدًا العقوبات/الحصار من جهة والفساد وسوء الحوكمة الداخلية من جهة أخرى، فيضيع عليه جوهر الفكرة المزدوجة.",
+      "attempts": 2
+    },
+    "cost_usd": 0.0901,
+    "error": "رُسم المشهد مرتين وفهمه المشاهد غير المقصود: ميزان يقارن بين عملتين: كفة العملة الإيرانية (الريال) منخفضة وثقيلة ومثقوبة تتساقط منها عملات معدنية، وتضربها قبضة مكسوة بألوان العلم الإيراني فتكسر حقيبة مال فوقها، بينما ذراع معدنية مقيدة بسلسلة وثقل (مرساة وبرميل نفط) تجذب كفتها للأسفل أيضًا. في المقابل كفة الدولار الأمريكي مرتفعة وخفيفة. المعنى العام: الريال الإيراني يخسر ويتدهور أمام الدولار الذي يعلو ويربح. (المشاهد يفهم أن الريال ينهار أمام الدولار، لكنه لا يميّز الطرفين الأساسيين وراء الضغط: لا يفهم أن القبضة والقيد يمثلان تحديدًا العقوبات/الحصار من جهة والفساد وسوء الحوكمة الداخلية من جهة أخرى، فيضيع عليه جوهر الفكرة المزدوجة.)"
+  },
+  "reel_bg": {
+    "url": "https://arabic.mojahedin.org/wp-content/uploads/2026/11/The-Collapse-of-the-Iranian-Rial.jpg",
+    "kind": "news_photo",
+    "publisher": "mojahedin.org",
+    "shows": "أيدٍ تتبادل حزم أوراق نقد أمريكية (دولارات) وأوراق نقد إيرانية (ريال/تومان)",
+    "text_checked": true,
+    "judged": true,
+    "rejected": [
+      {
+        "url": "https://www.alkalimaonline.com/images/mainpage/JDEQFBXWGU.jpg",
+        "shows": "مجموعة رجال أمام شاحنات تجارية (Neycom وHIGHLINE) مع لافتة نصية بالفارسية",
+        "reason": "الصورة تُظهر احتجاجاً لسائقي شاحنات لا علاقة لها مباشرة بانهيار الريال أو بتصريحات محسن رضائي، وعليها لافتة نص بالفارسية."
+      }
+    ]
+  },
+  "hook_candidates": [
+    {
+      "video_id": "U72ZJTCX_KQ",
+      "title": "الأسبوع وما بعد | آثار الحصار تتكشف يومياً.. اقتصاد إيران يواجه انهياراً متسارعاً",
+      "channel": "AlArabiya العربية",
+      "views": 80089,
+      "duration": 965,
+      "published": "2026-11-28T19:50:28Z",
+      "views_per_hour": 1379.8,
+      "gemini": {
+        "start": 505,
+        "end": 517,
+        "impact": 1,
+        "desc": "مواطن إيراني يعد كميات هائلة من رزم العملة الورقية في متجر لشراء سلع محدودة جراء التضخم وانهيار الريال"
+      }
+    },
+    {
+      "video_id": "UhfJsx3tB7s",
+      "title": "النشرة الصباحية | الريال الإيراني ينهار.. عقوبات وفساد وهروب مليارات تهز اقتصاد طهران",
+      "channel": "AlArabiya العربية",
+      "views": 16955,
+      "duration": 497,
+      "published": "2026-11-29T09:40:19Z",
+      "views_per_hour": 383.5,
+      "gemini": {
+        "start": 206,
+        "end": 211,
+        "impact": 1,
+        "desc": "حركة متسوقين وباعة في سوق شعبي إيراني لبيع المواد الغذائية والمكسرات"
+      }
+    },
+    {
+      "video_id": "eUPgHtrjdTQ",
+      "title": "ضابط إيراني يشكو عجزه عن إعالة أسرته وسط انهيار قيمة العملة وارتفاع أسعار الغذاء",
+      "channel": "AlHadath الحدث",
+      "views": 2238,
+      "duration": 47,
+      "published": "2026-11-28T14:56:29Z",
+      "views_per_hour": 35.6
+    },
+    {
+      "video_id": "V_TjvXHao74",
+      "title": "مختص: الشارع الإيراني محتقن بسبب انهيار العملة وتدهور الوضع المعيشي",
+      "channel": "AlHadath الحدث",
+      "views": 7641,
+      "duration": 765,
+      "published": "2026-11-30T12:50:35Z",
+      "views_per_hour": 448.4
+    }
+  ],
+  "hook_search": {
+    "attempts": [
+      {
+        "broad": false,
+        "window": [
+          "2026-11-29T00:00:00Z",
+          "2026-12-03T00:00:00Z"
+        ],
+        "queries": [
+          {
+            "query": "صرافين يحسبون أوراق نقدية طهران",
+            "raw": 0,
+            "channel_ok": 0
+          },
+          {
+            "query": "متعاملون في سوق العملة بطهران",
+            "raw": 0,
+            "channel_ok": 0
+          },
+          {
+            "query": "Tehran currency exchange street money changers",
+            "raw": 17,
+            "channel_ok": 0
+          }
+        ],
+        "duration_ok": 0,
+        "judged_ok": 0,
+        "rejected_channels": [
+          "Global Eye 24",
+          "The Wondering Englishman",
+          "Wojciech Jakóbik - Energy Drink",
+          "The MoneyWise Engineer",
+          "Global Citizen 🌎  -- Manifesting Abundance 💫",
+          "Examplify",
+          "Cash Course",
+          "Prosper Path"
+        ]
+      },
+      {
+        "broad": true,
+        "window": [
+          "2026-11-27T00:00:00Z",
+          "2026-12-04T00:00:00Z"
+        ],
+        "queries": [
+          {
+            "query": "انهيار الريال الإيراني",
+            "raw": 30,
+            "channel_ok": 11
+          },
+          {
+            "query": "Iran rial collapse dollar",
+            "raw": 30,
+            "channel_ok": 5
+          },
+          {
+            "query": "انهيار العملة الإيرانية",
+            "raw": 26,
+            "channel_ok": 7
+          }
+        ],
+        "duration_ok": 17,
+        "judged_ok": 16,
+        "rejected_channels": [
+          "ابو عثمان الاحوازي",
+          "قناة اليمن اليوم الفضائية",
+          "Shams TV",
+          "404 Redacted",
+          "Mate con Mote",
+          "قناة عاجل الإخبارية",
+          "صحيفة عكاظ",
+          "lakomepress"
+        ]
+      }
+    ],
+    "gemini_vet": {
+      "checked": 4,
+      "ok": 2,
+      "rejected": [
+        {
+          "video_id": "eUPgHtrjdTQ",
+          "reason": "جميع اللقطات الميدانية في الفيديو تحتوي على نصوص توضيحية كبيرة ومقطعة لمدد قصيرة لا تحقق شرط الـ 3 ثوانٍ الخالية من الكتابة."
+        },
+        {
+          "video_id": "V_TjvXHao74",
+          "reason": "الفيديو عبارة عن مقابلة داخل الأستوديو بين المذيعة والضيف، وأي لقطات أرشيفية تظهر فقط كنافذة صغيرة بجوار الضيف ولا توجد لقطة ميدانية تملأ كامل الشاشة لمدة 3 ثوا"
+        }
+      ],
+      "errors": 0,
+      "cost": 0.0703
+    },
+    "picked": [
+      "U72ZJTCX_KQ",
+      "UhfJsx3tB7s",
+      "eUPgHtrjdTQ",
+      "V_TjvXHao74"
+    ]
+  },
+  "broll_plan": [
+    {
+      "scene": 1,
+      "sentence": 0,
+      "text": "في إيران تجاوز سعر الدولار ثلاثمئة ألف تومان، بعدما تضاعف خمس مرات خلال عامين ونصف.",
+      "visual": "شاشات صرافة وأوراق نقدية إيرانية",
+      "map": {
+        "countries": [
+          "إيران"
+        ]
+      }
+    },
+    {
+      "scene": 2,
+      "sentence": 0,
+      "text": "أمين مجمع تشخيص مصلحة النظام الإيراني محسن رضائي تعهد بتعزيز العملة الوطنية ومنع تراجعها.",
+      "visual": "",
+      "person": {
+        "name_ar": "محسن رضائي",
+        "name_en": "Mohsen Rezaei"
+      }
+    },
+    {
+      "scene": 4,
+      "sentence": 0,
+      "text": "تصريح محسن رضائي أعاد السؤال عن جذور هذا التراجع المستمر.",
+      "visual": "",
+      "person": {
+        "name_ar": "محسن رضائي",
+        "name_en": "Mohsen Rezaei"
+      }
+    },
+    {
+      "scene": 5,
+      "sentence": 0,
+      "text": "ما سبب الانهيار المتسارع في قيمة الريال الإيراني؟",
+      "visual": "اقتصاد إيران يواجه انهياراً متسارعاً"
+    },
+    {
+      "scene": 8,
+      "sentence": 0,
+      "text": "هل العقوبات وحدها مسؤولة عن الانهيار أم سوء الحوكمة؟",
+      "visual": ""
+    }
+  ],
+  "cost_script": {
+    "claude": {
+      "claude-haiku-5-5": 0.00372,
+      "claude-sonnet-5": 0.33602,
+      "claude-opus-5": 0.12055,
+      "claude-opus-5-5": 0.00559
+    },
+    "gemini": 0.2033
+  },
+  "review_issue": 2080,
+  "stage2_issue": 2080
+}
