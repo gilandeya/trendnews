@@ -1,7 +1,7 @@
 {
   "id": "3979daf08224",
   "created_at": "2026-12-01T05:49:36.588911+00:00",
-  "status": "approved_script",
+  "status": "published",
   "origin": "analysis",
   "format": "reel",
   "script_status": "ready",
@@ -2301,5 +2301,12 @@
     "- 🔤 نُطقت أسماء أجنبية برسمها الأصلي: محسن رضائي ← Mohsen Rezaei",
     "- 💵 كلفة الريل: 1.98$ — المقاطع والأسئلة 1.13$ · السيناريو 0.67$ · التركيب 0.18$ (Sonnet 0.45$ · Opus 0.13$ · Haiku 0.03$ · Gemini 1.32$ · صوت 0.05$ · بروكسي 127 MB) · البروكسي خارج المجموع"
   ],
-  "reel_review_issue": 2081
+  "reel_review_issue": 2081,
+  "published_at": "2026-12-01T06:56:01.907244+00:00",
+  "facebook": {
+    "post_id": "1196937826238483",
+    "kind": "reel",
+    "url": "https://www.facebook.com/reel/1196937826238483"
+  },
+  "reel_seconds": 180
 }
