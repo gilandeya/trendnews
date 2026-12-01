@@ -900,7 +900,762 @@
     }
    ],
    "qa_requested_at": "2026-12-01T05:14:45.619374+00:00",
-   "selected_from": 2077
+   "selected_from": 2077,
+   "topic_issue": 2079,
+   "qa": {
+    "attempts": 1,
+    "at": "2026-12-01T05:17:06.655042+00:00",
+    "videos": [
+     {
+      "video_id": "SNXKQX51vpE",
+      "channel": "BBC Persian",
+      "bloc": "persian",
+      "minutes": 13.7,
+      "bites": 16,
+      "rejected": 0
+     },
+     {
+      "video_id": "_m3UDw56qYI",
+      "channel": "العربية",
+      "bloc": "arabic",
+      "minutes": 22.5,
+      "bites": 1,
+      "rejected": 0
+     },
+     {
+      "video_id": "Bax5uDHfYQk",
+      "channel": "Iran International",
+      "bloc": "persian",
+      "minutes": 12.0,
+      "bites": 5,
+      "rejected": 1,
+      "rejected_why": {
+       "مدبلج بالعربية ونصه الأصلي ليس ما يُسمع": 1
+      }
+     },
+     {
+      "video_id": "l0QpK5Ci8Xo",
+      "channel": "سكاي نيوز عربية",
+      "bloc": "arabic",
+      "minutes": 9.3,
+      "bites": 2,
+      "rejected": 0
+     },
+     {
+      "video_id": "dOONN2Udzy8",
+      "channel": "BBC Persian",
+      "bloc": "persian",
+      "minutes": 10.1,
+      "bites": 6,
+      "rejected": 0
+     },
+     {
+      "video_id": "loPzV8fxZVE",
+      "channel": "Iran International",
+      "bloc": "persian",
+      "minutes": 6.0,
+      "bites": 3,
+      "rejected": 0
+     },
+     {
+      "video_id": "nnKzbmlCEBk",
+      "channel": "BBC Persian",
+      "bloc": "persian",
+      "minutes": 9.4,
+      "bites": 7,
+      "rejected": 0
+     },
+     {
+      "video_id": "nmdy_Nmures",
+      "channel": "Iran International",
+      "bloc": "persian",
+      "minutes": 6.0,
+      "bites": 7,
+      "rejected": 0,
+      "extra": true
+     },
+     {
+      "video_id": "0OYKYXruIvI",
+      "channel": "Iran International",
+      "bloc": "persian",
+      "minutes": 44.0,
+      "bites": 0,
+      "rejected": 0,
+      "extra": true
+     },
+     {
+      "video_id": "9m5MZapTdHc",
+      "channel": "Iran International",
+      "bloc": "persian",
+      "minutes": 23.5,
+      "bites": 1,
+      "rejected": 0,
+      "extra": true
+     },
+     {
+      "video_id": "WO9OW4my_vY",
+      "channel": "TVBS新聞",
+      "bloc": "chinese",
+      "minutes": 13.9,
+      "bites": 0,
+      "rejected": 0,
+      "extra": true
+     }
+    ],
+    "video_scores": {
+     "nnKzbmlCEBk": 1,
+     "dOONN2Udzy8": 1,
+     "SNXKQX51vpE": 3,
+     "loPzV8fxZVE": 2,
+     "u7e6RjjW9m8": 0,
+     "Bax5uDHfYQk": 3,
+     "nmdy_Nmures": 2,
+     "PiZGRZv7_48": 0,
+     "nSndyxjeLOw": 0,
+     "0OYKYXruIvI": 0,
+     "RONVDPd4iSw": 0,
+     "9m5MZapTdHc": 0,
+     "16Ytz4GS-Z4": 0,
+     "WO9OW4my_vY": 0,
+     "AQcXYJdadfI": 0,
+     "bwh5G5Q4SOQ": 0,
+     "tVUTyoQBixw": 0,
+     "TVzhmS4GsnI": 0,
+     "5Y4fj9Z9oyM": 0,
+     "_m3UDw56qYI": 2,
+     "l0QpK5Ci8Xo": 2
+    },
+    "gemini_cost": 1.0568,
+    "gemini_rejected": 1,
+    "channels": 4,
+    "answer_channels": 3,
+    "originals": [
+     {
+      "bite_id": "SNXKQX51vpE:g150",
+      "source_channel": "",
+      "found": false,
+      "queries": [
+       "Scott Bessent Iran rial 3 million",
+       "Scott Bessent Iran rial collapse toman statement",
+       "Scott Bessent Treasury Secretary Iran currency remarks",
+       "Scott Bessent"
+      ],
+      "candidate": "tDGdeRbVK2w",
+      "candidates": [
+       "5A8bA-H1FPs",
+       "PaANiZvbQlI",
+       "tDGdeRbVK2w"
+      ],
+      "reason": "لم يُعثر على الكلام"
+     },
+     {
+      "bite_id": "SNXKQX51vpE:g213",
+      "source_channel": "",
+      "found": false,
+      "queries": [
+       "عبدالناصر همتی نرخ دلار ۳۰۰ هزار تومان",
+       "عبدالناصر همتی احتیاطی ارزی مداخله بازار",
+       "Abdolnaser Hemmati central bank governor dollar 300000 toman",
+       "عبدالناصر همتی"
+      ],
+      "candidate": "DhgLw6l9L3g",
+      "candidates": [
+       "KgzUpZcG7OQ",
+       "tKU1COnfSUY",
+       "DhgLw6l9L3g"
+      ],
+      "reason": "لم يُعثر على الكلام"
+     },
+     {
+      "bite_id": "nnKzbmlCEBk:g205",
+      "source_channel": "",
+      "found": false,
+      "queries": [
+       "Baharang Tajdin BBC Persian rial dollar 300,000 toman",
+       "بهرنگ تاج‌دین خبرنگار بی‌بی‌سی فارسی گزارش",
+       "بهرنگ تاج‌دین"
+      ],
+      "candidate": "iBpF7HA9hNM",
+      "candidates": [
+       "SNXKQX51vpE",
+       "iBpF7HA9hNM"
+      ],
+      "reason": "لم يُعثر على الكلام"
+     },
+     {
+      "bite_id": "nmdy_Nmures:g102",
+      "source_channel": "",
+      "found": false,
+      "queries": [
+       "هادی قوامی دلار ۶۰۰ هزار تومان",
+       "Hadi Ghavami dollar 600 thousand toman parliament",
+       "هادی قوامی نماینده مجلس سقوط ریال دلار خطاب",
+       "هادی قوامی"
+      ],
+      "candidate": "wk3d41TuqYw",
+      "candidates": [
+       "mv6SFSCnW8Q",
+       "mPYGhWVEUSQ",
+       "wk3d41TuqYw"
+      ],
+      "reason": "لم يُعثر على الكلام"
+     }
+    ],
+    "originals_found": 0,
+    "read_dropped": 13,
+    "read_dropped_speakers": [
+     "بهرنگ تاج الدين",
+     "سكوت بيسنت",
+     "عبد الناصر همتي",
+     "فتح الله توسلي",
+     "محسن رضائي",
+     "هادي قوامي"
+    ],
+    "source": "gemini",
+    "failures": [],
+    "not_analysts": {
+     "host": 1
+    },
+    "plan": {
+     "attempts": [
+      {
+       "model": "claude-sonnet-5",
+       "stop_reason": "tool_use",
+       "bites": 31,
+       "rows": 5,
+       "raw_type": "list",
+       "answers": 26,
+       "bad_n": 0,
+       "error": ""
+      }
+     ]
+    },
+    "verify": {
+     "checked": 17,
+     "ok": 11,
+     "no_match": 2,
+     "failed": 4,
+     "no_text": 0,
+     "left": 10,
+     "audio_seconds": 1133,
+     "skipped": "",
+     "cut_off": 1,
+     "seconds": 490
+    },
+    "capped": 10,
+    "echo": {
+     "stop_reason": "tool_use",
+     "rows": 3,
+     "questions": 0,
+     "per_question": [
+      {
+       "q": 1,
+       "rejected": {},
+       "spans": 5,
+       "answers": 4,
+       "shared": 0,
+       "reason": "no_shared"
+      },
+      {
+       "q": 2,
+       "rejected": {},
+       "spans": 4,
+       "answers": 4,
+       "shared": 0,
+       "reason": "no_shared"
+      },
+      {
+       "q": 4,
+       "rejected": {},
+       "spans": 3,
+       "answers": 3,
+       "shared": 0,
+       "reason": "no_shared"
+      }
+     ]
+    },
+    "selected_seconds": 105.7,
+    "status": "ready",
+    "titles": [
+     "لماذا ينهار الريال الإيراني أمام الدولار بلا توقف؟",
+     "هل يستطيع البنك المركزي الإيراني إنقاذ العملة؟",
+     "إلى أين يصل الدولار في إيران العام المقبل؟"
+    ],
+    "questions": [
+     {
+      "text": "ما سبب الانهيار المتسارع في قيمة الريال الإيراني؟",
+      "answers": [
+       {
+        "n": 7,
+        "fit": "direct",
+        "view": "الحرب والعقوبات والحصار البحري",
+        "view_count": 1,
+        "selected": true,
+        "bite_id": "dOONN2Udzy8:g208"
+       },
+       {
+        "n": 11,
+        "fit": "direct",
+        "view": "سياسات النظام الاقتصادية والمالية",
+        "side": "الشعب الإيراني",
+        "view_count": 1,
+        "selected": true,
+        "bite_id": "loPzV8fxZVE:g212"
+       },
+       {
+        "n": 6,
+        "fit": "direct",
+        "view": "الحصار البحري قطع قنوات التبادل",
+        "view_count": 1,
+        "selected": false,
+        "bite_id": "SNXKQX51vpE:g594"
+       },
+       {
+        "n": 14,
+        "fit": "direct",
+        "view": "عجز الموازنة وطباعة النقود والفساد",
+        "side": "الشعب الإيراني",
+        "view_count": 1,
+        "selected": false,
+        "bite_id": "nmdy_Nmures:g276"
+       }
+      ]
+     },
+     {
+      "text": "هل العقوبات الأمريكية وحدها مسؤولة عن انهيار الريال أم سوء إدارة الحكومة الإيرانية؟",
+      "answers": [
+       {
+        "n": 5,
+        "fit": "direct",
+        "view": "ضعف الحوكمة لا العقوبات وحدها",
+        "side": "الشعب الإيراني",
+        "view_count": 1,
+        "selected": true,
+        "bite_id": "SNXKQX51vpE:g504"
+       },
+       {
+        "n": 14,
+        "fit": "direct",
+        "view": "عجز الموازنة والفساد لا أمريكا وحدها",
+        "side": "الشعب الإيراني",
+        "view_count": 1,
+        "selected": true,
+        "bite_id": "nmdy_Nmures:g276"
+       },
+       {
+        "n": 12,
+        "fit": "direct",
+        "view": "الحكومة ترفع الدولار لنقل عبء الحصار",
+        "side": "الشعب الإيراني",
+        "view_count": 1,
+        "selected": false,
+        "bite_id": "loPzV8fxZVE:g327"
+       },
+       {
+        "n": 10,
+        "fit": "weak",
+        "view": "جذور الأزمة سياسية لا نقدية",
+        "view_count": 1,
+        "selected": false,
+        "bite_id": "dOONN2Udzy8:g435"
+       }
+      ]
+     },
+     {
+      "text": "هل تستطيع إجراءات البنك المركزي الإيراني وقف تدهور سعر الصرف؟",
+      "answers": [
+       {
+        "n": 1,
+        "fit": "direct",
+        "view": "الانهيار حتمي أيًا كانت السياسات",
+        "view_count": 1,
+        "selected": false,
+        "bite_id": "SNXKQX51vpE:g129"
+       },
+       {
+        "n": 8,
+        "fit": "direct",
+        "view": "أثر الإجراءات مؤقت وقصير الأجل",
+        "view_count": 1,
+        "selected": false,
+        "bite_id": "dOONN2Udzy8:g284"
+       }
+      ]
+     },
+     {
+      "text": "كيف ينعكس انهيار الريال على معيشة الإيرانيين؟",
+      "answers": [
+       {
+        "n": 13,
+        "fit": "direct",
+        "view": "تراجع حاد في القوة الشرائية",
+        "side": "الشعب الإيراني",
+        "view_count": 1,
+        "selected": false,
+        "bite_id": "loPzV8fxZVE:g358"
+       },
+       {
+        "n": 2,
+        "fit": "direct",
+        "view": "التضخم يسحق معيشة الناس",
+        "side": "الشعب الإيراني",
+        "view_count": 1,
+        "selected": false,
+        "bite_id": "SNXKQX51vpE:g243"
+       },
+       {
+        "n": 3,
+        "fit": "direct",
+        "view": "العملة فقدت وظيفتها كمخزن للقيمة",
+        "side": "الشعب الإيراني",
+        "view_count": 1,
+        "selected": false,
+        "bite_id": "SNXKQX51vpE:g340"
+       }
+      ]
+     },
+     {
+      "text": "إلى أي مدى يمكن أن ينهار الريال الإيراني في العام المقبل؟",
+      "answers": [
+       {
+        "n": 4,
+        "fit": "direct",
+        "view": "توقع دولار بسبعمئة ألف تومان",
+        "view_count": 1,
+        "selected": false,
+        "bite_id": "SNXKQX51vpE:g397"
+       },
+       {
+        "n": 9,
+        "fit": "direct",
+        "view": "استمرار الارتفاع مع الحرب والحصار",
+        "view_count": 1,
+        "selected": false,
+        "bite_id": "dOONN2Udzy8:g374"
+       }
+      ]
+     }
+    ],
+    "context": [
+     {
+      "n": 15,
+      "selected": true,
+      "bite_id": "Bax5uDHfYQk:g180"
+     }
+    ],
+    "bites": [
+     {
+      "bite_id": "SNXKQX51vpE:g129",
+      "video_id": "SNXKQX51vpE",
+      "channel": "BBC Persian",
+      "bloc": "persian",
+      "orientation": "بريطاني عام",
+      "speaker": "بهرنك تاج الدين",
+      "speaker_original": "بهرنگ تاج‌دین",
+      "speaker_role": "صحفي الشؤون الاقتصادية في بي بي سي فارسي",
+      "is_host": false,
+      "type": "opinion",
+      "start": 129.02,
+      "end": 147.64,
+      "summary_ar": "يرى بهرنك تاج الدين أن ارتفاع سعر العملة في ظل الحصار والعقوبات والحرب أمر حتمي بغض النظر عن سياسات الحكومة والبنك المركزي الإيراني.",
+      "setting": "studio",
+      "source_channel": "",
+      "voice": "analyst",
+      "original_of": null,
+      "heard": true
+     },
+     {
+      "bite_id": "SNXKQX51vpE:g243",
+      "video_id": "SNXKQX51vpE",
+      "channel": "BBC Persian",
+      "bloc": "persian",
+      "orientation": "بريطاني عام",
+      "speaker": "نادر قلي إبراهيمي",
+      "speaker_original": "نادر قلی ابراهیمی",
+      "speaker_role": "نائب عن أراك في البرلمان الإيراني",
+      "is_host": false,
+      "type": "opinion",
+      "start": 243.14,
+      "end": 257.3,
+      "summary_ar": "يخاطب النائب الإيراني نادر قلي إبراهيمي الرئيس وحكومته متسائلًا إن كانوا لا يسمعون صوت انسحاق عظام الناس تحت وطأة التضخم والغلاء.",
+      "setting": "external",
+      "source_channel": "",
+      "voice": "analyst",
+      "original_of": null,
+      "heard": true
+     },
+     {
+      "bite_id": "SNXKQX51vpE:g340",
+      "video_id": "SNXKQX51vpE",
+      "channel": "BBC Persian",
+      "bloc": "persian",
+      "orientation": "بريطاني عام",
+      "speaker": "مولود حاجي زاده",
+      "speaker_original": "مولود حاجی‌زاده",
+      "speaker_role": "صحفية إيرانية",
+      "is_host": false,
+      "type": "opinion",
+      "start": 340.0,
+      "end": 370.0,
+      "summary_ar": "توضح الصحفية مولود حاجي زاده أن الريال الإيراني دخل مرحلة تآكل عميق فقد خلالها وظائفه الأساسية كمخزن للقيمة ووسيلة للتبادل.",
+      "setting": "studio",
+      "source_channel": "",
+      "voice": "analyst",
+      "original_of": null,
+      "heard": null
+     },
+     {
+      "bite_id": "SNXKQX51vpE:g397",
+      "video_id": "SNXKQX51vpE",
+      "channel": "BBC Persian",
+      "bloc": "persian",
+      "orientation": "بريطاني عام",
+      "speaker": "مولود حاجي زاده",
+      "speaker_original": "مولود حاجی‌زاده",
+      "speaker_role": "صحفية إيرانية",
+      "is_host": false,
+      "type": "forecast",
+      "start": 397.0,
+      "end": 425.0,
+      "summary_ar": "تتوقع مولود حاجي زاده وصول الدولار إلى 700 ألف تومان العام المقبل في ظل استمرار الانهيار الاقتصادي الإيراني الحالي.",
+      "setting": "studio",
+      "source_channel": "",
+      "voice": "analyst",
+      "original_of": null,
+      "heard": null
+     },
+     {
+      "bite_id": "SNXKQX51vpE:g504",
+      "video_id": "SNXKQX51vpE",
+      "channel": "BBC Persian",
+      "bloc": "persian",
+      "orientation": "بريطاني عام",
+      "speaker": "مولود حاجي زاده",
+      "speaker_original": "مولود حاجی‌زاده",
+      "speaker_role": "صحفية إيرانية",
+      "is_host": false,
+      "type": "opinion",
+      "start": 504.0,
+      "end": 524.0,
+      "summary_ar": "ترى مولود حاجي زاده أن ضعف الحوكمة وعدم رغبة وقدرة الحكومات الإيرانية المتعاقبة على تحمل تكاليف الإصلاح الاقتصادي هما السبب الأساسي للأزمة.",
+      "setting": "studio",
+      "source_channel": "",
+      "voice": "analyst",
+      "original_of": null,
+      "heard": null
+     },
+     {
+      "bite_id": "SNXKQX51vpE:g594",
+      "video_id": "SNXKQX51vpE",
+      "channel": "BBC Persian",
+      "bloc": "persian",
+      "orientation": "بريطاني عام",
+      "speaker": "مولود حاجي زاده",
+      "speaker_original": "مولود حاجی‌زاده",
+      "speaker_role": "صحفية إيرانية",
+      "is_host": false,
+      "type": "opinion",
+      "start": 594.0,
+      "end": 625.0,
+      "summary_ar": "توضح مولود حاجي زاده أن الحصار البحري قطع قنوات التجارة وتبادل العملات الصعبة لإيران على نحو غير مسبوق مقارنة بالعقوبات السابقة.",
+      "setting": "studio",
+      "source_channel": "",
+      "voice": "analyst",
+      "original_of": null,
+      "heard": null
+     },
+     {
+      "bite_id": "dOONN2Udzy8:g208",
+      "video_id": "dOONN2Udzy8",
+      "channel": "BBC Persian",
+      "bloc": "persian",
+      "orientation": "بريطاني عام",
+      "speaker": "بهرنگ تاج دين",
+      "speaker_original": "بهرنگ تاج‌دین",
+      "speaker_role": "محرر الشؤون الاقتصادية في بي بي سي فارسي",
+      "is_host": false,
+      "type": "opinion",
+      "start": 208.06,
+      "end": 229.58,
+      "summary_ar": "يرى أن تضاعف سعر الدولار خمس مرات خلال عامين ونصف في إيران نتيجة مباشرة للحرب والعقوبات وتراجع العائدات النفطية.",
+      "setting": "studio",
+      "source_channel": "",
+      "voice": "analyst",
+      "original_of": null,
+      "heard": true
+     },
+     {
+      "bite_id": "dOONN2Udzy8:g284",
+      "video_id": "dOONN2Udzy8",
+      "channel": "BBC Persian",
+      "bloc": "persian",
+      "orientation": "بريطاني عام",
+      "speaker": "بهرنگ تاج دين",
+      "speaker_original": "بهرنگ تاج‌دین",
+      "speaker_role": "محرر الشؤون الاقتصادية في بي بي سي فارسي",
+      "is_host": false,
+      "type": "opinion",
+      "start": 282.8,
+      "end": 304.62,
+      "summary_ar": "يرى أن محاولات البنك المركزي الإيراني لضخ العملة وتسهيل الحصول عليها لن يكون لها سوى أثر مؤقت وقصير المدى.",
+      "setting": "studio",
+      "source_channel": "",
+      "voice": "analyst",
+      "original_of": null,
+      "heard": true
+     },
+     {
+      "bite_id": "dOONN2Udzy8:g374",
+      "video_id": "dOONN2Udzy8",
+      "channel": "BBC Persian",
+      "bloc": "persian",
+      "orientation": "بريطاني عام",
+      "speaker": "بهرنگ تاج دين",
+      "speaker_original": "بهرنگ تاج‌دین",
+      "speaker_role": "محرر الشؤون الاقتصادية في بي بي سي فارسي",
+      "is_host": false,
+      "type": "forecast",
+      "start": 374.0,
+      "end": 393.0,
+      "summary_ar": "يتوقع استمرار ارتفاع سعر الدولار في إيران طالما استمرت ظروف الحرب والحصار في ظل تراجع النقد الأجنبي المتاح.",
+      "setting": "studio",
+      "source_channel": "",
+      "voice": "analyst",
+      "original_of": null,
+      "heard": null
+     },
+     {
+      "bite_id": "dOONN2Udzy8:g435",
+      "video_id": "dOONN2Udzy8",
+      "channel": "BBC Persian",
+      "bloc": "persian",
+      "orientation": "بريطاني عام",
+      "speaker": "بهرنگ تاج دين",
+      "speaker_original": "بهرنگ تاج‌دین",
+      "speaker_role": "محرر الشؤون الاقتصادية في بي بي سي فارسي",
+      "is_host": false,
+      "type": "opinion",
+      "start": 435.0,
+      "end": 467.0,
+      "summary_ar": "يؤكد أن انهيار العملة في إيران مشكلة ذات جذور سياسية لا تجدي معها الحلول النقدية والمالية إلا بشكل مؤقت كالسد الذي سيفيض حتمًا.",
+      "setting": "studio",
+      "source_channel": "",
+      "voice": "analyst",
+      "original_of": null,
+      "heard": null
+     },
+     {
+      "bite_id": "loPzV8fxZVE:g212",
+      "video_id": "loPzV8fxZVE",
+      "channel": "Iran International",
+      "bloc": "persian",
+      "orientation": "معارض للنظام",
+      "speaker": "سارا بازوبندي",
+      "speaker_original": "سارا بازوبندی",
+      "speaker_role": "باحثة وخبيرة اقتصادية",
+      "is_host": false,
+      "type": "opinion",
+      "start": 212.26,
+      "end": 242.44,
+      "summary_ar": "تعتبر أن السقوط الحر لقيمة الريال الإيراني يعكس السياسات الاقتصادية والمالية لنظام الجمهورية الإسلامية في إيران.",
+      "setting": "studio",
+      "source_channel": "",
+      "voice": "analyst",
+      "original_of": null,
+      "heard": true
+     },
+     {
+      "bite_id": "loPzV8fxZVE:g327",
+      "video_id": "loPzV8fxZVE",
+      "channel": "Iran International",
+      "bloc": "persian",
+      "orientation": "معارض للنظام",
+      "speaker": "سارا بازوبندي",
+      "speaker_original": "سارا بازوبندی",
+      "speaker_role": "باحثة وخبيرة اقتصادية",
+      "is_host": false,
+      "type": "opinion",
+      "start": 327.28,
+      "end": 356.72,
+      "summary_ar": "تؤكد أن الحكومة الإيرانية ترفع سعر الدولار عمدًا لمواجهة تراجع إيراداتها من النقد الأجنبي ونقل عبء الحصار للمواطنين.",
+      "setting": "studio",
+      "source_channel": "",
+      "voice": "analyst",
+      "original_of": null,
+      "heard": true
+     },
+     {
+      "bite_id": "loPzV8fxZVE:g358",
+      "video_id": "loPzV8fxZVE",
+      "channel": "Iran International",
+      "bloc": "persian",
+      "orientation": "معارض للنظام",
+      "speaker": "سارا بازوبندي",
+      "speaker_original": "سارا بازوبندی",
+      "speaker_role": "باحثة وخبيرة اقتصادية",
+      "is_host": false,
+      "type": "opinion",
+      "start": 357.96,
+      "end": 382.82,
+      "summary_ar": "توضح أن تهاوي قيمة العملة يقلص القوة الشرائية للموظفين والمتقاعدين في ظل بقاء الأجور ثابثة في إيران.",
+      "setting": "studio",
+      "source_channel": "",
+      "voice": "analyst",
+      "original_of": null,
+      "heard": true
+     },
+     {
+      "bite_id": "nmdy_Nmures:g276",
+      "video_id": "nmdy_Nmures",
+      "channel": "Iran International",
+      "bloc": "persian",
+      "orientation": "معارض للنظام",
+      "speaker": "أشكان نظام آبادي",
+      "speaker_original": "اشکان نظام‌آبادی",
+      "speaker_role": "صحفي اقتصادي إيراني",
+      "is_host": false,
+      "type": "opinion",
+      "start": 276.62,
+      "end": 310.66,
+      "summary_ar": "يشدد الصحفي أشكان نظام آبادي على أن عجز الموازنة وطباعة النقود والفساد هي الأسباب الحقيقية وراء انهيار سعر صرف الريال.",
+      "setting": "studio",
+      "source_channel": "",
+      "voice": "analyst",
+      "original_of": null,
+      "heard": true
+     },
+     {
+      "bite_id": "Bax5uDHfYQk:g180",
+      "video_id": "Bax5uDHfYQk",
+      "channel": "Iran International",
+      "bloc": "persian",
+      "orientation": "معارض للنظام",
+      "speaker": "محسن رضائي",
+      "speaker_original": "محسن رضایی",
+      "speaker_role": "أمين مجمع تشخيص مصلحة النظام الإيراني",
+      "is_host": false,
+      "type": "opinion",
+      "start": 179.32,
+      "end": 198.68,
+      "summary_ar": "محسن رضائي يحذر من تدهور العملة الإيرانية ويتعهد بتثبيت قيمتها ومنع انهيارها.",
+      "setting": "external",
+      "source_channel": "",
+      "voice": "actor",
+      "original_of": null,
+      "heard": true
+     }
+    ],
+    "error": "",
+    "extracted": 31,
+    "cost": {
+     "claude": {
+      "claude-haiku-5-5": 0.00166,
+      "claude-sonnet-5": 0.07426
+     },
+     "gemini": 1.0568,
+     "proxy_bytes": 37709899
+    }
+   }
   },
   {
    "id": "d30469f33a4f",
