@@ -203,7 +203,1027 @@
     }
    ],
    "qa_requested_at": "2026-12-02T06:28:03.299453+00:00",
-   "selected_from": 2086
+   "selected_from": 2086,
+   "topic_issue": 2088,
+   "qa": {
+    "attempts": 1,
+    "at": "2026-12-02T06:30:47.212032+00:00",
+    "videos": [
+     {
+      "video_id": "Y17cU0ZwQSk",
+      "channel": "FRANCE 24",
+      "bloc": "french",
+      "minutes": 42.8,
+      "bites": 7,
+      "rejected": 3,
+      "rejected_why": {
+       "ترجمة صوتية بلغة غير العربية فوق المتحدث": 3
+      }
+     },
+     {
+      "video_id": "Pp3KpyLraI0",
+      "channel": "فرانس 24 عربي",
+      "bloc": "arabic",
+      "minutes": 24.2,
+      "bites": 3,
+      "rejected": 1,
+      "rejected_why": {
+       "المدة N ث خارج [N، N]": 1
+      }
+     },
+     {
+      "video_id": "x6tfYPhz9W4",
+      "channel": "DW News",
+      "bloc": "english",
+      "minutes": 8.3,
+      "bites": 17,
+      "rejected": 0
+     },
+     {
+      "video_id": "R3hFat_18Ts",
+      "channel": "Habertürk",
+      "bloc": "turkish",
+      "minutes": 17.7,
+      "bites": 13,
+      "rejected": 0
+     },
+     {
+      "video_id": "16Ytz4GS-Z4",
+      "channel": "RTVI",
+      "bloc": "russian",
+      "minutes": 8.9,
+      "bites": 4,
+      "rejected": 5,
+      "rejected_why": {
+       "ترجمة صوتية بلغة غير العربية فوق المتحدث": 5
+      }
+     },
+     {
+      "video_id": "gc1bUUO48mM",
+      "channel": "BBC Persian",
+      "bloc": "persian",
+      "minutes": 30.2,
+      "bites": 7,
+      "rejected": 0
+     },
+     {
+      "video_id": "lH7wGUrds1w",
+      "channel": "الجزيرة",
+      "bloc": "arabic",
+      "minutes": 18.4,
+      "bites": 5,
+      "rejected": 0
+     }
+    ],
+    "video_scores": {
+     "ppauFjHWncY": 2,
+     "5ugfdeLCJsM": 3,
+     "P5yZ13bNC6U": 0,
+     "Ci9P3sFCucI": 3,
+     "gc1bUUO48mM": 1,
+     "FHYLnbC21LQ": 1,
+     "yz4uB_ffV1U": 3,
+     "x6tfYPhz9W4": 3,
+     "sZHAiw0Bryg": 1,
+     "Y17cU0ZwQSk": 3,
+     "tPTW_xQMP28": 1,
+     "JwQ1qwz7xlY": 0,
+     "R3hFat_18Ts": 2,
+     "16Ytz4GS-Z4": 2,
+     "AlUClhb3gpI": 0,
+     "_SOVV07g52I": 1,
+     "K3IKLxbFOv8": 0,
+     "CIShf44l_os": 3,
+     "lH7wGUrds1w": 3,
+     "6dZIEkSLcfk": 0,
+     "lzah6ol6T9w": 1,
+     "9ZCKuhGt3dY": 2,
+     "96hGl2S_tUM": 3,
+     "Pp3KpyLraI0": 3
+    },
+    "gemini_cost": 0.9868,
+    "gemini_rejected": 9,
+    "channels": 7,
+    "answer_channels": 7,
+    "originals": [
+     {
+      "bite_id": "x6tfYPhz9W4:g60",
+      "source_channel": "",
+      "found": false,
+      "queries": [
+       "Alberto Núñez Feijóo"
+      ],
+      "candidate": "0R2JdRd0y2c",
+      "candidates": [
+       "GCVvu0jGmoc",
+       "hzCVaEAuADE",
+       "0R2JdRd0y2c"
+      ],
+      "reason": "زمن غير صالح"
+     },
+     {
+      "bite_id": "x6tfYPhz9W4:g98",
+      "source_channel": "",
+      "found": false,
+      "queries": [
+       "Santiago Abascal discurso elecciones generales caída gobierno Sánchez",
+       "Santiago Abascal"
+      ],
+      "candidate": "QgAHgGcFlrw",
+      "candidates": [
+       "l6Cim7EAhj8",
+       "401b6rhH6pY",
+       "QgAHgGcFlrw"
+      ],
+      "reason": "لم يُعثر على الكلام"
+     },
+     {
+      "bite_id": "x6tfYPhz9W4:g138",
+      "source_channel": "",
+      "found": false,
+      "queries": [
+       "Дмитрий Песков Испания выборы Санчес",
+       "Peskov Spain elections Sanchez Russia cooperate",
+       "Песков заявление Испания выборы брифинг",
+       "Dmitry Peskov"
+      ],
+      "candidate": "diV7h5eFsOY",
+      "candidates": [
+       "3fHZMMkoDn8",
+       "KpT4Zn9Fwhg",
+       "diV7h5eFsOY"
+      ],
+      "reason": "لم يُعثر على الكلام"
+     },
+     {
+      "bite_id": "x6tfYPhz9W4:g164",
+      "source_channel": "",
+      "found": false,
+      "queries": [
+       "Pedro Sánchez"
+      ],
+      "candidate": "BqbgmgMR6fo",
+      "candidates": [
+       "CnM4vERhaM8",
+       "5ugfdeLCJsM",
+       "BqbgmgMR6fo"
+      ],
+      "reason": "لم يُعثر على الكلام"
+     }
+    ],
+    "originals_found": 0,
+    "read_dropped": 4,
+    "read_dropped_speakers": [
+     "ألبرتو نونييز فيخو",
+     "بيدرو سانشيز",
+     "جورجيا ميلوني",
+     "سيرغي شين"
+    ],
+    "source": "gemini",
+    "failures": [],
+    "plan": {
+     "attempts": [
+      {
+       "model": "claude-sonnet-5",
+       "stop_reason": "tool_use",
+       "bites": 48,
+       "rows": 5,
+       "raw_type": "list",
+       "answers": 28,
+       "bad_n": 0,
+       "error": ""
+      }
+     ]
+    },
+    "verify": {
+     "checked": 30,
+     "ok": 11,
+     "no_match": 1,
+     "failed": 18,
+     "no_text": 0,
+     "left": 2,
+     "audio_seconds": 689,
+     "skipped": "",
+     "cut_off": 4,
+     "seconds": 428
+    },
+    "capped": 6,
+    "echo": {
+     "stop_reason": "tool_use",
+     "rows": 4,
+     "questions": 1,
+     "per_question": [
+      {
+       "q": 1,
+       "rejected": {
+        "unknown_idea": 1
+       },
+       "spans": 9,
+       "answers": 7,
+       "shared": 0,
+       "reason": "no_shared"
+      },
+      {
+       "q": 2,
+       "rejected": {
+        "side": 4
+       },
+       "spans": 4,
+       "answers": 4,
+       "shared": 1,
+       "reason": ""
+      },
+      {
+       "q": 4,
+       "rejected": {},
+       "spans": 4,
+       "answers": 4,
+       "shared": 0,
+       "reason": "no_shared"
+      },
+      {
+       "q": 5,
+       "rejected": {},
+       "spans": 3,
+       "answers": 3,
+       "shared": 0,
+       "reason": "no_shared"
+      }
+     ]
+    },
+    "selected_seconds": 103.3,
+    "status": "ready",
+    "titles": [
+     "لماذا خسر سانشيز رغم اقتصاد إسبانيا القوي؟",
+     "من صنع فوز اليمين في إسبانيا: الشعبي أم فوكس؟",
+     "هل يدخل فوكس الحكومة الإسبانية الجديدة؟"
+    ],
+    "questions": [
+     {
+      "text": "ما أسباب هزيمة حكومة سانشيز رغم تحسن الاقتصاد الكلي؟",
+      "answers": [
+       {
+        "n": 2,
+        "fit": "direct",
+        "view": "نمو كلي لم يلمسه المواطنون",
+        "view_count": 1,
+        "selected": true,
+        "bite_id": "Y17cU0ZwQSk:g335"
+       },
+       {
+        "n": 10,
+        "fit": "direct",
+        "view": "نمو بلا تنمية حقيقية",
+        "view_count": 1,
+        "selected": false,
+        "bite_id": "R3hFat_18Ts:g1052"
+       },
+       {
+        "n": 1,
+        "fit": "direct",
+        "view": "فساد وإسكان بلا طموح",
+        "view_count": 1,
+        "selected": false,
+        "bite_id": "Y17cU0ZwQSk:g257"
+       },
+       {
+        "n": 13,
+        "fit": "direct",
+        "view": "فساد يناقض ادعاء النزاهة",
+        "view_count": 1,
+        "selected": false,
+        "bite_id": "R3hFat_18Ts:g1802"
+       },
+       {
+        "n": 17,
+        "fit": "direct",
+        "view": "عجز عن كبح أزمة الموازنة",
+        "view_count": 1,
+        "selected": true,
+        "bite_id": "16Ytz4GS-Z4:g1517"
+       },
+       {
+        "n": 8,
+        "fit": "weak",
+        "view": "شيطنة واستقطاب ضد شخصه",
+        "view_count": 1,
+        "selected": false,
+        "bite_id": "x6tfYPhz9W4:g704"
+       },
+       {
+        "n": 21,
+        "fit": "direct",
+        "view": "تحسن قومي لا تشعر به الأسر",
+        "view_count": 1,
+        "selected": false,
+        "bite_id": "lH7wGUrds1w:g1028"
+       }
+      ]
+     },
+     {
+      "text": "من صنع صعود اليمين: الحزب الشعبي أم حزب فوكس؟",
+      "answers": [
+       {
+        "n": 14,
+        "fit": "direct",
+        "view": "فوكس استقطب غضب الشباب والعمال",
+        "view_count": 1,
+        "echo_role": "primary",
+        "echo_rank": 0,
+        "echo_count": 1,
+        "selected": true,
+        "bite_id": "R3hFat_18Ts:g1937"
+       },
+       {
+        "n": 20,
+        "fit": "direct",
+        "view": "فوكس حقق الصعود الحقيقي",
+        "view_count": 1,
+        "echo_role": "echo",
+        "echo_of": "R3hFat_18Ts:g1937",
+        "echo_idea": "فوكس هو من ضاعف مقاعده وصعد فعليا",
+        "selected": true,
+        "bite_id": "lH7wGUrds1w:g197"
+       },
+       {
+        "n": 6,
+        "fit": "direct",
+        "view": "فوكس صاحب الموقف الأقوى تفاوضيًا",
+        "view_count": 1,
+        "selected": true,
+        "bite_id": "x6tfYPhz9W4:g362"
+       },
+       {
+        "n": 12,
+        "fit": "weak",
+        "view": "صعود الحزبين معًا ظاهرة أوروبية",
+        "view_count": 1,
+        "selected": false,
+        "bite_id": "R3hFat_18Ts:g1213"
+       },
+       {
+        "n": 4,
+        "fit": "direct",
+        "view": "فوكس هو من ضاعف مقاعده",
+        "view_count": 1,
+        "selected": false,
+        "bite_id": "Pp3KpyLraI0:g1227"
+       }
+      ],
+      "echo": {
+       "masters": [
+        {
+         "n": 14,
+         "side": "a",
+         "rank": "primary",
+         "echo_count": 1,
+         "bite_id": "R3hFat_18Ts:g1937",
+         "segments": [
+          {
+           "idea": 1,
+           "label": "فوكس هو من ضاعف مقاعده وصعد فعليا"
+          }
+         ]
+        }
+       ],
+       "echoes": [
+        {
+         "n": 20,
+         "of": 14,
+         "idea": 1,
+         "label": "فوكس هو من ضاعف مقاعده وصعد فعليا",
+         "bite_id": "lH7wGUrds1w:g197",
+         "of_bite": "R3hFat_18Ts:g1937"
+        }
+       ]
+      }
+     },
+     {
+      "text": "كيف أثرت أحداث سبتة ومليلية على نتيجة الانتخابات؟",
+      "answers": [
+       {
+        "n": 5,
+        "fit": "direct",
+        "view": "حملة فوكس ضد خرق حدود سبتة",
+        "view_count": 1,
+        "selected": false,
+        "bite_id": "x6tfYPhz9W4:g293"
+       },
+       {
+        "n": 18,
+        "fit": "direct",
+        "view": "قلق الهجرة مزج بإخفاقات سانشيز",
+        "view_count": 1,
+        "selected": false,
+        "bite_id": "16Ytz4GS-Z4:g1658"
+       }
+      ]
+     },
+     {
+      "text": "هل سيشارك حزب فوكس في الحكومة الائتلافية الجديدة؟",
+      "answers": [
+       {
+        "n": 9,
+        "fit": "direct",
+        "view": "فوكس يسعى لدخول الحكومة",
+        "side": "اليمين وفوكس",
+        "view_count": 1,
+        "selected": false,
+        "bite_id": "x6tfYPhz9W4:g832"
+       },
+       {
+        "n": 3,
+        "fit": "direct",
+        "view": "فوكس مترددون خشية استنزاف السلطة",
+        "view_count": 1,
+        "selected": false,
+        "bite_id": "Y17cU0ZwQSk:g1300"
+       },
+       {
+        "n": 7,
+        "fit": "direct",
+        "view": "فوكس بين دخول الحكومة أو دعمها",
+        "view_count": 1,
+        "selected": false,
+        "bite_id": "x6tfYPhz9W4:g381"
+       },
+       {
+        "n": 11,
+        "fit": "direct",
+        "view": "خلافات عميقة تعطل التحالف",
+        "view_count": 1,
+        "selected": false,
+        "bite_id": "R3hFat_18Ts:g1166"
+       }
+      ]
+     },
+     {
+      "text": "كيف تنعكس نتيجة الانتخابات الإسبانية على السياسة الخارجية والملفات الدولية؟",
+      "answers": [
+       {
+        "n": 15,
+        "fit": "direct",
+        "view": "تقارب متوقع مع أمريكا والناتو",
+        "side": "اليمين وفوكس",
+        "view_count": 1,
+        "selected": false,
+        "bite_id": "R3hFat_18Ts:g2084"
+       },
+       {
+        "n": 16,
+        "fit": "direct",
+        "view": "إسرائيل مستفيدة من سقوط اليسار",
+        "side": "اليمين وفوكس",
+        "view_count": 1,
+        "selected": false,
+        "bite_id": "R3hFat_18Ts:g2576"
+       },
+       {
+        "n": 19,
+        "fit": "weak",
+        "view": "قلق تجاري يدفع تعاونًا عسكريًا أمريكيًا",
+        "view_count": 1,
+        "selected": false,
+        "bite_id": "gc1bUUO48mM:g1833"
+       }
+      ]
+     }
+    ],
+    "context": [
+     {
+      "n": 22,
+      "selected": true,
+      "bite_id": "x6tfYPhz9W4:g60"
+     },
+     {
+      "n": 23,
+      "selected": true,
+      "bite_id": "x6tfYPhz9W4:g138"
+     },
+     {
+      "n": 24,
+      "selected": false,
+      "bite_id": "x6tfYPhz9W4:g164"
+     },
+     {
+      "n": 25,
+      "selected": false,
+      "bite_id": "x6tfYPhz9W4:g98"
+     }
+    ],
+    "bites": [
+     {
+      "bite_id": "Y17cU0ZwQSk:g257",
+      "video_id": "Y17cU0ZwQSk",
+      "channel": "FRANCE 24",
+      "bloc": "french",
+      "orientation": "فرنسي حكومي",
+      "speaker": "أرسينيو كوينكا",
+      "speaker_original": "Arsenio Cuenca",
+      "speaker_role": "باحث متخصص في اليمين المتطرف الإسباني بمدرسة التطبيقات العليا",
+      "is_host": false,
+      "type": "opinion",
+      "start": 256.6,
+      "end": 283.18,
+      "summary_ar": "أرسينيو كوينكا يشير إلى أن قضايا الفساد وافتقار سياسات الإسكان للطموح ساهما في إسقاط الائتلاف الحاكم في إسبانيا.",
+      "setting": "studio",
+      "source_channel": "",
+      "voice": "analyst",
+      "original_of": null,
+      "heard": true
+     },
+     {
+      "bite_id": "Y17cU0ZwQSk:g335",
+      "video_id": "Y17cU0ZwQSk",
+      "channel": "FRANCE 24",
+      "bloc": "french",
+      "orientation": "فرنسي حكومي",
+      "speaker": "كارولين دي كاماري",
+      "speaker_original": "Caroline de Camaret",
+      "speaker_role": "رئيسة تحرير قسم أوروبا في فرانس 24",
+      "is_host": false,
+      "type": "opinion",
+      "start": 334.98,
+      "end": 346.92,
+      "summary_ar": "كارولين دي كاماري توضح أن المؤشرات الاقتصادية الكلية الإيجابية لم تنعكس على حياة المواطنين في إسبانيا مما خلق فخًا اجتماعيًا.",
+      "setting": "studio",
+      "source_channel": "",
+      "voice": "analyst",
+      "original_of": null,
+      "heard": true
+     },
+     {
+      "bite_id": "Y17cU0ZwQSk:g1300",
+      "video_id": "Y17cU0ZwQSk",
+      "channel": "FRANCE 24",
+      "bloc": "french",
+      "orientation": "فرنسي حكومي",
+      "speaker": "أرسينيو كوينكا",
+      "speaker_original": "Arsenio Cuenca",
+      "speaker_role": "باحث متخصص في اليمين المتطرف الإسباني بمدرسة التطبيقات العليا",
+      "is_host": false,
+      "type": "forecast",
+      "start": 1300.0,
+      "end": 1324.0,
+      "summary_ar": "أرسينيو كوينكا يتوقع تردد حزب فوكس الإسباني في دخول الحكومة خوفًا من استنزاف السلطة وتطلعًا لتجاوز الحزب الشعبي.",
+      "setting": "studio",
+      "source_channel": "",
+      "voice": "analyst",
+      "original_of": null,
+      "heard": null
+     },
+     {
+      "bite_id": "Pp3KpyLraI0:g1227",
+      "video_id": "Pp3KpyLraI0",
+      "channel": "فرانس 24 عربي",
+      "bloc": "arabic",
+      "orientation": "فرنسي حكومي",
+      "speaker": "محمد كمات",
+      "speaker_original": "Mohamed Kemat",
+      "speaker_role": "عضو المجلس الوطني لحزب الجمهوريين الفرنسي",
+      "is_host": false,
+      "type": "opinion",
+      "start": 1226.98,
+      "end": 1245.02,
+      "summary_ar": "يوضح محمد كمات أن صعود حزب فوكس ومضاعفته لمقاعده هو المحرك الحقيقي لتشكيل حكومة يمينية وليس الحزب الشعبي.",
+      "setting": "studio",
+      "source_channel": "",
+      "voice": "analyst",
+      "original_of": null,
+      "heard": true
+     },
+     {
+      "bite_id": "x6tfYPhz9W4:g293",
+      "video_id": "x6tfYPhz9W4",
+      "channel": "DW News",
+      "bloc": "english",
+      "orientation": "ألماني حكومي",
+      "speaker": "دانيال سيترا",
+      "speaker_original": "Daniel Cetra",
+      "speaker_role": "باحث في العلوم السياسية بجامعة برشلونة",
+      "is_host": false,
+      "type": "opinion",
+      "start": 293.0,
+      "end": 325.0,
+      "summary_ar": "سيترا يرى أن الانتخابات جسدت صراع اليمين واليسار حول خفض الضرائب وحصر الخدمات وضبط الحدود.",
+      "setting": "studio",
+      "source_channel": "",
+      "voice": "analyst",
+      "original_of": null,
+      "heard": null
+     },
+     {
+      "bite_id": "x6tfYPhz9W4:g362",
+      "video_id": "x6tfYPhz9W4",
+      "channel": "DW News",
+      "bloc": "english",
+      "orientation": "ألماني حكومي",
+      "speaker": "دانيال سيترا",
+      "speaker_original": "Daniel Cetra",
+      "speaker_role": "باحث في العلوم السياسية بجامعة برشلونة",
+      "is_host": false,
+      "type": "forecast",
+      "start": 362.0,
+      "end": 381.0,
+      "summary_ar": "سيترا يؤكد قوة موقف حزب فوكس الإسباني في المفاوضات وتوقعه أن تكون مطالبه قصوى.",
+      "setting": "studio",
+      "source_channel": "",
+      "voice": "analyst",
+      "original_of": null,
+      "heard": null
+     },
+     {
+      "bite_id": "x6tfYPhz9W4:g381",
+      "video_id": "x6tfYPhz9W4",
+      "channel": "DW News",
+      "bloc": "english",
+      "orientation": "ألماني حكومي",
+      "speaker": "دانيال سيترا",
+      "speaker_original": "Daniel Cetra",
+      "speaker_role": "باحث في العلوم السياسية بجامعة برشلونة",
+      "is_host": false,
+      "type": "opinion",
+      "start": 381.0,
+      "end": 407.0,
+      "summary_ar": "سيترا يطرح خياري فوكس بين دخول الحكومة أو دعمها برلمانيًا للاستفادة من أخطائها.",
+      "setting": "studio",
+      "source_channel": "",
+      "voice": "analyst",
+      "original_of": null,
+      "heard": null
+     },
+     {
+      "bite_id": "x6tfYPhz9W4:g704",
+      "video_id": "x6tfYPhz9W4",
+      "channel": "DW News",
+      "bloc": "english",
+      "orientation": "ألماني حكومي",
+      "speaker": "كارلوس دي فيغا",
+      "speaker_original": "Carlos de Vega",
+      "speaker_role": "نائب رئيس تحرير الفيديو في صحيفة إل باييس الإسبانية",
+      "is_host": false,
+      "type": "opinion",
+      "start": 704.0,
+      "end": 735.0,
+      "summary_ar": "دي فيغا يرى أن الاستقطاب في إسبانيا تركز بشدة حول شخص سانشيز لا حول الأيديولوجيا وحدها.",
+      "setting": "studio",
+      "source_channel": "",
+      "voice": "analyst",
+      "original_of": null,
+      "heard": null
+     },
+     {
+      "bite_id": "x6tfYPhz9W4:g832",
+      "video_id": "x6tfYPhz9W4",
+      "channel": "DW News",
+      "bloc": "english",
+      "orientation": "ألماني حكومي",
+      "speaker": "كارلوس دي فيغا",
+      "speaker_original": "Carlos de Vega",
+      "speaker_role": "نائب رئيس تحرير الفيديو في صحيفة إل باييس الإسبانية",
+      "is_host": false,
+      "type": "forecast",
+      "start": 832.0,
+      "end": 855.0,
+      "summary_ar": "دي فيغا يتوقع سعي حزب فوكس لدخول الحكومة الائتلافية اعتمادًا على قوته البرلمانية.",
+      "setting": "studio",
+      "source_channel": "",
+      "voice": "analyst",
+      "original_of": null,
+      "heard": null
+     },
+     {
+      "bite_id": "R3hFat_18Ts:g1052",
+      "video_id": "R3hFat_18Ts",
+      "channel": "Habertürk",
+      "bloc": "turkish",
+      "orientation": "قريب من الحكومة",
+      "speaker": "تولغا ساكمان",
+      "speaker_original": "Tolga Sakman",
+      "speaker_role": "رئيس مركز ديبام للدراسات الدبلوماسية",
+      "is_host": false,
+      "type": "opinion",
+      "start": 1052.0,
+      "end": 1079.0,
+      "summary_ar": "يوضح تولغا ساكمان أن استمرار النمو الاقتصادي في إسبانيا لم ينعكس تنمية حقيقية يلمسها المجتمع، وهو ما فجّر الأزمة في الانتخابات.",
+      "setting": "studio",
+      "source_channel": "",
+      "voice": "analyst",
+      "original_of": null,
+      "heard": null
+     },
+     {
+      "bite_id": "R3hFat_18Ts:g1166",
+      "video_id": "R3hFat_18Ts",
+      "channel": "Habertürk",
+      "bloc": "turkish",
+      "orientation": "قريب من الحكومة",
+      "speaker": "تولغا ساكمان",
+      "speaker_original": "Tolga Sakman",
+      "speaker_role": "رئيس مركز ديبام للدراسات الدبلوماسية",
+      "is_host": false,
+      "type": "opinion",
+      "start": 1166.0,
+      "end": 1194.0,
+      "summary_ar": "يؤكد تولغا ساكمان أن تحالف اليمين لم يحسم بعد بسبب خلافات عميقة بين الحزب الشعبي وحزب فوكس ومطالبة الأخير بوزارة الداخلية.",
+      "setting": "studio",
+      "source_channel": "",
+      "voice": "analyst",
+      "original_of": null,
+      "heard": null
+     },
+     {
+      "bite_id": "R3hFat_18Ts:g1213",
+      "video_id": "R3hFat_18Ts",
+      "channel": "Habertürk",
+      "bloc": "turkish",
+      "orientation": "قريب من الحكومة",
+      "speaker": "تولغا ساكمان",
+      "speaker_original": "Tolga Sakman",
+      "speaker_role": "رئيس مركز ديبام للدراسات الدبلوماسية",
+      "is_host": false,
+      "type": "opinion",
+      "start": 1213.0,
+      "end": 1239.0,
+      "summary_ar": "يعتبر تولغا ساكمان أن الصعود المتزامن لليمين التقليدي واليمين المتطرف في إسبانيا مؤشر على انحسار نفوذ قوى يسار الوسط والاشتراكيين في أوروبا.",
+      "setting": "studio",
+      "source_channel": "",
+      "voice": "analyst",
+      "original_of": null,
+      "heard": null
+     },
+     {
+      "bite_id": "R3hFat_18Ts:g1802",
+      "video_id": "R3hFat_18Ts",
+      "channel": "Habertürk",
+      "bloc": "turkish",
+      "orientation": "قريب من الحكومة",
+      "speaker": "يونس إمري إردولين",
+      "speaker_original": "Yunus Emre Erdölen",
+      "speaker_role": "حقوقي وكاتب سياسي",
+      "is_host": false,
+      "type": "opinion",
+      "start": 1802.0,
+      "end": 1835.0,
+      "summary_ar": "يرى يونس إمري إردولين أن العامل الحاسم في سقوط سانشيز كان تورط حزبه في قضايا فساد وتناقض ذلك مع ادعاءاته المبدئية والأخلاقية.",
+      "setting": "studio",
+      "source_channel": "",
+      "voice": "analyst",
+      "original_of": null,
+      "heard": null
+     },
+     {
+      "bite_id": "R3hFat_18Ts:g1937",
+      "video_id": "R3hFat_18Ts",
+      "channel": "Habertürk",
+      "bloc": "turkish",
+      "orientation": "قريب من الحكومة",
+      "speaker": "يونس إمري إردولين",
+      "speaker_original": "Yunus Emre Erdölen",
+      "speaker_role": "حقوقي وكاتب سياسي",
+      "is_host": false,
+      "type": "opinion",
+      "start": 1937.0,
+      "end": 1964.0,
+      "summary_ar": "يوضح يونس إمري إردولين أن الحزب الشعبي لم يزد أصواته، بل إن حزب فوكس هو من استقطب غضب الشباب والعمال ضد المنظومة التقليدية.",
+      "setting": "studio",
+      "source_channel": "",
+      "voice": "analyst",
+      "original_of": null,
+      "heard": null
+     },
+     {
+      "bite_id": "R3hFat_18Ts:g2084",
+      "video_id": "R3hFat_18Ts",
+      "channel": "Habertürk",
+      "bloc": "turkish",
+      "orientation": "قريب من الحكومة",
+      "speaker": "تولغا ساكمان",
+      "speaker_original": "Tolga Sakman",
+      "speaker_role": "رئيس مركز ديبام للدراسات الدبلوماسية",
+      "is_host": false,
+      "type": "forecast",
+      "start": 2084.0,
+      "end": 2106.0,
+      "summary_ar": "يتوقع تولغا ساكمان أن يعيد الحزب الشعبي الإسباني توثيق العلاقات مع الولايات المتحدة الأمريكية وحلف شمال الأطلسي بعد تراجعها في عهد سانشيز.",
+      "setting": "studio",
+      "source_channel": "",
+      "voice": "analyst",
+      "original_of": null,
+      "heard": null
+     },
+     {
+      "bite_id": "R3hFat_18Ts:g2576",
+      "video_id": "R3hFat_18Ts",
+      "channel": "Habertürk",
+      "bloc": "turkish",
+      "orientation": "قريب من الحكومة",
+      "speaker": "يونس إمري إردولين",
+      "speaker_original": "Yunus Emre Erdölen",
+      "speaker_role": "حقوقي وكاتب سياسي",
+      "is_host": false,
+      "type": "opinion",
+      "start": 2576.0,
+      "end": 2604.0,
+      "summary_ar": "يؤكد يونس إمري إردولين أن إسرائيل مستفيدة من سقوط حكومة سانشيز وخسارة اليسار الإسباني الذي اتخذ أشد المواقف حدة ضدها.",
+      "setting": "studio",
+      "source_channel": "",
+      "voice": "analyst",
+      "original_of": null,
+      "heard": null
+     },
+     {
+      "bite_id": "16Ytz4GS-Z4:g1517",
+      "video_id": "16Ytz4GS-Z4",
+      "channel": "RTVI",
+      "bloc": "russian",
+      "orientation": "قريب من السلطة",
+      "speaker": "سيرغي شين",
+      "speaker_original": "Sergey Shein",
+      "speaker_role": "باحث رئيسي في مركز الدراسات الأوروبية والدولية",
+      "is_host": false,
+      "type": "opinion",
+      "start": 1517.14,
+      "end": 1548.18,
+      "summary_ar": "أكد الباحث سيرغي شين أن تصويت الإسبان عكس عدم رضاهم عن السياسات الاقتصادية والمالية لحكومة سانشيز وخلافاتها داخل الائتلاف الحاكم.",
+      "setting": "studio",
+      "source_channel": "",
+      "voice": "analyst",
+      "original_of": null,
+      "heard": true
+     },
+     {
+      "bite_id": "16Ytz4GS-Z4:g1658",
+      "video_id": "16Ytz4GS-Z4",
+      "channel": "RTVI",
+      "bloc": "russian",
+      "orientation": "قريب من السلطة",
+      "speaker": "سيرغي شين",
+      "speaker_original": "Sergey Shein",
+      "speaker_role": "باحث رئيسي في مركز الدراسات الأوروبية والدولية",
+      "is_host": false,
+      "type": "opinion",
+      "start": 1657.84,
+      "end": 1692.5,
+      "summary_ar": "بيّن الباحث سيرغي شين أن نجاح حزب فوكس يرجع لربطه ملف الهجرة بالإخفاقات الاقتصادية لحكومة سانشيز وتبنيه لخطاب احتجاجي غير تقليدي.",
+      "setting": "studio",
+      "source_channel": "",
+      "voice": "analyst",
+      "original_of": null,
+      "heard": true
+     },
+     {
+      "bite_id": "gc1bUUO48mM:g1833",
+      "video_id": "gc1bUUO48mM",
+      "channel": "BBC Persian",
+      "bloc": "persian",
+      "orientation": "بريطاني عام",
+      "speaker": "عطا محامد",
+      "speaker_original": "عطا محامد",
+      "speaker_role": "محلل علاقات دولية",
+      "is_host": false,
+      "type": "forecast",
+      "start": 1834.82,
+      "end": 1862.48,
+      "summary_ar": "عطا محامد يشير إلى أن المخاوف من الإضرار بالتجارة مع الولايات المتحدة تدفع إسبانيا لتعزيز التنسيق العسكري مع واشنطن.",
+      "setting": "studio",
+      "source_channel": "",
+      "voice": "analyst",
+      "original_of": null,
+      "heard": true
+     },
+     {
+      "bite_id": "lH7wGUrds1w:g197",
+      "video_id": "lH7wGUrds1w",
+      "channel": "الجزيرة",
+      "bloc": "arabic",
+      "orientation": "قطري",
+      "speaker": "عمر عاشور",
+      "speaker_original": "Omar Ashour",
+      "speaker_role": "أستاذ الدراسات الأمنية والعسكرية بمعهد الدوحة للدراسات العليا",
+      "is_host": false,
+      "type": "opinion",
+      "start": 198.08,
+      "end": 212.52,
+      "summary_ar": "يوضح أستاذ الدراسات الأمنية عمر عاشور أن الصعود الحقيقي في إسبانيا كان لصالح حزب فوكس الراديكالي وليس حزب الشعب المحافظ.",
+      "setting": "studio",
+      "source_channel": "",
+      "voice": "analyst",
+      "original_of": null,
+      "heard": true
+     },
+     {
+      "bite_id": "lH7wGUrds1w:g1028",
+      "video_id": "lH7wGUrds1w",
+      "channel": "الجزيرة",
+      "bloc": "arabic",
+      "orientation": "قطري",
+      "speaker": "عمر عاشور",
+      "speaker_original": "Omar Ashour",
+      "speaker_role": "أستاذ الدراسات الأمنية والعسكرية بمعهد الدوحة للدراسات العليا",
+      "is_host": false,
+      "type": "opinion",
+      "start": 1028.0,
+      "end": 1043.0,
+      "summary_ar": "يرى أستاذ الدراسات الأمنية عمر عاشور أن سبب خسارة بيدرو سانشيز هو عدم شعور الأسر الإسبانية بالتحسن الاقتصادي رغم ارتفاع المؤشرات القومية.",
+      "setting": "studio",
+      "source_channel": "",
+      "voice": "analyst",
+      "original_of": null,
+      "heard": null
+     },
+     {
+      "bite_id": "x6tfYPhz9W4:g60",
+      "video_id": "x6tfYPhz9W4",
+      "channel": "DW News",
+      "bloc": "english",
+      "orientation": "ألماني حكومي",
+      "speaker": "ألبرتو نونييث فيخو",
+      "speaker_original": "Alberto Núñez Feijóo",
+      "speaker_role": "زعيم الحزب الشعبي الإسباني",
+      "is_host": false,
+      "type": "opinion",
+      "start": 59.58,
+      "end": 67.98,
+      "summary_ar": "فيخو يؤكد أن ثقة الناخبين أمانة وليست هبة وأنه سيعمل يوميًا لاستحقاقها.",
+      "setting": "external",
+      "source_channel": "",
+      "voice": "actor",
+      "original_of": null,
+      "heard": true
+     },
+     {
+      "bite_id": "x6tfYPhz9W4:g138",
+      "video_id": "x6tfYPhz9W4",
+      "channel": "DW News",
+      "bloc": "english",
+      "orientation": "ألماني حكومي",
+      "speaker": "دميتري بيسكوف",
+      "speaker_original": "Dmitry Peskov",
+      "speaker_role": "المتحدث باسم الرئاسة الروسية",
+      "is_host": false,
+      "type": "opinion",
+      "start": 136.78,
+      "end": 146.24,
+      "summary_ar": "بيسكوف يعلن استعداد موسكو للتعاون مع من يقاوم العداء لروسيا في أوروبا ويحافظ على موقف متزن.",
+      "setting": "external",
+      "source_channel": "",
+      "voice": "actor",
+      "original_of": null,
+      "heard": true
+     },
+     {
+      "bite_id": "x6tfYPhz9W4:g164",
+      "video_id": "x6tfYPhz9W4",
+      "channel": "DW News",
+      "bloc": "english",
+      "orientation": "ألماني حكومي",
+      "speaker": "بيدرو سانشيز",
+      "speaker_original": "Pedro Sánchez",
+      "speaker_role": "رئيس الوزراء الإسباني",
+      "is_host": false,
+      "type": "opinion",
+      "start": 164.36,
+      "end": 177.22,
+      "summary_ar": "سانشيز يعلن تنحيه ليمنح حزبه العريق فرصة الوقوف مجددًا وبدء مرحلة جديدة.",
+      "setting": "external",
+      "source_channel": "",
+      "voice": "actor",
+      "original_of": null,
+      "heard": true
+     },
+     {
+      "bite_id": "x6tfYPhz9W4:g98",
+      "video_id": "x6tfYPhz9W4",
+      "channel": "DW News",
+      "bloc": "english",
+      "orientation": "ألماني حكومي",
+      "speaker": "سانتياغو أباسكال",
+      "speaker_original": "Santiago Abascal",
+      "speaker_role": "زعيم حزب فوكس الإسباني",
+      "is_host": false,
+      "type": "opinion",
+      "start": 97.6,
+      "end": 116.12,
+      "summary_ar": "أباسكال يطرح أولويات حزبه المتشددة حيال الاقتصاد وإعادة ترحيل المهاجرين.",
+      "setting": "external",
+      "source_channel": "",
+      "voice": "actor",
+      "original_of": null,
+      "heard": true
+     }
+    ],
+    "error": "",
+    "extracted": 48,
+    "cost": {
+     "claude": {
+      "claude-haiku-5-5": 0.00165,
+      "claude-sonnet-5": 0.10231
+     },
+     "gemini": 0.9868,
+     "proxy_bytes": 38632165
+    }
+   }
   },
   {
    "id": "c91e31e5505c",
