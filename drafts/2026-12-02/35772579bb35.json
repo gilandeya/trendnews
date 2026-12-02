@@ -1,0 +1,820 @@
+{
+  "id": "35772579bb35",
+  "created_at": "2026-12-02T07:02:43.582976+00:00",
+  "status": "pending",
+  "origin": "analysis",
+  "format": "reel",
+  "script_status": "ready",
+  "title": "الانتخابات التشريعية الإسبانية وسقوط حكومة سانشيز",
+  "event": "الانتخابات التشريعية الإسبانية وسقوط حكومة سانشيز",
+  "tier": 6,
+  "blocs": [
+    "arabic",
+    "english",
+    "french",
+    "persian",
+    "russian",
+    "turkish"
+  ],
+  "channels": [
+    "BBC News",
+    "BBC Persian",
+    "CNN Türk",
+    "DW News",
+    "FRANCE 24",
+    "Fox News",
+    "Habertürk",
+    "RTVI",
+    "Дождь",
+    "Настоящее Время",
+    "الجزيرة",
+    "العربية",
+    "الميادين",
+    "سكاي نيوز عربية",
+    "فرانس 24 عربي"
+  ],
+  "agreement": "",
+  "score": 0,
+  "warnings": [
+    "✏️ صيغ سؤال الهوك: كان «لماذا خسر سانشيز رغم اقتصاد إسبانيا القوي؟» صار «لماذا خسر سانشيز الانتخابات رغم قوة الاقتصاد الإسباني؟»"
+  ],
+  "run_date": "2026-12-02",
+  "topic_date": "2026-12-02",
+  "arabic": {
+    "post_title": "لماذا خسر سانشيز رغم اقتصاد إسبانيا القوي؟",
+    "urgent": false,
+    "category": "تحليل"
+  },
+  "source": {
+    "link": "",
+    "publishers": [
+      "BBC News",
+      "BBC Persian",
+      "CNN Türk",
+      "DW News",
+      "FRANCE 24",
+      "Fox News",
+      "Habertürk",
+      "RTVI",
+      "Дождь",
+      "Настоящее Время",
+      "الجزيرة",
+      "العربية",
+      "الميادين",
+      "سكاي نيوز عربية",
+      "فرانس 24 عربي"
+    ]
+  },
+  "source_videos": [],
+  "meta_topic_id": "c02e0959ae38",
+  "meta_issue": 2088,
+  "hook_pick": 3,
+  "cost_qa": {
+    "claude": {
+      "claude-haiku-5-5": 0.00165,
+      "claude-sonnet-5": 0.10231
+    },
+    "gemini": 0.9868,
+    "proxy_bytes": 38632165
+  },
+  "clip_audit": {
+    "error": "",
+    "rows": [
+      {
+        "point_id": "556d6b598013",
+        "speaker_said_it": "yes",
+        "other_name": "",
+        "faithful": true,
+        "quote_arabic_fixed": "",
+        "complete": "yes",
+        "incomplete_reason": "",
+        "channel": "فرانس 24 الفرنسية"
+      },
+      {
+        "point_id": "34e39c90d21f",
+        "speaker_said_it": "yes",
+        "other_name": "",
+        "faithful": true,
+        "quote_arabic_fixed": "",
+        "complete": "yes",
+        "incomplete_reason": "",
+        "channel": "آر تي في آي"
+      },
+      {
+        "point_id": "d0112ade84ee",
+        "speaker_said_it": "yes",
+        "other_name": "",
+        "faithful": true,
+        "quote_arabic_fixed": "",
+        "complete": "yes",
+        "incomplete_reason": "",
+        "channel": "دويتشه فيله"
+      },
+      {
+        "point_id": "3819bc1e2fd6",
+        "speaker_said_it": "yes",
+        "other_name": "",
+        "faithful": true,
+        "quote_arabic_fixed": "",
+        "complete": "yes",
+        "incomplete_reason": "",
+        "channel": "دويتشه فيله"
+      },
+      {
+        "point_id": "ca7e218ef088",
+        "speaker_said_it": "yes",
+        "other_name": "",
+        "faithful": true,
+        "quote_arabic_fixed": "",
+        "complete": "yes",
+        "incomplete_reason": "",
+        "channel": "دويتشه فيله"
+      },
+      {
+        "point_id": "f5a5c4460e4b",
+        "speaker_said_it": "yes",
+        "other_name": "",
+        "faithful": true,
+        "quote_arabic_fixed": "",
+        "complete": "yes",
+        "incomplete_reason": "",
+        "channel": "دويتشه فيله"
+      }
+    ]
+  },
+  "name_corrections": [
+    {
+      "from": "كارولين دي كاماري",
+      "to": "كارولينا داريس",
+      "latin": "Carolina de Camarillo",
+      "sources": [
+        "france24.com",
+        "aawsat.com"
+      ],
+      "kind": "بحث"
+    }
+  ],
+  "names_audit": [
+    {
+      "arabic": "كارولينا داريس",
+      "latin": "Carolina de Camarillo"
+    },
+    {
+      "arabic": "سيرغي شين",
+      "latin": "Сергей Шеин"
+    },
+    {
+      "arabic": "ألبرتو نونييث فيخو",
+      "latin": "Alberto Núñez Feijóo"
+    },
+    {
+      "arabic": "دميتري بيسكوف",
+      "latin": "Dmitry Peskov"
+    },
+    {
+      "arabic": "بيدرو سانشيز",
+      "latin": "Pedro Sánchez"
+    },
+    {
+      "arabic": "سانتياغو أباسكال",
+      "latin": "Santiago Abascal"
+    }
+  ],
+  "headlines": [
+    "لماذا خسر سانشيز الانتخابات رغم قوة الاقتصاد الإسباني؟",
+    "لماذا خسر سانشيز رغم اقتصاد إسبانيا القوي؟",
+    "من صنع فوز اليمين في إسبانيا: الشعبي أم فوكس؟"
+  ],
+  "headline_selected": 0,
+  "script": {
+    "version": 2,
+    "narrator": "female",
+    "title": "لماذا خسر سانشيز الانتخابات رغم قوة الاقتصاد الإسباني؟",
+    "question": "هل يفتح صعود فوكس الباب أمام تحول دائم في السياسة الإسبانية؟",
+    "event": "",
+    "scenes": [
+      {
+        "kind": "title_card",
+        "text": "لماذا خسر سانشيز الانتخابات رغم قوة الاقتصاد الإسباني؟"
+      },
+      {
+        "kind": "narration",
+        "role": "context",
+        "text": "في إسبانيا، خسر الحزب الاشتراكي الانتخابات التشريعية، فأعلن رئيس الوزراء الإسباني بيدرو سانشيز تنحيه عن قيادة الحزب."
+      },
+      {
+        "kind": "clip",
+        "role": "context",
+        "point_id": "ca7e218ef088",
+        "q": "c0",
+        "stance": "",
+        "angle": "",
+        "repeats": false,
+        "video_url": "https://www.youtube.com/watch?v=x6tfYPhz9W4",
+        "start": 163.4,
+        "end": 177.2,
+        "speaker_name": "بيدرو سانشيز",
+        "speaker_role": "",
+        "speaker_verified": true,
+        "speaker_verified_from": "description",
+        "speaker_name_latin": "Pedro Sanchez",
+        "channel_display": "دويتشه فيله",
+        "channel_original": "DW News",
+        "quote_arabic": "أتخذ اليوم الخطوات الأولى كي يتمكن هذا الحزب العريق الممتد لقرن والذي نجا من الديكتاتوريات والمنافي وهزائم أشد وطأة من هذه من النهوض مجددا على قدميه كما فعل دوما وبدء انطلاقة جديدة.",
+        "quote_original": "Today I'm taking the first steps so that this great century-old party which has survived dictatorships, exiles and defeats far harder than this one, can rise to its feet once again as it always has, and start a new beginning.",
+        "language": "en",
+        "video_published": "2026-11-30T19:30:25Z",
+        "relay": "external",
+        "relay_source": "",
+        "exclusive": false,
+        "hide_channel": true
+      },
+      {
+        "kind": "narration",
+        "role": "context",
+        "text": "وتصدّر زعيم الحزب الشعبي الإسباني ألبرتو نونييث فيخو السباق، فخاطب أنصاره بعد فوزه."
+      },
+      {
+        "kind": "clip",
+        "role": "context",
+        "point_id": "d0112ade84ee",
+        "q": "c1",
+        "stance": "",
+        "angle": "",
+        "repeats": false,
+        "video_url": "https://www.youtube.com/watch?v=x6tfYPhz9W4",
+        "start": 58.6,
+        "end": 68.0,
+        "speaker_name": "ألبرتو نونييث فيخو",
+        "speaker_role": "زعيم الحزب الشعبي الإسباني",
+        "speaker_verified": true,
+        "speaker_verified_from": "gemini",
+        "speaker_name_latin": "Alberto Núñez Feijóo",
+        "channel_display": "دويتشه فيله",
+        "channel_original": "DW News",
+        "quote_arabic": "أعلم أن الثقة لا تُمنح هكذا بل تُعار ولذلك سأعمل كل يوم لنيل تلك الثقة واستحقاقها.",
+        "quote_original": "I know that trust is not given. Trust is lent, and that's why I will work every day to earn that trust.",
+        "language": "en",
+        "video_published": "2026-11-30T19:30:25Z",
+        "relay": "external",
+        "relay_source": "",
+        "exclusive": false,
+        "hide_channel": true
+      },
+      {
+        "kind": "narration",
+        "role": "context",
+        "text": "وحقق حزب فوكس اليميني المتشدد أعلى نتيجة له، وتحدث زعيمه سانتياغو أباسكال عن برنامجه."
+      },
+      {
+        "kind": "clip",
+        "role": "context",
+        "point_id": "f5a5c4460e4b",
+        "q": "c2",
+        "stance": "",
+        "angle": "",
+        "repeats": false,
+        "video_url": "https://www.youtube.com/watch?v=x6tfYPhz9W4",
+        "start": 96.6,
+        "end": 116.1,
+        "speaker_name": "سانتياغو أباسكال",
+        "speaker_role": "زعيم حزب فوكس الإسباني",
+        "speaker_verified": true,
+        "speaker_verified_from": "gemini",
+        "speaker_name_latin": "Santiago Abascal",
+        "channel_display": "دويتشه فيله",
+        "channel_original": "DW News",
+        "quote_arabic": "المصالح الوطنية أولا والإسبان أولا لدى الإدارة الإسبانية مع تحرير اقتصادنا وخفض الضرائب وبطبيعة الحال إعادة الهجرة، إذ تحتاج إسبانيا إلى إعادة أولئك الذين ما كان ينبغي السماح لهم بالقدوم أصلا وعلى من لا يحسنون التصرف المغادرة.",
+        "quote_original": "National interests first. Spaniards first in the eyes of the Spanish administration, the deregulation of our economy, tax cuts and of course remigration. Spain needs to return those who should never have been allowed to come, and those who do not know how to behave must leave.",
+        "language": "en",
+        "video_published": "2026-11-30T19:30:25Z",
+        "relay": "external",
+        "relay_source": "",
+        "exclusive": false,
+        "hide_channel": true
+      },
+      {
+        "kind": "narration",
+        "role": "context",
+        "text": "ومن موسكو، علّق المتحدث باسم الرئاسة الروسية دميتري بيسكوف على نتائج الانتخابات الإسبانية."
+      },
+      {
+        "kind": "clip",
+        "role": "context",
+        "point_id": "3819bc1e2fd6",
+        "q": "c3",
+        "stance": "",
+        "angle": "",
+        "repeats": false,
+        "video_url": "https://www.youtube.com/watch?v=x6tfYPhz9W4",
+        "start": 135.8,
+        "end": 146.2,
+        "speaker_name": "دميتري بيسكوف",
+        "speaker_role": "المتحدث باسم الرئاسة الروسية",
+        "speaker_verified": true,
+        "speaker_verified_from": "gemini",
+        "speaker_name_latin": "Dmitry Peskov",
+        "channel_display": "دويتشه فيله",
+        "channel_original": "DW News",
+        "quote_arabic": "نحن مستعدون على وجه الخصوص للتعاون مع أولئك القادرين على مقاومة الهستيريا المعادية لروسيا في أوروبا ومع من يستطيعون الحفاظ على موقف رصين ومتزن.",
+        "quote_original": "In particular, we are ready to cooperate with those who can resist the anti-Russian hysteria in Europe and those who are able to maintain a level-headed stance.",
+        "language": "en",
+        "video_published": "2026-11-30T19:30:25Z",
+        "relay": "external",
+        "relay_source": "",
+        "exclusive": false,
+        "hide_channel": true
+      },
+      {
+        "kind": "narration",
+        "role": "context",
+        "text": "وجاءت هذه الهزيمة رغم أرقام اقتصادية كلية إيجابية سجلتها إسبانيا."
+      },
+      {
+        "kind": "narration",
+        "role": "question",
+        "qrole": "",
+        "q": 0,
+        "text": "ما أسباب هزيمة حكومة سانشيز رغم تحسن الاقتصاد الكلي؟"
+      },
+      {
+        "kind": "clip",
+        "point_id": "556d6b598013",
+        "q": 0,
+        "stance": "",
+        "angle": "",
+        "repeats": false,
+        "video_url": "https://www.youtube.com/watch?v=Y17cU0ZwQSk",
+        "start": 334.0,
+        "end": 346.9,
+        "speaker_name": "كارولينا داريس",
+        "speaker_role": "رئيسة تحرير قسم أوروبا في فرانس 24",
+        "speaker_verified": true,
+        "speaker_verified_from": "gemini",
+        "speaker_name_latin": "Caroline de Camaret",
+        "channel_display": "فرانس 24 الفرنسية",
+        "channel_original": "FRANCE 24",
+        "quote_arabic": "البلاد كانت تعيش وضعًا ممتازًا على صعيد الاقتصاد الكلي، لكن هذا التحسن لم يلمسه المواطنون على مستوى الاقتصاد الجزئي، وهنا يكمن الفخ؛ إذ يمكن أن يتولد احتقان اجتماعي في ظل حركية اقتصادية قوية.",
+        "quote_original": "Véritablement, il était dans une situation économique macroéconomique très bonne, mais qui n'a pas été ressentie au microéconomique. Et c'est là qu'est le piège, c'est-à-dire que on peut avoir un malaise social sur fond de dynamique économique forte.",
+        "language": "fr",
+        "video_published": "2026-12-01T08:55:55Z",
+        "relay": "",
+        "relay_source": "",
+        "exclusive": true
+      },
+      {
+        "kind": "clip",
+        "point_id": "34e39c90d21f",
+        "q": 0,
+        "stance": "",
+        "angle": "",
+        "repeats": false,
+        "video_url": "https://www.youtube.com/watch?v=16Ytz4GS-Z4",
+        "start": 1516.1,
+        "end": 1548.2,
+        "speaker_name": "سيرغي شين",
+        "speaker_role": "باحث رئيسي في مركز الدراسات الأوروبية والدولية",
+        "speaker_verified": true,
+        "speaker_verified_from": "gemini",
+        "speaker_name_latin": "Sergey Shein",
+        "channel_display": "آر تي في آي",
+        "channel_original": "RTVI",
+        "quote_arabic": "هذا سؤال وجيه للغاية، ولا أعتقد أنه يمكن الإجابة عنه بصورة قاطعة. فمن ناحية، نرى أن الإسبان عبروا عن عدم رضاهم عن المسار السياسي لحكومة سانشيز وعجزها عن كبح جماح أزمة الموازنة ومشاكلها المتكررة مع شركائها في الائتلاف، وغيرها. ومن ناحية أخرى، نرى أن حزب فوكس حصد أعلى حصيلة أصوات يمكن لحزب في مرحلة ما بعد فرانكو في إسبانيا أن يحصل عليها.",
+        "quote_original": "Это вопрос очень хороший, потому что здесь, я думаю, что нельзя ответить однозначно. С одной стороны, мы видим, что испанцы выразили несогласие с политическим курсом правительства Санчеса, его неспособностью совладать, неспособностью обуздать бюджетный кризис, всяческие проблемы с партнёрами по коалиции и так далее. А с другой стороны, мы видим, что Vox получила наибольшее количество голосов, которое, в принципе, может получить партия в постфранкистской Испании.",
+        "language": "ru",
+        "video_published": "2026-11-30T20:39:15Z",
+        "relay": "",
+        "relay_source": "",
+        "exclusive": true
+      },
+      {
+        "kind": "question",
+        "text": "هل يفتح صعود فوكس الباب أمام تحول دائم في السياسة الإسبانية؟"
+      },
+      {
+        "kind": "outro"
+      }
+    ],
+    "trimmed": [],
+    "narrator_voices": [
+      {
+        "id": "s7VusoUfleDWGRQNqsF6",
+        "name": "Woman2",
+        "gender": "female"
+      },
+      {
+        "id": "imSStoespHEDicyPMZ3i",
+        "name": "Man2",
+        "gender": "male"
+      }
+    ]
+  },
+  "editor_revision": {
+    "at": "2026-12-02T07:03:06.834328+00:00",
+    "applied": true,
+    "error": null,
+    "before": [
+      {
+        "category": "other",
+        "severity": "high",
+        "location": "body",
+        "original": "[2] في إسبانيا، خسر الحزب الاشتراكي الانتخابات التشريعية، فأعلن رئيس الوزراء الإسباني بيدرو سانشيز تنحيه عن قيادة الحزب.",
+        "fix": "",
+        "note": "مشهد السياق [2] يصف الحدث مباشرة وهذا جيد، لكن يجب التأكد من تاريخ الانتخابات: المقاطع المرفقة كلها نُشرت في 2026-11-30 و2026-12-01، أي قبل أيام قليلة من تاريخ اليوم 2026-12-02، فالوصف بأنها حدث حديث مقبول زمنيًا ولا حاجة لتعديل.",
+        "sources": []
+      }
+    ],
+    "unresolved": [
+      {
+        "n": 1,
+        "reason": "الملاحظة لا تطلب تعديلاً فعليًا؛ التاريخ متوافق زمنيًا مع نشر المقاطع (30 نوفمبر و1 ديسمبر 2026) قبل تاريخ اليوم 2 ديسمبر 2026، والمتن لا يذكر سنة جارية أصلاً فلا تعارض يستوجب تغييرًا."
+      }
+    ]
+  },
+  "editor_review": {
+    "at": "2026-12-02T07:03:06.834328+00:00",
+    "applied": [],
+    "notes": [
+      {
+        "category": "other",
+        "severity": "high",
+        "location": "body",
+        "original": "[2] في إسبانيا، خسر الحزب الاشتراكي الانتخابات التشريعية، فأعلن رئيس الوزراء الإسباني بيدرو سانشيز تنحيه عن قيادة الحزب.",
+        "fix": "",
+        "note": "مشهد السياق [2] يصف الحدث مباشرة وهذا جيد، لكن يجب التأكد من تاريخ الانتخابات: المقاطع المرفقة كلها نُشرت في 2026-11-30 و2026-12-01، أي قبل أيام قليلة من تاريخ اليوم 2026-12-02، فالوصف بأنها حدث حديث مقبول زمنيًا ولا حاجة لتعديل.",
+        "sources": []
+      }
+    ],
+    "error": null,
+    "searches": 0,
+    "search_skipped": null,
+    "speaker_unresolved": []
+  },
+  "reel_quote": {
+    "status": "none",
+    "tried": [
+      {
+        "name": "صمويل هنتنغتون",
+        "lang": "ar",
+        "reason": "لا صفحة"
+      },
+      {
+        "name": "صمويل هنتنغتون",
+        "lang": "en",
+        "reason": "لم يجد النموذج جملة تناسب"
+      },
+      {
+        "name": "بنجامين فريدمان",
+        "lang": "ar",
+        "reason": "لا صفحة"
+      },
+      {
+        "name": "بنجامين فريدمان",
+        "lang": "en",
+        "reason": "لا صفحة"
+      },
+      {
+        "name": "إيستر دوفلو",
+        "lang": "ar",
+        "reason": "لا صفحة"
+      },
+      {
+        "name": "إيستر دوفلو",
+        "lang": "en",
+        "reason": "لا صفحة"
+      },
+      {
+        "name": "ريتشارد نيكسون",
+        "lang": "ar",
+        "reason": "لا صفحة"
+      },
+      {
+        "name": "ريتشارد نيكسون",
+        "lang": "en",
+        "reason": "لم يجد النموذج جملة تناسب"
+      },
+      {
+        "name": "توماس فرانك",
+        "lang": "ar",
+        "reason": "لا صفحة"
+      },
+      {
+        "name": "توماس فرانك",
+        "lang": "en",
+        "reason": "لم يجد النموذج جملة تناسب"
+      },
+      {
+        "name": "—",
+        "lang": "",
+        "reason": "لا اقتباس حرفي صالح"
+      }
+    ],
+    "candidates": 0
+  },
+  "hook_cartoon": {
+    "status": "none",
+    "idea_ar": "سانشيز يقف على عجلة اقتصاد كبيرة تدور وتعرض أرقامًا إيجابية، بينما مواطن إسباني (بلا اسم) يقف بجانبه بجيب فارغ محبطًا لا يشعر بتلك الأرقام، وفيخو وأباسكال يسحبان بساطًا من تحت قدمي سانشيز من الجهتين",
+    "basis_ar": "تعتمد على إجابة [1] كارولينا داريس عن الفجوة بين الاقتصاد الكلي والجزئي، وإجابة [2] سيرغي شين عن استياء الإسبان من أداء حكومة سانشيز وصعود فوكس",
+    "prompt_en": "A political cartoon scene: In the center, Spanish Prime Minister Pedro Sánchez stands balancing precariously on top of a large spinning wheel/gauge labeled with abstract upward economic indicator shapes (no text or numbers), representing strong macroeconomic figures. The wheel is positioned center-mid ground. To his left, an unnamed ordinary Spanish citizen (everyman figure, modest clothing, no distinguishing political identity) stands with turned-out empty pockets, looking frustrated and dissatisfied, clearly not benefiting from the wheel's spin, positioned at a slight distance, representing the disconnect between macro growth and citizens' real experience. Below Sánchez, a large striped rug/carpet is being pulled from two opposite sides: on the left side, Alberto Núñez Feijóo (leader of Spain's Partido Popular, in formal suit) pulls one end of the rug toward himself; on the right side, Santiago Abascal (leader of Spain's Vox party, in formal suit) pulls the other end toward himself. The rug is taut and stretched, showing tension with neither side yet winning, Sánchez wobbling on the wheel above it but not falling. No text, no numbers, no flags, no background symbols, clean minimal background, editorial cartoon style, dignified, non-violent, full bodies visible.",
+    "relations": [
+      {
+        "a_ar": "سانشيز",
+        "verb_ar": "يقف متوازنًا بصعوبة على",
+        "b_ar": "عجلة الاقتصاد الكلي الإيجابية",
+        "basis": [
+          1
+        ],
+        "accusatory": false
+      },
+      {
+        "a_ar": "المواطن الإسباني",
+        "verb_ar": "لا يشعر بأثر",
+        "b_ar": "دوران عجلة الاقتصاد",
+        "basis": [
+          1
+        ],
+        "accusatory": false
+      },
+      {
+        "a_ar": "فيخو",
+        "verb_ar": "يسحب طرف",
+        "b_ar": "البساط من تحت سانشيز",
+        "basis": [
+          2
+        ],
+        "accusatory": true
+      },
+      {
+        "a_ar": "أباسكال",
+        "verb_ar": "يسحب الطرف الآخر من",
+        "b_ar": "البساط من تحت سانشيز",
+        "basis": [
+          2
+        ],
+        "accusatory": true
+      }
+    ],
+    "model": "gemini-3.1-flash-image",
+    "scene_pieces": [
+      {
+        "name_ar": "سانشيز",
+        "element_en": "Pedro Sánchez standing on a spinning economic gauge wheel",
+        "trigger_ar": "سانشيز",
+        "enter": "bottom",
+        "z": 3
+      },
+      {
+        "name_ar": "المواطن الإسباني",
+        "element_en": "unnamed frustrated Spanish citizen with empty pockets",
+        "trigger_ar": "الاقتصاد",
+        "enter": "left",
+        "z": 2
+      },
+      {
+        "name_ar": "فيخو",
+        "element_en": "Alberto Núñez Feijóo pulling one end of a rug",
+        "trigger_ar": "الانتخابات",
+        "enter": "left",
+        "z": 2
+      },
+      {
+        "name_ar": "أباسكال",
+        "element_en": "Santiago Abascal pulling the other end of the rug",
+        "trigger_ar": "خسر",
+        "enter": "right",
+        "z": 2
+      }
+    ],
+    "reading": {
+      "reading": "رجل في المنتصف يحافظ على توازنه فوق ساعة كبيرة تتمايل، بينما رجلان على الجانبين يتشاجران ويشدّان قطعة قماش مخططة كلٌّ نحو جهته، ورجل آخر في الخلفية يقف فارغ الجيبين حزينًا أو غاضبًا. يبدو أن الرجل الواقف على الساعة هو من يحافظ على اتزانه وسط الشد والجذب بينما الرجل صاحب الجيوب الفارغة يمثل من يتضرر من الوضع.",
+      "unknown": "لا يظهر من الرسم هوية الشخصيات الحقيقية ولا البلد أو الجهة السياسية التي يمثلونها، ولا سبب الخلاف بينهم بالتحديد.",
+      "verdict": "unclear",
+      "reason": "المشاهد فهم بنية الصراع العامة (رجل يتوازن وسط شد وجذب، وآخر متضرر) لكنه لم يتعرف على هوية الشخصيات الأساسية (سانشيز، فيخو، أباسكال) ولا أن الموضوع عن إسبانيا تحديدًا، كما فسّر العجلة على أنها ساعة متمايلة لا عجلة اقتصاد تدور بأرقام إيجابية، فضاعت دلالة أساسية في الفكرة.",
+      "attempts": 2
+    },
+    "cost_usd": 0.0914,
+    "error": "رُسم المشهد مرتين وفهمه المشاهد غير المقصود: رجل في المنتصف يحافظ على توازنه فوق ساعة كبيرة تتمايل، بينما رجلان على الجانبين يتشاجران ويشدّان قطعة قماش مخططة كلٌّ نحو جهته، ورجل آخر في الخلفية يقف فارغ الجيبين حزينًا أو غاضبًا. يبدو أن الرجل الواقف على الساعة هو من يحافظ على اتزانه وسط الشد والجذب بينما الرجل صاحب الجيوب الفارغة يمثل من يتضرر من الوضع. (المشاهد فهم بنية الصراع العامة (رجل يتوازن وسط شد وجذب، وآخر متضرر) لكنه لم يتعرف على هوية الشخصيات الأساسية (سانشيز، فيخو، أباسكال) ولا أن الموضوع عن إسبانيا تحديدًا، كما فسّر العجلة على أنها ساعة متمايلة لا عجلة اقتصاد تدور بأرقام إيجابية، فضاعت دلالة أساسية في الفكرة.)"
+  },
+  "reel_bg": {
+    "url": "https://imgs.search.brave.com/xrVt1kdTWux5u50l9pFgrU4XnJdv7wa6sQ5F0lr12Nw/rs:fit:500:0:1:0/g:ce/aHR0cHM6Ly93d3cu/YWxqYXplZXJhLm5l/dC93cC1jb250ZW50/L3VwbG9hZHMvMjAy/Ni8xMS9hZnBfNmIw/ZDAyZTcxNzM5LTE3/OTYwMTQ4MjMuanBn/P3c9NzcwJnJlc2l6/ZT03NzAsNTE0JnF1/YWxpdHk9ODA",
+    "kind": "web_search",
+    "publisher": "www.aljazeera.net",
+    "shows": "تجمع انتخابي ليلي للحزب الشعبي الإسباني، لافتات \"El cambio necesario - Feijóo presidente\" و\"GRACIAS\" وأعلام إسبانية وشعا",
+    "text_checked": true,
+    "judged": true,
+    "rejected": [
+      {
+        "url": "https://www.pjd.ma/static/uploads/og/og-236893-236901-1796131588.jpg",
+        "shows": "رئيس وزراء إسباني (بيدرو سانشيز) يمشي أمام خلفية حمراء لحزب الاشتراكيين PSOE مع منصة ولوحة روابط التواصل الاجتماعي للحزب",
+        "reason": "عليها نص مركَّب والجزء الخالي منه صغير (462×102 بكسل)"
+      },
+      {
+        "url": "https://www.elhadat24.com/wp-content/uploads/2026/11/00-3-discover-16x9.webp",
+        "shows": "رجل بمعطف داكن وربطة عنق صفراء أمام البيت الأبيض وعلم أمريكي وميكروفونات صحفية",
+        "reason": "الصورة لشخصية أمريكية في البيت الأبيض، بينما سؤال الريل عن الانتخابات الإسبانية وسانشيز، فلا علاقة بموضوعه."
+      },
+      {
+        "url": "https://www.elhadat24.com/wp-content/uploads/2026/11/00-3-discover-16x9.webp",
+        "shows": "رجل بمعطف داكن وربطة عنق صفراء أمام البيت الأبيض وعلم أمريكي وميكروفونات صحفية",
+        "reason": "الصورة لشخصية أمريكية في واشنطن، بينما السؤال عن الانتخابات الإسبانية وسانشيز، فلا علاقة لها بالموضوع."
+      },
+      {
+        "url": "https://www.aljazeera.net/wp-content/uploads/2026/11/afp_6b0d02e71739-1796014823.jpg?w=770&resize=770,514&quality=80",
+        "shows": "تجمع ليلي لأنصار الحزب الشعبي الإسباني مع أعلام إسبانيا ولافتة \"El cambio necesario Feijóo presidente\" وشعار \"Gracias\"",
+        "reason": "الصورة تُظهر حزب الشعبي وأنصاره في إسبانيا، وهي مرتبطة بموضوع الانتخابات، لكن أغلبها لافتات وشعارات نصية وأعلام، ولا تُظهر سانشيز ولا أطراف الخبر الأساسيين، كما أنها مليئة بالنص المركّب (عنوان الحملة "
+      }
+    ]
+  },
+  "hook_candidates": [
+    {
+      "video_id": "QOohGyMfHSc",
+      "title": "Victory for Spain’s Conservatives as Socialists concede election defeat | BBC News",
+      "channel": "BBC News",
+      "views": 597856,
+      "duration": 282,
+      "published": "2026-11-29T22:45:12Z",
+      "views_per_hour": 10609.2,
+      "gemini": {
+        "start": 23,
+        "end": 33,
+        "impact": 2,
+        "desc": "حشود كبيرة من المناصرين في شوارع مدريد يلوحون بالأعلام الإسبانية وأعلام الحزب الشعبي احتفالاً بنتائج الانتخابات"
+      }
+    },
+    {
+      "video_id": "LgAjmndFfoM",
+      "title": "Así se vive en España el día de reflexión antes de las elecciones generales",
+      "channel": "FRANCE 24 Español",
+      "views": 64238,
+      "duration": 79,
+      "published": "2026-11-28T23:16:27Z",
+      "views_per_hour": 804.7,
+      "gemini": {
+        "start": 20,
+        "end": 24,
+        "impact": 1,
+        "desc": "لقطة لمبنى البرلمان الإسباني (مجلس النواب) في مدريد في سياق الانتخابات التشريعية."
+      }
+    },
+    {
+      "video_id": "LPXyNKSjHBs",
+      "title": "رئيس الوزراء الإسباني بيدرو سانشيز يقر بخسارة حزبه في الانتخابات التشريعية",
+      "channel": "العربي - أخبار ",
+      "views": 151977,
+      "duration": 32,
+      "published": "2026-11-30T03:30:20Z",
+      "views_per_hour": 2945.3
+    },
+    {
+      "video_id": "Gc5k9J-FKhc",
+      "title": "حزب بيدرو سانشيز الاشتراكي يخسر وحزب الشعب اليميني يفوز بفارق واسع بالانتخابات التشريعية الإسبانية",
+      "channel": "العربي - أخبار ",
+      "views": 30803,
+      "duration": 93,
+      "published": "2026-11-30T03:15:07Z",
+      "views_per_hour": 594.0
+    }
+  ],
+  "hook_search": {
+    "attempts": [
+      {
+        "broad": false,
+        "window": [
+          "2026-11-30T00:00:00Z",
+          "2026-12-04T00:00:00Z"
+        ],
+        "queries": [
+          {
+            "query": "ناخبون إسبان يدلون بأصواتهم في مركز اقتراع",
+            "raw": 0,
+            "channel_ok": 0
+          },
+          {
+            "query": "أنصار الحزب الاشتراكي الإسباني في مقر الحملة بمدريد",
+            "raw": 0,
+            "channel_ok": 0
+          },
+          {
+            "query": "Spanish voters queue at polling station Madrid",
+            "raw": 5,
+            "channel_ok": 0
+          }
+        ],
+        "duration_ok": 0,
+        "judged_ok": 0,
+        "rejected_channels": [
+          "On the Hour News",
+          "Hindsight Media",
+          "The Main Stage",
+          "NYIETH NEWS NETWORK"
+        ]
+      },
+      {
+        "broad": true,
+        "window": [
+          "2026-11-28T00:00:00Z",
+          "2026-12-05T00:00:00Z"
+        ],
+        "queries": [
+          {
+            "query": "الانتخابات الإسبانية سانشيز",
+            "raw": 30,
+            "channel_ok": 26
+          },
+          {
+            "query": "Spain election Sanchez defeat",
+            "raw": 30,
+            "channel_ok": 13
+          },
+          {
+            "query": "elecciones generales España Sánchez",
+            "raw": 30,
+            "channel_ok": 7
+          }
+        ],
+        "duration_ok": 46,
+        "judged_ok": 46,
+        "rejected_channels": [
+          "محور الأخبار",
+          "Almohajir SM سفيان المرزوقي",
+          "karim kasri",
+          "قناة مكملين - الرسمية",
+          "CBS6 Albany",
+          "Forbes Breaking News",
+          "KTVU FOX 2 San Francisco",
+          "WPLG Local 10"
+        ]
+      }
+    ],
+    "gemini_vet": {
+      "checked": 4,
+      "ok": 2,
+      "rejected": [
+        {
+          "video_id": "LPXyNKSjHBs",
+          "reason": "الفيديو عبارة عن كلمة وخطاب للمسؤول الإسباني بيدرو سانشيز يتحدث فيه ولا يحتوي على لقطات ميدانية مستقلة لمدة 3 ثوانٍ متصلة."
+        },
+        {
+          "video_id": "Gc5k9J-FKhc",
+          "reason": "الفيديو عبارة عن رسالة مصورة لمراسل القناة يتحدث أمام الكاميرا طوال الوقت دون وجود لقطات ميدانية مستقلة لمدة 3 ثوانٍ متصلة."
+        }
+      ],
+      "errors": 0,
+      "cost": 0.0201
+    },
+    "picked": [
+      "QOohGyMfHSc",
+      "LgAjmndFfoM",
+      "LPXyNKSjHBs",
+      "Gc5k9J-FKhc"
+    ]
+  },
+  "broll_plan": [
+    {
+      "scene": 1,
+      "sentence": 0,
+      "text": "في إسبانيا، خسر الحزب الاشتراكي الانتخابات التشريعية، فأعلن رئيس الوزراء الإسباني بيدرو سانشيز تنحيه عن قيادة الحزب.",
+      "visual": ""
+    },
+    {
+      "scene": 3,
+      "sentence": 0,
+      "text": "وتصدّر زعيم الحزب الشعبي الإسباني ألبرتو نونييث فيخو السباق، فخاطب أنصاره بعد فوزه.",
+      "visual": ""
+    },
+    {
+      "scene": 5,
+      "sentence": 0,
+      "text": "وحقق حزب فوكس اليميني المتشدد أعلى نتيجة له، وتحدث زعيمه سانتياغو أباسكال عن برنامجه.",
+      "visual": ""
+    },
+    {
+      "scene": 7,
+      "sentence": 0,
+      "text": "ومن موسكو، علّق المتحدث باسم الرئاسة الروسية دميتري بيسكوف على نتائج الانتخابات الإسبانية.",
+      "visual": ""
+    },
+    {
+      "scene": 9,
+      "sentence": 0,
+      "text": "وجاءت هذه الهزيمة رغم أرقام اقتصادية كلية إيجابية سجلتها إسبانيا.",
+      "visual": ""
+    },
+    {
+      "scene": 10,
+      "sentence": 0,
+      "text": "ما أسباب هزيمة حكومة سانشيز رغم تحسن الاقتصاد الكلي؟",
+      "visual": ""
+    }
+  ],
+  "cost_script": {
+    "claude": {
+      "claude-haiku-5-5": 0.00548,
+      "claude-sonnet-5": 0.25166,
+      "claude-opus-5": 0.14555
+    },
+    "gemini": 0.1115
+  },
+  "review_issue": 2089,
+  "stage2_issue": 2089
+}
