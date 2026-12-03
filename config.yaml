@@ -1868,6 +1868,11 @@ reel:
   # usd_per_mtok_output تقدير لكلفة صورة Gemini في دفتر الكلفة. enabled: false ← لا نداء ولا سطر في القضية
   cartoon:
     enabled: true
+    # الكاريكاتير دائمًا (طلب صاحب المشروع 3/12): لم يظهر في أي ريل من 30/11 لأن القراءة العمياء حكمت كل رسم «لا يطابق» فأُسقط. الآن
+    # المخالفة (فكرة لا ترضي القواعد، قراءة لا تطابق، رسم غير آمن) تُعاد ببرومبت معدَّل ثم يُستعمل الناتج الأخير وتُكتب المخالفة ⚠️ في
+    # قضية السيناريو، والمراجع يلغي المربع إن لم يصلح؛ والمشهد الذي لم يُرسم يرجع إلى القطع المنفصلة. يبقى الغياب لعطل تقني وحده.
+    # false ← السلوك السابق (لا كاريكاتير عند المخالفة)
+    always: true
     # قضية 2031: مربع الكاريكاتير في قضية السيناريو معلَّم من البداية (طلب صاحب المشروع). false ← غير معلَّم كما كان
     default_checked: true
     concept_model: claude-sonnet-5
@@ -1945,7 +1950,8 @@ reel:
          prompt_en للقطعة يصف الشخص بملامحه المعروفة وثيابه ووضعه وما يحمله، واقفًا بجسده كله من رأسه إلى قدميه. الكود يضعها صفًّا
          تحت السؤال ويحدد جهة دخولها فلا تكتب مواضع؛ cue_ar كلمة من عنوان الريل حرفيًا يدخل عندها الشخص: اسمه إن ورد، وإلا موضوعه
          («إيران» لقائد إيراني)، وفارغ إن لم يرد شيء منهما.
-      إن لم تحمل الإجابات فكرة يرسمها كاريكاتير بأمانة فاجعل feasible = false واكتب السبب في idea_ar.
+      اقترح فكرة دائمًا: إن لم تقل الإجابات مفارقة فارسم أطراف السؤال وحدهم كلٌّ في موقعه. feasible = false فقط إن لم يكن في المادة
+      شخص مسمّى.
     style: |-
       Style: editorial political cartoon, bold clean ink lines, flat colors, slightly exaggerated caricature faces, rich but restrained
       palette. Absolutely no text, letters, numbers, captions, speech bubbles, logos or watermarks anywhere in the image.
@@ -2011,6 +2017,11 @@ reel:
           A viewer who saw the previous drawing understood: «{reading}». That is wrong because: {reason}. Redraw so a viewer understands
           exactly this idea: {idea}. Identify every party at first glance (a famous leader by his features, a country by its flag colors on
           its object), and if the question is open show the tension, not a winner.
+        # 3/12: مع always الرسم غير الآمن يُعاد بهذا البرومبت (العنف رمزًا) ولا يُسقط
+        unsafe_note: |-
+          The previous drawing cannot be published: {reason}. Redraw the same idea ({idea}) with NO weapon pointed at anyone, no blood,
+          no one hit or humiliated, and no anonymous figure standing for a people: show the conflict as a symbol (a tug of war, a chess
+          board, a ball tossed between them, a scale), every party identified by famous features or by flag colors on an object.
       min_pieces: 2
       max_pieces: 5
       min_inside: 0.85
@@ -2045,7 +2056,11 @@ reel:
             شطرنج (القضية 2059: «تبادل ضربات» رُسم محاربًا يصوّب قاذفًا نحو جنرال).
         12. كل شخص في المشهد شخص عام مسمّى في person_ar ويرد اسمه في المادة، لا «قائد حوثي» ولا «جنرال سعودي» ولا «مقاتل»: الشخصية بلا
             اسم تمثّل شعبًا. ما لا اسم له يُرسم شيئًا بألوان علمه (طائرة، ميناء، صاروخ) وperson_ar فارغ.
-        إن لم تحمل الإجابات مشهدًا يرسمه كاريكاتير بأمانة فاجعل feasible = false واكتب السبب في idea_ar.
+        اقترح مشهدًا دائمًا: إن لم تقل الإجابات علاقة بين الأطراف فارسم أطراف سؤال الهوك متقابلين بتوتر لا يحسم شيئًا (قاعدة 8)، وكل
+        طرف بما يعرّفه (قاعدة 7). feasible = false فقط إن لم يكن في المادة شخص مسمّى ولا بلد يُرسم.
+      # 3/12: «لا مشهد» يُردّ إلى الكاتب بهذا الطلب، ومحاولات المخطط concept_tries (مع always)
+      concept_tries: 3
+      feasible_note: "الكاريكاتير مطلوب دائمًا. اقترح مشهدًا الآن: أطراف سؤال الهوك متقابلون بتوتر لا يحسم، كلٌّ بملامحه أو بألوان علمه، ولا ترسم علاقة لا تقولها إجابة. سبب رفضك السابق: {why}"
       scene_style: |-
         Draw the whole scene as one composition centered in the image with a clear margin on every side, all figures full body
         and uncropped, on a perfectly flat solid pure magenta background (#FF00FF) that fills everything around the scene: no ground,
@@ -2072,6 +2087,9 @@ reel:
       reading_failed: "رُسم المشهد مرتين وفهمه المشاهد غير المقصود: {reading} ({reason})"
       reading_unsafe: "الرسم لا يصلح للنشر: {reason} (يفهم المشاهد: {reading})"
       scene_no_fallback: "لم يُرسم المشهد: {why}"
+      reading_kept: "⚠️ رُسم مرتين ولم يطابق الفكرة تمامًا — يفهم المشاهد: {reading} ({reason}). ألغِ المربع إن لم يصلح"
+      reading_unsafe_kept: "⛔ أُعيد رسمه بلا عنف وما زال الحكم أنه لا يصلح للنشر: {reason} (يفهم المشاهد: {reading}). ألغِ المربع إن لم يصلح"
+      concept_kept: "⚠️ في فكرة الرسم ما يخالف القواعد: {why}"
       tried: "الفكرة التي جُرّبت"
       layer_merged: "🧩 تعذّر فصل {name} فدُمج مع {into} وينزلان معًا"
       layer_from_scene: "🧩 تعذّر فصل {name} فقُصّ من المشهد نفسه"
@@ -3529,8 +3547,9 @@ reel:
     # بلمعة الإطار الذهبي، وتختفي حين تعود الأم. الأم ذهبي والمعاكسة فضي. pre/post هامش
     # أفكار الأم، echo_pre/echo_post هامش الصدى، وصدى أقصر من min_seconds يُعرض إجابةً كاملة. أي فكرة للأم لا تُسمع حدودها ← اللوحة
     # كما كانت. audio_fade تلاشي حواف القطع. enabled: false ← اللوحة كما كانت
+    # أُلغي (طلب صاحب المشروع 3/12): لا صدى في الريل، والكود باقٍ خلف المفتاح
     echo:
-      enabled: true
+      enabled: false
       shrink_step: 0.05
       min_scale: 0.55
       max_depth: 3
@@ -4594,8 +4613,9 @@ youtube:
       low_priority_blocs: [arabic]
       # الإجابة الأم وصداها (طلب صاحب المشروع 23/11، meta_echo): النموذج يقسم كل إجابة أفكارًا بحدودها حرفيًا، والكود يختار الأم
       # بعدد أفكارها المكررة في إجابات جهتها. سؤال بأقل من min_answers إجابة لا أم له (لا صدى بين إجابتين). false ← كما كان
+      # أُلغي (طلب صاحب المشروع 3/12): لا نداء ولا أم ولا صدى في القضية ولا في السيناريو ولا في الريل
       echo:
-        enabled: true
+        enabled: false
         model: "claude-sonnet-5"
         max_tokens: 8000
         min_answers: 3

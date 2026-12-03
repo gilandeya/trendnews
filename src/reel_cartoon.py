@@ -91,13 +91,22 @@ def concept(script: dict, cfg, client=None) -> tuple[dict | None, str]:
     """(الفكرة، "") أو (None، السبب). الرد المقطوع لا يُقبل."""
     from .meta_topics import _tool_input
     c = ccfg(cfg)
-    resp = _create(client, cfg=cfg, model=c.get("concept_model", "claude-sonnet-5"),
-                   max_tokens=int(c.get("max_tokens", 2000)), system=str(c.get("concept_system", "")),
-                   tools=[CONCEPT_TOOL], tool_choice={"type": "tool", "name": CONCEPT_TOOL["name"]},
-                   messages=[{"role": "user", "content": material(script)}])
-    if str(getattr(resp, "stop_reason", "") or "") == "max_tokens":
-        return None, "الرد مقطوع"
-    got = _tool_input(resp, CONCEPT_TOOL["name"]) or {}
+    messages: list = [{"role": "user", "content": material(script)}]
+    for k in range(2 if always(cfg) else 1):
+        resp = _create(client, cfg=cfg, model=c.get("concept_model", "claude-sonnet-5"),
+                       max_tokens=int(c.get("max_tokens", 2000)), system=str(c.get("concept_system", "")),
+                       tools=[CONCEPT_TOOL], tool_choice={"type": "tool", "name": CONCEPT_TOOL["name"]},
+                       messages=messages)
+        if str(getattr(resp, "stop_reason", "") or "") == "max_tokens":
+            return None, "الرد مقطوع"
+        got = _tool_input(resp, CONCEPT_TOOL["name"]) or {}
+        block = next((b for b in getattr(resp, "content", []) or [] if getattr(b, "type", "") == "tool_use"), None)
+        if got.get("feasible") or block is None:
+            break
+        # 3/12: الكاريكاتير دائمًا ← «لا فكرة» تُردّ بطلب فكرة
+        messages += [{"role": "assistant", "content": [{"type": "tool_use", "id": block.id, "name": block.name, "input": got}]},
+                     {"role": "user", "content": [{"type": "tool_result", "tool_use_id": block.id, "is_error": True, "content":
+                      str(scfg(cfg).get("feasible_note", "ارسم: {why}")).format(why=got.get("idea_ar") or "")}]}]
     if not got.get("feasible"):
         return None, str(got.get("idea_ar") or "لا فكرة يرسمها كاريكاتير بأمانة")
     prompt = " ".join(str(got.get("prompt_en") or "").split())
@@ -545,7 +554,8 @@ def plan(draft: dict, cfg: Any, client=None) -> dict | None:
             return rec
         # القضية 2059: المشهد سقط فرجعت القطع المنفصلة (لا تمرّ بالقراءة ولا بحارس الأسماء) فخرجت تشكيلة رجال بلا أسماء أحدهم يصوّب
         # على الآخر. الهوك بلا رسم أفضل من رسم لم يُفحص: fallback_pieces false ← لا كاريكاتير بسبب المشهد
-        if scene_mode(cfg) and not scfg(cfg).get("fallback_pieces", True):
+        # 3/12: الكاريكاتير دائمًا ← المشهد الذي لم يُرسم (لا مخطط أو عطل الصورة) يرجع إلى القطع المنفصلة، والمراجع يرى سببه
+        if scene_mode(cfg) and not scfg(cfg).get("fallback_pieces", True) and not always(cfg):
             rec["error"] = str((ccfg(cfg).get("texts") or {}).get("scene_no_fallback", "لم يُرسم المشهد: {why}")).format(
                 why=rec.get("scene_error", ""))
             draft["hook_cartoon"] = rec
@@ -661,6 +671,8 @@ def review_lines(d: dict, cfg, image_url: str = "") -> list[str]:
         out += scene_review_lines(rec, cfg)
     elif names:
         out.append(f"  <sub>{t.get('pieces', 'القطع')}: {' · '.join(names)}</sub>")
+    for w in rec.get("warnings") or []:
+        out.append(f"  <sub>{w}</sub>")
     if rec.get("scene_error") and rec.get("mode") not in ("scene", "whole"):
         out.append("  <sub>" + str(t.get("scene_failed", "⚠️ تعذّر رسم المشهد فاستُعملت القطع المنفصلة: {why}")).format(
             why=rec["scene_error"]) + "</sub>")
@@ -707,6 +719,17 @@ SCENE_TOOL = {
             "required": ["a_ar", "verb_ar", "b_ar", "basis", "accusatory"]}}},
         "required": ["feasible", "idea_ar", "basis_ar", "prompt_en", "pieces", "relations"]},
 }
+
+
+def always(cfg) -> bool:
+    """الكاريكاتير يظهر دائمًا (طلب صاحب المشروع 3/12): لا يُترك الرسم لمخالفة في الفكرة أو القراءة، بل تُعاد الكتابة أو الرسم ببرومبت
+    معدَّل ثم يُستعمل الناتج الأخير ويُكتب ما خالف تنبيهًا في القضية، والقرار للمراجع بمربعه. يبقى الغياب لعطل تقني وحده."""
+    return bool(ccfg(cfg).get("always", False))
+
+
+def warn(rec: dict, text: str) -> None:
+    if text and text not in rec.setdefault("warnings", []):
+        rec["warnings"].append(text)
 
 
 def scfg(cfg) -> dict:
@@ -799,16 +822,20 @@ def scene_concept(script: dict, cfg, client=None) -> tuple[dict | None, str]:
     messages: list = [{"role": "user", "content": f"سؤال الهوك (الكلمات التي ينزل عندها كل عنصر من هنا حرفيًا): {title}\n\n"
                                                   + material(script)}]
     got, problems = {}, ["لا رد"]
-    for _ in range(2):
+    keep = always(cfg)
+    # 3/12: الكاريكاتير دائمًا ← «لا مشهد» يُردّ إلى الكاتب بطلب مشهد (feasible_note) ومحاولة أخرى، والمخالفة الباقية تنبيه لا إسقاط
+    tries = int(sc.get("concept_tries", 3)) if keep else 2
+    for _ in range(tries):
         resp = _create(client, cfg=cfg, model=c.get("concept_model", "claude-sonnet-5"),
                        max_tokens=int(c.get("max_tokens", 2000)), system=llm.with_notes(str(sc.get("system", "")), cfg),
                        tools=[SCENE_TOOL], tool_choice={"type": "tool", "name": SCENE_TOOL["name"]}, messages=messages)
         if str(getattr(resp, "stop_reason", "") or "") == "max_tokens":
             return None, "الرد مقطوع"
         got = _tool_input(resp, SCENE_TOOL["name"]) or {}
-        if not got.get("feasible"):
+        if not got.get("feasible") and not keep:
             return None, str(got.get("idea_ar") or "لا مشهد يرسمه كاريكاتير بأمانة")
-        problems = scene_problems(got, title, n, cfg, source=material(script))
+        problems = scene_problems(got, title, n, cfg, source=material(script)) if got.get("feasible") else [
+            str(sc.get("feasible_note", "ارسم مشهدًا: {why}")).format(why=got.get("idea_ar") or "")]
         if not problems:
             break
         block = next((b for b in getattr(resp, "content", []) or [] if getattr(b, "type", "") == "tool_use"), None)
@@ -818,11 +845,13 @@ def scene_concept(script: dict, cfg, client=None) -> tuple[dict | None, str]:
                      {"role": "user", "content": [{"type": "tool_result", "tool_use_id": block.id, "is_error": True,
                                                    "content": "صحّح: " + "؛ ".join(problems)}]}]
     hard = [p for p in problems if not p.startswith("كلمة نزول")]
-    if hard:
+    if hard and (not keep or not got.get("feasible")):
         return None, "؛ ".join(hard)[:300]
     con = clean_scene(got, title, cfg)
     if not con["prompt_en"] or len(con["pieces"]) < int(sc.get("min_pieces", 2)):
         return None, "مشهد بلا وصف أو بعناصر أقل من الحد"
+    if hard:
+        con["warnings"] = hard
     return con, ""
 
 
@@ -1074,15 +1103,23 @@ def _draw_read(con: dict, title: str, cfg, client, key: str, rec: dict) -> tuple
         rec["reading"] = {**got, "attempts": len(attempts)}
         if got.get("error") or got.get("verdict") == "match":
             return scene_rgb, scene, usd, ""
-        if got.get("verdict") == "unsafe":
+        if got.get("verdict") == "unsafe" and not always(cfg):
             # القضية 2059: العنف من الفكرة نفسها (تبادل ضربات ← سلاح مصوَّب)، فإعادة الرسم تعيده؛ لا كاريكاتير بسببه
             t = ccfg(cfg).get("texts") or {}
             return scene_rgb, scene, usd, str(t.get("reading_unsafe", "لا يصلح للنشر: {reason}")).format(
                 reading=got.get("reading", ""), reason=got.get("reason", ""))
-        note = str(rd.get("redraw_note", "")).format(reading=got.get("reading", ""), reason=got.get("reason", ""),
-                                                     idea=con.get("idea_ar", ""))
+        # 3/12: الكاريكاتير دائمًا ← غير الآمن يُعاد رسمه ببرومبت يستبدل العنف برمزه (unsafe_note)، وغيره بالقراءة وسببها كما كان
+        key_note = "unsafe_note" if got.get("verdict") == "unsafe" else "redraw_note"
+        note = str(rd.get(key_note, rd.get("redraw_note", ""))).format(reading=got.get("reading", ""), reason=got.get("reason", ""),
+                                                                      idea=con.get("idea_ar", ""))
     last = attempts[-1] if attempts else {}
     t = ccfg(cfg).get("texts") or {}
+    if always(cfg):
+        # آخر رسم يُستعمل، وما فهمه المشاهد منه تنبيه في القضية؛ المراجع يلغي المربع إن لم يصلح
+        tmpl = "reading_unsafe_kept" if last.get("verdict") == "unsafe" else "reading_kept"
+        warn(rec, str(t.get(tmpl, "⚠️ لم يطابق الرسم الفكرة بعد إعادته: {reading} ({reason})")).format(
+            reading=last.get("reading", ""), reason=last.get("reason", "")))
+        return scene_rgb, scene, usd, ""
     return scene_rgb, scene, usd, str(t.get("reading_failed", "يفهم المشاهد غير المقصود: {reading} ({reason})")).format(
         reading=last.get("reading", ""), reason=last.get("reason", ""))
 
@@ -1102,6 +1139,8 @@ def _plan_scene(draft: dict, cfg, client, key: str, rec: dict) -> str:
     rec.update({"idea_ar": con["idea_ar"], "basis_ar": con["basis_ar"], "prompt_en": con["prompt_en"],
                 "relations": con["relations"], "model": str(ccfg(cfg).get("model", "")),
                 "scene_pieces": [{k: p[k] for k in ("name_ar", "element_en", "trigger_ar", "enter", "z")} for p in con["pieces"]]})
+    for w in con.get("warnings") or []:
+        warn(rec, str((ccfg(cfg).get("texts") or {}).get("concept_kept", "⚠️ في فكرة الرسم ما يخالف القواعد: {why}")).format(why=w))
     scene_rgb, scene, usd, stop = _draw_read(con, title, cfg, client, key, rec)
     if scene is None:
         costs.add("gemini", round(usd, 4))

@@ -898,10 +898,12 @@ def issue_body(topic: dict, data: dict, qa: dict, cfg, full_bites: list | None =
                          + f" <!-- mc:{b['bite_id']} -->")
         lines += [""] + boxes + [""]
     lines += [t.get("questions_header", "### ❓ الأسئلة والإجابات"), "", t.get("questions_explainer", ""), ""]
-    if any(qu.get("echo") for qu in qa.get("questions") or []):
+    # الصدى أُلغي (طلب صاحب المشروع 3/12): مطفأً لا يُعرض شيء منه ولو حمله موضوع استُخرج قبل الإلغاء
+    use_echo = meta_echo.enabled(cfg)
+    if use_echo and any(qu.get("echo") for qu in qa.get("questions") or []):
         lines += [t.get("echo_explainer", ""), ""]
     # سبب غياب الأم مرئي في القضية: ما لم يُكتب يظنه المراجع عطلًا (قضية 1988)
-    echo_line = meta_echo.summary_line(qa.get("echo"), cfg)
+    echo_line = meta_echo.summary_line(qa.get("echo"), cfg) if use_echo else ""
     if echo_line:
         lines += [echo_line, ""]
     seconds = 0.0
@@ -918,8 +920,8 @@ def issue_body(topic: dict, data: dict, qa: dict, cfg, full_bites: list | None =
         boxes = []
         # الأم وصداها في صف واحد (طلب صاحب المشروع 25/11): تحت مقولة الأم جملة كل صدى بقائله وقناته، والإجابة التي صارت صدى لا
         # تُعرض صفًّا وحدها؛ الأمهات أولًا بعدد صداها ثم الإجابات العادية. مربع الصدى تحت مربع أمه بعلامته ma فيُقرأ كما كان
-        echo = ((private_questions or [])[qi - 1].get("echo") if private_questions and qi <= len(private_questions)
-                else None) or qu.get("echo") or {}
+        echo = (((private_questions or [])[qi - 1].get("echo") if private_questions and qi <= len(private_questions)
+                 else None) or qu.get("echo") or {}) if use_echo else {}
         present = {bites[a["n"] - 1].get("bite_id") for a in answers}
         by_bid = {bites[a["n"] - 1].get("bite_id"): a for a in answers}
         mine: dict[str, list[dict]] = {}

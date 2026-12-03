@@ -10243,11 +10243,13 @@ def test_meta_echo_2311() -> None:
     from src import meta_echo, meta_qa, meta_script, reel_render, reel_script
     from src.config import load_config as real_load
     real = real_load()
-    check("2311e: config.yaml يفعّل الأم والصدى في الأسئلة والتركيب",
-          real.path("youtube.meta_topics.qa.echo.enabled") is True and real.path("reel.render.echo.enabled") is True
+    # الصدى أُلغي (طلب صاحب المشروع 3/12): الإنتاج مطفأ، والاختبار يفعّله على نسخته ليثبت أن الكود خلف المفتاح ما زال سليمًا
+    check("2311e: config.yaml يطفئ الأم والصدى في الأسئلة والتركيب (3/12)",
+          real.path("youtube.meta_topics.qa.echo.enabled") is False and real.path("reel.render.echo.enabled") is False
           and real.path("reel.render.version") >= 85)
     cfg = copy.deepcopy(load_config())
     cfg["youtube"]["meta_topics"]["qa"]["echo"] = copy.deepcopy(real.path("youtube.meta_topics.qa.echo"))
+    cfg["youtube"]["meta_topics"]["qa"]["echo"]["enabled"] = True
     cfg["youtube"]["meta_topics"]["qa"]["texts"] = copy.deepcopy(real.path("youtube.meta_topics.qa.texts"))
 
     def bite(n, words, ar, lang="en"):
@@ -10352,6 +10354,7 @@ def test_meta_echo_2311() -> None:
     # التركيب: التتابع من الكلمات المسموعة
     rcfg = copy.deepcopy(cfg)
     rcfg["reel"]["render"]["echo"] = copy.deepcopy(real.path("reel.render.echo"))
+    rcfg["reel"]["render"]["echo"]["enabled"] = True
     # سلوك ما قبل قضية 2027 (الألوان بالعمق، الهندسة المزاحة، إسقاط الصدى كله) يثبّته هذا الاختبار؛ الجديد في test_reel_notes_2027
     rcfg["reel"]["render"]["echo"].update(color_by="depth", geometry="stagger", drop_unheard_ideas=False)
     rcfg["reel"]["render"]["texts"] = copy.deepcopy(real.path("reel.render.texts"))
@@ -10878,6 +10881,7 @@ def test_meta_echo_1988() -> None:
     real = real_load()
     cfg = copy.deepcopy(load_config())
     cfg["youtube"]["meta_topics"]["qa"]["echo"] = copy.deepcopy(real.path("youtube.meta_topics.qa.echo"))
+    cfg["youtube"]["meta_topics"]["qa"]["echo"]["enabled"] = True
     cfg["youtube"]["meta_topics"]["qa"]["texts"] = copy.deepcopy(real.path("youtube.meta_topics.qa.texts"))
 
     def bite(n, words, ar, lang):
@@ -11096,6 +11100,7 @@ def test_meta_echo_masters_2511() -> None:
           and real.path("reel.render.echo.shrink_step") == 0.05 and real.path("reel.render.version") >= 91)
     cfg = copy.deepcopy(load_config())
     cfg["youtube"]["meta_topics"]["qa"]["echo"] = copy.deepcopy(real.path("youtube.meta_topics.qa.echo"))
+    cfg["youtube"]["meta_topics"]["qa"]["echo"]["enabled"] = True
     cfg["youtube"]["meta_topics"]["qa"]["texts"] = copy.deepcopy(real.path("youtube.meta_topics.qa.texts"))
 
     def bite(n, words):
@@ -11163,6 +11168,7 @@ def test_meta_echo_masters_2511() -> None:
     # الريل: هندسة نوافذ الصدى
     rcfg = copy.deepcopy(cfg)
     rcfg["reel"]["render"]["echo"] = copy.deepcopy(real.path("reel.render.echo"))
+    rcfg["reel"]["render"]["echo"]["enabled"] = True
     # سلوك ما قبل قضية 2027 (الألوان بالعمق، الهندسة المزاحة، إسقاط الصدى كله) يثبّته هذا الاختبار؛ الجديد في test_reel_notes_2027
     rcfg["reel"]["render"]["echo"].update(color_by="depth", geometry="stagger", drop_unheard_ideas=False)
     fr = (100, 200, 800, 1000)
@@ -11342,6 +11348,7 @@ def test_meta_echo_units_2005() -> None:
     real = real_load()
     cfg = copy.deepcopy(load_config())
     cfg["youtube"]["meta_topics"]["qa"]["echo"] = copy.deepcopy(real.path("youtube.meta_topics.qa.echo"))
+    cfg["youtube"]["meta_topics"]["qa"]["echo"]["enabled"] = True
     cfg["youtube"]["meta_topics"]["qa"]["texts"] = copy.deepcopy(real.path("youtube.meta_topics.qa.texts"))
     check("2005a: units في config.yaml", real.path("youtube.meta_topics.qa.echo.units.max_words") == 12)
     t = "Libya is Russia's new Syria. The port matters, it hosts warships, and it supplies Africa. That is why Kyiv strikes there."
@@ -12477,6 +12484,8 @@ def test_reel_cartoon_reading_2054() -> None:
           all(w in real.path("reel.cartoon.scene.system") for w in ("ألوان علمه", "توترًا لا نتيجة", "لا رموز خلفية", "من يمسكها")))
     cfg = copy.deepcopy(load_config())
     cfg["reel"]["cartoon"] = copy.deepcopy(real.path("reel.cartoon"))
+    # الكاريكاتير دائمًا (3/12) يغيّر ما يثبّته هذا الاختبار من سلوك سابق؛ test_reel_cartoon_always_0312 يثبّت الجديد
+    cfg["reel"]["cartoon"]["always"] = False
     cfg["reel"]["cartoon"]["thinker"]["enabled"] = False
     KEY = (255, 0, 255)
 
@@ -12652,6 +12661,8 @@ def test_reel_cartoon_safe_2059() -> None:
           and "رمزًا لا فعلًا" in real.path("reel.cartoon.scene.system") and "unsafe" in real.path("reel.cartoon.scene.reading.judge_system"))
     cfg = copy.deepcopy(load_config())
     cfg["reel"]["cartoon"] = copy.deepcopy(real.path("reel.cartoon"))
+    # الكاريكاتير دائمًا (3/12) يغيّر ما يثبّته هذا الاختبار من سلوك سابق؛ test_reel_cartoon_always_0312 يثبّت الجديد
+    cfg["reel"]["cartoon"]["always"] = False
     cfg["reel"]["cartoon"]["thinker"]["enabled"] = False
     title = "لماذا عاد القتال بين السعودية والحوثيين الآن؟"
     script = {"title": title, "scenes": [
@@ -12732,6 +12743,131 @@ def test_reel_cartoon_safe_2059() -> None:
             os.environ["GEMINI_API_KEY"] = old[2]
 
 
+def test_reel_cartoon_always_0312() -> None:
+    """طلب صاحب المشروع 3/12: الكاريكاتير لا يظهر في الريلات الأخيرة (القراءة العمياء أسقطت كل رسم منذ 30/11). الآن يظهر دائمًا: المخالفة
+    تُعاد ببرومبت معدَّل ثم يُستعمل الناتج الأخير بتنبيه في القضية، والمراجع يقرر بمربعه. والصدى أُلغي تمامًا."""
+    import base64
+    import copy
+    import io
+    import os
+    from types import SimpleNamespace as NS
+
+    import numpy as np
+    from PIL import Image
+
+    from src import meta_echo, meta_script, reel_cartoon
+    from src.config import load_config as real_load
+    real = real_load()
+    check("0312: config.yaml يجعل الكاريكاتير دائمًا ويطفئ الصدى في الأسئلة والتركيب",
+          real.path("reel.cartoon.always") is True and real.path("reel.cartoon.scene.reading.unsafe_note")
+          and meta_echo.enabled(real) is False and real.path("reel.render.echo.enabled") is False)
+    cfg = copy.deepcopy(load_config())
+    cfg["reel"]["cartoon"] = copy.deepcopy(real.path("reel.cartoon"))
+    cfg["reel"]["cartoon"]["thinker"]["enabled"] = False
+    title = "لماذا عاد القتال بين السعودية والحوثيين الآن؟"
+    script = {"title": title, "scenes": [
+        {"kind": "title_card", "text": title}, {"kind": "narration", "role": "question", "text": "من بدأ؟", "q": 0},
+        {"kind": "clip", "q": 0, "speaker_name": "عبد الملك الحوثي", "channel_display": "المسيرة", "quote_arabic": "سنرد على كل غارة"},
+        {"kind": "clip", "q": 0, "speaker_name": "محمد بن سلمان", "channel_display": "العربية", "quote_arabic": "أمن المملكة خط أحمر"},
+        {"kind": "question", "text": "رأيك؟"}, {"kind": "outro", "text": ""}]}
+    pieces = [{"name_ar": "عبد الملك الحوثي", "person_ar": "عبد الملك الحوثي", "element_en": "al-Houthi holding a rope",
+               "trigger_ar": "الحوثيين", "enter": "right", "z": 0},
+              {"name_ar": "محمد بن سلمان", "person_ar": "محمد بن سلمان", "element_en": "MBS holding a rope",
+               "trigger_ar": "السعودية", "enter": "left", "z": 1}]
+    good = {"feasible": True, "idea_ar": "شد حبل بين الطرفين", "basis_ar": "1 و2", "prompt_en": "tug of war", "pieces": pieces,
+            "relations": [{"a_ar": "الحوثي", "verb_ar": "يشد", "b_ar": "بن سلمان", "basis": [1], "accusatory": False}]}
+    KEY = (255, 0, 255)
+
+    def b64(x):
+        buf = io.BytesIO()
+        Image.fromarray(x).save(buf, "PNG")
+        return base64.b64encode(buf.getvalue()).decode()
+    prompts = []
+
+    def fake_gen(body, model, key, timeout):
+        parts = body["contents"][0]["parts"]
+        prompts.append(parts[-1].get("text", ""))
+        z = np.zeros((300, 400, 3), np.uint8)
+        z[:] = KEY
+        if len(parts) == 1:
+            z[60:260, 40:160] = (30, 160, 60)
+            z[60:260, 240:360] = (40, 60, 200)
+        elif "al-Houthi" in parts[-1].get("text", "").split("Remove everything else")[0]:
+            z[60:260, 40:160] = (30, 160, 60)
+        else:
+            z[60:260, 240:360] = (40, 60, 200)
+        return 200, {"candidates": [{"finishReason": "STOP", "content": {"parts": [
+            {"inlineData": {"mimeType": "image/png", "data": b64(z)}}]}}], "usageMetadata": {"candidatesTokenCount": 10}}, 1.0
+    state = {"concepts": [good], "verdict": {"verdict": "unsafe", "reason_ar": "سلاح مصوَّب نحو شخص"}, "asked": []}
+
+    def fake_create(client, **kw):
+        tool = kw["tools"][0]["name"]
+        if tool == "read_cartoon":
+            data = {"reading_ar": "رجل يصوّب صاروخًا نحو آخر", "unknown_ar": ""}
+        elif tool == "judge_reading":
+            data = state["verdict"]
+        else:
+            state["asked"].append(kw["messages"])
+            data = state["concepts"][min(len(state["asked"]), len(state["concepts"])) - 1]
+        return NS(stop_reason="tool_use", content=[NS(type="tool_use", name=tool, id="t1", input=data)])
+    old = (reel_cartoon._create, reel_cartoon._generate, os.environ.get("GEMINI_API_KEY"))
+    try:
+        os.environ["GEMINI_API_KEY"] = "k"
+        reel_cartoon._create, reel_cartoon._generate = fake_create, fake_gen
+        # (1) غير آمن ← يُعاد رسمه ببرومبت العنف رمزًا، ثم يُستعمل الأخير بتنبيه ⛔ ومربعه في القضية
+        r = reel_cartoon.plan({"id": "cafe0312a001", "script": script}, cfg)
+        scene_prompts = [p for p in prompts if "Remove everything else" not in p]
+        check("0312: غير الآمن يُعاد رسمه مرة ببرومبت معدَّل",
+              len(scene_prompts) == 2 and "cannot be published" in scene_prompts[1], scene_prompts)
+        lines = "\n".join(reel_cartoon.review_lines({"id": "cafe0312a001", "hook_cartoon": r}, cfg))
+        check("0312: الرسم الأخير يُستعمل وتنبيهه ومربعه في القضية",
+              r["status"] == "ready" and "⛔" in lines and "cartoonok:cafe0312a001" in lines, (r.get("status"), r.get("error"), lines))
+        # (2) قراءة لا تطابق ← رسم ثانٍ بالقراءة وسببها، ثم يُستعمل بتنبيه ⚠️
+        prompts.clear()
+        state["verdict"] = {"verdict": "contradicts", "reason_ar": "يظهر فائزًا"}
+        r2 = reel_cartoon.plan({"id": "cafe0312a002", "script": script}, cfg)
+        check("0312: قراءة لا تطابق ← رسم ثانٍ ثم يُستعمل بتنبيه",
+              r2["status"] == "ready" and any("لم يطابق" in w for w in r2.get("warnings") or [])
+              and sum("Remove everything else" not in p for p in prompts) == 2, r2)
+        # (3) «لا مشهد» يُردّ بطلب مشهد، والثاني يُرسم
+        state["verdict"] = {"verdict": "match", "reason_ar": ""}
+        state["concepts"], state["asked"] = [{"feasible": False, "idea_ar": "لا علاقة في الإجابات"}, good], []
+        r3 = reel_cartoon.plan({"id": "cafe0312a003", "script": script}, cfg)
+        check("0312: «لا مشهد» يُردّ إلى الكاتب بطلب مشهد فيُرسم",
+              r3["status"] == "ready" and len(state["asked"]) == 2
+              and "الكاريكاتير مطلوب دائمًا" in str(state["asked"][1][-1]["content"]), (r3, len(state["asked"])))
+        # (4) مخالفة باقية بعد كل المحاولات ← يُرسم بتنبيه في القضية لا يُترك
+        bad = {**good, "relations": [dict(good["relations"][0], basis=[])]}
+        state["concepts"], state["asked"] = [bad], []
+        r4 = reel_cartoon.plan({"id": "cafe0312a004", "script": script}, cfg)
+        check("0312: مخالفة الفكرة الباقية تنبيه والرسم يظهر",
+              r4["status"] == "ready" and any("يخالف القواعد" in w for w in r4.get("warnings") or [])
+              and len(state["asked"]) == int(real.path("reel.cartoon.scene.concept_tries")), (r4, len(state["asked"])))
+        # (5) always false ← السلوك السابق (لا كاريكاتير على غير الآمن)
+        off = copy.deepcopy(cfg)
+        off["reel"]["cartoon"]["always"] = False
+        state["concepts"], state["asked"] = [good], []
+        state["verdict"] = {"verdict": "unsafe", "reason_ar": "سلاح"}
+        r5 = reel_cartoon.plan({"id": "cafe0312a005", "script": script}, off)
+        check("0312: always false ← لا كاريكاتير كما كان", r5["status"] == "none", r5)
+    finally:
+        reel_cartoon._create, reel_cartoon._generate = old[0], old[1]
+        if old[2] is None:
+            os.environ.pop("GEMINI_API_KEY", None)
+        else:
+            os.environ["GEMINI_API_KEY"] = old[2]
+
+    # (6) الصدى: موضوع استُخرج قبل الإلغاء وفي ملفه أم وصدى لا يصل السيناريو بإعداد الإنتاج
+    priv = {"questions": [{"text": "س؟", "echo": {"masters": [{"bite_id": "a:1"}], "echoes": [{"bite_id": "b:1", "of_bite": "a:1"}]}}],
+            "bites": [{"bite_id": "a:1", "speaker": "أ", "channel": "ق1"}, {"bite_id": "b:1", "speaker": "ب", "channel": "ق2"}]}
+    marks = {"questions": [1], "answers": {1: ["a:1", "b:1"]}}
+    qs, _ = meta_script.selected_material(marks, priv, real)
+    on = copy.deepcopy(real)
+    on["youtube"]["meta_topics"]["qa"]["echo"]["enabled"] = True
+    qs_on, _ = meta_script.selected_material(marks, priv, on)
+    check("0312: الصدى المحفوظ لا يصل السيناريو مطفأً، ويصله مفعّلًا", qs[0]["echo"] is None and qs_on[0]["echo"], (qs, qs_on))
+
+
 def test_reel_cartoon_scene_2811() -> None:
     """المشهد المبني قطعةً قطعة (طلب صاحب المشروع 28/11): مشهد واحد بعلاقات بين عناصره يُرسم كاملًا ثم تُعزل كل قطعة من الصورة
     نفسها، والكود يتحقق أن الطبقات تعود المشهد، وكل قطعة تنزل عند كلمتها في سؤال الهوك بترتيب العمق. مثال صاحب المشروع: «هل لنتنياهو
@@ -12753,6 +12889,8 @@ def test_reel_cartoon_scene_2811() -> None:
           real.path("reel.cartoon.scene.enabled") is True and real.path("reel.render.version") >= 98)
     cfg = copy.deepcopy(load_config())
     cfg["reel"]["cartoon"] = copy.deepcopy(real.path("reel.cartoon"))
+    # الكاريكاتير دائمًا (3/12) يغيّر ما يثبّته هذا الاختبار من سلوك سابق؛ test_reel_cartoon_always_0312 يثبّت الجديد
+    cfg["reel"]["cartoon"]["always"] = False
     cfg["reel"]["cartoon"]["thinker"]["enabled"] = False
     title = "هل لنتنياهو دور في استمرار الحصار الأمريكي على إيران؟"
     words = title.split()
