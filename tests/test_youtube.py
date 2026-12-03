@@ -44,6 +44,7 @@ from tests.helpers import (
     test_actions_block,
 )
 from src import publish as publish_mod
+from tests.test_reel_quality import final_metadata
 
 
 def test_measure_channels() -> None:
@@ -8505,6 +8506,7 @@ def test_reel_skip_bad_clip_1919() -> None:
             return {"tier": "a", "bytes": 4, "failures": []}
 
         deps = reel_render.Deps(
+            inspect_final=lambda _: final_metadata(41.0),
             fetch_transcript=lambda vid: transcripts.get(vid), download_clip=download,
             synthesize=lambda t, voice: {"ok": True, "audio": b"mp3", "chars": len(t)},
             diacritize=lambda t: (t, None), run=run,

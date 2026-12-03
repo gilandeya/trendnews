@@ -26,7 +26,7 @@ from typing import Any, Callable
 
 from PIL import Image, ImageDraw
 
-from . import imaging, notify, reel_bgtrack, reel_broll, reel_clash, reel_clips, reel_figures, reel_hook_search, reel_map, reel_script, store, tts
+from . import imaging, notify, reel_bgtrack, reel_broll, reel_clash, reel_clips, reel_figures, reel_hook_search, reel_map, reel_quality, reel_script, store, tts
 from . import gemini_speakers as gemini_speakers_mod
 from .config import MUSIC_DIR, REELS_DIR, load_config
 
@@ -278,10 +278,6 @@ def scene_fix_plan(v: float, a: float, tol: float = 0.05) -> dict:
     if -diff > tol:
         return {"pad_video": 0.0, "pad_audio": round(-diff, 3)}
     return {"pad_video": 0.0, "pad_audio": 0.0}
-
-
-class ShortRender(RuntimeError):
-    """ريل نهائي أقصر من المتوقع (Issue #1436): يُعامَل عطل تركيب لكن لا يُمسّ ملف ريل سابق."""
 
 
 def probe_streams(path) -> set[str]:
@@ -1064,6 +1060,7 @@ class Deps:
     figure_image: Callable[[str], Any] | None = None
     figure_faces: Callable[[Any], list] | None = None
     figure_judge: Callable[[Any, dict, Any], dict] | None = None
+    inspect_final: Callable[[Path], dict] | None = None
 
     def resolved(self, cfg) -> "Deps":
         # جلسة واحدة للتركيب كله كالجمع (R8)؛ تُنشأ عند أول جلب لا عند الاستيراد
@@ -1127,6 +1124,7 @@ class Deps:
             diacritize=self.diacritize or (lambda text: tts.diacritize_full(text, cfg)),
             run=self.run or (lambda cmd: _run(cmd, timeout)),
             probe=self.probe or probe_duration,
+            inspect_final=self.inspect_final or (lambda path: reel_quality.inspect_mp4(path, timeout)),
             load_points=self.load_points or points,
             faces=self.faces or _detect_faces,
             # مزيَّفات الاختبار القديمة تحقن faces أو download_clip ولا تعرف الحقلين الجديدين: تُعطى سلوكًا لا يغيّر شيئًا
@@ -8882,21 +8880,30 @@ def _render(path: Path, draft: dict, cfg, deps: Deps, reels_dir: Path, tmp: Path
     final = tmp / "final.mp4"
     stage_mark("final")
     music = _final_pass(joined, final, kinds, durs, cfg, deps, tmp, draft)
-    # مدة الملف النهائي المقيسة لا مجموع المدد: الانتقالات تقصّر الطول الكلي
-    measured = deps.probe(final)
-    total = measured or (sum(durs) - transition_seconds(cfg) * max(len(durs) - 1, 0))
-    # حارس المدة (Issue #1436): ريل أقصر من المتوقع مقطوع وليس ناقصًا بحدّ مقبول؛ لا يُحفظ ولا يُرفع ولا يُمسّ ملف سابق
-    expected = join_info.get("expected")
-    if measured and expected and expected - float(measured) > float(rcfg.get("duration_tolerance", 1.5)):
-        raise ShortRender(rcfg["texts"]["error_short"].format(actual=round(float(measured), 1), expected=round(expected, 1)))
-    # نجح الحارس: استبدال ذري لـdest ثم الـGIF منه
+    # للتمريرتين في _final_pass مسار صوت إلزامي، سواء خُلطت الموسيقى أم لا.
+    stage_mark("quality")
+    total = reel_quality.validate_mp4(
+        deps.inspect_final(final), expect_audio=True, expected=join_info.get("expected"),
+        tolerance=float(rcfg.get("duration_tolerance", 1.5)), error_short=rcfg["texts"]["error_short"],
+    )
     _place_file(final, dest)
-    g = rcfg["gif"]
-    deps.run(_base("-t", str(g["seconds"]), "-i", str(dest), "-vf",
-                   f"fps={g['fps']},scale={g['width']}:{g['height']}:flags=lanczos,split[x][y];[x]palettegen[p];"
-                   f"[y][p]paletteuse", "-loop", "0", str(gif)))
     sub = rcfg.get("repo_subdir", "reels")
-    return {"reel_file": f"{sub}/{rel_dir}/{dest.name}", "reel_gif": f"{sub}/{rel_dir}/{gif.name}",
+    preview = {}
+    try:
+        stage_mark("gif")
+        g = rcfg["gif"]
+        with tempfile.TemporaryDirectory(prefix=".reel_gif_", dir=gif.parent) as staging:
+            candidate = Path(staging) / gif.name
+            deps.run(_base("-t", str(g["seconds"]), "-i", str(dest), "-vf",
+                           f"fps={g['fps']},scale={g['width']}:{g['height']}:flags=lanczos,split[x][y];[x]palettegen[p];"
+                           f"[y][p]paletteuse", "-loop", "0", str(candidate)))
+            if not candidate.stat().st_size:
+                raise RuntimeError("ملف المعاينة فارغ")
+            candidate.replace(gif)
+        preview["reel_gif"] = f"{sub}/{rel_dir}/{gif.name}"
+    except (Exception, RenderTimeout) as exc:
+        log.warning("حُفظ MP4 للريل %s وتعذّرت معاينة GIF: %s", path.stem, exc)
+    return {"reel_file": f"{sub}/{rel_dir}/{dest.name}", **preview,
             "duration_seconds": round(total, 1), "render_version": int(rcfg.get("version", 1)),
             "render_attempts": 0, **({"reel_music": music} if music else {}),
             "render_sources": sources_out[0] if sources_out else "",
@@ -9062,8 +9069,12 @@ def _comment_text(cfg, draft: dict, result: dict, dropped: list, approx: list | 
     if result.get("render_status") == "failed":
         text = t["comment_failed"].format(reason=result.get("render_error", "?"))
     else:
-        text = t["comment"].format(seconds=result["duration_seconds"], video=base + result["reel_file"],
-                                   gif=base + result["reel_gif"])
+        comment = t["comment"]
+        gif = result.get("reel_gif")
+        if not gif:
+            comment = re.sub(r"(?:[ \t]*·[ \t]*)?\[[^\]\n]*\]\(\{gif\}\)", "", comment)
+        text = comment.format(seconds=result["duration_seconds"], video=base + result["reel_file"],
+                              gif=base + gif if gif else "")
     if dropped:
         details = "؛ ".join(f"{d['kind']} ({d['reason']})" for d in dropped)
         text += "\n" + t["comment_dropped"].format(n=len(dropped), details=details)
@@ -9191,7 +9202,7 @@ def render_draft(path: Path, draft: dict, cfg, deps: Deps | None = None, *, reel
         reason = reel_clips.scrub_text(str(exc))
         reason = " ".join(reason.split())[:300] or exc.__class__.__name__
         log.error("فشل تركيب الريل %s: %s", path.stem, reason)
-        keep_files = isinstance(exc, ShortRender)
+        keep_files = isinstance(exc, reel_quality.ReelQualityError)
         result = {"render_status": "failed", "render_error": reason}
         if timing := timing_report():
             result["render_timing"] = timing
@@ -9209,7 +9220,7 @@ def render_draft(path: Path, draft: dict, cfg, deps: Deps | None = None, *, reel
                "rendered_at": datetime.now(timezone.utc).isoformat()}
     remove = ((["render_error"] + ([] if "render_broll" in result else ["render_broll", "broll_scan"])
                + ([] if "render_spans" in result else ["render_spans"])
-               + [k for k in RENDER_KEYS if k not in result] + ["render_roster_rebuild"])
+               + [k for k in (*RENDER_KEYS, "reel_gif") if k not in result] + ["render_roster_rebuild"])
               if result["render_status"] == "rendered"
               else [] if keep_files else ["reel_file", "reel_gif", "duration_seconds"])
     if renders := _cost_renders():
