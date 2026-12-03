@@ -101,7 +101,7 @@ def concept(script: dict, cfg, client=None) -> tuple[dict | None, str]:
             return None, "الرد مقطوع"
         got = _tool_input(resp, CONCEPT_TOOL["name"]) or {}
         block = next((b for b in getattr(resp, "content", []) or [] if getattr(b, "type", "") == "tool_use"), None)
-        if got.get("feasible") or block is None:
+        if got.get("feasible") or getattr(block, "id", None) is None:
             break
         # 3/12: الكاريكاتير دائمًا ← «لا فكرة» تُردّ بطلب فكرة
         messages += [{"role": "assistant", "content": [{"type": "tool_use", "id": block.id, "name": block.name, "input": got}]},
@@ -839,7 +839,7 @@ def scene_concept(script: dict, cfg, client=None) -> tuple[dict | None, str]:
         if not problems:
             break
         block = next((b for b in getattr(resp, "content", []) or [] if getattr(b, "type", "") == "tool_use"), None)
-        if block is None:
+        if getattr(block, "id", None) is None:
             break
         messages += [{"role": "assistant", "content": [{"type": "tool_use", "id": block.id, "name": block.name, "input": got}]},
                      {"role": "user", "content": [{"type": "tool_result", "tool_use_id": block.id, "is_error": True,

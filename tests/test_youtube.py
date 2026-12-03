@@ -11745,6 +11745,9 @@ def test_reel_notes_2020() -> None:
     check("2020: مطفأ ← الإعداد كما هو", reel_render.uniform_text_cfg(script, off, []) is off)
 
     # (6) الأم تُقطع بعد الفكرة التي لها صدى وحدها
+    # الصدى أُلغي في الإنتاج (3/12)؛ يُفعَّل هنا ليثبت أن الكود خلف المفتاح ما زال سليمًا
+    cfg = copy.deepcopy(cfg)
+    cfg["reel"]["render"]["echo"]["enabled"] = True
     def heard(words, t=0.5, step=0.6):
         return [(round(t + k * step, 3), round(t + k * step + 0.5, 3), w) for k, w in enumerate(words.split())]
     mseg = [{"idea": 1, "sub_original": "alpha beta gamma delta", "text_ar": "أ ب ج"},
@@ -11925,6 +11928,8 @@ def test_reel_notes_2027() -> None:
 
     # (3ب) الصدى: ألوان بالتناوب على رقمه، وأحجام متراكمة، وفكرة لا تُسمع تسقط وحدها
     rcfg = copy.deepcopy(cfg)
+    # الصدى أُلغي في الإنتاج (3/12)؛ يُفعَّل هنا ليثبت أن الكود خلف المفتاح ما زال سليمًا
+    rcfg["reel"]["render"]["echo"]["enabled"] = True
 
     def heard(words, t0=0.5, step=0.6):
         return [(round(t0 + k * step, 3), round(t0 + k * step + 0.5, 3), w) for k, w in enumerate(words.split())]
