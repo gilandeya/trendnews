@@ -23,6 +23,7 @@ from tests.helpers import (check, article_analysis_cfg, reel_only_cfg, tick_mark
                            names_audit_draft, names_audit_hit, important_doc, important_fixture_point,
                            important_good_data, important_marked_body, important_point,
                            important_stance, important_synthetic_point, brave_result)
+from tests.test_reel_quality import final_metadata
 
 
 def test_guards_golden() -> None:
@@ -6090,6 +6091,7 @@ def test_reel_render_r3b1_guards() -> None:
             log["comments"].append((issue, text))
 
         return reel_render.Deps(
+            inspect_final=lambda _: final_metadata(41.0),
             fetch_transcript=lambda vid: transcripts.get(vid), download_clip=download, synthesize=synth,
             diacritize=lambda text: (text, None), run=run, probe=lambda p: 41.0 if (Path(p).name == "final.mp4" or "reels" in Path(p).parts) else 2.0,
             load_points=lambda date: points, comment=comment, faces=faces)
@@ -6233,9 +6235,9 @@ def test_reel_render_r3b1_guards() -> None:
     check("r3b1-ح: state/reels/ في .gitignore", "state/reels/" in (ROOT / ".gitignore").read_text(encoding="utf-8"))
     check("r3b1-ح: قالب workflow موجود", (ROOT / "tools/workflows/reel-render.yml").exists())
 
-    # ── ط) تركيب حقيقي إن وُجد ffmpeg ──
-    if not _shutil.which("ffmpeg"):
-        print("  ⚠️ r3b1-ط: ffmpeg غير موجود — تخطّي اختبار الدخان (تنبيه لا فشل)")
+    # ── ط) تركيب حقيقي إن وُجد ffmpeg وffprobe ──
+    if not _shutil.which("ffmpeg") or not _shutil.which("ffprobe"):
+        print("  ⚠️ r3b1-ط: ffmpeg أو ffprobe غير موجود — تخطّي اختبار الدخان (تنبيه لا فشل)")
         return
     work = Path(tempfile.mkdtemp())
     try:
@@ -6275,6 +6277,9 @@ def test_reel_render_r3b1_guards() -> None:
             mp4 = work / "reels" / Path(sd["reel_file"]).relative_to(cfg.path("reel.render.repo_subdir"))
             info = subprocess.run(["ffmpeg", "-i", str(mp4)], capture_output=True, text=True).stderr
             check("r3b1-ط: المقاس 1080×1920", "1080x1920" in info, info[-300:])
+            gif = mp4.with_suffix(".gif")
+            check("r3b1-ط: حُفظت معاينة GIF", bool(sd.get("reel_gif")) and gif.is_file()
+                  and gif.stat().st_size > 0)
             # الهوك (R5c1) بدل بطاقة العنوان: صوت العنوان (نغمة ثانية + صمت الجملة) + hook.tail بين حدّي الهوك
             hk = cfg.path("reel.render.hook")
             # P1a: S + voice_delay + الكلام + tail بلا حد أدنى، بحد أقصى max_seconds
@@ -6797,6 +6802,7 @@ def test_reel_render_r3b1c_guards() -> None:
             return {"tier": "a", "bytes": 4, "failures": []}
 
         return reel_render.Deps(
+            inspect_final=lambda _: final_metadata(41.0),
             fetch_transcript=fetch, download_clip=download,
             synthesize=lambda text, voice: {"ok": True, "audio": b"mp3", "chars": len(text)},
             diacritize=lambda text: (text, None), run=run, probe=lambda p: 41.0 if (Path(p).name == "final.mp4" or "reels" in Path(p).parts) else 2.0,
@@ -6970,6 +6976,7 @@ def test_reel_transitions_r3b1d_guards() -> None:
             return {"tier": "a", "bytes": 4, "failures": []}
 
         return reel_render.Deps(
+            inspect_final=lambda p: final_metadata(probe(p)),
             fetch_transcript=lambda vid: transcripts.get(vid), download_clip=download,
             synthesize=lambda text, voice: {"ok": True, "audio": b"mp3", "chars": len(text)},
             diacritize=lambda text: (text, None), run=run, probe=probe, load_points=lambda date: points,
@@ -7187,6 +7194,7 @@ def test_reel_typewriter_r3b2a_guards() -> None:
             return {"tier": "a", "bytes": 4, "failures": []}
 
         return reel_render.Deps(
+            inspect_final=lambda _: final_metadata(41.0),
             fetch_transcript=lambda vid: transcripts.get(vid), download_clip=download,
             synthesize=lambda t, voice: {"ok": True, "audio": b"mp3", "chars": len(t)},
             diacritize=lambda t: (t, None), run=run,
@@ -7335,6 +7343,7 @@ def test_reel_no_partial_r3b2a2_guards() -> None:
             return {"tier": "a", "bytes": 4, "failures": []}
 
         return reel_render.Deps(
+            inspect_final=lambda _: final_metadata(41.0),
             fetch_transcript=lambda vid: (trans or transcripts).get(vid), download_clip=download,
             synthesize=lambda t, voice: {"ok": True, "audio": b"mp3", "chars": len(t)},
             diacritize=lambda t: (t, None), run=run,
@@ -7493,6 +7502,7 @@ def test_reel_clip_streams_r3b2a3_guards() -> None:
             return {"audio"} if str(p).endswith(".m4a") else {"video", "audio"}
 
         return reel_render.Deps(
+            inspect_final=lambda _: final_metadata(41.0),
             fetch_transcript=lambda vid: transcripts.get(vid), download_clip=download,
             synthesize=lambda t, voice: {"ok": True, "audio": b"mp3", "chars": len(t)},
             diacritize=lambda t: (t, None), run=run, streams=streams,
@@ -7636,6 +7646,7 @@ def test_reel_cover_auto_r3b2a4_guards() -> None:
             return bar if "clip_0" in Path(path).name else plain
 
         return reel_render.Deps(
+            inspect_final=lambda _: final_metadata(41.0),
             fetch_transcript=lambda vid: transcripts.get(vid), download_clip=download,
             synthesize=lambda t, voice: {"ok": True, "audio": b"mp3", "chars": len(t)},
             diacritize=lambda t: (t, None), run=run,
@@ -7859,6 +7870,7 @@ def test_reel_background_r3b2b_guards() -> None:
             return {"tier": "a", "bytes": 4, "failures": []}
 
         return reel_render.Deps(
+            inspect_final=lambda _: final_metadata(41.0),
             fetch_transcript=lambda vid: transcripts.get(vid), download_clip=download,
             synthesize=lambda t, voice: {"ok": True, "audio": b"mp3", "chars": len(t)}, diacritize=lambda t: (t, None),
             run=run, probe=lambda p: 41.0 if (Path(p).name == "final.mp4" or "reels" in Path(p).parts) else 2.0, load_points=lambda date: points,
@@ -8021,6 +8033,7 @@ def test_reel_music_r3b2c_guards() -> None:
 
         empty = {"news": lambda *a: [], "web": lambda *a, **k: [], "free": lambda *a: [], "download": lambda u: None}
         return reel_render.Deps(
+            inspect_final=lambda _: final_metadata(40.0),
             fetch_transcript=lambda vid: transcripts.get(vid), download_clip=download,
             synthesize=lambda t, voice: {"ok": True, "audio": b"mp3", "chars": len(t)}, diacritize=lambda t: (t, None),
             run=run, probe=lambda p: 40.0, stream_durations=lambda p: (2.0, 2.0), load_points=lambda date: points, comment=lambda i, t: None,
@@ -9135,6 +9148,7 @@ def test_reel_speaker_r5b_guards() -> None:
             Path(out_path).write_bytes(b"clip")
             return {"tier": "a", "bytes": 4, "failures": []}
         deps = reel_render.Deps(
+            inspect_final=lambda _: final_metadata(41.0),
             fetch_transcript=lambda vid: transcripts.get(vid), download_clip=download,
             synthesize=lambda t, voice: {"ok": True, "audio": b"mp3", "chars": len(t)},
             diacritize=lambda t: (t, None), run=run, probe=lambda p: 41.0 if (Path(p).name == "final.mp4" or "reels" in Path(p).parts) else 2.0,
@@ -9359,6 +9373,7 @@ def test_reel_hook_r5c1_guards() -> None:
                 return 41.0
             return hook_audio if name.startswith("s01_") else 2.0
         deps = reel_render.Deps(
+            inspect_final=lambda p: final_metadata(probe(p)),
             fetch_transcript=lambda vid: transcripts.get(vid), download_clip=download,
             synthesize=lambda t, voice: (synths.append(t), {"ok": True, "audio": b"mp3", "chars": len(t)})[1],
             diacritize=lambda t: (t, None), run=run, probe=probe, sleep=lambda s: None,
@@ -9696,6 +9711,7 @@ def test_reel_speaker_vision_r5b2_guards() -> None:
             calls.append(len(tracks))
             return pick(f, tracks, scene, c)
         deps = reel_render.Deps(
+            inspect_final=lambda _: final_metadata(41.0),
             fetch_transcript=lambda vid: transcripts.get(vid), download_clip=download,
             synthesize=lambda t, voice: {"ok": True, "audio": b"mp3", "chars": len(t)},
             diacritize=lambda t: (t, None), run=run,
@@ -9904,6 +9920,7 @@ def test_reel_speaker_gesture_r5b3_guards() -> None:
             calls.append(tracks)
             return pick(f, tracks, scene, c)
         deps = reel_render.Deps(
+            inspect_final=lambda _: final_metadata(41.0),
             fetch_transcript=lambda vid: transcripts.get(vid), download_clip=download,
             synthesize=lambda t, voice: {"ok": True, "audio": b"mp3", "chars": len(t)},
             diacritize=lambda t: (t, None), run=run,
@@ -10165,6 +10182,7 @@ def test_reel_truncation_r5e_guards() -> None:
                     return {"tier": "a", "bytes": 4, "failures": []}
                 comments = []
                 deps = reel_render.Deps(
+                    inspect_final=lambda _: final_metadata(final),
                     fetch_transcript=lambda vid: tr.get(vid), download_clip=download,
                     synthesize=lambda t, voice: {"ok": True, "audio": b"mp3", "chars": len(t)},
                     diacritize=lambda t: (t, None), run=run,
@@ -10223,6 +10241,7 @@ def test_reel_truncation_r5e_guards() -> None:
                     Path(out_path).write_bytes(b"clip")
                     return {"tier": "a", "bytes": 4, "failures": []}
                 deps = reel_render.Deps(
+                    inspect_final=lambda _: final_metadata(final),
                     fetch_transcript=lambda vid: tr.get(vid), download_clip=download,
                     synthesize=lambda t, voice: {"ok": True, "audio": b"mp3", "chars": len(t)},
                     diacritize=lambda t: (t, None), run=run,
@@ -10483,6 +10502,7 @@ def test_reel_hook_search_r5c2_guards() -> None:
             return ["q ar", "q en", "q tr"]
 
         deps = reel_render.Deps(
+            inspect_final=lambda _: final_metadata(41.0),
             fetch_transcript=lambda vid: transcripts.get(vid), download_clip=download,
             synthesize=lambda t, voice: {"ok": True, "audio": b"mp3", "chars": len(t)},
             diacritize=lambda t: (t, None), run=run,
@@ -11039,6 +11059,7 @@ def test_reel_hook_script_r5c3_guards() -> None:
 
         comments: list = []
         deps = reel_render.Deps(
+            inspect_final=lambda _: final_metadata(41.0),
             fetch_transcript=lambda vid: transcripts.get(vid), download_clip=download,
             synthesize=lambda t, voice: {"ok": True, "audio": b"mp3", "chars": len(t)},
             diacritize=lambda t: (t, None), run=run,
@@ -11864,6 +11885,7 @@ def test_reel_broll_r5d2_guards() -> None:
             return raw
 
         deps = reel_render.Deps(
+            inspect_final=lambda _: final_metadata(41.0),
             fetch_transcript=lambda vid: transcripts.get(vid), download_clip=download,
             synthesize=lambda t, voice: {"ok": True, "audio": b"mp3", "chars": len(t)},
             diacritize=lambda t: (t, None), run=run,
@@ -12793,6 +12815,7 @@ def test_reel_review_r4a_guards() -> None:
             return {"tier": "a", "bytes": 4, "failures": []}
 
         return reel_render.Deps(
+            inspect_final=lambda _: final_metadata(41.0),
             fetch_transcript=lambda vid: transcripts.get(vid), download_clip=download,
             synthesize=lambda t, voice: {"ok": True, "audio": b"mp3", "chars": len(t)},
             diacritize=lambda t: (t, None), run=run,
@@ -15700,6 +15723,7 @@ def test_reel_script_v2_p2a_guards() -> None:
             return {"tier": "a", "bytes": 4, "failures": []}
 
         deps = reel_render.Deps(
+            inspect_final=lambda _: final_metadata(41.0),
             fetch_transcript=lambda vid: transcripts.get(vid), download_clip=download,
             synthesize=lambda text, voice: {"ok": True, "audio": b"mp3", "chars": len(text)},
             diacritize=lambda text: (text, None), run=run,
@@ -17778,6 +17802,7 @@ def test_reel_transcript_r8_guards() -> None:
         path = store.save_draft(d)
         # fetch_transcript الحقيقية داخل Deps.resolved وحدها؛ المحاولة الواحدة _fetch_once هي المحقونة
         deps = reel_render.Deps(
+            inspect_final=lambda _: final_metadata(41.0),
             download_clip=download, synthesize=lambda t, v: {"ok": True, "audio": b"mp3", "chars": len(t)},
             diacritize=lambda t: (t, None), run=run,
             probe=lambda p: 41.0 if (Path(p).name == "final.mp4" or "reels" in Path(p).parts) else 2.0,
