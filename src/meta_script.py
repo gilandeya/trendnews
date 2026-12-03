@@ -88,8 +88,9 @@ def selected_material(marks: dict, priv: dict, cfg=None, notes: list | None = No
         if not ids:
             continue
         used.update(ids)
+        # الصدى أُلغي (3/12): مطفأً لا يصل السيناريو صدى ولو حمله موضوع استُخرج قبل الإلغاء
         questions.append({"text": priv["questions"][qi - 1]["text"], "bite_ids": ids,
-                          "echo": priv["questions"][qi - 1].get("echo")})
+                          "echo": priv["questions"][qi - 1].get("echo") if cfg is None or meta_qa.meta_echo.enabled(cfg) else None})
         bites += [by_id[bid] for bid in ids]
     return questions, bites
 
