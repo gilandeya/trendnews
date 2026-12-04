@@ -617,6 +617,12 @@ def install_fakes() -> None:
     if not hasattr(_reel_map, "_judge_places_real"):
         _reel_map._judge_places_real = _reel_map.judge_places  # type: ignore
     _reel_map.judge_places = lambda names, sentence, cfg, client=None: {n: True for n in names}  # type: ignore
+    # حكم «هل الاسمان لشخص واحد؟» (ريل 5a0f331d2847) بلا شبكة: «لا أدري» دائمًا فيبقى الحذف كما ثبّتته الاختبارات القديمة
+    from src import reel_render as _rr_sp
+    if not hasattr(_rr_sp, "_judge_same_person_real"):
+        _rr_sp._judge_same_person_real = _rr_sp.judge_same_person  # type: ignore
+    _rr_sp.judge_same_person = lambda *a, **k: None  # type: ignore
+    _rr_sp._SAME_PERSON_CACHE.clear()
 
     # قضية مراجعة الريل (Issue #1469، R4a) تُفتح من render_draft: بلا حقن يفشل فتحها فيبقى التعليق على قضية المرحلة 2 كما
     # كان، ولا تبلغ شبكة GitHub الحقيقية ولو وُجد توكن في البيئة؛ اختبار يحتاج غيره يحقن review.create_issue بنفسه

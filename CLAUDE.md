@@ -1964,6 +1964,16 @@ step (`article.wide_days`).
   (العلامات محسوبة من الكاميرا) ويملأ ما خرج منه بلون ركن الأساس. `render_version` بلا تغيير. الاختبار
   `tests/test_youtube.py:test_reel_face_redo_map_box_0412`.
 
+## رسمان لاسم واحد يحكم فيهما نموذج قبل الحذف (ريل 5a0f331d2847، 4/12) — `reel_render.same_person`
+
+الحادثة: «آدم كليتش» في السيناريو و«آدم كليج» عند Gemini (Adem Kılıç بنقلين) عُدّا شخصين فحُذف المقطع، وقبله «باسطوخوف/باستوخوف» (1890) و«ظافر
+يشيل غول/ظفر يشيلغول» (1895) و«ترامب/ترمب» (2013): كل حادثة أضافت قاعدة حروف، والنقل الأجنبي لا تحصره قواعد. `same_person` = `speaker_matches`
+أولًا (مجانية، وما تقبله يُقبل)، وحين تقول «مختلفان» يُسأل نموذج (`judge_same_person`، أداة `judge_same_person`، `reel.render.chyron.same_person`)
+بالاسمين ورسميهما الأصليين: `same` وحده يقلب الحكم، و`different` و`unsure` والعطل يُبقيان الحذف (نسبة الكلام إلى غير صاحبه أسوأ من نقص إجابة)،
+والحكم يُحفظ للزوج في العملية (`_SAME_PERSON_CACHE`). مواضعه: الشريط يخالف القائل (`_apply_chyron`) وتأكيده، وتعارض الشريط والنص وحكم النص
+(`_combine_speaker`)، وتأكيد Gemini قبل `drop_gemini_mismatch` (`_apply_gemini`). مقارنات البحث في القوائم (القائمة، الوجه، التكرار) تبقى حرفية.
+`enabled: false` ← كما كان. `install_fakes` يزيّفه «لا أدري». الاختبار `tests/test_youtube.py:test_reel_same_person_model_0412`. `render_version` بلا تغيير.
+
 ## Retired paths
 
 - **«مقال» (`src/article.py`, label `مقال`, `.github/workflows/article.yml`) and «طلب» (`src/request.py`, label `طلب`

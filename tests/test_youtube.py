@@ -13195,3 +13195,61 @@ def test_reel_face_redo_map_box_0412() -> None:
           img.getpixel((10, 50)) == src.getpixel((0, 0)) and img.getpixel((75, 50)) == (200, 0, 0), (img.getpixel((10, 50)), img.getpixel((75, 50))))
     check("0412b: مستطيل داخل الصورة كما كان",
           list(reel_map.resize_box(src, (0, 0, 100, 100), (50, 50)).getdata()) == list(src.resize((50, 50), Image.BILINEAR).getdata()))
+
+
+def test_reel_same_person_model_0412() -> None:
+    """ريل 5a0f331d2847 (4/12): «آدم كليتش» (السيناريو) و«آدم كليج» (Gemini) نقلان لـAdem Kılıç فحُذف المقطع. حين تقول المقارنة
+    الحرفية «مختلفان» في موضع يحذف أو يؤكد يُسأل نموذج؛ same وحده يقلب الحكم، وdifferent وunsure والعطل يُبقيان الحذف، والحكم يُحفظ للزوج."""
+    from types import SimpleNamespace
+    from src import reel_render
+    from src.config import load_config
+    cfg = load_config()
+    check("0412c: الإعداد يفعّل حكم النموذج", bool(cfg.path("reel.render.chyron.same_person.enabled")))
+    a, b = "آدم كليج", "آدم كليتش"
+    check("0412c: المقارنة الحرفية تعدّهما شخصين (أصل الحادثة)", reel_render.speaker_matches(a, "Adem Kılıç", b, cfg) is False)
+    calls = []
+    fake = reel_render.judge_same_person
+
+    def judge(x, xo, y, yo, c, client=None):
+        calls.append((x, xo, y, yo))
+        return {"آدم كليج": True, "علي صدرزاده": False}.get(x)
+    reel_render.judge_same_person = judge
+    reel_render._SAME_PERSON_CACHE.clear()
+    try:
+        scene = {"speaker_name_latin": "Adem Kılıç"}
+        r1 = reel_render.same_person(a, "Adem Kılıç", b, cfg, scene)
+        r2 = reel_render.same_person(a, "Adem Kılıç", b, cfg, scene)
+        check("0412c: same يقلب الحكم والزوج يُسأل مرة واحدة", r1 is True and r2 is True and len(calls) == 1
+              and calls[0] == (a, "Adem Kılıç", b, "Adem Kılıç"), (r1, r2, calls))
+        r3 = reel_render.same_person("علي صدرزاده", "", "علي البخيتي", cfg)
+        check("0412c: different يُبقي الحذف", r3 is False, r3)
+        n = len(calls)
+        r4 = reel_render.same_person("محمد آغايورلو", "", "محمد آغايورلو", cfg)
+        check("0412c: المطابقة الحرفية لا تسأل النموذج", r4 is True and len(calls) == n)
+        reel_render.judge_same_person = lambda *a_, **k: (_ for _ in ()).throw(RuntimeError("boom"))
+        reel_render._SAME_PERSON_CACHE.clear()
+        check("0412c: العطل يُبقي الحذف", reel_render.same_person(a, "Adem Kılıç", b, cfg, scene) is False)
+        off = load_config()
+        off["reel"]["render"]["chyron"]["same_person"]["enabled"] = False
+        reel_render.judge_same_person = judge
+        reel_render._SAME_PERSON_CACHE.clear()
+        n = len(calls)
+        check("0412c: مطفأً المقارنة الحرفية وحدها", reel_render.same_person(a, "Adem Kılıç", b, off, scene) is False and len(calls) == n)
+    finally:
+        reel_render.judge_same_person = fake
+        reel_render._SAME_PERSON_CACHE.clear()
+
+    # الحكم الحقيقي يقرأ أداة النموذج
+    old_create = reel_render._same_person_create
+    try:
+        for verdict, want in (("same", True), ("different", False), ("unsure", None)):
+            reel_render._same_person_create = lambda client, **k: SimpleNamespace(content=[SimpleNamespace(
+                type="tool_use", input={"verdict": verdict})])
+            got = reel_render._judge_same_person_real(a, "Adem Kılıç", b, "", cfg)
+            check(f"0412c: قراءة الحكم {verdict}", got is want, got)
+    finally:
+        reel_render._same_person_create = old_create
+    import inspect
+    src_txt = inspect.getsource(reel_render)
+    check("0412c: مواضع الحذف تمرّ بحكم النموذج",
+          src_txt.count("same_person(") >= 6 and 'same_person(name, verdict.get("name_original", ""), speaker, cfg, scene)' in src_txt)
