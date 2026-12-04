@@ -3901,6 +3901,10 @@ def _speaker_crop(clip: dict, cfg, deps: Deps, scene: dict | None = None) -> tup
         tracks = res.get("track_list") or []
         if res["tracks"] >= 2:
             meta["tracks"] = res["tracks"]
+        redo = clip.get("crop_redo")
+        if redo == "face":
+            # إعادة بعد غياب الوجه (ريل dba53e5c1da3): منطق المتكلم أخطأ فأكبر وجه
+            return None, meta
         attempted = False
         if (len(tracks) >= 2 and cfg.path("reel.render.speaker.vision.enabled", False)
                 and getattr(deps, "pick_speaker", None) is not None):
@@ -3911,7 +3915,7 @@ def _speaker_crop(clip: dict, cfg, deps: Deps, scene: dict | None = None) -> tup
                     vis = resolve_speaker_pick(voted, len(tracks))
                     meta["vision"] = vis
                     if vis["pick"]:
-                        over = motion_override(tracks, vis["pick"], cfg)
+                        over = 0 if redo == "vision" else motion_override(tracks, vis["pick"], cfg)
                         if over:
                             # حركة جسدية صريحة (فم وإيماء) تغلب الرؤية (Issue #1434)
                             vis["overridden_by"] = over
@@ -5941,8 +5945,84 @@ def border_frames(cfg, fw: int, fh: int, tmp: Path, color: str | None = None) ->
     return info
 
 
+def lost_share(crop: dict | None, seconds: float) -> float:
+    """(دالة خالصة) نسبة ما غاب فيه وجه المتكلم عن نافذة الكلام من مدة المقطع، من فحص ما بعد التركيب (frame_check.lost)."""
+    lost = ((crop or {}).get("frame_check") or {}).get("lost") or []
+    return sum(max(float(b) - float(a), 0.0) for a, b in lost) / seconds if seconds > 0 else 0.0
+
+
+def redo_choice(source: str | None) -> str | None:
+    """(دالة خالصة) الاختيار البديل لنافذة غاب عنها الوجه: «vision» لما غلبته الحركة الجسدية (نعود إلى من اختارته الرؤية)، «face»
+    لما اختاره منطق المتكلم الآخر (أكبر وجه)، ولا بديل لأكبر وجه أو المنتصف أصلًا."""
+    if source == "speaker_motion_override":
+        return "vision"
+    if source in SPEAKER_SOURCES:
+        return "face"
+    return None
+
+
 def _panel_scene(members: list[tuple[int, dict]], clips: dict, out: Path, cfg, deps: Deps, tmp: Path, speakers: dict, notes: list,
                  nar_bg: Path | None = None, nar_plan: dict | None = None, bg_start: float = 0.0) -> float:
+    """اللوحة (_panel_scene_once) ثم إعادة واحدة لما غاب فيه وجه المتكلم عن نافذته (ريل dba53e5c1da3، 4/12): الحركة الجسدية غلبت
+    الرؤية فاختارت مسار شخص آخر فغاب وجه متحدث فرانس 24 نحو 27 ثانية من 30 والريل نُشر، لأن الفحص كان تنبيهًا وحده. مقطع غاب وجهه
+    redo_share فأكثر من مدته يُعاد قصّه بالبديل (redo_choice) ويُعاد تركيب اللوحة مرة، ويُعتمد التركيب الأقل غيابًا للوجه بمجموع
+    المقاطع المعادة. نسخة الإعادة في ملف جانبي، والمعتمد يحلّ محل out مع سجلّه وسطوره."""
+    fc = cfg.path("reel.render.crop.frame_check") or {}
+    first_notes: list = []
+    total = _panel_scene_once(members, clips, out, cfg, deps, tmp, speakers, first_notes, nar_bg, nar_plan, bg_start)
+    share = float(fc.get("redo_share", 0) or 0)
+    redo = {}
+    if share > 0:
+        for i, _ in members:
+            crop = clips[i].get("crop") if isinstance(clips[i].get("crop"), dict) else {}
+            how = redo_choice(crop.get("source"))
+            if how and lost_share(crop, float(clips[i]["seconds"])) >= share:
+                redo[i] = how
+    if not redo:
+        notes.extend(first_notes)
+        return total
+    before = {i: (clips[i].get("crop"), lost_share(clips[i].get("crop"), float(clips[i]["seconds"]))) for i in redo}
+    alt = out.with_name(out.stem + "_redo" + out.suffix)
+    second_notes: list = []
+    try:
+        for i, how in redo.items():
+            clips[i]["crop_redo"] = how
+        total2 = _panel_scene_once(members, clips, alt, cfg, deps, tmp, speakers, second_notes, nar_bg, nar_plan, bg_start)
+    except Exception as exc:  # noqa: BLE001 -- الإعادة تحسين: العطل ← التركيب الأول كما هو
+        log.warning("تعذّرت إعادة قصّ نافذة غاب عنها الوجه: %s", str(exc)[:120])
+        for i in redo:
+            clips[i]["crop"] = before[i][0]
+        notes.extend(first_notes)
+        return total
+    finally:
+        for i in redo:
+            clips[i].pop("crop_redo", None)
+    after = {i: lost_share(clips[i].get("crop"), float(clips[i]["seconds"])) for i in redo}
+    t = cfg.path("reel.render.texts")
+    if sum(after.values()) < sum(b for _, b in before.values()):
+        Path(alt).replace(out)
+        notes.extend(second_notes)
+        for i in redo:
+            notes.append(t["comment_face_redo"].format(channel=dict(members)[i].get("channel_display", ""),
+                                                       before=round(before[i][1] * 100), after=round(after[i] * 100)))
+            if isinstance(clips[i].get("crop"), dict):
+                clips[i]["crop"]["redo"] = {"how": redo[i], "lost_before": round(before[i][1], 2), "lost_after": round(after[i], 2)}
+        return total2
+    for i in redo:
+        clips[i]["crop"] = before[i][0]
+    try:
+        Path(alt).unlink()
+    except OSError:
+        pass
+    notes.extend(first_notes)
+    for i in redo:
+        notes.append(t["comment_face_redo_failed"].format(channel=dict(members)[i].get("channel_display", ""),
+                                                          before=round(before[i][1] * 100)))
+    return total
+
+
+def _panel_scene_once(members: list[tuple[int, dict]], clips: dict, out: Path, cfg, deps: Deps, tmp: Path, speakers: dict,
+                      notes: list, nar_bg: Path | None = None, nar_plan: dict | None = None, bg_start: float = 0.0) -> float:
     """لوحة إجابات السؤال (Issue #1615، P2c-1): مقاطع السؤال الواحد في سيناريو v2 مشهد واحد بأمر ffmpeg واحد. البلاطات (n ≥ 2) تتحرك
     كلها صامتة طوال اللوحة (-stream_loop) تحت تظليل كحلي panel.grid_dim، والإجابة النشطة وحدها في الإطار البارز الثابت بصوتها: مدخل
     ثانٍ لمقطعها بلا تكرار يبدأ عند a_k ويُركَّب بـbetween(t,a_k,b_k). n = 1 بلا بلاطات: خلفية الراوي المتحركة من حيث انتهت بطاقة

@@ -615,6 +615,25 @@ def _arrow_points(a: tuple, b: tuple, bend: float, n: int = 48) -> list[tuple[fl
             for t in (k / n for k in range(n + 1))]
 
 
+def resize_box(src: Image.Image, box: tuple, size: tuple) -> Image.Image:
+    """قصّ box من src وتحجيمه إلى size، ولو خرج box عن حدود الصورة (ريلا e7d352967a28 و5a0f331d2847، 4/12: «box can't exceed
+    original image size» و«box offset can't be negative» فسقطت الخريطة). مواضع العلامات تُحسب من الكاميرا نفسها، فحصر box داخل الصورة
+    يزيحها عن أماكنها؛ لذلك يبقى box كما هو ويُملأ ما خرج منه بلون ركن الأساس (البحر) ويُرسم الجزء الداخل في موضعه."""
+    sw, sh = src.size
+    x0, y0, x1, y1 = (float(v) for v in box)
+    if x0 >= 0 and y0 >= 0 and x1 <= sw and y1 <= sh:
+        return src.resize(size, Image.BILINEAR, box=box)
+    W, H = size
+    sx, sy = W / max(x1 - x0, 1e-6), H / max(y1 - y0, 1e-6)
+    canvas = Image.new(src.mode, size, src.getpixel((0, 0)))
+    ix0, iy0, ix1, iy1 = max(x0, 0.0), max(y0, 0.0), min(x1, float(sw)), min(y1, float(sh))
+    if ix1 > ix0 and iy1 > iy0:
+        dx, dy = round((ix0 - x0) * sx), round((iy0 - y0) * sy)
+        dw, dh = max(1, round((ix1 - x0) * sx) - dx), max(1, round((iy1 - y0) * sy) - dy)
+        canvas.paste(src.resize((dw, dh), Image.BILINEAR, box=(ix0, iy0, ix1, iy1)), (dx, dy))
+    return canvas
+
+
 def frame(resolved: dict, cam: dict, layers: tuple, shade: Image.Image, t: float, tl: dict, cfg) -> Image.Image:
     """إطار الخريطة عند الثانية t من الجملة."""
     r, m = cfg.path("reel.render"), cfg.path("reel.maps")
@@ -633,7 +652,7 @@ def frame(resolved: dict, cam: dict, layers: tuple, shade: Image.Image, t: float
                cam["fx"] * z0 + (W - cam["fx"]) * z, cam["fy"] * z0 + (H - cam["fy"]) * z)
     k = ease((t - float(m["highlight_start"])) / float(m["highlight_seconds"])) if resolved.get("countries") else 0.0
     src = Image.blend(base, lit, k) if 0 < k < 1 else (lit if k >= 1 else base)
-    img = src.resize((W, H), Image.BILINEAR, box=box).convert("RGBA")
+    img = resize_box(src, box, (W, H)).convert("RGBA")
     img = Image.alpha_composite(img, shade)
     d = ImageDraw.Draw(img)
     gold, white, navy = _hex(cfg, "highlight"), _hex(cfg, "text"), imaging.hex_rgb(cfg.path("brand.primary_color"))

@@ -1953,6 +1953,17 @@ step (`article.wide_days`).
 `youtube_extract.main` يستدعي أولًا `ensure_dirs()`: ينشئ مجلدي `transcripts_dir()` و`bites_dir()` بملف `.gitkeep` فارغ، و`prune` يحذف `*.json`
 وحده فلا يمسّه. لا تعديل workflow. الاختبار `tests/test_youtube.py:test_collect_keep_dirs_0412`.
 
+## وجه غاب عن نافذته يُعاد قصّه، وقصّ الخريطة لا يخرج عن الصورة (مراجعة ريلات 28/11–2/12) — `reel_render._panel_scene`، `reel_map.resize_box`
+
+- **الوجه:** في ريل dba53e5c1da3 غاب وجه متحدث فرانس 24 عن نافذته نحو 90% من مقطعه (الحركة الجسدية غلبت اختيار الرؤية فاختارت شخصًا
+  آخر)، والفحص بعد التركيب (`frame_check`) كان تنبيهًا فنُشر. `_panel_scene` صار غلافًا لـ`_panel_scene_once`: مقطع غاب وجهه
+  `crop.frame_check.redo_share` (0.25) فأكثر من مدته (`lost_share`) يُعاد قصّه بالبديل (`redo_choice`: «vision» لما غلبته الحركة فيُتخطى
+  `motion_override`، و«face» لغيره من مصادر المتكلم فأكبر وجه؛ عبر `clip["crop_redo"]` في `_speaker_crop`) وتُركَّب اللوحة مرة ثانية في ملف
+  جانبي، ويُعتمد الأقل غيابًا بسجلّه وسطوره (`comment_face_redo` أو `comment_face_redo_failed`، و`render_crops[i].redo`). 0 ← لا إعادة.
+- **الخريطة:** «box can't exceed original image size» و«box offset can't be negative» أسقطتا خريطتين. `resize_box` يُبقي المستطيل كما هو
+  (العلامات محسوبة من الكاميرا) ويملأ ما خرج منه بلون ركن الأساس. `render_version` بلا تغيير. الاختبار
+  `tests/test_youtube.py:test_reel_face_redo_map_box_0412`.
+
 ## Retired paths
 
 - **«مقال» (`src/article.py`, label `مقال`, `.github/workflows/article.yml`) and «طلب» (`src/request.py`, label `طلب`

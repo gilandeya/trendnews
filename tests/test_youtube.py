@@ -13113,3 +13113,85 @@ def test_reel_cartoon_scene_2811() -> None:
           lays[1][3] > lays[0][3] and lays[2][4] > lays[0][4], [x[1:] for x in lays])
     check("2811s: النزول من خارج الشاشة بجهته", lays[0][1] == int(cfg.path("reel.render.width")) and lays[2][1] < 0
           and lays[1][2] == int(cfg.path("reel.render.height")), [x[1:3] for x in lays])
+
+
+def test_reel_face_redo_map_box_0412() -> None:
+    """مراجعة ريلات 28/11–2/12: (1) ريل dba53e5c1da3 غاب فيه وجه متحدث فرانس 24 عن نافذته نحو 90% من مقطعه لأن الحركة الجسدية غلبت
+    اختيار الرؤية، والفحص بعد التركيب تنبيه وحده فنُشر. مقطع غاب وجهه redo_share فأكثر يُعاد قصّه بالبديل وتُركَّب لوحته ثانية ويُعتمد
+    الأقل غيابًا. (2) ريلا e7d352967a28 و5a0f331d2847: مستطيل قصّ الخريطة خرج عن الصورة فسقطت الخريطة."""
+    from src import reel_map, reel_render
+    from src.config import load_config
+    cfg = load_config()
+    # (1) الدوال الخالصة
+    check("0412b: نسبة الغياب من فحص ما بعد التركيب",
+          abs(reel_render.lost_share({"frame_check": {"lost": [[0.5, 12.0], [13.0, 29.5]]}}, 30.0) - 28.0 / 30) < 1e-6)
+    check("0412b: البديل بحسب مصدر النافذة",
+          (reel_render.redo_choice("speaker_motion_override"), reel_render.redo_choice("speaker_vision"),
+           reel_render.redo_choice("face"), reel_render.redo_choice("center")) == ("vision", "face", None, None))
+    check("0412b: الإعداد يفعّل الإعادة", float(cfg.path("reel.render.crop.frame_check.redo_share")) == 0.25)
+
+    # _speaker_crop: البديل «vision» يتخطى غلبة الحركة، و«face» يعيد None (أكبر وجه)
+    class D:
+        def face_tracks(self, f, c):
+            return 1280, 720, [], []
+
+        def pick_speaker(self, f, tracks, scene, c):
+            return [{"speaker": 1}, {"speaker": 1}, {"speaker": 1}]
+    tr = [{"score": 1.0, "gesture": 1.0, "center": 300, "path": []}, {"score": 3.0, "gesture": 3.0, "center": 900, "path": []}]
+    old = reel_render.speaker_track
+    oldv = cfg.path("reel.render.speaker.vision.enabled")
+    cfg["reel"]["render"]["speaker"]["vision"]["enabled"] = True
+    reel_render.speaker_track = lambda frames, boxes, c: {"track_list": tr, "tracks": 2, "source": "speaker"}
+    try:
+        normal, _ = reel_render._speaker_crop({"file": "x"}, cfg, D())
+        vis, _ = reel_render._speaker_crop({"file": "x", "crop_redo": "vision"}, cfg, D())
+        face, _ = reel_render._speaker_crop({"file": "x", "crop_redo": "face"}, cfg, D())
+    finally:
+        reel_render.speaker_track = old
+        cfg["reel"]["render"]["speaker"]["vision"]["enabled"] = oldv
+    check("0412b: الإعادة تعود إلى من اختارته الرؤية، وبديل face بلا نافذة متكلم",
+          normal and normal["source"] == "speaker_motion_override" and vis and vis["source"] == "speaker_vision"
+          and face is None, (normal and normal["source"], vis and vis["source"], face))
+
+    # _panel_scene: إعادة واحدة وتُعتمد الأقل غيابًا
+    calls = []
+
+    def once_factory(lost_after):
+        def once(members, clips, out, c, deps, tmp, speakers, notes, *a):
+            redo = clips[1].get("crop_redo")
+            calls.append(redo)
+            clips[1]["crop"] = {"source": "speaker_vision" if redo else "speaker_motion_override",
+                                "frame_check": {"lost": [[0.0, lost_after]] if redo else [[0.0, 27.0]]}}
+            Path(out).write_text("redo" if redo else "first", encoding="utf-8")
+            notes.append("redo" if redo else "first")
+            return 30.0
+        return once
+    oldo = reel_render._panel_scene_once
+    with tempfile.TemporaryDirectory() as tmp:
+        out = Path(tmp) / "scene_1.mp4"
+        try:
+            for lost_after, want in ((2.0, "redo"), (29.0, "first")):
+                calls.clear()
+                reel_render._panel_scene_once = once_factory(lost_after)
+                clips, notes = {1: {"seconds": 30.0}}, []
+                reel_render._panel_scene([(1, {"channel_display": "فرانس 24"})], clips, out, cfg, None, Path(tmp), {}, notes)
+                check(f"0412b: الإعادة بغياب {lost_after} ← يُعتمد {want}",
+                      calls == [None, "vision"] and out.read_text(encoding="utf-8") == want and want in notes
+                      and "crop_redo" not in clips[1]
+                      and (clips[1]["crop"]["source"] == ("speaker_vision" if want == "redo" else "speaker_motion_override"))
+                      and any(("🔁" if want == "redo" else "لم تُحسّنه") in n for n in notes)
+                      and not (Path(tmp) / "scene_1_redo.mp4").exists(), (calls, notes, clips[1]))
+        finally:
+            reel_render._panel_scene_once = oldo
+
+    # (2) الخريطة: مستطيل خارج الصورة لا يُسقطها والجزء الداخل في موضعه
+    src = Image.new("RGB", (100, 100), (10, 20, 30))
+    src.paste((200, 0, 0), (0, 0, 50, 100))
+    for box in ((-50, 0, 50, 100), (50, 0, 150, 100)):
+        img = reel_map.resize_box(src, box, (100, 100))
+        check(f"0412b: قصّ الخريطة بمستطيل خارج الصورة {box}", img.size == (100, 100))
+    img = reel_map.resize_box(src, (-50, 0, 50, 100), (100, 100))
+    check("0412b: ما خرج يُملأ بلون الركن والداخل في موضعه",
+          img.getpixel((10, 50)) == src.getpixel((0, 0)) and img.getpixel((75, 50)) == (200, 0, 0), (img.getpixel((10, 50)), img.getpixel((75, 50))))
+    check("0412b: مستطيل داخل الصورة كما كان",
+          list(reel_map.resize_box(src, (0, 0, 100, 100), (50, 50)).getdata()) == list(src.resize((50, 50), Image.BILINEAR).getdata()))
