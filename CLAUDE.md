@@ -1946,6 +1946,13 @@ step (`article.wide_days`).
   صدى محفوظًا في موضوع استُخرج قبل الإلغاء. الكود باقٍ خلف المفتاحين.
 - الاختبار `tests/test_youtube.py:test_reel_cartoon_always_0312`؛ اختبارات 2054 و2059 و2811 تضبط `always: false`. `render_version` بلا تغيير.
 
+## مجلدا النصوص والمقاطع لا يختفيان (تشغيلة الجمع 115، 4/12) — `youtube_transcripts.ensure_dirs`
+
+الحادثة: فشلت خطوة «رفع نقاط اليوم إلى مستودع البيانات الخاص» بـ`pathspec 'state/youtube_transcripts' did not match any files`: جلب النصوص
+مطفأ منذ 5/11، و`prune` حذف آخر النصوص بعد 30 يومًا فخلا المجلد من المستودع الخاص، و`git add` باسمه يُسقط الرفع كله (النقاط معه).
+`youtube_extract.main` يستدعي أولًا `ensure_dirs()`: ينشئ مجلدي `transcripts_dir()` و`bites_dir()` بملف `.gitkeep` فارغ، و`prune` يحذف `*.json`
+وحده فلا يمسّه. لا تعديل workflow. الاختبار `tests/test_youtube.py:test_collect_keep_dirs_0412`.
+
 ## Retired paths
 
 - **«مقال» (`src/article.py`, label `مقال`, `.github/workflows/article.yml`) and «طلب» (`src/request.py`, label `طلب`

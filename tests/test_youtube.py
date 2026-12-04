@@ -12750,6 +12750,50 @@ def test_reel_cartoon_safe_2059() -> None:
             os.environ["GEMINI_API_KEY"] = old[2]
 
 
+def test_collect_keep_dirs_0412() -> None:
+    """تشغيلة الجمع 115 (4/12): prune حذف آخر النصوص فخلا state/youtube_transcripts وفشل git add في رفع النقاط كله. مجلدا النصوص
+    والمقاطع يبقيان موجودين بملف .gitkeep لا يحذفه prune."""
+    import inspect
+    import os
+    import subprocess
+    import tempfile
+    from datetime import datetime, timedelta, timezone
+    from pathlib import Path
+
+    from src import youtube_extract, youtube_transcripts
+    with tempfile.TemporaryDirectory() as tmp:
+        repo = Path(tmp)
+        tdir, bdir = repo / "state" / "youtube_transcripts", repo / "state" / "youtube_bites"
+        old = {k: os.environ.get(k) for k in ("TRENDNEWS_YOUTUBE_TRANSCRIPTS_DIR", "TRENDNEWS_YOUTUBE_BITES_DIR")}
+        os.environ["TRENDNEWS_YOUTUBE_TRANSCRIPTS_DIR"] = str(tdir)
+        os.environ["TRENDNEWS_YOUTUBE_BITES_DIR"] = str(bdir)
+        try:
+            youtube_transcripts.ensure_dirs()
+            tdir.joinpath("abcdefghijk.json").write_text('{"fetched_at": "2026-10-01T00:00:00+00:00"}', encoding="utf-8")
+            removed = youtube_transcripts.prune(datetime(2026, 12, 4, tzinfo=timezone.utc), 30)
+            youtube_transcripts.ensure_dirs()
+            check("0412: prune يحذف النص القديم ويبقى .gitkeep في المجلدين",
+                  removed == 1 and (tdir / ".gitkeep").exists() and (bdir / ".gitkeep").exists()
+                  and not list(tdir.glob("*.json")), (removed, list(tdir.iterdir())))
+            ok = True
+            try:
+                subprocess.run(["git", "init", "-q"], cwd=repo, check=True)
+                r = subprocess.run(["git", "add", "state/youtube_transcripts", "state/youtube_bites"], cwd=repo,
+                                   capture_output=True, text=True)
+                ok = r.returncode == 0
+            except (OSError, subprocess.CalledProcessError):
+                ok = True  # بلا git في البيئة لا يُختبر هذا الشق
+            check("0412: git add لمجلدين بلا بيانات لا يفشل", ok)
+        finally:
+            for k, v in old.items():
+                if v is None:
+                    os.environ.pop(k, None)
+                else:
+                    os.environ[k] = v
+    src = inspect.getsource(youtube_extract.main)
+    check("0412: الجمع يهيّئ المجلدين قبل أي عمل", src.index("ensure_dirs()") < src.index("run()"))
+
+
 def test_reel_cartoon_always_0312() -> None:
     """طلب صاحب المشروع 3/12: الكاريكاتير لا يظهر في الريلات الأخيرة (القراءة العمياء أسقطت كل رسم منذ 30/11). الآن يظهر دائمًا: المخالفة
     تُعاد ببرومبت معدَّل ثم يُستعمل الناتج الأخير بتنبيه في القضية، والمراجع يقرر بمربعه. والصدى أُلغي تمامًا."""

@@ -38,6 +38,26 @@ def bites_dir() -> Path:
     return Path(youtube_extract.POINTS_DIR).parent / "youtube_bites"
 
 
+KEEP_FILE = ".gitkeep"
+
+
+def ensure_dirs() -> list[Path]:
+    """تشغيلة الجمع 115 (4/12) فشلت في رفع النقاط: «pathspec 'state/youtube_transcripts' did not match any files». جلب النصوص
+    مطفأ منذ 5/11 فلا نص جديد، وprune حذف آخر النصوص بعد 30 يومًا، فخلا المجلد من المستودع الخاص وصار git add يرفض اسمه
+    ويُسقط رفع النقاط كله. ملف فارغ ثابت في كل مجلد يبقى المجلد موجودًا مهما حُذف من بياناته، وprune لا يمسّه (يحذف *.json وحده)."""
+    made = []
+    for root in (transcripts_dir(), bites_dir()):
+        try:
+            root.mkdir(parents=True, exist_ok=True)
+            keep = root / KEEP_FILE
+            if not keep.exists():
+                keep.write_text("", encoding="utf-8")
+            made.append(root)
+        except OSError as exc:
+            log.warning("تعذّر تهيئة مجلد %s: %s", root, exc)
+    return made
+
+
 def _path(video_id: str) -> Path | None:
     # معرّف الفيديو يصير اسم ملف: ما ليس بشكل معرّف يوتيوب لا يُكتب (لا مسار يخرج من المجلد)
     if not _VIDEO_ID_RE.match(str(video_id or "")):

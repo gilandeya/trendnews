@@ -1481,6 +1481,9 @@ def save_output(result: dict) -> Path:
 
 def main() -> int:
     logging.basicConfig(level=logging.INFO, format="%(message)s", stream=sys.stderr)
+    # مجلدا النصوص والمقاطع يُرفعان باسمهما بعد الجمع، فيوجدان قبل كل شيء ولو لم يُكتب فيهما شيء
+    from . import youtube_transcripts
+    youtube_transcripts.ensure_dirs()
     result = run()
     path = save_output(result)
     # قياس الوصف: مستقل عن البروكسي فيعمل حتى حين ينفد رصيده، ولا يرفع أبدًا
