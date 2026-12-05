@@ -484,7 +484,797 @@
     }
    ],
    "qa_requested_at": "2026-12-05T08:32:55.140625+00:00",
-   "selected_from": 2097
+   "selected_from": 2097,
+   "topic_issue": 2099,
+   "qa": {
+    "attempts": 1,
+    "at": "2026-12-05T08:34:01.791807+00:00",
+    "videos": [
+     {
+      "video_id": "s8jwYhmjGI4",
+      "channel": "CNN",
+      "bloc": "english",
+      "minutes": 95.5,
+      "bites": 11,
+      "rejected": 0
+     },
+     {
+      "video_id": "gl3E6pJw-VY",
+      "channel": "العربية",
+      "bloc": "arabic",
+      "minutes": 16.2,
+      "bites": 14,
+      "rejected": 1,
+      "rejected_why": {
+       "المدة N ث خارج [N، N]": 1
+      }
+     },
+     {
+      "video_id": "0hU_e7moSuM",
+      "channel": "TVBS新聞",
+      "bloc": "chinese",
+      "minutes": 45.9,
+      "bites": 7,
+      "rejected": 1,
+      "rejected_why": {
+       "المدة N ث خارج [N، N]": 1
+      }
+     },
+     {
+      "video_id": "ntTF4hdh5gg",
+      "channel": "BFMTV",
+      "bloc": "french",
+      "minutes": 19.8,
+      "bites": 6,
+      "rejected": 0
+     },
+     {
+      "video_id": "nSJq9n2ss2s",
+      "channel": "BBC News",
+      "bloc": "english",
+      "minutes": 6.2,
+      "bites": 8,
+      "rejected": 0
+     },
+     {
+      "video_id": "luMg0kvjqT8",
+      "channel": "الجزيرة",
+      "bloc": "arabic",
+      "minutes": 10.2,
+      "bites": 19,
+      "rejected": 0
+     },
+     {
+      "video_id": "O9ZMtFJ9AmY",
+      "channel": "凤凰卫视",
+      "bloc": "chinese",
+      "minutes": 3.2,
+      "bites": 2,
+      "rejected": 0
+     }
+    ],
+    "video_scores": {
+     "nSJq9n2ss2s": 2,
+     "ntTF4hdh5gg": 1,
+     "s8jwYhmjGI4": 3,
+     "iVjWs7VfhVY": 2,
+     "01FZITwc-wE": 3,
+     "hZXn5vrFgm8": 3,
+     "H2UUAohIWGg": 3,
+     "O43uSE3pL5Y": 3,
+     "lFMJhniUW_g": 2,
+     "UiKBpNjyBj4": 2,
+     "UCtZqsNZ4vk": 2,
+     "Plqi21Ma98Y": 1,
+     "0CLR-ktYnWc": 1,
+     "bbNMY18VcJ0": 2,
+     "w3o03aBjdX0": 0,
+     "YyaNUZDoYng": 1,
+     "tldZUSoqcJc": 1,
+     "0hU_e7moSuM": 2,
+     "luMg0kvjqT8": 2,
+     "RV3814HQ_cs": 2,
+     "yJvQ3yqhFo8": 2,
+     "gl3E6pJw-VY": 3,
+     "O9ZMtFJ9AmY": 2
+    },
+    "gemini_cost": 0.8165,
+    "gemini_rejected": 2,
+    "channels": 7,
+    "answer_channels": 5,
+    "originals": [
+     {
+      "bite_id": "s8jwYhmjGI4:g7",
+      "source_channel": "",
+      "found": false,
+      "queries": [
+       "Tim Scott Nvidia chips China smuggling hearing Senate",
+       "Tim Scott"
+      ],
+      "candidate": "x9V7SpaDfGg",
+      "candidates": [
+       "dwIdVrHZ-_U",
+       "q2h-YeJzG3E",
+       "x9V7SpaDfGg"
+      ],
+      "reason": "لم يُعثر على الكلام"
+     },
+     {
+      "bite_id": "s8jwYhmjGI4:g386",
+      "source_channel": "",
+      "found": false,
+      "queries": [
+       "Elizabeth Warren Jensen Huang hearing national security answers",
+       "Elizabeth Warren Senate hearing Nvidia export controls statement",
+       "Elizabeth Warren"
+      ],
+      "candidate": "lo4z_BUz0sk",
+      "candidates": [
+       "2ljrpyaVldE",
+       "tJKvAWD0g6I",
+       "lo4z_BUz0sk"
+      ],
+      "reason": "لم يُعثر على الكلام"
+     },
+     {
+      "bite_id": "s8jwYhmjGI4:g2535",
+      "source_channel": "",
+      "found": false,
+      "queries": [
+       "Jack Reed Jensen Huang Senate hearing dishonest shareholders",
+       "Jack Reed"
+      ],
+      "candidate": "xvhconb5wtg",
+      "candidates": [
+       "FSUjfbO5XGg",
+       "GYhMhHAU21k",
+       "xvhconb5wtg"
+      ],
+      "reason": "لم يُعثر على الكلام"
+     },
+     {
+      "bite_id": "s8jwYhmjGI4:g4204",
+      "source_channel": "",
+      "found": false,
+      "queries": [
+       "Chris Van Hollen"
+      ],
+      "candidate": "_bzEEl0YhkE",
+      "candidates": [
+       "JMtg_MZdB6U",
+       "SH6D4MTxFtE",
+       "_bzEEl0YhkE"
+      ],
+      "reason": "زمن غير صالح"
+     }
+    ],
+    "originals_found": 0,
+    "read_dropped": 14,
+    "read_dropped_speakers": [
+     "إليزابيث وارن",
+     "تيم سكوت",
+     "جاك ريد",
+     "جنسن هوانغ",
+     "جون كينيدي",
+     "دونالد ترامب",
+     "رفائيل وارنوك",
+     "كريس فان هولن"
+    ],
+    "source": "gemini",
+    "failures": [],
+    "not_analysts": {
+     "kind": 2
+    },
+    "plan": {
+     "attempts": [
+      {
+       "model": "claude-sonnet-5",
+       "stop_reason": "tool_use",
+       "bites": 31,
+       "rows": 5,
+       "raw_type": "list",
+       "answers": 24,
+       "bad_n": 0,
+       "error": ""
+      }
+     ]
+    },
+    "verify": {
+     "checked": 22,
+     "ok": 9,
+     "no_match": 1,
+     "failed": 12,
+     "no_text": 0,
+     "left": 22,
+     "audio_seconds": 743,
+     "skipped": "",
+     "cut_off": 5,
+     "seconds": 482
+    },
+    "capped": 9,
+    "selected_seconds": 119.5,
+    "status": "ready",
+    "titles": [
+     "هل كان رئيس إنفيديا يعلم بتهريب الرقائق للصين؟",
+     "لماذا ناصر ترامب رئيس إنفيديا أمام الكونغرس؟",
+     "هل نجا رئيس إنفيديا من مأزق الكونغرس الأمريكي؟"
+    ],
+    "questions": [
+     {
+      "text": "هل كان جنسن هوانغ على علم مسبق بتهريب الرقائق للصين؟",
+      "answers": [
+       {
+        "n": 9,
+        "fit": "direct",
+        "view": "كان يعلم ويخفي الحقيقة",
+        "side": "الكونغرس الأمريكي",
+        "view_count": 1,
+        "selected": true,
+        "bite_id": "nSJq9n2ss2s:g307"
+       },
+       {
+        "n": 6,
+        "fit": "weak",
+        "view": "ادعاء الجهل خطة دفاع قانونية",
+        "side": "الكونغرس الأمريكي",
+        "view_count": 1,
+        "selected": true,
+        "bite_id": "ntTF4hdh5gg:g1020"
+       },
+       {
+        "n": 2,
+        "fit": "direct",
+        "view": "أقر بجهل مصير الرقائق المباعة",
+        "side": "جنسن هوانغ",
+        "view_count": 1,
+        "selected": true,
+        "bite_id": "gl3E6pJw-VY:g140"
+       },
+       {
+        "n": 11,
+        "fit": "direct",
+        "view": "نفى علمه بوصولها للصين",
+        "side": "جنسن هوانغ",
+        "view_count": 1,
+        "selected": false,
+        "bite_id": "luMg0kvjqT8:g189"
+       }
+      ]
+     },
+     {
+      "text": "لماذا كان استجواب الكونغرس الأمريكي لرئيس إنفيديا حادًا؟",
+      "answers": [
+       {
+        "n": 8,
+        "fit": "weak",
+        "view": "ظهور تاريخي قاسٍ ومؤلم",
+        "view_count": 1,
+        "selected": false,
+        "bite_id": "nSJq9n2ss2s:g234"
+       },
+       {
+        "n": 1,
+        "fit": "direct",
+        "view": "القضية تحولت لأمن قومي",
+        "side": "الكونغرس الأمريكي",
+        "view_count": 1,
+        "selected": false,
+        "bite_id": "gl3E6pJw-VY:g113"
+       },
+       {
+        "n": 3,
+        "fit": "direct",
+        "view": "دوافع حزبية انتقام وتمرد",
+        "side": "الكونغرس الأمريكي",
+        "view_count": 1,
+        "selected": true,
+        "bite_id": "gl3E6pJw-VY:g197"
+       },
+       {
+        "n": 12,
+        "fit": "direct",
+        "view": "اتهموه ببيع البلاد لرفع السهم",
+        "side": "الكونغرس الأمريكي",
+        "view_count": 1,
+        "selected": true,
+        "bite_id": "luMg0kvjqT8:g227"
+       }
+      ]
+     },
+     {
+      "text": "لماذا يدافع ترامب عن رئيس إنفيديا رغم تحقيقات الكونغرس؟",
+      "answers": [
+       {
+        "n": 5,
+        "fit": "direct",
+        "view": "يراه عبقريًا لصراع الذكاء الاصطناعي",
+        "side": "جنسن هوانغ",
+        "view_count": 1,
+        "selected": false,
+        "bite_id": "gl3E6pJw-VY:g904"
+       },
+       {
+        "n": 13,
+        "fit": "direct",
+        "view": "يراه أصلًا قويًا أمام الصين",
+        "side": "جنسن هوانغ",
+        "view_count": 1,
+        "selected": false,
+        "bite_id": "luMg0kvjqT8:g252"
+       }
+      ]
+     },
+     {
+      "text": "ما مآلات جلسات الكونغرس الأمريكي القضائية والمالية لإنفيديا؟",
+      "answers": [
+       {
+        "n": 7,
+        "fit": "direct",
+        "view": "تحقيق جنائي موازٍ لدى وزارة العدل",
+        "side": "الكونغرس الأمريكي",
+        "view_count": 1,
+        "selected": false,
+        "bite_id": "ntTF4hdh5gg:g1211"
+       },
+       {
+        "n": 4,
+        "fit": "direct",
+        "view": "مجرد بروفة لمحاسبة قادمة",
+        "side": "الكونغرس الأمريكي",
+        "view_count": 1,
+        "selected": false,
+        "bite_id": "gl3E6pJw-VY:g556"
+       },
+       {
+        "n": 15,
+        "fit": "direct",
+        "view": "لا داعي لاستدعاء مجلس الإدارة",
+        "side": "جنسن هوانغ",
+        "view_count": 1,
+        "selected": false,
+        "bite_id": "luMg0kvjqT8:g567"
+       }
+      ]
+     },
+     {
+      "text": "لماذا يصعب منع وصول رقائق إنفيديا المتقدمة إلى الصين؟",
+      "answers": [
+       {
+        "n": 10,
+        "fit": "direct",
+        "view": "إنفيديا تقاعست عن مراقبة التصدير",
+        "side": "الكونغرس الأمريكي",
+        "view_count": 1,
+        "selected": false,
+        "bite_id": "nSJq9n2ss2s:g496"
+       },
+       {
+        "n": 14,
+        "fit": "direct",
+        "view": "الاعتماد على مبيعات جنوب شرق آسيا",
+        "side": "جنسن هوانغ",
+        "view_count": 1,
+        "selected": false,
+        "bite_id": "luMg0kvjqT8:g366"
+       }
+      ]
+     }
+    ],
+    "context": [
+     {
+      "n": 16,
+      "selected": true,
+      "bite_id": "nSJq9n2ss2s:g126"
+     },
+     {
+      "n": 17,
+      "selected": true,
+      "bite_id": "nSJq9n2ss2s:g11"
+     },
+     {
+      "n": 18,
+      "selected": false,
+      "bite_id": "0hU_e7moSuM:g222"
+     },
+     {
+      "n": 19,
+      "selected": false,
+      "bite_id": "gl3E6pJw-VY:g262"
+     }
+    ],
+    "bites": [
+     {
+      "bite_id": "gl3E6pJw-VY:g113",
+      "video_id": "gl3E6pJw-VY",
+      "channel": "العربية",
+      "bloc": "arabic",
+      "orientation": "سعودي",
+      "speaker": "نادية البلبيسي",
+      "speaker_original": "نادية البلبيسي",
+      "speaker_role": "مديرة مكتب العربية في واشنطن",
+      "is_host": false,
+      "type": "opinion",
+      "start": 114.08,
+      "end": 138.92,
+      "summary_ar": "قضية إنفيديا تحولت لمسألة أمن قومي وتسببت في استجواب حاد من الجمهوريين والديمقراطيين.",
+      "setting": "studio",
+      "source_channel": "",
+      "voice": "analyst",
+      "original_of": null,
+      "heard": true
+     },
+     {
+      "bite_id": "gl3E6pJw-VY:g140",
+      "video_id": "gl3E6pJw-VY",
+      "channel": "العربية",
+      "bloc": "arabic",
+      "orientation": "سعودي",
+      "speaker": "نادية البلبيسي",
+      "speaker_original": "نادية البلبيسي",
+      "speaker_role": "مديرة مكتب العربية في واشنطن",
+      "is_host": false,
+      "type": "fact",
+      "start": 141.0,
+      "end": 158.38,
+      "summary_ar": "هوانغ أقر باختفاء رقائق عبر أجهزة كمبيوتر دون علمه بالجهة المشترية.",
+      "setting": "studio",
+      "source_channel": "",
+      "voice": "analyst",
+      "original_of": null,
+      "heard": true
+     },
+     {
+      "bite_id": "gl3E6pJw-VY:g197",
+      "video_id": "gl3E6pJw-VY",
+      "channel": "العربية",
+      "bloc": "arabic",
+      "orientation": "سعودي",
+      "speaker": "حسن الطرزي",
+      "speaker_original": "حسن الطرزي",
+      "speaker_role": "صحفي في شبكة العربية",
+      "is_host": false,
+      "type": "opinion",
+      "start": 198.16,
+      "end": 224.44,
+      "summary_ar": "الديمقراطيون يسعون للانتقام من ترامب بينما يسعى الجمهوريون للتمرد عبر مهاجمة هوانغ.",
+      "setting": "studio",
+      "source_channel": "",
+      "voice": "analyst",
+      "original_of": null,
+      "heard": true
+     },
+     {
+      "bite_id": "gl3E6pJw-VY:g556",
+      "video_id": "gl3E6pJw-VY",
+      "channel": "العربية",
+      "bloc": "arabic",
+      "orientation": "سعودي",
+      "speaker": "نادية البلبيسي",
+      "speaker_original": "نادية البلبيسي",
+      "speaker_role": "مديرة مكتب العربية في واشنطن",
+      "is_host": false,
+      "type": "opinion",
+      "start": 556.0,
+      "end": 584.0,
+      "summary_ar": "جلسة الكونغرس أشبه بمناظرة رئاسية تحضيرية لما قد يواجهه هوانغ من محاكمة ومساءلة لاحقة.",
+      "setting": "studio",
+      "source_channel": "",
+      "voice": "analyst",
+      "original_of": null,
+      "heard": null
+     },
+     {
+      "bite_id": "gl3E6pJw-VY:g904",
+      "video_id": "gl3E6pJw-VY",
+      "channel": "العربية",
+      "bloc": "arabic",
+      "orientation": "سعودي",
+      "speaker": "نادية البلبيسي",
+      "speaker_original": "نادية البلبيسي",
+      "speaker_role": "مديرة مكتب العربية في واشنطن",
+      "is_host": false,
+      "type": "opinion",
+      "start": 904.0,
+      "end": 942.0,
+      "summary_ar": "ترامب يرى هوانغ عبقريًا لا يتكرر ويريد إبقاءه لصراع الذكاء الاصطناعي مع الصين.",
+      "setting": "studio",
+      "source_channel": "",
+      "voice": "analyst",
+      "original_of": null,
+      "heard": null
+     },
+     {
+      "bite_id": "ntTF4hdh5gg:g1020",
+      "video_id": "ntTF4hdh5gg",
+      "channel": "BFMTV",
+      "bloc": "french",
+      "orientation": "خاص (وسط)",
+      "speaker": "ستيفان بورو",
+      "speaker_original": "Stéphan Bureau",
+      "speaker_role": "محلل سياسي وصحفي",
+      "is_host": false,
+      "type": "opinion",
+      "start": 1020.0,
+      "end": 1046.0,
+      "summary_ar": "ستيفان بورو يرى أن ادعاء هوانغ بعدم الإدراك الجيوسياسي هو خطة دفاع قانونية لتجنب تهمة الحنث باليمين أمام المحققين.",
+      "setting": "studio",
+      "source_channel": "",
+      "voice": "analyst",
+      "original_of": null,
+      "heard": null
+     },
+     {
+      "bite_id": "ntTF4hdh5gg:g1211",
+      "video_id": "ntTF4hdh5gg",
+      "channel": "BFMTV",
+      "bloc": "french",
+      "orientation": "خاص (وسط)",
+      "speaker": "أنطوان أولار",
+      "speaker_original": "Antoine Heulard",
+      "speaker_role": "مراسل القناة في واشنطن",
+      "is_host": false,
+      "type": "forecast",
+      "start": 1211.0,
+      "end": 1243.0,
+      "summary_ar": "أنطوان أولار يوضح أن جلسات الاستماع قد تحول الأدلة لوزارة العدل الأمريكية لفتح تحقيق قضائي جنائي بالتوازي مع استمرار تحقيقات الكونغرس.",
+      "setting": "studio",
+      "source_channel": "",
+      "voice": "analyst",
+      "original_of": null,
+      "heard": null
+     },
+     {
+      "bite_id": "nSJq9n2ss2s:g234",
+      "video_id": "nSJq9n2ss2s",
+      "channel": "BBC News",
+      "bloc": "english",
+      "orientation": "بريطاني عام",
+      "speaker": "ستيفاني",
+      "speaker_original": "Stephanie",
+      "speaker_role": "صحفية ومحللة",
+      "is_host": false,
+      "type": "opinion",
+      "start": 234.0,
+      "end": 268.0,
+      "summary_ar": "تصف المحللة ستيفاني جلسة استماع جنسن هوانغ بالقاسية والتاريخية، مشيرة إلى أنها أول فرصة علنية للجمهور لرؤيته يواجه اتهامات ببيع بلاده.",
+      "setting": "studio",
+      "source_channel": "",
+      "voice": "analyst",
+      "original_of": null,
+      "heard": null
+     },
+     {
+      "bite_id": "nSJq9n2ss2s:g307",
+      "video_id": "nSJq9n2ss2s",
+      "channel": "BBC News",
+      "bloc": "english",
+      "orientation": "بريطاني عام",
+      "speaker": "ستيفاني",
+      "speaker_original": "Stephanie",
+      "speaker_role": "صحفية ومحللة",
+      "is_host": false,
+      "type": "fact",
+      "start": 306.48,
+      "end": 331.32,
+      "summary_ar": "تؤكد المحللة ستيفاني أن هوانغ كان على علم مسبق بالتحقيقات المحيطة بتهريب الرقائق وطرد شريكته من سنغافورة مع استمرار علاقتهما.",
+      "setting": "studio",
+      "source_channel": "",
+      "voice": "analyst",
+      "original_of": null,
+      "heard": true
+     },
+     {
+      "bite_id": "nSJq9n2ss2s:g496",
+      "video_id": "nSJq9n2ss2s",
+      "channel": "BBC News",
+      "bloc": "english",
+      "orientation": "بريطاني عام",
+      "speaker": "جيسيكا براندت",
+      "speaker_original": "Jessica Brandt",
+      "speaker_role": "زميلة أولى لشؤون التكنولوجيا والأمن القومي في مجلس العلاقات الخارجية الأمريكي",
+      "is_host": false,
+      "type": "opinion",
+      "start": 496.0,
+      "end": 515.0,
+      "summary_ar": "تنتقد جيسيكا براندت تأخر إنفيديا في تفعيل إجراءات الامتثال وتتبع الرقائق مقابل إنفاقها مبالغ أكبر بكثير على الضغط السياسي.",
+      "setting": "studio",
+      "source_channel": "",
+      "voice": "analyst",
+      "original_of": null,
+      "heard": null
+     },
+     {
+      "bite_id": "luMg0kvjqT8:g189",
+      "video_id": "luMg0kvjqT8",
+      "channel": "الجزيرة",
+      "bloc": "arabic",
+      "orientation": "قطري",
+      "speaker": "شريف عثمان",
+      "speaker_original": "",
+      "speaker_role": "خبير مالي واقتصادي",
+      "is_host": false,
+      "type": "fact",
+      "start": 189.0,
+      "end": 208.0,
+      "summary_ar": "شريف عثمان يبين أن هوانغ ناور خلال الجلسة ونفى علمه بإمكانية تسريب الرقائق للصين أو ارتباط المتعاملة معه بالمخابرات الصينية.",
+      "setting": "studio",
+      "source_channel": "",
+      "voice": "analyst",
+      "original_of": null,
+      "heard": null
+     },
+     {
+      "bite_id": "luMg0kvjqT8:g227",
+      "video_id": "luMg0kvjqT8",
+      "channel": "الجزيرة",
+      "bloc": "arabic",
+      "orientation": "قطري",
+      "speaker": "شريف عثمان",
+      "speaker_original": "",
+      "speaker_role": "خبير مالي واقتصادي",
+      "is_host": false,
+      "type": "fact",
+      "start": 227.0,
+      "end": 252.0,
+      "summary_ar": "شريف عثمان ينقل حدة اتهامات أعضاء مجلس الشيوخ الأمريكي لهوانغ ببيع البلاد من أجل الحفاظ على سهم الشركة.",
+      "setting": "studio",
+      "source_channel": "",
+      "voice": "analyst",
+      "original_of": null,
+      "heard": null
+     },
+     {
+      "bite_id": "luMg0kvjqT8:g252",
+      "video_id": "luMg0kvjqT8",
+      "channel": "الجزيرة",
+      "bloc": "arabic",
+      "orientation": "قطري",
+      "speaker": "شريف عثمان",
+      "speaker_original": "",
+      "speaker_role": "خبير مالي واقتصادي",
+      "is_host": false,
+      "type": "opinion",
+      "start": 252.0,
+      "end": 268.0,
+      "summary_ar": "شريف عثمان يشير إلى أن ترامب يعتبر رئيس إنفيديا أصلاً قوياً لأمريكا في صراعها التقني مع الصين.",
+      "setting": "studio",
+      "source_channel": "",
+      "voice": "analyst",
+      "original_of": null,
+      "heard": null
+     },
+     {
+      "bite_id": "luMg0kvjqT8:g366",
+      "video_id": "luMg0kvjqT8",
+      "channel": "الجزيرة",
+      "bloc": "arabic",
+      "orientation": "قطري",
+      "speaker": "شريف عثمان",
+      "speaker_original": "",
+      "speaker_role": "خبير مالي واقتصادي",
+      "is_host": false,
+      "type": "fact",
+      "start": 366.0,
+      "end": 389.0,
+      "summary_ar": "شريف عثمان يؤكد اعتماد إنفيديا الكبير على مبيعات جنوب شرق آسيا وصعوبة منع وصول التقنية للصين.",
+      "setting": "studio",
+      "source_channel": "",
+      "voice": "analyst",
+      "original_of": null,
+      "heard": null
+     },
+     {
+      "bite_id": "luMg0kvjqT8:g567",
+      "video_id": "luMg0kvjqT8",
+      "channel": "الجزيرة",
+      "bloc": "arabic",
+      "orientation": "قطري",
+      "speaker": "شريف عثمان",
+      "speaker_original": "",
+      "speaker_role": "خبير مالي واقتصادي",
+      "is_host": false,
+      "type": "opinion",
+      "start": 567.0,
+      "end": 598.0,
+      "summary_ar": "شريف عثمان يستبعد استدعاء مجلس إدارة إنفيديا لأن الإدارة التنفيذية الفعلية بيد جنسن هوانغ وحده.",
+      "setting": "studio",
+      "source_channel": "",
+      "voice": "analyst",
+      "original_of": null,
+      "heard": null
+     },
+     {
+      "bite_id": "nSJq9n2ss2s:g126",
+      "video_id": "nSJq9n2ss2s",
+      "channel": "BBC News",
+      "bloc": "english",
+      "orientation": "بريطاني عام",
+      "speaker": "جنسن هوانغ",
+      "speaker_original": "Jensen Huang",
+      "speaker_role": "الرئيس التنفيذي لشركة إنفيديا الأمريكية",
+      "is_host": false,
+      "type": "opinion",
+      "start": 126.04,
+      "end": 139.82,
+      "summary_ar": "ينفي رئيس إنفيديا جنسن هوانغ أن يكون الرئيس الأمريكي دونالد ترامب ينتظر منه أي مقابل لدعمه، معتبرًا أنه فخور بنجاح الشركة الأمريكية.",
+      "setting": "external",
+      "source_channel": "",
+      "voice": "actor",
+      "original_of": null,
+      "heard": true
+     },
+     {
+      "bite_id": "nSJq9n2ss2s:g11",
+      "video_id": "nSJq9n2ss2s",
+      "channel": "BBC News",
+      "bloc": "english",
+      "orientation": "بريطاني عام",
+      "speaker": "إليزابيث وارن",
+      "speaker_original": "Elizabeth Warren",
+      "speaker_role": "عضو مجلس الشيوخ الأمريكي",
+      "is_host": false,
+      "type": "opinion",
+      "start": 10.78,
+      "end": 28.28,
+      "summary_ar": "ترى عضوة مجلس الشيوخ الأمريكي إليزابيث وارن أن القضية الحقيقية ليست علاقة هوانغ الشخصية بل تعريضه الأمن القومي الأمريكي للخطر لزيادة أرباح إنفيديا.",
+      "setting": "external",
+      "source_channel": "",
+      "voice": "actor",
+      "original_of": null,
+      "heard": true
+     },
+     {
+      "bite_id": "0hU_e7moSuM:g222",
+      "video_id": "0hU_e7moSuM",
+      "channel": "TVBS新聞",
+      "bloc": "chinese",
+      "orientation": "تايواني",
+      "speaker": "تيم سكوت",
+      "speaker_original": "Tim Scott",
+      "speaker_role": "عضو مجلس الشيوخ الأمريكي عن الحزب الجمهوري",
+      "is_host": false,
+      "type": "opinion",
+      "start": 222.06,
+      "end": 243.46,
+      "summary_ar": "تيم سكوت يشدد على أن أمن وسيادة الولايات المتحدة فوق كل المصالح المالية والشركات التكنولوجية بعد تعرض الأمن القومي للخطر.",
+      "setting": "external",
+      "source_channel": "",
+      "voice": "actor",
+      "original_of": null,
+      "heard": true
+     },
+     {
+      "bite_id": "gl3E6pJw-VY:g262",
+      "video_id": "gl3E6pJw-VY",
+      "channel": "العربية",
+      "bloc": "arabic",
+      "orientation": "سعودي",
+      "speaker": "جون كينيدي",
+      "speaker_original": "John Kennedy",
+      "speaker_role": "سيناتور جمهوري أمريكي",
+      "is_host": false,
+      "type": "fact",
+      "start": 261.64,
+      "end": 287.66,
+      "summary_ar": "إنفيديا تحقق أرباحًا ضخمة من رقائق تُشغّل مراكز بيانات لشركات عسكرية صينية.",
+      "setting": "external",
+      "source_channel": "",
+      "voice": "actor",
+      "original_of": null,
+      "heard": true
+     }
+    ],
+    "error": "",
+    "extracted": 31,
+    "cost": {
+     "claude": {
+      "claude-haiku-5-5": 0.00174,
+      "claude-sonnet-5": 0.04488
+     },
+     "gemini": 0.8165,
+     "proxy_bytes": 32041114
+    }
+   }
   },
   {
    "id": "11c5cb8ed317",
