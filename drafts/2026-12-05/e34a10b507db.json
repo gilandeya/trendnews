@@ -781,7 +781,8 @@
         "shows": "جلسة استماع في الكونغرس؛ رجل يجلس خلف طاولة أمام مصورين كثر في قاعة لجنة بمجلس الشيوخ",
         "reason": "الصورة تُظهر جلسة استماع أمريكية عامة، والرجل لا يُعرف من الصورة أنه جنسن هوانغ، والمشهد لا يوضح موضوع تهريب الرقائق إلى الصين؛ الأفضل استخدام صورة لهوانغ أو لشعار إنفيديا أو لرقائق الشركة."
       }
-    ]
+    ],
+    "layout": "A"
   },
   "hook_candidates": [
     {
@@ -886,10 +887,14 @@
       "cost": 0.0377
     },
     "picked": [
-      "yoUSBs4Hlk4",
-      "D2H5qMVy7ZI",
-      "vqvSWB2IR-0",
-      "hxwpHlck2pU"
+      "yoUSBs4Hlk4"
+    ],
+    "compared": [
+      {
+        "video_id": "yoUSBs4Hlk4",
+        "impact": 3,
+        "footage_ratio": 0.16
+      }
     ]
   },
   "broll_plan": [
@@ -945,7 +950,7 @@
   },
   "review_issue": 2100,
   "stage2_issue": 2100,
-  "render_status": "queued",
+  "render_status": "rendered",
   "approved_script_at": "2026-12-05T10:22:46.969054+00:00",
   "editor_override": {
     "at": "2026-12-05T10:22:46.969025+00:00",
@@ -954,5 +959,1786 @@
       "هذا وصف لتحليل المحلل بورو عن أسلوب هوانغ الدفاعي، لا سرد لواقعة حدثت بوضوح مستقل؛ لا بأس نسبياً لكنه أقرب لوصف استنتاج محلل بدل واقعة الحدث المباشرة المرفقة (إقرار هوانغ باختفاء الرقائق مذكور في [2] فقط، بينما وقائع الحدث لا تتضمن تفصيل 'لا أظن ولا أتذكر' كواقعة مستقلة؛ هذا تحليل منسوب لـ51fec08a744a وليس من وقائع الحدث المرفقة أصلاً)."
     ]
   },
-  "hook_picked": 0
+  "hook_picked": 0,
+  "hook_video": {
+    "video_id": "yoUSBs4Hlk4",
+    "start": 61,
+    "end": 72,
+    "channel": "Associated Press",
+    "title": "'What was the first clue Sherlock?': John Kennedy questions Nvidia CEO Jensen Huang",
+    "source": "auto",
+    "views": 48315,
+    "impact": 3,
+    "pre_ok": true,
+    "strong_start": 61,
+    "reason": "أقوى 3 ث (قوة 3)",
+    "render_version": 98
+  },
+  "reel_file": "reels/2026-12-05/e34a10b507db.mp4",
+  "reel_gif": "reels/2026-12-05/e34a10b507db.gif",
+  "duration_seconds": 223.5,
+  "render_version": 98,
+  "render_attempts": 0,
+  "reel_music": "kulakovka-financial-news-614884.mp3",
+  "render_sources": "بي بي سي نيوز، تي في بي إس، بي إف إم تي في، العربية، Associated Press",
+  "render_crops": {
+    "2": {
+      "x": 429,
+      "source": "speaker_vision",
+      "speaker_score": 0.71,
+      "tracks": 4,
+      "vision": {
+        "pick": 2,
+        "agree": 3,
+        "archive": [
+          1,
+          3,
+          4
+        ]
+      },
+      "gate": {
+        "start": 1.03,
+        "end": 14.84,
+        "source": "silence"
+      },
+      "exact": {
+        "t0": 126.04,
+        "t1": 139.82,
+        "ratio": 1.0,
+        "source": "words",
+        "saved": true
+      },
+      "faces": {
+        "samples": [
+          [
+            1.46,
+            628
+          ],
+          [
+            1.91,
+            636
+          ],
+          [
+            2.36,
+            631
+          ],
+          [
+            2.81,
+            631
+          ],
+          [
+            3.26,
+            632
+          ],
+          [
+            3.71,
+            630
+          ],
+          [
+            4.16,
+            633
+          ],
+          [
+            4.61,
+            632
+          ],
+          [
+            5.06,
+            635
+          ],
+          [
+            5.51,
+            635
+          ],
+          [
+            5.96,
+            634
+          ],
+          [
+            6.41,
+            634
+          ],
+          [
+            6.86,
+            631
+          ],
+          [
+            7.31,
+            632
+          ],
+          [
+            7.76,
+            632
+          ],
+          [
+            8.21,
+            630
+          ],
+          [
+            8.66,
+            622
+          ],
+          [
+            9.11,
+            622
+          ],
+          [
+            9.56,
+            618
+          ],
+          [
+            10.01,
+            609
+          ],
+          [
+            10.46,
+            605
+          ],
+          [
+            10.91,
+            614
+          ],
+          [
+            11.36,
+            611
+          ],
+          [
+            11.81,
+            609
+          ],
+          [
+            12.26,
+            609
+          ],
+          [
+            12.71,
+            613
+          ],
+          [
+            13.16,
+            609
+          ],
+          [
+            13.61,
+            615
+          ],
+          [
+            14.06,
+            617
+          ],
+          [
+            14.51,
+            619
+          ]
+        ],
+        "cuts": [
+          14.84
+        ],
+        "identity": {
+          "ref": 40,
+          "matched": 40,
+          "path": 8,
+          "single": 8
+        }
+      },
+      "panel_q": "c0",
+      "tile_crop": null,
+      "frame_crop": {
+        "x": 322,
+        "y": 0,
+        "w": 620,
+        "h": 720,
+        "mode": "full_height"
+      },
+      "bars": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "ticker": false,
+      "lower_graphics": {
+        "top": 1,
+        "source": "model",
+        "clamped": false,
+        "frames": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "quote_sync": "words",
+      "quote_mode": "line",
+      "frame_check": {
+        "samples": 32,
+        "lost": []
+      }
+    },
+    "4": {
+      "x": 486,
+      "source": "speaker_vision",
+      "speaker_score": 1.14,
+      "tracks": 7,
+      "vision": {
+        "pick": 5,
+        "agree": 3,
+        "archive": []
+      },
+      "gate": {
+        "start": 1.03,
+        "end": 18.5,
+        "source": "silence"
+      },
+      "exact": {
+        "t0": 10.78,
+        "t1": 28.28,
+        "ratio": 1.0,
+        "source": "words",
+        "saved": true
+      },
+      "faces": {
+        "samples": [
+          [
+            2.07,
+            676
+          ],
+          [
+            2.52,
+            688
+          ],
+          [
+            2.97,
+            684
+          ],
+          [
+            3.42,
+            690
+          ],
+          [
+            3.87,
+            690
+          ],
+          [
+            4.32,
+            694
+          ],
+          [
+            4.77,
+            674
+          ],
+          [
+            5.22,
+            682
+          ],
+          [
+            5.67,
+            687
+          ],
+          [
+            6.12,
+            681
+          ],
+          [
+            6.57,
+            688
+          ],
+          [
+            7.02,
+            691
+          ],
+          [
+            7.47,
+            694
+          ],
+          [
+            7.92,
+            704
+          ],
+          [
+            8.37,
+            713
+          ],
+          [
+            8.82,
+            720
+          ],
+          [
+            9.27,
+            719
+          ],
+          [
+            9.72,
+            738
+          ],
+          [
+            10.17,
+            744
+          ],
+          [
+            10.62,
+            742
+          ],
+          [
+            11.07,
+            734
+          ],
+          [
+            11.52,
+            702
+          ],
+          [
+            11.97,
+            701
+          ],
+          [
+            12.42,
+            702
+          ],
+          [
+            12.87,
+            677
+          ],
+          [
+            13.32,
+            643
+          ],
+          [
+            13.77,
+            644
+          ],
+          [
+            14.22,
+            663
+          ],
+          [
+            14.67,
+            680
+          ],
+          [
+            15.12,
+            669
+          ],
+          [
+            15.57,
+            673
+          ],
+          [
+            16.02,
+            663
+          ],
+          [
+            16.47,
+            625
+          ],
+          [
+            16.92,
+            618
+          ],
+          [
+            17.37,
+            658
+          ],
+          [
+            17.82,
+            694
+          ]
+        ],
+        "cuts": [
+          2.26,
+          18.46
+        ],
+        "identity": {
+          "ref": 34,
+          "matched": 36,
+          "path": 0,
+          "single": 0
+        }
+      },
+      "panel_q": "c1",
+      "tile_crop": null,
+      "frame_crop": {
+        "x": 378,
+        "y": 0,
+        "w": 620,
+        "h": 720,
+        "mode": "full_height"
+      },
+      "bars": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "ticker": false,
+      "lower_graphics": {
+        "top": 1,
+        "source": "model",
+        "clamped": false,
+        "frames": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "quote_sync": "words",
+      "quote_mode": "line",
+      "frame_check": {
+        "samples": 39,
+        "lost": []
+      }
+    },
+    "6": {
+      "x": 293,
+      "source": "speaker",
+      "speaker_score": 1.45,
+      "tracks": 1,
+      "gate": {
+        "start": 0.88,
+        "end": 22.43,
+        "source": "silence"
+      },
+      "exact": {
+        "t0": 222.06,
+        "t1": 243.46,
+        "ratio": 1.0,
+        "source": "words",
+        "saved": true
+      },
+      "faces": {
+        "samples": [
+          [
+            0.95,
+            426
+          ],
+          [
+            2.0,
+            425
+          ],
+          [
+            3.051,
+            438
+          ],
+          [
+            4.101,
+            442
+          ],
+          [
+            5.152,
+            437
+          ],
+          [
+            6.203,
+            431
+          ],
+          [
+            7.253,
+            445
+          ],
+          [
+            8.303,
+            437
+          ],
+          [
+            9.354,
+            430
+          ],
+          [
+            10.404,
+            434
+          ],
+          [
+            11.455,
+            425
+          ],
+          [
+            12.506,
+            438
+          ],
+          [
+            13.556,
+            427
+          ],
+          [
+            14.607,
+            421
+          ],
+          [
+            15.657,
+            424
+          ],
+          [
+            16.707,
+            424
+          ],
+          [
+            17.758,
+            423
+          ],
+          [
+            18.809,
+            422
+          ],
+          [
+            19.859,
+            421
+          ],
+          [
+            20.91,
+            426
+          ],
+          [
+            21.96,
+            454
+          ]
+        ],
+        "cuts": [
+          1.328
+        ],
+        "identity": {
+          "ref": 32,
+          "matched": 30,
+          "path": 0,
+          "single": 0
+        }
+      },
+      "panel_q": "c2",
+      "tile_crop": null,
+      "frame_crop": {
+        "x": 272,
+        "y": 0,
+        "w": 314,
+        "h": 364,
+        "mode": "full_height"
+      },
+      "bars": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "ticker": true,
+      "lower_graphics": {
+        "top": 0.76,
+        "source": "model",
+        "clamped": false,
+        "frames": [
+          0.78,
+          0.78,
+          0.78
+        ]
+      },
+      "quote_sync": "words",
+      "quote_mode": "line",
+      "frame_check": {
+        "samples": 47,
+        "lost": []
+      }
+    },
+    "9": {
+      "x": 124,
+      "source": "face",
+      "tracks": 2,
+      "vision": {
+        "pick": 0,
+        "agree": 0,
+        "archive": [
+          1,
+          2
+        ]
+      },
+      "gate": {
+        "start": 1.04,
+        "end": 26.09,
+        "source": "silence"
+      },
+      "exact": {
+        "t0": 306.48,
+        "t1": 331.32,
+        "ratio": 1.0,
+        "source": "words",
+        "saved": true
+      },
+      "panel_q": 0,
+      "tile_crop": {
+        "x": 0,
+        "y": 0,
+        "w": 810,
+        "h": 480,
+        "mode": "full_height"
+      },
+      "frame_crop": {
+        "x": 52,
+        "y": 0,
+        "w": 412,
+        "h": 480,
+        "mode": "full_height"
+      },
+      "bars": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "ticker": false,
+      "lower_graphics": {
+        "top": 1,
+        "source": "model",
+        "clamped": false,
+        "frames": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "quote_sync": "words",
+      "quote_mode": "line",
+      "frame_check": {
+        "samples": 52,
+        "lost": [
+          [
+            0.45,
+            9.45
+          ],
+          [
+            24.95,
+            25.95
+          ]
+        ]
+      }
+    },
+    "10": {
+      "x": 414,
+      "source": "speaker",
+      "speaker_score": 1.09,
+      "tracks": 1,
+      "gate": {
+        "start": 0.88,
+        "end": 27.08,
+        "source": "transcript"
+      },
+      "exact": {
+        "t0": 1019.9,
+        "t1": 1045.86,
+        "ratio": 0.845,
+        "source": "words",
+        "tail_extended": 3
+      },
+      "faces": {
+        "samples": [
+          [
+            2.433,
+            630
+          ],
+          [
+            3.55,
+            652
+          ],
+          [
+            4.667,
+            631
+          ],
+          [
+            5.783,
+            611
+          ],
+          [
+            6.9,
+            616
+          ],
+          [
+            8.017,
+            631
+          ],
+          [
+            9.133,
+            635
+          ],
+          [
+            10.25,
+            617
+          ],
+          [
+            11.367,
+            641
+          ],
+          [
+            12.483,
+            638
+          ],
+          [
+            13.6,
+            672
+          ],
+          [
+            14.717,
+            667
+          ],
+          [
+            18.067,
+            657
+          ],
+          [
+            19.183,
+            648
+          ],
+          [
+            20.3,
+            631
+          ],
+          [
+            21.417,
+            628
+          ],
+          [
+            22.533,
+            627
+          ],
+          [
+            23.65,
+            661
+          ],
+          [
+            25.883,
+            605
+          ],
+          [
+            27.0,
+            649
+          ]
+        ],
+        "cuts": [
+          15.62,
+          18.22
+        ],
+        "identity": {
+          "ref": 33,
+          "matched": 34,
+          "path": 0,
+          "single": 0
+        }
+      },
+      "panel_q": 0,
+      "tile_crop": {
+        "x": 8,
+        "y": 0,
+        "w": 1216,
+        "h": 720,
+        "mode": "full_height"
+      },
+      "frame_crop": {
+        "x": 306,
+        "y": 0,
+        "w": 620,
+        "h": 720,
+        "mode": "full_height"
+      },
+      "bars": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "ticker": false,
+      "lower_graphics": {
+        "top": 1,
+        "source": "model",
+        "clamped": false,
+        "frames": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "quote_sync": "words",
+      "quote_mode": "line",
+      "frame_check": {
+        "samples": 55,
+        "lost": [
+          [
+            0.11,
+            1.61
+          ]
+        ]
+      }
+    },
+    "11": {
+      "x": 446,
+      "source": "speaker_vision",
+      "speaker_score": 0.83,
+      "tracks": 7,
+      "vision": {
+        "pick": 4,
+        "agree": 2,
+        "archive": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ]
+      },
+      "gate": {
+        "start": 0.88,
+        "end": 18.5,
+        "source": "transcript"
+      },
+      "exact": {
+        "t0": 141.0,
+        "t1": 158.38,
+        "ratio": 0.872,
+        "source": "words",
+        "saved": true
+      },
+      "faces": {
+        "samples": [
+          [
+            1.3,
+            643
+          ],
+          [
+            1.75,
+            644
+          ],
+          [
+            2.2,
+            647
+          ],
+          [
+            2.65,
+            644
+          ],
+          [
+            3.1,
+            646
+          ],
+          [
+            3.55,
+            641
+          ],
+          [
+            4.0,
+            650
+          ],
+          [
+            4.45,
+            642
+          ],
+          [
+            4.9,
+            651
+          ],
+          [
+            5.35,
+            649
+          ],
+          [
+            5.8,
+            634
+          ],
+          [
+            6.25,
+            641
+          ],
+          [
+            6.7,
+            625
+          ],
+          [
+            7.15,
+            636
+          ],
+          [
+            7.6,
+            648
+          ],
+          [
+            8.05,
+            656
+          ],
+          [
+            8.5,
+            650
+          ],
+          [
+            8.95,
+            641
+          ],
+          [
+            9.4,
+            651
+          ],
+          [
+            9.85,
+            645
+          ],
+          [
+            10.3,
+            649
+          ],
+          [
+            10.75,
+            631
+          ],
+          [
+            11.2,
+            646
+          ],
+          [
+            11.65,
+            651
+          ],
+          [
+            12.1,
+            174
+          ],
+          [
+            12.55,
+            174
+          ],
+          [
+            13.0,
+            172
+          ],
+          [
+            13.45,
+            170
+          ],
+          [
+            13.9,
+            172
+          ],
+          [
+            14.35,
+            170
+          ],
+          [
+            14.8,
+            173
+          ],
+          [
+            15.25,
+            169
+          ],
+          [
+            15.7,
+            173
+          ],
+          [
+            16.15,
+            167
+          ],
+          [
+            16.6,
+            163
+          ],
+          [
+            17.05,
+            172
+          ],
+          [
+            17.5,
+            176
+          ],
+          [
+            17.95,
+            174
+          ],
+          [
+            18.4,
+            170
+          ]
+        ],
+        "cuts": [
+          11.92
+        ],
+        "identity": {
+          "ref": 31,
+          "matched": 60,
+          "path": 0,
+          "single": 0
+        }
+      },
+      "panel_q": 0,
+      "tile_crop": {
+        "x": 204,
+        "y": 0,
+        "w": 880,
+        "h": 522,
+        "mode": "full_height"
+      },
+      "frame_crop": {
+        "x": 420,
+        "y": 0,
+        "w": 448,
+        "h": 522,
+        "mode": "full_height"
+      },
+      "bars": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "ticker": true,
+      "lower_graphics": {
+        "top": 0.725,
+        "source": "model",
+        "clamped": false,
+        "frames": [
+          0.745,
+          0.745,
+          0.745
+        ]
+      },
+      "follow": {
+        "keys": [
+          [
+            0.0,
+            420
+          ],
+          [
+            11.919,
+            420
+          ],
+          [
+            11.92,
+            0
+          ]
+        ],
+        "moves": 1
+      },
+      "quote_sync": "words",
+      "quote_mode": "word",
+      "frame_check": {
+        "samples": 37,
+        "lost": []
+      }
+    },
+    "13": {
+      "x": 147,
+      "source": "speaker_combined",
+      "speaker_score": 0.85,
+      "tracks": 9,
+      "vision": {
+        "pick": 0,
+        "agree": 1,
+        "archive": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ]
+      },
+      "gate": {
+        "start": 1.15,
+        "end": 27.25,
+        "source": "silence"
+      },
+      "exact": {
+        "t0": 198.16,
+        "t1": 224.44,
+        "ratio": 0.967,
+        "source": "words",
+        "saved": true
+      },
+      "faces": {
+        "samples": [
+          [
+            1.39,
+            350
+          ],
+          [
+            2.007,
+            351
+          ],
+          [
+            2.623,
+            349
+          ],
+          [
+            3.24,
+            341
+          ],
+          [
+            3.857,
+            341
+          ],
+          [
+            4.473,
+            349
+          ],
+          [
+            5.09,
+            355
+          ],
+          [
+            5.707,
+            353
+          ],
+          [
+            6.323,
+            349
+          ],
+          [
+            6.94,
+            351
+          ],
+          [
+            7.557,
+            358
+          ],
+          [
+            8.173,
+            349
+          ],
+          [
+            8.79,
+            351
+          ],
+          [
+            9.407,
+            353
+          ],
+          [
+            10.023,
+            347
+          ],
+          [
+            10.64,
+            358
+          ],
+          [
+            11.257,
+            348
+          ],
+          [
+            11.873,
+            339
+          ],
+          [
+            12.49,
+            348
+          ],
+          [
+            13.107,
+            341
+          ],
+          [
+            13.723,
+            327
+          ],
+          [
+            14.34,
+            331
+          ],
+          [
+            14.957,
+            340
+          ],
+          [
+            15.573,
+            363
+          ],
+          [
+            16.19,
+            366
+          ],
+          [
+            16.807,
+            360
+          ],
+          [
+            17.423,
+            352
+          ],
+          [
+            18.04,
+            340
+          ],
+          [
+            18.657,
+            338
+          ],
+          [
+            19.273,
+            347
+          ],
+          [
+            19.89,
+            358
+          ],
+          [
+            20.507,
+            350
+          ],
+          [
+            21.123,
+            337
+          ],
+          [
+            21.74,
+            342
+          ],
+          [
+            22.357,
+            346
+          ],
+          [
+            22.973,
+            350
+          ],
+          [
+            23.59,
+            356
+          ],
+          [
+            24.207,
+            342
+          ],
+          [
+            24.823,
+            339
+          ],
+          [
+            25.44,
+            342
+          ],
+          [
+            26.057,
+            356
+          ],
+          [
+            26.673,
+            356
+          ]
+        ],
+        "cuts": [],
+        "identity": {
+          "ref": 1
+        }
+      },
+      "panel_q": 1,
+      "tile_crop": null,
+      "frame_crop": {
+        "x": 126,
+        "y": 0,
+        "w": 448,
+        "h": 522,
+        "mode": "full_height"
+      },
+      "bars": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "ticker": true,
+      "lower_graphics": {
+        "top": 0.725,
+        "source": "model",
+        "clamped": false,
+        "frames": [
+          0.745,
+          0.745,
+          0.745
+        ]
+      },
+      "quote_sync": "words",
+      "quote_mode": "word",
+      "frame_check": {
+        "samples": 57,
+        "lost": []
+      }
+    },
+    "closing": {
+      "source": "continuous"
+    }
+  },
+  "render_speakers": {
+    "2": {
+      "accepted": false,
+      "source": "gemini"
+    },
+    "4": {
+      "accepted": false,
+      "source": "gemini"
+    },
+    "6": {
+      "accepted": false,
+      "source": "gemini"
+    },
+    "9": {
+      "name_original": "",
+      "name_arabic": "",
+      "role_arabic": "",
+      "is_presenter": false,
+      "frames_agreeing": 0,
+      "rejected": "",
+      "accepted": false
+    },
+    "10": {
+      "accepted": false,
+      "source": "gemini"
+    },
+    "11": {
+      "accepted": false,
+      "source": "gemini"
+    },
+    "13": {
+      "accepted": false,
+      "source": "gemini"
+    }
+  },
+  "render_maps": [
+    {
+      "scene": 1,
+      "sentence": 0,
+      "auto": true,
+      "map": "سنغافورة"
+    },
+    {
+      "scene": 5,
+      "sentence": 0,
+      "auto": true,
+      "not_place": [
+        "ماليه"
+      ]
+    }
+  ],
+  "render_figures": [
+    {
+      "scene": 3,
+      "sentence": 0,
+      "name": "جنسن هوانغ",
+      "how": "auto",
+      "source": "event",
+      "channel": "بي بي سي نيوز",
+      "video_id": "nSJq9n2ss2s"
+    },
+    {
+      "scene": 5,
+      "sentence": 0,
+      "name": "جنسن هوانغ",
+      "how": "auto",
+      "source": "event",
+      "channel": "بي بي سي نيوز",
+      "video_id": "nSJq9n2ss2s"
+    },
+    {
+      "scene": 7,
+      "sentence": 0,
+      "name": "جنسن هوانغ",
+      "how": "auto",
+      "source": "event",
+      "channel": "بي بي سي نيوز",
+      "video_id": "nSJq9n2ss2s"
+    }
+  ],
+  "render_gemini_speakers": [
+    {
+      "point_id": "182c68b3706f",
+      "video_id": "nSJq9n2ss2s",
+      "start": 126.0,
+      "end": 139.8,
+      "name": "جينسن هوانغ",
+      "source": "chyron",
+      "is_host": false,
+      "applied": true
+    },
+    {
+      "point_id": "df4330f9efac",
+      "video_id": "nSJq9n2ss2s",
+      "start": 10.8,
+      "end": 28.3,
+      "name": "إليزابيث وارن",
+      "source": "chyron",
+      "is_host": false,
+      "applied": true
+    },
+    {
+      "point_id": "d2f40cdf46ce",
+      "video_id": "nSJq9n2ss2s",
+      "start": 306.5,
+      "end": 331.3,
+      "name": "",
+      "source": "",
+      "is_host": false,
+      "applied": false,
+      "off_screen": true,
+      "evidence": "صوت ضيفة ومحللة في الأستوديو تعلّق على لقطات القاعة دون ظهور اسمها أو تعريفها",
+      "off_screen_overruled": "extract"
+    },
+    {
+      "point_id": "92217c5792e2",
+      "video_id": "0hU_e7moSuM",
+      "start": 222.1,
+      "end": 243.5,
+      "name": "تيم سكوت",
+      "source": "chyron",
+      "is_host": false,
+      "applied": true
+    },
+    {
+      "point_id": "51fec08a744a",
+      "video_id": "ntTF4hdh5gg",
+      "start": 1019.9,
+      "end": 1045.9,
+      "name": "ستيفان بورو",
+      "source": "introduced",
+      "is_host": false,
+      "applied": true
+    },
+    {
+      "point_id": "c8ca940ea551",
+      "video_id": "gl3E6pJw-VY",
+      "start": 141.0,
+      "end": 158.4,
+      "name": "ناديا البلبيسي",
+      "source": "chyron",
+      "is_host": false,
+      "applied": true
+    },
+    {
+      "point_id": "93a8bc38576f",
+      "video_id": "gl3E6pJw-VY",
+      "start": 198.2,
+      "end": 224.4,
+      "name": "حسن الطرزي",
+      "source": "chyron",
+      "is_host": false,
+      "applied": true
+    }
+  ],
+  "render_gemini_cost": 0.0705,
+  "render_bg_track": {
+    "continuous": true,
+    "pieces": [
+      {
+        "t0": 0.0,
+        "t1": 11.0,
+        "src": "footage",
+        "video_id": "yoUSBs4Hlk4",
+        "start": 61.0,
+        "channel": "Associated Press",
+        "how": "hook"
+      },
+      {
+        "t0": 11.0,
+        "t1": 15.23,
+        "src": "footage",
+        "video_id": "yoUSBs4Hlk4",
+        "start": 88.01,
+        "channel": "Associated Press",
+        "how": "assigned",
+        "joined": false
+      }
+    ],
+    "base": 15.23,
+    "need": 200.0
+  },
+  "render_exact_selfcheck": {
+    "ok": true,
+    "reason": ""
+  },
+  "render_broll": [
+    {
+      "scene": 1,
+      "sentence": 0,
+      "map": true
+    },
+    {
+      "scene": 3,
+      "sentence": 0,
+      "figure": true
+    },
+    {
+      "scene": 5,
+      "sentence": 0,
+      "figure": true
+    },
+    {
+      "scene": 7,
+      "sentence": 0,
+      "figure": true
+    },
+    {
+      "scene": 8,
+      "sentence": 0,
+      "video_id": "yoUSBs4Hlk4",
+      "start": 88.01,
+      "end": 91.99,
+      "channel": "Associated Press",
+      "desc": "مشهد من جلسة الاستماع: مسؤول يشير بيده وحضور في القاعة · رجل بربطة عنق يتحدث ويشير، وجلسة الاستماع في الخلفية · لقطة جلسة الاستماع مع رجل يشير بيده نحو الحضور",
+      "fallback": true
+    },
+    {
+      "scene": 12,
+      "sentence": 0,
+      "photo": "جملة مجرّدة"
+    }
+  ],
+  "broll_scan": {
+    "videos": {
+      "yoUSBs4Hlk4": {
+        "downloaded": 209,
+        "classified": 210,
+        "sheets": 15,
+        "kinds": {
+          "anchor": 185,
+          "event_footage": 23,
+          "other": 2
+        },
+        "footage_relevant": 23,
+        "footage_other": 0,
+        "chains": 1,
+        "longest": 12
+      },
+      "D2H5qMVy7ZI": {
+        "downloaded": 407,
+        "classified": 360,
+        "sheets": 15,
+        "kinds": {
+          "studio": 146,
+          "anchor": 208,
+          "text_heavy": 2,
+          "event_footage": 4
+        },
+        "footage_relevant": 4,
+        "footage_other": 0,
+        "chains": 0,
+        "longest": 0
+      }
+    },
+    "sheets_used": 30,
+    "chains": [
+      {
+        "video_id": "yoUSBs4Hlk4",
+        "start": 84,
+        "end": 96,
+        "desc": "مشهد من جلسة الاستماع: مسؤول يشير بيده وحضور في القاعة · رجل بربطة عنق يتحدث ويشير، وجلسة الاستماع في الخلفية · لقطة جلسة الاستماع مع رجل يشير بيده نحو الحضور",
+        "channel": "Associated Press",
+        "relevant": true
+      }
+    ],
+    "assign": []
+  },
+  "render_timing": {
+    "minutes": 34.8,
+    "stages": [
+      [
+        "clips",
+        0.0
+      ],
+      [
+        "clip 2 بي بي سي نيوز",
+        0.3
+      ],
+      [
+        "clip 4 بي بي سي نيوز",
+        1.0
+      ],
+      [
+        "clip 6 تي في بي إس",
+        5.8
+      ],
+      [
+        "clip 9 بي بي سي نيوز",
+        7.7
+      ],
+      [
+        "clip 10 بي إف إم تي في",
+        11.0
+      ],
+      [
+        "clip 11 العربية",
+        13.1
+      ],
+      [
+        "clip 13 العربية",
+        14.0
+      ],
+      [
+        "background",
+        14.7
+      ],
+      [
+        "hook_scan",
+        14.7
+      ],
+      [
+        "broll",
+        16.0
+      ],
+      [
+        "assemble",
+        18.1
+      ],
+      [
+        "speakers",
+        18.1
+      ],
+      [
+        "maps",
+        19.7
+      ],
+      [
+        "figures",
+        20.2
+      ],
+      [
+        "scene 0 title_card",
+        25.0
+      ],
+      [
+        "scene 1 narration",
+        25.2
+      ],
+      [
+        "scene 2 clip",
+        25.4
+      ],
+      [
+        "scene 3 narration",
+        26.3
+      ],
+      [
+        "scene 4 clip",
+        26.4
+      ],
+      [
+        "scene 5 narration",
+        27.2
+      ],
+      [
+        "scene 6 clip",
+        27.4
+      ],
+      [
+        "scene 7 narration",
+        28.0
+      ],
+      [
+        "scene 8 narration",
+        28.2
+      ],
+      [
+        "scene 9 clip",
+        28.2
+      ],
+      [
+        "scene 10 clip",
+        31.4
+      ],
+      [
+        "scene 11 clip",
+        31.4
+      ],
+      [
+        "scene 12 narration",
+        31.4
+      ],
+      [
+        "scene 13 clip",
+        31.5
+      ],
+      [
+        "scene 14 question",
+        32.4
+      ],
+      [
+        "join",
+        32.5
+      ],
+      [
+        "final",
+        33.6
+      ],
+      [
+        "quality",
+        34.5
+      ],
+      [
+        "gif",
+        34.8
+      ]
+    ],
+    "left_minutes": 18.2
+  },
+  "render_dropped": [],
+  "render_approx": [
+    {
+      "point_id": "92217c5792e2",
+      "kind": "clip",
+      "start": 221,
+      "end": 244,
+      "reason": "تعذّر جلب نص الفيديو: لا نص متاح: Could not retrieve a transcript for the video https://www.youtube.com/watch?v=0hU_e7moSuM! This is most likely caused by: Subtitles are disabled for this video If you are sure that the des",
+      "aligned": true
+    },
+    {
+      "point_id": "51fec08a744a",
+      "kind": "clip",
+      "start": 1019,
+      "end": 1046,
+      "reason": "الاقتباس غير موجود في النص المجلوب — نافذة تقريبية من طابع النقطة",
+      "aligned": true
+    }
+  ],
+  "rendered_at": "2026-12-05T10:59:21.552116+00:00",
+  "cost_renders": [
+    {
+      "claude": {
+        "claude-haiku-5-5": 0.02794,
+        "claude-sonnet-5": 0.05545
+      },
+      "gemini": 0.0705,
+      "tts": 0.06776,
+      "proxy_bytes": 68298077,
+      "at": "2026-12-05T10:59:21.552168+00:00"
+    }
+  ],
+  "render_notes": [
+    "### 🎬 تركيب الريل",
+    "- ⏱️ المدة: 223.5 ث",
+    "- 🎞️ [الملف](https://github.com/gilandeya/trendnews-data/blob/main/reels/2026-12-05/e34a10b507db.mp4) · [المعاينة](https://github.com/gilandeya/trendnews-data/blob/main/reels/2026-12-05/e34a10b507db.gif)",
+    "- ⏱️ نافذة مقطع بي بي سي نيوز مُدّت إلى مدته المعروفة (18 ث) — موضع الاقتباس في النص تقديري",
+    "- 📏 آخر اقتباس مقطع بي إف إم تي في لم يطابق التفريغ فمُدّ المقطع 3 كلمات مسموعة بعده كي لا يُقطع الكلام",
+    "- ⏱️ نافذة مقطع العربية مُدّت إلى مدته المعروفة (18 ث) — موضع الاقتباس في النص تقديري",
+    "- 🟦 لا صورة صالحة لخلفية الراوي — خلفية كحلية تُركَّب فوقها الخرائط ولقطات الحدث",
+    "- 🎞️ لقطة الهوك: Associated Press — ['What was the first clue Sherlock?': John Kennedy questions Nvidia CEO Jensen Huang](https://www.youtube.com/watch?v=yoUSBs4Hlk4&t=61) (61–72 ث) · 48,315 مشاهدة",
+    "- ✅ Gemini يؤكد المتكلم: جنسن هوانغ (بي بي سي نيوز)",
+    "- ✅ Gemini يؤكد المتكلم: إليزابيث وارن (بي بي سي نيوز)",
+    "- ✅ Gemini يؤكد المتكلم: تيم سكوت (تي في بي إس)",
+    "- 🎥 قال Gemini إن ستيفاني لا يظهر وهو يتكلم في مقطع بي بي سي نيوز، وخالفه حكم الاستخراج (يظهر) — بقي المقطع",
+    "- ✅ Gemini يؤكد المتكلم: ستيفان بورو (بي إف إم تي في)",
+    "- ✅ Gemini يؤكد المتكلم: نادية البلبيسي (العربية)",
+    "- ✅ Gemini يؤكد المتكلم: حسن الطرزي (العربية)",
+    "- 🗺️ لم تُرسم خريطة لـ«ماليه»: ليست اسم مكان في جملتها",
+    "- 🗺️ خرائط السياق: 1 — سنغافورة",
+    "- 🧑 صور الأشخاص خلف جملهم: جنسن هوانغ (من الحدث: بي بي سي نيوز) · جنسن هوانغ (من الحدث: بي بي سي نيوز) · جنسن هوانغ (من الحدث: بي بي سي نيوز)",
+    "- ✂️ أُخفي شريط القناة في Associated Press: قُصّ أسفل 12%",
+    "- 🎞️ لقطات الحدث: 1 من 6 جمل (منها 1 احتياطية) (Associated Press ×1) — 1 بالصورة",
+    "- 🎞️ خلفية واحدة متصلة: فيديو 15 ث (Associated Press) يتكرر بتلاشٍ بين نهايته وبدايته",
+    "- 🎨 قطع الكاريكاتير المعتمد تتجمّع في الهوك (5)",
+    "- 🎯 مقطع بي بي سي نيوز: 4 وجوه — المتكلم بالرؤية",
+    "- 🎯 مقطع بي بي سي نيوز: 7 وجوه — المتكلم بالرؤية",
+    "- ✂️ أُخفي شريط القناة في تي في بي إس: قُصّ أسفل 24%",
+    "- 🎯 مقطع بي بي سي نيوز: 2 وجوه — المتكلم أكبر وجه",
+    "- 🎯 مقطع العربية: 7 وجوه — المتكلم بالرؤية",
+    "- ✂️ أُخفي شريط القناة في العربية: قُصّ أسفل 28%",
+    "- 🎥 نافذة مقطع العربية تتبع المتحدث: 1 حركة",
+    "- ⚠️ نافذة مقطع بي بي سي نيوز بلا وجه كامل للمتحدث في الثواني 0–9، 25–26 من مقطعه — راجعها",
+    "- ⚠️ نافذة مقطع بي إف إم تي في بلا وجه كامل للمتحدث في الثواني 0–2 من مقطعه — راجعها",
+    "- 🎯 مقطع العربية: 9 وجوه — المتكلم بالفم واليدين والموقع",
+    "- 🎙️ الصوت: ElevenLabs (باقي الرصيد نحو ? حرف)",
+    "- 🔤 نُطقت أسماء أجنبية برسمها الأصلي: هوانغ ← Huang، إليزابيث وارن ← Elizabeth Warren، تيم سكوت ← Tim Scott",
+    "- 💵 كلفة الريل: 1.95$ — المقاطع والأسئلة 0.86$ · السيناريو 0.87$ · التركيب 0.22$ (Sonnet 0.47$ · Opus 0.16$ · Haiku 0.03$ · Gemini 1.22$ · صوت 0.07$ · بروكسي 100 MB) · البروكسي خارج المجموع"
+  ],
+  "reel_review_issue": 2101
 }
