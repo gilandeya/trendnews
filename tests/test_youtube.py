@@ -13253,3 +13253,81 @@ def test_reel_same_person_model_0412() -> None:
     src_txt = inspect.getsource(reel_render)
     check("0412c: مواضع الحذف تمرّ بحكم النموذج",
           src_txt.count("same_person(") >= 6 and 'same_person(name, verdict.get("name_original", ""), speaker, cfg, scene)' in src_txt)
+
+
+def test_library_speaker_proof_0712() -> None:
+    """قالب المكتبة الموثَّقة (7/12): شاهد القائل (👤) يُحسم في meta_qa قبل الاختيار ويُعرض بجانب 🎧؛ ومقطع موثَّق القائل ومضبوط
+    بكلماته المحفوظة لا يُعاد الحكم على قائله في التركيب، فلا يُسقطه حكم Gemini المخالف (كليتش/كليج، 2020، 1991)."""
+    import copy
+    import json
+    from pathlib import Path
+
+    from src import meta_qa, reel_render, youtube_bites
+    from src.config import load_config
+    cfg = load_config()
+    sp = meta_qa.speaker_proof
+    check("0712: شريط القناة شاهد", sp({"speaker": "آدم كليتش", "name_source": "chyron"}, cfg) == "chyron")
+    check("0712: المناداة وحدها لا تكفي", sp({"speaker": "آدم كليتش", "name_source": "addressed"}, cfg) == "")
+    check("0712: الظهور الأصلي شاهد", sp({"speaker": "بوتين", "name_source": "unknown", "original_of": {"channel": "x"}}, cfg) == "original")
+    check("0712: طرف في ظهوره نفسه شاهد",
+          sp({"speaker": "ترامب", "setting": "external", "voice": "actor"}, cfg) == "actor")
+    check("0712: المقدّم وغير المسمّى بلا شاهد", sp({"speaker": "س", "name_source": "chyron", "is_host": True}, cfg) == ""
+          and sp({"speaker": "", "name_source": "chyron"}, cfg) == "")
+    bites = [{"speaker": "أ", "name_source": "chyron"}, {"speaker": "ب", "name_source": "addressed"}]
+    check("0712: mark_proof يكتب ويعدّ ما بلا شاهد", meta_qa.mark_proof(bites, cfg) == 1 and bites[0]["speaker_proof"] == "chyron")
+    check("0712: الموثَّق قبل غيره في الاختيار", meta_qa._rank(bites[0], "direct") < meta_qa._rank(bites[1], "direct"))
+    t = cfg.path("youtube.meta_topics.qa.texts")
+    box = lambda b: meta_qa._answer_box(1, 1, dict(b, bite_id="v:1", start=0, end=10), {}, "أ", "", t, {})
+    check("0712: علامتا 👤 و❔", t["proven_mark"] in box(bites[0]) and t["unproven_mark"] in box(bites[1])
+          and t["unproven_mark"] not in box({"speaker": "ج"}), box(bites[1]))
+    check("0712: الشاهد يُحفظ في العام ويصل النقطة", meta_qa.public_bite(bites[0])["speaker_proof"] == "chyron"
+          and youtube_bites.bites_as_points([dict(bites[0], video_id="v", start=1, end=9)])[0]["speaker_proof"] == "chyron")
+    off = load_config()
+    off["youtube"]["meta_topics"]["qa"]["speaker_proof"]["enabled"] = False
+    check("0712: مطفأً لا شاهد", sp({"speaker": "أ", "name_source": "chyron"}, off) == "")
+
+    # التركيب: شاهد ريل 1676 (face_q14)، Gemini يسمّي غير قائل المقطع 4 (حذفه g836)
+    fx = json.loads((Path(__file__).resolve().parent / "fixtures/reel/1676/face_q14.json").read_text(encoding="utf-8"))
+    tr = cfg.path("reel.render.texts")
+    P4, P9 = "8be09bba07da", "1b8abc22f6b4"
+
+    def prune(conf=cfg, saved=True, proof="chyron"):
+        script = copy.deepcopy(fx["script"])
+        for i in (3, 5, 7, 8):
+            script["scenes"][i]["speaker_text"] = ""
+        script["scenes"][4]["speaker_text"] = script["scenes"][9]["speaker_text"] = "منيف عماش الحربي"
+        clips = {i: dict(file="c%d" % i, seconds=8.0, video_id="v" if i in (4, 8, 9) else "o%d" % i, dstart=696.0,
+                         quote_start=700.0 + i, quote_end=706.0 + i) for i in (3, 4, 5, 7, 8, 9)}
+        clips[4].update(speaker_proof=proof, exact={"saved": True} if saved else {"source": "line"})
+        calls = []
+
+        def gem(vid, wins, c):
+            calls.append([w["id"] for w in wins])
+            return {"verdicts": {P4: {"name": "علي البخيتي", "name_original": "", "role": "", "is_host": False,
+                                      "source": "chyron", "evidence": ""}}, "cost": 0}
+
+        def no_download(*a, **k):
+            raise RuntimeError("x")
+        deps = reel_render.Deps(read_chyron=lambda f, c: [], sleep=lambda s_: None, download_clip=no_download)
+        deps.build_speaker_map = lambda *a, **k: (_ for _ in ()).throw(RuntimeError("x"))
+        deps.assign_speaker = lambda *a: None
+        deps.gemini_speakers = gem
+        notes, dropped, meta = [], [], {}
+        out, _ = reel_render._prune_mismatched(script, clips, conf, deps, {}, notes, dropped, meta=meta)
+        return script, out, dropped, notes, meta, calls
+
+    script, out, dropped, notes, meta, calls = prune()
+    check("0712: الموثَّق في المكتبة لا يُسقطه حكم Gemini المخالف", 4 in out and not any(
+        d.get("point_id") == P4 for d in dropped) and script["scenes"][4]["speaker_verified_from"] == "library", dropped)
+    check("0712: لا يُسأل عنه Gemini أصلًا", calls and all(P4 not in w for w in calls) and any(P9 in w for w in calls), calls)
+    check("0712: سطر 🛡️ والحفظ", tr["comment_library_trusted"].format(n=1) in notes
+          and meta.get("library_trusted") == {P4: "chyron"}, (notes, meta.get("library_trusted")))
+    _, out, _, _, _, calls = prune(saved=False)
+    check("0712: بلا كلمات محفوظة يمرّ بالحرّاس كما كان (يُحذف)", 4 not in out and any(P4 in w for w in calls))
+    _, out, _, _, _, _ = prune(proof="")
+    check("0712: بلا شاهد يمرّ بالحرّاس", 4 not in out)
+    off = load_config()
+    off["reel"]["render"]["library_trust"]["enabled"] = False
+    _, out, _, _, _, _ = prune(conf=off)
+    check("0712: library_trust مطفأ ← كما كان", 4 not in out)
+    check("0712: الحقل في RENDER_KEYS", "render_library_trusted" in reel_render.RENDER_KEYS)

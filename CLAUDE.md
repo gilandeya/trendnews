@@ -1974,6 +1974,19 @@ step (`article.wide_days`).
 (`_combine_speaker`)، وتأكيد Gemini قبل `drop_gemini_mismatch` (`_apply_gemini`). مقارنات البحث في القوائم (القائمة، الوجه، التكرار) تبقى حرفية.
 `enabled: false` ← كما كان. `install_fakes` يزيّفه «لا أدري». الاختبار `tests/test_youtube.py:test_reel_same_person_model_0412`. `render_version` بلا تغيير.
 
+## المكتبة الموثَّقة: شاهد القائل يُحسم قبل الاختيار مرة واحدة (قالب صاحب المشروع 7/12، الخطوة الأولى) — `meta_qa.speaker_proof`، `reel_render.library_trusted`
+
+القاعدة: كل ما قد يُسقط مقطعًا يُحسم قبل أن يختار صاحب المشروع لا بعد أن يوافق. كان القائل يُحكم مرتين (Gemini في الاستخراج ثم في
+التركيب بدقة أقل) فيتعارض الحكمان فيُسقط التركيب ما اعتُمد (كليتش/كليج، 2020، 1991). الاختبار `tests/test_youtube.py:test_library_speaker_proof_0712`.
+- **👤 في المكتبة:** `meta_qa.speaker_proof` (خالصة) بعد `analysts_only` لكل مقطع وأطراف الحدث: `chyron`/`introduced` (مصدر اسم Gemini،
+  `qa.speaker_proof.sources`؛ المناداة لا تكفي) · `original` (ظهوره الأصلي، meta_original) · `actor` (طرف في ظهوره نفسه) · "" للمقدّم وغير المسمّى.
+  يُعرض «· 👤» أو «· ❔ قائله بلا شاهد» بجانب 🎧 في مربع الإجابة، والموثَّق يتقدّم في `_rank` بعد المسموع، و`qa.unproven` عدد ما بلا شاهد.
+  `drop_unproven: true` ← ما بلا شاهد لا يُعرض. يصل الحقل `public_bite` و`bites_as_points` ومنه `clips[i].speaker_proof` في التركيب.
+- **لا حكم ثانٍ في التركيب:** `library_trusted` (خالصة): شاهد ضمن `reel.render.library_trust.proofs` + متحدث مسمّى في السيناريو + نافذة غير
+  تقديرية مضبوطة بكلمات meta_verify المحفوظة (`exact.saved`). المقطع كذلك يُستثنى في `_prune_mismatched` من Gemini والقائمة والخريطة والشريط
+  ومقارنة الوجه، ويصير `speaker_verified_from = "library"` (مرجع مستقل لوجوه غيره)، وسطر `comment_library_trusted` و`render_library_trusted`.
+  ما ليس كذلك يمرّ بالحرّاس كما كان. `library_trust.enabled: false` ← كما كان. `render_version` بلا تغيير.
+
 ## Retired paths
 
 - **«مقال» (`src/article.py`, label `مقال`, `.github/workflows/article.yml`) and «طلب» (`src/request.py`, label `طلب`

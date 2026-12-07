@@ -3447,7 +3447,8 @@ def _fetch_clips(script: dict, draft: dict, cfg, deps: Deps, tmp: Path, notes: l
             # dstart: ثانية الفيديو لأول الملف (S4). file_seconds: مدة الملف المنزَّل كلها (seconds تصير مدة المشهد بعد الاقتطاع)،
             # وبها يُحوَّل فهرس لقطة كشف الوجوه إلى ثانية في القصّ المتحرك (ريل 1913)
             clips[i] = {"file": out, "seconds": float(secs), "file_seconds": float(secs), "video_id": vid, "dstart": float(dstart),
-                        "on_screen": str(point.get("on_screen") or "")}
+                        "on_screen": str(point.get("on_screen") or ""),
+                        "speaker_proof": str(point.get("speaker_proof") or "")}
             if k:
                 retried = True
             if not (scene_exact and margin_k is not None):
@@ -7106,7 +7107,7 @@ def _combine_speaker(i: int, script: dict, run: list, clips: dict, mm: dict | No
     return mm
 
 
-_INDEPENDENT_PROOF = ("chyron", "transcript", "map", "gemini")   # S4: الخريطة شاهد مستقل كالشريط والنص، وGemini (6/11) كذلك
+_INDEPENDENT_PROOF = ("chyron", "transcript", "map", "gemini", "library")   # S4: الخريطة شاهد مستقل كالشريط والنص، وGemini (6/11) كذلك
 
 
 def _face_check(script: dict, live: dict, rosters: dict, cfg, deps: Deps, speakers: dict, notes: list, meta: dict,
@@ -7489,6 +7490,25 @@ def _apply_gemini(i: int, script: dict, run: list, live: dict, speakers: dict, v
     return True, None
 
 
+def library_trusted(scene: dict, clip: dict, cfg) -> str:
+    """شاهد المكتبة لمقطع يُعفى من إعادة الحكم على قائله في التركيب، أو "" (خالصة؛ قالب المكتبة الموثَّقة 7/12). القاعدة: كل ما قد يُسقط
+    مقطعًا يُحسم قبل أن يختار صاحب المشروع لا بعد أن يوافق. المقطع حُسم قائله في المكتبة بشاهد (speaker_proof: شريط، تعريف المقدّم،
+    ظهوره الأصلي، أو طرف في ظهوره) وطابق صوته كلامه هناك (كلمات meta_verify المحفوظة)، وضُبط هنا بتلك الكلمات نفسها (exact.saved)
+    فالنافذة على كلامه هو لا تقدير. حكم ثانٍ في التركيب (Gemini بدقة منخفضة، شريط لقطة، خريطة) كان يخالف الأول بين تشغيلتين
+    فيُسقط ما اعتُمد (كليتش/كليج، 2020، 1991). المقطع غير المسمّى في السيناريو، أو المضبوط بغير الكلمات المحفوظة، يمرّ بالحرّاس كما كان."""
+    lt = cfg.path("reel.render.library_trust", {}) or {}
+    if not lt.get("enabled", False):
+        return ""
+    proof = str(clip.get("speaker_proof") or "")
+    if not proof or proof not in (lt.get("proofs") or [proof]):
+        return ""
+    if not (scene.get("speaker_verified") and scene.get("speaker_name")) or clip.get("approx"):
+        return ""
+    if not (clip.get("exact") or {}).get("saved"):
+        return ""
+    return proof
+
+
 def _prune_mismatched(script: dict, clips: dict, cfg, deps: Deps, speakers: dict, notes: list,
                       dropped: list, meta: dict | None = None) -> tuple[dict, set[int]]:
     """حارس القائل (Issue #1621، R6): في سيناريو v2 يُقرأ شريط كل مقطع في لوحة قبل بنائها؛ مقطع يُظهر شريطه اسمًا غير قائل الاقتباس يُحذف
@@ -7502,11 +7522,21 @@ def _prune_mismatched(script: dict, clips: dict, cfg, deps: Deps, speakers: dict
     dead_q: dict = {}
     min_answers = int(cfg.path("reel.render.min_answers", 2))
     meta = meta if meta is not None else {}
+    # المكتبة الموثَّقة (7/12): ما حُسم قائله وصوته قبل الاختيار لا يُعاد الحكم عليه هنا — لا نداء Gemini ولا قائمة ولا خريطة ولا شريط
+    # ولا مقارنة وجه تُسقطه؛ ويبقى مرجعًا موثَّقًا لمقارنة وجوه غيره (_INDEPENDENT_PROOF)
+    trusted = {i: p for i, c in clips.items() for p in [library_trusted(script["scenes"][i], c or {}, cfg)] if p}
+    for i, p in trusted.items():
+        script["scenes"][i]["speaker_verified_from"] = "library"
+        speakers[str(i)] = {"accepted": False, "source": "library"}
+    if trusted:
+        meta["library_trusted"] = {script["scenes"][i].get("point_id") or str(i): p for i, p in trusted.items()}
+        notes.append(t["comment_library_trusted"].format(n=len(trusted)))
+    judged = {i: c for i, c in clips.items() if i not in trusted}
     # Gemini أولًا (6/11): ما حكم فيه لا تُبنى له قائمة ولا خريطة (تنزيلهما عبر البروكسي) ولا يُقرأ شريطه
-    gem = _gemini_check(script, order, clips, cfg, deps, notes, meta)
+    gem = _gemini_check(script, order, judged, cfg, deps, notes, meta)
     # حكم الاستخراج لكل مقطع شاهدٌ على حكم «لا يُرى» في التركيب (off_screen_contradicted)
     meta["_clip_on_screen"] = {k: (c or {}).get("on_screen", "") for k, c in clips.items()}
-    rest = {i: c for i, c in clips.items() if i not in gem}
+    rest = {i: c for i, c in judged.items() if i not in gem}
     # القائمة قبل الخريطة: مقدّم الحلقة كما يعرّفه أولها يسمّي مجموعة المقدّم في الخريطة (ريل هرمز 1/11)
     restore = reserve_downloads(cfg, "speakers")
     try:
@@ -7520,7 +7550,7 @@ def _prune_mismatched(script: dict, clips: dict, cfg, deps: Deps, speakers: dict
     pending: dict = {}
     for members in _iter_runs(order):
         for i in members:
-            if i not in live:
+            if i not in live or i in trusted:
                 continue
             roster = rosters.get(live[i].get("video_id"))
             if i in gem:
@@ -8930,7 +8960,7 @@ RENDER_META_KEYS = (("render_roster", "roster"), ("render_roster_source", "roste
                     ("render_map_errors", "map_errors"), ("render_maps", "maps"), ("render_figures", "figures"),
                     ("render_gemini_speakers", "gemini_speakers"), ("render_gemini_errors", "gemini_errors"),
                     ("render_gemini_cost", "gemini_cost"), ("render_bg_track", "bg_track"),
-                    ("render_context_rebuild", "context_rebuild"))
+                    ("render_context_rebuild", "context_rebuild"), ("render_library_trusted", "library_trusted"))
 RENDER_KEYS = tuple(k for k, _ in RENDER_META_KEYS) + ("render_exact_selfcheck", "render_budget", "render_timing")
 
 
