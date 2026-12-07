@@ -604,6 +604,32 @@ def mark_actors(bites: list[dict], cfg) -> int:
     return changed
 
 
+def speaker_proof(b: dict, cfg) -> str:
+    """شاهد قائل المقطع في المكتبة (خالصة، قالب المكتبة الموثَّقة 7/12): ما يثبت أن الاسم المكتوب صاحب الكلام المسموع، أو "" بلا شاهد.
+    chyron/introduced: قرأ Gemini الاسم من شريط القناة أو من تعريف المقدّم بضيفه؛ original: الكلام من ظهور صاحبه الأصلي (meta_original
+    يشترط أن يُرى وهو يقوله)؛ actor: طرف في الحدث في ظهوره نفسه (مؤتمر، خطاب) والهوية فيه هي الخبر. المقدّم وغير المسمّى بلا شاهد.
+    الحكم هنا مرة واحدة: مقطع موثَّق القائل ومسموع الصوت لا يُعاد الحكم على قائله في التركيب (reel_render.library_trusted)."""
+    pc = _qcfg(cfg).get("speaker_proof") or {}
+    if not pc.get("enabled", True) or b.get("is_host") or not (b.get("speaker") or "").strip():
+        return ""
+    if b.get("original_of") and pc.get("original", True):
+        return "original"
+    if b.get("name_source") in (pc.get("sources") or ["chyron", "introduced"]):
+        return str(b["name_source"])
+    if pc.get("external_actor", True) and b.get("setting") == "external" and b.get("voice") == "actor":
+        return "actor"
+    return ""
+
+
+def mark_proof(bites: list[dict], cfg) -> int:
+    """يكتب speaker_proof على كل مقطع ويعيد عدد ما بلا شاهد."""
+    missing = 0
+    for b in bites:
+        b["speaker_proof"] = speaker_proof(b, cfg)
+        missing += not b["speaker_proof"]
+    return missing
+
+
 def pick_context(actors: list[dict], cfg) -> list[dict]:
     """مقاطع السياق المعروضة: حتى `context.max_shown`، المسمّى أولًا ثم الصوت الأصلي ثم الأقصر، ومتحدث واحد مرة؛ ويُعلَّم منها
     حتى `context.max_clips` (من متحدثين مختلفين) ضمن `context.max_seconds` للمقطع. يعيد [{n, selected}] بفهارس actors (من 1)."""
@@ -740,7 +766,8 @@ def cap_per_channel(questions: list[dict], bites: list[dict], cfg) -> int:
 def _rank(b: dict, fit: str) -> tuple:
     # المباشر قبل الضعيف، والرأي والتوقع قبل الواقعة والخبر (الريل منظورات لا نشرة)، والمقدّم آخرًا
     # ما طابق صوتُه كلامَه (meta_verify) قبل ما لم يُفحص: غير المفحوص قد يسقط في التركيب. بلا تحقق الكل سواء فلا يتغير شيء
-    return (not b.get("heard"), fit != "direct", b.get("type") not in ("opinion", "forecast"), bool(b.get("is_host")))
+    # والقائل الموثَّق بشاهد (speaker_proof) قبل غيره: غير الموثَّق يُعاد الحكم عليه في التركيب وقد يسقط
+    return (not b.get("heard"), not b.get("speaker_proof"), fit != "direct", b.get("type") not in ("opinion", "forecast"), bool(b.get("is_host")))
 
 
 def side_rank(a: dict, qsides: set, gsides: Counter) -> tuple[int, int]:
@@ -1005,6 +1032,11 @@ def _answer_box(k, qi: int, b: dict, a: dict, who: str, role: str, t: dict, qa: 
     elif (qa.get("verify") or {}).get("checked"):
         # القضيتان 1991 و1997: خمسة مقاطع بلا 🎧 اختيرت فحُذفت في التركيب، وغياب العلامة لا يُلحظ؛ علامة صريحة تقول إنه لم يُفحص
         weak += t.get("unheard_mark", " · ❔ لم يُفحص صوته")
+    # 👤 = قائله ثابت بشاهد (speaker_proof)؛ بلا شاهد يُعاد الحكم عليه في التركيب وقد يسقط
+    if b.get("speaker_proof"):
+        weak += t.get("proven_mark", " · 👤")
+    elif b.get("speaker_proof") == "":
+        weak += t.get("unproven_mark", " · ❔ قائله بلا شاهد")
     if role == "echo":
         label = t.get("echo_answer_box", "↩️ صدى{j} · {who} · {channel} · {seconds} ث{weak}").format(
             j=echo_j, who=who, channel=b.get("channel") or "", seconds=_fmt_sec(_sec(b)), weak=weak)
@@ -1101,7 +1133,7 @@ def public_bite(b: dict) -> dict:
     """ما يُحفظ في ملف الحالة العام: بلا ترجمة ولا كلام بلغته؛ الترجمة تُعرض في جسم القضية وحده (issue_body)."""
     return {k: b.get(k) for k in ("bite_id", "video_id", "channel", "bloc", "orientation", "speaker", "speaker_original",
                                   "speaker_role", "is_host", "type", "start", "end", "summary_ar", "setting", "source_channel",
-                                  "voice", "original_of", "heard")}
+                                  "voice", "original_of", "heard", "speaker_proof")}
 
 
 def process_topic(topic: dict, data: dict, cfg, client=None, fetch=None, now: datetime | None = None,
@@ -1201,6 +1233,11 @@ def _process_topic(topic: dict, data: dict, cfg, client=None, fetch=None, now: d
         # اقتراح الأسئلة أصلًا؛ مقاطع السياق (actors) لا يمسّها هذا
         mark_staff(bites, cfg)
         bites = analysts_only(bites, cfg, qa)
+        # 👤 (المكتبة الموثَّقة 7/12): شاهد القائل يُحسم هنا مرة، قبل أن تختار؛ وأطراف الحدث كذلك لأنهم مقاطع السياق
+        qa["unproven"] = mark_proof(bites, cfg)
+        mark_proof(actors, cfg)
+        if (_qcfg(cfg).get("speaker_proof") or {}).get("drop_unproven"):
+            bites = [b for b in bites if b.get("speaker_proof")]
         if len(bites) < int(q.get("min_bites", 4)):
             raise RuntimeError(t.get("few_bites", "مقاطع قليلة عن الموضوع: {n}").format(n=len(bites)))
         plan_info: dict = {}

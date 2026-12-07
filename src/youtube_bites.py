@@ -366,6 +366,8 @@ def bites_as_points(bites: list[dict], load_transcript=None) -> list[dict]:
             "bite_source": b.get("source", ""),
             # ريل 0ed7a636ee62: حكم Gemini وقت الاستخراج على ظهور المتكلم (most/partly/none)، شاهد ثانٍ على حكم التركيب
             "on_screen": b.get("on_screen", ""),
+            # شاهد القائل في المكتبة (meta_qa.speaker_proof، 7/12): مع الكلمات المسموعة المحفوظة لا يُعاد الحكم على قائله في التركيب
+            "speaker_proof": b.get("speaker_proof", "") or "",
         })
     return out
 
