@@ -295,7 +295,905 @@
     }
    ],
    "qa_requested_at": "2026-12-07T16:30:07.766841+00:00",
-   "selected_from": 2103
+   "selected_from": 2103,
+   "topic_issue": 2108,
+   "qa": {
+    "attempts": 1,
+    "at": "2026-12-07T16:31:31.944729+00:00",
+    "videos": [
+     {
+      "video_id": "aLv4jpkG54E",
+      "channel": "الجزيرة",
+      "bloc": "arabic",
+      "minutes": 60.0,
+      "bites": 18,
+      "rejected": 0
+     },
+     {
+      "video_id": "YhVH9_PYITQ",
+      "channel": "FRANCE 24",
+      "bloc": "french",
+      "minutes": 26.8,
+      "bites": 31,
+      "rejected": 0
+     },
+     {
+      "video_id": "jU0K7CLOmUQ",
+      "channel": "Habertürk",
+      "bloc": "turkish",
+      "minutes": 16.9,
+      "bites": 7,
+      "rejected": 0
+     },
+     {
+      "video_id": "jiwp-QHHqIU",
+      "channel": "Iran International",
+      "bloc": "persian",
+      "minutes": 12.0,
+      "bites": 3,
+      "rejected": 0
+     },
+     {
+      "video_id": "i3FON_eQSpU",
+      "channel": "ILTV",
+      "bloc": "israeli",
+      "minutes": 7.4,
+      "bites": 14,
+      "rejected": 0
+     },
+     {
+      "video_id": "NMgh0uPTodE",
+      "channel": "سكاي نيوز عربية",
+      "bloc": "arabic",
+      "minutes": 25.0,
+      "bites": 12,
+      "rejected": 1,
+      "rejected_why": {
+       "يتداخل مع مقطع قبله": 1
+      }
+     },
+     {
+      "video_id": "CnwE_ntvx7U",
+      "channel": "العربية",
+      "bloc": "arabic",
+      "minutes": 8.3,
+      "bites": 9,
+      "rejected": 0
+     }
+    ],
+    "video_scores": {
+     "hgab7d2O0w8": 0,
+     "OqH-tvkbyCw": 1,
+     "MOa0fLG0y9k": 2,
+     "Hz_Lr03Fyhk": 1,
+     "78XHs24axe0": 1,
+     "Zbe5KqLy-gM": 1,
+     "cODdDPcGsgQ": 2,
+     "u50NRjMg4sY": 2,
+     "lzIGuRYkQ28": 1,
+     "BI6zXCX0t3w": 1,
+     "3CXoPqzQTbg": 3,
+     "YhVH9_PYITQ": 3,
+     "_CqqQETWq9I": 2,
+     "uDV84E2dg9s": 2,
+     "USZGQxrojw4": 2,
+     "jU0K7CLOmUQ": 3,
+     "i3FON_eQSpU": 1,
+     "JcMRlbcYYj4": 1,
+     "0gm9F3gIKkw": 1,
+     "oAHP1VYxamg": 1,
+     "jiwp-QHHqIU": 2,
+     "VhuQoFn_UnY": 2,
+     "aLv4jpkG54E": 3,
+     "IsYANnABUrY": 1,
+     "nYENKcSGnuA": 2,
+     "pihrfqWkjlk": 1,
+     "RH7DxjrYgrE": 2,
+     "zX0rHchoof0": 2,
+     "CnwE_ntvx7U": 3,
+     "XR-E0qhXa_Q": 2,
+     "DL3X8x1ZFA4": 1,
+     "wMneicwhxb8": 2,
+     "H4UJnJF-JpM": 1,
+     "W2Pete2JhoU": 2,
+     "EFb26A8_1Ow": 3,
+     "wmU5de1zGzg": 1,
+     "4aH0PerbbAw": 3,
+     "NMgh0uPTodE": 3
+    },
+    "gemini_cost": 0.7915,
+    "gemini_rejected": 1,
+    "channels": 7,
+    "answer_channels": 6,
+    "originals": [
+     {
+      "bite_id": "aLv4jpkG54E:g2112",
+      "source_channel": "",
+      "found": false,
+      "queries": [
+       "בצלאל סמוטריץ' גנץ איזנקוט ממשלת אחדות נתניהו",
+       "סמוטריץ' נאום ממשלת איזנקוט מיעוט תקשורת",
+       "בצלאל סמוטריץ'"
+      ],
+      "candidate": "DjgmS9-VJk4",
+      "candidates": [
+       "ChbIpvvQ2ks",
+       "ioqunsenXFs",
+       "DjgmS9-VJk4"
+      ],
+      "reason": "لم يُعثر على الكلام"
+     },
+     {
+      "bite_id": "aLv4jpkG54E:g2684",
+      "source_channel": "",
+      "found": false,
+      "queries": [
+       "גדי איזנקוט נאום הממשלה החדשה",
+       "Gadi Eisenkot speech forming new government Israel",
+       "גדי איזנקוט הצהרה לתקשורת החלפת הממשלה",
+       "גדי איזנקוט"
+      ],
+      "candidate": "yhNJl0IvEbk",
+      "candidates": [
+       "hF5_BM5dKY8",
+       "oc4Nw9MdAdg",
+       "yhNJl0IvEbk"
+      ],
+      "reason": "لم يُعثر على الكلام"
+     },
+     {
+      "bite_id": "YhVH9_PYITQ:g1656",
+      "source_channel": "",
+      "found": false,
+      "queries": [
+       "سيرج بربيري بيروت آيزنكوت الحكومة لبنان",
+       "Serge Berberi Beirut France 24 Eisenkot government Lebanon",
+       "Serge Berberi France 24 Beyrouth Eisenkot gouvernement",
+       "Serge Berberi"
+      ],
+      "reason": "لا مرشّح"
+     },
+     {
+      "bite_id": "jiwp-QHHqIU:g93",
+      "source_channel": "",
+      "found": false,
+      "queries": [
+       "اسحاق هرتزوگ آیزنکوت تشکیل دولت",
+       "Herzog Eisenkot government formation congratulates",
+       "هרצוג איזנקוט הקמת הממשלה خطاب",
+       "اسحاق هرتزوگ"
+      ],
+      "candidate": "su2djm-NZFg",
+      "candidates": [
+       "qBoMCCFYuMo",
+       "JAVNNdchYZ4",
+       "su2djm-NZFg"
+      ],
+      "reason": "لم يُعثر على الكلام"
+     }
+    ],
+    "originals_found": 0,
+    "read_dropped": 11,
+    "read_dropped_speakers": [
+     "إسحاق هرتزوغ",
+     "بتسلئيل سموتريتش",
+     "سيرج بربيري",
+     "غادي آيزنكوت",
+     "يوسف جبارين"
+    ],
+    "source": "gemini",
+    "failures": [],
+    "not_analysts": {
+     "kind": 1
+    },
+    "unproven": 0,
+    "audit": {
+     "checked": 82,
+     "errors": 0,
+     "dropped": [
+      {
+       "bite_id": "YhVH9_PYITQ:g221",
+       "channel": "FRANCE 24",
+       "reason": "ملخّص النقطة ينسبها إلى شخص آخر: مقدّم البرنامج"
+      },
+      {
+       "bite_id": "YhVH9_PYITQ:g246",
+       "channel": "FRANCE 24",
+       "reason": "ملخّص النقطة ينسبها إلى شخص آخر: مقدّم البرنامج"
+      },
+      {
+       "bite_id": "YhVH9_PYITQ:g393",
+       "channel": "FRANCE 24",
+       "reason": "ملخّص النقطة ينسبها إلى شخص آخر: مقدّم البرنامج"
+      },
+      {
+       "bite_id": "YhVH9_PYITQ:g414",
+       "channel": "FRANCE 24",
+       "reason": "ملخّص النقطة ينسبها إلى شخص آخر: مقدّم البرنامج"
+      },
+      {
+       "bite_id": "YhVH9_PYITQ:g540",
+       "channel": "FRANCE 24",
+       "reason": "ملخّص النقطة ينسبها إلى شخص آخر: مقدّم البرنامج"
+      },
+      {
+       "bite_id": "YhVH9_PYITQ:g603",
+       "channel": "FRANCE 24",
+       "reason": "ملخّص النقطة ينسبها إلى شخص آخر: مقدّم البرنامج"
+      },
+      {
+       "bite_id": "YhVH9_PYITQ:g641",
+       "channel": "FRANCE 24",
+       "reason": "ملخّص النقطة ينسبها إلى شخص آخر: مقدّم البرنامج"
+      },
+      {
+       "bite_id": "YhVH9_PYITQ:g2990",
+       "channel": "FRANCE 24",
+       "reason": "ملخّص النقطة ينسبها إلى شخص آخر: ستيفان عمار"
+      },
+      {
+       "bite_id": "YhVH9_PYITQ:g3024",
+       "channel": "FRANCE 24",
+       "reason": "ملخّص النقطة ينسبها إلى شخص آخر: ستيفان عمار"
+      }
+     ]
+    },
+    "plan": {
+     "attempts": [
+      {
+       "model": "claude-sonnet-5",
+       "stop_reason": "tool_use",
+       "bites": 73,
+       "rows": 5,
+       "raw_type": "list",
+       "answers": 25,
+       "bad_n": 0,
+       "error": ""
+      }
+     ]
+    },
+    "verify": {
+     "checked": 24,
+     "ok": 10,
+     "no_match": 1,
+     "failed": 13,
+     "no_text": 0,
+     "left": 1,
+     "audio_seconds": 752,
+     "skipped": "",
+     "cut_off": 10,
+     "units": 19,
+     "seconds": 480
+    },
+    "capped": 5,
+    "selected_seconds": 104.7,
+    "status": "ready",
+    "titles": [
+     "هل تصمد حكومة آيزنكوت أمام ضغوط اليمين والحريديم؟",
+     "لماذا أعلن آيزنكوت تشكيل الحكومة في اللحظة الأخيرة؟",
+     "ما ثمن اعتماد آيزنكوت على النواب العرب والحريديم؟"
+    ],
+    "questions": [
+     {
+      "text": "لماذا تسرع آيزنكوت بإعلان تشكيل الحكومة قبل انتهاء المهلة؟",
+      "answers": [
+       {
+        "n": 1,
+        "fit": "direct",
+        "view": "وفاء بوعد عدم طلب تمديد",
+        "side": "آيزنكوت",
+        "view_count": 1,
+        "selected": true,
+        "bite_id": "aLv4jpkG54E:g1121"
+       },
+       {
+        "n": 13,
+        "fit": "direct",
+        "view": "تفادي ضغوط اليمين بالتمديد",
+        "side": "آيزنكوت",
+        "view_count": 1,
+        "selected": true,
+        "bite_id": "NMgh0uPTodE:g237"
+       },
+       {
+        "n": 15,
+        "fit": "direct",
+        "view": "خشية ضياع الفرصة الممنوحة",
+        "side": "آيزنكوت",
+        "view_count": 1,
+        "selected": false,
+        "bite_id": "NMgh0uPTodE:g509"
+       },
+       {
+        "n": 18,
+        "fit": "weak",
+        "view": "التمديد يمنح نتنياهو فرص انشقاق",
+        "side": "آيزنكوت",
+        "view_count": 1,
+        "selected": false,
+        "bite_id": "CnwE_ntvx7U:g325"
+       }
+      ]
+     },
+     {
+      "text": "ما العقبة الداخلية الأكبر أمام ائتلاف آيزنكوت؟",
+      "answers": [
+       {
+        "n": 5,
+        "fit": "direct",
+        "view": "نائبان بحزبه يعارضان حكومة الأقلية",
+        "view_count": 1,
+        "selected": false,
+        "bite_id": "YhVH9_PYITQ:g51"
+       },
+       {
+        "n": 11,
+        "fit": "direct",
+        "view": "نواب حزبه يرفضون العرب والحريديم معا",
+        "view_count": 1,
+        "selected": true,
+        "bite_id": "i3FON_eQSpU:g1208"
+       },
+       {
+        "n": 19,
+        "fit": "direct",
+        "view": "رفض نواب يمينيين بحزبه التحالف مع العرب",
+        "side": "آيزنكوت",
+        "view_count": 1,
+        "selected": true,
+        "bite_id": "CnwE_ntvx7U:g611"
+       },
+       {
+        "n": 17,
+        "fit": "direct",
+        "view": "تعثر تجنيد الحريديم وخلاف الاعتماد على العرب",
+        "view_count": 1,
+        "selected": false,
+        "bite_id": "CnwE_ntvx7U:g243"
+       }
+      ]
+     },
+     {
+      "text": "ما الثمن الذي دفعه آيزنكوت للحريديم مقابل دعمهم؟",
+      "answers": [
+       {
+        "n": 7,
+        "fit": "direct",
+        "view": "إعفاء طلاب المعاهد الدينية من الجيش",
+        "view_count": 1,
+        "selected": false,
+        "bite_id": "YhVH9_PYITQ:g1184"
+       },
+       {
+        "n": 12,
+        "fit": "direct",
+        "view": "الحريديم يحصلون على كل مطالبهم",
+        "view_count": 1,
+        "selected": false,
+        "bite_id": "i3FON_eQSpU:g1338"
+       },
+       {
+        "n": 16,
+        "fit": "direct",
+        "view": "إقرار قانون التجنيد دون طعن قضائي",
+        "view_count": 1,
+        "selected": false,
+        "bite_id": "NMgh0uPTodE:g2800"
+       }
+      ]
+     },
+     {
+      "text": "ما العامل المشترك الذي وحّد أطراف ائتلاف آيزنكوت المتباينة؟",
+      "answers": [
+       {
+        "n": 6,
+        "fit": "direct",
+        "view": "ضرورة إزاحة نتنياهو",
+        "side": "آيزنكوت",
+        "view_count": 2,
+        "selected": false,
+        "bite_id": "YhVH9_PYITQ:g1000"
+       },
+       {
+        "n": 10,
+        "fit": "direct",
+        "view": "ضرورة إزاحة نتنياهو",
+        "side": "آيزنكوت",
+        "view_count": 2,
+        "selected": false,
+        "bite_id": "jU0K7CLOmUQ:g468"
+       },
+       {
+        "n": 9,
+        "fit": "weak",
+        "view": "بنية أيديولوجية غير متجانسة",
+        "view_count": 1,
+        "selected": false,
+        "bite_id": "jU0K7CLOmUQ:g50"
+       },
+       {
+        "n": 2,
+        "fit": "direct",
+        "view": "إسقاط نهج نتنياهو السياسي",
+        "side": "آيزنكوت",
+        "view_count": 1,
+        "selected": false,
+        "bite_id": "aLv4jpkG54E:g1212"
+       }
+      ]
+     },
+     {
+      "text": "كيف يسعى نتنياهو لإفشال حكومة آيزنكوت؟",
+      "answers": [
+       {
+        "n": 8,
+        "fit": "weak",
+        "view": "استغلال دعم العرب سياسيا لاحقا",
+        "side": "نتنياهو",
+        "view_count": 1,
+        "selected": false,
+        "bite_id": "YhVH9_PYITQ:g2071"
+       },
+       {
+        "n": 14,
+        "fit": "direct",
+        "view": "ضغط مباشر على نواب حزب آيزنكوت",
+        "side": "نتنياهو",
+        "view_count": 1,
+        "selected": false,
+        "bite_id": "NMgh0uPTodE:g266"
+       },
+       {
+        "n": 3,
+        "fit": "direct",
+        "view": "عرقلة برلمانية من كتلة يمينية متماسكة",
+        "view_count": 1,
+        "selected": false,
+        "bite_id": "aLv4jpkG54E:g1302"
+       },
+       {
+        "n": 4,
+        "fit": "direct",
+        "view": "تعبئة الشارع والتحريض العنيف",
+        "view_count": 1,
+        "selected": false,
+        "bite_id": "aLv4jpkG54E:g1455"
+       }
+      ]
+     }
+    ],
+    "context": [],
+    "bites": [
+     {
+      "bite_id": "aLv4jpkG54E:g1121",
+      "video_id": "aLv4jpkG54E",
+      "channel": "الجزيرة",
+      "bloc": "arabic",
+      "orientation": "قطري",
+      "speaker": "مهند مصطفى",
+      "speaker_original": "مهند مصطفى",
+      "speaker_role": "أكاديمي وخبير بالشؤون الإسرائيلية",
+      "is_host": false,
+      "type": "opinion",
+      "start": 1121.0,
+      "end": 1147.0,
+      "summary_ar": "يرى أن إعلان آيزنكوت تشكيل الحكومة جاء للوفاء بوعده بعدم طلب تمديد مهلة التكليف.",
+      "setting": "studio",
+      "source_channel": "",
+      "voice": "analyst",
+      "original_of": null,
+      "heard": null,
+      "speaker_proof": "chyron",
+      "audited": true
+     },
+     {
+      "bite_id": "aLv4jpkG54E:g1212",
+      "video_id": "aLv4jpkG54E",
+      "channel": "الجزيرة",
+      "bloc": "arabic",
+      "orientation": "قطري",
+      "speaker": "مهند مصطفى",
+      "speaker_original": "مهند مصطفى",
+      "speaker_role": "أكاديمي وخبير بالشؤون الإسرائيلية",
+      "is_host": false,
+      "type": "opinion",
+      "start": 1212.0,
+      "end": 1236.0,
+      "summary_ar": "يبين أن الهدف الأساسي لمعسكر آيزنكوت هو إسقاط نهج نتنياهو وثقافته السياسية الممتدة لسنوات.",
+      "setting": "studio",
+      "source_channel": "",
+      "voice": "analyst",
+      "original_of": null,
+      "heard": null,
+      "speaker_proof": "chyron",
+      "audited": true
+     },
+     {
+      "bite_id": "aLv4jpkG54E:g1302",
+      "video_id": "aLv4jpkG54E",
+      "channel": "الجزيرة",
+      "bloc": "arabic",
+      "orientation": "قطري",
+      "speaker": "طارق حمود",
+      "speaker_original": "طارق حمود",
+      "speaker_role": "باحث في المركز العربي للأبحاث ودراسة السياسات",
+      "is_host": false,
+      "type": "forecast",
+      "start": 1302.0,
+      "end": 1324.0,
+      "summary_ar": "يتوقع أن تعرقل الكتلة اليمينية عمل حكومة آيزنكوت مما قد يقود لانتخابات جديدة في غضون أشهر.",
+      "setting": "studio",
+      "source_channel": "",
+      "voice": "analyst",
+      "original_of": null,
+      "heard": null,
+      "speaker_proof": "chyron",
+      "audited": true
+     },
+     {
+      "bite_id": "aLv4jpkG54E:g1455",
+      "video_id": "aLv4jpkG54E",
+      "channel": "الجزيرة",
+      "bloc": "arabic",
+      "orientation": "قطري",
+      "speaker": "مهند مصطفى",
+      "speaker_original": "مهند مصطفى",
+      "speaker_role": "أكاديمي وخبير بالشؤون الإسرائيلية",
+      "is_host": false,
+      "type": "forecast",
+      "start": 1455.0,
+      "end": 1472.0,
+      "summary_ar": "يتوقع لجوء اليمين إلى الشارع والتحريض العنيف لنزع الشرعية عن حكومة آيزنكوت.",
+      "setting": "studio",
+      "source_channel": "",
+      "voice": "analyst",
+      "original_of": null,
+      "heard": null,
+      "speaker_proof": "chyron",
+      "audited": true
+     },
+     {
+      "bite_id": "YhVH9_PYITQ:g51",
+      "video_id": "YhVH9_PYITQ",
+      "channel": "FRANCE 24",
+      "bloc": "french",
+      "orientation": "فرنسي حكومي",
+      "speaker": "ستيفان عمار",
+      "speaker_original": "Stéphane Amar",
+      "speaker_role": "مراسل فرانس 24 في القدس",
+      "is_host": false,
+      "type": "fact",
+      "start": 47.9,
+      "end": 73.68,
+      "summary_ar": "عمار ينقل أن نائبين على الأقل من حزب غادي آيزنكوت يعارضان حكومة الأقلية المدعومة من الأحزاب العربية.",
+      "setting": "studio",
+      "source_channel": "",
+      "voice": "analyst",
+      "original_of": null,
+      "heard": true,
+      "speaker_proof": "chyron",
+      "audited": true
+     },
+     {
+      "bite_id": "YhVH9_PYITQ:g1000",
+      "video_id": "YhVH9_PYITQ",
+      "channel": "FRANCE 24",
+      "bloc": "french",
+      "orientation": "فرنسي حكومي",
+      "speaker": "غوتييه ريبينسكي",
+      "speaker_original": "Gauthier Rybinski",
+      "speaker_role": "محلل الشؤون الدولية في فرانس 24",
+      "is_host": false,
+      "type": "opinion",
+      "start": 999.68,
+      "end": 1016.18,
+      "summary_ar": "ريبينسكي يرى أن الضرورة المطلقة المتمثلة في إزاحة نتنياهو هي التي وحدت أطراف الحكومة الهجينة.",
+      "setting": "studio",
+      "source_channel": "",
+      "voice": "analyst",
+      "original_of": null,
+      "heard": true,
+      "speaker_proof": "chyron",
+      "audited": true
+     },
+     {
+      "bite_id": "YhVH9_PYITQ:g1184",
+      "video_id": "YhVH9_PYITQ",
+      "channel": "FRANCE 24",
+      "bloc": "french",
+      "orientation": "فرنسي حكومي",
+      "speaker": "ستيفان عمار",
+      "speaker_original": "Stéphane Amar",
+      "speaker_role": "مراسل فرانس 24 في القدس",
+      "is_host": false,
+      "type": "fact",
+      "start": 1184.0,
+      "end": 1213.0,
+      "summary_ar": "عمار يذكر شروط الأحزاب الحريدية لدعم آيزنكوت والمتمثلة في قانون إعفاء طلاب المعاهد الدينية من الجيش.",
+      "setting": "studio",
+      "source_channel": "",
+      "voice": "analyst",
+      "original_of": null,
+      "heard": null,
+      "speaker_proof": "chyron",
+      "audited": true
+     },
+     {
+      "bite_id": "YhVH9_PYITQ:g2071",
+      "video_id": "YhVH9_PYITQ",
+      "channel": "FRANCE 24",
+      "bloc": "french",
+      "orientation": "فرنسي حكومي",
+      "speaker": "غوتييه ريبينسكي",
+      "speaker_original": "Gauthier Rybinski",
+      "speaker_role": "محلل الشؤون الدولية في فرانس 24",
+      "is_host": false,
+      "type": "opinion",
+      "start": 2070.26,
+      "end": 2094.98,
+      "summary_ar": "ريبينسكي يوضح أن نتنياهو سيستغل دعم الأحزاب العربية لآيزنكوت لتبرير تعثر سياساته.",
+      "setting": "studio",
+      "source_channel": "",
+      "voice": "analyst",
+      "original_of": null,
+      "heard": true,
+      "speaker_proof": "chyron",
+      "audited": true
+     },
+     {
+      "bite_id": "jU0K7CLOmUQ:g50",
+      "video_id": "jU0K7CLOmUQ",
+      "channel": "Habertürk",
+      "bloc": "turkish",
+      "orientation": "قريب من الحكومة",
+      "speaker": "إلتشين باشول",
+      "speaker_original": "Elçin Başol",
+      "speaker_role": "أكاديمية تركية بجامعة أيدين عدنان مندريس",
+      "is_host": false,
+      "type": "opinion",
+      "start": 50.0,
+      "end": 68.0,
+      "summary_ar": "إلتشين باشول ترى أن التحالف السياسي المتشكل حول غادي آيزنكوت ذو بنية غير متجانسة أيديولوجيًا ما يطرح تساؤلًا حول قدرة مناهضة بنيامين نتنياهو على إبقائه متماسكًا.",
+      "setting": "studio",
+      "source_channel": "",
+      "voice": "analyst",
+      "original_of": null,
+      "heard": null,
+      "speaker_proof": "chyron",
+      "audited": true
+     },
+     {
+      "bite_id": "jU0K7CLOmUQ:g468",
+      "video_id": "jU0K7CLOmUQ",
+      "channel": "Habertürk",
+      "bloc": "turkish",
+      "orientation": "قريب من الحكومة",
+      "speaker": "غوخان تشينكارا",
+      "speaker_original": "Gökhan Çınkara",
+      "speaker_role": "أكاديمي وخبير تركي في شؤون الشرق الأوسط",
+      "is_host": false,
+      "type": "opinion",
+      "start": 468.38,
+      "end": 498.88,
+      "summary_ar": "غوخان تشينكارا يرى أن الدافع الأوحد لتوحيد أطراف حكومة التغيير والإصلاح برئاسة غادي آيزنكوت هو معارضة رئيس الوزراء الإسرائيلي بنيامين نتنياهو.",
+      "setting": "studio",
+      "source_channel": "",
+      "voice": "analyst",
+      "original_of": null,
+      "heard": true,
+      "speaker_proof": "chyron",
+      "audited": true
+     },
+     {
+      "bite_id": "i3FON_eQSpU:g1208",
+      "video_id": "i3FON_eQSpU",
+      "channel": "ILTV",
+      "bloc": "israeli",
+      "orientation": "يمين",
+      "speaker": "بن درور يميني",
+      "speaker_original": "Ben-Dror Yemini",
+      "speaker_role": "صحفي ومحلل سياسي إسرائيلي",
+      "is_host": false,
+      "type": "opinion",
+      "start": 1207.98,
+      "end": 1237.68,
+      "summary_ar": "يميني يوضح أن نوابًا من حزب يشار يدعمون بينيت ويرفضون التحالف مع الأحزاب العربية أو التنازل للحريديم.",
+      "setting": "studio",
+      "source_channel": "",
+      "voice": "analyst",
+      "original_of": null,
+      "heard": true,
+      "speaker_proof": "chyron",
+      "audited": true
+     },
+     {
+      "bite_id": "i3FON_eQSpU:g1338",
+      "video_id": "i3FON_eQSpU",
+      "channel": "ILTV",
+      "bloc": "israeli",
+      "orientation": "يمين",
+      "speaker": "بن درور يميني",
+      "speaker_original": "Ben-Dror Yemini",
+      "speaker_role": "صحفي ومحلل سياسي إسرائيلي",
+      "is_host": false,
+      "type": "opinion",
+      "start": 1337.7,
+      "end": 1366.58,
+      "summary_ar": "يميني يؤكد أن تسريبات الاتفاق تفيد بحصول الحريديم على كامل مطالبهم مقابل دعم ائتلاف آيزنكوت.",
+      "setting": "studio",
+      "source_channel": "",
+      "voice": "analyst",
+      "original_of": null,
+      "heard": true,
+      "speaker_proof": "chyron",
+      "audited": true
+     },
+     {
+      "bite_id": "NMgh0uPTodE:g237",
+      "video_id": "NMgh0uPTodE",
+      "channel": "سكاي نيوز عربية",
+      "bloc": "arabic",
+      "orientation": "إماراتي",
+      "speaker": "علي واكد",
+      "speaker_original": "Ali Waked",
+      "speaker_role": "صحفي متخصص في الشؤون الإسرائيلية",
+      "is_host": false,
+      "type": "opinion",
+      "start": 237.0,
+      "end": 260.0,
+      "summary_ar": "يرى أن إعلان آيزنكوت تشكيل الحكومة هدف إلى تفادي طلب تمديد المهلة أمام ضغوط اليمين.",
+      "setting": "studio",
+      "source_channel": "",
+      "voice": "analyst",
+      "original_of": null,
+      "heard": null,
+      "speaker_proof": "chyron",
+      "audited": true
+     },
+     {
+      "bite_id": "NMgh0uPTodE:g266",
+      "video_id": "NMgh0uPTodE",
+      "channel": "سكاي نيوز عربية",
+      "bloc": "arabic",
+      "orientation": "إماراتي",
+      "speaker": "علي واكد",
+      "speaker_original": "Ali Waked",
+      "speaker_role": "صحفي متخصص في الشؤون الإسرائيلية",
+      "is_host": false,
+      "type": "fact",
+      "start": 266.0,
+      "end": 294.0,
+      "summary_ar": "يشير إلى ممارسة معسكر نتنياهو ضغوطا كبرى على نواب حزب آيزنكوت لثنيهم عن التصويت للحكومة.",
+      "setting": "studio",
+      "source_channel": "",
+      "voice": "analyst",
+      "original_of": null,
+      "heard": null,
+      "speaker_proof": "chyron",
+      "audited": true
+     },
+     {
+      "bite_id": "NMgh0uPTodE:g509",
+      "video_id": "NMgh0uPTodE",
+      "channel": "سكاي نيوز عربية",
+      "bloc": "arabic",
+      "orientation": "إماراتي",
+      "speaker": "إيلي نيسان",
+      "speaker_original": "Eli Nissan",
+      "speaker_role": "كاتب وباحث سياسي إسرائيلي",
+      "is_host": false,
+      "type": "opinion",
+      "start": 509.0,
+      "end": 542.0,
+      "summary_ar": "يرى أن آيزنكوت اضطر لإعلان التشكيل خشية تفويت الفرصة الممنوحة له.",
+      "setting": "studio",
+      "source_channel": "",
+      "voice": "analyst",
+      "original_of": null,
+      "heard": null,
+      "speaker_proof": "chyron",
+      "audited": true
+     },
+     {
+      "bite_id": "NMgh0uPTodE:g2800",
+      "video_id": "NMgh0uPTodE",
+      "channel": "سكاي نيوز عربية",
+      "bloc": "arabic",
+      "orientation": "إماراتي",
+      "speaker": "مفيد مرعي",
+      "speaker_original": "Mufid Mari",
+      "speaker_role": "عضو كنيست إسرائيلي سابق",
+      "is_host": false,
+      "type": "opinion",
+      "start": 2800.42,
+      "end": 2824.24,
+      "summary_ar": "يوضح أن التوافق على قانون التجنيد يمثل الشرط الأساسي لانضمام حزب يهودوت هتوراه للحكومة.",
+      "setting": "studio",
+      "source_channel": "",
+      "voice": "analyst",
+      "original_of": null,
+      "heard": true,
+      "speaker_proof": "chyron",
+      "audited": true
+     },
+     {
+      "bite_id": "CnwE_ntvx7U:g243",
+      "video_id": "CnwE_ntvx7U",
+      "channel": "العربية",
+      "bloc": "arabic",
+      "orientation": "سعودي",
+      "speaker": "رازي طاطور",
+      "speaker_original": "Razi Tatour",
+      "speaker_role": "مراسل قناة العربية في القدس",
+      "is_host": false,
+      "type": "fact",
+      "start": 243.0,
+      "end": 267.0,
+      "summary_ar": "مراسل العربية رازي طاطور يشرح أسباب تعثر تشكيل الحكومة بسبب الخلافات حول تجنيد الحريديم والاعتماد على العرب.",
+      "setting": "studio",
+      "source_channel": "",
+      "voice": "analyst",
+      "original_of": null,
+      "heard": null,
+      "speaker_proof": "chyron",
+      "audited": true
+     },
+     {
+      "bite_id": "CnwE_ntvx7U:g325",
+      "video_id": "CnwE_ntvx7U",
+      "channel": "العربية",
+      "bloc": "arabic",
+      "orientation": "سعودي",
+      "speaker": "رازي طاطور",
+      "speaker_original": "Razi Tatour",
+      "speaker_role": "مراسل قناة العربية في القدس",
+      "is_host": false,
+      "type": "opinion",
+      "start": 325.0,
+      "end": 343.0,
+      "summary_ar": "مراسل العربية رازي طاطور يعتبر أن طلب التمديد سيمنح بنيامين نتنياهو فرصة إحداث انشقاقات تفشل حكومة غادي آيزنكوت.",
+      "setting": "studio",
+      "source_channel": "",
+      "voice": "analyst",
+      "original_of": null,
+      "heard": null,
+      "speaker_proof": "chyron",
+      "audited": true
+     },
+     {
+      "bite_id": "CnwE_ntvx7U:g611",
+      "video_id": "CnwE_ntvx7U",
+      "channel": "العربية",
+      "bloc": "arabic",
+      "orientation": "سعودي",
+      "speaker": "مجدي الحلبي",
+      "speaker_original": "Majdi Al-Halabi",
+      "speaker_role": "مستشار قناة العربية للشؤون الإسرائيلية",
+      "is_host": false,
+      "type": "opinion",
+      "start": 611.0,
+      "end": 637.0,
+      "summary_ar": "المحلل مجدي الحلبي يرى أن العقدة الأساسية أمام غادي آيزنكوت تكمن في رفض نواب يمينيين داخل حزبه التحالف مع العرب.",
+      "setting": "studio",
+      "source_channel": "",
+      "voice": "analyst",
+      "original_of": null,
+      "heard": null,
+      "speaker_proof": "chyron",
+      "audited": true
+     }
+    ],
+    "error": "",
+    "extracted": 73,
+    "cost": {
+     "claude": {
+      "claude-haiku-5-5": 0.01154,
+      "claude-sonnet-5": 0.0739
+     },
+     "gemini": 0.7915,
+     "proxy_bytes": 38810876
+    }
+   }
   },
   {
    "id": "fb688344dbe7",
