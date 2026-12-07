@@ -8279,6 +8279,78 @@ def test_meta_answers_analysts_1904() -> None:
         shutil.rmtree(d, ignore_errors=True)
 
 
+def test_meta_verify_sections_0712() -> None:
+    """فحص 7/12 (القالب، الخطوة الثالثة): الفيديو كان وحدة تنزيل واحدة تنزّل أقسامه بالتتابع، فقسم عالق يقطع كل مقاطع فيديوه
+    (failed 12–18 من 22–30 في تقارير 27/11–5/12). الآن كل قسم وحدة بخانتها ومهلتها، والترتيب بأولوية المقاطع لا بالفيديو."""
+    import copy
+
+    from src import bite_audio, meta_verify
+    from src.config import load_config as real_load
+
+    base = real_load()
+    v = base.path("youtube.meta_topics.qa.verify")
+    check("0712: الإعداد — وحدة التنزيل القسم ومهلتها 150 ث", (v.get("unit"), v.get("section_seconds")) == ("section", 150), v)
+    cfg = copy.deepcopy(base)
+    cfg["youtube"]["meta_topics"]["qa"]["verify"].update(budget_seconds=100, section_seconds=30, parallel=2, poll_seconds=1)
+    now = [0.0]
+    clock = lambda: now[0]  # noqa: E731
+
+    def sleep(sec):
+        now[0] += sec
+    launches: list = []
+
+    class H:
+        def __init__(self, vid, ranges, out):
+            self.vid, self.ranges = vid, list(ranges)
+            # القسم الأول من الفيديو «a» عالق، وكل قسم غيره ينزل في 5 ث
+            self.ready_at = now[0] + (10 ** 6 if (vid, int(self.ranges[0][0])) == ("a", 40) else 5)
+            self.dead = False
+            launches.append((vid, [list(r) for r in self.ranges]))
+
+        def done(self):
+            return now[0] >= self.ready_at
+
+        def sections(self):
+            return [(a, b, Path(f"/tmp/sec_{self.vid}_{a}.mp4")) for a, b in self.ranges] if self.done() and not self.dead else []
+
+        def error(self):
+            return ""
+
+        def bytes(self):
+            return 0
+
+        def kill(self):
+            if not self.done():
+                self.dead = True
+
+    def bite(vid, at):
+        return {"video_id": vid, "bite_id": f"{vid}:g{at}", "start": float(at), "end": at + 10.0, "language": "en",
+                "text_original": "alpha beta gamma delta epsilon"}
+
+    def cut(src, start, end, tmp):
+        return Path(f"{src}#{start}")
+
+    def transcribe(path, lang, c):
+        now[0] += 1
+        return [(10 + j, 10 + j + 0.4, w) for j, w in enumerate("alpha beta gamma delta epsilon".split())]
+    deps = bite_audio.Deps(cut=cut, transcribe=transcribe, selfcheck=lambda c: (True, ""))
+    # أولوية: مقطع a@60 (قسمه عالق)، ثم b@60، ثم a@300 وa@600 (قسمان آخران من الفيديو نفسه)
+    targets = [bite("a", 60), bite("b", 60), bite("a", 300), bite("a", 600)]
+    units = meta_verify.work_units(targets, {"a": [(40, 90), (280, 330), (580, 630)], "b": [(40, 90)]}, 20, cfg)
+    check("0712: وحدة لكل قسم بترتيب أولوية مقاطعها", [u for u, _, _ in units] == ["a@40", "b@40", "a@280", "a@580"], units)
+    stats = meta_verify.verify(targets, cfg, deps, launch=lambda vid, r, out: H(vid, r, out), clock=clock, sleep=sleep)
+    check("0712: قسم عالق لا يقطع غيره من فيديوه — فُحصت الثلاثة الأخرى، وحده بلا حكم بمهلته",
+          (stats["checked"], stats["ok"], stats["failed"], stats["units"]) == (4, 3, 1, 4)
+          and targets[0]["audio"].get("error") == "تجاوز تنزيل قسمه مهلته"
+          and all(t.get("heard") for t in targets[1:]) and all(len(r) == 1 for _, r in launches), (stats, launches))
+    old = copy.deepcopy(cfg)
+    old["youtube"]["meta_topics"]["qa"]["verify"]["unit"] = "video"
+    check("0712: unit: video ← وحدة لكل فيديو كما كان",
+          [u for u, _, _ in meta_verify.work_units(targets, {"a": [(40, 90), (280, 330)], "b": [(40, 90)]}, 20, old)] == ["a", "b"])
+    check("0712: مهلة القسم لا تقل عن section_seconds، وحين لا ينتظر أحد المهلة كلها له",
+          meta_verify.unit_limit(10, cfg) == 30 and meta_verify.unit_limit(2, cfg) == 100, (meta_verify.unit_limit(10, cfg),))
+
+
 def test_meta_verify_deadline_1904() -> None:
     """قضية 1904: تنزيل صوت فيديو واحد أخذ 27 دقيقة ونصفًا والمهلة ثمانٍ، فتأخرت قضية الأسئلة 38 دقيقة ولم يُفحص مقطع، وقُطع
     الموضوع التالي عند مهلة التشغيلة. المهلة حدّ فعلي: تنزيلات في عمليات فرعية تُقتل عندها، وعدة فيديوهات معًا، وفيديو واحد لا يحجز
@@ -8293,12 +8365,13 @@ def test_meta_verify_deadline_1904() -> None:
     base = real_load()
     v = base.path("youtube.meta_topics.qa.verify")
     # رُفعت المهلة في القضيتين 1991 و1997 (فُحص 5 من 27): ثماني دقائق وأربعة تنزيلات معًا
-    check("1904: الإعداد — مهلة ثماني دقائق، وطريق التركيب أولًا، وأربعة تنزيلات معًا",
+    check("1904: الإعداد — مهلة ثماني دقائق، وطريق التركيب أولًا، وستة تنزيلات معًا (أقسام منذ 7/12)",
           (v.get("budget_seconds"), v.get("download"), v.get("parallel"), v.get("video_seconds"), v.get("clip_height"))
-          == (480, "clip", 4, 240, 144), v)
+          == (480, "clip", 6, 240, 144), v)
 
     cfg = copy.deepcopy(base)
-    cfg["youtube"]["meta_topics"]["qa"]["verify"].update(budget_seconds=70, video_seconds=40, parallel=2, poll_seconds=1)
+    cfg["youtube"]["meta_topics"]["qa"]["verify"].update(budget_seconds=70, video_seconds=40, parallel=2, poll_seconds=1,
+                                                         unit="video")
     now = [0.0]
     clock = lambda: now[0]  # noqa: E731
 

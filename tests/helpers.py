@@ -71,6 +71,10 @@ def load_config(path=None):
     la = (((cfg.get("youtube") or {}).get("meta_topics") or {}).get("qa") or {}).get("library_audit")
     if isinstance(la, dict):
         la["enabled"] = False
+    # وحدة التنزيل بالقسم (7/12): اختبارات meta_verify القديمة تعدّ تنزيلًا لكل فيديو؛ test_meta_verify_sections_0712 يطلبه
+    vf = (((cfg.get("youtube") or {}).get("meta_topics") or {}).get("qa") or {}).get("verify")
+    if isinstance(vf, dict):
+        vf["unit"] = "video"
     hs = cfg.get("reel", {}).get("hook_search") if isinstance(cfg.get("reel"), dict) else None
     if isinstance(hs, dict):
         hs["require_footage_title"] = True

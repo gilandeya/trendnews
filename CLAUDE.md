@@ -1995,6 +1995,13 @@ step (`article.wide_days`).
   إعادة نهاية (recheck) هنا: مقاطع Gemini بلا أسطر. `library_audit.enabled: false` ← كما كان؛ `tests.helpers.load_config` يطفئه، والاختبار
   `tests/test_youtube.py:test_library_audit_0712`.
 
+- **🎧 كل قسم وحدة تنزيل (الخطوة الثالثة، `meta_verify.work_units`/`unit_limit`):** تقارير `qa.verify` من 27/11 إلى 5/12 أظهرت أن
+  الفحص يُكمل نحو نصف المقاطع: الفيديو كان وحدة واحدة تنزّل أقسامه بالتتابع، فقسم عالق يأكل مهلة الفيديو فتُقطع معه كل مقاطعه
+  (failed 12–18 من 22–30، أكثرها «تجاوز تنزيل قسمه مهلته»). مع `qa.verify.unit: section` كل قسم عملية بخانتها ومهلتها
+  `section_seconds` (150، وحين لا ينتظر أحد المهلة كلها له)، والطابور بأولوية المقاطع لا بالفيديو، و`parallel` 6؛ ملف نتيجة
+  `_Child` لكل قسم. `stats.units` عدد الوحدات. `video` ← كما كان (و`tests.helpers.load_config` يضبطه). الاختبار
+  `tests/test_youtube.py:test_meta_verify_sections_0712`. **لم يُجرَّب على يوتيوب.**
+
 ## Retired paths
 
 - **«مقال» (`src/article.py`, label `مقال`, `.github/workflows/article.yml`) and «طلب» (`src/request.py`, label `طلب`
