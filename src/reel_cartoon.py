@@ -624,9 +624,41 @@ def usable(draft: dict, cfg) -> list[dict] | None:
         f = local_path(p.get("path")) if isinstance(p, dict) else None
         if f is not None:
             out.append({**p, "file": clean_file(f, cfg)})
+    if rec.get("mode") == "scene" and out:
+        out = exclusive_files(rec, out, cfg)
     # قضية 2044: لا يُعاد ترتيب القطع هنا. كانت تُرتَّب بـx (قضية 2027) والمعاينة التي اعتمدها المراجع بترتيب الكتابة، فظهر ترامب
     # ونتنياهو في الريل متعاكسين عمّا اعتُمد. الترتيب يُحسم في plan قبل الرسم والمعاينة ويُحفظ؛ ما حُفظ هو ما عُرض
     return out if len(out) >= int(ccfg(cfg).get("min_pieces", 2)) else None
+
+
+def exclusive_files(rec: dict, pieces: list[dict], cfg) -> list[dict]:
+    """طبقات مشهد رُسم قبل القضية 2101 تُنقّى عند التركيب (exclusive_layers) في نسخ مؤقتة، فلا يُكتب فوق ملفات المسودة ولا يُعاد الرسم؛
+    طبقة لم يبقَ لها شيء تُترك. بلا ملف المشهد، أو exclusive.enabled: false، أو أي عطل ← القطع كما هي."""
+    if not (scfg(cfg).get("exclusive") or {}).get("enabled", False):
+        return pieces
+    try:
+        scene = local_path(rec.get("scene_path"))
+        if scene is None:
+            return pieces
+        import tempfile
+        from PIL import Image
+        imgs = [Image.open(p["file"]).convert("RGBA") for p in pieces]
+        sc = Image.open(scene).convert("RGBA")
+        if any(i.size != sc.size for i in imgs):
+            return pieces
+        fixed, _ = exclusive_layers(sc, imgs, cfg)
+        d = Path(tempfile.mkdtemp(prefix="cartoon_x_"))
+        out = []
+        for k, (p, lay) in enumerate(zip(pieces, fixed)):
+            if lay is None:
+                continue
+            f = d / f"layer_{k}.png"
+            lay.save(f, "PNG")
+            out.append({**p, "file": f})
+        return out
+    except Exception as exc:  # noqa: BLE001 -- التنقية تحسين: الطبقات كما رُسمت
+        log.warning("تعذّرت تنقية طبقات المشهد: %s", str(exc)[:120])
+        return pieces
 
 
 def cast_pieces(draft: dict, cfg) -> list[dict]:
@@ -943,6 +975,74 @@ def verify_layers(scene, layers: list, cfg) -> dict:
     return {"ok": not reasons, "reasons": reasons, "inside": inside, "share": share, "iou": iou, "diff": diff}
 
 
+def exclusive_layers(scene, layers: list, cfg) -> tuple[list, list[dict]]:
+    """كل بكسل من المشهد لطبقة واحدة (دالة خالصة). القضية 2101: أعاد المولّد في طبقة «الحاسوب» هوانغ والسيناتورين معه، وفي طبقة «سكوت»
+    سكوت ثانيًا واقفًا لم يكن في المشهد، فاجتاز كلٌّ حارسَ الطبقة الواحدة (داخل رسم المشهد، دون max_layer_share) ونزل الريل بهوانغين وسكوت فوق
+    هوانغ: كل عنصر يدخل فوق ما قبله. القاعدة: (1) بكسل الطبقة لا يُقبل إلا إن كان في رسم المشهد ولونه قريب من لون المشهد عنده (color_tol)،
+    وكتلة متصلة لا يصحّ منها min_component_valid تسقط كلها، فما اخترعه المولّد يسقط؛ (2) الطبقات بالترتيب من الأصغر مساحةً، وكل طبقة تأخذ ما لم تأخذه قبلها، لأن العنصر المعزول وحده أصغر من طبقة
+    أُعيد فيها غيره معه؛ (3) الجزر الصغيرة (أصغر من min_island_share من رسم المشهد) تُهمل؛ (4) الطبقة تُبنى من بكسلات المشهد نفسه (فالتركيب
+    يعيد المشهد بلا فرق لون) ومعها حواف التنعيم المجاورة لها. يعيد (طبقات بالترتيب نفسه، None لطبقة لم يبقَ لها min_keep_share مما
+    صحّ منها، وسجلًا لكل طبقة {kept, dup, invented})."""
+    import cv2
+    import numpy as np
+    from PIL import Image
+    ex = scfg(cfg).get("exclusive") or {}
+    s = np.asarray(scene)
+    sa = s[..., 3]
+    smask = sa > 127
+    sarea = max(int(smask.sum()), 1)
+    tol = float(ex.get("color_tol", 48))
+    srgb = s[..., :3].astype(np.int16)
+    valid, raw = [], []
+    for lay in layers:
+        a = np.asarray(lay)
+        m = a[..., 3] > 127
+        close = np.abs(a[..., :3].astype(np.int16) - srgb).mean(axis=2) <= tol
+        v = m & smask & close
+        # عنصر اخترعه المولّد (سكوت واقفًا فوق هوانغ) قد يطابق المشهد لونًا في بعضه (السروال الداكن فوق السروال الداكن)، فالحكم لكل كتلة
+        # متصلة من الطبقة: كتلة لا يصحّ منها min_component_valid تُرمى كلها
+        n, labels, stats, _ = cv2.connectedComponentsWithStats(m.astype(np.uint8), connectivity=8)
+        if n > 1:
+            good_px = np.bincount(labels[v], minlength=n)
+            bad_ids = [i for i in range(1, n)
+                       if good_px[i] < float(ex.get("min_component_valid", 0.7)) * stats[i, cv2.CC_STAT_AREA]]
+            if bad_ids:
+                v &= ~np.isin(labels, bad_ids)
+        raw.append(int(m.sum()))
+        valid.append(v)
+    floor = float(ex.get("min_island_share", 0.002)) * sarea
+    owned = np.zeros(smask.shape, bool)
+    masks: list = [None] * len(layers)
+    for k in sorted(range(len(layers)), key=lambda i: int(valid[i].sum())):
+        m = (valid[k] & ~owned).astype(np.uint8)
+        n, labels, stats, _ = cv2.connectedComponentsWithStats(m, connectivity=8)
+        keep = np.zeros(smask.shape, bool)
+        for i in range(1, n):
+            if stats[i, cv2.CC_STAT_AREA] >= floor:
+                keep |= labels == i
+        masks[k] = keep
+        owned |= keep
+    px = int(ex.get("edge_px", 2))
+    soft = (sa > 0) & ~owned
+    out, log = [], []
+    min_keep = float(ex.get("min_keep_share", 0.15))
+    for k, keep in enumerate(masks):
+        good = max(int(valid[k].sum()), 1)
+        kept = int(keep.sum())
+        log.append({"kept": round(kept / max(raw[k], 1), 3), "dup": round(1 - kept / good, 3),
+                    "invented": round(1 - good / max(raw[k], 1), 3)})
+        if kept < min_keep * good or kept < floor:
+            out.append(None)
+            continue
+        edge = cv2.dilate(keep.astype(np.uint8), np.ones((2 * px + 1, 2 * px + 1), np.uint8)) > 0
+        full = keep | (edge & soft)
+        soft &= ~full
+        arr = np.zeros_like(s)
+        arr[full] = s[full]
+        out.append(Image.fromarray(arr, "RGBA"))
+    return out, log
+
+
 def residual_layer(scene, layers: list, cfg) -> tuple[Any, int | None]:
     """ما بقي من رسم المشهد خارج الطبقات السليمة حين فشل عزل عنصر واحد (دالة خالصة). السيناريو 2054: فشل عزل عنصر فسقطت معه طبقتان
     سليمتان ونزل المشهد كله قطعة واحدة. البقية تُقصّ من بكسلات المشهد نفسه (لا رسم جديد)، والمجموعات أصغر من residual_min_share من رسم
@@ -1174,6 +1274,22 @@ def _plan_scene(draft: dict, cfg, client, key: str, rec: dict) -> str:
             bad.append(piece)
         else:
             good.append([dict(piece), lay])
+    if good and (sc.get("exclusive") or {}).get("enabled", False):
+        # القضية 2101: طبقة أعاد فيها المولّد غير عنصرها تُنقّى، وطبقة لم يبقَ لها إلا تكرار غيرها تُترك (عنصرها في طبقة أخرى)
+        fixed, xlog = exclusive_layers(scene, [lay for _, lay in good], cfg)
+        kept = []
+        for (piece, _), lay, x in zip(good, fixed, xlog):
+            entry = next(L for L in layers_log if L["name_ar"] == piece["name_ar"])
+            entry["exclusive"] = x
+            if lay is None:
+                entry["dropped_duplicate"] = True
+            else:
+                kept.append([piece, lay])
+        good = kept
+        if good and not bad:
+            extra, into = residual_layer(scene, [lay for _, lay in good], cfg)
+            if extra is not None and into is not None:
+                good[into][1] = merge_layers(good[into][1], extra)
     t = ccfg(cfg).get("texts") or {}
     fallback = ""
     if bad and len(bad) > 1:
