@@ -8351,6 +8351,70 @@ def test_meta_verify_sections_0712() -> None:
           meta_verify.unit_limit(10, cfg) == 30 and meta_verify.unit_limit(2, cfg) == 100, (meta_verify.unit_limit(10, cfg),))
 
 
+def test_meta_verify_progress_2108() -> None:
+    """القضية 2108: قُطعت 10 وحدات من 19 عند مهلتها فضاعت نصف خانات الفحص. القطع للعالق وحده: وحدة كُتب لها بايت في آخر
+    stall_seconds تبقى بعد المهلة حتى hard_seconds، والعالقة بلا بايت تُقطع كما كانت، وunit_log يحفظ مدة كل وحدة وما كُتب لها."""
+    import copy
+
+    from src import bite_audio, meta_verify
+    from src.config import load_config as real_load
+
+    base = real_load()
+    v = base.path("youtube.meta_topics.qa.verify")
+    check("2108: الإعداد — stall_seconds 45 وhard_seconds 300", (v.get("stall_seconds"), v.get("hard_seconds")) == (45, 300), v)
+    cfg = copy.deepcopy(base)
+    cfg["youtube"]["meta_topics"]["qa"]["verify"].update(budget_seconds=200, section_seconds=30, parallel=1, poll_seconds=1,
+                                                         stall_seconds=10, hard_seconds=150, unit="section")
+    now = [0.0]
+    clock = lambda: now[0]  # noqa: E731
+
+    def sleep(sec):
+        now[0] += sec
+
+    class H:
+        # ثلاث وحدات وخانة واحدة فمهلة الوحدة 200÷3 ≈ 66 ث: a يكتب بايتات كل ثانية وينتهي عند 80 ث، وb لا يكتب شيئًا، وc في 5 ث
+        def __init__(self, vid, ranges, out):
+            self.vid, self.ranges, self.t0, self.dead = vid, list(ranges), now[0], False
+
+        def done(self):
+            return self.dead or (self.vid == "a" and now[0] - self.t0 >= 80) or (self.vid == "c" and now[0] - self.t0 >= 5)
+
+        def progress(self):
+            return int((now[0] - self.t0) * 1000) if self.vid == "a" else 0
+
+        def sections(self):
+            return [(a, b, Path(f"/tmp/sec_{self.vid}_{a}.mp4")) for a, b in self.ranges] if self.done() and not self.dead else []
+
+        def error(self):
+            return ""
+
+        def bytes(self):
+            return 0
+
+        def kill(self):
+            self.dead = True
+
+    def bite(vid):
+        return {"video_id": vid, "bite_id": f"{vid}:g60", "start": 60.0, "end": 70.0, "language": "en",
+                "text_original": "alpha beta gamma delta epsilon"}
+
+    def cut(src, start, end, tmp):
+        return Path(f"{src}#{start}")
+
+    def transcribe(path, lang, c):
+        return [(10 + j, 10 + j + 0.4, w) for j, w in enumerate("alpha beta gamma delta epsilon".split())]
+    deps = bite_audio.Deps(cut=cut, transcribe=transcribe, selfcheck=lambda c: (True, ""))
+    targets = [bite("a"), bite("b"), bite("c")]
+    stats = meta_verify.verify(targets, cfg, deps, launch=lambda vid, r, out: H(vid, r, out), clock=clock, sleep=sleep)
+    log = {row["unit"].split("@")[0]: row for row in stats.get("unit_log") or []}
+    check("2108: التنزيل المتقدّم يبقى بعد مهلته فيُفحص، والعالق بلا بايت يُقطع عند مهلته",
+          targets[0].get("heard") and targets[2].get("heard")
+          and (targets[1].get("audio") or {}).get("error") == "تجاوز تنزيل قسمه مهلته" and stats["cut_off"] == 1, stats)
+    check("2108: unit_log يحفظ مدة كل وحدة وما كُتب لها",
+          log.get("a", {}).get("cut") is False and log["a"]["seconds"] >= 80 and log["a"]["kb"] > 0
+          and log.get("b", {}).get("cut") is True and log["b"]["kb"] == 0 and 66 < log["b"]["seconds"] <= 69, log)
+
+
 def test_meta_verify_deadline_1904() -> None:
     """قضية 1904: تنزيل صوت فيديو واحد أخذ 27 دقيقة ونصفًا والمهلة ثمانٍ، فتأخرت قضية الأسئلة 38 دقيقة ولم يُفحص مقطع، وقُطع
     الموضوع التالي عند مهلة التشغيلة. المهلة حدّ فعلي: تنزيلات في عمليات فرعية تُقتل عندها، وعدة فيديوهات معًا، وفيديو واحد لا يحجز

@@ -2001,6 +2001,11 @@ step (`article.wide_days`).
   `section_seconds` (150، وحين لا ينتظر أحد المهلة كلها له)، والطابور بأولوية المقاطع لا بالفيديو، و`parallel` 6؛ ملف نتيجة
   `_Child` لكل قسم. `stats.units` عدد الوحدات. `video` ← كما كان (و`tests.helpers.load_config` يضبطه). الاختبار
   `tests/test_youtube.py:test_meta_verify_sections_0712`. **لم يُجرَّب على يوتيوب.**
+- **🎧 القطع للعالق وحده (القضية 2108):** أول تشغيل بالأقسام: 19 وحدة قُطعت منها 10 عند `section_seconds` فصُرفت نحو نصف خانات الفحص على
+  تنزيلات تُرمى، و14 من 24 مقطعًا بلا حكم. بعد المهلة لا تُقطع وحدة كُتب لها بايت جديد على القرص (`_Child.progress` ← `reel_clips.written_bytes`
+  لأجزاء القسم) في آخر `qa.verify.stall_seconds` (45)، حتى `hard_seconds` (300)؛ وحدة بلا بايت تُقطع عند مهلتها كما كانت. `qa.verify.unit_log`
+  لكل وحدة {unit, seconds, cut, kb, sections, deadline?} (أرقام وحدها) فيُعرف أكان القطع قبل التنزيل (kb 0) أم أثناءه. `stall_seconds: 0` ← كما كان.
+  الاختبار `tests/test_youtube.py:test_meta_verify_progress_2108`. **لم يُجرَّب على يوتيوب.**
 
 ## Retired paths
 

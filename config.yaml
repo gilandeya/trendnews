@@ -4627,6 +4627,10 @@ youtube:
         # فستة معًا. video ← السلوك القديم (parallel فيديوهات وvideo_seconds).
         unit: section
         section_seconds: 150
+        # بعد section_seconds لا يُقطع تنزيل كُتب له بايت جديد في آخر stall_seconds، حتى hard_seconds (القضية 2108: نصف الوحدات
+        # قُطع عند 150 ث فضاعت خاناتها). القطع الآن للعالق، وunit_log في qa.verify يحفظ مدة كل وحدة وما كُتب لها. 0 ← القطع عند المهلة كما كان
+        stall_seconds: 45
+        hard_seconds: 300
         poll_seconds: 1
         # clip = طريق التركيب المجرَّب لكل قسم (صورة بارتفاع clip_height وصوت؛ نحو دقيقة للقسم في التركيب). audio = الصوت وحده
         # أولًا ثم clip احتياطًا (fallback_video): فشل بعد 8 دقائق في ريل 1890 ونجح بعد 27 دقيقة في قضية 1904، فلم يعد الأول
