@@ -67,6 +67,10 @@ def load_config(path=None):
     rv = (((cfg.get("youtube") or {}).get("meta_topics") or {}).get("qa") or {}).get("rank_videos")
     if isinstance(rv, dict):
         rv["enabled"] = False
+    # فحص المقاطع في المكتبة (7/12) نداء Haiku إضافي قبل الأسئلة تعدّه اختبارات meta_qa القديمة؛ test_library_audit_0712 يطلبه
+    la = (((cfg.get("youtube") or {}).get("meta_topics") or {}).get("qa") or {}).get("library_audit")
+    if isinstance(la, dict):
+        la["enabled"] = False
     hs = cfg.get("reel", {}).get("hook_search") if isinstance(cfg.get("reel"), dict) else None
     if isinstance(hs, dict):
         hs["require_footage_title"] = True

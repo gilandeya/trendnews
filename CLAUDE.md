@@ -1987,6 +1987,14 @@ step (`article.wide_days`).
   ومقارنة الوجه، ويصير `speaker_verified_from = "library"` (مرجع مستقل لوجوه غيره)، وسطر `comment_library_trusted` و`render_library_trusted`.
   ما ليس كذلك يمرّ بالحرّاس كما كان. `library_trust.enabled: false` ← كما كان. `render_version` بلا تغيير.
 
+- **✅ في المكتبة (الخطوة الثانية، `meta_qa.library_audit`):** فحص القائل وأمانة الترجمة واكتمال الفكرة (`reel_script.audit_clips` نفسه، بدفعات
+  `qa.library_audit.batch_size`) يجري على مقاطع الموضوع وأطراف الحدث بعد `mark_proof` وقبل `plan_questions`، بقواعد `apply_audit`: قائل آخر (لا مناداة)
+  أو فكرة مبتورة أو ترجمة غير أمينة بلا بديل صالح ← لا يُعرض؛ بديل صالح يحلّ محل `text_ar` (`retranslated`). ما اجتاز بقائل yes يحمل `audited`
+  («· ✅» في مربع الإجابة) ويصل `bites_as_points.library_audited` ← `valid_clips`، فلا يُرسل إلى `audit_clips` في السيناريو ثانية (`clip_audit.library`
+  عدده)؛ unsure والدفعة المعطلة بلا ختم فيفحصها السيناريو كما كان. `qa.audit` = {checked, dropped, errors} وسطر `audit_line` في القضية. لا فحص
+  إعادة نهاية (recheck) هنا: مقاطع Gemini بلا أسطر. `library_audit.enabled: false` ← كما كان؛ `tests.helpers.load_config` يطفئه، والاختبار
+  `tests/test_youtube.py:test_library_audit_0712`.
+
 ## Retired paths
 
 - **«مقال» (`src/article.py`, label `مقال`, `.github/workflows/article.yml`) and «طلب» (`src/request.py`, label `طلب`

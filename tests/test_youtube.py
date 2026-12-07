@@ -13331,3 +13331,70 @@ def test_library_speaker_proof_0712() -> None:
     _, out, _, _, _, _ = prune(conf=off)
     check("0712: library_trust مطفأ ← كما كان", 4 not in out)
     check("0712: الحقل في RENDER_KEYS", "render_library_trusted" in reel_render.RENDER_KEYS)
+
+
+def test_library_audit_0712() -> None:
+    """قالب المكتبة الموثَّقة (7/12، الخطوة الثانية): فحص القائل وأمانة الترجمة واكتمال الفكرة يجري على مقاطع الموضوع قبل الأسئلة؛ ما سقط
+    لا يُعرض، والبديل الصالح للترجمة يحلّ محلها، وما اجتاز بقائل yes يحمل ✅ ولا يُفحص ثانية في السيناريو."""
+    from types import SimpleNamespace
+
+    from src import meta_qa, reel_script, youtube_bites
+    from src.config import load_config as real_load
+    from tests.helpers import load_config
+    check("0712b: config.yaml يفعّل الفحص في المكتبة",
+          bool(real_load()["youtube"]["meta_topics"]["qa"]["library_audit"]["enabled"]))
+    cfg = load_config()
+    cfg["youtube"]["meta_topics"]["qa"]["library_audit"] = {"enabled": True, "batch_size": 2}
+
+    def bite(i, **k):
+        return dict({"bite_id": f"v:{i}", "channel": "CNN", "speaker": f"محلل {i}", "summary_ar": "ملخص", "language": "en",
+                     "text_original": "we will see what happens next", "text_ar": "سنرى ما يحدث"}, **k)
+    bites = [bite(1), bite(2), bite(3), bite(4), bite(5)]
+    verdict = {"v:1": dict(speaker_said_it="yes", faithful=True),
+               "v:2": dict(speaker_said_it="no", other_name="شخص آخر", faithful=True),
+               "v:3": dict(speaker_said_it="yes", faithful=True, complete="no", incomplete_reason="ينقطع"),
+               "v:4": dict(speaker_said_it="yes", faithful=False, quote_arabic_fixed="سنرى ما سيحدث لاحقًا"),
+               "v:5": dict(speaker_said_it="unsure", faithful=True)}
+    calls = []
+    old = reel_script._audit_create
+
+    def fake(client, **kw):
+        ids = [ln.split("point_id=")[1] for ln in kw["messages"][0]["content"].split("\n") if "point_id=" in ln]
+        calls.append(ids)
+        rows = [dict({"point_id": i, "other_name": "", "quote_arabic_fixed": ""}, **verdict[i]) for i in ids]
+        return SimpleNamespace(content=[SimpleNamespace(type="tool_use", name="audit_clips", input={"clips": rows})])
+    reel_script._audit_create = fake
+    try:
+        st: dict = {}
+        kept = meta_qa.library_audit([dict(b) for b in bites], cfg, None, st)
+        ids = [b["bite_id"] for b in kept]
+        check("0712b: بدفعات batch_size", [len(c) for c in calls] == [2, 2, 1], calls)
+        check("0712b: القائل الآخر والفكرة المبتورة لا يُعرضان", ids == ["v:1", "v:4", "v:5"], ids)
+        k4 = next(b for b in kept if b["bite_id"] == "v:4")
+        check("0712b: البديل الصالح يحلّ محل الترجمة", k4["text_ar"] == "سنرى ما سيحدث لاحقًا" and k4.get("retranslated"))
+        check("0712b: yes يُختم وunsure لا", kept[0].get("audited") and not kept[2].get("audited"))
+        check("0712b: الأرقام في qa", st["checked"] == 5 and len(st["dropped"]) == 2 and st["errors"] == 0, st)
+        t = cfg.path("youtube.meta_topics.qa.texts")
+        box = meta_qa._answer_box(1, 1, dict(kept[0], start=0, end=9), {}, "أ", "", t, {})
+        check("0712b: علامة ✅ في مربع الإجابة", t["audited_mark"] in box, box)
+        body_line = t["audit_line"].format(checked=5, dropped=2)
+        check("0712b: سطر الفحص في جسم القضية", body_line in meta_qa.issue_body(
+            {"title": "س", "id": "t1", "videos": [], "blocs": ["english"], "orientations": 1, "minutes": 5}, {"date": "2026-12-07"}, {"audit": st, "questions": [], "titles": []}, cfg), body_line)
+        reel_script._audit_create = lambda client, **kw: (_ for _ in ()).throw(RuntimeError("x"))
+        st2: dict = {}
+        kept2 = meta_qa.library_audit([dict(b) for b in bites], cfg, None, st2)
+        check("0712b: العطل لا يُسقط شيئًا ولا يختم", len(kept2) == 5 and not any(b.get("audited") for b in kept2)
+              and st2["errors"] == 3, st2)
+        off = load_config()
+        calls.clear()
+        reel_script._audit_create = fake
+        check("0712b: مطفأً كما كان", meta_qa.library_audit(list(bites), off) == bites and not calls)
+    finally:
+        reel_script._audit_create = old
+    pts = youtube_bites.bites_as_points([dict(bite(1), audited=True, video_id="v", start=1, end=9)])
+    check("0712b: الختم يصل النقطة", pts[0]["library_audited"] is True)
+    check("0712b: والعام يحفظه", meta_qa.public_bite({"audited": True})["audited"] is True)
+    import inspect
+    src = inspect.getsource(reel_script)
+    check("0712b: السيناريو لا يفحص ما خُتم", 'fresh = [c for c in valid if not c.get("library_audited")]' in src
+          and "audit_clips(fresh, cfg, client) if fresh else []" in src)
