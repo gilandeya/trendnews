@@ -178,7 +178,8 @@ class _Child:
     وحدها يترك ffmpeg ينزّل عبر البروكسي حتى آخر التشغيلة). تكتب نتيجتها بعد كل قسم، فالقتل يُبقي ما اكتمل."""
 
     def __init__(self, vid: str, ranges: list, out: Path, argv: list | None = None):
-        self.result = Path(out) / f"fetch_{vid}.json"
+        # قسم لكل وحدة (unit: section): أقسام الفيديو الواحد تنزل معًا فلكل منها ملف نتيجته
+        self.result = Path(out) / (f"fetch_{vid}_{int(ranges[0][0])}.json" if len(ranges) == 1 else f"fetch_{vid}.json")
         # «=» لأن معرّف يوتيوب قد يبدأ بشرطة فيقرؤه argparse خيارًا
         argv = argv or [sys.executable, "-m", "src.meta_verify", f"--fetch={vid}", f"--out={out}",
                         f"--ranges={json.dumps([list(r) for r in ranges])}", f"--result={self.result}"]
@@ -230,6 +231,44 @@ def video_limit(videos: int, cfg: Any) -> float:
     return max(float(v.get("video_seconds", 150)), float(v.get("budget_seconds", 300)) / waves)
 
 
+def work_units(todo: list[dict], ranges: dict, wide: float, cfg: Any) -> list[tuple[str, str, list]]:
+    """وحدات التنزيل [(مفتاح، فيديو، أقسام)] بترتيب أول مقطع فيها في الأولوية. دالة خالصة.
+
+    `unit: section` (الافتراضي): كل قسم وحدة مستقلة بخانتها ومهلتها. السبب (تقارير qa.verify 27/11–5/12): الفيديو كان وحدة واحدة
+    تنزّل أقسامه واحدًا بعد واحد، فقسم عالق واحد يأكل مهلة الفيديو فتُقطع معه كل مقاطعه (failed 12–18 من 22–30 مقطعًا، و«تجاوز تنزيل
+    قسمه مهلته» أكثرها)، ومقاطع الأولوية في فيديو بدأ متأخرًا تنتظر أقسام فيديو آخر لا يُختار منها شيء. `video` السلوك القديم."""
+    order: list[tuple[str, str, list]] = []
+    seen: set[str] = set()
+    per_section = str(_vcfg(cfg).get("unit", "video")) == "section"
+    for b in todo:
+        vid = str(b.get("video_id"))
+        rs = ranges.get(vid) or []
+        if not per_section:
+            if vid not in seen:
+                seen.add(vid)
+                order.append((vid, vid, list(rs)))
+            continue
+        w = window(b, wide)
+        r = next((r for r in rs if r[0] <= w[0] and w[1] <= r[1]), rs[0] if rs else None)
+        if r is None:
+            continue
+        key = f"{vid}@{int(r[0])}"
+        if key not in seen:
+            seen.add(key)
+            order.append((key, vid, [r]))
+    return order
+
+
+def unit_limit(units: int, cfg: Any) -> float:
+    """مهلة وحدة التنزيل: `section_seconds` للقسم و`video_seconds` للفيديو، وحين لا ينتظر أحد المهلة كلها لها (قضية 1916). خالصة."""
+    v = _vcfg(cfg)
+    if str(v.get("unit", "video")) != "section":
+        return video_limit(units, cfg)
+    parallel = max(1, int(v.get("parallel", 3)))
+    waves = max(1, -(-max(1, units) // parallel))
+    return max(float(v.get("section_seconds", 120)), float(v.get("budget_seconds", 300)) / waves)
+
+
 def verify(targets: list[dict], cfg: Any, deps: bite_audio.Deps | None = None, launch=None,
            clock=time.monotonic, sleep=time.sleep) -> dict:
     """يتحقق من المقاطع بترتيبها حتى max_bites أو budget_seconds ويكتب على كل مقطع فُحص سجله. يعيد أرقامًا وحدها
@@ -264,11 +303,19 @@ def verify(targets: list[dict], cfg: Any, deps: bite_audio.Deps | None = None, l
             by_video.setdefault(str(b.get("video_id")), []).append(b)
         ranges = {vid: bite_audio.merge_windows([window(b, wide) for b in group], float(v.get("section_merge_gap", 20)))
                   for vid, group in by_video.items()}
-        queue = list(by_video)             # الفيديوهات بترتيب أول مقطع لها في الأولوية
+        units = work_units(todo, ranges, wide, cfg)
+        queue = [u for u, _, _ in units]   # بترتيب أول مقطع لكل وحدة في الأولوية
+        spec = {u: (vid, rs) for u, vid, rs in units}
+        unit_of: dict[int, str] = {}
+        for b in todo:
+            vid = str(b.get("video_id"))
+            w = window(b, wide)
+            unit_of[id(b)] = next((u for u, uv, rs in units if uv == vid and any(a <= w[0] and w[1] <= z for a, z in rs)),
+                                  next(u for u, uv, _ in units if uv == vid))
         parallel = max(1, int(v.get("parallel", 3)))
         poll = float(v.get("poll_seconds", 1))
-        # فيديو واحد لا يحجز خانته أكثر من هذا: ثلاثة تنزيلات عالقة كانت ستأكل المهلة كلها وتمنع بقية الفيديوهات
-        per_video = video_limit(len(by_video), cfg)
+        # وحدة واحدة لا تحجز خانتها أكثر من هذا: ثلاثة تنزيلات عالقة كانت ستأكل المهلة كلها وتمنع البقية
+        per_unit = unit_limit(len(units), cfg)
         running: dict[str, Any] = {}
         finished: dict[str, Any] = {}
         started: dict[str, float] = {}
@@ -279,32 +326,32 @@ def verify(targets: list[dict], cfg: Any, deps: bite_audio.Deps | None = None, l
             try:
                 while pending and clock() <= deadline:
                     while queue and len(running) < parallel:
-                        vid = queue.pop(0)
-                        started[vid] = clock()
+                        u = queue.pop(0)
+                        started[u] = clock()
                         try:
-                            running[vid] = launch(vid, ranges[vid], tmp)
-                        except Exception as exc:  # noqa: BLE001 -- تعذّر تشغيل تنزيل فيديو لا يوقف فحص غيره
-                            finished[vid] = _Local.failed(exc)
-                    for vid in list(running):
-                        h = running[vid]
+                            running[u] = launch(spec[u][0], spec[u][1], tmp)
+                        except Exception as exc:  # noqa: BLE001 -- تعذّر تشغيل تنزيل لا يوقف فحص غيره
+                            finished[u] = _Local.failed(exc)
+                    for u in list(running):
+                        h = running[u]
                         if not h.done():
-                            if clock() - started[vid] <= per_video:
+                            if clock() - started[u] <= per_unit:
                                 continue
                             h.kill()
-                            cut.add(vid)
-                        finished[vid] = running.pop(vid)
+                            cut.add(u)
+                        finished[u] = running.pop(u)
                     acted = False
                     for b in pending:
-                        vid = str(b.get("video_id"))
-                        h = running.get(vid) or finished.get(vid)
+                        u = unit_of[id(b)]
+                        h = running.get(u) or finished.get(u)
                         if h is None:
-                            continue           # لم يبدأ تنزيل فيديوه بعد
+                            continue           # لم يبدأ تنزيل وحدته بعد
                         source = h.sections()
                         if bite_audio._section_for(source, *window(b, wide)) is not None:
                             rec = check_bite(b, source, deps, cfg, tmp)
-                        elif vid in finished:
+                        elif u in finished:
                             rec = {"source": "meta_verify", "status": "failed",
-                                   "error": ("تجاوز تنزيل قسمه مهلته" if vid in cut else h.error())
+                                   "error": ("تجاوز تنزيل قسمه مهلته" if u in cut else h.error())
                                    or "لا قسم منزَّل يغطي نافذة المقطع"}
                         else:
                             continue           # قسمه ما زال ينزل
@@ -322,6 +369,7 @@ def verify(targets: list[dict], cfg: Any, deps: bite_audio.Deps | None = None, l
                     h.kill()
                 handles = list(running.values()) + list(finished.values())
                 stats["cut_off"] = len(running) + len(cut)
+                stats["units"] = len(units)
                 stats["audio_seconds"] = int(sum(b1 - a1 for h in handles for a1, b1, _ in h.sections()))
                 costs.add("proxy_bytes", sum(h.bytes() for h in handles))
                 err = next((h.error() for h in handles if h.error()), "")
