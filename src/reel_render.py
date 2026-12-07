@@ -4726,6 +4726,64 @@ def speaker_matches(name_arabic: str, name_original: str, speaker_text: str, cfg
     return bool(shared)
 
 
+_SAME_PERSON_CACHE: dict[tuple, bool | None] = {}
+
+SAME_PERSON_TOOL = {
+    "name": "judge_same_person",
+    "description": "هل الاسمان لشخص واحد؟",
+    "input_schema": {"type": "object", "properties": {
+        "verdict": {"type": "string", "enum": ["same", "different", "unsure"]},
+        "reason": {"type": "string"}}, "required": ["verdict"]},
+}
+
+
+def _same_person_create(client, **kwargs):
+    from . import llm
+    return llm.create(client, **kwargs)
+
+
+def judge_same_person(a: str, a_original: str, b: str, b_original: str, cfg, client=None) -> bool | None:
+    """حكم نموذج: هل الاسمان رسمان لشخص واحد؟ True/False، وNone لـ«لا أدري». يرفع عند العطل أو رد بلا أداة."""
+    jc = cfg.path("reel.render.chyron.same_person") or {}
+    from . import llm
+    lines = [f"الاسم الأول: {a}" + (f" ({a_original})" if a_original and a_original != a else ""),
+             f"الاسم الثاني: {b}" + (f" ({b_original})" if b_original and b_original != b else "")]
+    resp = _same_person_create(client, cfg=cfg, model=llm.resolve(jc.get("model", "haiku"), cfg),
+                               max_tokens=int(jc.get("max_tokens", 300)), system=jc.get("system", ""),
+                               tools=[SAME_PERSON_TOOL], tool_choice={"type": "tool", "name": "judge_same_person"},
+                               messages=[{"role": "user", "content": "\n".join(lines)}])
+    for block in getattr(resp, "content", None) or []:
+        if getattr(block, "type", "") == "tool_use":
+            verdict = str((block.input or {}).get("verdict") or "")
+            return {"same": True, "different": False}.get(verdict)
+    raise RuntimeError("رد بلا أداة")
+
+
+def same_person(name_arabic: str, name_original: str, speaker_text: str, cfg, scene: dict | None = None) -> bool | None:
+    """speaker_matches ثم حكم نموذج حين تقول المقارنة الحرفية «مختلفان» (ريل 5a0f331d2847، 4/12): «آدم كليتش» في السيناريو و«آدم كليج»
+    عند Gemini (Kılıç بنقلين) عُدّا شخصين فحُذف المقطع، وقبله «باسطوخوف/باستوخوف» و«ظافر يشيل غول/ظفر يشيلغول» — كل حادثة أضافت قاعدة
+    حروف والنقل الأجنبي لا تحصره قواعد. القاعدة الحرفية تبقى أولًا (مجانية، وما تقبله يُقبل)، ولا يُسأل النموذج إلا قبل حذف: «same» وحده
+    يقلب الحكم، و«different» و«unsure» والعطل يُبقيان الحذف (نسبة الكلام إلى غير صاحبه أسوأ من نقص إجابة). الحكم يُحفظ للزوج في
+    العملية فلا يُسأل مرتين. chyron.same_person.enabled: false ← speaker_matches كما هو."""
+    base = speaker_matches(name_arabic, name_original, speaker_text, cfg)
+    jc = cfg.path("reel.render.chyron.same_person") or {}
+    if base is not False or not jc.get("enabled"):
+        return base
+    b_original = str((scene or {}).get("speaker_name_latin") or (scene or {}).get("speaker_original") or "")
+    key = (name_arabic or "", name_original or "", speaker_text or "", b_original)
+    if key not in _SAME_PERSON_CACHE:
+        try:
+            _SAME_PERSON_CACHE[key] = judge_same_person(name_arabic or "", name_original or "", speaker_text or "",
+                                                        b_original, cfg)
+        except Exception as exc:  # noqa: BLE001 — الحكم تحسين: العطل ← الحذف كما كان
+            log.warning("تعذّر حكم تطابق الاسمين: %s", str(exc)[:150])
+            _SAME_PERSON_CACHE[key] = None
+    if _SAME_PERSON_CACHE[key] is True:
+        log.info("الاسمان «%s» و«%s» لشخص واحد بحكم النموذج", name_arabic, speaker_text)
+        return True
+    return False
+
+
 def _same_name_spelling(a: list[str], b: list[str], cfg) -> bool:
     """اسمان كاملان بالعدد نفسه من الكلمات، كل كلمة فيهما تقابل نظيرتها بترتيبها حرفًا أو بتشابه حروف ≥ chyron.name_similarity
     (للكلمات من name_similarity_min_len فأكثر). دالة خالصة؛ 0 ← لا تسامح (السلوك القديم)."""
@@ -4797,14 +4855,14 @@ def _apply_chyron(scene: dict, clip: dict, cfg, deps: Deps, speakers: dict, note
         line = cfg.path("reel.render.texts.comment_roster_guest").format(name=res["name_arabic"] or res["name_original"])
         if line not in notes:
             notes.append(line)
-    if res["accepted"] and speaker_matches(res["name_arabic"], res["name_original"], scene.get("speaker_text", ""), cfg) is False:
+    if res["accepted"] and same_person(res["name_arabic"], res["name_original"], scene.get("speaker_text", ""), cfg, scene) is False:
         mismatch = {"chyron": res["name_arabic"], "speaker": speaker}
         res["mismatch"] = mismatch
         log.warning("شريط القناة %s لا يطابق قائل النقطة %s", mismatch["chyron"], mismatch["speaker"])
         return mismatch
     if verified:
         # اسم السيناريو لا يُكتب فوقه شيء من الشريط؛ المطابقة الصريحة وحدها تُسجَّل وتُعرض للمراجع، وغيرها (لا اسم/مقدّم/برنامج/قائل بلا اسم علم) يبقى
-        if res["accepted"] and speaker_matches(res["name_arabic"], res["name_original"], scene.get("speaker_text", ""), cfg) is True:
+        if res["accepted"] and same_person(res["name_arabic"], res["name_original"], scene.get("speaker_text", ""), cfg, scene) is True:
             scene.update(speaker_verified_from="chyron")
             line = cfg.path("reel.render.texts.comment_chyron_confirmed").format(
                 name=scene.get("speaker_name") or "", channel=scene.get("channel_display") or "")
@@ -7029,12 +7087,13 @@ def _combine_speaker(i: int, script: dict, run: list, clips: dict, mm: dict | No
     if res.get("accepted"):
         if mm is None:
             return None
-        if verdict is not None and speaker_matches(res["name_arabic"], res["name_original"], verdict["name_arabic"], cfg) is False:
+        if verdict is not None and same_person(res["name_arabic"], res["name_original"], verdict["name_arabic"], cfg,
+                                               {"speaker_original": verdict.get("name_original", "")}) is False:
             return {"reason_key": "drop_relabel_conflict", "speaker": speaker, "new": res["name_arabic"], "chyron": res["name_arabic"]}
         return _relabel(i, script, run, clips, speakers, res, "chyron", "", roster, cfg, notes, meta) or None
     if verdict is None:
         return mm
-    match = speaker_matches(verdict["name_arabic"], verdict["name_original"], speaker, cfg)
+    match = same_person(verdict["name_arabic"], verdict["name_original"], speaker, cfg, scene)
     if match is True:
         scene.update(speaker_verified_from="transcript")
         line = t["comment_attr_confirmed"].format(name=scene.get("speaker_name") or verdict["name_arabic"],
@@ -7399,7 +7458,7 @@ def _apply_gemini(i: int, script: dict, run: list, live: dict, speakers: dict, v
     # _apply_chyron يُستدعى ثانية في _clip_layers: لا قراءة للشريط بعد حكم Gemini (كما بعد الخريطة)
     speakers[str(i)] = {"accepted": False, "source": "gemini"}
     if named:
-        if speaker_matches(name, verdict.get("name_original", ""), speaker, cfg) is True:
+        if same_person(name, verdict.get("name_original", ""), speaker, cfg, scene) is True:
             scene.update(speaker_verified_from="gemini")
             row["applied"] = True
             line = t["comment_gemini_confirmed"].format(name=scene.get("speaker_name") or name, channel=channel)
