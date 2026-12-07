@@ -630,6 +630,65 @@ def mark_proof(bites: list[dict], cfg) -> int:
     return missing
 
 
+def library_audit(bites: list[dict], cfg, client=None, stats: dict | None = None) -> list[dict]:
+    """✅ في المكتبة (قالب 7/12، الخطوة الثانية): فحص القائل وأمانة الترجمة واكتمال الفكرة يُحسم هنا قبل العرض، لا في السيناريو بعد
+    أن يختار صاحب المشروع (كان clip_audit يُسقط إجابة معلَّمة فيبقى سؤالها بإجابة واحدة أو يسقط كله). الحكم لنموذج
+    (reel_script.audit_clips نفسه، بدفعات) والكود ينفّذ بقواعد apply_audit نفسها: قائل آخر (لا مناداة) أو فكرة مبتورة أو ترجمة غير أمينة
+    بلا بديل صالح ← لا يُعرض؛ ترجمة بديلة صالحة ← تحل محل text_ar. ما اجتاز بحكم yes يحمل audited فلا يُعاد فحصه في السيناريو؛ unsure
+    والدفعة المعطلة بلا ختم فيفحصها السيناريو كما كان. يعيد المقاطع الباقية بترتيبها."""
+    from . import reel_script, youtube_article, youtube_bites
+    ac = _qcfg(cfg).get("library_audit") or {}
+    if not ac.get("enabled", False) or not bites:
+        return bites
+    rtexts = cfg.path("reel.texts", {}) or {}
+    stats = stats if stats is not None else {}
+    size = max(1, int(ac.get("batch_size", 12)))
+    verdicts: dict[str, dict] = {}
+    errors = 0
+    for k in range(0, len(bites), size):
+        batch = [{"point_id": b.get("bite_id", ""), "channel_display": youtube_article.display_channel_name(b.get("channel", ""), cfg),
+                  "speaker_text": b.get("speaker", ""), "statement": b.get("summary_ar", ""), "language": b.get("language", ""),
+                  "quote_original": b.get("text_original", ""), "quote_arabic": b.get("text_ar", "")}
+                 for b in bites[k:k + size] if b.get("bite_id")]
+        if not batch:
+            continue
+        try:
+            for r in reel_script.audit_clips(batch, cfg, client):
+                verdicts[r["point_id"]] = r
+        except Exception as exc:  # noqa: BLE001 — دفعة معطلة لا تُسقط مقاطعها: تبقى بلا ختم ويفحصها السيناريو
+            errors += 1
+            log.warning("تعذّر فحص دفعة مقاطع في المكتبة: %s: %s", type(exc).__name__, str(exc)[:100])
+    kept: list[dict] = []
+    dropped: list[dict] = []
+    for b in bites:
+        r = verdicts.get(b.get("bite_id", ""))
+        if r is None:
+            kept.append(b)
+            continue
+        if r["speaker_said_it"] == "no" and reel_script.addressed_name(r.get("other_name") or "", b.get("text_original") or "", cfg):
+            r["speaker_said_it"] = "unsure"   # مناداة في أول الكلام لا نسبة (قضية 2031)
+        reason = ""
+        if r["speaker_said_it"] == "no":
+            reason = (rtexts.get("clip_drop_mismatch") or "ملخّص النقطة ينسبها إلى شخص آخر: {name}").format(name=r["other_name"] or "—")
+        elif r.get("complete") == "no":
+            reason = (rtexts.get("clip_drop_incomplete") or "اقتباس مبتور — {reason}").format(reason=r.get("incomplete_reason") or "—")
+        elif not r["faithful"]:
+            if r["quote_arabic_fixed"] and youtube_bites.screen_text_ok(r["quote_arabic_fixed"], cfg):
+                b["text_ar"], b["retranslated"] = r["quote_arabic_fixed"], True
+            else:
+                reason = rtexts.get("clip_drop_reported") or "ترجمة غير أمينة للأصل"
+        if reason:
+            dropped.append({"bite_id": b.get("bite_id", ""), "channel": b.get("channel", ""), "reason": reason})
+            continue
+        if r["speaker_said_it"] == "yes":
+            b["audited"] = True
+        kept.append(b)
+    stats["checked"] = stats.get("checked", 0) + len(verdicts)
+    stats["errors"] = stats.get("errors", 0) + errors
+    stats.setdefault("dropped", []).extend(dropped)
+    return kept
+
+
 def pick_context(actors: list[dict], cfg) -> list[dict]:
     """مقاطع السياق المعروضة: حتى `context.max_shown`، المسمّى أولًا ثم الصوت الأصلي ثم الأقصر، ومتحدث واحد مرة؛ ويُعلَّم منها
     حتى `context.max_clips` (من متحدثين مختلفين) ضمن `context.max_seconds` للمقطع. يعيد [{n, selected}] بفهارس actors (من 1)."""
@@ -994,6 +1053,10 @@ def issue_body(topic: dict, data: dict, qa: dict, cfg, full_bites: list | None =
         lines += ["", t.get("verify_line", "🎧 فُحص صوت {checked} مقطعًا: {ok} طابق، {no_match} لم يطابق فلم يُعرض، {rest} بلا حكم").format(
             checked=vs["checked"], ok=vs.get("ok", 0), no_match=vs.get("no_match", 0),
             rest=int(vs.get("failed", 0)) + int(vs.get("left", 0)) + int(vs.get("no_text", 0)))]
+    au = qa.get("audit") or {}
+    if au.get("checked"):
+        lines += ["", t.get("audit_line", "✅ فُحص قائل {checked} مقطعًا وترجمتها واكتمال فكرتها قبل العرض؛ لم يُعرض {dropped}").format(
+            checked=au["checked"], dropped=len(au.get("dropped") or []))]
     gone_staff = qa.get("not_analysts") or {}
     if gone_staff or qa.get("capped"):
         reasons = t.get("filter_reasons") or {}
@@ -1037,6 +1100,9 @@ def _answer_box(k, qi: int, b: dict, a: dict, who: str, role: str, t: dict, qa: 
         weak += t.get("proven_mark", " · 👤")
     elif b.get("speaker_proof") == "":
         weak += t.get("unproven_mark", " · ❔ قائله بلا شاهد")
+    # ✅ = فُحص قائله وأمانة ترجمته واكتمال فكرته في المكتبة فلا يُعاد في السيناريو (library_audit)
+    if b.get("audited"):
+        weak += t.get("audited_mark", " · ✅")
     if role == "echo":
         label = t.get("echo_answer_box", "↩️ صدى{j} · {who} · {channel} · {seconds} ث{weak}").format(
             j=echo_j, who=who, channel=b.get("channel") or "", seconds=_fmt_sec(_sec(b)), weak=weak)
@@ -1133,7 +1199,7 @@ def public_bite(b: dict) -> dict:
     """ما يُحفظ في ملف الحالة العام: بلا ترجمة ولا كلام بلغته؛ الترجمة تُعرض في جسم القضية وحده (issue_body)."""
     return {k: b.get(k) for k in ("bite_id", "video_id", "channel", "bloc", "orientation", "speaker", "speaker_original",
                                   "speaker_role", "is_host", "type", "start", "end", "summary_ar", "setting", "source_channel",
-                                  "voice", "original_of", "heard", "speaker_proof")}
+                                  "voice", "original_of", "heard", "speaker_proof", "audited")}
 
 
 def process_topic(topic: dict, data: dict, cfg, client=None, fetch=None, now: datetime | None = None,
@@ -1238,6 +1304,12 @@ def _process_topic(topic: dict, data: dict, cfg, client=None, fetch=None, now: d
         mark_proof(actors, cfg)
         if (_qcfg(cfg).get("speaker_proof") or {}).get("drop_unproven"):
             bites = [b for b in bites if b.get("speaker_proof")]
+        # ✅ (المكتبة الموثَّقة 7/12): القائل وأمانة الترجمة واكتمال الفكرة يُحسمان قبل الأسئلة، فلا تُبنى أسئلة على مقطع سيسقط بعد اختياره
+        audit_stats: dict = {}
+        bites = library_audit(bites, cfg, client, audit_stats)
+        actors = library_audit(actors, cfg, client, audit_stats)
+        if audit_stats:
+            qa["audit"] = audit_stats
         if len(bites) < int(q.get("min_bites", 4)):
             raise RuntimeError(t.get("few_bites", "مقاطع قليلة عن الموضوع: {n}").format(n=len(bites)))
         plan_info: dict = {}

@@ -368,6 +368,8 @@ def bites_as_points(bites: list[dict], load_transcript=None) -> list[dict]:
             "on_screen": b.get("on_screen", ""),
             # شاهد القائل في المكتبة (meta_qa.speaker_proof، 7/12): مع الكلمات المسموعة المحفوظة لا يُعاد الحكم على قائله في التركيب
             "speaker_proof": b.get("speaker_proof", "") or "",
+            # ✅ فُحص قائله وأمانة ترجمته واكتمال فكرته قبل العرض (meta_qa.library_audit): لا يُعاد فحصه في السيناريو
+            "library_audited": bool(b.get("audited")),
         })
     return out
 

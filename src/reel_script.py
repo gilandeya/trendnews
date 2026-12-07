@@ -193,6 +193,8 @@ def valid_clips(member_points: list[dict], unresolved: list, cfg: Any) -> list[d
                     "relay_source": p.get("source_channel", "") or "",
                     # طرف في الحدث أم محلل (ريل 1913): كلام قيل في ظهور صاحبه نفسه يوثّقه ظهوره لا شريط قناة
                     "voice": p.get("voice", "") or "",
+                    # ✅ حُكم عليه في المكتبة قبل أن يُختار (7/12): الحكم مرة واحدة، فلا يُرسل إلى audit_clips ثانية
+                    "library_audited": bool(p.get("library_audited")),
                     # حصري للقناة (13/11): الكلام قيل في برنامجها هي بحكم Gemini؛ مؤتمر أو خطاب أو ظهور أصلي من قناة أخرى ليس حصريًا
                     "exclusive": p.get("setting") == "studio" and p.get("setting_source") == "model",
                     "type": p.get("type", "") or "",       # نوع النقطة: الإجابة رأي لا واقعة (Issue #1621، R6)
@@ -2099,10 +2101,14 @@ def _write_for_draft(draft: dict, topic: dict, member_points: list[dict], articl
     # نداء الفحص الواحد (Issue #1642، Q1): قد يُسقط متحدثًا، فيُعاد فحص R7 بعده
     try:
         by_ch = {c["point_id"]: c.get("channel_display", "") for c in valid}
-        rows = audit_clips(valid, cfg, client)
+        # المكتبة الموثَّقة (7/12): ما فُحص قبل أن يختاره صاحب المشروع لا يُفحص ثانية، فلا يُسقط حكمٌ ثانٍ ما اعتمده
+        fresh = [c for c in valid if not c.get("library_audited")]
+        lib_n = len(valid) - len(fresh)
+        rows = audit_clips(fresh, cfg, client) if fresh else []
         rechecked: list = []
         valid, redone, dropped = apply_audit(valid, rows, cfg, {point_key_id(p): p for p in member_points}, client, rechecked)
-        draft["clip_audit"] = {"error": "", "rows": [dict(r, channel=by_ch.get(r["point_id"], "")) for r in rows]}
+        draft["clip_audit"] = {"error": "", "rows": [dict(r, channel=by_ch.get(r["point_id"], "")) for r in rows],
+                               "library": lib_n}
         if rechecked:
             draft["clip_rechecked"] = rechecked
         if redone:
