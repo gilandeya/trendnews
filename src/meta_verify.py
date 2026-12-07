@@ -180,6 +180,7 @@ class _Child:
     def __init__(self, vid: str, ranges: list, out: Path, argv: list | None = None):
         # قسم لكل وحدة (unit: section): أقسام الفيديو الواحد تنزل معًا فلكل منها ملف نتيجته
         self.result = Path(out) / (f"fetch_{vid}_{int(ranges[0][0])}.json" if len(ranges) == 1 else f"fetch_{vid}.json")
+        self.out, self.vid, self.ranges = Path(out), vid, [list(r) for r in ranges]
         # «=» لأن معرّف يوتيوب قد يبدأ بشرطة فيقرؤه argparse خيارًا
         argv = argv or [sys.executable, "-m", "src.meta_verify", f"--fetch={vid}", f"--out={out}",
                         f"--ranges={json.dumps([list(r) for r in ranges])}", f"--result={self.result}"]
@@ -207,6 +208,11 @@ class _Child:
 
     def bytes(self) -> int:
         return int(self._read().get("bytes") or 0)
+
+    def progress(self) -> int:
+        """ما كُتب على القرص لأقسام هذه الوحدة حتى الآن (الأجزاء المؤقتة معها): التنزيل بمدى لا يبلّغ تقدّمه إلا بالقرص."""
+        from . import reel_clips
+        return sum(reel_clips.written_bytes(self.out / f"vsec_{self.vid}_{int(r[0])}.mp4") for r in self.ranges)
 
     def kill(self) -> None:
         if self.done():
@@ -320,6 +326,28 @@ def verify(targets: list[dict], cfg: Any, deps: bite_audio.Deps | None = None, l
         finished: dict[str, Any] = {}
         started: dict[str, float] = {}
         cut: set[str] = set()
+        # تقارير 7/12 (القضية 2108): قُطعت 10 وحدات من 19 عند 150 ث وكانت نصف خانات الفحص تُصرف على تنزيلات تُرمى، ولا يُعرف أكانت
+        # عالقة أم تتقدّم. القطع الآن للعالق وحده: بعد المهلة يبقى تنزيل كُتب له بايت جديد في آخر stall_seconds حتى hard_seconds
+        grown: dict[str, tuple[int, float]] = {}
+        stall = float(v.get("stall_seconds") or 0)
+        hard = float(v.get("hard_seconds") or 0)
+        unit_log: list[dict] = []
+
+        def over_limit(u: str, h: Any, now: float) -> bool:
+            age = now - started[u]
+            size = int(getattr(h, "progress", lambda: 0)() or 0)
+            last = grown.get(u)
+            if last is None or size > last[0]:
+                grown[u] = (size, now if last is not None or size else started[u])
+            if age <= per_unit:
+                return False
+            if not stall or not grown[u][0] or (hard and age > max(hard, per_unit)):
+                return True            # لا بايت بعد المهلة: عالق قبل التنزيل نفسه، يُقطع كما كان
+            return now - grown[u][1] > stall
+
+        def log_unit(u: str, h: Any, now: float) -> None:
+            unit_log.append({"unit": u, "seconds": int(round(now - started[u])), "cut": u in cut,
+                             "kb": int((grown.get(u) or (0, 0))[0] // 1024), "sections": len(h.sections())})
         pending = list(todo)
         with tempfile.TemporaryDirectory() as td:
             tmp = Path(td)
@@ -335,10 +363,11 @@ def verify(targets: list[dict], cfg: Any, deps: bite_audio.Deps | None = None, l
                     for u in list(running):
                         h = running[u]
                         if not h.done():
-                            if clock() - started[u] <= per_unit:
+                            if not over_limit(u, h, clock()):
                                 continue
                             h.kill()
                             cut.add(u)
+                        log_unit(u, h, clock())
                         finished[u] = running.pop(u)
                     acted = False
                     for b in pending:
@@ -365,9 +394,12 @@ def verify(targets: list[dict], cfg: Any, deps: bite_audio.Deps | None = None, l
                         sleep(poll)
             finally:
                 # ما لم ينتهِ عند المهلة يُقتل (ومعه ffmpeg): لا تنزيل يبقى خلف الخطوة يستهلك البروكسي
-                for h in running.values():
+                for u, h in running.items():
                     h.kill()
+                    unit_log.append({"unit": u, "seconds": int(round(clock() - started[u])), "cut": True, "deadline": True,
+                                     "kb": int((grown.get(u) or (0, 0))[0] // 1024), "sections": len(h.sections())})
                 handles = list(running.values()) + list(finished.values())
+                stats["unit_log"] = unit_log
                 stats["cut_off"] = len(running) + len(cut)
                 stats["units"] = len(units)
                 stats["audio_seconds"] = int(sum(b1 - a1 for h in handles for a1, b1, _ in h.sections()))
