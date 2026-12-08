@@ -2155,7 +2155,7 @@
    "topic_issue": 2121,
    "qa": {
     "attempts": 0,
-    "at": "2026-12-08T12:21:30.882614+00:00",
+    "at": "2026-12-08T16:26:32.124431+00:00",
     "videos": [
      {
       "video_id": "59EeRT1XPLE",
@@ -2286,7 +2286,7 @@
     },
     "capped": 2,
     "selected_seconds": 0.0,
-    "status": "retry_failed",
+    "status": "ready",
     "titles": [
      "ما دلالة استهداف الحوثيين برج الفيصلية في الرياض؟",
      "لماذا كثّف الحوثيون هجماتهم على السعودية مؤخرًا؟",
@@ -2462,13 +2462,10 @@
       "claude-haiku-5-5": 0.00117,
       "claude-sonnet-5": 0.01662
      },
-     "gemini": 0.4112,
+     "gemini": 0.8058000000000001,
      "proxy_bytes": 4853228
     },
-    "retry_videos": [
-     "59EeRT1XPLE"
-    ],
-    "requeued_at": "2026-12-08T16:25:03.747650+00:00"
+    "retry_error": "RuntimeError: CNN Türk: Gemini: حجبه مرشّح الأمان (SAFETY:?)"
    }
   },
   {
