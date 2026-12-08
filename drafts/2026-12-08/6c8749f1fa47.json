@@ -1,7 +1,7 @@
 {
   "id": "6c8749f1fa47",
   "created_at": "2026-12-08T18:12:53.675952+00:00",
-  "status": "approved_script",
+  "status": "published",
   "origin": "analysis",
   "format": "reel",
   "script_status": "ready",
@@ -995,5 +995,12 @@
     "- 🎙️ الصوت: ElevenLabs (397 حرف في هذا الريل؛ الرصيد غير معروف: مفتاح ElevenLabs بلا صلاحية قراءة الاشتراك — فعّل User → Read في إعدادات المفتاح)",
     "- 💵 كلفة الريل: 2.65$ — المقاطع والأسئلة 1.99$ · السيناريو 0.58$ · التركيب 0.08$ (Sonnet 0.32$ · Opus 0.09$ · Haiku 0.02$ · Gemini 2.20$ · صوت 0.03$ · بروكسي 77 MB) · البروكسي خارج المجموع"
   ],
-  "reel_review_issue": 2127
+  "reel_review_issue": 2127,
+  "published_at": "2026-12-08T18:46:34.921790+00:00",
+  "facebook": {
+    "post_id": "1165607622831848",
+    "kind": "reel",
+    "url": "https://www.facebook.com/reel/1165607622831848"
+  },
+  "reel_seconds": 97
 }
