@@ -2104,6 +2104,14 @@ start/end offsets (`split_windows`، حتى `max_minutes`) وتعليمة `note`
   `_panel_crops` تضع الصورة كلها في النافذة (`force_original_aspect_ratio=decrease` + `pad` بالكحلي، `frame_crop: None` و`wide`)، ويُعتمد بلا مقارنة
   غياب (الوجوه صغيرة فيعدّها الفحص غائبة)، وسطر `comment_face_wide`. 0 ← كما كان.
 
+## عنصر فشل عزله لا يُدمج حتى لا يبقى إلا عنصر واحد (ريل برج الفيصلية، 8/12) — `reel_cartoon._plan_scene`
+
+المسودة `drafts/2026-12-08/6c8749f1fa47.json`: المخطط صاروخ حوثي من اليسار عند «الحوثيون» وبرج الفيصلية من اليمين عند «الفيصلية»، لكن عزل البرج فشل
+مرتين (طبقته المشهد كله)، فضُمّ ما بقي منه إلى طبقة الصاروخ لأنه يلامسها (`residual_layer`)، فلم يبقَ إلا عنصر واحد ونزل المشهد كله قطعة واحدة
+من الأسفل (`mode: whole`) عند أسبق الكلمتين. الآن `reel.cartoon.scene.residual_min_layers` (2): دمج يترك أقل من هذا العدد من الطبقات ← البقية طبقة
+العنصر الفاشل نفسه من بكسلات المشهد (`from_scene`) بجهته وكلمته؛ ودمج يترك العدد أو أكثر كما كان. 0 ← الدمج كما كان. الاختبار داخل
+`tests/test_youtube.py:test_reel_cartoon_scene_2811` (0812c). `render_version` بلا تغيير (الإصلاح في كتابة السيناريو؛ الريل المرسوم يُصلح بإعادة الرسم).
+
 ## Retired paths
 
 - **«مقال» (`src/article.py`, label `مقال`, `.github/workflows/article.yml`) and «طلب» (`src/request.py`, label `طلب`

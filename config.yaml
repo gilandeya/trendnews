@@ -2017,6 +2017,10 @@ reel:
       # كلمات جماعة أو صفة عامة: شخص المشهد الذي في اسمه إحداها ليس شخصًا مسمّى فيُعاد المخطط بالسبب (person_problem)
       group_words: [قادة, قائد, محارب, محاربون, مقاتل, مقاتلون, جندي, جنود, عناصر, التحالف, الحوثيون, الحوثيين, حوثي, مسؤول, مسؤولون, جنرال, زعيم, زعماء, ميليشيا, متظاهر, متظاهرون]
       contact_px: 3
+      # ريل برج الفيصلية (8/12): فشل عزل البرج فضُمّ ما بقي منه إلى طبقة الصاروخ، فلم يبقَ إلا عنصر واحد ونزل المشهد كله قطعة واحدة من الأسفل،
+      # والسيناريو يريد الصاروخ من اليسار عند «الحوثيون» ثم البرج من اليمين عند «الفيصلية». دمج يُبقي أقل من هذا العدد من الطبقات ← البقية
+      # طبقة العنصر الفاشل نفسه من بكسلات المشهد (بجهته وكلمته). 0 ← الدمج كما كان
+      residual_min_layers: 2
       retry_hints:
         whole: "Your previous attempt kept almost the whole scene. Keep ONLY {element}; every other figure and object must become flat magenta."
         outside: "Your previous attempt moved or redrew the element. Keep {element} at exactly the same pixels, size and pose as in the input image."

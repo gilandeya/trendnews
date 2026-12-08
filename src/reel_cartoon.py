@@ -1350,9 +1350,11 @@ def _plan_scene(draft: dict, cfg, client, key: str, rec: dict) -> str:
         extra, into = residual_layer(scene, [lay for _, lay in good], cfg)
         piece = bad[0]
         entry = next(L for L in layers_log if L["name_ar"] == piece["name_ar"])
+        # دمج يترك أقل من residual_min_layers طبقة ينزل بالمشهد كله قطعة واحدة ويضيّع جهة العنصر الفاشل وكلمته؛ فالبقية طبقته هو
+        separate = len(good) < int(sc.get("residual_min_layers", 0) or 0)
         if extra is None:
             entry["dropped"] = True
-        elif into is None:
+        elif into is None or separate:
             good.append([dict(piece, from_scene=True), extra])
             good.sort(key=lambda g: g[0]["z"])
             entry["from_scene"] = True
