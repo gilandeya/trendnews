@@ -2154,7 +2154,7 @@
    "selected_from": 2113,
    "topic_issue": 2121,
    "qa": {
-    "attempts": 1,
+    "attempts": 0,
     "at": "2026-12-08T12:21:30.882614+00:00",
     "videos": [
      {
@@ -2286,7 +2286,7 @@
     },
     "capped": 2,
     "selected_seconds": 0.0,
-    "status": "ready",
+    "status": "retry_failed",
     "titles": [
      "ما دلالة استهداف الحوثيين برج الفيصلية في الرياض؟",
      "لماذا كثّف الحوثيون هجماتهم على السعودية مؤخرًا؟",
@@ -2464,7 +2464,11 @@
      },
      "gemini": 0.4112,
      "proxy_bytes": 4853228
-    }
+    },
+    "retry_videos": [
+     "59EeRT1XPLE"
+    ],
+    "requeued_at": "2026-12-08T16:25:03.747650+00:00"
    }
   },
   {
