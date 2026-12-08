@@ -2072,6 +2072,16 @@ step (`article.wide_days`).
 الطلب)؛ و`gemini_bites.extract` يعيد الطلب المحجوب `gemini_safety.retries` مرة، والباقي خطؤه «حجبه مرشّح الأمان (…)». `enabled: false` ← كما كان.
 (مقطع الميادين الوحيد كان بيان يحيى سريع يقرؤه المقدّم فتُرك بقاعدة المقروء بلا أصل، وهذا مقصود.) الاختبار `tests/test_youtube.py:test_gemini_safety_2121`.
 
+## إعادة تعليم موضوع جاهز تعيد فيديوهاته الفاشلة وحدها (القضية 2121، 8/12) — `meta_topics.retry_failed_videos`، `meta_qa.retry_failed_bites`
+
+الحادثة: بعد دمج إصلاح حجب الأمان بقيت القضية بلا مقاطع CNN Türk: إعادة تعليم الموضوع في قضية الترشيح (`_reselect`) تعيد فتح قضيته بأسئلتها
+كما هي، ولا طريق يعيد فيديو فشل في موضوع «جاهز» (`requeue_qa` لما لا أسئلة له وحده). الآن مع `youtube.meta_topics.qa.retry_failed`: موضوع جاهز
+من Gemini في `qa.failures` فيه فيديو ← `_reselect` يجعله `status: retry_failed` بـ`retry_videos` ويعلّق بأسماء القنوات (`texts.reselect_retry`)،
+و`finalize` يطلب تشغيلة الأسئلة بعد الحفظ. `_process_topic` في هذا الوضع يأخذ المحفوظ (ذاكرة المقاطع وإلا مقاطع الملف الخاص) بلا الفيديوهات
+المعادة، ويستخرج كلًّا منها وحده (ومقاطعه تمرّ بالأصل والمقروء)، ويحدّث صفوفها في `qa.videos` و`failures`، ثم يكمل الأسئلة كالعادة. لا مقطع جديد
+أو أي فشل ← تعود `ready` بأسئلتها وملفها الخاص كما كانا مع `retry_error` وتعليق `script.texts.retry_failed`. اعتماد قضية الموضوع أثناء الإعادة
+(`qa_in_flight`) لا يكتب سيناريو (`retry_pending`). الاختبار `tests/test_youtube.py:test_meta_retry_failed_videos_2121`.
+
 ## Retired paths
 
 - **«مقال» (`src/article.py`, label `مقال`, `.github/workflows/article.yml`) and «طلب» (`src/request.py`, label `طلب`

@@ -729,7 +729,9 @@ def finalize(issue_number: int, body: str, cfg) -> int:
         log.warning("تعذّرت كتابة نتيجة الترشيح في جسم #%s: %s", issue_number, str(exc)[:120])
         review.comment(issue_number, summary)
     review.close_issue(issue_number)
-    if opened and (m.get("qa") or {}).get("enabled"):
+    # إعادة الفيديوهات الفاشلة (2121) تحتاج تشغيلة الأسئلة كاختيار جديد، وتُطلب بعد حفظ الحالة كي تجدها التشغيلة
+    retried = any(((by_id.get(tid) or {}).get("qa") or {}).get("status") == "retry_failed" for tid in marked)
+    if (opened or retried) and (m.get("qa") or {}).get("enabled"):
         request_qa_run(issue_number, cfg)
     return 0
 
@@ -781,7 +783,8 @@ def _reselect(topic: dict, cfg) -> str:
         if draft.get("status") == "published":
             return t.get("reselect_published", " (نُشر ريله — لا إعادة)")
         closed = review.issue_state(number) == "closed"
-        if not closed and not topic.get("script_issue"):
+        retry = retry_failed_videos(topic, cfg)
+        if not closed and not topic.get("script_issue") and not retry:
             return ""
         if topic.get("script_issue"):
             if path is not None and draft.get("status") != "superseded":
@@ -801,6 +804,11 @@ def _reselect(topic: dict, cfg) -> str:
         if closed:
             review.reopen_issue(number)
         review.remove_label(number, "approved")
+        if retry:
+            # لا إشعار «أُعيد فتحها» الآن: الجسم سيُستبدل، وإشعار الجاهزية يصل حين تُكتب الأسئلة الجديدة
+            channels = "، ".join(retry)
+            review.comment(number, t.get("reselect_retry", "🔁 تُعاد الفيديوهات التي فشلت: {channels}").format(channels=channels))
+            return t.get("reselect_retry_line", " (تُعاد الفيديوهات التي فشلت: {channels})").format(channels=channels)
         review.comment(number, t.get("reselect_comment", "↩️ أُعيد فتحها: عدّل الاختيار ثم ضع `approved`."))
         from . import notify
         notify.say("questions_reopened", cfg, number, title=topic.get("title", ""))
@@ -808,6 +816,22 @@ def _reselect(topic: dict, cfg) -> str:
     except Exception as exc:  # noqa: BLE001
         log.warning("تعذّرت إعادة فتح قضية الموضوع %s: %s", number, exc)
         return t.get("reselect_failed", " (⚠️ تعذّرت إعادة فتحها)")
+
+
+def retry_failed_videos(topic: dict, cfg) -> list[str]:
+    """القضية 2121: حجب مرشّح الأمان فيديو CNN Türk فخرج الموضوع «جاهزًا» بلا مقاطعه، ثم أُصلح الحجب وأُعيد تعليم الموضوع فلم يتغير
+    شيء: إعادة التعليم تعيد فتح قضيته بأسئلتها كما هي، ولا طريق يعيد فيديو فشل في موضوع جاهز. الآن موضوع جاهز من Gemini فيه
+    فيديوهات فاشلة يُعلَّم `retry_failed` بقائمتها، فتعيد تشغيلة الأسئلة استخراجها وحدها وتبني الأسئلة على مقاطعها مع المحفوظ
+    (meta_qa._process_topic). يعيد أسماء قنوات الفيديوهات المطلوبة ([] ← لا إعادة). المحاولات تُصفَّر لأن الطلب إنساني."""
+    if not (cfg.path("youtube.meta_topics.qa") or {}).get("retry_failed"):
+        return []
+    qa = topic.get("qa") or {}
+    failed = [f for f in qa.get("failures") or [] if f.get("video_id")]
+    if qa.get("status") != "ready" or qa.get("source") != "gemini" or not failed:
+        return []
+    topic["qa"] = {**qa, "status": "retry_failed", "retry_videos": [f["video_id"] for f in failed], "attempts": 0,
+                   "requeued_at": datetime.now(timezone.utc).isoformat()}
+    return [str(f.get("channel") or f["video_id"]) for f in failed]
 
 
 def request_qa_run(issue_number: int, cfg) -> None:

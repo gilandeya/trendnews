@@ -5124,6 +5124,138 @@ def test_meta_video_coverage_1916() -> None:
           (meta_verify.video_limit(2, cfg), meta_verify.video_limit(7, cfg)))
 
 
+def test_meta_retry_failed_videos_2121() -> None:
+    """القضية 2121: حُجب فيديو CNN Türk فخرج الموضوع «جاهزًا» بلا مقاطعه، ثم أُصلح الحجب وأُعيد تعليم الموضوع في قضية الترشيح فلم
+    يتغير شيء (إعادة التعليم تعيد فتح القضية بأسئلتها). الآن تُعاد الفيديوهات الفاشلة وحدها وتُبنى الأسئلة بمقاطعها مع المحفوظ، وفشل
+    الإعادة لا يمحو الأسئلة الجاهزة."""
+    import json as _json
+    from types import SimpleNamespace as NS
+
+    from src import gemini, meta_qa, meta_script, meta_topics, review, store, youtube_transcripts
+    from src.config import Config, load_config as real_load
+
+    base = real_load()
+    cfg = Config(dict(base))
+    mt = base["youtube"]["meta_topics"]
+    cfg["youtube"] = {**base["youtube"], "meta_topics": {**mt, "enabled": True,
+                                                         "qa": {**mt["qa"], "min_channels": 0, "max_extra_videos": 0}}}
+    check("2121: إعادة الفيديوهات الفاشلة مفعّلة في الإعداد", bool(cfg.path("youtube.meta_topics.qa.retry_failed")))
+    names = {"a1": "ألف", "t1": "تاء", "p1": "حاء"}
+    vids = [{"video_id": v, "channel": f"قناة {v}", "bloc": b, "orientation": o, "minutes": 20}
+            for v, b, o in (("a1", "arabic", "قطري"), ("t1", "turkish", "معارض"), ("p1", "persian", "معارض للنظام"))]
+    topic = {"id": "abc121", "title": "هجوم على البرج", "blocs": [], "orientations": 3, "minutes": 60,
+             "channels": [], "videos": vids, "topic_issue": 2121}
+    data = {"date": "2026-12-08", "topics": [topic]}
+
+    class R:
+        def __init__(self, payload):
+            self._p, self.status_code, self.text = payload, 200, "{}"
+
+        def json(self):
+            return self._p
+
+    def post_for(blocked):
+        posted = []
+
+        def post(url, json=None, timeout=None, headers=None):
+            v = json["contents"][0]["parts"][0]["file_data"]["file_uri"].split("v=")[1]
+            posted.append(v)
+            if v in blocked:
+                return R({"candidates": [{"finishReason": "SAFETY", "safetyRatings": [
+                    {"category": "HARM_CATEGORY_DANGEROUS_CONTENT", "blocked": True}]}]})
+            who = "ضيف " + names[v]
+            bites = [{"start": f"0{n}:00", "end": f"0{n}:25", "speaker": who, "type": "opinion",
+                      "summary_ar": f"رأي {names[v]}", "text_original": f"orig {v}{n}", "text_ar": f"كلام {names[v]} رقم {n}",
+                      "speaker_kind": "guest", "setting": "studio", "delivery": "own", "speaker_on_screen": "most"}
+                     for n in (1, 2)]
+            out = {"speakers": [{"name_ar": who, "is_host": False, "name_source": "chyron"}], "bites": bites}
+            return R({"candidates": [{"finishReason": "STOP", "content": {"parts": [{"text": _json.dumps(out)}]}}],
+                      "usageMetadata": {"promptTokenCount": 1000, "candidatesTokenCount": 100}})
+        return posted, post
+
+    seen_plan = []
+
+    def plan(client, **kw):
+        seen_plan.append(kw["messages"][0]["content"] if isinstance(kw["messages"][0]["content"], str) else str(kw["messages"]))
+        return NS(stop_reason="tool_use", content=[NS(type="tool_use", name="plan_questions", input={
+            "titles": ["ع1", "ع2", "ع3"],
+            "questions": [{"text": "لماذا الهجوم؟", "answers": [{"n": 1, "fit": "direct"}, {"n": 3, "fit": "direct"}]},
+                          {"text": "ما بعده؟", "answers": [{"n": 2, "fit": "direct"}, {"n": 4, "fit": "direct"}]}]})])
+
+    comments = []
+    saved = {k: getattr(review, k) for k in ("comment", "update_issue_body", "issue_state", "remove_label", "reopen_issue")}
+    saved_create, saved_load = meta_qa._create, youtube_transcripts.load
+    saved_run, saved_save = meta_topics.request_qa_run, meta_topics._save_public
+    old_key, old_dir = os.environ.get("GEMINI_API_KEY"), os.environ.get("TRENDNEWS_YOUTUBE_BITES_DIR")
+    tmp = tempfile.mkdtemp()
+    runs = []
+    try:
+        review.comment = lambda n, text: comments.append((n, text))
+        review.update_issue_body = lambda n, b: None
+        review.issue_state = lambda n: "open"
+        review.remove_label = lambda n, label: None
+        review.reopen_issue = lambda n: None
+        youtube_transcripts.load = lambda v: None
+        meta_qa._create = plan
+        meta_topics.request_qa_run = lambda n, c: runs.append(n)
+        os.environ["GEMINI_API_KEY"] = "KEY"
+        os.environ["TRENDNEWS_YOUTUBE_BITES_DIR"] = tmp
+        gemini.reset_quota()
+        meta_topics._save_public(data)
+
+        posted, post = post_for({"t1"})
+        meta_qa.process_topic(topic, data, cfg, client=object(), fetch=None, gemini_post=post)
+        qa = topic["qa"]
+        check("2121: الفيديو المحجوب فاشل والموضوع جاهز بغيره",
+              qa.get("status") == "ready" and [f["video_id"] for f in qa.get("failures") or []] == ["t1"], qa.get("failures"))
+        priv_path = meta_qa.private_path("abc121")
+
+        line = meta_topics._reselect(topic, cfg)
+        meta_topics._save_public(data)
+        check("2121: إعادة التعليم تطلب الفيديو الفاشل وحده وتعلّق باسم قناته",
+              topic["qa"].get("status") == "retry_failed" and topic["qa"].get("retry_videos") == ["t1"]
+              and "قناة t1" in line and any("قناة t1" in c for _, c in comments), (topic["qa"].get("status"), line))
+        check("2121: الموضوع يُلتقط في تشغيلة الأسئلة",
+              any(x.get("id") == "abc121" for x, _ in meta_qa.pending_topics(cfg, datetime(2026, 12, 8, 16, tzinfo=timezone.utc))))
+        body = f"<!-- mtopic-issue:abc121 -->\n<!-- meta-date:2026-12-08 -->"
+        before = len(comments)
+        meta_script.finalize(2121, body, cfg)
+        check("2121: اعتماد قضية الموضوع أثناء الإعادة لا يكتب سيناريو من التعليم القديم",
+              len(comments) == before + 1 and "تُعاد" in comments[-1][1], comments[-1:])
+
+        posted2, post2 = post_for(set())
+        status = meta_qa.process_topic(topic, data, cfg, client=object(), fetch=None, gemini_post=post2)
+        qa = topic["qa"]
+        rows = {r["video_id"]: r["bites"] for r in qa.get("videos") or []}
+        check("2121: لا يُدفع Gemini إلا للفيديو الفاشل، ومقاطعه تدخل مع المحفوظ",
+              status == "ready" and posted2 == ["t1"] and rows.get("t1") == 2 and rows.get("a1") == 2
+              and not qa.get("failures") and qa.get("extracted") == 6, (status, posted2, rows, qa.get("extracted")))
+        check("2121: الأسئلة الجديدة بُنيت على مقاطع الفيديو المعاد", "تاء" in seen_plan[-1] and "ألف" in seen_plan[-1],
+              seen_plan[-1][:200])
+
+        # فشل الإعادة: الأسئلة الجاهزة والملف الخاص باقيان والسبب معلَّق
+        qa["failures"] = [{"video_id": "p1", "channel": "قناة p1", "reason": "x"}]
+        meta_topics._reselect(topic, cfg)
+        kept_priv = priv_path.read_text(encoding="utf-8")
+        kept_q = list(topic["qa"].get("questions") or [])
+        posted3, post3 = post_for({"p1"})
+        status = meta_qa.process_topic(topic, data, cfg, client=object(), fetch=None, gemini_post=post3)
+        check("2121: فشل الإعادة يعيد الموضوع جاهزًا بأسئلته وسبب الفشل",
+              status == "ready" and topic["qa"].get("status") == "ready" and topic["qa"].get("retry_error")
+              and topic["qa"].get("questions") == kept_q and priv_path.read_text(encoding="utf-8") == kept_priv
+              and "retry_videos" not in topic["qa"], (status, topic["qa"].get("retry_error")))
+        check("2121: الموضوع الجاهز بلا فشل لا يُعاد", meta_topics.retry_failed_videos(
+              {"qa": {"status": "ready", "source": "gemini", "failures": []}}, cfg) == [])
+    finally:
+        for k, v in saved.items():
+            setattr(review, k, v)
+        meta_qa._create, youtube_transcripts.load = saved_create, saved_load
+        meta_topics.request_qa_run, meta_topics._save_public = saved_run, saved_save
+        gemini.reset_quota()
+        for name, val in (("GEMINI_API_KEY", old_key), ("TRENDNEWS_YOUTUBE_BITES_DIR", old_dir)):
+            os.environ.pop(name, None) if val is None else os.environ.update({name: val})
+
+
 def test_meta_qa_plan_fallback_1900() -> None:
     """قضية 1900: Sonnet أعاد ردًا بلا سؤال صالح بعد أن دُفع استخراج المقاطع فسقط الموضوع صامتًا. النداء يُعاد بالنموذج الاحتياطي
     على المقاطع نفسها؛ والفشل يُبلَّغ من أول محاولة؛ والمقاطع المستخرجة تُحفظ فلا تُدفع ثانية عند إعادة الطلب."""
