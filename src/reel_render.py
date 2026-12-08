@@ -1026,6 +1026,8 @@ class Deps:
     pick_span: Callable[..., dict] | None = None
     # (ملف المقطع، cfg) ← [(بداية، نهاية)] لفترات الصمت بثواني الملف (silencedetect)؛ None ← لا ضبط على الصمت فيبقى التقدير
     detect_silence: Callable[[Any, Any], list] | None = None
+    # (ملف المقطع، cfg) ← غلاف الصوت [قوة لكل exact.edges.hop ثانية] (القضية 2116)؛ None للمزيَّفات ← الحدّ لا يتجاوز الكلمة المجاورة
+    audio_envelope: Callable[[Any, Any], list] | None = None
     # (ملف صوت جملة الراوي، cfg) ← [(بداية، نهاية)] لوقفاته الداخلية (قضية 2044): تضبط تبدّل مقاطع النص على وقفات الصوت.
     # None ← القسمة بنسبة الحروف كما كانت
     speech_pauses: Callable[[Any, Any], list] | None = None
@@ -1135,6 +1137,7 @@ class Deps:
                 _real_read_lower_graphics if self.download_clip is None and self.faces is None else None),
             pick_span=self.pick_span or ((lambda segs, a, b, q, c: reel_clips.thought_span(segs, a, b, q, c)) if real else None),
             detect_silence=self.detect_silence or (_real_detect_silence if real else None),
+            audio_envelope=self.audio_envelope or (_real_audio_envelope if real else None),
             speech_pauses=self.speech_pauses or (_real_speech_pauses if real else None),
             transcribe_words=self.transcribe_words or ((lambda f, lang, c: reel_clips.transcribe_words(f, lang, c)) if real else None),
             transcriber_selfcheck=self.transcriber_selfcheck or (
@@ -2964,6 +2967,78 @@ def gate_window(g0: float, g1: float, silences: list, cfg, snap: float | None = 
     return {"start": round(start, 2), "end": round(end, 2), "source": "silence" if (c0 or c1) else "transcript"}
 
 
+def speech_edges(words: list, heard: list, env: list | None, cfg) -> dict | None:
+    """حدّا كلام المقطع بدقة جزء الثانية (دالة خالصة، القضية 2116). words كلمات الاقتباس المطابَقة وheard كل الكلمات المسموعة
+    [(بداية، نهاية، كلمة)] بثواني الملف، وenv غلاف الصوت [قوة لكل exact.edges.hop ثانية] أو None. المفرِّغ يجعل بداية الكلمة نهاية
+    سابقتها حين لا يسمع بينهما فاصلًا، فتبدأ «אני» عند آخر «את» المذيع. الحدّ = أهدأ لحظة بين منتصف الكلمة المجاورة وجزء من الكلمة
+    الأولى (أو الأخيرة)، إن كانت هادئة فعلًا (≤ quiet_ratio × وسيط قوة الكلام)؛ وإلا لا يتجاوز الحدّ الكلمة المجاورة. يعيد
+    {start, end, start_from, end_from} (valley | neighbor | pad) أو None إن كان مطفأ."""
+    ec = cfg.path("reel.render.exact.edges") or {}
+    if not ec.get("enabled") or not words:
+        return None
+    pad = float(cfg.path("reel.render.exact.pad", 0.12))
+    hop, share, cap = float(ec.get("hop", 0.01)), float(ec.get("first_share", 0.6)), float(ec.get("max_shift", 0.5))
+    t0, t1 = float(words[0][0]), float(words[-1][1])
+    prev = [w for w in heard if float(w[1]) <= t0 + 1e-3 and float(w[0]) < t0 - 1e-3]
+    nxt = [w for w in heard if float(w[0]) >= t1 - 1e-3 and float(w[1]) > t1 + 1e-3]
+    prev_w = max(prev, key=lambda w: float(w[1])) if prev else None
+    next_w = min(nxt, key=lambda w: float(w[0])) if nxt else None
+    first_dur = float(words[0][1]) - t0
+    last_dur = t1 - float(words[-1][0])
+    lo0 = (float(prev_w[0]) + float(prev_w[1])) / 2 if prev_w else t0 - pad
+    hi0 = t0 + min(share * first_dur, cap)
+    lo1 = t1 - min(share * last_dur, cap)
+    hi1 = (float(next_w[0]) + float(next_w[1])) / 2 if next_w else t1 + pad
+
+    def valley(lo: float, hi: float, latest: bool) -> float | None:
+        if not env:
+            return None
+        a, b = max(int(lo / hop), 0), min(int(hi / hop), len(env) - 1)
+        if b <= a:
+            return None
+        span = env[max(int(t0 / hop), 0):max(int(t1 / hop), 1)]
+        ref = sorted(span)[len(span) // 2] if span else 0.0
+        seg = env[a:b + 1]
+        m = min(seg)
+        if ref <= 0 or m > float(ec.get("quiet_ratio", 0.35)) * ref:
+            return None
+        # أهدأ لحظة؛ وعند التساوي أقربها إلى الكلام (آخرها للبداية وأولها للنهاية) كي لا يُسمع صمت طويل قبله أو بعده
+        ks = [k for k, v in enumerate(seg) if v <= m * 1.05]
+        return round((a + (ks[-1] if latest else ks[0])) * hop, 3)
+    start, end = valley(lo0, hi0, True), valley(lo1, hi1, False)
+    out = {"start_from": "valley", "end_from": "valley"}
+    if start is None:
+        start = t0 - pad
+        if prev_w is not None and start < float(prev_w[1]):
+            start, out["start_from"] = float(prev_w[1]), "neighbor"
+        else:
+            out["start_from"] = "pad"
+    if end is None:
+        end = t1 + pad
+        if next_w is not None and end > float(next_w[0]):
+            end, out["end_from"] = float(next_w[0]), "neighbor"
+        else:
+            out["end_from"] = "pad"
+    if end - start < 0.5:
+        return None
+    out.update(start=round(max(start, 0.0), 3), end=round(end, 3))
+    return out
+
+
+def _real_audio_envelope(file, cfg) -> list:
+    """غلاف صوت الملف: جذر متوسط المربعات لكل exact.edges.hop ثانية بنافذة window (يفكّ بـffmpeg كالمفرِّغ). يرفع عند العطل."""
+    import numpy as np      # noqa: PLC0415
+    ec = cfg.path("reel.render.exact.edges") or {}
+    pcm = reel_clips._decode_pcm(file)
+    hop, win = int(16000 * float(ec.get("hop", 0.01))), int(16000 * float(ec.get("window", 0.03)))
+    if len(pcm) < win or hop <= 0:
+        return []
+    sq = np.concatenate([[0.0], np.cumsum(pcm.astype(np.float64) ** 2)])
+    # القيمة k لنافذة تتوسّطها اللحظة k × hop، فيطابق موضعها ثواني الكلمات
+    idx = np.clip(np.arange(0, len(pcm), hop) - win // 2, 0, len(pcm) - win)
+    return [float(x) for x in np.sqrt(np.maximum(sq[idx + win] - sq[idx], 0.0) / win)]
+
+
 def approx_gate(seconds: float, cfg) -> dict:
     """بوابة المقطع بنافذة تقديرية (بلا نص مجلوب): يُكتم ما قبل lead_seconds وما بعد نهاية النافذة − clip_tail_seconds."""
     lead = float(cfg.path("reel.script.lead_seconds", 1))
@@ -2971,9 +3046,10 @@ def approx_gate(seconds: float, cfg) -> dict:
     return {"start": lead, "end": round(max(float(seconds) - tail, lead), 2), "source": "approx"}
 
 
-def gate_volume(start: float, end: float, cfg) -> str:
-    """مرشح volume بتعبير زمني: 0 خارج [start، end] ويتصاعد/يتلاشى خلال gate.fade عند الطرفين. min/max بلا if (كتعابير اللوحة الأخرى)."""
-    f = _fmt(float(cfg.path("reel.render.gate.fade", 0.12)))
+def gate_volume(start: float, end: float, cfg, fade: float | None = None) -> str:
+    """مرشح volume بتعبير زمني: 0 خارج [start، end] ويتصاعد/يتلاشى خلال gate.fade عند الطرفين. min/max بلا if (كتعابير اللوحة الأخرى).
+    fade صريح: بوابة على حدّي الكلام نفسيهما (القضية 2116) تلاشيها قصير كي لا يُخفت أول حرف وآخره."""
+    f = _fmt(float(cfg.path("reel.render.gate.fade", 0.12) if fade is None else fade))
     return f"volume='min(max(min((t-{_fmt(start)})/{f},({_fmt(end)}-t)/{f}),0),1)':eval=frame"
 
 
@@ -2982,7 +3058,7 @@ def _gate_filter(clip: dict, cfg) -> str:
     g = clip.get("gate")
     if not g or not cfg.path("reel.render.gate.enabled", True):
         return ""
-    return gate_volume(g["start"], g["end"], cfg) + ","
+    return gate_volume(g["start"], g["end"], cfg, g.get("fade")) + ","
 
 
 def _real_detect_silence(clip, cfg) -> list[tuple[float, float]]:
@@ -3162,13 +3238,31 @@ def _exact_apply(clip: dict, scene: dict, point: dict, dstart: int, wstart: int,
         except Exception as exc:  # noqa: BLE001 -- الضبط على الصمت تحسين: يبقى حدّ الكلمات
             log.warning("تعذّر كشف الصمت: %s", reel_clips.scrub_text(str(exc))[:100])
     g0, g1 = max(a0 - pad - s0, 0.0), min(a1 + pad - s0, clip["seconds"])
-    gate = gate_window(g0, g1, sil, cfg, snap=float(xcfg.get("snap", 0.3)))
+    edges = None
+    if (xcfg.get("edges") or {}).get("enabled"):
+        env = None
+        if deps.audio_envelope is not None:
+            try:
+                env = deps.audio_envelope(clip["file"], cfg)
+            except Exception as exc:  # noqa: BLE001 -- الضبط على الهدوء تحسين: يبقى حدّ الكلمات بلا تجاوز للمجاورة
+                log.warning("تعذّر قياس غلاف الصوت: %s", reel_clips.scrub_text(str(exc))[:100])
+        edges = speech_edges(res["words"], res.get("heard") or res["words"], env, cfg)
+    if edges is not None:
+        # الحدّان من الصوت نفسه (القضية 2116): لا ضبط بعدهما على صمت بعيد يعيد كلمة المذيع
+        g0, g1 = max(edges["start"] - (s0 - dstart), 0.0), min(edges["end"] - (s0 - dstart), clip["seconds"])
+        gate = {"start": round(g0, 2), "end": round(g1, 2), "source": "edges",
+                "edges": [edges["start_from"], edges["end_from"]], "fade": float(xcfg["edges"].get("fade", 0.03))}
+    else:
+        gate = gate_window(g0, g1, sil, cfg, snap=float(xcfg.get("snap", 0.3)))
     if cfg.path("reel.render.gate.enabled", True):
         clip["gate"] = gate
     clip["freeze"] = {"src0": round(clip["trim"][0] + gate["start"], 3), "src1": round(clip["trim"][0] + gate["end"], 3),
                       "pre": gate["start"], "post": round(clip["seconds"] - gate["end"], 3)}
     # توقيت الترجمة من الكلمات المطابَقة نفسها: مقطع بكل كلمة وحارس فارغ عند نهاية الكلام
     clip["segs"] = [(dstart + w[0], w[2]) for w in res["words"]] + [(a1, "")]
+    if edges is not None and edges["start_from"] == "valley" and clip["segs"]:
+        # أول كلمة على الشاشة مع أول صوتها لا مع بدايتها التقريبية في التفريغ (قد تسبقها بنصف ثانية من كلام المذيع)
+        clip["segs"][0] = (max(clip["segs"][0][0], dstart + edges["start"]), clip["segs"][0][1])
     # كل كلمات الملف المسموعة بثواني الملف المنزَّل (قبل trim): منها يُحسب حدّا جملة هوك المواجهة بلا كلمة زائدة تُسمع
     clip["heard"] = res.get("heard") or [(float(w[0]), float(w[1]), str(w[2])) for w in res["words"]]
     clip["wstart"] = float(s0)

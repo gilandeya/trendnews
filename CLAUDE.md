@@ -2018,6 +2018,17 @@ step (`article.wide_days`).
   لكل وحدة {unit, seconds, cut, kb, sections, deadline?} (أرقام وحدها) فيُعرف أكان القطع قبل التنزيل (kb 0) أم أثناءه. `stall_seconds: 0` ← كما كان.
   الاختبار `tests/test_youtube.py:test_meta_verify_progress_2108`. **لم يُجرَّب على يوتيوب.**
 
+## حدّا كلام المقطع على أهدأ لحظة في الصوت (القضية 2116، 8/12) — `reel_render.speech_edges`
+
+الحادثة (المسودة `drafts/2026-12-08/3761a5b4bd02.json`): سُمع آخر كلام مذيع القناة 14 («בואו נשמע את») قبل «אני יודע» آيزنكوت. المفرِّغ جعل
+بداية «אני» نهاية «את» (221.42) لأنه لم يسمع بينهما فاصلًا، والبوابة تبدأ قبلها بـ`exact.pad` (0.12) وتضبط على صمت لا يوجد. الآن في `_exact_apply`
+بعد المطابقة: `speech_edges` (خالصة) تضع البداية على أهدأ لحظة في غلاف الصوت (`Deps.audio_envelope` = `_real_audio_envelope`: جذر متوسط
+المربعات كل `exact.edges.hop`) بين منتصف الكلمة المسموعة السابقة و`first_share` من أول كلمة (حتى `max_shift`)، والنهاية مثلها مع الكلمة التالية؛
+لا تُقبل لحظة أعلى من `quiet_ratio` × وسيط قوة الكلام، وبلاها لا يتجاوز الحدّ الكلمة المجاورة (`neighbor`) وبلا جار ± pad. البوابة `source: edges`
+وتلاشيها `edges.fade` (0.03)، وأول كلمة على الشاشة مع أول صوتها؛ الصورة قبل البوابة مجمَّدة كما كانت (المذيع يُرى ما دام لم يبدأ الكلام ثم المتحدث).
+`edges.enabled: false` ← الضبط القديم. `render_version` = 99 (للقادم فقط، S11). `tests.helpers.load_config` يطفئه؛ الاختبار
+`tests/test_youtube.py:test_reel_speech_edges_2116`.
+
 ## Retired paths
 
 - **«مقال» (`src/article.py`, label `مقال`, `.github/workflows/article.yml`) and «طلب» (`src/request.py`, label `طلب`
