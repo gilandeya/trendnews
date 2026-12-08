@@ -552,7 +552,987 @@
     }
    ],
    "qa_requested_at": "2026-12-08T07:39:41.258911+00:00",
-   "selected_from": 2112
+   "selected_from": 2112,
+   "topic_issue": 2114,
+   "qa": {
+    "attempts": 1,
+    "at": "2026-12-08T07:40:51.373750+00:00",
+    "videos": [
+     {
+      "video_id": "YhVH9_PYITQ",
+      "channel": "FRANCE 24",
+      "bloc": "french",
+      "minutes": 53.7,
+      "bites": 33,
+      "rejected": 0
+     },
+     {
+      "video_id": "4aH0PerbbAw",
+      "channel": "سكاي نيوز عربية",
+      "bloc": "arabic",
+      "minutes": 38.5,
+      "bites": 17,
+      "rejected": 0
+     },
+     {
+      "video_id": "APgbaRdBb4s",
+      "channel": "BBC Persian",
+      "bloc": "persian",
+      "minutes": 19.4,
+      "bites": 1,
+      "rejected": 4,
+      "rejected_why": {
+       "ترجمة صوتية بلغة غير العربية فوق المتحدث": 4
+      }
+     },
+     {
+      "video_id": "nn_HRBbUU0c",
+      "channel": "DW News",
+      "bloc": "english",
+      "minutes": 12.1,
+      "bites": 18,
+      "rejected": 0
+     },
+     {
+      "video_id": "3ex7998ipi0",
+      "channel": "ערוץ 14",
+      "bloc": "israeli",
+      "minutes": 11.8,
+      "bites": 4,
+      "rejected": 0
+     },
+     {
+      "video_id": "u50NRjMg4sY",
+      "channel": "CNN Türk",
+      "bloc": "turkish",
+      "minutes": 48.0,
+      "bites": 22,
+      "rejected": 0
+     },
+     {
+      "video_id": "KCiTdBNCd7U",
+      "channel": "TVBS新聞",
+      "bloc": "chinese",
+      "minutes": 30.3,
+      "bites": 2,
+      "rejected": 0
+     }
+    ],
+    "video_scores": {
+     "x0gT9aQ-Dk8": 3,
+     "qDBXBy1qy28": 3,
+     "DI71k4-otQE": 0,
+     "APgbaRdBb4s": 3,
+     "Zbe5KqLy-gM": 1,
+     "cODdDPcGsgQ": 1,
+     "u50NRjMg4sY": 2,
+     "lzIGuRYkQ28": 1,
+     "BI6zXCX0t3w": 1,
+     "LUNDOJnJ2ik": 2,
+     "59EeRT1XPLE": 2,
+     "nYZuXi3XlOQ": 2,
+     "nn_HRBbUU0c": 3,
+     "pfbGe9atk-w": 3,
+     "3CXoPqzQTbg": 3,
+     "YhVH9_PYITQ": 3,
+     "NLNV19qPXQM": 3,
+     "UAmJHDtb4gQ": 0,
+     "USZGQxrojw4": 2,
+     "jU0K7CLOmUQ": 2,
+     "ScDQqdgRSeA": 0,
+     "JcMRlbcYYj4": 2,
+     "0gm9F3gIKkw": 2,
+     "VkNtfEUkEbA": 2,
+     "UH4ezeidrVc": 3,
+     "fsfPMe1hCW0": 2,
+     "DOoaJ-WLf_k": 3,
+     "GGPDODi63-I": 3,
+     "jiwp-QHHqIU": 2,
+     "HaHUYl0nLp4": 2,
+     "KsqEqzny78I": 3,
+     "AvtC5q2gdiI": 1,
+     "KCiTdBNCd7U": 2,
+     "6IiWI5Dcrmw": 1,
+     "S6tlLwK9nEY": 1,
+     "6cgCAbIkOYM": 2,
+     "38TJD255btk": 0,
+     "T178HGzHOuA": 2,
+     "Br56RaFzg8A": 2,
+     "NySuuyMQ5NY": 1,
+     "ipbl54E1Ldc": 2,
+     "3ex7998ipi0": 3,
+     "dsn1TIWsPPA": 1,
+     "ExijJsKsjhk": 1,
+     "_5vmzupUvUE": 1,
+     "VhuQoFn_UnY": 2,
+     "lYnQSbB6LRk": 3,
+     "Gi5i7i4856g": 2,
+     "RH7DxjrYgrE": 2,
+     "zX0rHchoof0": 1,
+     "CnwE_ntvx7U": 2,
+     "XR-E0qhXa_Q": 1,
+     "DL3X8x1ZFA4": 1,
+     "wMneicwhxb8": 2,
+     "H4UJnJF-JpM": 1,
+     "W1Rs3UZOK54": 2,
+     "LIIIGe2WyOA": 1,
+     "d5B1pzn-l_w": 2,
+     "X9AjXpuly7I": 1,
+     "XOfewNonI_E": 3,
+     "mPbW8Fe1oIA": 3,
+     "wXFvl2K6BfU": 3,
+     "cjkzSUQc3-0": 1,
+     "OP6rxipkdlk": 2,
+     "EFb26A8_1Ow": 3,
+     "wmU5de1zGzg": 1,
+     "4aH0PerbbAw": 3,
+     "NMgh0uPTodE": 3,
+     "aPGmgXMdImQ": 3,
+     "rRnxLCLDWaw": 3,
+     "MiQl8RjHzTM": 3,
+     "lo5lqtNyPig": 3,
+     "l_jQ9IVd8Ns": 1
+    },
+    "gemini_cost": 0.7837,
+    "gemini_rejected": 4,
+    "channels": 7,
+    "answer_channels": 6,
+    "originals": [
+     {
+      "bite_id": "4aH0PerbbAw:g54",
+      "source_channel": "",
+      "found": false,
+      "queries": [
+       "נצאל כנעאנה",
+       "Nidal Kanaana Israeli affairs editor Eisenkot emergency government",
+       "נצאל כנעאנה איזנקוט הודעה ממשלת חירום",
+       "نضال كناعنة"
+      ],
+      "reason": "لا مرشّح"
+     },
+     {
+      "bite_id": "4aH0PerbbAw:g885",
+      "source_channel": "i24",
+      "found": false,
+      "queries": [
+       "غادي آيزنكوت حكومة طوارئ",
+       "גדי איזנקוט ממשלת חירום",
+       "Gadi Eisenkot emergency government speech",
+       "Gadi Eisenkot i24",
+       "Gadi Eisenkot"
+      ],
+      "candidate": "DfK7TCqxVpI",
+      "candidates": [
+       "2SJjmUvAYWA",
+       "DfK7TCqxVpI"
+      ],
+      "reason": "لم يُعثر على الكلام"
+     },
+     {
+      "bite_id": "4aH0PerbbAw:g1061",
+      "source_channel": "",
+      "found": false,
+      "queries": [
+       "محمد عواودة غادي آيزنكوت حكومة طوارئ",
+       "محمد عواودة انقلاب سياسي آيزنكوت",
+       "Mohammed Awawdeh Gantz emergency government Israel interview",
+       "محمد عواودة"
+      ],
+      "reason": "لا مرشّح"
+     },
+     {
+      "bite_id": "APgbaRdBb4s:g243",
+      "source_channel": "",
+      "found": false,
+      "queries": [
+       "נתניהו גנץ ממשלת חירום נאום",
+       "Netanyahu Gantz emergency government speech press conference",
+       "נתניהו נאום ממשלת חירום גנץ מיעוט",
+       "בנימין נתניהו"
+      ],
+      "candidate": "XJNslICNcjQ",
+      "candidates": [
+       "gnDFyDt5jso",
+       "Jg2VVuvbSN0",
+       "XJNslICNcjQ"
+      ],
+      "reason": "لم يُعثر على الكلام"
+     }
+    ],
+    "originals_found": 0,
+    "read_dropped": 23,
+    "read_dropped_speakers": [
+     "إمراه تشاكماك",
+     "بنيامين نتنياهو",
+     "غادي آيزنكوت",
+     "محمد عواودة",
+     "نضال كناعنة"
+    ],
+    "source": "gemini",
+    "failures": [],
+    "unproven": 0,
+    "audit": {
+     "checked": 74,
+     "errors": 0,
+     "dropped": [
+      {
+       "bite_id": "YhVH9_PYITQ:g393",
+       "channel": "FRANCE 24",
+       "reason": "اقتباس مبتور — الجملة مبتورة من آخرها (\"فكرة... أعتقد أنه\" بلا تمام)"
+      },
+      {
+       "bite_id": "YhVH9_PYITQ:g416",
+       "channel": "FRANCE 24",
+       "reason": "اقتباس مبتور — يبدأ بمنتصف جملة (\"même ce soir\")"
+      },
+      {
+       "bite_id": "YhVH9_PYITQ:g471",
+       "channel": "FRANCE 24",
+       "reason": "اقتباس مبتور — الجملة مبتورة من آخرها (\"فهي الأهم بالنسبة لهم\")"
+      },
+      {
+       "bite_id": "YhVH9_PYITQ:g603",
+       "channel": "FRANCE 24",
+       "reason": "اقتباس مبتور — يبدأ بمنتصف جملة ولا يكتمل آخره (\"je pense que\")"
+      },
+      {
+       "bite_id": "nn_HRBbUU0c:g221",
+       "channel": "DW News",
+       "reason": "اقتباس مبتور — ينتهي بجملة مبتورة معلّقة (\"ظاهرة الساخرة... الأحزاب المحيطة بآيزنكوت، أو ربما آيزنكوت نفسه،\")"
+      },
+      {
+       "bite_id": "nn_HRBbUU0c:g468",
+       "channel": "DW News",
+       "reason": "اقتباس مبتور — ينتهي بعبارة معلّقة (\"وهذا يعني عمليًا\") دون إتمام الفكرة"
+      },
+      {
+       "bite_id": "u50NRjMg4sY:g1216",
+       "channel": "CNN Türk",
+       "reason": "اقتباس مبتور — الجملة الأخيرة مبتورة النهاية وغير مكتملة المعنى"
+      },
+      {
+       "bite_id": "u50NRjMg4sY:g2318",
+       "channel": "CNN Türk",
+       "reason": "اقتباس مبتور — الجملة الأخيرة مبتورة النهاية"
+      },
+      {
+       "bite_id": "KCiTdBNCd7U:g268",
+       "channel": "TVBS新聞",
+       "reason": "ملخّص النقطة ينسبها إلى شخص آخر: مقدّم البرنامج"
+      }
+     ]
+    },
+    "plan": {
+     "attempts": [
+      {
+       "model": "claude-sonnet-5",
+       "stop_reason": "tool_use",
+       "bites": 61,
+       "rows": 5,
+       "raw_type": "list",
+       "answers": 24,
+       "bad_n": 0,
+       "error": ""
+      }
+     ]
+    },
+    "verify": {
+     "checked": 27,
+     "ok": 22,
+     "no_match": 1,
+     "failed": 4,
+     "no_text": 0,
+     "left": 1,
+     "audio_seconds": 1373,
+     "skipped": "",
+     "unit_log": [
+      {
+       "unit": "4aH0PerbbAw@1682",
+       "seconds": 75,
+       "cut": false,
+       "kb": 2560,
+       "sections": 1
+      },
+      {
+       "unit": "YhVH9_PYITQ@2119",
+       "seconds": 97,
+       "cut": false,
+       "kb": 768,
+       "sections": 1
+      },
+      {
+       "unit": "4aH0PerbbAw@1881",
+       "seconds": 97,
+       "cut": false,
+       "kb": 0,
+       "sections": 1
+      },
+      {
+       "unit": "nn_HRBbUU0c@115",
+       "seconds": 146,
+       "cut": false,
+       "kb": 3328,
+       "sections": 1
+      },
+      {
+       "unit": "4aH0PerbbAw@2127",
+       "seconds": 146,
+       "cut": false,
+       "kb": 768,
+       "sections": 1
+      },
+      {
+       "unit": "3ex7998ipi0@0",
+       "seconds": 41,
+       "cut": false,
+       "kb": 0,
+       "sections": 1
+      },
+      {
+       "unit": "nn_HRBbUU0c@20",
+       "seconds": 152,
+       "cut": true,
+       "kb": 0,
+       "sections": 0
+      },
+      {
+       "unit": "3ex7998ipi0@203",
+       "seconds": 55,
+       "cut": false,
+       "kb": 0,
+       "sections": 1
+      },
+      {
+       "unit": "nn_HRBbUU0c@780",
+       "seconds": 69,
+       "cut": false,
+       "kb": 1291,
+       "sections": 1
+      },
+      {
+       "unit": "YhVH9_PYITQ@1584",
+       "seconds": 91,
+       "cut": false,
+       "kb": 1566,
+       "sections": 1
+      },
+      {
+       "unit": "nn_HRBbUU0c@474",
+       "seconds": 101,
+       "cut": false,
+       "kb": 2048,
+       "sections": 1
+      },
+      {
+       "unit": "KCiTdBNCd7U@193",
+       "seconds": 155,
+       "cut": true,
+       "kb": 0,
+       "sections": 0
+      },
+      {
+       "unit": "u50NRjMg4sY@1554",
+       "seconds": 122,
+       "cut": false,
+       "kb": 7424,
+       "sections": 1
+      },
+      {
+       "unit": "4aH0PerbbAw@1396",
+       "seconds": 97,
+       "cut": false,
+       "kb": 1536,
+       "sections": 1
+      },
+      {
+       "unit": "YhVH9_PYITQ@1799",
+       "seconds": 78,
+       "cut": false,
+       "kb": 1024,
+       "sections": 1
+      },
+      {
+       "unit": "YhVH9_PYITQ@3076",
+       "seconds": 50,
+       "cut": false,
+       "kb": 0,
+       "sections": 1
+      },
+      {
+       "unit": "YhVH9_PYITQ@102",
+       "seconds": 87,
+       "cut": false,
+       "kb": 1536,
+       "sections": 1
+      },
+      {
+       "unit": "YhVH9_PYITQ@1134",
+       "seconds": 201,
+       "cut": false,
+       "kb": 2304,
+       "sections": 1
+      },
+      {
+       "unit": "YhVH9_PYITQ@1703",
+       "seconds": 150,
+       "cut": true,
+       "kb": 0,
+       "sections": 0
+      },
+      {
+       "unit": "u50NRjMg4sY@605",
+       "seconds": 150,
+       "cut": true,
+       "deadline": true,
+       "kb": 0,
+       "sections": 0
+      }
+     ],
+     "cut_off": 4,
+     "units": 20,
+     "seconds": 480
+    },
+    "capped": 8,
+    "selected_seconds": 115.4,
+    "status": "ready",
+    "titles": [
+     "هل نجح آيزنكوت فعلًا في تشكيل حكومته؟",
+     "ماذا يملك نتنياهو ليفشل حكومة آيزنكوت؟",
+     "كيف ينظر العالم لحكومة إسرائيل الجديدة؟"
+    ],
+    "questions": [
+     {
+      "text": "هل حسم آيزنكوت تشكيل حكومته فعليًا أم ما زال معلقًا؟",
+      "answers": [
+       {
+        "n": 10,
+        "fit": "direct",
+        "view": "لم تُحسم بعد نهائيًا",
+        "side": "آيزنكوت",
+        "view_count": 1,
+        "selected": true,
+        "bite_id": "nn_HRBbUU0c:g173"
+       },
+       {
+        "n": 13,
+        "fit": "direct",
+        "view": "لا حكومة دون الحريديم",
+        "side": "نتنياهو",
+        "view_count": 1,
+        "selected": true,
+        "bite_id": "3ex7998ipi0:g5"
+       },
+       {
+        "n": 1,
+        "fit": "weak",
+        "view": "ائتلاف هش نظريًا على الورق",
+        "side": "آيزنكوت",
+        "view_count": 1,
+        "selected": true,
+        "bite_id": "YhVH9_PYITQ:g122"
+       },
+       {
+        "n": 6,
+        "fit": "direct",
+        "view": "الإعلان متوقع والتحدي لاحقًا",
+        "side": "آيزنكوت",
+        "view_count": 1,
+        "selected": true,
+        "bite_id": "4aH0PerbbAw:g1416"
+       }
+      ]
+     },
+     {
+      "text": "لماذا يحتاج آيزنكوت لدعم الأحزاب الحريدية رغم تحالفه مع العرب؟",
+      "answers": [
+       {
+        "n": 11,
+        "fit": "direct",
+        "view": "تجنيد الحريديم عقبة رئيسية",
+        "side": "آيزنكوت",
+        "view_count": 1,
+        "selected": false,
+        "bite_id": "nn_HRBbUU0c:g494"
+       },
+       {
+        "n": 2,
+        "fit": "direct",
+        "view": "يشترطون إعفاء طلاب التوراة",
+        "side": "نتنياهو",
+        "view_count": 1,
+        "selected": false,
+        "bite_id": "YhVH9_PYITQ:g1184"
+       },
+       {
+        "n": 7,
+        "fit": "direct",
+        "view": "لا أغلبية دون يهدوت هاتوراه",
+        "side": "نتنياهو",
+        "view_count": 1,
+        "selected": false,
+        "bite_id": "4aH0PerbbAw:g1702"
+       }
+      ]
+     },
+     {
+      "text": "كيف يحاول نتنياهو تقويض ائتلاف آيزنكوت من الداخل؟",
+      "answers": [
+       {
+        "n": 4,
+        "fit": "weak",
+        "view": "الاعتماد على العرب خطر وجودي",
+        "side": "نتنياهو",
+        "view_count": 1,
+        "selected": false,
+        "bite_id": "YhVH9_PYITQ:g1819"
+       },
+       {
+        "n": 9,
+        "fit": "direct",
+        "view": "توسيع الشقوق بين العرب واليمين",
+        "side": "نتنياهو",
+        "view_count": 1,
+        "selected": false,
+        "bite_id": "4aH0PerbbAw:g2147"
+       }
+      ]
+     },
+     {
+      "text": "ما أول قرار متوقع لحكومة آيزنكوت تجاه أحداث 7 أكتوبر؟",
+      "answers": [
+       {
+        "n": 5,
+        "fit": "direct",
+        "view": "لجنة تحقيق قضائية في الإخفاقات",
+        "side": "آيزنكوت",
+        "view_count": 1,
+        "selected": false,
+        "bite_id": "YhVH9_PYITQ:g2139"
+       },
+       {
+        "n": 12,
+        "fit": "direct",
+        "view": "لجنة تحقيق في الإخفاق",
+        "side": "آيزنكوت",
+        "view_count": 1,
+        "selected": false,
+        "bite_id": "nn_HRBbUU0c:g800"
+       },
+       {
+        "n": 15,
+        "fit": "direct",
+        "view": "تحقيق برلماني في الانهيار الأمني",
+        "side": "آيزنكوت",
+        "view_count": 1,
+        "selected": false,
+        "bite_id": "u50NRjMg4sY:g1574"
+       }
+      ]
+     },
+     {
+      "text": "كيف ينظر الخارج لحكومة آيزنكوت الجديدة؟",
+      "answers": [
+       {
+        "n": 3,
+        "fit": "direct",
+        "view": "تفاؤل حذر بنهج براغماتي",
+        "view_count": 1,
+        "selected": false,
+        "bite_id": "YhVH9_PYITQ:g1604"
+       },
+       {
+        "n": 14,
+        "fit": "weak",
+        "view": "إصلاح العلاقات مع الغرب أولوية",
+        "side": "آيزنكوت",
+        "view_count": 1,
+        "selected": false,
+        "bite_id": "u50NRjMg4sY:g625"
+       },
+       {
+        "n": 8,
+        "fit": "direct",
+        "view": "واشنطن تريد استقرار إسرائيل",
+        "side": "آيزنكوت",
+        "view_count": 1,
+        "selected": false,
+        "bite_id": "4aH0PerbbAw:g1901"
+       }
+      ]
+     }
+    ],
+    "context": [
+     {
+      "n": 16,
+      "selected": true,
+      "bite_id": "3ex7998ipi0:g223"
+     }
+    ],
+    "bites": [
+     {
+      "bite_id": "YhVH9_PYITQ:g122",
+      "video_id": "YhVH9_PYITQ",
+      "channel": "FRANCE 24",
+      "bloc": "french",
+      "orientation": "فرنسي حكومي",
+      "speaker": "ستيفان عمار",
+      "speaker_original": "Stéphane Amar",
+      "speaker_role": "مراسل القناة في القدس",
+      "is_host": false,
+      "type": "fact",
+      "start": 122.16,
+      "end": 150.24,
+      "summary_ar": "قد يتراجع دعم الائتلاف إلى ستة وأربعين نائبًا فقط، ما يجعله ائتلافًا هشًا نظريًا قبل انقضاء المهلة المتاحة.",
+      "setting": "studio",
+      "source_channel": "",
+      "voice": "analyst",
+      "original_of": null,
+      "heard": true,
+      "speaker_proof": "chyron",
+      "audited": true
+     },
+     {
+      "bite_id": "YhVH9_PYITQ:g1184",
+      "video_id": "YhVH9_PYITQ",
+      "channel": "FRANCE 24",
+      "bloc": "french",
+      "orientation": "فرنسي حكومي",
+      "speaker": "ستيفان عمار",
+      "speaker_original": "Stéphane Amar",
+      "speaker_role": "مراسل القناة في القدس",
+      "is_host": false,
+      "type": "fact",
+      "start": 1183.8,
+      "end": 1213.6,
+      "summary_ar": "يشترط المتشددون إقرار قانون أساس يعفيهم من التجنيد ويسمح لهم بدراسة التوراة مقابل دعم حكومة آيزنكوت.",
+      "setting": "studio",
+      "source_channel": "",
+      "voice": "analyst",
+      "original_of": null,
+      "heard": true,
+      "speaker_proof": "chyron",
+      "audited": true
+     },
+     {
+      "bite_id": "YhVH9_PYITQ:g1604",
+      "video_id": "YhVH9_PYITQ",
+      "channel": "FRANCE 24",
+      "bloc": "french",
+      "orientation": "فرنسي حكومي",
+      "speaker": "سيرج بربيري",
+      "speaker_original": "Serge Berberi",
+      "speaker_role": "مراسل القناة في بيروت",
+      "is_host": false,
+      "type": "forecast",
+      "start": 1604.4,
+      "end": 1633.76,
+      "summary_ar": "ينقل سيرج بربيري وجود تفاؤل حذر في لبنان وترقب لنهج أكثر براغماتية من حكومة آيزنكوت الجديدة.",
+      "setting": "studio",
+      "source_channel": "",
+      "voice": "analyst",
+      "original_of": null,
+      "heard": true,
+      "speaker_proof": "chyron",
+      "audited": true
+     },
+     {
+      "bite_id": "YhVH9_PYITQ:g1819",
+      "video_id": "YhVH9_PYITQ",
+      "channel": "FRANCE 24",
+      "bloc": "french",
+      "orientation": "فرنسي حكومي",
+      "speaker": "ستيفان عمار",
+      "speaker_original": "Stéphane Amar",
+      "speaker_role": "مراسل القناة في القدس",
+      "is_host": false,
+      "type": "fact",
+      "start": 1818.68,
+      "end": 1847.0,
+      "summary_ar": "ينقل عمار ردود فعل اليمين الإسرائيلي المنددة بحكومة آيزنكوت بدعوى اعتمادها على الأحزاب العربية.",
+      "setting": "studio",
+      "source_channel": "",
+      "voice": "analyst",
+      "original_of": null,
+      "heard": true,
+      "speaker_proof": "chyron",
+      "audited": true
+     },
+     {
+      "bite_id": "YhVH9_PYITQ:g2139",
+      "video_id": "YhVH9_PYITQ",
+      "channel": "FRANCE 24",
+      "bloc": "french",
+      "orientation": "فرنسي حكومي",
+      "speaker": "نيتسان هوروفيتس",
+      "speaker_original": "Nitzan Horowitz",
+      "speaker_role": "وزير الصحة الإسرائيلي الأسبق والرئيس الأسبق لحزب ميرتس",
+      "is_host": false,
+      "type": "forecast",
+      "start": 2136.62,
+      "end": 2170.42,
+      "summary_ar": "يتوقع هوروفيتس أن تشكل الحكومة الجديدة لجنة تحقيق قضائية في إخفاقات السابع من أكتوبر لتحديد مسؤولية نتنياهو.",
+      "setting": "studio",
+      "source_channel": "",
+      "voice": "analyst",
+      "original_of": null,
+      "heard": true,
+      "speaker_proof": "chyron",
+      "audited": true
+     },
+     {
+      "bite_id": "4aH0PerbbAw:g1416",
+      "video_id": "4aH0PerbbAw",
+      "channel": "سكاي نيوز عربية",
+      "bloc": "arabic",
+      "orientation": "إماراتي",
+      "speaker": "ألون أفيتار",
+      "speaker_original": "Alon Eviatar",
+      "speaker_role": "مستشار سابق في وزارة الدفاع الإسرائيلية",
+      "is_host": false,
+      "type": "opinion",
+      "start": 1415.82,
+      "end": 1441.42,
+      "summary_ar": "يرى ألون أفيتار أن إعلان آيزنكوت كان متوقعا وأن التحدي الحقيقي سيبدأ لاحقا.",
+      "setting": "studio",
+      "source_channel": "",
+      "voice": "analyst",
+      "original_of": null,
+      "heard": true,
+      "speaker_proof": "chyron",
+      "audited": true
+     },
+     {
+      "bite_id": "4aH0PerbbAw:g1702",
+      "video_id": "4aH0PerbbAw",
+      "channel": "سكاي نيوز عربية",
+      "bloc": "arabic",
+      "orientation": "إماراتي",
+      "speaker": "ألون أفيتار",
+      "speaker_original": "Alon Eviatar",
+      "speaker_role": "مستشار سابق في وزارة الدفاع الإسرائيلية",
+      "is_host": false,
+      "type": "opinion",
+      "start": 1702.48,
+      "end": 1732.8,
+      "summary_ar": "يؤكد ألون أفيتار أن حكومة آيزنكوت لا تملك أغلبية برلمانية مريحة دون حزب يهدوت هاتوراه.",
+      "setting": "studio",
+      "source_channel": "",
+      "voice": "analyst",
+      "original_of": null,
+      "heard": true,
+      "speaker_proof": "chyron",
+      "audited": true
+     },
+     {
+      "bite_id": "4aH0PerbbAw:g1901",
+      "video_id": "4aH0PerbbAw",
+      "channel": "سكاي نيوز عربية",
+      "bloc": "arabic",
+      "orientation": "إماراتي",
+      "speaker": "شربل أنطون",
+      "speaker_original": "شربل أنطون",
+      "speaker_role": "كاتب في صحيفة ذا هيل الأمريكية",
+      "is_host": false,
+      "type": "opinion",
+      "start": 1901.0,
+      "end": 1930.14,
+      "summary_ar": "يوضح شربل أنطون أولويات الإدارة الأمريكية حيال استقرار إسرائيل والشراكة الاستراتيجية.",
+      "setting": "studio",
+      "source_channel": "",
+      "voice": "analyst",
+      "original_of": null,
+      "heard": true,
+      "speaker_proof": "chyron",
+      "audited": true
+     },
+     {
+      "bite_id": "4aH0PerbbAw:g2147",
+      "video_id": "4aH0PerbbAw",
+      "channel": "سكاي نيوز عربية",
+      "bloc": "arabic",
+      "orientation": "إماراتي",
+      "speaker": "نضال كناعنة",
+      "speaker_original": "نضال كناعنة",
+      "speaker_role": "محرر الشؤون الإسرائيلية",
+      "is_host": false,
+      "type": "forecast",
+      "start": 2147.16,
+      "end": 2172.82,
+      "summary_ar": "يتوقع نضال كناعنة سعي نتنياهو لتعميق الشقوق داخل ائتلاف آيزنكوت.",
+      "setting": "studio",
+      "source_channel": "",
+      "voice": "analyst",
+      "original_of": null,
+      "heard": true,
+      "speaker_proof": "chyron",
+      "audited": true
+     },
+     {
+      "bite_id": "nn_HRBbUU0c:g173",
+      "video_id": "nn_HRBbUU0c",
+      "channel": "DW News",
+      "bloc": "english",
+      "orientation": "ألماني حكومي",
+      "speaker": "عكيفا إلدار",
+      "speaker_original": "Akiva Eldar",
+      "speaker_role": "محلل سياسي إسرائيلي",
+      "is_host": false,
+      "type": "forecast",
+      "start": 174.3,
+      "end": 205.96,
+      "summary_ar": "عكيفا إلدار يستبعد حسم الصفقة نهائيًا بسبب محاولات بنيامين نتنياهو المستمرة لتفكيك الائتلاف الجديد حتى اللحظة الأخيرة.",
+      "setting": "studio",
+      "source_channel": "",
+      "voice": "analyst",
+      "original_of": null,
+      "heard": true,
+      "speaker_proof": "chyron",
+      "audited": true
+     },
+     {
+      "bite_id": "nn_HRBbUU0c:g494",
+      "video_id": "nn_HRBbUU0c",
+      "channel": "DW News",
+      "bloc": "english",
+      "orientation": "ألماني حكومي",
+      "speaker": "عكيفا إلدار",
+      "speaker_original": "Akiva Eldar",
+      "speaker_role": "محلل سياسي إسرائيلي",
+      "is_host": false,
+      "type": "forecast",
+      "start": 492.24,
+      "end": 521.3,
+      "summary_ar": "عكيفا إلدار يوضح أن معضلة تجنيد المتدينين تنفيذا لحكم المحكمة العليا تمثل العقبة الأكبر أمام تحالف غادي آيزنكوت معهم.",
+      "setting": "studio",
+      "source_channel": "",
+      "voice": "analyst",
+      "original_of": null,
+      "heard": true,
+      "speaker_proof": "chyron",
+      "audited": true
+     },
+     {
+      "bite_id": "nn_HRBbUU0c:g800",
+      "video_id": "nn_HRBbUU0c",
+      "channel": "DW News",
+      "bloc": "english",
+      "orientation": "ألماني حكومي",
+      "speaker": "عكيفا إلدار",
+      "speaker_original": "Akiva Eldar",
+      "speaker_role": "محلل سياسي إسرائيلي",
+      "is_host": false,
+      "type": "opinion",
+      "start": 797.48,
+      "end": 821.6,
+      "summary_ar": "عكيفا إلدار يرحب بعزم غادي آيزنكوت تشكيل لجنة تحقيق في إخفاقات هجوم السابع من أكتوبر.",
+      "setting": "studio",
+      "source_channel": "",
+      "voice": "analyst",
+      "original_of": null,
+      "heard": true,
+      "speaker_proof": "chyron",
+      "audited": true
+     },
+     {
+      "bite_id": "3ex7998ipi0:g5",
+      "video_id": "3ex7998ipi0",
+      "channel": "ערוץ 14",
+      "bloc": "israeli",
+      "orientation": "يمين",
+      "speaker": "شالوم شتاين",
+      "speaker_original": "שלום שטיין",
+      "speaker_role": "محلل سياسي في موقع إمس الإسرائيلي",
+      "is_host": false,
+      "type": "opinion",
+      "start": 4.72,
+      "end": 34.7,
+      "summary_ar": "شالوم شتاين يرى أن آيزنكوت لم يشكل حكومة بعد رغم إعلانه ذلك، لأن تشكيلها مستحيل دون موافقة الأحزاب الحريدية وليبرمان.",
+      "setting": "studio",
+      "source_channel": "",
+      "voice": "analyst",
+      "original_of": null,
+      "heard": true,
+      "speaker_proof": "chyron",
+      "audited": true
+     },
+     {
+      "bite_id": "u50NRjMg4sY:g625",
+      "video_id": "u50NRjMg4sY",
+      "channel": "CNN Türk",
+      "bloc": "turkish",
+      "orientation": "قريب من الحكومة",
+      "speaker": "جوشكون باشبوغ",
+      "speaker_original": "Coşkun Başbuğ",
+      "speaker_role": "خبير أمني واستراتيجي تركي",
+      "is_host": false,
+      "type": "opinion",
+      "start": 625.0,
+      "end": 648.0,
+      "summary_ar": "جوشكون باشبوغ يرى أن الهدف الأول لحكومة آيزنكوت سيكون ترميم العلاقات المتدهورة مع أمريكا والغرب.",
+      "setting": "studio",
+      "source_channel": "",
+      "voice": "analyst",
+      "original_of": null,
+      "heard": null,
+      "speaker_proof": "chyron",
+      "audited": true
+     },
+     {
+      "bite_id": "u50NRjMg4sY:g1574",
+      "video_id": "u50NRjMg4sY",
+      "channel": "CNN Türk",
+      "bloc": "turkish",
+      "orientation": "قريب من الحكومة",
+      "speaker": "ليفنت إرسين أورالي",
+      "speaker_original": "Levent Ersin Orallı",
+      "speaker_role": "أكاديمي وخبير في العلاقات الدولية",
+      "is_host": false,
+      "type": "opinion",
+      "start": 1574.22,
+      "end": 1598.54,
+      "summary_ar": "ليفنت إرسين أورالي يوضح أن آيزنكوت تعهد بفتح تحقيق برلماني في أحداث السابع من أكتوبر كشرط لتشكيل الحكومة.",
+      "setting": "studio",
+      "source_channel": "",
+      "voice": "analyst",
+      "original_of": null,
+      "heard": true,
+      "speaker_proof": "chyron",
+      "audited": true
+     },
+     {
+      "bite_id": "3ex7998ipi0:g223",
+      "video_id": "3ex7998ipi0",
+      "channel": "ערוץ 14",
+      "bloc": "israeli",
+      "orientation": "يمين",
+      "speaker": "غادي آيزنكوت",
+      "speaker_original": "גדי איזנקוט",
+      "speaker_role": "عضو الكنيست الإسرائيلي ورئيس حزب يشار",
+      "is_host": false,
+      "type": "fact",
+      "start": 221.42,
+      "end": 249.84,
+      "summary_ar": "عضو الكنيست الإسرائيلي غادي آيزنكوت يؤكد استحالة تشكيل حكومة وحدة وطنية حقيقية بسبب رفض هذا الخيار مرارًا من قِبل الآخرين.",
+      "setting": "external",
+      "source_channel": "",
+      "voice": "actor",
+      "original_of": null,
+      "heard": true,
+      "speaker_proof": "chyron",
+      "audited": true
+     }
+    ],
+    "error": "",
+    "extracted": 61,
+    "cost": {
+     "claude": {
+      "claude-haiku-5-5": 0.01165,
+      "claude-sonnet-5": 0.06305
+     },
+     "gemini": 0.7837,
+     "proxy_bytes": 40349079
+    }
+   }
   },
   {
    "id": "740f108ca3d1",
