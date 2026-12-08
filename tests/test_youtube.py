@@ -12135,6 +12135,57 @@ def test_reel_notes_2116() -> None:
     tts.EL_BALANCE_ERROR["why"] = "no_permission"
     check("2116: سطر الرصيد يقول السبب لا «?»", "?" not in s2.note() and "صلاحية" in s2.note(), s2.note())
 
+def test_meta_context_repeat_2116() -> None:
+    """القضية 2116: جملتا السياق «وفي كلمته شدد آيزنكوت على تعذر قيام حكومة وحدة وطنية…» قبل مقطعه و«ويؤكد آيزنكوت استحالة تشكيل
+    حكومة وحدة وطنية…» بعده أعادتا كلام المقطع نفسه. التكرار يُعاد إلى الكاتب، وما بقي بعد المحاولتين يُحذف حيث يصح."""
+    from types import SimpleNamespace as NS
+
+    from src import meta_script
+    from src.config import load_config as real_load
+    cfg = real_load()
+    clip = ("أعلم أن هناك قطاعًا واسعًا من الجمهور في إسرائيل تمنى تشكيل حكومة وحدة وطنية حقيقية تقر قانون تجنيد شاملًا دون أي مساومات، "
+            "وأنظر في عيونكم لأؤكد بثقة عدم وجود أي إمكانية لقيام حكومة كهذه؛ فهذا الخيار رُفض رفضًا قاطعًا ومرارًا وتكرارًا من قِبل "
+            "الأطراف الأخرى لا من قِبلي")
+    intro = ("في إسرائيل أعلن عضو الكنيست ورئيس حزب يشار غادي آيزنكوت نجاحه في تشكيل حكومة، فيما يرى مراسل فرانس 24 الفرنسية "
+             "ستيفان عمار أن دعم الائتلاف قد يتراجع إلى ستة وأربعين نائبًا فقط، ما يجعله ائتلافًا هشًا قبل انقضاء المهلة المتاحة.")
+    rep1 = "وفي كلمته شدد آيزنكوت على تعذر قيام حكومة وحدة وطنية حقيقية في إسرائيل."
+    rep2 = "ويؤكد آيزنكوت استحالة تشكيل حكومة وحدة وطنية حقيقية بسبب رفض هذا الخيار مرارًا من قِبل الآخرين."
+    bad = {"beats": [{"text": intro + " " + rep1, "clip": 1}, {"text": rep2, "clip": 0}], "closing_question": "ماذا بعد؟"}
+    found = meta_script.repeats(bad, [clip], cfg)
+    check("2116: الجملتان المكررتان قبل المقطع وبعده تُكشفان وحدهما",
+          [x[2] for x in found] == [rep1, rep2] and all(x[1] == 1 for x in found), found)
+    off = real_load()
+    off["youtube"]["meta_topics"]["script"]["repeat"]["enabled"] = False
+    check("2116: مطفأ ← لا فحص", meta_script.repeats(bad, [clip], off) == [])
+    import copy
+    data = copy.deepcopy(bad)
+    notes = meta_script.drop_repeats(data, [clip], ["غادي آيزنكوت"], cfg)
+    check("2116: تُحذف الجملة ويبقى التمهيد الذي يسمّي القائل، والجزء الذي كله تكرار يُحذف",
+          data["beats"] == [{"text": intro, "clip": 1}] and len(notes) == 2, (data, notes))
+    data = {"beats": [{"text": rep1, "clip": 1}]}
+    notes = meta_script.drop_repeats(data, [clip], ["غادي آيزنكوت"], cfg)
+    check("2116: جملة وحيدة قبل مقطعها لا تُحذف بل تُنبَّه", data["beats"][0]["text"] == rep1
+          and notes and notes[0].startswith("⚠️"), (data, notes))
+    calls = {"n": 0, "msgs": None}
+
+    def frame(client, **kw):
+        calls["n"] += 1
+        calls["msgs"] = kw.get("messages")
+        return NS(stop_reason="tool_use", content=[NS(type="tool_use", name="write_reel_frame", id=f"t{calls['n']}",
+                                                       input=copy.deepcopy(bad))])
+    saved = meta_script._create
+    by = {"b1": {"text_ar": clip, "speaker": "غادي آيزنكوت"}}
+    try:
+        meta_script._create = frame
+        info: dict = {}
+        data, reason = meta_script.write_frame("س؟", {"title": "ت"}, [], by, [], cfg, object(), info, context_ids=["b1"])
+        check("2116: التكرار يُعاد إلى الكاتب بسببه ثم يُحذف ولا يُسقط السيناريو",
+              data is not None and not reason and calls["n"] == 2
+              and "تعيد كلام المقطع" in str(calls["msgs"][-1]) and data["beats"] == [{"text": intro, "clip": 1}]
+              and sum("✂️" in w for w in info.get("warnings", [])) == 2, (reason, calls["n"], data, info))
+    finally:
+        meta_script._create = saved
+
 
 def test_reel_offscreen_witness_2020() -> None:
     """ريل 0ed7a636ee62 (القضية 2020): حُذف مقطع مجدي الحلبي ووجهه ظاهر يتكلم بحكم «none» من نداء Gemini في التركيب وحده، ونداء الاستخراج

@@ -160,7 +160,7 @@ def frame_message(title: str, topic: dict, questions: list[dict], by_bite: dict,
     lines = [f"الموضوع: {topic.get('title', '')}", f"السؤال الرئيس (عنوان الريل): {title}", ""]
     if context_ids:
         # مقاطع أطراف الحدث مرقّمة: الكاتب يوزّعها بين أجزاء السياق (beats) ويمهّد لكل منها قبله، ولا يكرر كلامها (13/11)
-        lines.append("مقاطع السياق التي اخترتُها (وزّعها بين أجزاء السياق في beats بأرقامها؛ مهّد لكل مقطع قبله ولا تكرر كلامه، "
+        lines.append("مقاطع السياق التي اخترتُها (وزّعها بين أجزاء السياق في beats بأرقامها؛ مهّد لكل مقطع قبله ولا تكرر كلامه قبله ولا بعده (المشاهد يسمعه بصوت قائله؛ التمهيد يقول من قائله ولماذا يُسمع الآن لا ماذا سيقول)، "
                      "وسمِّ قائله في تمهيده باسمه المكتوب هنا حرفيًا: لا تسمِّ أحدًا من معرفتك، فالاسم يظهر تحت وجهه):")
         for k, bid in enumerate(context_ids, 1):
             b = by_bite.get(bid) or {}
@@ -233,6 +233,91 @@ def speaker_problems(data: dict, speakers: list[str], cfg) -> list[str]:
     return out
 
 
+REPEAT_PREFIX = "جملة تعيد كلام المقطع"
+_PREFIXES = ("وال", "بال", "فال", "كال", "لل", "ال", "و", "ف", "ب", "ل")
+
+
+def _content(text: str, min_len: int) -> set:
+    """كلمات المضمون في نص: مطبَّعة (youtube_extract._normalize_for_anchor) بلا علامات ولا سابقة ملتصقة واحدة، ومن min_len أحرف."""
+    from . import youtube_extract
+    out = set()
+    for w in youtube_extract._normalize_for_anchor(str(text or "")).split():
+        w = re.sub(r"[^\w]", "", w)
+        for p in _PREFIXES:
+            if w.startswith(p) and len(w) - len(p) >= 3:
+                w = w[len(p):]
+                break
+        if len(w) >= min_len:
+            out.add(w)
+    return out
+
+
+def repeats(data: dict, clip_texts: list[str], cfg) -> list[tuple[int, int, str]]:
+    """جمل السياق التي تعيد كلام المقطع المجاور (دالة خالصة، القضية 2116): لكل جزء beats جمله (tts.split_sentences) تُقارن بترجمة
+    مقطعه الذي يليه وبترجمة مقطع الجزء السابق الذي قبله. تكرار = كلمات مضمون مشتركة ≥ repeat.min_shared وهي ≥ repeat.ratio من كلمات
+    الجملة. يعيد [(فهرس الجزء، رقم المقطع، الجملة)]."""
+    from . import reel_script, tts
+    rc = _scfg(cfg).get("repeat") or {}
+    if not rc.get("enabled") or not clip_texts:
+        return []
+    mlen, shared, ratio = int(rc.get("min_word_len", 4)), int(rc.get("min_shared", 4)), float(rc.get("ratio", 0.5))
+    clips = [_content(t, mlen) for t in clip_texts]
+    out, prev = [], 0
+    for i, b in enumerate(reel_script._listish(data.get("beats")) or []):
+        if not isinstance(b, dict):
+            continue
+        try:
+            k = int(b.get("clip") or 0)
+        except (TypeError, ValueError):
+            k = 0
+        near = [m for m in (k, prev) if 1 <= m <= len(clips)]
+        for sent in tts.split_sentences(" ".join(str(b.get("text") or "").split())):
+            words = _content(sent, mlen)
+            for m in near:
+                common = words & clips[m - 1]
+                if words and len(common) >= shared and len(common) / len(words) >= ratio:
+                    out.append((i, m, sent))
+                    break
+        prev = k if 1 <= k <= len(clips) else prev
+    return out
+
+
+def repeat_problems(data: dict, clip_texts: list[str], cfg) -> list[str]:
+    return [f"{REPEAT_PREFIX} {m}: «{sent}» — قدّم ما لا يقوله المقطع (من قائله، ولماذا يُسمع الآن، وما الذي تغيّر) ولا تُعد كلامه"
+            for _, m, sent in repeats(data, clip_texts, cfg)]
+
+
+def drop_repeats(data: dict, clip_texts: list[str], speakers: list[str] | None, cfg) -> list[str]:
+    """تكرار بقي بعد المحاولتين: تُحذف الجملة إن بقي لجزئها كلام يسمّي قائل مقطعه (حين يُفحص)، وجزء بلا مقطع كله تكرار يُحذف كله؛
+    وإلا تبقى بتنبيه. يعدّل data ويعيد سطور التنبيه."""
+    from . import reel_figures, reel_script, tts
+    t = _texts(cfg)
+    found = repeats(data, clip_texts, cfg)
+    beats = reel_script._listish(data.get("beats")) or []
+    notes, gone = [], set()
+    for i, m, sent in found:
+        b = beats[i]
+        try:
+            k = int(b.get("clip") or 0)
+        except (TypeError, ValueError):
+            k = 0
+        rest = [x for x in tts.split_sentences(" ".join(str(b.get("text") or "").split())) if x != sent]
+        text = " ".join(rest)
+        name = speakers[k - 1] if speakers and 1 <= k <= len(speakers) else ""
+        if (rest and (not name or reel_figures.name_in_sentence(name, text, cfg))) or (not rest and not k):
+            b["text"] = text
+            if not rest:
+                gone.add(i)
+            notes.append(t.get("repeat_dropped", "✂️ حُذفت من السياق جملة تعيد كلام المقطع {k}: «{s}»").format(k=m, s=sent))
+        else:
+            notes.append(t.get("repeat_kept", "⚠️ جملة في السياق تعيد كلام المقطع {k}: «{s}» — راجعها").format(k=m, s=sent))
+    if gone:
+        data["beats"] = [b for j, b in enumerate(beats) if j not in gone]
+    elif found:
+        data["beats"] = beats
+    return notes
+
+
 def beats_text(data: dict) -> list[str]:
     from . import reel_script
     return [" ".join(str(b.get("text") or "").split()) for b in reel_script._listish(data.get("beats")) or []
@@ -251,11 +336,12 @@ def compound_question(text: str) -> bool:
 
 def _soft(reason: str) -> bool:
     """مخالفة لا تُسقط السيناريو بعد المحاولتين: طول السياق (قرار 1862/1885) والسؤال المركّب (يُقبل بتنبيه)."""
-    return reason.startswith(LEN_PREFIX) or reason.startswith(COMPOUND_PREFIX) or reason.startswith(SPEAKER_PREFIX)
+    return (reason.startswith(LEN_PREFIX) or reason.startswith(COMPOUND_PREFIX) or reason.startswith(SPEAKER_PREFIX)
+            or reason.startswith(REPEAT_PREFIX))
 
 
 def frame_problems(data: dict, cfg, limit: int | None = None, n_clips: int = 0,
-                   speakers: list[str] | None = None) -> list[str]:
+                   speakers: list[str] | None = None, clip_texts: list[str] | None = None) -> list[str]:
     """ما يرفض الكود من نداء السياق: سياق فارغ أو أطول من الحد، وختام فارغ أو يبدأ بـ«برأيك» (التركيب يضيفها هو)، وتوزيع
     السياق على مقاطعه حين أُرفقت (beats_problems). بمقاطع السياق يُعدّ كلام beats نفسه لا حقل context."""
     from . import reel_script
@@ -279,7 +365,8 @@ def frame_problems(data: dict, cfg, limit: int | None = None, n_clips: int = 0,
     for q in [data.get("hook_question")] + list(_rs._listish(data.get("questions")) or []):
         if isinstance(q, str) and compound_question(q):
             out.append(f"{COMPOUND_PREFIX}: «{' '.join(q.split())}» — اجعله سؤالًا واحدًا")
-    return out + beats_problems(data, n_clips) + speaker_problems(data, speakers or [], cfg)
+    return (out + beats_problems(data, n_clips) + speaker_problems(data, speakers or [], cfg)
+            + repeat_problems(data, clip_texts or [], cfg))
 
 
 def write_frame(title: str, topic: dict, questions: list[dict], by_bite: dict, facts: list[str], cfg, client=None,
@@ -294,6 +381,7 @@ def write_frame(title: str, topic: dict, questions: list[dict], by_bite: dict, f
         "{question_max_words}", str(int(cfg.path("reel.script.v2.question_max_words", 10)))).replace(
         "{main_question_max_words}", str(int(cfg.path("reel.script.v2.main_question_max_words", 12)))), cfg)
     messages: list[dict] = [{"role": "user", "content": frame_message(title, topic, questions, by_bite, facts, context_ids)}]
+    clip_texts = [str((by_bite.get(b) or {}).get("text_ar") or "") for b in context_ids or []]
     reasons: list[str] = []
     data: dict = {}
     # قضية 1885: رد مقطوع لا يُقبل، لكنه يُعاد مرة بميزانية أكبر بدل أن يُسقط السيناريو؛ والرد يحمل الآن beats والأسئلة المعاد
@@ -321,7 +409,7 @@ def write_frame(title: str, topic: dict, questions: list[dict], by_bite: dict, f
         data = dict(block.input or {})
         reasons = frame_problems(data, cfg, limit, n_clips=len(context_ids or []),
                                  speakers=[_speaker_of(by_bite.get(b) or {}) for b in context_ids or []]
-                                 if s.get("check_clip_speakers", True) else None)
+                                 if s.get("check_clip_speakers", True) else None, clip_texts=clip_texts)
         if info is not None and reasons:
             info.setdefault("attempts", []).append({"attempt": attempt, "reasons": reasons})
         if not reasons:
@@ -361,6 +449,14 @@ def write_frame(title: str, topic: dict, questions: list[dict], by_bite: dict, f
                 info.setdefault("warnings", []).append(_texts(cfg).get(
                     "speaker_kept", "⛔ {why} — راجع السطر قبل الاعتماد").format(why=r.split(" — ")[0]))
         bad += spk
+        # تكرار كلام المقطع بقي بعد المحاولتين (القضية 2116): تُحذف الجملة حيث يصح حذفها وإلا تنبيه
+        rep = [r for r in reasons if r.startswith(REPEAT_PREFIX)]
+        if rep:
+            notes = drop_repeats(data, clip_texts, [_speaker_of(by_bite.get(b) or {}) for b in context_ids or []]
+                                 if s.get("check_clip_speakers", True) else None, cfg)
+            if info is not None:
+                info.setdefault("warnings", []).extend(notes)
+        bad += rep
         reasons = [r for r in reasons if r not in bad]
         if not reasons:
             return data, ""

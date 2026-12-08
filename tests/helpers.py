@@ -234,6 +234,8 @@ def load_config(path=None):
         mscr = ((cfg.get("youtube") or {}).get("meta_topics") or {}).get("script")
         if isinstance(mscr, dict):
             mscr["check_clip_speakers"] = False
+            if isinstance(mscr.get("repeat"), dict):
+                mscr["repeat"]["enabled"] = False
         if isinstance(echo_c, dict):
             echo_c["echo_max_words"] = 0
         tfb = ((cfg.get("reel") or {}).get("hook_search") or {}).get("topic_fallback")
