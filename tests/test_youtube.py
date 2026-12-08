@@ -13719,7 +13719,7 @@ def test_reel_cartoon_scene_2811() -> None:
             name = next(n for n in ("netanyahu", "trump", "chair") if f"{n}" in text.split("only this")[1].split(".")[0].lower()
                         or text.split(":")[1].strip().startswith(n))
             arr = canvas([name])
-            if shift["on"] and name == "chair":
+            if shift["on"] and name == shift.get("name", "chair"):
                 arr = np.roll(arr, 150, axis=1)
         return 200, {"candidates": [{"finishReason": "STOP", "content": {"parts": [
             {"inlineData": {"mimeType": "image/png", "data": b64(arr)}}]}}], "usageMetadata": {"candidatesTokenCount": 100}}, 1.0
@@ -13766,6 +13766,22 @@ def test_reel_cartoon_scene_2811() -> None:
         check("2811s: طبقة أزاحها المولّد مرتين ← تُقصّ من المشهد نفسه وتبقى الطبقتان السليمتان، وسببها في القضية",
               r3["status"] == "ready" and r3["mode"] == "scene" and len(r3["pieces"]) == 3 and r3["pieces"][2].get("from_scene")
               and r3["layers"][2]["retried"] and "خارج موضعها" in r3["layers"][2]["reasons"][0] and "قُصّ من المشهد" in lines3, r3)
+        # ريل برج الفيصلية (8/12): عنصران فقط وفشل عزل أحدهما وبقيته تلامس الآخر؛ الدمج كان يترك طبقة واحدة فنزل المشهد كله قطعة واحدة
+        # من الأسفل. الآن (residual_min_layers) البقية طبقة العنصر الفاشل نفسه بجهته وكلمته
+        shift["name"] = "trump"
+        two = {**good, "pieces": pieces_en[:2]}
+        replies[:] = [two]
+        r5 = reel_cartoon.plan({"id": "cafe2811s005", "script": script}, cfg)
+        check("0812c: عنصران وفشل أحدهما ← طبقتان، والفاشل من المشهد بجهته وكلمته لا مدموجًا",
+              r5["status"] == "ready" and r5["mode"] == "scene" and len(r5["pieces"]) == 2
+              and r5["pieces"][1].get("from_scene") and r5["pieces"][1]["enter"] == "bottom"
+              and r5["pieces"][1]["trigger_ar"] == "الأمريكي" and not r5["layers"][1].get("merged_into"), r5)
+        cfg["reel"]["cartoon"]["scene"]["residual_min_layers"] = 0
+        replies[:] = [two]
+        r6 = reel_cartoon.plan({"id": "cafe2811s006", "script": script}, cfg)
+        check("0812c: residual_min_layers=0 ← الدمج كما كان", r6["mode"] == "whole" and r6["layers"][1].get("merged_into"), r6)
+        cfg["reel"]["cartoon"]["scene"]["residual_min_layers"] = 2
+        shift["name"] = "chair"
         shift["on"] = False
         bad_rel = {**good, "relations": [{"a_ar": "نتنياهو", "verb_ar": "يهمس", "b_ar": "ترامب", "basis": [], "accusatory": True}]}
         replies[:] = [bad_rel, bad_rel]
