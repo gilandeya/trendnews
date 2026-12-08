@@ -1,0 +1,731 @@
+{
+  "id": "3761a5b4bd02",
+  "created_at": "2026-12-08T08:23:55.399025+00:00",
+  "status": "pending",
+  "origin": "analysis",
+  "format": "reel",
+  "script_status": "ready",
+  "title": "إعلان آيزنكوت تشكيل حكومة طوارئ في إسرائيل",
+  "event": "إعلان آيزنكوت تشكيل حكومة طوارئ في إسرائيل",
+  "tier": 8,
+  "blocs": [
+    "arabic",
+    "chinese",
+    "english",
+    "french",
+    "israeli",
+    "persian",
+    "russian",
+    "turkish"
+  ],
+  "channels": [
+    "BBC News",
+    "BBC Persian",
+    "CNN Türk",
+    "DW News",
+    "FRANCE 24",
+    "Fox News",
+    "Habertürk",
+    "ILTV",
+    "Iran International",
+    "RTVI",
+    "TVBS新聞",
+    "Дождь",
+    "ערוץ 14",
+    "الجزيرة",
+    "العربية",
+    "الميادين",
+    "سكاي نيوز عربية",
+    "فرانس 24 عربي",
+    "凤凰卫视"
+  ],
+  "agreement": "",
+  "score": 0,
+  "warnings": [
+    "⏱️ السياق 45 كلمة (الحد 37) فقُبل كما هو لأن المادة من اختيارك — راجعه",
+    "✏️ صيغ سؤال الهوك: كان «هل نجح آيزنكوت فعلًا في تشكيل حكومته؟» صار «هل نجح غادي آيزنكوت فعلًا في تشكيل حكومته في إسرائيل؟»"
+  ],
+  "run_date": "2026-12-08",
+  "topic_date": "2026-12-08",
+  "arabic": {
+    "post_title": "هل نجح آيزنكوت فعلًا في تشكيل حكومته؟",
+    "urgent": false,
+    "category": "تحليل"
+  },
+  "source": {
+    "link": "",
+    "publishers": [
+      "BBC News",
+      "BBC Persian",
+      "CNN Türk",
+      "DW News",
+      "FRANCE 24",
+      "Fox News",
+      "Habertürk",
+      "ILTV",
+      "Iran International",
+      "RTVI",
+      "TVBS新聞",
+      "Дождь",
+      "ערוץ 14",
+      "الجزيرة",
+      "العربية",
+      "الميادين",
+      "سكاي نيوز عربية",
+      "فرانس 24 عربي",
+      "凤凰卫视"
+    ]
+  },
+  "source_videos": [],
+  "meta_topic_id": "62860824dbab",
+  "meta_issue": 2114,
+  "hook_pick": 3,
+  "cost_qa": {
+    "claude": {
+      "claude-haiku-5-5": 0.01165,
+      "claude-sonnet-5": 0.06305
+    },
+    "gemini": 0.7837,
+    "proxy_bytes": 40349079
+  },
+  "clip_audit": {
+    "error": "",
+    "rows": [],
+    "library": 5
+  },
+  "names_audit": [
+    {
+      "arabic": "عكيفا إلدار",
+      "latin": "Akiva Eldar"
+    },
+    {
+      "arabic": "شالوم شتاين",
+      "latin": "Shalom Stein"
+    },
+    {
+      "arabic": "ستيفان عمار",
+      "latin": "Stéphane Ammar"
+    },
+    {
+      "arabic": "ألون أفيتار",
+      "latin": "Alon Avitar"
+    },
+    {
+      "arabic": "غادي آيزنكوت",
+      "latin": "Gadi Eisenkot"
+    },
+    {
+      "arabic": "نتنياهو",
+      "latin": "Netanyahu"
+    }
+  ],
+  "script_attempts": [
+    {
+      "attempt": 1,
+      "reasons": [
+        "السياق أطول من 37 كلمة (45)"
+      ]
+    }
+  ],
+  "headlines": [
+    "هل نجح غادي آيزنكوت فعلًا في تشكيل حكومته في إسرائيل؟",
+    "هل نجح آيزنكوت فعلًا في تشكيل حكومته؟",
+    "ماذا يملك نتنياهو ليفشل حكومة آيزنكوت؟"
+  ],
+  "headline_selected": 0,
+  "script": {
+    "version": 2,
+    "narrator": "female",
+    "title": "هل نجح غادي آيزنكوت فعلًا في تشكيل حكومته في إسرائيل؟",
+    "question": "هل تصمد حكومة أقلية برئاسة آيزنكوت أمام ضغوط نتنياهو واليمين؟",
+    "event": "",
+    "scenes": [
+      {
+        "kind": "title_card",
+        "text": "هل نجح غادي آيزنكوت فعلًا في تشكيل حكومته في إسرائيل؟"
+      },
+      {
+        "kind": "narration",
+        "role": "context",
+        "text": "في إسرائيل أعلن عضو الكنيست ورئيس حزب يشار غادي آيزنكوت نجاحه في تشكيل حكومة، فيما يرى مراسل فرانس 24 الفرنسية ستيفان عمار أن دعم الائتلاف قد يتراجع إلى ستة وأربعين نائبًا فقط، ما يجعله ائتلافًا هشًا قبل انقضاء المهلة المتاحة."
+      },
+      {
+        "kind": "narration",
+        "role": "context",
+        "text": "وفي كلمته شدد آيزنكوت على تعذر قيام حكومة وحدة وطنية حقيقية في إسرائيل."
+      },
+      {
+        "kind": "clip",
+        "role": "context",
+        "point_id": "ae0d108b1e94",
+        "q": "c0",
+        "stance": "",
+        "angle": "",
+        "repeats": false,
+        "video_url": "https://www.youtube.com/watch?v=3ex7998ipi0",
+        "start": 220.4,
+        "end": 249.8,
+        "speaker_name": "غادي آيزنكوت",
+        "speaker_role": "عضو الكنيست الإسرائيلي ورئيس حزب يشار",
+        "speaker_verified": true,
+        "speaker_verified_from": "gemini",
+        "speaker_name_latin": "גדי איזנקוט",
+        "channel_display": "القناة 14",
+        "channel_original": "ערוץ 14",
+        "quote_arabic": "أعلم أن هناك قطاعًا واسعًا من الجمهور في إسرائيل تمنى تشكيل حكومة وحدة وطنية حقيقية تقر قانون تجنيد شاملًا دون أي مساومات، وأنظر في عيونكم لأؤكد بثقة عدم وجود أي إمكانية لقيام حكومة كهذه؛ فهذا الخيار رُفض رفضًا قاطعًا ومرارًا وتكرارًا من قِبل الأطراف الأخرى لا من قِبلي، وكل من يدعي خلاف ذلك يمارس الكذب عن عمد.",
+        "quote_original": "אני יודע שיש ציבור לא קטן בישראל שייחל לממשלת אחדות אמיתית, ממשלה שתעביר חוק גיוס מלא ללא פשרות. אני מסתכל לכם בעיניים ואומר בביטחון, אין אפשרות לממשלה כזו. האפשרות הזו נדחתה על הסף, ולא על ידי, פעם אחר פעם. מי שאומר אחרת משקר ביודעין.",
+        "language": "he",
+        "video_published": "2026-12-07T11:56:19Z",
+        "relay": "external",
+        "relay_source": "",
+        "exclusive": false,
+        "hide_channel": true
+      },
+      {
+        "kind": "narration",
+        "role": "context",
+        "text": "ويؤكد آيزنكوت استحالة تشكيل حكومة وحدة وطنية حقيقية بسبب رفض هذا الخيار مرارًا من قِبل الآخرين."
+      },
+      {
+        "kind": "narration",
+        "role": "question",
+        "qrole": "",
+        "q": 0,
+        "text": "هل حسم آيزنكوت تشكيل حكومته فعليًا أم ما زال معلقًا؟"
+      },
+      {
+        "kind": "clip",
+        "point_id": "799f9eb2296c",
+        "q": 0,
+        "stance": "",
+        "angle": "",
+        "repeats": false,
+        "video_url": "https://www.youtube.com/watch?v=nn_HRBbUU0c",
+        "start": 173.3,
+        "end": 206.0,
+        "speaker_name": "عكيفا إلدار",
+        "speaker_role": "خبير",
+        "speaker_verified": true,
+        "speaker_verified_from": "description",
+        "speaker_name_latin": "Akiva Eldar",
+        "channel_display": "دويتشه فيله",
+        "channel_original": "DW News",
+        "quote_arabic": "لا أستطيع القول إن الصفقة حُسمت لأن نتنياهو ما زال يبذل كل جهد، وماكينة تحريضه تعمل بأقصى طاقتها، وسيحاول حتى اللحظة الأخيرة إقناع بعض أعضاء حزب آيزنكوت أو الأحزاب التي ستنضم للائتلاف بالانسحاب وعدم تمكينه. لكن في الوقت الراهن يبدو أنها صفقة منتهية.",
+        "quote_original": "I can't say it's a done deal because Netanyahu is still making any effort, and his incitement machine is on steroids, and he will try until the last minute to convince a few members of Eisenkot's party or the parties that are going to be part of the coalition to drop out and not to allow him. But right now, it seems that it's a done deal.",
+        "language": "en",
+        "video_published": "2026-12-07T04:33:27Z",
+        "relay": "",
+        "relay_source": "",
+        "exclusive": true
+      },
+      {
+        "kind": "clip",
+        "point_id": "2cd40baa905d",
+        "q": 0,
+        "stance": "",
+        "angle": "",
+        "repeats": false,
+        "video_url": "https://www.youtube.com/watch?v=3ex7998ipi0",
+        "start": 3.7,
+        "end": 34.7,
+        "speaker_name": "شالوم شتاين",
+        "speaker_role": "محلل سياسي",
+        "speaker_verified": true,
+        "speaker_verified_from": "description",
+        "speaker_name_latin": "שלום שטיין",
+        "channel_display": "القناة 14",
+        "channel_original": "ערוץ 14",
+        "quote_arabic": "على الرغم من إعلانه نجاحه في تشكيل الحكومة، فإنه لا يملك حكومة بعد؛ إذ يدرك الجميع أنه عاجز عن ذلك دون الحريديم. وتتجه الأنظار كلها نحو ليبرمان الذي لم يتراجع رسميًا عن فيتو معارضته لحكومة أقلية، فرغم تأييده لحكومة ذات أغلبية يهودية، فإنه يعارض ظاهريًا حكومة أقلية مدعومة من القائمة المشتركة، ولذلك أغلقت كتلته اجتماعاتها أمام الإعلام بانتظار موقف الحريديم، ما يفرض على آيزنكوت تقديم تنازلات إضافية.",
+        "quote_original": "נכון, למרות שהוא אמר 'עלה בידי', ממשלה עדיין אין לו. לכולם די ברור שבלי החרדים אין לו ממשלה. כמו שאמרת לפני זה, כל העיניים צריכים להיות ליברמן. ליברמן לא הסיר רשמית את הווטו הפומבי שלו לממשלת מיעוט. הוא כן אמר ממשלת רוב יהודי, אבל לממשלת מיעוט עם הרשימה המשותפת לכאורה הוא עדיין מתנגד. לא סתם הסיעה שלו תהיה היום סגורה לתקשורת. הוא עדיין מחכה לחרדים, וזה אומר שאיזנקוט יצטרך לעשות פה עוד ועוד ויתורים.",
+        "language": "he",
+        "video_published": "2026-12-07T11:56:19Z",
+        "relay": "",
+        "relay_source": "",
+        "exclusive": true
+      },
+      {
+        "kind": "clip",
+        "point_id": "4f5512bf40fd",
+        "q": 0,
+        "stance": "",
+        "angle": "",
+        "repeats": false,
+        "video_url": "https://www.youtube.com/watch?v=YhVH9_PYITQ",
+        "start": 121.2,
+        "end": 150.2,
+        "speaker_name": "ستيفان عمار",
+        "speaker_role": "مراسل",
+        "speaker_verified": true,
+        "speaker_verified_from": "description",
+        "speaker_name_latin": "Stéphane Amar",
+        "channel_display": "فرانس 24 الفرنسية",
+        "channel_original": "FRANCE 24",
+        "quote_arabic": "هذا الأمر سيهبط بحكومة الأقلية التي يقترحها غادي آيزنكوت إلى ستة وأربعين نائبًا فقط من أصل مئة وعشرين، ما يجعلها أكثر هشاشة وإن كانت ممكنة نظريًا على الورق، وما زالت أمامه ثلاث ساعات لإبلاغ رئيس إسرائيل باستعداده للمثول أمام الكنيست لطلب الثقة.",
+        "quote_original": "Alors, cela ferait tomber à 46 députés seulement sur 120 la coalition minoritaire que veut proposer Gadi Eisenkot, ce qui la rendrait encore plus fragile, mais viable théoriquement, en tout cas sur le papier. Alors vous le disiez, il reste encore 3 heures ici à Gadi Eisenkot pour informer le président de l'État qu'il est prêt à se tenir devant la Knesset. Il aurait ensuite plusieurs jours pour solliciter le vote de confiance du Parlement israélien.",
+        "language": "fr",
+        "video_published": "2026-12-06T20:33:35Z",
+        "relay": "",
+        "relay_source": "",
+        "exclusive": true
+      },
+      {
+        "kind": "clip",
+        "point_id": "b37ae8d6e2d0",
+        "q": 0,
+        "stance": "",
+        "angle": "",
+        "repeats": false,
+        "video_url": "https://www.youtube.com/watch?v=4aH0PerbbAw",
+        "start": 1414.8,
+        "end": 1441.4,
+        "speaker_name": "ألون أفيتار",
+        "speaker_role": "مستشار سابق في وزارة الدفاع الإسرائيلية",
+        "speaker_verified": true,
+        "speaker_verified_from": "description",
+        "speaker_name_latin": "ألون أفيتار",
+        "channel_display": "سكاي نيوز عربية",
+        "channel_original": "سكاي نيوز عربية",
+        "quote_arabic": "كان إعلان غادي آيزنكوت متوقعا دون أي مفاجأة، إذ انتظر حتى اللحظات الأخيرة لتقديم تصريحه أمام رئيس الدولة، لكن التحدي الفعلي يبدأ غدا.",
+        "quote_original": "أولاً أستاذ لازم تأكيد أنه هذا كان من المتوقع، ما فيه مفاجأة بالنسبة لإعلان غادي آيزنكوت. هو كان منتظر حتى اللحظة الأخيرة، بس نهائياً قدم التصريح أو الإعلان قبال رئيس الدولة. هلا التحدي رح يبدأ بكرة صباحاً.",
+        "language": "ar",
+        "video_published": "2026-12-06T21:01:58Z",
+        "relay": "",
+        "relay_source": "",
+        "exclusive": true
+      },
+      {
+        "kind": "question",
+        "text": "هل تصمد حكومة أقلية برئاسة آيزنكوت أمام ضغوط نتنياهو واليمين؟"
+      },
+      {
+        "kind": "outro"
+      }
+    ],
+    "trimmed": [],
+    "narrator_voices": [
+      {
+        "id": "s7VusoUfleDWGRQNqsF6",
+        "name": "Woman2",
+        "gender": "female"
+      },
+      {
+        "id": "imSStoespHEDicyPMZ3i",
+        "name": "Man2",
+        "gender": "male"
+      }
+    ]
+  },
+  "editor_revision": {
+    "at": "2026-12-08T08:24:09.703991+00:00",
+    "applied": true,
+    "error": null,
+    "before": [
+      {
+        "category": "other",
+        "severity": "high",
+        "location": "body",
+        "original": "في إسرائيل أعلن عضو الكنيست ورئيس حزب يشار غادي آيزنكوت نجاحه في تشكيل حكومة، قبل ساعات من انقضاء المهلة الممنوحة له.",
+        "fix": "",
+        "note": "وقائع الحدث المرفقة توضح أن المهلة لم تنقضِ بعد ودعم الائتلاف قد يتراجع إلى 46 نائبًا فقط، أي ائتلاف هش لم يُحسم أمره؛ لكن سطر السياق [2] يقدّم إعلان آيزنكوت كأمر محسوم تمامًا دون أي إشارة لهشاشته أو أن المهلة لم تنتهِ، وهذا يخالف بقية المقال نفسه الذي يشكك في نجاح التشكيل (العنوان وبقية المقاطع).",
+        "sources": []
+      },
+      {
+        "category": "other",
+        "severity": "high",
+        "location": "body",
+        "original": "ويشترط الحريديم إقرار قانون يعفيهم من التجنيد مقابل دعم حكومة آيزنكوت.",
+        "fix": "",
+        "note": "هذا سطر سياق (role=context) لكنه يصف شرط/مطلب الحريديم لا حدثًا وقع فعلاً بتاريخ محدد، وهو مبني على استنتاج وليس من وقائع الحدث المرفقة أصلاً (الوقائع المرفقة تتحدث عن تراجع الدعم إلى 46 نائبًا وتصريح آيزنكوت عن استحالة حكومة الوحدة)، فهو يضيف معلومة غير مسندة إلى الوقائع المرفقة.",
+        "sources": []
+      },
+      {
+        "category": "stale_time",
+        "severity": "high",
+        "location": "body",
+        "original": "قبل ساعات من انقضاء المهلة الممنوحة له",
+        "fix": "",
+        "note": "تعبير زمني نسبي («قبل ساعات») غير مرتبط بتاريخ واضح، مع أن المقاطع المصدر تذكر «ثلاث ساعات» متبقية وقت التسجيل لا وقت النشر؛ هذا يخلق التباسًا زمنيًا خاصة أن المنشور ينشر لاحقًا.",
+        "sources": []
+      }
+    ],
+    "unresolved": []
+  },
+  "editor_review": {
+    "at": "2026-12-08T08:24:09.703991+00:00",
+    "applied": [],
+    "notes": [],
+    "error": null,
+    "searches": 0,
+    "search_skipped": null,
+    "speaker_unresolved": []
+  },
+  "reel_quote": {
+    "status": "none",
+    "tried": [
+      {
+        "name": "جيوفاني ساتوري",
+        "lang": "ar",
+        "reason": "لا صفحة"
+      },
+      {
+        "name": "جيوفاني ساتوري",
+        "lang": "en",
+        "reason": "لم يجد النموذج جملة تناسب"
+      },
+      {
+        "name": "آرنت ليبهارت",
+        "lang": "ar",
+        "reason": "لا صفحة"
+      },
+      {
+        "name": "آرنت ليبهارت",
+        "lang": "en",
+        "reason": "لا صفحة"
+      },
+      {
+        "name": "نيكولو مكيافيلي",
+        "lang": "ar",
+        "reason": "لم يجد النموذج جملة تناسب"
+      },
+      {
+        "name": "نيكولو مكيافيلي",
+        "lang": "en",
+        "reason": "طول الاقتباس 38 كلمة خارج الحد"
+      },
+      {
+        "name": "ابن خلدون",
+        "lang": "ar",
+        "reason": "لم يجد النموذج جملة تناسب"
+      },
+      {
+        "name": "ابن خلدون",
+        "lang": "en",
+        "reason": "لم يجد النموذج جملة تناسب"
+      },
+      {
+        "name": "ماكس فيبر",
+        "lang": "ar",
+        "reason": "لا صفحة"
+      },
+      {
+        "name": "ماكس فيبر",
+        "lang": "en",
+        "reason": "لم يجد النموذج جملة تناسب"
+      },
+      {
+        "name": "—",
+        "lang": "",
+        "reason": "لا اقتباس حرفي صالح"
+      }
+    ],
+    "candidates": 0
+  },
+  "hook_cartoon": {
+    "status": "ready",
+    "idea_ar": "آيزنكوت يحاول إغلاق حقيبة حكومته المشدودة بخيوط متعددة بينما نتنياهو من الجهة الأخرى يشد أحد الخيوط ليمنعها من الانغلاق",
+    "basis_ar": "1، 2، 3، 4",
+    "prompt_en": "A political cartoon scene. In the center, Gadi Eisenkot stands holding a half-open suitcase labeled with nothing (no text), straining with both hands to close it shut, representing his declared coalition government. Several loose threads/strings dangle from the suitcase, stretched taut and pulling it open from different sides, symbolizing the fragile, unstable coalition support. On the left side, Benjamin Netanyahu stands pulling firmly on one of the threads, leaning back with effort, trying to keep the suitcase from closing — a tense tug-of-war, no one winning. On the right side, Avigdor Liberman stands with arms crossed, not pulling, just watching with a skeptical stance, his own thread hanging loose and untouched near his feet, neither helping nor fully opposing. No background clutter, flat neutral background.",
+    "relations": [
+      {
+        "a_ar": "آيزنكوت",
+        "verb_ar": "يحاول إغلاق",
+        "b_ar": "الحقيبة (الحكومة)",
+        "basis": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "accusatory": false
+      },
+      {
+        "a_ar": "نتنياهو",
+        "verb_ar": "يشد خيطًا لمنع إغلاقها",
+        "b_ar": "الحقيبة",
+        "basis": [
+          1
+        ],
+        "accusatory": true
+      },
+      {
+        "a_ar": "ليبرمان",
+        "verb_ar": "يقف متفرجًا دون أن يشد خيطه",
+        "b_ar": "الحقيبة",
+        "basis": [
+          2
+        ],
+        "accusatory": false
+      }
+    ],
+    "model": "gemini-3.1-flash-image",
+    "scene_pieces": [
+      {
+        "name_ar": "آيزنكوت والحقيبة",
+        "element_en": "Gadi Eisenkot straining to close a loosely threaded suitcase",
+        "trigger_ar": "آيزنكوت",
+        "enter": "bottom",
+        "z": 3
+      },
+      {
+        "name_ar": "نتنياهو يشد الخيط",
+        "element_en": "Benjamin Netanyahu pulling on one loose thread of the suitcase",
+        "trigger_ar": "نجح",
+        "enter": "left",
+        "z": 2
+      },
+      {
+        "name_ar": "ليبرمان المتفرج",
+        "element_en": "Avigdor Liberman standing with arms crossed, his loose thread untouched",
+        "trigger_ar": "حكومته",
+        "enter": "right",
+        "z": 1
+      }
+    ],
+    "reading": {
+      "reading": "ثلاثة رجال في بدلات رسمية: الأول على اليسار يشد بقوة حبلًا مربوطًا بحقيبة، والثاني في المنتصف يمسك بالحقيبة نفسها ويحاول حمايتها أو إبقاءها مغلقة وهو يبذل جهدًا واضحًا، بينما الثالث على اليمين واقف مكتوف الذراعين غير مبالٍ وله حبل آخر متصل بالحقيبة لكنه لا يشد به. يبدو الأمر وكأنه صراع على حقيبة (ربما ترمز لسلطة أو ملف مهم) بين الرجلين الأول والثاني، والرجل الأول هو من يبذل الجهد الظاهر في الشد.",
+      "unknown": "لا يُعرف هوية الرجال الثلاثة بالاسم، ولا ما ترمز إليه الحقيبة تحديدًا، ولا نتيجة الصراع (من سيفوز بالحقيبة في النهاية)، ولا سبب وقوف الرجل الثالث موقف المتفرج رغم ارتباطه بحبل بالحقيبة.",
+      "verdict": "unclear",
+      "reason": "المشاهد لا يعرف هوية الأطراف الثلاثة (آيزنكوت، نتنياهو، ليبرمان) ولا دلالة الحقيبة كحكومة، وفهم الموقف كصراع على حقيبة بين شخصين دون إدراك أن الوسط يحاول إغلاقها وأحد الطرفين يمنعه، فضاع الطرف الأساسي للفكرة.",
+      "attempts": 2
+    },
+    "warnings": [
+      "⚠️ رُسم مرتين ولم يطابق الفكرة تمامًا — يفهم المشاهد: ثلاثة رجال في بدلات رسمية: الأول على اليسار يشد بقوة حبلًا مربوطًا بحقيبة، والثاني في المنتصف يمسك بالحقيبة نفسها ويحاول حمايتها أو إبقاءها مغلقة وهو يبذل جهدًا واضحًا، بينما الثالث على اليمين واقف مكتوف الذراعين غير مبالٍ وله حبل آخر متصل بالحقيبة لكنه لا يشد به. يبدو الأمر وكأنه صراع على حقيبة (ربما ترمز لسلطة أو ملف مهم) بين الرجلين الأول والثاني، والرجل الأول هو من يبذل الجهد الظاهر في الشد. (المشاهد لا يعرف هوية الأطراف الثلاثة (آيزنكوت، نتنياهو، ليبرمان) ولا دلالة الحقيبة كحكومة، وفهم الموقف كصراع على حقيبة بين شخصين دون إدراك أن الوسط يحاول إغلاقها وأحد الطرفين يمنعه، فضاع الطرف الأساسي للفكرة.). ألغِ المربع إن لم يصلح"
+    ],
+    "layers": [
+      {
+        "name_ar": "ليبرمان المتفرج",
+        "ok": true,
+        "retried": false,
+        "reasons": [],
+        "exclusive": {
+          "kept": 0.327,
+          "dup": 0.666,
+          "invented": 0.021
+        }
+      },
+      {
+        "name_ar": "نتنياهو يشد الخيط",
+        "ok": true,
+        "retried": false,
+        "reasons": [],
+        "exclusive": {
+          "kept": 0.996,
+          "dup": 0.0,
+          "invented": 0.004
+        }
+      },
+      {
+        "name_ar": "آيزنكوت والحقيبة",
+        "ok": true,
+        "retried": false,
+        "reasons": [],
+        "exclusive": {
+          "kept": 0.586,
+          "dup": 0.41,
+          "invented": 0.008
+        }
+      }
+    ],
+    "cost_usd": 0.2205,
+    "scene_path": "drafts/2026-12-08/3761a5b4bd02-cartoon-scene.png",
+    "scene_check": {
+      "reasons": [],
+      "inside": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "share": [
+        0.262,
+        0.302,
+        0.436
+      ],
+      "iou": 1.0,
+      "diff": 0.0
+    },
+    "mode": "scene",
+    "pieces": [
+      {
+        "name_ar": "ليبرمان المتفرج",
+        "person_ar": "أفيغدور ليبرمان",
+        "element_en": "Avigdor Liberman standing with arms crossed, his loose thread untouched",
+        "trigger_ar": "حكومته",
+        "enter": "right",
+        "z": 1,
+        "path": "drafts/2026-12-08/3761a5b4bd02-cartoon-0.png",
+        "canvas": true
+      },
+      {
+        "name_ar": "نتنياهو يشد الخيط",
+        "person_ar": "بنيامين نتنياهو",
+        "element_en": "Benjamin Netanyahu pulling on one loose thread of the suitcase",
+        "trigger_ar": "نجح",
+        "enter": "left",
+        "z": 2,
+        "path": "drafts/2026-12-08/3761a5b4bd02-cartoon-1.png",
+        "canvas": true
+      },
+      {
+        "name_ar": "آيزنكوت والحقيبة",
+        "person_ar": "غادي آيزنكوت",
+        "element_en": "Gadi Eisenkot straining to close a loosely threaded suitcase",
+        "trigger_ar": "آيزنكوت",
+        "enter": "bottom",
+        "z": 3,
+        "path": "drafts/2026-12-08/3761a5b4bd02-cartoon-2.png",
+        "canvas": true
+      }
+    ],
+    "path": "drafts/2026-12-08/3761a5b4bd02-cartoon.png"
+  },
+  "reel_bg": {
+    "url": "",
+    "kind": "none",
+    "publisher": "",
+    "judged": true
+  },
+  "hook_candidates": [
+    {
+      "video_id": "MJHrbxu0qwc",
+      "title": "كارثة خيام غزة تحت مجهر إسرائيل وارتباك حكومة آيزنكوت المرتقبة وحقيقة ضربة إيران| قراءة وائل عواد",
+      "channel": "Alghad TV - قناة الغد",
+      "views": 114701,
+      "duration": 779,
+      "published": "2026-12-07T21:31:44Z",
+      "views_per_hour": 10497.4
+    },
+    {
+      "video_id": "ZoyzT_aEudk",
+      "title": "حكومة آيزنكوت تقرع طبول التغيير في إسرائيل.. فماذا عن قواعد الاشتباك مع إيران ولبنان؟| #مدار_الغد",
+      "channel": "Alghad TV - قناة الغد",
+      "views": 8247,
+      "duration": 1130,
+      "published": "2026-12-07T20:00:15Z",
+      "views_per_hour": 662.3
+    },
+    {
+      "video_id": "3pgt5uXv6Rw",
+      "title": "صوت واحد يقلب الطاولة! صفقة سرية تلوح بين آيزنكوت و«يهدوت هتوراه» ونتنياهو في مأزق|#الغد_اليوم",
+      "channel": "Alghad TV - قناة الغد",
+      "views": 5361,
+      "duration": 212,
+      "published": "2026-12-07T16:00:53Z",
+      "views_per_hour": 326.1
+    },
+    {
+      "video_id": "RC7j3iDy_qk",
+      "title": "لماذا لن يغامر العرب بإسقاط آيزنكوت؟..خفايا موقف المشتركة والموحدة وصفقة الميزانيات|#الغد_اليوم",
+      "channel": "Alghad TV - قناة الغد",
+      "views": 3120,
+      "duration": 212,
+      "published": "2026-12-07T15:59:33Z",
+      "views_per_hour": 189.5
+    }
+  ],
+  "hook_search": {
+    "attempts": [
+      {
+        "broad": false,
+        "window": [
+          "2026-12-06T00:00:00Z",
+          "2026-12-10T00:00:00Z"
+        ],
+        "queries": [
+          {
+            "query": "غادي آيزنكوت يتحدث للصحفيين في الكنيست",
+            "raw": 2,
+            "channel_ok": 1
+          },
+          {
+            "query": "مؤيدون يتجمعون أمام مقر حزب يشار في تل أبيب",
+            "raw": 0,
+            "channel_ok": 0
+          },
+          {
+            "query": "Israeli Knesset members voting coalition government session",
+            "raw": 24,
+            "channel_ok": 5
+          }
+        ],
+        "duration_ok": 5,
+        "judged_ok": 5,
+        "rejected_channels": [
+          "قراءة المشهد",
+          "UM LEGACY PRESS LTD",
+          "Global Meridian with Bikesh Roy",
+          "RTVE Noticias",
+          "Meridian Brief",
+          "Noticias LAT | Última Hora",
+          "The Conflict Wire",
+          "World Briefing Room"
+        ]
+      }
+    ],
+    "gemini_vet": {
+      "checked": 4,
+      "ok": 0,
+      "rejected": [
+        {
+          "video_id": "MJHrbxu0qwc",
+          "reason": "الفيديو عبارة عن فقرة استوديو تحليلية يظهر فيها المذيع طوال الوقت بمفرده أو مع شاشات جانبية تستعرض تقارير تلفزيونية إسرائيلية، ولا توجد أي لقطة ميدانية تملأ الك"
+        },
+        {
+          "video_id": "ZoyzT_aEudk",
+          "reason": "لا توجد لقطات ميدانية تملأ الإطار لثلاث ثوانٍ متصلة؛ فالمشاهد إما حوارات أستوديو مع ضيوف ومذيع، أو رسوم بيانية وتوضيحية، أو لقطات لآيزنكوت معروضة في شاشات منقسم"
+        },
+        {
+          "video_id": "3pgt5uXv6Rw",
+          "reason": "الفيديو عبارة عن حوار داخل الأستوديو ومداخلات لضيوف عبر الأقمار والشاشات المنقسمة، ولا يحتوي على لقطات ميدانية حقيقية تملأ الإطار."
+        },
+        {
+          "video_id": "RC7j3iDy_qk",
+          "reason": "الفيديو عبارة عن حوار استوديو ومداخلات لضيوف عبر الأقمار الاصطناعية وشاشات منقسمة، ولا يحتوي على لقطات ميدانية حقيقية تملأ الإطار."
+        }
+      ],
+      "errors": 0,
+      "cost": 0.0717
+    },
+    "picked": [
+      "MJHrbxu0qwc",
+      "ZoyzT_aEudk",
+      "3pgt5uXv6Rw",
+      "RC7j3iDy_qk"
+    ]
+  },
+  "broll_plan": [
+    {
+      "scene": 1,
+      "sentence": 0,
+      "text": "في إسرائيل أعلن عضو الكنيست ورئيس حزب يشار غادي آيزنكوت نجاحه في تشكيل حكومة، فيما يرى مراسل فرانس 24 الفرنسية ستيفان عمار أن دعم الائتلاف قد يتراجع إلى ستة وأربعين نائبًا فقط، ما يجعله ائتلافًا هشًا قبل انقضاء المهلة المتاحة.",
+      "visual": ""
+    },
+    {
+      "scene": 2,
+      "sentence": 0,
+      "text": "وفي كلمته شدد آيزنكوت على تعذر قيام حكومة وحدة وطنية حقيقية في إسرائيل.",
+      "visual": ""
+    },
+    {
+      "scene": 4,
+      "sentence": 0,
+      "text": "ويؤكد آيزنكوت استحالة تشكيل حكومة وحدة وطنية حقيقية بسبب رفض هذا الخيار مرارًا من قِبل الآخرين.",
+      "visual": ""
+    },
+    {
+      "scene": 5,
+      "sentence": 0,
+      "text": "هل حسم آيزنكوت تشكيل حكومته فعليًا أم ما زال معلقًا؟",
+      "visual": ""
+    }
+  ],
+  "cost_script": {
+    "claude": {
+      "claude-sonnet-5": 0.29052,
+      "claude-haiku-5-5": 0.00219,
+      "claude-opus-5": 0.12975
+    },
+    "gemini": 0.2922
+  },
+  "review_issue": 2115,
+  "stage2_issue": 2115
+}
