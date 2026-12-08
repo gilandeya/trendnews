@@ -12605,6 +12605,76 @@ def test_reel_context_rebuild_2811() -> None:
     check("2811g: مقطع السياق المفحوص صوته يتقدّم ويُعلَّم أولًا", ctx and ctx[0]["n"] == 2 and ctx[0]["selected"], ctx)
 
 
+def test_reel_cartoon_exclusive_2101() -> None:
+    """القضية 2101: أعاد المولّد في طبقة عنصرٍ عناصرَ أخرى من المشهد (هوانغ في طبقة الحاسوب) واخترع عنصرًا لم يكن فيه (سكوت واقفًا فوق
+    هوانغ)، فدخل كل عنصر فوق ما قبله فظهر هوانغان. exclusive_layers تجعل كل بكسل لطبقة واحدة، وتسقط ما اخترعه المولّد كتلةً كتلة."""
+    import copy
+    import tempfile
+
+    import numpy as np
+    from PIL import Image
+
+    from src import reel_cartoon
+    from src.config import load_config as real_load
+    cfg = real_load()
+    cfg["reel"]["cartoon"]["enabled"] = True
+    W, H = 200, 120
+
+    def blank():
+        return np.zeros((H, W, 4), np.uint8)
+
+    def rect(a, x, y, w, h, rgb):
+        a[y:y + h, x:x + w, :3] = rgb
+        a[y:y + h, x:x + w, 3] = 255
+
+    sc = blank()
+    rect(sc, 10, 20, 40, 80, (20, 20, 20))      # هوانغ (داكن)
+    rect(sc, 80, 20, 40, 40, (200, 30, 30))     # الحاوية (أحمر)
+    rect(sc, 140, 50, 40, 50, (40, 60, 160))    # سكوت جالسًا (أزرق)
+    huang = blank(); rect(huang, 10, 20, 40, 80, (20, 20, 20))
+    box = blank(); rect(box, 80, 20, 40, 40, (200, 30, 30)); rect(box, 10, 20, 40, 80, (20, 20, 20))   # أُعيد هوانغ معها
+    scott = blank(); rect(scott, 140, 50, 40, 50, (40, 60, 160))
+    # سكوت ثانٍ واقف لم يكن في المشهد، فوق هوانغ: بعضه (السروال) بلون هوانغ نفسه
+    rect(scott, 5, 10, 50, 100, (240, 240, 240)); rect(scott, 15, 70, 30, 40, (20, 20, 20))
+    dup = blank(); rect(dup, 10, 20, 40, 80, (20, 20, 20))   # طبقة ليست إلا تكرار هوانغ
+    imgs = [Image.fromarray(a, "RGBA") for a in (box, scott, huang, dup)]
+    scene = Image.fromarray(sc, "RGBA")
+    out, log = reel_cartoon.exclusive_layers(scene, imgs, cfg)
+    masks = [None if o is None else np.asarray(o)[..., 3] > 127 for o in out]
+    cnt = sum(m.astype(int) for m in masks if m is not None)
+    check("2101: لا بكسل في طبقتين", int(cnt.max()) == 1, str(log))
+    check("2101: طبقة الحاوية بلا هوانغ", not masks[0][20:100, 10:50].any() and masks[0][20:60, 80:120].all())
+    check("2101: سكوت المخترع سقط كله (ولو طابق بعضه المشهد لونًا) وبقي الجالس",
+          not masks[1][:, :60].any() and masks[1][50:100, 140:180].all(), str(log[1]))
+    hu = [m for m in masks if m is not None and m[20:100, 10:50].all()]
+    check("2101: هوانغ في طبقة واحدة كاملة", len(hu) == 1)
+    check("2101: الطبقة التي لم يبقَ لها إلا تكرار غيرها تُترك", masks[2] is None or masks[3] is None)
+    comp = Image.new("RGBA", (W, H))
+    for o in out:
+        if o is not None:
+            comp.alpha_composite(o)
+    check("2101: الطبقات تعود المشهد بلا فرق", np.array_equal(np.asarray(comp), sc))
+    v = reel_cartoon.verify_layers(scene, [o for o in out if o is not None], cfg)
+    check("2101: التحقق يمر", v["ok"] and v["diff"] == 0.0, str(v))
+
+    # المسودات المرسومة قبل الإصلاح تُنقّى عند التركيب في نسخ مؤقتة (لا يُكتب فوق ملفاتها)
+    from src.config import DRAFTS_DIR
+    DRAFTS_DIR.mkdir(parents=True, exist_ok=True)
+    d = Path(tempfile.mkdtemp(dir=DRAFTS_DIR))
+    files = []
+    for k, im in enumerate(imgs):
+        f = d / f"x-cartoon-{k}.png"; im.save(f); files.append(f)
+    scene.save(d / "x-cartoon-scene.png")
+    rec = {"mode": "scene", "scene_path": f"drafts/{d.name}/x-cartoon-scene.png"}
+    got = reel_cartoon.exclusive_files(rec, [{"name_ar": str(k), "file": f} for k, f in enumerate(files)], cfg)
+    check("2101: التنقية عند التركيب تترك المكرر وتكتب نسخًا", len(got) == 3 and all(Path(p["file"]).parent != d for p in got))
+    check("2101: ملفات المسودة لم تُمسّ", np.array_equal(np.asarray(Image.open(files[0])), box))
+    off = copy.deepcopy(cfg)
+    off["reel"]["cartoon"]["scene"]["exclusive"]["enabled"] = False
+    same = [{"file": f} for f in files]
+    check("2101: enabled false ← القطع كما هي", reel_cartoon.exclusive_files(rec, same, off) is same)
+
+
 def test_reel_cartoon_reading_2054() -> None:
     """السيناريو 2054: ترامب يجرّ ناقلة على سؤال «هل ينجح الحصار؟» (قُرئ «الحصار ينجح»)، والناقلة لا يُعرف أنها إيرانية، وبقع
     بنفسجية من رموز خلفية «باهتة»، وفشل عزل عنصر واحد أنزل المشهد كله قطعة واحدة، واقتباس المفكر سقط لأن Opus 5.5 يرفض فرض الأداة."""

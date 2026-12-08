@@ -103,6 +103,9 @@ def load_config(path=None):
         # المشهد المبني قطعةً قطعة (28/11) يغيّر مسار الكاريكاتير الذي تثبّته اختبارات القطع المنفصلة؛ test_reel_cartoon_scene_2811 يطلبه
         if isinstance(cfg.get("reel", {}).get("cartoon", {}).get("scene"), dict):
             cfg["reel"]["cartoon"]["scene"]["enabled"] = False
+            # تنقية الطبقات (القضية 2101) تغيّر طبقات المشهد المزيَّفة المثبَّتة؛ test_reel_cartoon_exclusive_2101 يطلبها
+            if isinstance(cfg["reel"]["cartoon"]["scene"].get("exclusive"), dict):
+                cfg["reel"]["cartoon"]["scene"]["exclusive"]["enabled"] = False
         # حذف الجزر المصبوغة بلون المفتاح (السيناريو 2054) يغيّر قصّ القطع المثبّت؛ test_reel_cartoon_reading_2054 يطلبه
         if isinstance(cfg.get("reel", {}).get("cartoon", {}).get("islands"), dict):
             cfg["reel"]["cartoon"]["islands"]["enabled"] = False
