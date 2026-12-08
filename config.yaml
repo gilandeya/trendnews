@@ -11,6 +11,13 @@ gemini_safety:
   threshold: BLOCK_NONE
   categories: [HARM_CATEGORY_HARASSMENT, HARM_CATEGORY_HATE_SPEECH, HARM_CATEGORY_SEXUALLY_EXPLICIT, HARM_CATEGORY_DANGEROUS_CONTENT]
   retries: 1
+  # القضية 2121: حجب بلا فئة (غير قابل للضبط) بقي بعد BLOCK_NONE والإعادة، فما يحجبه جزء من الحلقة يُترك وحده: نوافذ متتالية
+  # بطول minutes، والمحجوبة تُقسم نصفين حتى max_depth. enabled: false ← الحلقة محجوبة كلها كما كان
+  split:
+    enabled: true
+    minutes: 6
+    max_depth: 1
+    note: "هذا جزء من الحلقة من {start} إلى {end}. اكتب أزمنة المقاطع من أول الفيديو كاملًا لا من أول هذا الجزء."
 
 # نقطة التحويل الوحيدة لنموذج Haiku (Issue #1416، src/llm.py): كل مفاتيح النماذج الرخيصة أدناه قيمتها «haiku»
 # وهذا الموضع وحده يعرف المعرّف الحقيقي. التراجع إلى الجيل السابق = سطر واحد: haiku_model: "claude-haiku-4-5-20251001"

@@ -2082,6 +2082,15 @@ step (`article.wide_days`).
 أو أي فشل ← تعود `ready` بأسئلتها وملفها الخاص كما كانا مع `retry_error` وتعليق `script.texts.retry_failed`. اعتماد قضية الموضوع أثناء الإعادة
 (`qa_in_flight`) لا يكتب سيناريو (`retry_pending`). الاختبار `tests/test_youtube.py:test_meta_retry_failed_videos_2121`.
 
+## حجب لا يُضبط يُقسم الحلقة نوافذ (القضية 2121، 8/12) — `gemini_bites._split_extract`
+
+بعد إصلاحَي الحجب وإعادة الفيديوهات الفاشلة أُعيد فيديو CNN Türk فحُجب ثانية: `finishReason: SAFETY` **بلا فئة** رغم `BLOCK_NONE` والإعادة، أي
+حجب غير قابل للضبط يقع على ما في الحلقة. مع `gemini_safety.split` يُرسل الفيديو المحجوب نوافذ متتالية بطول `minutes` (6) بـ`video_metadata`
+start/end offsets (`split_windows`، حتى `max_minutes`) وتعليمة `note` بحدّي النافذة؛ نافذة بقيت محجوبة تُقسم نصفين حتى `max_depth` (1) والمحجوب
+منها يُترك وحده؛ الأزمنة بثواني الفيديو (`absolute_time`: داخل النافذة ← كما هي، وإلا مزاحة بأولها)، والمتحدثون والمقاطع تُجمع ثم `to_bites` كما
+كانت. `out["split"]` سجل النوافذ، و`qa.videos[i].split` = {windows, blocked}. لا نافذة سليمة ← الخطأ «… حتى بعد تقسيمه». `enabled: false` ← كما كان.
+الاختبار داخل `tests/test_youtube.py:test_gemini_safety_2121` (2121e). **لم يُجرَّب على Gemini حقيقي:** لا نعرف أي جزء من الحلقة يُحجب.
+
 ## Retired paths
 
 - **«مقال» (`src/article.py`, label `مقال`, `.github/workflows/article.yml`) and «طلب» (`src/request.py`, label `طلب`

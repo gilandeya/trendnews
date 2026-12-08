@@ -390,6 +390,10 @@ def _extract_video(v: dict, topic: dict, data: dict, cfg, key: str, post, stats:
         row["rejected_why"] = why
     if res.get("error"):
         row["error"] = res["error"][:120]
+    if res.get("split"):
+        # حلقة حجبها Gemini فقُسمت (القضية 2121): كم نافذة أُرسلت وكم بقيت محجوبة، أرقام وحدها
+        row["split"] = {"windows": sum(1 for r in res["split"] if r["result"] != "split"),
+                        "blocked": sum(1 for r in res["split"] if r["result"] == "blocked")}
     if extra:
         row["extra"] = True
     rows.append(row)
