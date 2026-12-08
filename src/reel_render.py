@@ -3007,8 +3007,16 @@ def speech_edges(words: list, heard: list, env: list | None, cfg) -> dict | None
     hi0 = t0 + min(share * first_dur, cap)
     lo1 = t1 - min(share * last_dur, cap)
     hi1 = (float(next_w[0]) + float(next_w[1])) / 2 if next_w else t1 + pad
+    # الدخول في الكلمة الأولى أو الأخيرة لا يصح إلا حين يلتصق بها جارها: المفرِّغ حين لا يسمع فاصلًا يجعل حدّ الكلمتين واحدًا
+    # فقد يكون الحدّ الحقيقي داخل كلمتنا (القضية 2116). أما بلا جار أو بفاصل مسموع فحدّ المفرِّغ نفسه آخر الكلام لا أوله،
+    # وهبوط داخل الكلمة («as | well») ليس صمتًا: قطع «well» من آخر مقطع ندى بشير (ريل 6c8749f1fa47)
+    glue = float(ec.get("attached_gap", 0.02))
+    if ec.get("keep_edge_words", True) and (prev_w is None or t0 - float(prev_w[1]) > glue):
+        hi0 = t0
+    if ec.get("keep_edge_words", True) and (next_w is None or float(next_w[0]) - t1 > glue):
+        lo1 = t1
 
-    def valley(lo: float, hi: float, latest: bool) -> float | None:
+    def valley(lo: float, hi: float, latest: bool, near: float) -> float | None:
         if not env:
             return None
         a, b = max(int(lo / hop), 0), min(int(hi / hop), len(env) - 1)
@@ -3022,8 +3030,11 @@ def speech_edges(words: list, heard: list, env: list | None, cfg) -> dict | None
             return None
         # أهدأ لحظة؛ وعند التساوي أقربها إلى الكلام (آخرها للبداية وأولها للنهاية) كي لا يُسمع صمت طويل قبله أو بعده
         ks = [k for k, v in enumerate(seg) if v <= m * 1.05]
+        if ec.get("nearest_boundary", True):
+            # بين لحظات هادئة بالقدر نفسه: الأقرب إلى حدّ المفرِّغ؛ أولها للنهاية كان يقبل هبوطًا داخل الكلمة الأخيرة
+            return round((a + min(ks, key=lambda k: (abs((a + k) * hop - near), k))) * hop, 3)
         return round((a + (ks[-1] if latest else ks[0])) * hop, 3)
-    start, end = valley(lo0, hi0, True), valley(lo1, hi1, False)
+    start, end = valley(lo0, hi0, True, t0), valley(lo1, hi1, False, t1)
     out = {"start_from": "valley", "end_from": "valley"}
     if start is None:
         start = t0 - pad

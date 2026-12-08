@@ -12055,6 +12055,39 @@ def test_reel_notes_2020() -> None:
           and reel_render.band_bar_color(pen, {}) == pen.gold)
 
 
+def test_reel_last_word_kept_0912() -> None:
+    """ريل 6c8749f1fa47: قُطعت «well» آخر كلام ندى بشير. البوابة انتهت عند هبوط بين «as» و«well» قبل نهاية الكلمة عند المفرِّغ
+    بـ0.36 ث، لأن البحث عن النهاية بدأ داخل الكلمة الأخيرة وأخذ أول لحظة هادئة. الآن لا يدخل الحدّ الكلمة إلا إن التصق بها جارها."""
+    import copy
+
+    from src import reel_render
+    from src.config import load_config as real_load
+    cfg = real_load()
+    hop = cfg.path("reel.render.exact.edges.hop")
+    words = [(490.0, 492.9, "shopping"), (492.9, 493.3, "block"), (493.3, 493.6, "as"), (493.62, 494.18, "well")]
+
+    def env_of(*quiet):
+        return [0.02 if any(a <= k * hop <= b for a, b in quiet) else 1.0 for k in range(int(496 / hop) + 1)]
+    env = env_of((493.90, 493.94), (494.22, 496.0))
+    e = reel_render.speech_edges(words, words, env, cfg)
+    check("0912: بلا كلمة تالية لا تنتهي البوابة قبل نهاية الكلمة الأخيرة", e and e["end"] >= 494.18, str(e))
+    check("0912: النهاية عند أول هدوء بعد الكلمة", e and e["end_from"] == "valley" and 494.2 <= e["end"] <= 494.25, str(e))
+    # كلمة تالية بفاصل مسموع: الحكم نفسه
+    heard = words + [(494.6, 494.9, "next")]
+    e2 = reel_render.speech_edges(words, heard, env, cfg)
+    check("0912: بجار مفصول لا تُقطع الكلمة الأخيرة", e2 and 494.18 <= e2["end"] <= 494.6, str(e2))
+    # البداية بلا جار سابق لا تدخل الكلمة الأولى
+    e3 = reel_render.speech_edges(words, words, env_of((490.2, 490.25), (488.0, 489.95)), cfg)
+    check("0912: بلا جار سابق لا تبدأ البوابة بعد بداية الكلمة الأولى", e3 and e3["start"] <= 490.0, str(e3))
+    # السلوك القديم بالمفتاحين
+    old = copy.deepcopy(cfg)
+    old["reel"]["render"]["exact"]["edges"]["keep_edge_words"] = False
+    old["reel"]["render"]["exact"]["edges"]["nearest_boundary"] = False
+    e4 = reel_render.speech_edges(words, words, env, old)
+    check("0912: المفتاحان القديمان يعيدان القطع داخل الكلمة (الحادثة)", e4 and e4["end"] < 494.0, str(e4))
+    check("0912: الإصدار مرفوع", cfg.path("reel.render.version") >= 101)
+
+
 def test_reel_speech_edges_2116() -> None:
     """القضية 2116: سُمع آخر كلام مذيع القناة 14 («בואו נשמע את») قبل «אני יודע» آيزنكوت، لأن المفرِّغ جعل بداية «אני» نهاية «את»
     والبوابة تبدأ قبلها بـpad. الحدّان الآن على أهدأ لحظة في الصوت بين الكلمتين، ولا يتجاوزان الكلمة المجاورة بلا لحظة هادئة."""

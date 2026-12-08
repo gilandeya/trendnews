@@ -20301,7 +20301,9 @@ def test_reel_exact_q13_guards() -> None:
                                      "tail": {"enabled": False, "min_words": 2, "max_gap": 0.6, "max_seconds": 4.0},
                                      # القضية 2116: الحدّان على أهدأ لحظة في الصوت (يطفئه load_config للاختبارات)
                                      "edges": {"enabled": False, "hop": 0.01, "window": 0.03, "first_share": 0.6,
-                                               "max_shift": 0.5, "quiet_ratio": 0.35, "fade": 0.03}}, xc)
+                                               "max_shift": 0.5, "quiet_ratio": 0.35, "fade": 0.03,
+                                               # ريل 6c8749f1fa47: لا يدخل الحدّ الكلمة الأخيرة بلا جار ملتصق
+                                               "attached_gap": 0.02, "keep_edge_words": True, "nearest_boundary": True}}, xc)
         # S7 أضاف المفتاحين، وريلا 13/11 relaxed_ratio
         check("g608: نصوص الإعداد", all(cfg.path(f"reel.texts.{k}") for k in ("clip_drop_incomplete", "scene_heard", "scene_written"))
               and all(cfg.path(f"reel.render.texts.{k}") for k in ("comment_exact_failed", "drop_exact_failed")), None)
