@@ -2063,6 +2063,15 @@ step (`article.wide_days`).
 وتعليمة `frame_message` صريحة: التمهيد يقول من القائل ولماذا يُسمع لا ماذا سيقول. `repeat.enabled: false` ← كما كان؛ `tests.helpers.load_config`
 يطفئه. الاختبار `tests/test_youtube.py:test_meta_context_repeat_2116`.
 
+## حجب مرشّح أمان Gemini لا يُسقط الفيديو بصمت (القضية 2121، 8/12) — `gemini.with_safety`، `gemini.blocked_reason`
+
+الحادثة (موضوع 583a4ec7a1b7 «هجوم حوثي على برج الفيصلية»): حلقة CNN Türk (28 د، أعلى الفيديوهات صلة) حجبها مرشّح أمان Gemini
+(`finishReason: SAFETY`) فلم يخرج منها مقطع، والسبب كُتب «SAFETY:invalid_json» فبدا عطلًا في الرد. الطلبات لم تحمل `safetySettings` فطُبّقت
+عتبات Google الافتراضية على كلام عن هجمات ومسيّرات. الآن `gemini.generate` يضيف `safetySettings` من `gemini_safety` (العتبة `BLOCK_NONE` للفئات
+الأربع) ما لم يضعها المستدعي؛ `read_response` يعيد سبب الحجب بفئته (`blocked_reason`: «SAFETY:DANGEROUS_CONTENT»، و«PROMPT_BLOCKED:…» لحجب
+الطلب)؛ و`gemini_bites.extract` يعيد الطلب المحجوب `gemini_safety.retries` مرة، والباقي خطؤه «حجبه مرشّح الأمان (…)». `enabled: false` ← كما كان.
+(مقطع الميادين الوحيد كان بيان يحيى سريع يقرؤه المقدّم فتُرك بقاعدة المقروء بلا أصل، وهذا مقصود.) الاختبار `tests/test_youtube.py:test_gemini_safety_2121`.
+
 ## Retired paths
 
 - **«مقال» (`src/article.py`, label `مقال`, `.github/workflows/article.yml`) and «طلب» (`src/request.py`, label `طلب`

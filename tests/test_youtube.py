@@ -11984,6 +11984,54 @@ def test_reel_speech_edges_2116() -> None:
     check("2116: الإعداد مفعَّل في config.yaml", cfg.path("reel.render.exact.edges.enabled") is True and cfg.path("reel.render.version") >= 99)
 
 
+def test_gemini_safety_2121() -> None:
+    """قضية 2121: حلقة CNN Türk حجبها مرشّح أمان Gemini فلم يخرج منها مقطع، وسببه كُتب «SAFETY:invalid_json»."""
+    from src import gemini, gemini_bites
+    from src.config import load_config as real_load
+    sc = {"enabled": True, "threshold": "BLOCK_NONE", "categories": ["HARM_CATEGORY_DANGEROUS_CONTENT"]}
+    body = gemini.with_safety({"contents": []}, sc)
+    check("2121a: الطلب يحمل safetySettings بالعتبة",
+          body.get("safetySettings") == [{"category": "HARM_CATEGORY_DANGEROUS_CONTENT", "threshold": "BLOCK_NONE"}], body)
+    check("2121a: ما وضعه المستدعي يغلب", gemini.with_safety({"safetySettings": []}, sc) == {"safetySettings": []})
+    check("2121a: مطفأ ← الطلب كما هو", gemini.with_safety({"a": 1}, {**sc, "enabled": False}) == {"a": 1})
+    blocked = {"candidates": [{"finishReason": "SAFETY", "safetyRatings": [
+        {"category": "HARM_CATEGORY_DANGEROUS_CONTENT", "blocked": True}, {"category": "HARM_CATEGORY_HARASSMENT"}]}]}
+    data, finish, _u = gemini.read_response(blocked, "bites")
+    check("2121b: سبب الحجب بفئته لا invalid_json", data is None and finish == "SAFETY:DANGEROUS_CONTENT", finish)
+    check("2121b: حجب الطلب نفسه", gemini.blocked_reason({"promptFeedback": {"blockReason": "OTHER"}}) == "PROMPT_BLOCKED:OTHER")
+    check("2121b: رد عادي ليس حجبًا", gemini.blocked_reason({"candidates": [{"finishReason": "STOP"}]}) == "")
+    check("2121c: الإعداد مفعَّل في config.yaml", bool(gemini.safety_settings(dict(real_load().path("gemini_safety") or {}))))
+
+    class R:
+        def __init__(self, j):
+            self.status_code, self._j, self.text = 200, j, ""
+
+        def json(self):
+            return self._j
+
+    ok = {"candidates": [{"finishReason": "STOP", "content": {"parts": [{"text": json.dumps({"bites": [], "speakers": []})}]}}]}
+    sent = []
+    replies = [blocked, ok]
+
+    def post(url, json=None, timeout=None, headers=None):
+        sent.append(json)
+        return R(replies.pop(0))
+    cfg = load_config()
+    cfg["gemini_safety"] = {**sc, "retries": 1}
+    old = gemini._SAFETY
+    gemini._SAFETY = cfg["gemini_safety"]
+    try:
+        out = gemini_bites.extract("vid", "حدث", {"title": "t", "duration_seconds": 600}, cfg, "k", post=post)
+        check("2121d: الحجب يُعاد مرة فيُقبل الرد التالي", len(sent) == 2 and not out["error"] and out.get("blocked_retries") == 1, out)
+        check("2121d: الطلب المرسل يحمل safetySettings", all("safetySettings" in b for b in sent))
+        replies[:] = [blocked, blocked]
+        sent.clear()
+        out = gemini_bites.extract("vid", "حدث", {"title": "t", "duration_seconds": 600}, cfg, "k", post=post)
+        check("2121d: بقي محجوبًا ← سبب الحجب في الخطأ", "مرشّح الأمان" in out["error"] and "DANGEROUS_CONTENT" in out["error"], out)
+    finally:
+        gemini._SAFETY = old
+
+
 def test_reel_footage_bg_2116() -> None:
     """القضية 2116: ريل آيزنكوت خرج كحليًا كله: المرشّحون الأربعة برامج أستوديو من قناة الغد رفضها Gemini، ولا قناة إسرائيلية في
     القائمة المسموحة، ولا بحث بعد الرفض. وطلب صاحب المشروع: فيديو الحدث خلف الريل كله، والإجابات فوقه لا بلاطات فيديوهات التحليل."""

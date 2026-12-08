@@ -176,17 +176,26 @@ def extract(video_id: str, topic: str, meta: dict, cfg, key: str, post=None) -> 
     out = {"bites": [], "rejected": [], "error": "", "finish": "", "usage": {}, "cost": 0.0, "seconds": 0.0}
     try:
         body = build_request(video_id, topic, meta, cfg, duration)
-        code, resp, seconds = gemini.generate(body, g.get("model", "gemini-3.8-flash"), key, post=post)
-        out["seconds"] = seconds
-        if code != 200:
-            out["error"] = f"Gemini HTTP {code}: {resp}"[:200]
-            return out
-        data, finish, usage = gemini.read_response(resp, "bites")
-        out.update(finish=finish, usage=usage, cost=gemini.cost_usd(usage, g.get("price_per_mtok") or {}))
         from . import costs
-        costs.add("gemini", out["cost"])   # الرد المرفوض مدفوع أيضًا، فيُحسب قبل فحصه
+        # قضية 2121: حجب الأمان قد يقع على صياغة رد بعينها لا على الفيديو، فيُعاد الطلب نفسه حتى `gemini_safety.retries` مرة
+        retries = int((cfg.path("gemini_safety.retries") if hasattr(cfg, "path") else 0) or 0)
+        for attempt in range(retries + 1):
+            code, resp, seconds = gemini.generate(body, g.get("model", "gemini-3.8-flash"), key, post=post)
+            out["seconds"] = round(out["seconds"] + seconds, 1)
+            if code != 200:
+                out["error"] = f"Gemini HTTP {code}: {resp}"[:200]
+                return out
+            data, finish, usage = gemini.read_response(resp, "bites")
+            cost = gemini.cost_usd(usage, g.get("price_per_mtok") or {})
+            out.update(finish=finish, usage=usage, cost=round(out["cost"] + cost, 4))
+            costs.add("gemini", cost)   # الرد المرفوض مدفوع أيضًا، فيُحسب قبل فحصه
+            if data is not None or not gemini.blocked_reason(resp):
+                break
+        if attempt:
+            out["blocked_retries"] = attempt
         if data is None:
-            out["error"] = f"Gemini: لا ناتج مقبول ({finish})"
+            out["error"] = (f"Gemini: حجبه مرشّح الأمان ({finish})" if gemini.blocked_reason(resp)
+                            else f"Gemini: لا ناتج مقبول ({finish})")
             return out
         out["bites"], out["rejected"] = to_bites(data, video_id, topic, cfg, duration)
     except Exception as exc:  # noqa: BLE001 — فيديو واحد لا يوقف الموضوع
