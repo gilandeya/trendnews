@@ -13843,7 +13843,8 @@ def test_reel_face_redo_map_box_0412() -> None:
           normal and normal["source"] == "speaker_motion_override" and vis and vis["source"] == "speaker_vision"
           and face is None, (normal and normal["source"], vis and vis["source"], face))
 
-    # _panel_scene: إعادة واحدة وتُعتمد الأقل غيابًا
+    # _panel_scene: إعادة واحدة وتُعتمد الأقل غيابًا (الملاذ الأخير بالصورة كاملة، wide_share، يختبره test_reel_wide_tashkeel_0812)
+    cfg["reel"]["render"]["crop"]["frame_check"]["wide_share"] = 0
     calls = []
 
     def once_factory(lost_after):
@@ -13885,6 +13886,132 @@ def test_reel_face_redo_map_box_0412() -> None:
           img.getpixel((10, 50)) == src.getpixel((0, 0)) and img.getpixel((75, 50)) == (200, 0, 0), (img.getpixel((10, 50)), img.getpixel((75, 50))))
     check("0412b: مستطيل داخل الصورة كما كان",
           list(reel_map.resize_box(src, (0, 0, 100, 100), (50, 50)).getdata()) == list(src.resize((50, 50), Image.BILINEAR).getdata()))
+
+
+def test_reel_wide_tashkeel_0812() -> None:
+    """ريل برج الفيصلية (8/12، المسودة 6c8749f1fa47): (1) «والبرج افتتح عام 2000 ومعلم بارز» قُرئت «افْتَتَحَ» و«مُعَلِّم»: المصحح نداء
+    ثانٍ يعيد تصحيحات بأرقام الكلمات، والكود لا يقبل تصحيحًا يغيّر حرفًا. (2) ليفنت إرسين غاب عن نافذته 94% ثم 73% بعد إعادة القصّ
+    (أربعة وجوه في شاشة مقسومة): غياب wide_share فأكثر بعد الإعادة ← صورة المقطع كاملة في النافذة."""
+    import shutil
+    import subprocess
+    from types import SimpleNamespace
+    from src import reel_render, tts
+    from src.config import load_config
+    cfg = load_config()
+    dcfg = cfg.path("reel.tts.diacritize")
+    check("0812: المصحح مفعّل بنموذج أقوى من التشكيل",
+          dcfg["review"]["enabled"] is True and "opus" in dcfg["review"]["model"] and "افْتُتِحَ" in dcfg["review"]["system"])
+
+    src_text = "والبرج افتتح عام 2000 ومعلم بارز"
+    first = "وَالبُرْجُ افْتَتَحَ عَامَ 2000 وَمُعَلِّمٌ بَارِزْ"
+    check("0812: الكلمات مرقّمة", tts.numbered_words("أ ب") == "[1] أ [2] ب")
+    out, applied = tts.apply_tashkeel_fixes(first, [
+        {"n": 2, "fixed": "افْتُتِحَ", "why": "مبني للمجهول"},
+        {"n": 5, "fixed": "وَمَعْلَمٌ"},
+        {"n": 6, "fixed": "بارزة"},          # حرف مضاف ← يُرفض
+        {"n": 9, "fixed": "عَامِ"},           # رقم خارج النص ← يُرفض
+        {"n": 3, "fixed": "عام 2000"}])      # كلمتان ← يُرفض
+    check("0812: يُقبل ما حروفه حروف الكلمة وحدها",
+          out == "وَالبُرْجُ افْتُتِحَ عَامَ 2000 وَمَعْلَمٌ بَارِزْ" and [a["n"] for a in applied] == [2, 5], (out, applied))
+
+    class Model:
+        def __init__(self, review):
+            self.calls, self.review = [], review
+            self.messages = self
+
+        def create(self, **kw):
+            self.calls.append(kw)
+            if kw["tools"][0]["name"] == "report_diacritized":
+                block = SimpleNamespace(type="tool_use", name="report_diacritized", input={"text": first})
+            else:
+                block = SimpleNamespace(type="tool_use", name="report_tashkeel_fixes", input={"fixes": self.review})
+            return SimpleNamespace(content=[block], stop_reason="tool_use", usage=SimpleNamespace(input_tokens=1, output_tokens=1))
+    m = Model([{"n": 2, "fixed": "افْتُتِحَ"}, {"n": 5, "fixed": "وَمَعْلَمٌ"}])
+    got, warn = tts.diacritize(src_text, cfg, client=m)
+    check("0812: التشكيل ثم المصحح على النص كله بأرقام كلماته",
+          "افْتُتِحَ" in got and "وَمَعْلَمٌ" in got and warn is None and len(m.calls) == 2
+          and m.calls[1]["model"] == dcfg["review"]["model"] and "[2] افْتَتَحَ" in m.calls[1]["messages"][0]["content"], got)
+    m = Model('[{"n": 2, "fixed": "افْتُتِحَ"}]')   # القائمة نصًا JSON (درس #1741)
+    got, _ = tts.diacritize(src_text, cfg, client=m)
+    check("0812: قائمة التصحيحات نصًا تُحلّ", "افْتُتِحَ" in got, got)
+
+    class Broken(Model):
+        def create(self, **kw):
+            if kw["tools"][0]["name"] != "report_diacritized":
+                raise RuntimeError("عطل")
+            return super().create(**kw)
+    got, warn = tts.diacritize(src_text, cfg, client=Broken([]))
+    check("0812: عطل المصحح ← التشكيل الأول", got.startswith("وَالبُرْجُ افْتَتَحَ") and warn is None, got)
+    off = load_config()
+    off["reel"]["tts"]["diacritize"]["review"]["enabled"] = False
+    m = Model([{"n": 2, "fixed": "افْتُتِحَ"}])
+    tts.diacritize(src_text, off, client=m)
+    check("0812: review.enabled=false ← نداء واحد", len(m.calls) == 1)
+
+    # (2) الملاذ الأخير
+    check("0812: الإعداد يفعّل الصورة الكاملة", float(cfg.path("reel.render.crop.frame_check.wide_share")) == 0.4)
+    check("0812: المرشّحون بعتبتهم", reel_render.wide_candidates({1: 0.73, 2: 0.2, 3: 0.4}, 0.4) == [1, 3]
+          and reel_render.wide_candidates({1: 0.9}, 0) == [])
+    calls = []
+
+    def once(members, clips, out, c, deps, tmp, speakers, notes, *a):
+        redo = clips[1].get("crop_redo")
+        calls.append(redo)
+        lost = {None: 28.2, "face": 21.9, "wide": 25.0}[redo]
+        clips[1]["crop"] = {"source": "speaker_vision" if redo is None else "face", "frame_check": {"lost": [[0.0, lost]]}}
+        Path(out).write_text(str(redo), encoding="utf-8")
+        return 30.0
+    oldo = reel_render._panel_scene_once
+    with tempfile.TemporaryDirectory() as tmp:
+        out = Path(tmp) / "scene_4.mp4"
+        try:
+            reel_render._panel_scene_once = once
+            clips, notes = {1: {"seconds": 30.0}}, []
+            reel_render._panel_scene([(1, {"channel_display": "سي إن إن ترك"})], clips, out, cfg, None, Path(tmp), {}, notes)
+            check("0812: غياب 73% بعد الإعادة ← الصورة كاملة",
+                  calls == [None, "face", "wide"] and out.read_text(encoding="utf-8") == "wide" and "crop_redo" not in clips[1]
+                  and clips[1]["crop"]["wide_after_lost"] == 0.73 and any("🖼️" in n and "سي إن إن ترك" in n for n in notes)
+                  and not (Path(tmp) / "scene_4_wide.mp4").exists(), (calls, notes))
+            calls.clear()
+
+            def once_big(members, clips, out, c, deps, tmp, speakers, notes, *a):
+                redo = clips[1].get("crop_redo")
+                calls.append(redo)
+                clips[1]["crop"] = {"source": "face", "frame_check": {"lost": [[0.0, 20.0 if redo is None else 0.0]]}}
+                Path(out).write_text(str(redo), encoding="utf-8")
+                return 30.0
+            reel_render._panel_scene_once = once_big
+            clips, notes = {1: {"seconds": 30.0}}, []
+            reel_render._panel_scene([(1, {"channel_display": "س"})], clips, out, cfg, None, Path(tmp), {}, notes)
+            check("0812: أكبر وجه (لا بديل) وغاب 67% ← الصورة كاملة مباشرة", calls == [None, "wide"], calls)
+        finally:
+            reel_render._panel_scene_once = oldo
+
+    class Deps:
+        def faces(self, f, samples):
+            return 1280, 720, []
+
+        def frames(self, f, fr):
+            import numpy as np
+            return [np.full((72, 128), 120, dtype=np.uint8) for _ in fr]
+    oldlg = reel_render.lower_graphics
+    reel_render.lower_graphics = lambda *a, **k: {"top": 1.0, "source": "none"}
+    try:
+        clip = {"file": "x", "crop_redo": "wide", "crop": {}}
+        tile_e, frame_e = reel_render._panel_crops(clip, {}, {"channel_display": "س"}, 0, (0, 0, 540, 640), (110, 250, 860, 1000),
+                                                    cfg, Deps(), [])
+    finally:
+        reel_render.lower_graphics = oldlg
+    check("0812: النافذة الكاملة بلا قصّ وتُملأ بالكحلي",
+          frame_e.startswith("crop=1280:720:0:0,") and "force_original_aspect_ratio=decrease" in frame_e and "pad=860:1000" in frame_e
+          and clip["crop"]["frame_crop"] is None and clip["crop"]["wide"]["w"] == 1280 and tile_e.startswith("crop="), (frame_e, clip))
+    if shutil.which("ffmpeg"):
+        with tempfile.TemporaryDirectory() as tmp:
+            o = Path(tmp) / "o.png"
+            r = subprocess.run(["ffmpeg", "-v", "error", "-f", "lavfi", "-i", "testsrc=s=1280x720:d=1", "-vf",
+                                f"{frame_e},scale=860:1000", "-frames:v", "1", str(o)], capture_output=True)
+            check("0812: سلسلة الصورة الكاملة يقبلها ffmpeg", r.returncode == 0 and Image.open(o).size == (860, 1000),
+                  r.stderr[-300:])
 
 
 def test_reel_same_person_model_0412() -> None:

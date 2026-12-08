@@ -2091,6 +2091,19 @@ start/end offsets (`split_windows`، حتى `max_minutes`) وتعليمة `note`
 كانت. `out["split"]` سجل النوافذ، و`qa.videos[i].split` = {windows, blocked}. لا نافذة سليمة ← الخطأ «… حتى بعد تقسيمه». `enabled: false` ← كما كان.
 الاختبار داخل `tests/test_youtube.py:test_gemini_safety_2121` (2121e). **لم يُجرَّب على Gemini حقيقي:** لا نعرف أي جزء من الحلقة يُحجب.
 
+## مصحح التشكيل، والصورة كاملة لمتكلم لا يجده القصّ (ريل برج الفيصلية، 8/12) — `tts.review_tashkeel`، `reel_render._wide_pass`
+
+المسودة `drafts/2026-12-08/6c8749f1fa47.json`. الاختبار `tests/test_youtube.py:test_reel_wide_tashkeel_0812`. `render_version` بلا تغيير.
+- **المصحح:** «والبرج افتتح عام 2000 ومعلم بارز» قُرئت «افْتَتَحَ» و«مُعَلِّمٌ»: نداء التشكيل (Sonnet) يشكّل المشهد دفعة واحدة، والحارس
+  الحرفي لا يرى خطأ القراءة لأن الحروف لم تتغير. بعد التشكيل المقبول (و`fix_tashkeel`) نداء ثانٍ `reel.tts.diacritize.review` (Opus، أداة
+  `report_tashkeel_fixes`) على النص المشكول بكلماته مرقّمة (`numbered_words`) يعيد الكلمات الخاطئة وحدها (المبني للمجهول، الكلمة ذات القراءتين،
+  الإعراب الواضح)، و`apply_tashkeel_fixes` (خالصة) لا تقبل تصحيحًا رقمه خارج النص أو حروفه غير حروف الكلمة. العطل أو الرد المقطوع ← التشكيل
+  الأول. وبرومبت التشكيل نفسه صار يذكر الحالتين. `tests.helpers.load_config` يطفئ المصحح.
+- **الصورة كاملة:** ليفنت إرسين (سي إن إن ترك، شاشة مقسومة بأربعة وجوه) غاب عن نافذته 94% ثم 73% بعد إعادة القصّ. بعد `_panel_scene` (ومعها
+  المقاطع التي لا بديل لها في `redo_choice`) مقطع بقي غيابه ≥ `crop.frame_check.wide_share` (0.4) ← `_wide_pass` يعيد اللوحة بـ`crop_redo: wide`:
+  `_panel_crops` تضع الصورة كلها في النافذة (`force_original_aspect_ratio=decrease` + `pad` بالكحلي، `frame_crop: None` و`wide`)، ويُعتمد بلا مقارنة
+  غياب (الوجوه صغيرة فيعدّها الفحص غائبة)، وسطر `comment_face_wide`. 0 ← كما كان.
+
 ## Retired paths
 
 - **«مقال» (`src/article.py`, label `مقال`, `.github/workflows/article.yml`) and «طلب» (`src/request.py`, label `طلب`

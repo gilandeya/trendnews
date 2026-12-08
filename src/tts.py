@@ -286,11 +286,93 @@ def diacritize_full(text: str, cfg, client=None) -> tuple[str, str | None, list]
         for _ in range(2):
             out, nouns = _diacritize_once(text, dcfg, client, reason)
             if strip_tashkeel(out) == want:
-                return fix_tashkeel(text, out, dcfg), None, nouns
+                fixed = fix_tashkeel(text, out, dcfg)
+                return review_tashkeel(fixed, dcfg, client), None, nouns
             reason = "الناتج بعد حذف الحركات لا يطابق الأصل حرفيًا (حرف مغيَّر أو كلمة مضافة/محذوفة)"
     except Exception as exc:  # noqa: BLE001 -- عطل التشكيل لا يوقف القياس
         log.warning("تشكيل: %s", str(exc)[:200])
     return text, DIACRITIZE_WARNING, []
+
+
+# ─────────── المصحح: مراجعة ثانية لقراءة كل كلمة بمعناها (ريل برج الفيصلية، 8/12) ───────────
+#
+# الحادثة: «والبرج افتتح عام 2000 ومعلم بارز» قُرئت «افْتَتَحَ» (المبني للمعلوم، والبرج لا يفتتح شيئًا) و«مُعَلِّمٌ» (المدرّس) بدل
+# «افْتُتِحَ» و«مَعْلَمٌ». نداء التشكيل يشكّل النص كله دفعة واحدة ويخطئ في الكلمة التي لها رسمان بمعنيين؛ الحارس الحرفي لا يرى ذلك
+# لأن الحروف لم تتغير. المصحح نداء ثانٍ بنموذج أقوى يقرأ النص المشكول ويسأل لكل كلمة سؤالًا واحدًا: هل هذه القراءة هي المعنى في
+# هذا الموضع؟ يعيد التصحيحات وحدها بأرقام الكلمات، والكود لا يقبل تصحيحًا يغيّر حرفًا من الكلمة (الحروف نفسها بحركات أخرى).
+REVIEW_TOOL = {
+    "name": "report_tashkeel_fixes",
+    "description": "الكلمات التي شُكّلت بقراءة لا يحتملها معنى الجملة، وتشكيلها الصحيح",
+    "input_schema": {"type": "object", "properties": {
+        "fixes": {"type": "array", "items": {"type": "object", "properties": {
+            "n": {"type": "integer"}, "word": {"type": "string"}, "fixed": {"type": "string"}, "why": {"type": "string"}},
+            "required": ["n", "fixed"]}}},
+        "required": ["fixes"]},
+}
+
+
+def numbered_words(text: str) -> str:
+    """(دالة خالصة) الكلمات مرقّمة «[n] كلمة» بترتيبها في النص المفصول بالمسافات؛ أساس ما يعيده المصحح."""
+    return " ".join(f"[{k}] {w}" for k, w in enumerate((text or "").split(" "), 1))
+
+
+def apply_tashkeel_fixes(text: str, fixes, dcfg: dict | None = None) -> tuple[str, list]:
+    """(دالة خالصة) يطبّق تصحيحات المصحح على النص المشكول: التصحيح يُقبل إن كان رقمه في النص وحروفه بلا حركات هي حروف الكلمة
+    نفسها (لا حرف مغيَّر ولا مضاف، فالمعروض والمنطوق كلمة واحدة)؛ غير ذلك يُترك. يعيد (النص، [ما طُبّق {n، من، إلى، why}])."""
+    words = (text or "").split(" ")
+    applied = []
+    for f in fixes or []:
+        if not isinstance(f, dict):
+            continue
+        try:
+            n = int(f.get("n"))
+        except (TypeError, ValueError):
+            continue
+        new = str(f.get("fixed") or "").strip()
+        if not (1 <= n <= len(words)) or not new or " " in new:
+            continue
+        old = words[n - 1]
+        if strip_tashkeel(new) != strip_tashkeel(old) or new == old:
+            continue
+        words[n - 1] = new
+        applied.append({"n": n, "from": old, "to": new, "why": str(f.get("why") or "")[:120]})
+    return " ".join(words), applied
+
+
+# آخر ما صحّحه المصحح في هذه العملية (للتعليق والاختبار)؛ حالة عامة لأن diacritize_full تعيد شكلًا ثابتًا لكل مستدعيها
+REVIEW_LOG: list = []
+
+
+def review_tashkeel(text: str, dcfg: dict, client) -> str:
+    """المصحح (review): نداء ثانٍ على النص المشكول. معطّل أو بلا نص أو عطل أو رد مقطوع ← النص كما هو. لا يرفع أبدًا."""
+    rcfg = dcfg.get("review") or {}
+    if not rcfg.get("enabled") or not text or client is None:
+        return text
+    try:
+        from .writer import record_usage
+        model = rcfg.get("model", "claude-opus-5-5")
+        resp = client.messages.create(
+            model=model, max_tokens=int(rcfg.get("max_tokens", 3000)), system=rcfg.get("system", ""),
+            tools=[REVIEW_TOOL], tool_choice={"type": "tool", "name": REVIEW_TOOL["name"]},
+            messages=[{"role": "user", "content": numbered_words(text)}])
+        record_usage(resp, model)
+        if getattr(resp, "stop_reason", "") == "max_tokens":
+            log.warning("المصحح: رد مقطوع فالتشكيل كما هو")
+            return text
+        data = next((b.input for b in resp.content if getattr(b, "type", "") == "tool_use"
+                     and getattr(b, "name", REVIEW_TOOL["name"]) == REVIEW_TOOL["name"]), None) or {}
+        fixes = data.get("fixes")
+        if isinstance(fixes, str):
+            from .llm import tool_json
+            fixes = tool_json(fixes, list) or []
+        out, applied = apply_tashkeel_fixes(text, fixes, dcfg)
+        for a in applied:
+            log.info("المصحح: %s ← %s (%s)", a["from"], a["to"], a["why"])
+        REVIEW_LOG.extend(applied)
+        return out
+    except Exception as exc:  # noqa: BLE001 -- المصحح تحسين: العطل ← التشكيل الأول
+        log.warning("المصحح: %s", str(exc)[:200])
+        return text
 
 
 _TANWEEN = "ًٌٍ"
