@@ -6312,6 +6312,11 @@ def redo_choice(source: str | None) -> str | None:
     return None
 
 
+def _progress_kw(progress: tuple | None) -> dict:
+    """يُمرَّر مؤشر الأسئلة إلى اللوحة فقط حين يوجد، فتبقى بدائل _panel_scene_once المحقونة القديمة (بلا المعامل) تعمل."""
+    return {"progress": progress} if progress else {}
+
+
 def _panel_scene(members: list[tuple[int, dict]], clips: dict, out: Path, cfg, deps: Deps, tmp: Path, speakers: dict, notes: list,
                  nar_bg: Path | None = None, nar_plan: dict | None = None, bg_start: float = 0.0,
                  progress: tuple | None = None) -> float:
@@ -6322,7 +6327,7 @@ def _panel_scene(members: list[tuple[int, dict]], clips: dict, out: Path, cfg, d
     fc = cfg.path("reel.render.crop.frame_check") or {}
     first_notes: list = []
     total = _panel_scene_once(members, clips, out, cfg, deps, tmp, speakers, first_notes, nar_bg, nar_plan, bg_start,
-                              progress=progress)
+                              **_progress_kw(progress))
     share = float(fc.get("redo_share", 0) or 0)
     redo = {}
     if share > 0:
@@ -6337,7 +6342,7 @@ def _panel_scene(members: list[tuple[int, dict]], clips: dict, out: Path, cfg, d
     if not redo:
         notes.extend(first_notes)
         return _wide_pass(members, clips, out, cfg, deps, tmp, speakers, notes, nar_bg, nar_plan, bg_start, total, all_lost({}),
-                          progress=progress)
+                          **_progress_kw(progress))
     before = {i: (clips[i].get("crop"), lost_share(clips[i].get("crop"), float(clips[i]["seconds"]))) for i in redo}
     alt = out.with_name(out.stem + "_redo" + out.suffix)
     second_notes: list = []
@@ -6345,7 +6350,7 @@ def _panel_scene(members: list[tuple[int, dict]], clips: dict, out: Path, cfg, d
         for i, how in redo.items():
             clips[i]["crop_redo"] = how
         total2 = _panel_scene_once(members, clips, alt, cfg, deps, tmp, speakers, second_notes, nar_bg, nar_plan, bg_start,
-                                   progress=progress)
+                                   **_progress_kw(progress))
     except Exception as exc:  # noqa: BLE001 -- الإعادة تحسين: العطل ← التركيب الأول كما هو
         log.warning("تعذّرت إعادة قصّ نافذة غاب عنها الوجه: %s", str(exc)[:120])
         for i in redo:
@@ -6366,7 +6371,7 @@ def _panel_scene(members: list[tuple[int, dict]], clips: dict, out: Path, cfg, d
             if isinstance(clips[i].get("crop"), dict):
                 clips[i]["crop"]["redo"] = {"how": redo[i], "lost_before": round(before[i][1], 2), "lost_after": round(after[i], 2)}
         return _wide_pass(members, clips, out, cfg, deps, tmp, speakers, notes, nar_bg, nar_plan, bg_start, total2,
-                          all_lost({i: after[i] for i in redo}), progress=progress)
+                          all_lost({i: after[i] for i in redo}), **_progress_kw(progress))
     for i in redo:
         clips[i]["crop"] = before[i][0]
     try:
@@ -6378,7 +6383,7 @@ def _panel_scene(members: list[tuple[int, dict]], clips: dict, out: Path, cfg, d
         notes.append(t["comment_face_redo_failed"].format(channel=dict(members)[i].get("channel_display", ""),
                                                           before=round(before[i][1] * 100)))
     return _wide_pass(members, clips, out, cfg, deps, tmp, speakers, notes, nar_bg, nar_plan, bg_start, total,
-                      all_lost({i: before[i][1] for i in redo}), progress=progress)
+                      all_lost({i: before[i][1] for i in redo}), **_progress_kw(progress))
 
 
 def wide_candidates(lost: dict, share: float) -> list:
@@ -6403,7 +6408,7 @@ def _wide_pass(members, clips, out, cfg, deps, tmp, speakers, notes, nar_bg, nar
         for i in wide:
             clips[i]["crop_redo"] = "wide"
         total3 = _panel_scene_once(members, clips, alt, cfg, deps, tmp, speakers, trash, nar_bg, nar_plan, bg_start,
-                                   progress=progress)
+                                   **_progress_kw(progress))
     except Exception as exc:  # noqa: BLE001 -- الملاذ تحسين: العطل ← اللوحة كما هي
         log.warning("تعذّر عرض الصورة كاملة لمقطع غاب وجهه: %s", str(exc)[:120])
         for i in wide:
@@ -9058,7 +9063,7 @@ def _assemble(script: dict, clips: dict, cfg, deps: Deps, tmp: Path, voice: str,
                 on_bg = (len(members) == 1 or not panel_tiles(cfg)) and bg is not None and nar_plan is not None
                 dur = _panel_scene(members, clips, out, cfg, deps, tmp, speakers if speakers is not None else {},
                                    notes if notes is not None else [], nar_bg if on_bg else None, nar_plan if on_bg else None, nar_t,
-                                   progress=question_progress(script, groups, members[0][1].get("q")))
+                                   **_progress_kw(question_progress(script, groups, members[0][1].get("q"))))
                 if on_bg:
                     nar_t += dur - lead
         elif kind in reel_script.CLIP_KINDS:
