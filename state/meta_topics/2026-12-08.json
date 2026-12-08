@@ -2154,18 +2154,9 @@
    "selected_from": 2113,
    "topic_issue": 2121,
    "qa": {
-    "attempts": 0,
-    "at": "2026-12-08T16:26:32.124431+00:00",
+    "attempts": 1,
+    "at": "2026-12-08T17:50:08.397609+00:00",
     "videos": [
-     {
-      "video_id": "59EeRT1XPLE",
-      "channel": "CNN Türk",
-      "bloc": "turkish",
-      "minutes": 27.6,
-      "bites": 0,
-      "rejected": 0,
-      "error": "Gemini: لا ناتج مقبول (SAFETY:invalid_json)"
-     },
      {
       "video_id": "n1qQgm1iFbc",
       "channel": "CNN",
@@ -2181,6 +2172,18 @@
       "minutes": 20.3,
       "bites": 1,
       "rejected": 0
+     },
+     {
+      "video_id": "59EeRT1XPLE",
+      "channel": "CNN Türk",
+      "bloc": "turkish",
+      "minutes": 27.6,
+      "bites": 7,
+      "rejected": 0,
+      "split": {
+       "windows": 21,
+       "blocked": 1
+      }
      }
     ],
     "video_scores": {
@@ -2188,10 +2191,10 @@
      "59EeRT1XPLE": 2,
      "1dBPaSEW-Bc": 0
     },
-    "gemini_cost": 0.4112,
+    "gemini_cost": 1.5606,
     "gemini_rejected": 0,
     "channels": 2,
-    "answer_channels": 1,
+    "answer_channels": 2,
     "originals": [
      {
       "bite_id": "n1qQgm1iFbc:g494",
@@ -2235,16 +2238,10 @@
      "يحيى سريع"
     ],
     "source": "gemini",
-    "failures": [
-     {
-      "video_id": "59EeRT1XPLE",
-      "channel": "CNN Türk",
-      "reason": "Gemini: لا ناتج مقبول (SAFETY:invalid_json)"
-     }
-    ],
+    "failures": [],
     "unproven": 0,
     "audit": {
-     "checked": 4,
+     "checked": 8,
      "errors": 0,
      "dropped": []
     },
@@ -2253,10 +2250,10 @@
       {
        "model": "claude-sonnet-5",
        "stop_reason": "tool_use",
-       "bites": 4,
+       "bites": 8,
        "rows": 5,
        "raw_type": "list",
-       "answers": 7,
+       "answers": 11,
        "bad_n": 0,
        "error": ""
       }
@@ -2268,52 +2265,76 @@
      "no_match": 0,
      "failed": 0,
      "no_text": 0,
-     "left": 0,
-     "audio_seconds": 196,
+     "left": 4,
+     "audio_seconds": 194,
      "skipped": "",
      "unit_log": [
       {
-       "unit": "n1qQgm1iFbc@444",
-       "seconds": 53,
+       "unit": "59EeRT1XPLE@1960",
+       "seconds": 166,
        "cut": false,
-       "kb": 4739,
+       "kb": 1024,
+       "sections": 1
+      },
+      {
+       "unit": "59EeRT1XPLE@1674",
+       "seconds": 201,
+       "cut": false,
+       "kb": 9216,
        "sections": 1
       }
      ],
      "cut_off": 0,
-     "units": 1,
-     "seconds": 76
+     "units": 2,
+     "seconds": 227
     },
-    "capped": 2,
-    "selected_seconds": 0.0,
-    "status": "retry_failed",
+    "capped": 3,
+    "selected_seconds": 63.1,
+    "status": "ready",
     "titles": [
-     "ما دلالة استهداف الحوثيين برج الفيصلية في الرياض؟",
-     "لماذا كثّف الحوثيون هجماتهم على السعودية مؤخرًا؟",
-     "ما الخطر الذي يهدد المدنيين في السعودية بعد الهجوم؟"
+     "لماذا اختار الحوثيون استهداف برج الفيصلية بالرياض؟",
+     "كيف تصدت الدفاعات الجوية السعودية لهجوم برج الفيصلية؟",
+     "هل تنجح السعودية في وقف تصعيد الحوثيين رغم اعتراض الهجمات؟"
     ],
     "questions": [
      {
-      "text": "ما دلالة استهداف برج الفيصلية في الرياض من قِبل الحوثيين؟",
+      "text": "ما دلالة استهداف برج الفيصلية بالرياض؟",
       "answers": [
        {
         "n": 1,
         "fit": "direct",
-        "view": "البرج رمز اقتصادي ومدني بارز",
-        "side": "الحوثيون",
+        "view": "يحمل رمزية كبيرة ومعلم بارز",
         "view_count": 1,
-        "selected": false,
+        "selected": true,
         "bite_id": "n1qQgm1iFbc:g464"
+       },
+       {
+        "n": 6,
+        "fit": "direct",
+        "view": "ضرب لرمز التحول الاقتصادي السعودي",
+        "side": "السعودية",
+        "view_count": 1,
+        "selected": true,
+        "bite_id": "59EeRT1XPLE:g1746"
        }
       ]
      },
      {
-      "text": "ما الهجمات الأخرى التي ترافقت مع استهداف البرج؟",
+      "text": "كيف جرى اعتراض الهجوم على برج الفيصلية وما حجم الأضرار؟",
       "answers": [
+       {
+        "n": 5,
+        "fit": "direct",
+        "view": "اعتراض ناجح دون أضرار تذكر",
+        "side": "السعودية",
+        "view_count": 1,
+        "selected": false,
+        "bite_id": "59EeRT1XPLE:g1694"
+       },
        {
         "n": 2,
         "fit": "direct",
-        "view": "اعتراض عدة مسيّرات استهدفت الرياض والجنوب",
+        "view": "اعتراض ست محاولات هجوم أخرى",
         "side": "السعودية",
         "view_count": 1,
         "selected": false,
@@ -2322,7 +2343,7 @@
       ]
      },
      {
-      "text": "ما أسباب تصعيد الحوثيين ضرباتهم على السعودية؟",
+      "text": "لماذا يصعّد الحوثيون هجماتهم على السعودية الآن؟",
       "answers": [
        {
         "n": 3,
@@ -2336,27 +2357,35 @@
       ]
      },
      {
-      "text": "ما أبرز المخاوف من استمرار الهجمات الحوثية على السعودية؟",
+      "text": "كيف ينفذ الحوثيون ضربات دقيقة رغم الدفاعات الجوية السعودية؟",
       "answers": [
        {
-        "n": 3,
+        "n": 7,
         "fit": "direct",
-        "view": "استهداف مواقع وبنى تحتية مدنية إضافية",
+        "view": "معلومات استخباراتية دقيقة تدعمهم",
+        "side": "الحوثيون",
+        "view_count": 1,
+        "selected": false,
+        "bite_id": "59EeRT1XPLE:g1779"
+       },
+       {
+        "n": 5,
+        "fit": "weak",
+        "view": "الدفاع الجوي يعترض الأهداف بفاعلية",
         "side": "السعودية",
         "view_count": 1,
         "selected": false,
-        "bite_id": "n1qQgm1iFbc:g569"
+        "bite_id": "59EeRT1XPLE:g1694"
        }
       ]
      },
      {
-      "text": "هل أدى الهجوم على برج الفيصلية إلى خسائر بشرية؟",
+      "text": "ما الخطر المستقبلي لاستمرار الهجمات الحوثية على السعودية؟",
       "answers": [
        {
         "n": 4,
         "fit": "direct",
-        "view": "لا خسائر بشرية حتى الآن",
-        "side": "السعودية",
+        "view": "تهديد جسيم يطال سلامة المدنيين",
         "view_count": 1,
         "selected": false,
         "bite_id": "n1qQgm1iFbc:g605"
@@ -2453,23 +2482,88 @@
       "heard": true,
       "speaker_proof": "chyron",
       "audited": true
+     },
+     {
+      "bite_id": "59EeRT1XPLE:g1694",
+      "video_id": "59EeRT1XPLE",
+      "channel": "CNN Türk",
+      "bloc": "turkish",
+      "orientation": "قريب من الحكومة",
+      "speaker": "إرهان يلدريم",
+      "speaker_original": "Erhan Yıldırım",
+      "speaker_role": "محلل السياسة الخارجية التركي",
+      "is_host": false,
+      "type": "fact",
+      "start": 1694.2,
+      "end": 1709.36,
+      "summary_ar": "نقل يلدريم عن صديق له في الرياض أن الدفاعات الجوية تصدت للهجوم وسقطت قذيفة دون وقوع أضرار قرب برج الفيصلية.",
+      "setting": "studio",
+      "source_channel": "",
+      "voice": "analyst",
+      "original_of": null,
+      "heard": true,
+      "speaker_proof": "chyron",
+      "audited": true
+     },
+     {
+      "bite_id": "59EeRT1XPLE:g1746",
+      "video_id": "59EeRT1XPLE",
+      "channel": "CNN Türk",
+      "bloc": "turkish",
+      "orientation": "قريب من الحكومة",
+      "speaker": "ليفنت إرسين أورالي",
+      "speaker_original": "Levent Ersin Orallı",
+      "speaker_role": "أكاديمي وباحث سياسي",
+      "is_host": false,
+      "type": "opinion",
+      "start": 1745.82,
+      "end": 1778.9,
+      "summary_ar": "يعد استهداف برج الفيصلية ضربًا لرمزية تحول الرياض نحو تنويع اقتصادها لتصبح مركزًا ماليًا وسياحيًا عالميًا.",
+      "setting": "studio",
+      "source_channel": "",
+      "voice": "analyst",
+      "original_of": null,
+      "heard": true,
+      "speaker_proof": "chyron",
+      "audited": true
+     },
+     {
+      "bite_id": "59EeRT1XPLE:g1779",
+      "video_id": "59EeRT1XPLE",
+      "channel": "CNN Türk",
+      "bloc": "turkish",
+      "orientation": "قريب من الحكومة",
+      "speaker": "ليفنت إرسين أورالي",
+      "speaker_original": "Levent Ersin Orallı",
+      "speaker_role": "أكاديمي وباحث سياسي",
+      "is_host": false,
+      "type": "opinion",
+      "start": 1779.46,
+      "end": 1798.92,
+      "summary_ar": "يواصل الحوثيون الحصول على معلومات استخباراتية دقيقة لتنفيذ هجماتهم الصاروخية رغم فاعلية الدفاعات الجوية.",
+      "setting": "studio",
+      "source_channel": "",
+      "voice": "analyst",
+      "original_of": null,
+      "heard": true,
+      "speaker_proof": "chyron",
+      "audited": true
      }
     ],
     "error": "",
-    "extracted": 4,
+    "extracted": 8,
     "cost": {
      "claude": {
-      "claude-haiku-5-5": 0.00117,
-      "claude-sonnet-5": 0.01662
+      "claude-haiku-5-5": 0.00244,
+      "claude-sonnet-5": 0.03666
      },
-     "gemini": 0.8058000000000001,
-     "proxy_bytes": 4853228
+     "gemini": 1.9552,
+     "proxy_bytes": 15964419
     },
-    "retry_error": "RuntimeError: CNN Türk: Gemini: حجبه مرشّح الأمان (SAFETY:?)",
-    "retry_videos": [
+    "requeued_at": "2026-12-08T17:48:43.087906+00:00",
+    "retried_videos": [
      "59EeRT1XPLE"
-    ],
-    "requeued_at": "2026-12-08T17:48:43.087906+00:00"
+    ]
    }
   },
   {
