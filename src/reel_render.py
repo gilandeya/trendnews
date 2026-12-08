@@ -1852,14 +1852,32 @@ def _fits(draw, text: str, font, max_w: int, max_lines: int, marks: str = "") ->
     return len(imaging.wrap(draw, text, font, max_w)) <= max_lines
 
 
-def _split_mid(draw, text: str, font, max_w: int, max_lines: int) -> list[str]:
-    """مقطع بلا فاصلة لا يسع: يُقسم عند أقرب مسافة لمنتصفه، ويتكرر على كل نصف حتى يسع. كلمة واحدة لا تُقسم أبدًا."""
+def _phrase_start(word: str, cfg) -> bool:
+    """هل تبدأ الكلمة عبارة (القضية 2116)؟ حرف من split_before، أو كلمة بواو/فاء عطف ملتصقة بعدها ثلاثة أحرف فأكثر."""
+    cl = (cfg.path("reel.render.clause_lines") or {}) if cfg is not None else {}
+    w = word.strip("«»\"'()")
+    if w in (cl.get("split_before") or []):
+        return True
+    return any(w.startswith(c) and len(w) - len(c) >= 3 for c in cl.get("split_conjunctions") or [])
+
+
+def _split_mid(draw, text: str, font, max_w: int, max_lines: int, cfg=None) -> list[str]:
+    """مقطع بلا فاصلة لا يسع: يُقسم عند مسافة قريبة من منتصفه، ويتكرر على كل نصف حتى يسع. كلمة واحدة لا تُقسم أبدًا. مع cfg
+    (القضية 2116: «ورئيس حزب | يشار») تُفضَّل المسافة التي تليها بداية عبارة: الكلفة بُعدها عن المنتصف نسبةً إلى الطول، وغيرها
+    يزيد phrase_penalty."""
     if _fits(draw, text, font, max_w, max_lines) or " " not in text:
         return [text]
     mid = len(text) / 2
-    cut = min((i for i, c in enumerate(text) if c == " "), key=lambda i: abs(i - mid))
-    return (_split_mid(draw, text[:cut], font, max_w, max_lines)
-            + _split_mid(draw, text[cut + 1:], font, max_w, max_lines))
+    spaces = [i for i, c in enumerate(text) if c == " "]
+    cl = (cfg.path("reel.render.clause_lines") or {}) if cfg is not None else {}
+    pen = float(cl.get("phrase_penalty", 0) or 0) if cl.get("enabled") else 0.0
+
+    def cost(i: int) -> float:
+        nxt = text[i + 1:].split(" ", 1)[0]
+        return abs(i - mid) / max(len(text), 1) + (0.0 if not pen or _phrase_start(nxt, cfg) else pen)
+    cut = min(spaces, key=cost)
+    return (_split_mid(draw, text[:cut], font, max_w, max_lines, cfg)
+            + _split_mid(draw, text[cut + 1:], font, max_w, max_lines, cfg))
 
 
 def narration_segments(cfg, sentence: str, bg: dict | None = None) -> list[str]:
@@ -1887,7 +1905,7 @@ def narration_segments(cfg, sentence: str, bg: dict | None = None) -> list[str]:
         if _fits(p.d, clause, font, p.max_w, kw["max_lines"]):
             cur = clause
         else:
-            out.extend(_split_mid(p.d, clause, font, p.max_w, kw["max_lines"]))
+            out.extend(_split_mid(p.d, clause, font, p.max_w, kw["max_lines"], cfg))
     if cur:
         out.append(cur)
     return out
@@ -3624,6 +3642,8 @@ def _speech(text: str, voice: str, cfg, deps: Deps, tmp: Path, tag: str) -> tupl
         log.warning("تشكيل %s: %s", tag, warn)
     forms = getattr(deps, "word_forms", None)
     shown = tts.consistent_forms(shown, nouns, forms if forms is not None else {}, cfg)
+    # القضية 2116: «في إسرائيلِ» — الممنوع من الصرف يُجرّ بالفتحة
+    shown = tts.diptote_case(shown, tts.diptote_names(cfg))
     # مزيَّفات قديمة بلا voice_session (ولا spoken_names) ← الأسماء بالعربية كما كانت
     session = getattr(deps, "voice_session", None)
     if session is not None and hasattr(session, "use_scene"):
@@ -5031,6 +5051,11 @@ def _pan_x_expr(x0: float, speed: float, t0: float = 0.0, room: float | None = N
     return f"max({_fmt(x0)}-{_fmt(speed)}*{at},0)"
 
 
+def panel_tiles(cfg) -> bool:
+    """بلاطات فيديوهات التحليل في لوحة الإجابات المتعددة: false مع الخلفية المتصلة ← الإجابات فوق فيديو الحدث (القضية 2116)."""
+    return not (continuous_bg(cfg) and not cfg.path("reel.render.continuous_bg.panel_tiles", True))
+
+
 def continuous_bg(cfg) -> bool:
     """خلفية واحدة متصلة على الريل كله (طلب صاحب المشروع 20/11): الهوك والسياق والتحليل والختام يأخذون الخلفية نفسها عند زمن
     الريل نفسه، والانتقال بين المشاهد تلاشٍ فلا يرى المشاهد تبدّلًا في الخلفية."""
@@ -6197,7 +6222,10 @@ def _panel_scene_once(members: list[tuple[int, dict]], clips: dict, out: Path, c
         inputs.extend(args)
         count += 1
         return count - 1
-    pop = n >= 2
+    # القضية 2116 (طلب صاحب المشروع): مع الخلفية المتصلة لا بلاطات لفيديوهات التحليل؛ الإجابات تتتابع في الإطار البارز فوق فيديو
+    # الحدث نفسه كإجابة واحدة، فتبقى الخلفية منسجمة من أول الريل إلى آخره
+    on_track = n >= 2 and nar_bg is not None and nar_plan is not None and not panel_tiles(cfg)
+    pop = n >= 2 and not on_track
     # لوحة n ≥ 2 تبدأ بـintro صامتة تُعرَّف فيها القنوات على البلاطات قبل أي كلام؛ n = 1 بلا مقدمة فتبقى حرفًا كما كانت
     intro = float(cfg.path("reel.render.panel.intro")) if pop else 0.0
     grow = float(cfg.path("reel.render.panel.pop.grow")) if pop else 0.0
@@ -6213,7 +6241,7 @@ def _panel_scene_once(members: list[tuple[int, dict]], clips: dict, out: Path, c
     for k, (i, scene) in enumerate(members):
         clip = clips[i]
         crop = _prepare_crop(clip, cfg, deps, scene, notes)
-        tile_expr, frame_expr = _panel_crops(clip, crop, scene, scene.get("q"), lay["tiles"][k] if n >= 2 else None, lay["frame"],
+        tile_expr, frame_expr = _panel_crops(clip, crop, scene, scene.get("q"), lay["tiles"][k] if pop else None, lay["frame"],
                                              cfg, deps, notes)
         overlays, qframes = _clip_layers(i, scene, clip, cfg, deps, tmp, speakers, notes, cover=False,
                                          visible_end=float(clip["seconds"]) - shrink if pop else None)
@@ -6223,7 +6251,7 @@ def _panel_scene_once(members: list[tuple[int, dict]], clips: dict, out: Path, c
                 clip["crop"][key] = clip[key]
         prepared.append((tile_expr, frame_expr, overlays, qframes))
     vg: list[str] = []
-    if n >= 2:
+    if pop:
         add("-f", "lavfi", "-i", f"color=c={navy}:s={W}x{H}:r={fps}")
         vg.append(f"[0:v]fps={fps}[b0]")
         for k, (i, _) in enumerate(members):
@@ -7743,6 +7771,10 @@ def _prepare_maps(script: dict, nar_idx: list[int], speech_cache: dict, plan: li
         except (TypeError, ValueError, KeyError):
             continue
     out: dict[int, list[dict]] = {}
+    # القضية 2116: جملتا السياق الأوليان رسمتا خريطة إسرائيل نفسها فلا يتغير شيء على الشاشة؛ خريطة مطابقة للخريطة التي قبلها
+    # مباشرة (الجملة السابقة في المشهد نفسه أو آخر جملة في مشهد الراوي الملاصق) لا تُرسم، فتأخذ الجملة خلفيتها (maps.skip_repeat)
+    skip_repeat = bool(cfg.path("reel.maps.skip_repeat", False))
+    prev_map, prev_scene = "", None   # ملخص خريطة الجملة السابقة مباشرة إن رُسمت ("" إن لم تُرسم)، ومشهدها
     for i in nar_idx:
         scene = script["scenes"][i]
         # جملة بلا خريطة في الخطة تُفحص أماكنها في الكود (reel_map.spec_for) في أدوار auto_detect.roles
@@ -7750,13 +7782,19 @@ def _prepare_maps(script: dict, nar_idx: list[int], speech_cache: dict, plan: li
         if scene.get("role") == "question" or not any(reel_map.spec_for(e, e.get("text", ""), scene.get("role"), cfg)
                                                      or reel_map.not_places(e, e.get("text", ""), scene.get("role"), cfg)
                                                      for e in by_scene.get(i, {}).values()):
+            prev_map = ""
             continue
         parts = speech_cache[i][1]
         texts = tts.split_sentences(scene.get("text", ""))
         if len(parts) != len(texts):
+            prev_map = ""
             continue
         cursor = 0.0
+        if prev_scene is not None and prev_scene != i - 1:
+            prev_map = ""   # مشهد آخر (مقطع) بينهما: الخريطة نفسها بعده ليست تكرارًا متصلًا
+        prev_scene = i
         for k, (_, dur) in enumerate(parts):
+            before, prev_map = prev_map, ""
             a = 0.0 if k == 0 else lead + cursor
             cursor += dur
             b = lead + cursor
@@ -7781,6 +7819,12 @@ def _prepare_maps(script: dict, nar_idx: list[int], speech_cache: dict, plan: li
                 rec["rejected"] = why
                 results.append(rec)
                 continue
+            key = reel_map.summary(resolved, cfg)
+            if skip_repeat and before and before == key:
+                rec["repeat"] = key
+                results.append(rec)
+                prev_map = key   # ثلاث جمل بالخريطة نفسها: الأولى وحدها
+                continue
             try:
                 frames = reel_map.render(resolved, b - a, cfg, tmp, f"{i}_{k}", sentence=texts[k])
                 lst = tmp / f"map_{i}_{k}_frames.txt"
@@ -7795,7 +7839,8 @@ def _prepare_maps(script: dict, nar_idx: list[int], speech_cache: dict, plan: li
                 rec["error"] = str(exc)[:150]
                 results.append(rec)
                 continue
-            rec["map"] = reel_map.summary(resolved, cfg)
+            rec["map"] = key
+            prev_map = key
             if resolved.get("skipped"):
                 rec["skipped"] = resolved["skipped"]
             results.append(rec)
@@ -8712,7 +8757,7 @@ def _assemble(script: dict, clips: dict, cfg, deps: Deps, tmp: Path, voice: str,
                                   notes if notes is not None else [], nar_bg if on_bg else None,
                                   nar_plan if on_bg else None, nar_t)
             else:
-                on_bg = len(members) == 1 and bg is not None and nar_plan is not None
+                on_bg = (len(members) == 1 or not panel_tiles(cfg)) and bg is not None and nar_plan is not None
                 dur = _panel_scene(members, clips, out, cfg, deps, tmp, speakers if speakers is not None else {},
                                    notes if notes is not None else [], nar_bg if on_bg else None, nar_plan if on_bg else None, nar_t)
                 if on_bg:

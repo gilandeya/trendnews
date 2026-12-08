@@ -69,15 +69,21 @@ def _el_post(url: str, headers: dict, body: dict, timeout: int) -> bytes:
     return resp.content
 
 
+EL_BALANCE_ERROR: dict = {}   # سبب تعذّر قراءة الرصيد في هذه العملية (القضية 2116: سطر التركيب قال «نحو ? حرف» بلا سبب)
+
+
 def el_remaining(cfg, key: str, get=None) -> int | None:
     """الحروف الباقية في الاشتراك (character_limit − character_count)؛ None إن تعذّر السؤال (مفتاح بلا صلاحية قراءة المستخدم
-    مثلًا)، فيُجرَّب الصوت ويُرجَع إلى Google عند رفضه."""
+    مثلًا)، فيُجرَّب الصوت ويُرجَع إلى Google عند رفضه. السبب يُحفظ في EL_BALANCE_ERROR["why"] (401/403 ← no_permission)."""
     get = get or _el_get
+    EL_BALANCE_ERROR.clear()
     try:
         data = get(f"{EL_API}/user/subscription", {"xi-api-key": key}, TIMEOUT)
         return int(data.get("character_limit") or 0) - int(data.get("character_count") or 0)
     except Exception as exc:  # noqa: BLE001
-        log.info("رصيد ElevenLabs غير معروف: %s", str(exc).replace(key, "***")[:120])
+        msg = str(exc).replace(key, "***")
+        EL_BALANCE_ERROR["why"] = "no_permission" if re.search(r"\b(401|403)\b|permission", msg, re.I) else "error"
+        log.info("رصيد ElevenLabs غير معروف: %s", msg[:120])
         return None
 
 
@@ -194,8 +200,12 @@ class VoiceSession:
         if self.mixed:
             return t.get("mixed", "⚠️ الصوت: بدأ بـElevenLabs ثم أكمل بـGoogle ({reason}) — صوتان مختلفان").format(reason=self.reason)
         if self.provider == "elevenlabs":
-            left = "" if self.remaining is None else str(self.remaining - self.el_chars)
-            return t.get("used", "🎙️ الصوت: ElevenLabs (باقي الرصيد نحو {left} حرف)").format(left=left or "?")
+            if self.remaining is None:
+                # القضية 2116: «نحو ? حرف» لا يقول شيئًا؛ السبب الأشيع مفتاح بلا صلاحية قراءة الاشتراك (user_read)
+                why = (t.get("balance_reasons") or {}).get(EL_BALANCE_ERROR.get("why", "error"), "")
+                return t.get("used_unknown", "🎙️ الصوت: ElevenLabs (الرصيد غير معروف: {why})").format(why=why, chars=self.el_chars)
+            return t.get("used", "🎙️ الصوت: ElevenLabs (باقي الرصيد نحو {left} حرف)").format(
+                left=str(self.remaining - self.el_chars))
         why = (t.get("reasons") or {}).get(self.reason.split(":")[0], self.reason)
         return t.get("fallback", "🎙️ الصوت: Google ({reason})").format(reason=why)
 
@@ -488,6 +498,58 @@ def force_form(occ: str, canon: str) -> str | None:
     return "".join(out)
 
 
+_DIPTOTE_PREFIX = ("و", "ف", "ب", "ك", "ل")
+_DIPTOTE_CASE = {"ِ": "َ", "ٍ": "َ", "ٌ": "ُ", "ً": "َ"}
+
+
+def diptote_names(cfg) -> set[str]:
+    """أسماء البلاد الممنوعة من الصرف (القضية 2116: «في إسرائيلِ»): كل دولة في معجم الخرائط اسمها العربي كلمة واحدة بلا «ال»
+    (علم أعجمي أو مؤنث: إسرائيل، إيران، لبنان، مصر، قطر)، ومعها reel.tts.diptotes.extra. بلا تشكيل."""
+    dc = cfg.path("reel.tts.diptotes") or {}
+    if not dc.get("enabled"):
+        return set()
+    out = {strip_tashkeel(str(w)).strip() for w in dc.get("extra") or [] if str(w).strip()}
+    try:
+        from . import reel_map
+        for c in reel_map.countries(cfg).values():
+            ar = strip_tashkeel(str(c.get("ar") or "")).strip()
+            if ar and " " not in ar and not ar.startswith("ال") and ar[-1] not in "اىة":
+                out.add(ar)
+    except Exception as exc:  # noqa: BLE001 -- المعجم تحسين: القائمة الثابتة وحدها
+        log.warning("تعذّرت قراءة أسماء الدول للممنوع من الصرف: %s", str(exc)[:100])
+    return out - {strip_tashkeel(str(w)).strip() for w in dc.get("skip") or []}
+
+
+def diptote_case(text: str, names: set[str]) -> str:
+    """الممنوع من الصرف يُجرّ بالفتحة ولا ينوَّن (القضية 2116): كسرة آخر الاسم أو تنوينه ← فتحة (أو ضمة للرفع المنوَّن)، والاسم
+    بسابقة حرف أو حرفين (بإسرائيل، وبإيران) كذلك. السكون والفتحة والضمة كما هي؛ الحركات وحدها تتغير. دالة خالصة."""
+    if not names or not text:
+        return text
+
+    def fix(m: re.Match) -> str:
+        w = m.group()
+        bare = strip_tashkeel(w)
+        # سابقة حرف أو حرفين (بإسرائيل، وبإيران)
+        if not any(bare[j:] in names and all(c in _DIPTOTE_PREFIX for c in bare[:j]) for j in (0, 1, 2)):
+            return w
+        k = len(w)
+        while k and _TASHKEEL_RE.match(w[k - 1]):
+            k -= 1
+        marks = w[k:]
+        new = "".join(_DIPTOTE_CASE.get(c, c) for c in marks)
+        return w[:k] + new
+    return _WORD_RE.sub(fix, text)
+
+
+_NUM_TAA_RE = re.compile("ة[ًٌٍَُِْ]?(?=\\s+و[ء-ي]*?(ون|ين)\\b)")
+
+
+def join_number_taa(text: str) -> str:
+    """عدد مركّب بالكلمات («أربعة وعشرون»): تاء آخر الجزء الأول تُشكَّل بتنوين يوافق إعراب العقد (ٌ مع «ون»، ٍ مع «ين») فلا يقف عندها
+    الصوت (القضية 2116: «فرانس أربعة… وعشرين» سُمعت بوقفة، والتاء بلا حركة تُقرأ هاءً موقوفًا عليها). دالة خالصة."""
+    return _NUM_TAA_RE.sub(lambda m: "ة" + ("ٌ" if m.group(1) == "ون" else "ٍ"), text or "")
+
+
 def consistent_forms(text: str, nouns: list, memory: dict, cfg) -> str:
     """تشكيل العَلَم واحدًا في الريل كله (ملاحظة صاحب المشروع 21/11: «الحديدة» شُكّلت صحيحة أول مرة وخاطئة في المشهد التالي؛ كل
     مشهد يُشكَّل بنداء مستقل). يُفرض أولًا رسم reel.tts.consistent_forms.fixed (نطق المدن المحلي)، ثم أول رسم عرفه الريل لكل علم
@@ -673,6 +735,8 @@ def spoken_line(sentence: str, nouns: list, cfg, latin: bool = False) -> tuple[s
         spoken, used = latin_names(spoken, nouns, cfg)
     if cfg is None or cfg.path("reel.tts.numbers.enabled", True):
         spoken = spoken_numbers(spoken, nouns)
+        if cfg is None or cfg.path("reel.tts.numbers.join_taa", False):
+            spoken = join_number_taa(spoken)
     return spoken, used
 
 

@@ -420,6 +420,13 @@ def spoken_words_v2(script: dict, cfg: Any = None) -> int:
                if s.get("kind") in ("title_card", "narration", "question"))
 
 
+def panel_intro(cfg) -> float:
+    """مقدمة لوحة الإجابات المتعددة (panel.intro): بلا بلاطات فوق الخلفية المتصلة (القضية 2116) لا مقدمة."""
+    if cfg.path("reel.render.continuous_bg.enabled", False) and not cfg.path("reel.render.continuous_bg.panel_tiles", True):
+        return 0.0
+    return float(cfg.path("reel.render.panel.intro", 0) or 0)
+
+
 def estimate_seconds(script: dict, cfg: Any) -> float:
     """كلمات الراوي (مشاهده وسؤال الختام) ÷ معدل الكلام + مجموع نوافذ المقاطع + ثواني العنوان والختام الثابتة.
     v2 (Issue #1608): يُقرأ السؤال الرئيس هوكًا فتدخل كلماته، والثابت reel.script.v2.fixed_seconds."""
@@ -431,7 +438,7 @@ def estimate_seconds(script: dict, cfg: Any) -> float:
         for s in script.get("scenes") or []:
             if s.get("kind") in CLIP_KINDS and s.get("q") is not None:
                 counts[s["q"]] = counts.get(s["q"], 0) + 1
-        intro = float(cfg.path("reel.render.panel.intro", 0) or 0) * sum(1 for c in counts.values() if c >= 2)
+        intro = panel_intro(cfg) * sum(1 for c in counts.values() if c >= 2)
         return (spoken_words_v2(script, cfg) / narration_wps(cfg) + clips
                 + float(_rcfg(cfg, "v2.fixed_seconds", 9)) + intro)
     return spoken_words(script) / narration_wps(cfg) + clips + float(_rcfg(cfg, "fixed_seconds", 8))
@@ -1600,7 +1607,7 @@ def scene_durations(script: dict, cfg: Any) -> list[float]:
     for s in scenes:
         if v2 and s.get("kind") in CLIP_KINDS and s.get("q") is not None:
             counts[s["q"]] = counts.get(s["q"], 0) + 1
-    intro = float(cfg.path("reel.render.panel.intro", 0) or 0)
+    intro = panel_intro(cfg)
     seen: set = set()
     out = []
     for scene in scenes:
