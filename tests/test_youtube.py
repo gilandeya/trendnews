@@ -11922,6 +11922,67 @@ def test_reel_notes_2020() -> None:
           and reel_render.band_bar_color(pen, {}) == pen.gold)
 
 
+def test_reel_speech_edges_2116() -> None:
+    """القضية 2116: سُمع آخر كلام مذيع القناة 14 («בואו נשמע את») قبل «אני יודע» آيزنكوت، لأن المفرِّغ جعل بداية «אני» نهاية «את»
+    والبوابة تبدأ قبلها بـpad. الحدّان الآن على أهدأ لحظة في الصوت بين الكلمتين، ولا يتجاوزان الكلمة المجاورة بلا لحظة هادئة."""
+    import copy
+
+    from src import reel_render
+    from src.config import load_config as real_load
+    cfg = real_load()
+    hop = cfg.path("reel.render.exact.edges.hop")
+    # كلمات بأزمنة الشاهد الحقيقي (ثواني الحلقة نفسها)، والغلاف: كلام المذيع حتى 221.45، هدوء 221.50–221.60، ثم آيزنكوت
+    heard = [(220.86, 221.08, "בואו"), (221.08, 221.26, "נרק"), (221.26, 221.42, "את"), (221.42, 222.22, "אני"),
+             (222.22, 223.44, "יודע"), (223.44, 224.6, "שיש"), (224.6, 225.0, "ציבור"), (225.0, 225.2, "לא"), (225.2, 225.54, "קטן"),
+             (225.54, 226.1, "בישראל"), (226.1, 226.5, "הבא")]
+    words = heard[3:10]
+
+    def env_of(quiet):
+        out = []
+        for k in range(int(227 / hop) + 1):
+            t = k * hop
+            loud = 1.0
+            if quiet[0] <= t <= quiet[1] or quiet[2] <= t <= quiet[3]:
+                loud = 0.02
+            out.append(loud)
+        return out
+    env = env_of((221.50, 221.60, 226.02, 226.06))
+    e = reel_render.speech_edges(words, heard, env, cfg)
+    check("2116: البداية بعد آخر كلمة المذيع عند الهدوء لا قبل بداية «אני» التقريبية",
+          e and e["start_from"] == "valley" and 221.5 <= e["start"] <= 221.6, str(e))
+    check("2116: النهاية عند الهدوء قبل الكلمة التالية", e and e["end_from"] == "valley" and 226.0 <= e["end"] <= 226.07, str(e))
+    # لا لحظة هادئة: لا يتجاوز الحدّ الكلمة المجاورة (كان pad يُدخل 0.12 ث من «את»)
+    e2 = reel_render.speech_edges(words, heard, [1.0] * len(env), cfg)
+    check("2116: بلا هدوء لا يدخل الحدّ الكلمة السابقة ولا التالية",
+          e2 and e2["start"] == 221.42 and e2["start_from"] == "neighbor" and e2["end"] == 226.1 and e2["end_from"] == "neighbor", str(e2))
+    # بلا غلاف ولا كلمة مجاورة: الحدّ ± pad كما كان
+    pad = cfg.path("reel.render.exact.pad")
+    e3 = reel_render.speech_edges(words, words, None, cfg)
+    check("2116: بلا غلاف ولا جار ← الحدّ ± pad", e3 and abs(e3["start"] - (221.42 - pad)) < 1e-6 and e3["start_from"] == "pad")
+    # هدوء داخل الكلمة الأولى بعد first_share منها لا يُعدّ حدًا (قد يكون وقفة حرف): يبقى الحدّ عند الجار
+    late = env_of((222.0, 222.1, 300, 301))
+    e4 = reel_render.speech_edges(words, heard, late, cfg)
+    check("2116: الهدوء بعد جزء first_share من الكلمة الأولى لا يُعتمد", e4 and e4["start_from"] == "neighbor", str(e4))
+    off = copy.deepcopy(cfg)
+    off["reel"]["render"]["exact"]["edges"]["enabled"] = False
+    check("2116: edges.enabled false ← None (الضبط القديم)", reel_render.speech_edges(words, heard, env, off) is None)
+
+    # في التركيب: البوابة والترجمة تبدآن عند الهدوء، والصورة قبله مجمَّدة كما كانت
+    clip = {"file": "f.mp4", "seconds": 40.0}
+    point = {"quote_original": "אני יודע שיש ציבור לא קטן בישראל", "audio_words": [list(w) for w in heard], "video_id": "v"}
+    scene = {"language": "he", "channel_display": "القناة 14"}
+    deps = reel_render.Deps(audio_envelope=lambda f, c: [v for v in env[int(215 / hop):]])
+    how, _ = reel_render._exact_apply(clip, scene, point, 215, 220, 230, False, cfg, deps, [], [])
+    g = clip.get("gate") or {}
+    trim0 = clip["trim"][0]
+    check("2116: البوابة من الهدوء (edges) لا من الحدّ ناقص pad", how == "words" and g.get("source") == "edges"
+          and 221.5 <= 215 + trim0 + g["start"] <= 221.6, str(g))
+    check("2116: أول كلمة على الشاشة مع أول صوتها", clip["segs"][0][0] >= 221.5, str(clip["segs"][:2]))
+    check("2116: تلاشي البوابة قصير على حدّي الكلام", g.get("fade") == cfg.path("reel.render.exact.edges.fade")
+          and "/0.030" in reel_render._gate_filter(clip, cfg))
+    check("2116: الإعداد مفعَّل في config.yaml", cfg.path("reel.render.exact.edges.enabled") is True and cfg.path("reel.render.version") >= 99)
+
+
 def test_reel_offscreen_witness_2020() -> None:
     """ريل 0ed7a636ee62 (القضية 2020): حُذف مقطع مجدي الحلبي ووجهه ظاهر يتكلم بحكم «none» من نداء Gemini في التركيب وحده، ونداء الاستخراج
     على الفيديو نفسه قال partly وقرأ اسمه من الشريط. الشاهد المخالف يردّ الحكم ويبقى المقطع."""
