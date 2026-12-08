@@ -100,6 +100,9 @@ def load_config(path=None):
         # قضية 2044: مدّ آخر المقطع إلى ما سُمع بعد آخر كلمة طوبقت يغيّر حدود المقاطع المضبوطة المثبّتة؛ test_reel_notes_2044 يطلبه
         if isinstance(rcfg.get("exact"), dict) and isinstance(rcfg["exact"].get("tail"), dict):
             rcfg["exact"]["tail"] = {**rcfg["exact"]["tail"], "enabled": False}
+        # الحركة الفاخرة لنافذة الكلام (9/12) تغيّر أوامر اللوحة المثبّتة في المراجع؛ test_reel_lux_window_0912 يطلبها
+        if isinstance(rcfg.get("panel"), dict) and isinstance(rcfg["panel"].get("lux"), dict):
+            rcfg["panel"]["lux"] = {**rcfg["panel"]["lux"], "enabled": False}
         # القضية 2116: حدّا الكلام على أهدأ لحظة في الصوت يغيّران بوابات المقاطع المثبّتة؛ test_reel_speech_edges_2116 يطلبه
         if isinstance(rcfg.get("exact"), dict) and isinstance(rcfg["exact"].get("edges"), dict):
             rcfg["exact"]["edges"] = {**rcfg["exact"]["edges"], "enabled": False}

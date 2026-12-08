@@ -693,6 +693,155 @@ def _pop_expr(cfg, a: float, b: float, var: str = "t") -> str:
             f"*(1-pow(min(max(({var}-({_fmt(b)}-{shrink}))/{shrink},0),1),3)))")
 
 
+# ───────────────────── دخول نافذة الكلام وخروجها الفاخر (طلب صاحب المشروع 9/12، مداولة «المجلس») ─────────────────────
+# الحركة الكبيرة لا تقع إلا حيث لا نص يُقرأ: الدخول في الثواني التي تسبق الكلام (lead_seconds) والخروج بعده (clip_tail_seconds)،
+# والترجمة والشريط لا يظهران إلا بعد استقرار النافذة. الدخول يكبر من أصغر مع تجاوز وارتداد (easeOutBack) وصعود خفيف، والخروج
+# ينكمش وينزلق إلى نقطة سؤاله في مؤشر الأسئلة فيقول للمشاهد كم بقي.
+
+def lux_cfg(cfg) -> dict:
+    """إعداد الحركة الفاخرة أو {} إن كانت مطفأة."""
+    lc = cfg.path("reel.render.panel.lux") or {}
+    return lc if lc.get("enabled") else {}
+
+
+def lux_fits(seconds: float, cfg) -> bool:
+    """(دالة خالصة) يتسع المقطع للدخول والخروج وبينهما ثانية على الأقل، وإلا يُعرض كما كان."""
+    lc = lux_cfg(cfg)
+    return bool(lc) and float(seconds) >= float(lc.get("grow", 0.5)) + float(lc.get("shrink", 0.45)) + 1.0
+
+
+def lux_state(t: float, a: float, b: float, cfg, frame: tuple, target: tuple | None = None) -> dict:
+    """(دالة خالصة) هندسة نافذة الكلام عند الزمن t لمقطع نافذته [a، b]: {scale، cx، cy، w، h، x، y}. الدخول: المقياس من enter_scale
+    إلى 1 بمنحنى easeOutBack (overshoot؛ 0 = بلا تجاوز) والمركز يصعد من rise بكسل أسفل موضعه؛ الخروج: المقياس إلى exit_scale والمركز
+    إلى target (مركز نقطة السؤال) بتسارع تكعيبي. تعبير ffmpeg في _lux_exprs بالمعادلات نفسها."""
+    lc = lux_cfg(cfg)
+    grow, shrink = float(lc.get("grow", 0.5)), float(lc.get("shrink", 0.45))
+    s, s0, se, rise = float(lc.get("overshoot", 1.4)), float(lc.get("enter_scale", 0.62)), float(lc.get("exit_scale", 0.04)), \
+        float(lc.get("rise", 60))
+    fx, fy, fw, fh = frame
+    fcx, fcy = fx + fw / 2, fy + fh / 2
+    dx, dy = target if target else (fcx, fcy)
+    p = min(max((t - a) / grow, 0.0), 1.0)
+    q = min(max((t - (b - shrink)) / shrink, 0.0), 1.0)
+    ein = 1 + (s + 1) * (p - 1) ** 3 + s * (p - 1) ** 2
+    eout = q ** 3
+    scale = (s0 + (1 - s0) * ein) * (1 - (1 - se) * eout)
+    cx = fcx + (dx - fcx) * eout
+    cy = fcy + rise * (1 - ein) + (dy - fcy) * eout
+    w, h = max(int(fw * scale / 2) * 2, 2), max(int(fh * scale / 2) * 2, 2)
+    return {"scale": scale, "cx": cx, "cy": cy, "w": w, "h": h, "x": cx - w / 2, "y": cy - h / 2}
+
+
+def _lux_exprs(cfg, a: float, b: float, frame: tuple, target: tuple | None = None, var: str = "t") -> dict:
+    """تعابير ffmpeg لـlux_state بالمعادلات نفسها حرفًا بحرف (بلا if/lt): scale والمركز cx/cy بالمتغير var."""
+    lc = lux_cfg(cfg)
+    grow, shrink = _fmt(float(lc.get("grow", 0.5))), _fmt(float(lc.get("shrink", 0.45)))
+    s, s0, se, rise = (_fmt(float(lc.get("overshoot", 1.4))), _fmt(float(lc.get("enter_scale", 0.62))),
+                       _fmt(float(lc.get("exit_scale", 0.04))), _fmt(float(lc.get("rise", 60))))
+    fx, fy, fw, fh = frame
+    fcx, fcy = fx + fw / 2, fy + fh / 2
+    dx, dy = target if target else (fcx, fcy)
+    p = f"min(max(({var}-{_fmt(a)})/{grow},0),1)"
+    q = f"min(max(({var}-({_fmt(b)}-{shrink}))/{shrink},0),1)"
+    ein = f"(1+({s}+1)*pow({p}-1,3)+{s}*pow({p}-1,2))"
+    eout = f"pow({q},3)"
+    scale = f"(({s0}+(1-{s0})*{ein})*(1-(1-{se})*{eout}))"
+    cx = f"({_fmt(fcx)}+({_fmt(dx)}-{_fmt(fcx)})*{eout})"
+    cy = f"({_fmt(fcy)}+{rise}*(1-{ein})+({_fmt(dy)}-{_fmt(fcy)})*{eout})"
+    return {"scale": scale, "cx": cx, "cy": cy}
+
+
+def progress_dots(cfg, index: int, total: int) -> list[tuple[float, float]]:
+    """(دالة خالصة) مراكز نقاط مؤشر الأسئلة من اليسار في أعلى نافذة الكلام، مقابل الشعار في الزاوية اليمنى."""
+    pc = (lux_cfg(cfg).get("progress") or {})
+    d, gap = float(pc.get("dot", 18)), float(pc.get("gap", 14))
+    x0, y = float(pc.get("left", 140)), float(pc.get("top", 296))
+    return [(x0 + d / 2 + k * (d + gap), y) for k in range(max(int(total), 0))]
+
+
+def frame_progress(cfg, index: int, total: int) -> Image.Image:
+    """طبقة RGBA بحجم الشاشة عليها نقاط الأسئلة: ما مضى ذهبي ممتلئ، والحالي ذهبي بحلقة بيضاء، وما بقي حلقة بيضاء شفافة."""
+    pc = (lux_cfg(cfg).get("progress") or {})
+    W, H = int(cfg.path("reel.render.width")), int(cfg.path("reel.render.height"))
+    img = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    d = ImageDraw.Draw(img)
+    gold = imaging.hex_rgb(cfg.path("brand.accent_color"))
+    r = float(pc.get("dot", 18)) / 2
+    ring = max(int(pc.get("ring", 3)), 1)
+    for k, (cx, cy) in enumerate(progress_dots(cfg, index, total), start=1):
+        box = (cx - r, cy - r, cx + r, cy + r)
+        if k < index:
+            d.ellipse(box, fill=gold + (255,))
+        elif k == index:
+            d.ellipse((box[0] - ring, box[1] - ring, box[2] + ring, box[3] + ring), fill=(255, 255, 255, 255))
+            d.ellipse(box, fill=gold + (255,))
+        else:
+            d.ellipse(box, outline=(255, 255, 255, round(255 * float(pc.get("future_alpha", 0.7)))), width=ring)
+    return img
+
+
+def channel_bloc(cfg, scene: dict) -> str:
+    """كتلة قناة المقطع من channels في الإعداد (بالاسم أو الاسم العربي)، أو "" إن لم تُعرف."""
+    names = {str(scene.get(k) or "").strip() for k in ("channel_display", "channel_original") if scene.get(k)}
+    for ch in cfg.get("channels") or []:
+        if names & {str(ch.get("name") or "").strip(), str(ch.get("name_ar") or "").strip()}:
+            return str(ch.get("bloc") or "")
+    return ""
+
+
+def border_draw_frames(cfg, fw: int, fh: int, tmp: Path, color: str | None = None) -> dict | None:
+    """إطار ذهبي يرسم نفسه حول نافذة الكلام ثم تعبره لمعة واحدة ثم يسكن (الحركة الفاخرة). يعيد {pattern, width, fps, count,
+    seconds} لتسلسل PNG غير مكرَّر: الحلقة تظهر بزاوية تدور من أعلى المنتصف مع اتجاه الساعة خلال border.draw ثانية ورأسها أبيض
+    مضيء، ثم شريط قطري أبيض يعبرها مرة خلال border.shine، وآخر إطار هو الإطار الساكن (يُمدّ بـtpad). يُبنى مرة لكل مقاس ولون."""
+    import numpy as np
+    bc = cfg.path("reel.render.panel.border") or {}
+    lb = (lux_cfg(cfg).get("border") or {})
+    if not bc.get("enabled") or not lb:
+        return None
+    b = max(int(bc.get("width", 8)), 1)
+    fps = max(int(lb.get("fps", 30)), 1)
+    draw, shine = float(lb.get("draw", 0.45)), float(lb.get("shine", 0.7))
+    nd, ns = max(int(round(draw * fps)), 1), max(int(round(shine * fps)), 1)
+    count = nd + ns + 1
+    rad = frame_radius(cfg)
+    stem = f"bdraw_{fw}x{fh}_{b}_{nd}_{ns}" + (f"_r{rad}" if rad else "") + (f"_{color.lstrip('#')}" if color else "")
+    pattern = tmp / f"{stem}_%03d.png"
+    info = {"pattern": str(pattern), "width": b, "fps": fps, "count": count, "seconds": count / fps}
+    if (tmp / f"{stem}_{count - 1:03d}.png").exists():
+        return info
+    w, h = fw + 2 * b, fh + 2 * b
+    gold = np.array(imaging.hex_rgb(color or bc.get("color") or cfg.path("brand.accent_color")), float)
+    ys, xs = np.mgrid[0:h, 0:w]
+    if rad:
+        ring_a = rounded_alpha(w, h, rad + b) * (1 - rounded_alpha(w, h, rad, inset=b))
+    else:
+        ring_a = (~((xs >= b) & (xs < w - b) & (ys >= b) & (ys < h - b))).astype(float)
+    base = np.clip(gold * (1.15 - 0.3 * ys / max(h - 1, 1))[..., None], 0, 255)
+    # الزاوية من أعلى المنتصف مع اتجاه الساعة بين 0 و1
+    ang = (np.arctan2(xs - (w - 1) / 2, -(ys - (h - 1) / 2)) / (2 * np.pi)) % 1.0
+    head = float(lb.get("head", 0.05))
+    diag = (xs / max(w - 1, 1) + ys / max(h - 1, 1)) / 2
+    band, alpha = float(lb.get("band", 0.16)), float(lb.get("alpha", 0.9))
+
+    def save(j: int, rgb, a):
+        out = np.zeros((h, w, 4), np.uint8)
+        out[..., :3] = np.clip(rgb, 0, 255).astype(np.uint8)
+        out[..., 3] = np.round(np.clip(a, 0, 1) * 255).astype(np.uint8)
+        Image.fromarray(out, "RGBA").save(tmp / f"{stem}_{j:03d}.png")
+    for j in range(nd):
+        u = (j + 1) / nd
+        prog = 1 - (1 - u) ** 3
+        vis = (ang <= prog).astype(float)
+        glow = np.clip(1 - (prog - ang) / head, 0, 1) * vis if prog < 1 else np.zeros_like(ang)
+        save(j, base * (1 - glow[..., None]) + 255 * glow[..., None], ring_a * vis)
+    for j in range(ns):
+        c = -band + ((j + 1) / ns) * (1 + 2 * band)
+        a = (alpha * np.clip(1 - np.abs(diag - c) / band, 0, 1))[..., None]
+        save(nd + j, base * (1 - a) + 255 * a, ring_a)
+    save(count - 1, base, ring_a)
+    return info
+
+
 def pop_start_rect(tile: tuple, tile_crop: dict | None, frame_crop: dict | None, frame: tuple | None = None) -> tuple:
     """مستطيل (x، y، w، h) على شاشة الريل الذي يشغله الإطار البارز وهو لا يزال في بلاطته قبل الكبر (دالة خالصة). منطقة frame_crop
     من المصدر بإحداثيات البلاطة: s = ارتفاع البلاطة ÷ ارتفاع tile_crop، فأول إطار من الانبثاق مطابق لما في البلاطة بكسلًا ببكسل
@@ -6164,14 +6313,16 @@ def redo_choice(source: str | None) -> str | None:
 
 
 def _panel_scene(members: list[tuple[int, dict]], clips: dict, out: Path, cfg, deps: Deps, tmp: Path, speakers: dict, notes: list,
-                 nar_bg: Path | None = None, nar_plan: dict | None = None, bg_start: float = 0.0) -> float:
+                 nar_bg: Path | None = None, nar_plan: dict | None = None, bg_start: float = 0.0,
+                 progress: tuple | None = None) -> float:
     """اللوحة (_panel_scene_once) ثم إعادة واحدة لما غاب فيه وجه المتكلم عن نافذته (ريل dba53e5c1da3، 4/12): الحركة الجسدية غلبت
     الرؤية فاختارت مسار شخص آخر فغاب وجه متحدث فرانس 24 نحو 27 ثانية من 30 والريل نُشر، لأن الفحص كان تنبيهًا وحده. مقطع غاب وجهه
     redo_share فأكثر من مدته يُعاد قصّه بالبديل (redo_choice) ويُعاد تركيب اللوحة مرة، ويُعتمد التركيب الأقل غيابًا للوجه بمجموع
     المقاطع المعادة. نسخة الإعادة في ملف جانبي، والمعتمد يحلّ محل out مع سجلّه وسطوره."""
     fc = cfg.path("reel.render.crop.frame_check") or {}
     first_notes: list = []
-    total = _panel_scene_once(members, clips, out, cfg, deps, tmp, speakers, first_notes, nar_bg, nar_plan, bg_start)
+    total = _panel_scene_once(members, clips, out, cfg, deps, tmp, speakers, first_notes, nar_bg, nar_plan, bg_start,
+                              progress=progress)
     share = float(fc.get("redo_share", 0) or 0)
     redo = {}
     if share > 0:
@@ -6185,14 +6336,16 @@ def _panel_scene(members: list[tuple[int, dict]], clips: dict, out: Path, cfg, d
         return {i: known[i] if i in known else lost_share(clips[i].get("crop"), float(clips[i]["seconds"])) for i, _ in members}
     if not redo:
         notes.extend(first_notes)
-        return _wide_pass(members, clips, out, cfg, deps, tmp, speakers, notes, nar_bg, nar_plan, bg_start, total, all_lost({}))
+        return _wide_pass(members, clips, out, cfg, deps, tmp, speakers, notes, nar_bg, nar_plan, bg_start, total, all_lost({}),
+                          progress=progress)
     before = {i: (clips[i].get("crop"), lost_share(clips[i].get("crop"), float(clips[i]["seconds"]))) for i in redo}
     alt = out.with_name(out.stem + "_redo" + out.suffix)
     second_notes: list = []
     try:
         for i, how in redo.items():
             clips[i]["crop_redo"] = how
-        total2 = _panel_scene_once(members, clips, alt, cfg, deps, tmp, speakers, second_notes, nar_bg, nar_plan, bg_start)
+        total2 = _panel_scene_once(members, clips, alt, cfg, deps, tmp, speakers, second_notes, nar_bg, nar_plan, bg_start,
+                                   progress=progress)
     except Exception as exc:  # noqa: BLE001 -- الإعادة تحسين: العطل ← التركيب الأول كما هو
         log.warning("تعذّرت إعادة قصّ نافذة غاب عنها الوجه: %s", str(exc)[:120])
         for i in redo:
@@ -6213,7 +6366,7 @@ def _panel_scene(members: list[tuple[int, dict]], clips: dict, out: Path, cfg, d
             if isinstance(clips[i].get("crop"), dict):
                 clips[i]["crop"]["redo"] = {"how": redo[i], "lost_before": round(before[i][1], 2), "lost_after": round(after[i], 2)}
         return _wide_pass(members, clips, out, cfg, deps, tmp, speakers, notes, nar_bg, nar_plan, bg_start, total2,
-                          all_lost({i: after[i] for i in redo}))
+                          all_lost({i: after[i] for i in redo}), progress=progress)
     for i in redo:
         clips[i]["crop"] = before[i][0]
     try:
@@ -6225,7 +6378,7 @@ def _panel_scene(members: list[tuple[int, dict]], clips: dict, out: Path, cfg, d
         notes.append(t["comment_face_redo_failed"].format(channel=dict(members)[i].get("channel_display", ""),
                                                           before=round(before[i][1] * 100)))
     return _wide_pass(members, clips, out, cfg, deps, tmp, speakers, notes, nar_bg, nar_plan, bg_start, total,
-                      all_lost({i: before[i][1] for i in redo}))
+                      all_lost({i: before[i][1] for i in redo}), progress=progress)
 
 
 def wide_candidates(lost: dict, share: float) -> list:
@@ -6233,7 +6386,8 @@ def wide_candidates(lost: dict, share: float) -> list:
     return sorted(i for i, v in (lost or {}).items() if share > 0 and float(v) >= share)
 
 
-def _wide_pass(members, clips, out, cfg, deps, tmp, speakers, notes, nar_bg, nar_plan, bg_start, total, lost: dict) -> float:
+def _wide_pass(members, clips, out, cfg, deps, tmp, speakers, notes, nar_bg, nar_plan, bg_start, total, lost: dict,
+               progress: tuple | None = None) -> float:
     """الملاذ الأخير بعد إعادة القصّ (ريل برج الفيصلية 8/12): ليفنت إرسين غاب عن نافذته 94% ثم 73% بعد الإعادة، لأن شاشة سي إن إن ترك
     مقسومة بين أربعة وجوه ولا يعرف الكود أيها هو. مقطع بقي غيابه frame_check.wide_share فأكثر ← تُعاد اللوحة وصورته كاملة في نافذته
     بلا قصّ (crop_redo = wide)، فيظهر هو ومن معه. يُعتمد بلا مقارنة غياب (الوجوه صغيرة في الصورة الكاملة فيعدّها الفحص غائبة).
@@ -6248,7 +6402,8 @@ def _wide_pass(members, clips, out, cfg, deps, tmp, speakers, notes, nar_bg, nar
     try:
         for i in wide:
             clips[i]["crop_redo"] = "wide"
-        total3 = _panel_scene_once(members, clips, alt, cfg, deps, tmp, speakers, trash, nar_bg, nar_plan, bg_start)
+        total3 = _panel_scene_once(members, clips, alt, cfg, deps, tmp, speakers, trash, nar_bg, nar_plan, bg_start,
+                                   progress=progress)
     except Exception as exc:  # noqa: BLE001 -- الملاذ تحسين: العطل ← اللوحة كما هي
         log.warning("تعذّر عرض الصورة كاملة لمقطع غاب وجهه: %s", str(exc)[:120])
         for i in wide:
@@ -6267,8 +6422,65 @@ def _wide_pass(members, clips, out, cfg, deps, tmp, speakers, notes, nar_bg, nar
     return total3
 
 
+def question_progress(script: dict, groups: dict, q) -> tuple | None:
+    """(دالة خالصة) (رقم سؤال اللوحة، عدد الأسئلة) بترتيب ظهورها في المشاهد الباقية، لمؤشر الأسئلة؛ مقاطع السياق (q يبدأ بـc)
+    لا تُعدّ، وسؤال واحد لا مؤشر له (لا تقدّم يُرى)."""
+    order: list = []
+    for g in sorted(groups or {}):
+        qq = (script.get("scenes") or [])[g].get("q") if g < len(script.get("scenes") or []) else None
+        if qq and not str(qq).startswith("c") and qq not in order:
+            order.append(qq)
+    if q not in order or len(order) < 2:
+        return None
+    return order.index(q) + 1, len(order)
+
+
+def _lux_window(vg: list, add, cur: str, k: int, fi: int, frame_expr: str, clip: dict, rnd: str, a: float, b: float,
+                frame: tuple, scene: dict, progress: tuple | None, cfg, tmp: Path) -> str:
+    """نافذة الكلام بالحركة الفاخرة في سلسلة اللوحة (يضيف إلى vg ويعيد اسم الناتج): المقطع يكبر من enter_scale بتجاوز وارتداد ثم
+    ينكمش إلى نقطة سؤاله، والإطار الذهبي يرسم نفسه حوله ويتبعه بالمقياس نفسه، وعليه شريط قصير بلون كتلة القناة بعد الاستقرار."""
+    fps = cfg.path("reel.render.fps")
+    lc = lux_cfg(cfg)
+    fx, fy, fw, fh = frame
+    target = None
+    if progress and (lc.get("progress") or {}).get("enabled"):
+        dots = progress_dots(cfg, *progress)
+        if 1 <= progress[0] <= len(dots):
+            target = dots[progress[0] - 1]
+    ex = _lux_exprs(cfg, a, b, frame, target)
+    sc, cx, cy = ex["scale"], ex["cx"], ex["cy"]
+    fin, fout = float(lc.get("fade_in", 0.15)), float(lc.get("fade_out", 0.2))
+    aa, bb = _fmt(a), _fmt(b)
+    vg.append(f"[{fi}:v]{_video_prefix(clip)}{frame_expr},scale={fw}:{fh},fps={fps},setpts=PTS-STARTPTS+{aa}/TB{rnd},format=rgba,"
+              f"fade=t=in:st={aa}:d={_fmt(fin)}:alpha=1,fade=t=out:st={_fmt(b - fout)}:d={_fmt(fout)}:alpha=1,"
+              f"scale=w='max(trunc({fw}*{sc}/2)*2,2)':h='max(trunc({fh}*{sc}/2)*2,2)':eval=frame[f{k}];"
+              f"[{cur}][f{k}]overlay=x='{cx}-overlay_w/2':y='{cy}-overlay_h/2':enable='between(t,{aa},{bb})'[o{k}]")
+    cur = f"o{k}"
+    border = border_draw_frames(cfg, fw, fh, tmp)
+    if border:
+        bw = border["width"]
+        ri = add("-framerate", str(border["fps"]), "-i", border["pattern"])
+        hold = max(b - a - border["seconds"], 0.0) + 1.0
+        vg.append(f"[{ri}:v]fps={fps},format=rgba,tpad=stop_mode=clone:stop_duration={_fmt(hold)},setpts=PTS-STARTPTS+{aa}/TB,"
+                  f"fade=t=out:st={_fmt(b - fout)}:d={_fmt(fout)}:alpha=1,"
+                  f"scale=w='max(trunc({fw + 2 * bw}*{sc}/2)*2,2)':h='max(trunc({fh + 2 * bw}*{sc}/2)*2,2)':eval=frame[r{k}];"
+                  f"[{cur}][r{k}]overlay=x='{cx}-overlay_w/2':y='{cy}-overlay_h/2':enable='between(t,{aa},{bb})'[ob{k}]")
+        cur = f"ob{k}"
+        bar = lc.get("bloc_bar") or {}
+        color = (bar.get("colors") or {}).get(channel_bloc(cfg, scene)) if bar.get("enabled") else None
+        if color:
+            r, g, bl = imaging.hex_rgb(color)
+            bwid = int(bar.get("width", 160))
+            en = f"enable='between(t,{_fmt(a + float(lc.get('grow', 0.5)))},{_fmt(b - float(lc.get('shrink', 0.45)))})'"
+            vg.append(f"[{cur}]drawbox=x={fx + fw // 2 - bwid // 2}:y={fy + fh}:w={bwid}:h={bw}:color=0x{r:02X}{g:02X}{bl:02X}:t=fill:{en}"
+                      f"[bc{k}]")
+            cur = f"bc{k}"
+    return cur
+
+
 def _panel_scene_once(members: list[tuple[int, dict]], clips: dict, out: Path, cfg, deps: Deps, tmp: Path, speakers: dict,
-                      notes: list, nar_bg: Path | None = None, nar_plan: dict | None = None, bg_start: float = 0.0) -> float:
+                      notes: list, nar_bg: Path | None = None, nar_plan: dict | None = None, bg_start: float = 0.0,
+                      progress: tuple | None = None) -> float:
     """لوحة إجابات السؤال (Issue #1615، P2c-1): مقاطع السؤال الواحد في سيناريو v2 مشهد واحد بأمر ffmpeg واحد. البلاطات (n ≥ 2) تتحرك
     كلها صامتة طوال اللوحة (-stream_loop) تحت تظليل كحلي panel.grid_dim، والإجابة النشطة وحدها في الإطار البارز الثابت بصوتها: مدخل
     ثانٍ لمقطعها بلا تكرار يبدأ عند a_k ويُركَّب بـbetween(t,a_k,b_k). n = 1 بلا بلاطات: خلفية الراوي المتحركة من حيث انتهت بطاقة
@@ -6305,14 +6517,19 @@ def _panel_scene_once(members: list[tuple[int, dict]], clips: dict, out: Path, c
     total = acc
     r, g, b = imaging.hex_rgb(cfg.path("brand.primary_color"))
     navy = f"0x{r:02X}{g:02X}{b:02X}"
+    # الحركة الفاخرة (9/12) للإطار البارز بلا بلاطات (الإنتاج: الخلفية المتصلة)؛ مقطع لا يتسع لها يُعرض كما كان
+    lux = {k: (not pop) and lux_fits(clips[i]["seconds"], cfg) for k, (i, _) in enumerate(members)}
+    lc = lux_cfg(cfg)
+    lgrow, lshrink = float(lc.get("grow", 0.5)), float(lc.get("shrink", 0.45))
     prepared = []
     for k, (i, scene) in enumerate(members):
         clip = clips[i]
         crop = _prepare_crop(clip, cfg, deps, scene, notes)
         tile_expr, frame_expr = _panel_crops(clip, crop, scene, scene.get("q"), lay["tiles"][k] if pop else None, lay["frame"],
                                              cfg, deps, notes)
-        overlays, qframes = _clip_layers(i, scene, clip, cfg, deps, tmp, speakers, notes, cover=False,
-                                         visible_end=float(clip["seconds"]) - shrink if pop else None)
+        # آخر كلمة من الترجمة قبل أن تبدأ النافذة بالخروج
+        vend = float(clip["seconds"]) - shrink if pop else (float(clip["seconds"]) - lshrink if lux[k] else None)
+        overlays, qframes = _clip_layers(i, scene, clip, cfg, deps, tmp, speakers, notes, cover=False, visible_end=vend)
         # Q5: _prepare_crop بنى السجل قبل أن يضبط _clip_layers وضع الترجمة وتزامنها، فتُكتبان فيه الآن
         for key in ("quote_sync", "quote_mode"):
             if clip.get(key) and isinstance(clip.get("crop"), dict):
@@ -6349,6 +6566,10 @@ def _panel_scene_once(members: list[tuple[int, dict]], clips: dict, out: Path, c
         fi = add("-i", str(clips[i]["file"]))
         fidx.append(fi)
         rnd = _round_inputs(cfg, fw, fh, tmp, add, a, float(clips[i]["seconds"]), k)
+        if not pop and lux[k]:
+            cur = _lux_window(vg, add, cur, k, fi, prepared[k][1], clips[i], rnd, starts[k], starts[k] + float(clips[i]["seconds"]),
+                              lay["frame"], members[k][1], progress, cfg, tmp)
+            continue
         if not pop:
             vg.append(f"[{fi}:v]{_video_prefix(clips[i])}{prepared[k][1]},scale={fw}:{fh},fps={fps},setpts=PTS-STARTPTS+{a}/TB{rnd}[f{k}];"
                       f"[{cur}][f{k}]overlay={fx}:{fy}:enable='between(t,{a},{bb})'[o{k}]")
@@ -6390,6 +6611,9 @@ def _panel_scene_once(members: list[tuple[int, dict]], clips: dict, out: Path, c
         # في الانبثاق لا شريط ولا ترجمة والإطار يتحرك: الطبقات محصورة بين انتهاء الكبر وبدء العودة
         if pop:
             en = f"enable='between(t,{_fmt(starts[k] + grow)},{_fmt(starts[k] + float(clips[i]['seconds']) - shrink)})'"
+        elif lux[k]:
+            # الشريط والترجمة بعد استقرار النافذة وحتى يبدأ خروجها: لا حركة كبيرة والعين تقرأ
+            en = f"enable='between(t,{_fmt(starts[k] + lgrow)},{_fmt(starts[k] + float(clips[i]['seconds']) - lshrink)})'"
         else:
             en = f"enable='between(t,{a},{bb})'"
         static_png, band_png = prepared[k][2]
@@ -6405,10 +6629,16 @@ def _panel_scene_once(members: list[tuple[int, dict]], clips: dict, out: Path, c
             vg.append(f"[{qi}:v]fps={fps},format=rgba,setpts=PTS-STARTPTS+{a}/TB[q{k}];[{cur}][q{k}]overlay=0:0:{en}[q{k}o]")
             cur = f"q{k}o"
         bi = add("-loop", "1", "-framerate", str(fps), "-i", str(band_png))
-        t0 = starts[k] + grow if pop else (lead if k == 0 else starts[k])
+        t0 = starts[k] + grow if pop else (starts[k] + lgrow if lux[k] else (lead if k == 0 else starts[k]))
         pos = (f"x='W*pow(1-min(max((t-{_fmt(t0)})/{_fmt(slide)},0),1),3)':y=0" if slide > 0 else "0:0")
         vg.append(f"[{bi}:v]fps={fps},format=rgba,setpts=PTS-STARTPTS+{a}/TB[bd{k}];[{cur}][bd{k}]overlay={pos}:{en}[bd{k}o]")
         cur = f"bd{k}o"
+    pcfg = lc.get("progress") or {}
+    if progress and any(lux.values()) and pcfg.get("enabled"):
+        dots = _save(frame_progress(cfg, *progress), tmp / f"panel_progress_{members[0][0]}.png")
+        di = add("-loop", "1", "-framerate", str(fps), "-i", str(dots))
+        vg.append(f"[{di}:v]fps={fps},format=rgba[pg];[{cur}][pg]overlay=0:0[pgo]")
+        cur = "pgo"
     vg.append(f"[{cur}]fps={fps},format=yuv420p[v]")
     rate = rcfg.get("audio_rate", 48000)
     ag = []
@@ -8827,7 +9057,8 @@ def _assemble(script: dict, clips: dict, cfg, deps: Deps, tmp: Path, voice: str,
             else:
                 on_bg = (len(members) == 1 or not panel_tiles(cfg)) and bg is not None and nar_plan is not None
                 dur = _panel_scene(members, clips, out, cfg, deps, tmp, speakers if speakers is not None else {},
-                                   notes if notes is not None else [], nar_bg if on_bg else None, nar_plan if on_bg else None, nar_t)
+                                   notes if notes is not None else [], nar_bg if on_bg else None, nar_plan if on_bg else None, nar_t,
+                                   progress=question_progress(script, groups, members[0][1].get("q")))
                 if on_bg:
                     nar_t += dur - lead
         elif kind in reel_script.CLIP_KINDS:

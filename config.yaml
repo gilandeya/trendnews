@@ -3110,7 +3110,7 @@ reel:
     # فلا يتحرك. قيمة ≥ min(lead_seconds, clip_tail_seconds) تُخفَّض إلى ذلك الحد − 0.1 كي لا يقع كلام المقطع في التلاشي
     transition: {type: slideleft, outro_type: fade, seconds: 0.35}
     # نسخة التركيب: رفعها تعيد --pending تركيب كل ريل معتمد مُركَّب بنسخة أقدم (المنشور والمرفوض لا يُمسّان)
-    version: 101
+    version: 102
     # أسطر بالجمل (قرار صاحب المشروع 7/11): في كل نص على الشاشة (الراوي والترجمة وكلام المتكلم والعنوان والسؤال) تبدأ كل جملة سطرًا
     # جديدًا، وما لا يسعه سطر يُكمل تحته قبل أن تبدأ التالية. marks: العلامات التي تنهي الجملة إن تلتها مسافة. false ← التقسيم بالعرض وحده
     clause_lines: {enabled: true, marks: "،,؛;.!?؟",
@@ -3715,6 +3715,30 @@ reel:
         width: 8
         color: ""
         shine: {period: 3.0, seconds: 1.2, band: 0.16, alpha: 0.85, fps: 15}
+      # الحركة الفاخرة لنافذة الكلام (طلب صاحب المشروع 9/12، مداولة «المجلس»): الحركة الكبيرة لا تقع إلا حيث لا نص يُقرأ. الدخول في
+      # grow ثانية قبل الكلام (داخل lead_seconds): المقياس من enter_scale إلى 1 بتجاوز وارتداد (overshoot، منحنى easeOutBack؛ 0 = بلا
+      # تجاوز) وصعود rise بكسل، وظهور بالشفافية خلال fade_in. الخروج في shrink ثانية بعد الكلام: ينكمش إلى exit_scale وينزلق إلى نقطة
+      # سؤاله في مؤشر الأسئلة ويختفي خلال fade_out. الترجمة والشريط بين الاستقرار وبدء الخروج. border: الإطار الذهبي يرسم نفسه خلال
+      # draw برأس مضيء (head من الدورة) ثم لمعة واحدة خلال shine ثم يسكن (لا لمعة متكررة تشتت القراءة). progress: نقاط الأسئلة أعلى
+      # يسار النافذة مقابل الشعار (left وtop مركز أولها، dot قطرها). bloc_bar: شريط قصير على حافة الإطار السفلى بلون كتلة القناة
+      # فيتعلم المشاهد من أين يأتي كل صوت. مقطع أقصر من grow + shrink + 1 يُعرض كما كان. enabled: false ← كما كان
+      lux:
+        enabled: true
+        grow: 0.5
+        shrink: 0.45
+        enter_scale: 0.62
+        overshoot: 1.4
+        rise: 60
+        exit_scale: 0.04
+        fade_in: 0.15
+        fade_out: 0.2
+        border: {draw: 0.45, shine: 0.7, head: 0.05, band: 0.16, alpha: 0.9, fps: 30}
+        progress: {enabled: true, left: 150, top: 296, dot: 18, gap: 14, ring: 3, future_alpha: 0.7}
+        bloc_bar:
+          enabled: true
+          width: 160
+          colors: {arabic: "#2FA36B", turkish: "#D7263D", persian: "#7B4FD1", israeli: "#2F7FD6", english: "#E8E8E8",
+                   kurdish: "#F28C28", french: "#3FB8C9", russian: "#8D6E63", chinese: "#E91E63"}
     # الضباب الكحلي: لون brand.primary_color، شفافيته base + center × قناع إهليلجي بين top وbottom بعرض الشاشة + side من كل جانب
     # ومموّه بـblur، فيُبقي النص مقروءًا دون أن يطمس اللقطة كلها
     fog: {base: 0.30, center: 0.50, top: 260, bottom: 1420, side: 180, blur: 170}
