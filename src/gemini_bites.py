@@ -169,35 +169,121 @@ def to_bites(data: dict, video_id: str, topic: str, cfg, duration: float | None 
     return ok, bad
 
 
+class _HttpError(Exception):
+    """عطل HTTP من Gemini: نصه هو خطأ الفيديو كما كان قبل التقسيم."""
+
+
+def _ask(body: dict, cfg, key: str, post, out: dict) -> tuple[dict | None, str, bool]:
+    """نداء Gemini واحد يُضاف زمنه وكلفته إلى out. يعيد (الناتج أو None، سبب التوقف، محجوب؟). عطل HTTP يرفع _HttpError."""
+    from . import costs
+    g = _gcfg(cfg)
+    code, resp, seconds = gemini.generate(body, g.get("model", "gemini-3.8-flash"), key, post=post)
+    out["seconds"] = round(out["seconds"] + seconds, 1)
+    if code != 200:
+        raise _HttpError(f"Gemini HTTP {code}: {resp}"[:200])
+    data, finish, usage = gemini.read_response(resp, "bites")
+    cost = gemini.cost_usd(usage, g.get("price_per_mtok") or {})
+    out.update(finish=finish, usage=usage, cost=round(out["cost"] + cost, 4))
+    costs.add("gemini", cost)   # الرد المرفوض مدفوع أيضًا، فيُحسب قبل فحصه
+    return data, finish, bool(gemini.blocked_reason(resp))
+
+
+def split_windows(duration: float, minutes: float, cap_minutes: float = 0) -> list[tuple[int, int]]:
+    """نوافذ متتالية بطول minutes تغطي الفيديو (حتى cap_minutes إن وُجد). دالة خالصة."""
+    end = float(duration or 0)
+    if cap_minutes:
+        end = min(end, float(cap_minutes) * 60) if end else float(cap_minutes) * 60
+    step = max(60, int(float(minutes or 0) * 60))
+    out, t = [], 0
+    while t < end:
+        out.append((t, int(min(end, t + step))))
+        t += step
+    return out
+
+
+def absolute_time(value, start: float, end: float, duration: float | None = None) -> float | None:
+    """زمن مقطع من نافذة: داخل [start، end] بهامش ← كما هو (Gemini كتبه من أول الفيديو)، وإلا إن وقع بعد إزاحته بـstart
+    داخلها ← نسبي إلى النافذة فيُزاح. النوافذ متساوية الطول تبدأ من الصفر، فلا التباس إلا في الأولى (والإزاحة فيها صفر)."""
+    t = gemini.parse_clock(value, duration)
+    if t is None:
+        return None
+    slack = 2.0
+    if start - slack <= t <= end + slack:
+        return t
+    if start - slack <= t + start <= end + slack:
+        return t + start
+    return t
+
+
+def _split_extract(video_id: str, topic: str, meta: dict, cfg, key: str, post, out: dict, duration) -> dict | None:
+    """القضية 2121: حلقة CNN Türk حجبها Gemini (finishReason SAFETY بلا فئة) حتى بعتبات BLOCK_NONE والإعادة، فالحجب غير قابل للضبط
+    ويقع على ما في الحلقة لا على صياغة الرد. ما يحجبه جزء من الحلقة لا يُسقط الحلقة كلها: تُرسل نوافذ متتالية (`gemini_safety.split`)
+    ونافذة بقيت محجوبة تُقسم نصفين مرة، والمحجوب منها يُترك وحده. يعيد ناتجًا موحّدًا (أزمنته بثواني الفيديو) أو None."""
+    sp = (cfg.path("gemini_safety.split") if hasattr(cfg, "path") else None) or {}
+    if not sp.get("enabled") or not duration:
+        return None
+    g = _gcfg(cfg)
+    queue = [(a, b, 0) for a, b in split_windows(duration, sp.get("minutes", 6), g.get("max_minutes", 0))]
+    speakers, bites, log_rows = {}, [], []
+    while queue:
+        a, b, depth = queue.pop(0)
+        body = build_request(video_id, topic, meta, cfg, duration)
+        part = body["contents"][0]["parts"][0]
+        part["video_metadata"] = {"start_offset": f"{a}s", "end_offset": f"{b}s"}
+        body["contents"][0]["parts"][1]["text"] += "\n" + str(sp.get("note", "")).format(start=_clock(a), end=_clock(b))
+        data, finish, blocked = _ask(body, cfg, key, post, out)
+        if data is None and blocked and depth < int(sp.get("max_depth", 1)) and b - a >= 120:
+            mid = (a + b) // 2
+            queue[:0] = [(a, mid, depth + 1), (mid, b, depth + 1)]
+            log_rows.append({"from": a, "to": b, "result": "split"})
+            continue
+        log_rows.append({"from": a, "to": b, "result": "ok" if data is not None else ("blocked" if blocked else finish)})
+        if data is None:
+            continue
+        for s in data.get("speakers") or []:
+            if isinstance(s, dict) and s.get("name_ar"):
+                speakers.setdefault(str(s["name_ar"]).strip(), s)
+        for bt in data.get("bites") or []:
+            if isinstance(bt, dict):
+                bites.append({**bt, "start": absolute_time(bt.get("start"), a, b, duration),
+                              "end": absolute_time(bt.get("end"), a, b, duration)})
+    out["split"] = log_rows
+    if not any(r["result"] == "ok" for r in log_rows):
+        return None
+    return {"speakers": list(speakers.values()), "bites": bites}
+
+
+def _clock(seconds: float) -> str:
+    s = int(seconds)
+    return f"{s // 60}:{s % 60:02d}"
+
+
 def extract(video_id: str, topic: str, meta: dict, cfg, key: str, post=None) -> dict:
     """{bites, rejected, error, finish, usage, cost, seconds}. لا يرفع: العطل في error ويمضي الموضوع بالفيديوهات الأخرى."""
-    g = _gcfg(cfg)
     duration = meta.get("duration_seconds")
     out = {"bites": [], "rejected": [], "error": "", "finish": "", "usage": {}, "cost": 0.0, "seconds": 0.0}
     try:
         body = build_request(video_id, topic, meta, cfg, duration)
-        from . import costs
         # قضية 2121: حجب الأمان قد يقع على صياغة رد بعينها لا على الفيديو، فيُعاد الطلب نفسه حتى `gemini_safety.retries` مرة
         retries = int((cfg.path("gemini_safety.retries") if hasattr(cfg, "path") else 0) or 0)
         for attempt in range(retries + 1):
-            code, resp, seconds = gemini.generate(body, g.get("model", "gemini-3.8-flash"), key, post=post)
-            out["seconds"] = round(out["seconds"] + seconds, 1)
-            if code != 200:
-                out["error"] = f"Gemini HTTP {code}: {resp}"[:200]
-                return out
-            data, finish, usage = gemini.read_response(resp, "bites")
-            cost = gemini.cost_usd(usage, g.get("price_per_mtok") or {})
-            out.update(finish=finish, usage=usage, cost=round(out["cost"] + cost, 4))
-            costs.add("gemini", cost)   # الرد المرفوض مدفوع أيضًا، فيُحسب قبل فحصه
-            if data is not None or not gemini.blocked_reason(resp):
+            data, finish, blocked = _ask(body, cfg, key, post, out)
+            if data is not None or not blocked:
                 break
         if attempt:
             out["blocked_retries"] = attempt
-        if data is None:
-            out["error"] = (f"Gemini: حجبه مرشّح الأمان ({finish})" if gemini.blocked_reason(resp)
-                            else f"Gemini: لا ناتج مقبول ({finish})")
+        if data is None and blocked:
+            data = _split_extract(video_id, topic, meta, cfg, key, post, out, duration)
+            if data is None:
+                out["error"] = (f"Gemini: حجبه مرشّح الأمان ({finish})"
+                                + (" حتى بعد تقسيمه" if out.get("split") else ""))
+                return out
+        elif data is None:
+            out["error"] = f"Gemini: لا ناتج مقبول ({finish})"
             return out
         out["bites"], out["rejected"] = to_bites(data, video_id, topic, cfg, duration)
+    except _HttpError as exc:
+        out["error"] = str(exc)[:200]
     except Exception as exc:  # noqa: BLE001 — فيديو واحد لا يوقف الموضوع
         out["error"] = f"Gemini {type(exc).__name__}: {str(exc)[:150]}"
         log.warning("مقاطع Gemini %s: %s", video_id, out["error"])

@@ -12160,6 +12160,44 @@ def test_gemini_safety_2121() -> None:
         sent.clear()
         out = gemini_bites.extract("vid", "حدث", {"title": "t", "duration_seconds": 600}, cfg, "k", post=post)
         check("2121d: بقي محجوبًا ← سبب الحجب في الخطأ", "مرشّح الأمان" in out["error"] and "DANGEROUS_CONTENT" in out["error"], out)
+
+        # 2121e: حجب بلا فئة بقي بعد BLOCK_NONE والإعادة (التشغيلة الحقيقية): الحلقة تُقسم نوافذ ويُترك المحجوب وحده
+        check("2121e: التقسيم مفعَّل في config.yaml", bool((real_load().path("gemini_safety.split") or {}).get("enabled")))
+        check("2121e: نوافذ تغطي الحلقة", gemini_bites.split_windows(1200, 6) == [(0, 360), (360, 720), (720, 1080), (1080, 1200)])
+        check("2121e: الزمن النسبي يُزاح والمطلق يبقى",
+              gemini_bites.absolute_time("0:30", 720, 1080) == 750 and gemini_bites.absolute_time("12:30", 720, 1080) == 750
+              and gemini_bites.absolute_time("1:00", 0, 360) == 60)
+        nocat = {"candidates": [{"finishReason": "SAFETY"}]}
+
+        def bite(t0, t1, n):
+            return {"start": t0, "end": t1, "speaker": "ضيف " + n, "type": "opinion", "summary_ar": "رأي",
+                    "text_original": "söz " + n, "text_ar": "كلام الضيف " + n, "speaker_kind": "guest"}
+
+        def window_post(url, json=None, timeout=None, headers=None):
+            sent.append(json)
+            vm = json["contents"][0]["parts"][0].get("video_metadata") or {}
+            a = int(str(vm.get("start_offset", "0s"))[:-1]) if vm.get("start_offset") else None
+            if a is None or 540 <= a < 720:
+                return R(nocat)
+            if a == 360:   # نصف النافذة الأولى المحجوبة قبل تقسيمها مرة ثانية
+                b = int(str(vm["end_offset"])[:-1])
+                if b == 720:
+                    return R(nocat)
+            bites = {0: [bite("1:00", "1:20", "أول")], 720: [bite("0:30", "0:50", "ثان")]}.get(a, [])
+            payload = {"bites": bites, "speakers": [{"name_ar": "ضيف أول", "name_source": "chyron"}]}
+            return R({"candidates": [{"finishReason": "STOP", "content": {"parts": [{"text": __import__("json").dumps(payload)}]}}]})
+        cfg["gemini_safety"] = {**sc, "retries": 1, "split": {"enabled": True, "minutes": 6, "max_depth": 1, "note": "{start}-{end}"}}
+        cfg["youtube"]["meta_topics"]["qa"]["gemini"]["max_minutes"] = 0
+        sent.clear()
+        out = gemini_bites.extract("vid", "حدث", {"title": "t", "duration_seconds": 1200}, cfg, "k", post=window_post)
+        starts = sorted(b["start"] for b in out["bites"])
+        results = [r["result"] for r in out.get("split") or []]
+        check("2121e: مقاطع النوافذ السليمة تصل بأزمنة الفيديو، والمحجوب وحده يُترك",
+              not out["error"] and starts == [60, 750] and results.count("blocked") == 1 and "split" in results, (out, results))
+        cfg["gemini_safety"]["split"]["enabled"] = False
+        sent.clear()
+        out = gemini_bites.extract("vid", "حدث", {"title": "t", "duration_seconds": 1200}, cfg, "k", post=window_post)
+        check("2121e: مطفأ ← محجوبة كلها كما كان", "مرشّح الأمان" in out["error"] and len(sent) == 2, (out["error"], len(sent)))
     finally:
         gemini._SAFETY = old
 
