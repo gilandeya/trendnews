@@ -307,6 +307,55 @@ def gemini_topic_bites(topic: dict, data: dict, cfg, key: str, post=None,
     return bites, failures, False
 
 
+def retry_failed_bites(topic: dict, data: dict, cfg, key: str, qa: dict, post, client,
+                       now: datetime) -> tuple[list[dict], list[dict], bool]:
+    """مقاطع موضوع جاهز تُعاد فيه الفيديوهات الفاشلة وحدها (القضية 2121): المحفوظ (ذاكرة المقاطع إن بقيت، وإلا مقاطع الملف الخاص)
+    + استخراج كل فيديو في `retry_videos` من جديد. أثر الفيديوهات (qa.videos) والفشل يُحدَّثان لتلك الفيديوهات وحدها، فلا يُدفع
+    Gemini ثانيةً لما نجح. المقاطع الجديدة تمرّ بالأصل والمقروء كما في الاستخراج الكامل؛ المحفوظ مرّ بها من قبل."""
+    from . import gemini, meta_original
+    cached = load_bites_cache(topic, cfg, now)
+    if cached:
+        base = list(cached["bites"])
+    else:
+        try:
+            base = list(json.loads(private_path(topic["id"]).read_text(encoding="utf-8")).get("bites") or [])
+        except (OSError, ValueError):
+            base = []
+    ids = list(qa.get("retry_videos") or [])
+    base = [b for b in base if b.get("video_id") not in ids]
+    by_id = {v["video_id"]: v for v in topic.get("videos") or [] if v.get("video_id")}
+    old_rows = {r.get("video_id"): r for r in qa.get("videos") or []}
+    stats: dict = {"gemini_cost": float(qa.get("gemini_cost") or 0)}
+    rows: list[dict] = []
+    failures: list[dict] = []
+    new: list[dict] = []
+    for vid in ids:
+        if gemini.exhausted():
+            break
+        v = by_id.get(vid) or {k: old_rows.get(vid, {}).get(k) for k in ("channel", "bloc", "minutes")} | {"video_id": vid}
+        new += _extract_video(v, topic, data, cfg, key, post, stats, failures, rows)
+    if gemini.exhausted():
+        stats["gemini_quota"] = gemini.quota_reason()[:120]
+    if new:
+        mark_actors(new, cfg)
+        new = meta_original.find_originals(new, data["date"], cfg, key, post=post, stats=stats, topic=topic, client=client)
+        new = drop_read(new, cfg, stats)
+    done = {r["video_id"] for r in rows}
+    qa["videos"] = [r for r in qa.get("videos") or [] if r.get("video_id") not in done] + rows
+    qa["failures"] = [f for f in qa.get("failures") or [] if f.get("video_id") not in ids] + failures
+    qa["gemini_cost"] = stats["gemini_cost"]
+    qa["retried_videos"] = ids
+    qa.pop("retry_videos", None)
+    bites = base + new
+    qa["channels"] = len(_covered(bites, "channel"))
+    qa["answer_channels"] = len(_covered(_answering(bites, cfg), "channel"))
+    if not new:
+        # لا مقطع جديد: لا داعي لإعادة الأسئلة (ولا لنداءاتها)؛ السبب يصل التعليق والأسئلة السابقة باقية
+        reason = "؛ ".join(f"{f.get('channel')}: {f.get('reason')}" for f in failures) or "لا مقاطع جديدة"
+        raise RuntimeError(reason)
+    return bites, qa["failures"], False
+
+
 def _answering(bites: list[dict], cfg) -> list[dict]:
     """المقاطع التي تصلح إجابات (قضية 1938): القنوات تُعدّ للجولة التكميلية بما يجيب الأسئلة لا بأي مقطع. كانت Habertürk
     تُعدّ قناةً رابعة بتصريح بوتين وحده (مقطع سياق) فلم تجرِ الجولة، وخرجت الإجابات من ثلاث قنوات."""
@@ -1234,6 +1283,9 @@ def _process_topic(topic: dict, data: dict, cfg, client=None, fetch=None, now: d
         except Exception as exc:  # noqa: BLE001
             log.warning("تعذّر فتح قضية الموضوع %s: %s", topic.get("id"), str(exc)[:150])
         return "ready"
+    # إعادة الفيديوهات التي فشلت في موضوع جاهز (القضية 2121، meta_topics.retry_failed_videos): الأسئلة الجاهزة لا تُمحى إن فشلت
+    retry = qa.get("status") == "retry_failed" and bool(qa.get("retry_videos"))
+    before = dict(topic.get("qa") or {})
     qa["attempts"] = int(qa.get("attempts") or 0) + 1
     qa["at"] = now.isoformat()
     try:
@@ -1243,7 +1295,10 @@ def _process_topic(topic: dict, data: dict, cfg, client=None, fetch=None, now: d
             from .config import env
             client = Anthropic(api_key=env("ANTHROPIC_API_KEY", required=True))
         key = gemini_key(cfg)
-        if key:
+        if key and retry:
+            bites, failures, exhausted = retry_failed_bites(topic, data, cfg, key, qa, gemini_post, client, now)
+            qa["source"] = "gemini"
+        elif key:
             cached = load_bites_cache(topic, cfg, now)
             if cached:
                 bites, failures, exhausted = cached["bites"], cached.get("failures") or [], False
@@ -1374,6 +1429,7 @@ def _process_topic(topic: dict, data: dict, cfg, client=None, fetch=None, now: d
         qa.update(status="ready", titles=titles, questions=[meta_echo.public_question(qu) for qu in questions],
                   context=context, bites=[public_bite(b) for b in kept],
                   error="", extracted=len(bites))
+        qa.pop("retry_error", None)
         try:
             # القضية تُفتح هنا والأسئلة فيها (طلب صاحب المشروع 16/11)؛ قضية مفتوحة من قبل (إعادة طلب) يُكتب جسمها. إشعار
             # «جاهزة للاختيار» في الصندوق لا تعليقًا في القضية (تعليقها يرسل بريدًا لكل مشترك فيها، ولا شيء فيه لا يقوله الجسم)
@@ -1385,6 +1441,20 @@ def _process_topic(topic: dict, data: dict, cfg, client=None, fetch=None, now: d
                 raise
             log.warning("تعذّر فتح قضية الموضوع %s: %s", topic.get("id"), str(exc)[:150])
     except Exception as exc:  # noqa: BLE001 — موضوع واحد لا يوقف الباقي ولا التركيب
+        if retry:
+            # الأسئلة السابقة والملف الخاص باقيان كما كانا (لا يُكتب الملف إلا عند النجاح): الحالة تعود ready بسبب الإعادة
+            err = f"{type(exc).__name__}: {str(exc)[:200]}"
+            restored = {k: v for k, v in before.items() if k not in ("retry_videos", "requeued_at")}
+            restored.update(status="ready", retry_error=err, at=now.isoformat(), cost=qa.get("cost", before.get("cost")))
+            topic["qa"] = restored
+            log.warning("إعادة فيديوهات الموضوع %s: %s", topic.get("id"), err)
+            try:
+                review.comment(topic["topic_issue"], (cfg.path("youtube.meta_topics.script.texts.retry_failed") or
+                                                      "⚠️ تعذّرت إعادة الفيديوهات: {error}").format(error=err))
+                notify.say("questions_ready", cfg, topic["topic_issue"], title=topic["title"])
+            except Exception:  # noqa: BLE001
+                pass
+            return "ready"
         qa["status"] = "failed"
         qa["error"] = f"{type(exc).__name__}: {str(exc)[:200]}"
         log.warning("أسئلة الموضوع %s: %s", topic.get("id"), qa["error"])

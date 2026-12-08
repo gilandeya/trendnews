@@ -730,6 +730,11 @@ def finalize(issue_number: int, body: str, cfg, client=None) -> int:
     if topic.get("script_issue"):
         # المساران لحدث وسم واحد، أو إعادة وسم بعد فتح قضية السيناريو: لا سيناريو ثانٍ
         return 0
+    if (topic.get("qa") or {}).get("status") == "retry_failed" and qa_in_flight(topic, cfg, datetime.now(timezone.utc)):
+        # تُعاد الآن فيديوهات فشلت (القضية 2121) وسيُستبدل جسم القضية: سيناريو من التعليم القديم يضيع ما سيأتي
+        review.comment(issue_number, t.get("retry_pending", "⏳ تُعاد الفيديوهات التي فشلت — انتظر ثم أعد الوسم."))
+        review.remove_label(issue_number, "approved")
+        return 0
     try:
         priv = json.loads(meta_qa.private_path(topic["id"]).read_text(encoding="utf-8"))
     except (OSError, ValueError):
