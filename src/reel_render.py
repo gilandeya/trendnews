@@ -4017,7 +4017,7 @@ def _speaker_crop(clip: dict, cfg, deps: Deps, scene: dict | None = None) -> tup
         if res["tracks"] >= 2:
             meta["tracks"] = res["tracks"]
         redo = clip.get("crop_redo")
-        if redo == "face":
+        if redo in ("face", "wide"):
             # إعادة بعد غياب الوجه (ريل dba53e5c1da3): منطق المتكلم أخطأ فأكبر وجه
             return None, meta
         attempted = False
@@ -5985,6 +5985,19 @@ def _panel_crops(clip: dict, crop: dict, scene: dict, q, tile: tuple | None, fra
                 content = (content[0], content[1], content[2], max(min(content[3], round(lg["top"] * sh) - content[1]), 2))
         cx = crop["x"] + crop["w"] / 2 if crop.get("x") is not None and crop.get("w") else None
         tile_crop = fit_crop(sw, sh, content, tile[2], tile[3], cx, cfg) if tile else None
+        if clip.get("crop_redo") == "wide":
+            # الملاذ الأخير (ريل برج الفيصلية 8/12): لا قصّ يُبقي المتكلم في نافذته (أربعة وجوه في شاشة سي إن إن ترك المقسومة)، فالصورة
+            # كلها داخل النافذة بلا قصّ ويُملأ ما بقي بالكحلي: كل من في الصورة ظاهر، والمتكلم منهم
+            r, g, b = imaging.hex_rgb(cfg.path("brand.primary_color"))
+            clip["crop"].update(panel_q=q, tile_crop=tile_crop, frame_crop=None, bars=bars, ticker=ticker,
+                                wide={"x": content[0], "y": content[1], "w": content[2], "h": content[3]})
+            if lg["source"] != "none":
+                clip["crop"]["lower_graphics"] = lg
+            wide_expr = (f"crop={_even(content[2], content[2])}:{_even(content[3], content[3])}:{content[0]}:{content[1]},"
+                         f"scale=w={frame[2]}:h={frame[3]}:force_original_aspect_ratio=decrease,"
+                         f"pad={frame[2]}:{frame[3]}:(ow-iw)/2:(oh-ih)/2:color=0x{r:02X}{g:02X}{b:02X}")
+            tile_expr = f"crop={tile_crop['w']}:{tile_crop['h']}:{tile_crop['x']}:{tile_crop['y']}" if tile_crop else None
+            return tile_expr, wide_expr
         frame_crop = fit_crop(sw, sh, content, frame[2], frame[3], cx, cfg)
         keys: list = []
         if frame_crop["mode"] == "full_height" and crop.get("path"):
@@ -6156,9 +6169,12 @@ def _panel_scene(members: list[tuple[int, dict]], clips: dict, out: Path, cfg, d
             how = redo_choice(crop.get("source"))
             if how and lost_share(crop, float(clips[i]["seconds"])) >= share:
                 redo[i] = how
+    def all_lost(known: dict) -> dict:
+        # كل مقطع في اللوحة: المعاد بغيابه المحسوب، وغيره بفحص تركيبه (لا بديل له في redo_choice: أكبر وجه أو المنتصف)
+        return {i: known[i] if i in known else lost_share(clips[i].get("crop"), float(clips[i]["seconds"])) for i, _ in members}
     if not redo:
         notes.extend(first_notes)
-        return total
+        return _wide_pass(members, clips, out, cfg, deps, tmp, speakers, notes, nar_bg, nar_plan, bg_start, total, all_lost({}))
     before = {i: (clips[i].get("crop"), lost_share(clips[i].get("crop"), float(clips[i]["seconds"]))) for i in redo}
     alt = out.with_name(out.stem + "_redo" + out.suffix)
     second_notes: list = []
@@ -6185,7 +6201,8 @@ def _panel_scene(members: list[tuple[int, dict]], clips: dict, out: Path, cfg, d
                                                        before=round(before[i][1] * 100), after=round(after[i] * 100)))
             if isinstance(clips[i].get("crop"), dict):
                 clips[i]["crop"]["redo"] = {"how": redo[i], "lost_before": round(before[i][1], 2), "lost_after": round(after[i], 2)}
-        return total2
+        return _wide_pass(members, clips, out, cfg, deps, tmp, speakers, notes, nar_bg, nar_plan, bg_start, total2,
+                          all_lost({i: after[i] for i in redo}))
     for i in redo:
         clips[i]["crop"] = before[i][0]
     try:
@@ -6196,7 +6213,47 @@ def _panel_scene(members: list[tuple[int, dict]], clips: dict, out: Path, cfg, d
     for i in redo:
         notes.append(t["comment_face_redo_failed"].format(channel=dict(members)[i].get("channel_display", ""),
                                                           before=round(before[i][1] * 100)))
-    return total
+    return _wide_pass(members, clips, out, cfg, deps, tmp, speakers, notes, nar_bg, nar_plan, bg_start, total,
+                      all_lost({i: before[i][1] for i in redo}))
+
+
+def wide_candidates(lost: dict, share: float) -> list:
+    """(دالة خالصة) المقاطع التي بقي وجه متكلمها غائبًا عن نافذته share فأكثر من مدته بعد إعادة القصّ ← تُعرض صورتها كلها."""
+    return sorted(i for i, v in (lost or {}).items() if share > 0 and float(v) >= share)
+
+
+def _wide_pass(members, clips, out, cfg, deps, tmp, speakers, notes, nar_bg, nar_plan, bg_start, total, lost: dict) -> float:
+    """الملاذ الأخير بعد إعادة القصّ (ريل برج الفيصلية 8/12): ليفنت إرسين غاب عن نافذته 94% ثم 73% بعد الإعادة، لأن شاشة سي إن إن ترك
+    مقسومة بين أربعة وجوه ولا يعرف الكود أيها هو. مقطع بقي غيابه frame_check.wide_share فأكثر ← تُعاد اللوحة وصورته كاملة في نافذته
+    بلا قصّ (crop_redo = wide)، فيظهر هو ومن معه. يُعتمد بلا مقارنة غياب (الوجوه صغيرة في الصورة الكاملة فيعدّها الفحص غائبة).
+    العطل ← اللوحة كما هي."""
+    share = float((cfg.path("reel.render.crop.frame_check") or {}).get("wide_share", 0) or 0)
+    wide = wide_candidates(lost, share)
+    if not wide:
+        return total
+    alt = out.with_name(out.stem + "_wide" + out.suffix)
+    saved = {i: clips[i].get("crop") for i in wide}
+    trash: list = []
+    try:
+        for i in wide:
+            clips[i]["crop_redo"] = "wide"
+        total3 = _panel_scene_once(members, clips, alt, cfg, deps, tmp, speakers, trash, nar_bg, nar_plan, bg_start)
+    except Exception as exc:  # noqa: BLE001 -- الملاذ تحسين: العطل ← اللوحة كما هي
+        log.warning("تعذّر عرض الصورة كاملة لمقطع غاب وجهه: %s", str(exc)[:120])
+        for i in wide:
+            clips[i]["crop"] = saved[i]
+        return total
+    finally:
+        for i in wide:
+            clips[i].pop("crop_redo", None)
+    Path(alt).replace(out)
+    t = cfg.path("reel.render.texts")
+    for i in wide:
+        if isinstance(clips[i].get("crop"), dict):
+            clips[i]["crop"]["wide_after_lost"] = round(float(lost[i]), 2)
+        notes.append(t["comment_face_wide"].format(channel=dict(members)[i].get("channel_display", ""),
+                                                   lost=round(float(lost[i]) * 100)))
+    return total3
 
 
 def _panel_scene_once(members: list[tuple[int, dict]], clips: dict, out: Path, cfg, deps: Deps, tmp: Path, speakers: dict,

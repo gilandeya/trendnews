@@ -216,6 +216,9 @@ def load_config(path=None):
         if isinstance(dia, dict):
             dia["keep_source_marks"] = False
             dia["definite_tanween"] = False
+            # ريل برج الفيصلية (8/12): المصحح نداء ثانٍ يغيّر عدد النداءات؛ test_tashkeel_review_0812 يطلبه
+            if isinstance(dia.get("review"), dict):
+                dia["review"]["enabled"] = False
         mqa = ((((cfg.get("youtube") or {}).get("meta_topics") or {}).get("qa")) or {})
         if isinstance(mqa.get("balance"), dict):
             mqa["balance"] = {"sides": False, "channels": False}
