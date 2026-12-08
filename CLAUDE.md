@@ -2029,6 +2029,16 @@ step (`article.wide_days`).
 `edges.enabled: false` ← الضبط القديم. `render_version` = 99 (للقادم فقط، S11). `tests.helpers.load_config` يطفئه؛ الاختبار
 `tests/test_youtube.py:test_reel_speech_edges_2116`.
 
+## السياق لا يعيد كلام مقطعه (القضية 2116، 8/12) — `meta_script.repeats`
+
+الحادثة (المسودة `drafts/2026-12-08/3761a5b4bd02.json`): جملة قبل مقطع آيزنكوت («شدد آيزنكوت على تعذر قيام حكومة وحدة وطنية…») وأخرى بعده
+(«ويؤكد آيزنكوت استحالة تشكيل حكومة وحدة وطنية…») تعيدان كلامه. `repeats` (خالصة): كل جملة من كل جزء beats تُقارن بترجمة مقطعه الذي يليه
+وبمقطع الجزء السابق الذي قبله، بكلمات المضمون (`_content`: تطبيع، سابقة واحدة، ≥ `script.repeat.min_word_len`)، وتكرار = مشتركة ≥ `min_shared`
+ونسبتها ≥ `ratio` من كلمات الجملة. في `frame_problems` سبب لين (`REPEAT_PREFIX`) يُعاد إلى الكاتب في المحادثة، وبقاؤه بعد المحاولتين ←
+`drop_repeats`: تُحذف الجملة إن بقي لجزئها كلام يسمّي قائل مقطعه، والجزء بلا مقطع الذي كله تكرار يُحذف كله، وإلا تنبيه (`texts.repeat_dropped/kept`).
+وتعليمة `frame_message` صريحة: التمهيد يقول من القائل ولماذا يُسمع لا ماذا سيقول. `repeat.enabled: false` ← كما كان؛ `tests.helpers.load_config`
+يطفئه. الاختبار `tests/test_youtube.py:test_meta_context_repeat_2116`.
+
 ## Retired paths
 
 - **«مقال» (`src/article.py`, label `مقال`, `.github/workflows/article.yml`) and «طلب» (`src/request.py`, label `طلب`
