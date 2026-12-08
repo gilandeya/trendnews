@@ -2151,7 +2151,321 @@
     }
    ],
    "qa_requested_at": "2026-12-08T12:20:05.456064+00:00",
-   "selected_from": 2113
+   "selected_from": 2113,
+   "topic_issue": 2121,
+   "qa": {
+    "attempts": 1,
+    "at": "2026-12-08T12:21:30.882614+00:00",
+    "videos": [
+     {
+      "video_id": "59EeRT1XPLE",
+      "channel": "CNN Türk",
+      "bloc": "turkish",
+      "minutes": 27.6,
+      "bites": 0,
+      "rejected": 0,
+      "error": "Gemini: لا ناتج مقبول (SAFETY:invalid_json)"
+     },
+     {
+      "video_id": "n1qQgm1iFbc",
+      "channel": "CNN",
+      "bloc": "english",
+      "minutes": 5.2,
+      "bites": 5,
+      "rejected": 0
+     },
+     {
+      "video_id": "1dBPaSEW-Bc",
+      "channel": "الميادين",
+      "bloc": "arabic",
+      "minutes": 20.3,
+      "bites": 1,
+      "rejected": 0
+     }
+    ],
+    "video_scores": {
+     "n1qQgm1iFbc": 1,
+     "59EeRT1XPLE": 2,
+     "1dBPaSEW-Bc": 0
+    },
+    "gemini_cost": 0.4112,
+    "gemini_rejected": 0,
+    "channels": 2,
+    "answer_channels": 1,
+    "originals": [
+     {
+      "bite_id": "n1qQgm1iFbc:g494",
+      "source_channel": "",
+      "found": false,
+      "queries": [
+       "Nada Bashir CNN Faisaliah tower drone attack Riyadh",
+       "ندى بشير CNN برج الفيصلية الرياض مسيرة خطاب",
+       "Nada Bashir"
+      ],
+      "candidate": "CYuLMNhBYtI",
+      "candidates": [
+       "Fsn6z91Q4Mc",
+       "c3pZTDNqfx8",
+       "CYuLMNhBYtI"
+      ],
+      "reason": "لم يُعثر على الكلام"
+     },
+     {
+      "bite_id": "1dBPaSEW-Bc:g78",
+      "source_channel": "",
+      "found": false,
+      "queries": [
+       "يحيى سريع برج الفيصلية الرياض",
+       "Yahya Saree Faisaliyah tower Riyadh statement",
+       "يحيى سريع"
+      ],
+      "candidate": "rzSvak_XFT4",
+      "candidates": [
+       "JplpRew3meM",
+       "Q4DtvKJRpWk",
+       "rzSvak_XFT4"
+      ],
+      "reason": "لم يُعثر على الكلام"
+     }
+    ],
+    "originals_found": 0,
+    "read_dropped": 2,
+    "read_dropped_speakers": [
+     "ندى بشير",
+     "يحيى سريع"
+    ],
+    "source": "gemini",
+    "failures": [
+     {
+      "video_id": "59EeRT1XPLE",
+      "channel": "CNN Türk",
+      "reason": "Gemini: لا ناتج مقبول (SAFETY:invalid_json)"
+     }
+    ],
+    "unproven": 0,
+    "audit": {
+     "checked": 4,
+     "errors": 0,
+     "dropped": []
+    },
+    "plan": {
+     "attempts": [
+      {
+       "model": "claude-sonnet-5",
+       "stop_reason": "tool_use",
+       "bites": 4,
+       "rows": 5,
+       "raw_type": "list",
+       "answers": 7,
+       "bad_n": 0,
+       "error": ""
+      }
+     ]
+    },
+    "verify": {
+     "checked": 4,
+     "ok": 4,
+     "no_match": 0,
+     "failed": 0,
+     "no_text": 0,
+     "left": 0,
+     "audio_seconds": 196,
+     "skipped": "",
+     "unit_log": [
+      {
+       "unit": "n1qQgm1iFbc@444",
+       "seconds": 53,
+       "cut": false,
+       "kb": 4739,
+       "sections": 1
+      }
+     ],
+     "cut_off": 0,
+     "units": 1,
+     "seconds": 76
+    },
+    "capped": 2,
+    "selected_seconds": 0.0,
+    "status": "ready",
+    "titles": [
+     "ما دلالة استهداف الحوثيين برج الفيصلية في الرياض؟",
+     "لماذا كثّف الحوثيون هجماتهم على السعودية مؤخرًا؟",
+     "ما الخطر الذي يهدد المدنيين في السعودية بعد الهجوم؟"
+    ],
+    "questions": [
+     {
+      "text": "ما دلالة استهداف برج الفيصلية في الرياض من قِبل الحوثيين؟",
+      "answers": [
+       {
+        "n": 1,
+        "fit": "direct",
+        "view": "البرج رمز اقتصادي ومدني بارز",
+        "side": "الحوثيون",
+        "view_count": 1,
+        "selected": false,
+        "bite_id": "n1qQgm1iFbc:g464"
+       }
+      ]
+     },
+     {
+      "text": "ما الهجمات الأخرى التي ترافقت مع استهداف البرج؟",
+      "answers": [
+       {
+        "n": 2,
+        "fit": "direct",
+        "view": "اعتراض عدة مسيّرات استهدفت الرياض والجنوب",
+        "side": "السعودية",
+        "view_count": 1,
+        "selected": false,
+        "bite_id": "n1qQgm1iFbc:g530"
+       }
+      ]
+     },
+     {
+      "text": "ما أسباب تصعيد الحوثيين ضرباتهم على السعودية؟",
+      "answers": [
+       {
+        "n": 3,
+        "fit": "direct",
+        "view": "رد على هجمات التحالف في صنعاء",
+        "side": "الحوثيون",
+        "view_count": 1,
+        "selected": false,
+        "bite_id": "n1qQgm1iFbc:g569"
+       }
+      ]
+     },
+     {
+      "text": "ما أبرز المخاوف من استمرار الهجمات الحوثية على السعودية؟",
+      "answers": [
+       {
+        "n": 3,
+        "fit": "direct",
+        "view": "استهداف مواقع وبنى تحتية مدنية إضافية",
+        "side": "السعودية",
+        "view_count": 1,
+        "selected": false,
+        "bite_id": "n1qQgm1iFbc:g569"
+       }
+      ]
+     },
+     {
+      "text": "هل أدى الهجوم على برج الفيصلية إلى خسائر بشرية؟",
+      "answers": [
+       {
+        "n": 4,
+        "fit": "direct",
+        "view": "لا خسائر بشرية حتى الآن",
+        "side": "السعودية",
+        "view_count": 1,
+        "selected": false,
+        "bite_id": "n1qQgm1iFbc:g605"
+       }
+      ]
+     }
+    ],
+    "context": [],
+    "bites": [
+     {
+      "bite_id": "n1qQgm1iFbc:g464",
+      "video_id": "n1qQgm1iFbc",
+      "channel": "CNN",
+      "bloc": "english",
+      "orientation": "أمريكي ليبرالي",
+      "speaker": "ندى بشير",
+      "speaker_original": "Nada Bashir",
+      "speaker_role": "مراسلة سي إن إن",
+      "is_host": false,
+      "type": "fact",
+      "start": 464.2,
+      "end": 494.18,
+      "summary_ar": "مراسلة سي إن إن توضح أن استهداف برج الفيصلية يأتي في إطار تصعيد الحوثيين لضرب المواقع الحيوية في السعودية.",
+      "setting": "studio",
+      "source_channel": "",
+      "voice": "analyst",
+      "original_of": null,
+      "heard": true,
+      "speaker_proof": "chyron",
+      "audited": true
+     },
+     {
+      "bite_id": "n1qQgm1iFbc:g530",
+      "video_id": "n1qQgm1iFbc",
+      "channel": "CNN",
+      "bloc": "english",
+      "orientation": "أمريكي ليبرالي",
+      "speaker": "ندى بشير",
+      "speaker_original": "Nada Bashir",
+      "speaker_role": "مراسلة سي إن إن",
+      "is_host": false,
+      "type": "fact",
+      "start": 530.82,
+      "end": 564.62,
+      "summary_ar": "مراسلة سي إن إن تؤكد اعتراض طائرات مسيّرة فوق الرياض وتذكّر بتحذير الحوثيين المسبق باعتبار البرج هدفًا مشروعًا.",
+      "setting": "studio",
+      "source_channel": "",
+      "voice": "analyst",
+      "original_of": null,
+      "heard": true,
+      "speaker_proof": "chyron",
+      "audited": true
+     },
+     {
+      "bite_id": "n1qQgm1iFbc:g569",
+      "video_id": "n1qQgm1iFbc",
+      "channel": "CNN",
+      "bloc": "english",
+      "orientation": "أمريكي ليبرالي",
+      "speaker": "ندى بشير",
+      "speaker_original": "Nada Bashir",
+      "speaker_role": "مراسلة سي إن إن",
+      "is_host": false,
+      "type": "opinion",
+      "start": 564.8,
+      "end": 596.74,
+      "summary_ar": "مراسلة سي إن إن تشير إلى تصاعد وتيرة الهجمات الحوثية ومخاوف استمرار استهداف البنية التحتية المدنية بالسعودية.",
+      "setting": "studio",
+      "source_channel": "",
+      "voice": "analyst",
+      "original_of": null,
+      "heard": true,
+      "speaker_proof": "chyron",
+      "audited": true
+     },
+     {
+      "bite_id": "n1qQgm1iFbc:g605",
+      "video_id": "n1qQgm1iFbc",
+      "channel": "CNN",
+      "bloc": "english",
+      "orientation": "أمريكي ليبرالي",
+      "speaker": "ندى بشير",
+      "speaker_original": "Nada Bashir",
+      "speaker_role": "مراسلة سي إن إن",
+      "is_host": false,
+      "type": "opinion",
+      "start": 605.8,
+      "end": 619.36,
+      "summary_ar": "مراسلة سي إن إن تحذر من الخطر الكبير على المدنيين نتيجة استمرار الهجمات الحوثية على السعودية.",
+      "setting": "studio",
+      "source_channel": "",
+      "voice": "analyst",
+      "original_of": null,
+      "heard": true,
+      "speaker_proof": "chyron",
+      "audited": true
+     }
+    ],
+    "error": "",
+    "extracted": 4,
+    "cost": {
+     "claude": {
+      "claude-haiku-5-5": 0.00117,
+      "claude-sonnet-5": 0.01662
+     },
+     "gemini": 0.4112,
+     "proxy_bytes": 4853228
+    }
+   }
   },
   {
    "id": "a2109f9a83bd",
