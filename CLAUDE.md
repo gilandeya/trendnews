@@ -2029,6 +2029,30 @@ step (`article.wide_days`).
 `edges.enabled: false` ← الضبط القديم. `render_version` = 99 (للقادم فقط، S11). `tests.helpers.load_config` يطفئه؛ الاختبار
 `tests/test_youtube.py:test_reel_speech_edges_2116`.
 
+## ملاحظات ريل آيزنكوت (القضية 2116، 8/12) — `tests/test_youtube.py:test_reel_footage_bg_2116`، `test_reel_notes_2116`
+
+المسودة `drafts/2026-12-08/3761a5b4bd02.json`. `render_version` = 100 (للقادم فقط، S11). `tests.helpers.load_config` يطفئ كل ما يلي.
+- **خلفية كحلية طوال الريل:** المرشّحون الأربعة برامج أستوديو من قناة الغد رفضها Gemini، ولا قناة إسرائيلية بين المسموحة، ولا بحث بعد الرفض.
+  `reel_hook_search.allowed_channel_names`: `hook_search.channels` (أُضيفت i24NEWS وكان وTimes of Israel…) ومعها أسماء قنوات مصادرنا
+  (`include_source_channels`). `_footage_retry`: فحص Gemini رأى المرشّحين ولم يقبل أحدًا ← جولة بحث بعبارات `queries_system_footage` (لغة البلد
+  وحروفها ثم الإنجليزية) ونافذة retry بلا ما جُرّب (`_attempt(skip=)`)، ثم فحص الجدد، والمقبول أولًا (`footage_retry`).
+- **لا بلاطات لفيديوهات التحليل (طلب صاحب المشروع):** مع الخلفية المتصلة و`continuous_bg.panel_tiles: false` (`reel_render.panel_tiles`)
+  لوحة الإجابات المتعددة بلا بلاطات ولا مقدمة ولا انبثاق: الإجابات تتتابع في الإطار البارز فوق فيديو الحدث كإجابة واحدة
+  (`_panel_scene_once`، `on_track`)، و`reel_script.panel_intro` صفر فيصدق التقدير والجدول.
+- **«في إسرائيلِ»:** `tts.diptote_case` بعد `consistent_forms` في `_speech`: أسماء البلاد الممنوعة من الصرف (`diptote_names`: كلمة واحدة بلا «ال»
+  من معجم الخرائط + `reel.tts.diptotes.extra` − `skip`) بسابقة حرف أو حرفين: الكسرة والتنوين ← فتحة (والضمة المنوَّنة ← ضمة)؛ وقاعدة في برومبت التشكيل.
+- **«فرانس أربعة… وعشرين»:** `tts.join_number_taa` في `spoken_line` بعد الأرقام: تاء الجزء الأول من العدد المركّب تُنوَّن بإعراب العقد فلا يقف الصوت
+  عندها (`reel.tts.numbers.join_taa`).
+- **«حزب | يشار» في مقطعين:** `_split_mid(..., cfg)` يقسم المقطع الذي لا يسع قبل كلمة تبدأ عبارة (`clause_lines.split_before` أو عطف ملتصق)
+  أقرب إلى المنتصف، وغيرها بغرامة `phrase_penalty`.
+- **خريطة إسرائيل مرتين:** `_prepare_maps` لا يرسم خريطة ملخصها (`reel_map.summary`) كخريطة الجملة السابقة مباشرة (`reel.maps.skip_repeat`؛
+  `render_maps[..].repeat`)، فتأخذ الجملة خلفيتها.
+- **بقع بنفسجية تحت الأقدام:** `reel_cartoon.key_shadow_mask`: ظل بلون المفتاح أغمق (ميل ≥ `shadows.min_tint` وقنوات قوية متقاربة ≤ `max_spread`)
+  متصل بالشفاف يُحذف في `cutout` و`clean_file` وطبقات `exclusive_files`. ورسم لم يطابق الفكرة في القراءة العمياء (`reading.verdict` غير match)
+  مربعه غير معلَّم (`scene.unchecked_if_unread`).
+- **«الرصيد نحو ? حرف»:** `tts.el_remaining` يحفظ السبب في `EL_BALANCE_ERROR` (401/403 ← no_permission)، و`VoiceSession.note` يكتب `used_unknown`
+  بالسبب (`balance_reasons`: فعّل User → Read في مفتاح ElevenLabs).
+
 ## السياق لا يعيد كلام مقطعه (القضية 2116، 8/12) — `meta_script.repeats`
 
 الحادثة (المسودة `drafts/2026-12-08/3761a5b4bd02.json`): جملة قبل مقطع آيزنكوت («شدد آيزنكوت على تعذر قيام حكومة وحدة وطنية…») وأخرى بعده

@@ -112,11 +112,13 @@ def call_judge_titles(items: list[dict], event: str, cfg, client=None) -> dict:
             for r in rows if isinstance(r, dict)}
 
 
-def call_make_queries(script: dict, draft: dict, cfg, client=None, broad: bool = False) -> list[str]:
-    """broad: المحاولة الثانية — عبارات أعمّ (الحدث ومكانه دون تفاصيل بصرية) بتعليمتها الخاصة."""
+def call_make_queries(script: dict, draft: dict, cfg, client=None, broad: bool | str = False) -> list[str]:
+    """broad: المحاولة الثانية — عبارات أعمّ (الحدث ومكانه دون تفاصيل بصرية) بتعليمتها الخاصة؛ "footage": جولة اللقطات الميدانية
+    بعد أن رفض Gemini كل المرشّحين (القضية 2116)."""
     hcfg = cfg.path("reel.hook_search")
     resp = llm.create(client or _client(), cfg=cfg, model=hcfg.get("model", "haiku"), max_tokens=int(hcfg.get("queries_max_tokens", 400)),
-                      system=hcfg.get("queries_system_broad" if broad else "queries_system", ""), tools=[MAKE_QUERIES_TOOL],
+                      system=hcfg.get({True: "queries_system_broad", "footage": "queries_system_footage"}.get(broad, "queries_system"),
+                                      "") or hcfg.get("queries_system", ""), tools=[MAKE_QUERIES_TOOL],
                       tool_choice={"type": "tool", "name": MAKE_QUERIES_TOOL["name"]},
                       messages=[{"role": "user", "content": "الحدث: " + reel_event(script, draft)}])
     qs = _tool_input(resp, MAKE_QUERIES_TOOL["name"]).get("queries")
@@ -187,12 +189,30 @@ def rank_candidates(cands: list[dict], cfg, now: datetime | None = None) -> list
     return sorted(cands, key=key, reverse=True)
 
 
-def channel_allowed(channel: str, hcfg) -> bool:
+def allowed_channel_names(cfg) -> list[str]:
+    """قائمة القنوات المسموحة: hook_search.channels، ومعها أسماء قنوات مصادرنا (channels: name/name_ar/name_latin) حين
+    include_source_channels (القضية 2116: قناة إسرائيلية نجمع منها لم تكن مسموحة للقطات)."""
+    hcfg = cfg.path("reel.hook_search") or {}
+    names = [str(n) for n in hcfg.get("channels", []) if str(n).strip()]
+    if hcfg.get("include_source_channels"):
+        for ch in cfg.get("channels") or []:
+            if not isinstance(ch, dict) or ch.get("active") is False:
+                continue
+            for key in ("name", "name_ar", "name_latin"):
+                v = str(ch.get(key) or "").strip()
+                if len(v) >= 3 and v not in names:
+                    names.append(v)
+    return names
+
+
+def channel_allowed(channel: str, hcfg, names: list[str] | None = None) -> bool:
     low = (channel or "").casefold()
-    return any(str(n).casefold() in low for n in hcfg.get("channels", []) if str(n).strip())
+    pool = names if names is not None else [str(n) for n in hcfg.get("channels", []) if str(n).strip()]
+    return any(n.casefold() in low for n in pool)
 
 
-def _attempt(draft: dict, script: dict, topic_date: str, cfg, deps: HookDeps, broad: bool, budget: list) -> tuple[list[dict], dict]:
+def _attempt(draft: dict, script: dict, topic_date: str, cfg, deps: HookDeps, broad: bool | str, budget: list,
+             skip: set | None = None) -> tuple[list[dict], dict]:
     """محاولة بحث واحدة ← (مرشّحون مرتّبون بسرعة الانتشار أو المشاهدات، rank_candidates، تشخيصها). budget[0] = ما بقي من طلبات search.list للمحاولتين معًا."""
     hcfg = cfg.path("reel.hook_search")
     # المحاولة الثانية أوسع نافذةً لأن الحدث قد يُغطّى قبله أو بعده بأيام أكثر مما قدّرنا
@@ -204,6 +224,7 @@ def _attempt(draft: dict, script: dict, topic_date: str, cfg, deps: HookDeps, br
                   "rejected_channels": []}
     seen: dict[str, dict] = {}
     rejected: list[str] = []
+    names = allowed_channel_names(cfg)
     for q in queries:
         raw = ok = 0
         for duration in hcfg.get("durations", ["short", "medium"]):
@@ -212,9 +233,9 @@ def _attempt(draft: dict, script: dict, topic_date: str, cfg, deps: HookDeps, br
             budget[0] -= 1
             for r in deps.yt_search(q, after, before, int(hcfg.get("search_results", 15)), duration) or []:
                 raw += 1
-                if channel_allowed(r.get("channel", ""), hcfg):
+                if channel_allowed(r.get("channel", ""), hcfg, names):
                     ok += 1
-                    if r.get("video_id") and r["video_id"] not in seen:
+                    if r.get("video_id") and r["video_id"] not in seen and r["video_id"] not in (skip or ()):
                         seen[r["video_id"]] = r
                 else:
                     name = str(r.get("channel", "")).strip()
@@ -338,9 +359,36 @@ def pick_hook_candidates(draft: dict, cfg, deps: HookDeps | None = None) -> None
             vet = {"error": str(exc)[:150]}
         if vet.get("skipped") != "disabled":
             search["gemini_vet"] = vet
+        cands = _footage_retry(draft, script, topic_date, cfg, deps, budget, cands, vet, search)
     search["picked"] = [c["video_id"] for c in cands]
     draft["hook_candidates"] = cands
     draft["hook_search"] = search
+
+
+def _footage_retry(draft: dict, script: dict, topic_date: str, cfg, deps: HookDeps, budget: list, cands: list[dict], vet: dict,
+                   search: dict) -> list[dict]:
+    """جولة اللقطات الميدانية (القضية 2116): فحص Gemini رأى المرشّحين كلهم ولم يقبل أحدًا (برامج أستوديو) ← بحث أخير بعبارات
+    queries_system_footage ونافذة retry_days بلا ما جُرّب، ثم فحص الجدد؛ يُقدَّم المقبول منهم، والقدامى بعدهم (الفحص البصري في
+    التركيب قد يجد ما فات). لا ترفع."""
+    fr = cfg.path("reel.hook_search.footage_retry") or {}
+    if not fr.get("enabled") or not cands or int(vet.get("checked") or 0) == 0 or int(vet.get("ok") or 0) > 0 \
+            or int(vet.get("errors") or 0) >= int(vet.get("checked") or 0):
+        return cands
+    try:
+        new, diag = _attempt(draft, script, topic_date, cfg, deps, "footage", budget, skip={c["video_id"] for c in cands})
+        diag["footage"] = True
+        search["attempts"].append(diag)
+        new = new[:int(fr.get("max_candidates", 4))]
+        if not new:
+            return cands
+        vet2 = gemini_vet(new, draft, cfg)
+        search["footage_vet"] = vet2
+        ok = [c for c in new if c.get("gemini")]
+        return ok + cands + [c for c in new if not c.get("gemini")]
+    except Exception as exc:  # noqa: BLE001 -- جولة تحسينية لا تُسقط السيناريو
+        from . import reel_clips
+        search["footage_error"] = reel_clips.scrub_text(str(exc))[:150]
+        return cands
 
 
 # ───────────────────────────── الصفيحة والتصنيف ─────────────────────────────

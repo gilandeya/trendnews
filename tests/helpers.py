@@ -106,12 +106,15 @@ def load_config(path=None):
         # المشهد المبني قطعةً قطعة (28/11) يغيّر مسار الكاريكاتير الذي تثبّته اختبارات القطع المنفصلة؛ test_reel_cartoon_scene_2811 يطلبه
         if isinstance(cfg.get("reel", {}).get("cartoon", {}).get("scene"), dict):
             cfg["reel"]["cartoon"]["scene"]["enabled"] = False
+            cfg["reel"]["cartoon"]["scene"]["unchecked_if_unread"] = False   # القضية 2116
             # تنقية الطبقات (القضية 2101) تغيّر طبقات المشهد المزيَّفة المثبَّتة؛ test_reel_cartoon_exclusive_2101 يطلبها
             if isinstance(cfg["reel"]["cartoon"]["scene"].get("exclusive"), dict):
                 cfg["reel"]["cartoon"]["scene"]["exclusive"]["enabled"] = False
         # حذف الجزر المصبوغة بلون المفتاح (السيناريو 2054) يغيّر قصّ القطع المثبّت؛ test_reel_cartoon_reading_2054 يطلبه
         if isinstance(cfg.get("reel", {}).get("cartoon", {}).get("islands"), dict):
             cfg["reel"]["cartoon"]["islands"]["enabled"] = False
+        if isinstance(cfg.get("reel", {}).get("cartoon", {}).get("shadows"), dict):
+            cfg["reel"]["cartoon"]["shadows"]["enabled"] = False   # القضية 2116
         # إعادة بناء السياق (28/11) نداء نموذج حين يسقط مقطع سياق؛ test_reel_context_rebuild_2811 يطلبه
         if isinstance(rcfg.get("context_rebuild"), dict):
             rcfg["context_rebuild"]["enabled"] = False
@@ -142,6 +145,13 @@ def load_config(path=None):
             cfg["reel"]["figures"]["enabled"] = False
         if isinstance(((cfg.get("reel") or {}).get("maps") or {}).get("drift"), dict):
             cfg["reel"]["maps"]["drift"]["enabled"] = False
+        if isinstance((cfg.get("reel") or {}).get("maps"), dict):
+            cfg["reel"]["maps"]["skip_repeat"] = False   # القضية 2116
+        tts_c = (cfg.get("reel") or {}).get("tts") or {}
+        if isinstance(tts_c.get("diptotes"), dict):
+            tts_c["diptotes"]["enabled"] = False
+        if isinstance(tts_c.get("numbers"), dict):
+            tts_c["numbers"]["join_taa"] = False
         # الإجابة الأم وصداها (23/11) تعيد ترتيب الإجابات وتضيف مفتاحًا إلى qa؛ test_meta_echo_2311 يطلبها
         echo_c = (((cfg.get("youtube") or {}).get("meta_topics") or {}).get("qa") or {}).get("echo")
         if isinstance(echo_c, dict):
@@ -212,6 +222,12 @@ def load_config(path=None):
         gvet = ((cfg.get("reel") or {}).get("hook_search") or {}).get("gemini_vet")
         if isinstance(gvet, dict):
             gvet["enabled"] = False
+        hsr = (cfg.get("reel") or {}).get("hook_search")
+        if isinstance(hsr, dict):
+            # القضية 2116: قنوات المصادر وجولة اللقطات تغيّر قوائم المرشّحين التي تثبّتها الاختبارات القديمة
+            hsr["include_source_channels"] = False
+            if isinstance(hsr.get("footage_retry"), dict):
+                hsr["footage_retry"]["enabled"] = False
         vfy = (((cfg.get("reel") or {}).get("maps") or {}).get("auto_detect") or {}).get("verify")
         if isinstance(vfy, dict):
             vfy["arrows"] = False

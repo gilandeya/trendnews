@@ -273,6 +273,7 @@ def cutout(img, cfg, crop: bool = True):
         for k in strong:
             out[..., k] = np.where(soft, np.minimum(out[..., k], cap), out[..., k])
     rgba = np.dstack([np.clip(out, 0, 255), alpha * 255]).astype(np.uint8)
+    rgba[key_shadow_mask(rgba, key, cfg), 3] = 0
     rgba = drop_key_islands(rgba, key, cfg)
     if not crop:
         return Image.fromarray(rgba, "RGBA")
@@ -374,6 +375,47 @@ def clear_key_holes(img, cfg):
 _CLEANED: dict = {}
 
 
+def key_shadow_mask(rgba, key, cfg):
+    """ظلال مصبوغة بلون المفتاح (القضية 2116؛ دالة خالصة على مصفوفة RGBA): تحت أقدام الشخصيات رسم المولّد ظلًّا هو لون المفتاح
+    نفسه أغمق قليلًا (نحو 183،37،173 لمفتاح FF00FF)، فبعُد عن المفتاح أكثر من key_tolerance فلم يُقصّ، وهو ملتصق بالرسم فلم تمسّه
+    الفراغات ولا الجزر، فظهر بقعًا بنفسجية. البكسل الظلّ: معتم، ميله إلى لون المفتاح (أدنى قنواته القوية ناقص أعلى الضعيفة) ≥ min_tint،
+    وقنواته القوية متقاربة (≤ max_spread) فلا يُحسب ثوب بنفسجي عاديّ؛ ويُحذف من الظلال ما اتصل منها بالشفاف وحده. enabled: false ← لا شيء."""
+    import cv2
+    import numpy as np
+    sc = ccfg(cfg).get("shadows") or {}
+    alpha = rgba[..., 3] > 127
+    if not sc.get("enabled", False):
+        return np.zeros(alpha.shape, bool)
+    strong = [k for k in range(3) if key[k] >= 200]
+    weak = [k for k in range(3) if key[k] < 200]
+    if not strong or not weak:
+        return np.zeros(alpha.shape, bool)
+    rgb = rgba[..., :3].astype(np.int32)
+    lo, hi = rgb[..., strong].min(axis=2), rgb[..., strong].max(axis=2)
+    tint = lo - rgb[..., weak].max(axis=2)
+    cand = (alpha & (tint >= int(sc.get("min_tint", 80))) & (hi - lo <= int(sc.get("max_spread", 50)))).astype(np.uint8)
+    if not cand.any():
+        return cand.astype(bool)
+    n, lab = cv2.connectedComponents(cand, connectivity=8)
+    clear = cv2.dilate((~alpha).astype(np.uint8), np.ones((3, 3), np.uint8)) > 0
+    touch = set(np.unique(lab[clear & (cand > 0)])) - {0}
+    return np.isin(lab, list(touch)) if touch else np.zeros(alpha.shape, bool)
+
+
+def clear_key_shadows(img, cfg):
+    """قطعة RGBA بلا ظلالها المصبوغة بلون المفتاح (key_shadow_mask)؛ None إن لم يكن فيها ظل."""
+    import numpy as np
+    from PIL import Image
+    from . import imaging
+    arr = np.asarray(img.convert("RGBA")).copy()
+    key = np.array(imaging.hex_rgb(str(ccfg(cfg).get("key_color", "#FF00FF"))), np.int32)
+    m = key_shadow_mask(arr, key, cfg)
+    if not m.any():
+        return None
+    arr[m, 3] = 0
+    return Image.fromarray(arr, "RGBA")
+
+
 def clean_file(path: Path, cfg) -> Path:
     """ملف القطعة كما يدخل التركيب: نسخة بلا فراغات بلون المفتاح في مجلد مؤقت إن وُجدت (لا يُكتب فوق ملف المسودة)، وإلا الملف نفسه.
     أي عطل ← الملف نفسه (القطعة تُركَّب كما كانت)."""
@@ -384,6 +426,9 @@ def clean_file(path: Path, cfg) -> Path:
         from PIL import Image
         import tempfile
         fixed = clear_key_holes(Image.open(path), cfg)
+        # القضية 2116: والظلال المصبوغة بلون المفتاح تحت الأقدام
+        shade = clear_key_shadows(fixed if fixed is not None else Image.open(path), cfg)
+        fixed = shade if shade is not None else fixed
         out = path
         if fixed is not None:
             out = Path(tempfile.mkdtemp(prefix="cartoon_")) / path.name
@@ -653,6 +698,7 @@ def exclusive_files(rec: dict, pieces: list[dict], cfg) -> list[dict]:
             if lay is None:
                 continue
             f = d / f"layer_{k}.png"
+            lay = clear_key_shadows(lay, cfg) or lay   # طبقة من بكسلات المشهد تحمل ظلاله المصبوغة (القضية 2116)
             lay.save(f, "PNG")
             out.append({**p, "file": f})
         return out
@@ -715,6 +761,11 @@ def review_lines(d: dict, cfg, image_url: str = "") -> list[str]:
     # شخص حقيقي (accusatory) فيبقى غير معلَّم حتى يراه المراجع
     mark = "x" if ccfg(cfg).get("default_checked", True) else " "
     if scfg(cfg).get("unchecked_if_accusatory", True) and any(r.get("accusatory") for r in rec.get("relations") or []):
+        mark = " "
+    # القضية 2116: رسم قرأه المشاهد بغير الفكرة بعد إعادته («ثلاثة رجال يتنازعون حقيبة لا يُعرف من هم») ظهر في الريل لأن المربع معلَّم
+    # من البداية؛ الرسم يبقى معروضًا (قرار 3/12) والمربع غير معلَّم حتى يقبله المراجع
+    verdict = (rec.get("reading") or {}).get("verdict") if isinstance(rec.get("reading"), dict) else None
+    if scfg(cfg).get("unchecked_if_unread", False) and verdict and verdict != "match":
         mark = " "
     out += [f"  - [{mark}] {t.get('approve', 'استعمله خلفيةً للهوك')} <!-- cartoonok:{d['id']} -->", ""]
     return out

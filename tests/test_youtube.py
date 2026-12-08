@@ -6412,7 +6412,8 @@ def test_tts_elevenlabs() -> None:
         el_calls.clear()
         s = tts.VoiceSession(cfg, get=lambda *a: (_ for _ in ()).throw(RuntimeError("403")), post=make_post(), google=google)
         s.synthesize("جملة", female)
-        check("رصيد مجهول (لا صلاحية قراءة): يُجرَّب ElevenLabs", len(el_calls) == 1 and "?" in s.note(), s.note())
+        check("رصيد مجهول (لا صلاحية قراءة): يُجرَّب ElevenLabs", len(el_calls) == 1 and "صلاحية" in s.note()
+              and "?" not in s.note(), s.note())
 
         os.environ.pop("ELEVENLABS_API_KEY")
         google_calls.clear()
@@ -11982,6 +11983,157 @@ def test_reel_speech_edges_2116() -> None:
           and "/0.030" in reel_render._gate_filter(clip, cfg))
     check("2116: الإعداد مفعَّل في config.yaml", cfg.path("reel.render.exact.edges.enabled") is True and cfg.path("reel.render.version") >= 99)
 
+
+def test_reel_footage_bg_2116() -> None:
+    """القضية 2116: ريل آيزنكوت خرج كحليًا كله: المرشّحون الأربعة برامج أستوديو من قناة الغد رفضها Gemini، ولا قناة إسرائيلية في
+    القائمة المسموحة، ولا بحث بعد الرفض. وطلب صاحب المشروع: فيديو الحدث خلف الريل كله، والإجابات فوقه لا بلاطات فيديوهات التحليل."""
+    import copy
+    import os
+    import tempfile
+    from pathlib import Path
+
+    import numpy as np
+
+    from src import reel_hook_search, reel_render, reel_script
+    from src.config import load_config as real_load
+    cfg = real_load()
+    names = reel_hook_search.allowed_channel_names(cfg)
+    src_names = [str(ch.get("name_ar") or "") for ch in cfg.get("channels") or [] if isinstance(ch, dict) and ch.get("name_ar")
+                 and ch.get("active") is not False]
+    check("2116: قنوات مصادرنا والقنوات الإسرائيلية مسموحة للقطات", "i24NEWS" in names and src_names
+          and src_names[0] in names, names[-10:])
+    hits = {False: [("s1", "Alghad TV"), ("s2", "Alghad TV")], "footage": [("s1", "Alghad TV"), ("f1", "i24NEWS English")]}
+    asked = []
+
+    def search(q, a, b, n, dur):
+        return [{"video_id": v, "channel": ch, "title": v, "published": "2026-12-07T10:00:00Z"} for v, ch in hits.get(q, [])]
+
+    def make_queries(s_, d, c, broad=False):
+        asked.append(broad)
+        return [broad]
+    deps = reel_hook_search.HookDeps(yt_search=search, yt_details=lambda ids: {i: {"duration": 100, "views": 10} for i in ids},
+                                     make_queries=make_queries,
+                                     judge_titles=lambda items, e, c: {i["video_id"]: {"relevant": True, "footage": False} for i in items})
+
+    def vet(cands, draft, c, **k):
+        ok = 0
+        for x in cands:
+            if x["video_id"] == "f1":
+                x["gemini"] = {"start": 3, "end": 9, "impact": 1, "desc": "الكنيست"}
+                ok += 1
+        cands.sort(key=lambda x: not x.get("gemini"))
+        return {"checked": len(cands), "ok": ok, "rejected": [], "errors": 0}
+    saved, old = reel_hook_search.gemini_vet, os.environ.get("YOUTUBE_API_KEY")
+    reel_hook_search.gemini_vet = vet
+    os.environ["YOUTUBE_API_KEY"] = "k"
+    try:
+        draft = {"script": {"title": "هل نجح آيزنكوت؟"}, "topic_date": "2026-12-08"}
+        reel_hook_search.pick_hook_candidates(draft, cfg, deps)
+        off = copy.deepcopy(cfg)
+        off["reel"]["hook_search"]["footage_retry"]["enabled"] = False
+        draft2 = {"script": {"title": "هل نجح آيزنكوت؟"}, "topic_date": "2026-12-08"}
+        asked2 = len(asked)
+        reel_hook_search.pick_hook_candidates(draft2, off, deps)
+    finally:
+        reel_hook_search.gemini_vet = saved
+        if old is None:
+            os.environ.pop("YOUTUBE_API_KEY", None)
+        else:
+            os.environ["YOUTUBE_API_KEY"] = old
+    ids = [c["video_id"] for c in draft["hook_candidates"]]
+    check("2116: رفض Gemini كل المرشّحين ← جولة لقطات بلا ما جُرّب، والمقبول أولًا", "footage" in asked and ids[0] == "f1"
+          and ids.count("s1") == 1 and draft["hook_search"]["attempts"][-1].get("footage"), (asked, ids))
+    check("2116: الجولة مطفأة ← لا بحث ثالث", "footage" not in asked[asked2:]
+          and [c["video_id"] for c in draft2["hook_candidates"]] == ["s1", "s2"], asked[asked2:])
+    check("2116: لا بلاطات ولا مقدمة مع الخلفية المتصلة", not reel_render.panel_tiles(cfg) and reel_script.panel_intro(cfg) == 0)
+    cmds = []
+    with tempfile.TemporaryDirectory() as td:
+        tmp = Path(td)
+        deps2 = reel_render.Deps(
+            faces=lambda f, fr: (640, 360, []), frames=lambda p, fr: [np.full((360, 640), 100, np.uint8)] * len(fr),
+            read_chyron=lambda f, c: None, streams=lambda p: {"video", "audio"}, sleep=lambda s: None,
+            run=lambda cmd: (cmds.append(cmd), Path(cmd[-1]).write_bytes(b"x")), probe=lambda p: 3.0,
+            download_clip=lambda *a, **k: {}).resolved(cfg)
+        clips = {1: {"file": tmp / "a.mp4", "seconds": 3.0, "segs": []}, 2: {"file": tmp / "b.mp4", "seconds": 4.0, "segs": []}}
+        members = [(1, {"kind": "clip", "q": 0, "channel_display": "أ", "quote_arabic": "اقتباس عربي قصير", "language": "ar"}),
+                   (2, {"kind": "clip", "q": 0, "channel_display": "ب", "quote_arabic": "اقتباس آخر", "language": "ar"})]
+        bgp = tmp / "bg.png"
+        from PIL import Image
+        Image.new("RGB", (1400, 2200), (40, 60, 90)).save(bgp)
+        plan = reel_render.pingpong_plan(cfg, 1400, 2200, 700)
+        total = reel_render._panel_scene_once(members, clips, tmp / "p.mp4", cfg, deps2, tmp, {}, [], bgp, plan, 5.0)
+        cmd = " ".join(map(str, cmds[-1]))
+        tiles_cfg = copy.deepcopy(cfg)
+        tiles_cfg["reel"]["render"]["continuous_bg"]["panel_tiles"] = True
+        total2 = reel_render._panel_scene_once(members, clips, tmp / "p2.mp4", tiles_cfg, deps2, tmp, {}, [], bgp, plan, 5.0)
+        cmd2 = " ".join(map(str, cmds[-1]))
+    check("2116: الإجابتان فوق الخلفية بلا بلاطات ولا مقدمة", "-stream_loop" not in cmd and str(bgp) in cmd and total == 7.0,
+          (total, cmd[:300]))
+    check("2116: panel_tiles: true ← البلاطات كما كانت", "-stream_loop" in cmd2 and total2 > 7.0, total2)
+
+
+def test_reel_notes_2116() -> None:
+    """ملاحظات صاحب المشروع على ريل آيزنكوت (القضية 2116): «في إسرائيلِ» بالكسر، «فرانس أربعة… وعشرين» بوقفة، «حزب | يشار» في
+    مقطعين، خريطة إسرائيل في جملتين متتاليتين، ظلال بنفسجية تحت أقدام الكاريكاتير ورسمه لا يُفهم ومربعه معلَّم، و«الرصيد نحو ? حرف»."""
+    import numpy as np
+
+    from src import reel_cartoon, reel_render, tts
+    from src.config import load_config as real_load
+    cfg = real_load()
+    names = tts.diptote_names(cfg)
+    check("2116: أسماء البلاد الممنوعة من الصرف من معجم الخرائط", {"إسرائيل", "إيران", "لبنان", "مصر"} <= names
+          and not {"اليمن", "مالي", "بنين", "السعودية"} & names, sorted(names)[:10])
+    got = tts.diptote_case("فِي إِسْرَائِيلِ أَعْلَنَ، وَبِإِيرَانٍ وَلُبْنَانُ فِي الْيَمَنِ", names)
+    check("2116: المجرور الممنوع من الصرف بالفتحة ولا تنوين، والمصروف كما هو",
+          got == "فِي إِسْرَائِيلَ أَعْلَنَ، وَبِإِيرَانَ وَلُبْنَانُ فِي الْيَمَنِ", got)
+    check("2116: العدد المركّب بلا وقف عند تائه", tts.join_number_taa("فرانس أربعة وعشرين الفرنسية") == "فرانس أربعةٍ وعشرين الفرنسية"
+          and tts.join_number_taa("أربعةْ وعشرون") == "أربعةٌ وعشرون")
+    sent = ("في إسرائيل أعلن عضو الكنيست ورئيس حزب يشار غادي آيزنكوت نجاحه في تشكيل حكومة، فيما يرى مراسل فرانس 24 الفرنسية "
+            "ستيفان عمار أن دعم الائتلاف قد يتراجع إلى ستة وأربعين نائبًا فقط، ما يجعله ائتلافًا هشًا قبل انقضاء المهلة المتاحة.")
+    segs = reel_render.narration_segments(cfg, sent, {"layout": "A", "map_layout": True})
+    check("2116: لا يُقسم المقطع بين «حزب» و«يشار»", not any(x.startswith("يشار") or x.endswith("حزب") for x in segs)
+          and " ".join(segs) == " ".join(sent.split()), segs)
+    # الخريطة نفسها في جملتين متتاليتين ← الثانية لا تُرسم
+    import tempfile
+    from pathlib import Path
+    from src import reel_map
+    saved = reel_map.render
+    with tempfile.TemporaryDirectory() as td:
+        tmp = Path(td)
+        reel_map.render = lambda res, sec, c, d, tag, sentence="": [(str(tmp / "f.png"), sec)]
+        script = {"scenes": [{"kind": "title_card"}, {"kind": "narration", "role": "context", "text": "في إسرائيل أعلن آيزنكوت."},
+                             {"kind": "narration", "role": "context", "text": "وفي إسرائيل شدد آيزنكوت."}]}
+        plan = [{"scene": 1, "sentence": 0, "text": script["scenes"][1]["text"], "map": {"countries": ["إسرائيل"]}},
+                {"scene": 2, "sentence": 0, "text": script["scenes"][2]["text"], "map": {"countries": ["إسرائيل"]}}]
+        deps = reel_render.Deps(run=lambda cmd: Path(cmd[-1]).write_bytes(b"x"), download_clip=lambda *a, **k: {}).resolved(cfg)
+        speech = {1: (None, [("a", 2.0)]), 2: (None, [("b", 2.0)])}
+        res: list = []
+        try:
+            out = reel_render._prepare_maps(script, [1, 2], speech, plan, cfg, deps, tmp, 0.5, [], res)
+            off = real_load()
+            off["reel"]["maps"]["skip_repeat"] = False
+            res2: list = []
+            out2 = reel_render._prepare_maps(script, [1, 2], speech, plan, off, deps, tmp, 0.5, [], res2)
+        finally:
+            reel_map.render = saved
+    check("2116: خريطة الجملة السابقة نفسها لا تُرسم ثانيةً", list(out) == [1] and any(r.get("repeat") for r in res)
+          and sorted(out2) == [1, 2], (list(out), res))
+    # الظل المصبوغ بلون المفتاح تحت القدم يُحذف، والثوب البنفسجي يبقى
+    arr = np.zeros((40, 40, 4), np.uint8)
+    arr[5:30, 10:30] = (90, 70, 120, 255)      # ثوب بنفسجي
+    arr[30:34, 5:35] = (183, 37, 173, 255)     # ظل
+    key = np.array([255, 0, 255])
+    m = reel_cartoon.key_shadow_mask(arr, key, cfg)
+    check("2116: الظل البنفسجي يُحذف والثوب يبقى", m[31, 20] and not m[15, 20], int(m.sum()))
+    d = {"id": "x", "hook_cartoon": {"status": "ready", "idea_ar": "ف", "basis_ar": "1", "mode": "scene",
+                                     "reading": {"verdict": "unclear"}, "pieces": []}}
+    body = "\n".join(reel_cartoon.review_lines(d, cfg))
+    check("2116: رسم لم يطابق الفكرة مربعه غير معلَّم", "- [ ]" in body and "cartoonok:x" in body, body[-200:])
+    s2 = tts.VoiceSession(cfg, get=lambda *a: (_ for _ in ()).throw(RuntimeError("401 missing_permissions")),
+                          post=lambda *a, **k: b"ID3", google=lambda *a, **k: {"ok": True, "audio": b"", "chars": 1})
+    s2.provider, s2.remaining, s2.el_chars = "elevenlabs", None, 120
+    tts.EL_BALANCE_ERROR["why"] = "no_permission"
+    check("2116: سطر الرصيد يقول السبب لا «?»", "?" not in s2.note() and "صلاحية" in s2.note(), s2.note())
 
 def test_meta_context_repeat_2116() -> None:
     """القضية 2116: جملتا السياق «وفي كلمته شدد آيزنكوت على تعذر قيام حكومة وحدة وطنية…» قبل مقطعه و«ويؤكد آيزنكوت استحالة تشكيل
