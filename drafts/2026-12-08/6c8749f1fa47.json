@@ -346,7 +346,8 @@
         "shows": "برج الفيصلية في الرياض (برج المملكة) يظهر في الخلفية مع شارع تصطف فيه أشجار النخيل وسيارات",
         "reason": "عليها نص مركَّب والجزء الخالي منه صغير (475×435 بكسل)"
       }
-    ]
+    ],
+    "layout": "A"
   },
   "hook_candidates": [
     {
@@ -443,9 +444,7 @@
       "cost": 0.0253
     },
     "picked": [
-      "n1qQgm1iFbc",
-      "uvh_ujDxXeo",
-      "OmavTsAPFyI"
+      "n1qQgm1iFbc"
     ]
   },
   "broll_plan": [
@@ -495,7 +494,506 @@
   },
   "review_issue": 2126,
   "stage2_issue": 2126,
-  "render_status": "queued",
+  "render_status": "rendered",
   "approved_script_at": "2026-12-08T18:20:34.517600+00:00",
-  "hook_picked": 0
+  "hook_picked": 0,
+  "hook_video": {
+    "video_id": "n1qQgm1iFbc",
+    "start": 473,
+    "end": 485,
+    "channel": "CNN",
+    "title": "Friendly fire likely downed F-16 near Iran: Ex-USAF colonel reacts",
+    "source": "auto",
+    "views": 301123,
+    "impact": 2,
+    "pre_ok": false,
+    "strong_start": 473,
+    "reason": "لقطة وجدها Gemini: لقطة ميدانية لبرج الفيصلية في الرياض تظهر آثار الضرر والتلف في واجهته جراء الاستهداف",
+    "gemini": true,
+    "render_version": 100
+  },
+  "reel_file": "reels/2026-12-08/6c8749f1fa47.mp4",
+  "reel_gif": "reels/2026-12-08/6c8749f1fa47.gif",
+  "duration_seconds": 97.0,
+  "render_version": 100,
+  "render_attempts": 0,
+  "reel_music": "nastelbom-news-news-2-473288.mp3",
+  "render_sources": "سي إن إن، سي إن إن ترك، CNN، العربي الجديد",
+  "render_crops": {
+    "3": {
+      "x": 430,
+      "source": "face",
+      "fragmented": true,
+      "quote_sync": "words",
+      "quote_mode": "line",
+      "gate": {
+        "start": 1.23,
+        "end": 30.85,
+        "source": "edges",
+        "edges": [
+          "valley",
+          "valley"
+        ],
+        "fade": 0.03
+      },
+      "exact": {
+        "t0": 464.2,
+        "t1": 494.18,
+        "ratio": 0.977,
+        "source": "words",
+        "saved": true
+      },
+      "faces": {
+        "samples": [
+          [
+            1.403,
+            632
+          ],
+          [
+            2.603,
+            626
+          ],
+          [
+            3.803,
+            646
+          ],
+          [
+            5.004,
+            653
+          ],
+          [
+            6.204,
+            646
+          ],
+          [
+            7.404,
+            648
+          ],
+          [
+            8.604,
+            653
+          ]
+        ],
+        "cuts": [
+          13.667,
+          24.545
+        ]
+      },
+      "panel_q": 0,
+      "tile_crop": null,
+      "frame_crop": {
+        "x": 416,
+        "y": 0,
+        "w": 434,
+        "h": 504,
+        "mode": "full_height"
+      },
+      "bars": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "ticker": true,
+      "lower_graphics": {
+        "top": 0.7,
+        "source": "model",
+        "clamped": false,
+        "frames": [
+          0.72,
+          0.72,
+          0.72
+        ]
+      },
+      "frame_check": {
+        "samples": 64,
+        "lost": [
+          [
+            10.0,
+            31.5
+          ]
+        ]
+      }
+    },
+    "4": {
+      "x": 604,
+      "source": "face",
+      "tracks": 4,
+      "quote_sync": "words",
+      "quote_mode": "line",
+      "gate": {
+        "start": 0.9,
+        "end": 34.19,
+        "source": "edges",
+        "edges": [
+          "valley",
+          "valley"
+        ],
+        "fade": 0.03
+      },
+      "exact": {
+        "t0": 1745.82,
+        "t1": 1778.9,
+        "ratio": 0.924,
+        "source": "words",
+        "saved": true
+      },
+      "panel_q": 0,
+      "tile_crop": null,
+      "frame_crop": {
+        "x": 620,
+        "y": 0,
+        "w": 372,
+        "h": 432,
+        "mode": "full_height"
+      },
+      "bars": [
+        0,
+        24,
+        0,
+        0
+      ],
+      "ticker": true,
+      "lower_graphics": {
+        "top": 0.6,
+        "source": "model",
+        "clamped": true,
+        "frames": [
+          0.59,
+          0.59,
+          0.59
+        ]
+      },
+      "frame_check": {
+        "samples": 70,
+        "lost": [
+          [
+            0.02,
+            7.02
+          ],
+          [
+            16.02,
+            34.52
+          ]
+        ]
+      },
+      "redo": {
+        "how": "face",
+        "lost_before": 0.94,
+        "lost_after": 0.73
+      }
+    },
+    "closing": {
+      "source": "continuous"
+    }
+  },
+  "render_speakers": {
+    "3": {
+      "accepted": false,
+      "source": "library"
+    },
+    "4": {
+      "accepted": false,
+      "source": "library"
+    }
+  },
+  "render_maps": [
+    {
+      "scene": 1,
+      "sentence": 0,
+      "map": "الرياض · اليمن · السعودية"
+    },
+    {
+      "scene": 1,
+      "sentence": 1,
+      "rejected": "not_in_sentence:الرياض"
+    }
+  ],
+  "render_bg_track": {
+    "continuous": true,
+    "pieces": [
+      {
+        "t0": 0.0,
+        "t1": 12.0,
+        "src": "footage",
+        "video_id": "n1qQgm1iFbc",
+        "start": 473.0,
+        "channel": "CNN",
+        "how": "hook"
+      },
+      {
+        "t0": 12.0,
+        "t1": 20.14,
+        "src": "footage",
+        "video_id": "uvh_ujDxXeo",
+        "start": 32,
+        "channel": "العربي الجديد",
+        "how": "spare"
+      },
+      {
+        "t0": 20.14,
+        "t1": 23.94,
+        "src": "footage",
+        "video_id": "uvh_ujDxXeo",
+        "start": 40.14,
+        "channel": "العربي الجديد",
+        "how": "continue",
+        "joined": true
+      },
+      {
+        "t0": 23.94,
+        "t1": 27.49,
+        "src": "footage",
+        "video_id": "uvh_ujDxXeo",
+        "start": 8.53,
+        "channel": "العربي الجديد",
+        "how": "assigned",
+        "joined": false
+      }
+    ],
+    "base": 27.49,
+    "need": 124.44
+  },
+  "render_library_trusted": {
+    "60efda34359e": "chyron",
+    "e7b2cea50975": "chyron"
+  },
+  "render_exact_selfcheck": {
+    "ok": true,
+    "reason": ""
+  },
+  "render_broll": [
+    {
+      "scene": 1,
+      "sentence": 0,
+      "map": true
+    },
+    {
+      "scene": 1,
+      "sentence": 1,
+      "photo": "لا سلسلة تطابقها"
+    },
+    {
+      "scene": 2,
+      "sentence": 0,
+      "video_id": "uvh_ujDxXeo",
+      "start": 8.525,
+      "end": 11.475,
+      "channel": "العربي الجديد",
+      "desc": "شوارع الرياض ليلاً، سيارات تسير، ترجمة نصية · شوارع الرياض ليلاً، سيارة حمراء في المقدمة",
+      "fallback": true
+    }
+  ],
+  "broll_scan": {
+    "videos": {
+      "n1qQgm1iFbc": {
+        "downloaded": 600,
+        "classified": 360,
+        "sheets": 15,
+        "kinds": {
+          "graphic": 48,
+          "anchor": 274,
+          "studio": 38
+        },
+        "footage_relevant": 0,
+        "footage_other": 0,
+        "chains": 0,
+        "longest": 0
+      },
+      "uvh_ujDxXeo": {
+        "downloaded": 50,
+        "classified": 50,
+        "sheets": 3,
+        "kinds": {
+          "anchor": 2,
+          "text_heavy": 26,
+          "event_footage": 18,
+          "graphic": 4
+        },
+        "footage_relevant": 4,
+        "footage_other": 14,
+        "chains": 2,
+        "longest": 14
+      },
+      "OmavTsAPFyI": {
+        "downloaded": 112,
+        "classified": 112,
+        "sheets": 5,
+        "kinds": {
+          "text_heavy": 40,
+          "graphic": 20,
+          "anchor": 44,
+          "studio": 8
+        },
+        "footage_relevant": 0,
+        "footage_other": 0,
+        "chains": 0,
+        "longest": 0
+      }
+    },
+    "sheets_used": 23,
+    "chains": [
+      {
+        "video_id": "uvh_ujDxXeo",
+        "start": 8,
+        "end": 12,
+        "desc": "شوارع الرياض ليلاً، سيارات تسير، ترجمة نصية · شوارع الرياض ليلاً، سيارة حمراء في المقدمة",
+        "channel": "العربي الجديد",
+        "relevant": true
+      },
+      {
+        "video_id": "uvh_ujDxXeo",
+        "start": 32,
+        "end": 46,
+        "desc": "شارع ليلي بسيارات وأضواء حمراء، مع ترجمة نصية في الأسفل · شارع ليلي بسيارات وأضواء حمراء · شارع ليلي في الرياض بسيارات في حركة هادئة",
+        "channel": "العربي الجديد",
+        "relevant": false
+      }
+    ],
+    "assign": [
+      {
+        "n": 2,
+        "chain": null
+      }
+    ]
+  },
+  "render_timing": {
+    "minutes": 19.9,
+    "stages": [
+      [
+        "clips",
+        0.0
+      ],
+      [
+        "clip 3 سي إن إن",
+        0.2
+      ],
+      [
+        "clip 4 سي إن إن ترك",
+        1.5
+      ],
+      [
+        "background",
+        2.9
+      ],
+      [
+        "hook_scan",
+        2.9
+      ],
+      [
+        "broll",
+        3.0
+      ],
+      [
+        "assemble",
+        6.3
+      ],
+      [
+        "speakers",
+        6.3
+      ],
+      [
+        "maps",
+        6.5
+      ],
+      [
+        "figures",
+        6.9
+      ],
+      [
+        "scene 0 title_card",
+        12.3
+      ],
+      [
+        "scene 1 narration",
+        12.5
+      ],
+      [
+        "scene 2 narration",
+        12.7
+      ],
+      [
+        "scene 3 clip",
+        12.8
+      ],
+      [
+        "scene 4 clip",
+        18.0
+      ],
+      [
+        "scene 5 question",
+        18.0
+      ],
+      [
+        "join",
+        18.4
+      ],
+      [
+        "final",
+        19.1
+      ],
+      [
+        "quality",
+        19.7
+      ],
+      [
+        "gif",
+        19.9
+      ]
+    ],
+    "left_minutes": 33.4
+  },
+  "render_dropped": [],
+  "render_approx": [
+    {
+      "point_id": "60efda34359e",
+      "kind": "clip",
+      "start": 463,
+      "end": 495,
+      "reason": "تعذّر جلب نص الفيديو: لا نص متاح: Could not retrieve a transcript for the video https://www.youtube.com/watch?v=n1qQgm1iFbc! This is most likely caused by: Subtitles are disabled for this video If you are sure that the des",
+      "aligned": true
+    },
+    {
+      "point_id": "e7b2cea50975",
+      "kind": "clip",
+      "start": 1744,
+      "end": 1779,
+      "reason": "الاقتباس غير موجود في النص المجلوب — نافذة تقريبية من طابع النقطة",
+      "aligned": true
+    }
+  ],
+  "rendered_at": "2026-12-08T18:42:01.827251+00:00",
+  "cost_renders": [
+    {
+      "claude": {
+        "claude-haiku-5-5": 0.01572,
+        "claude-sonnet-5": 0.0385
+      },
+      "tts": 0.02779,
+      "proxy_bytes": 60662415,
+      "at": "2026-12-08T18:42:01.827303+00:00"
+    }
+  ],
+  "render_notes": [
+    "### 🎬 تركيب الريل",
+    "- ⏱️ المدة: 97.0 ث",
+    "- 🎞️ [الملف](https://github.com/gilandeya/trendnews-data/blob/main/reels/2026-12-08/6c8749f1fa47.mp4) · [المعاينة](https://github.com/gilandeya/trendnews-data/blob/main/reels/2026-12-08/6c8749f1fa47.gif)",
+    "- 🎞️ لقطة الهوك: CNN — [Friendly fire likely downed F-16 near Iran: Ex-USAF colonel reacts](https://www.youtube.com/watch?v=n1qQgm1iFbc&t=473) (473–485 ث) · 301,123 مشاهدة",
+    "- 🛡️ 2 مقاطع قائلها موثَّق في المكتبة وصوتها مطابق قبل الاختيار: لم يُعَد الحكم على قائليها في التركيب",
+    "- 🗺️ خرائط السياق: 1 — الرياض · اليمن · السعودية",
+    "- 🗺️ لم تُرسم خريطة الجملة 2 من المشهد 1: اسم لا يرد في الجملة: الرياض",
+    "- ✂️ أُخفي شريط القناة في العربي الجديد: قُصّ أسفل 30%",
+    "- 🎞️ لقطات الحدث: 1 من 3 جمل (منها 1 احتياطية) (العربي الجديد ×1) — 1 بالصورة",
+    "- ✂️ أُخفي شريط القناة في CNN: قُصّ أسفل 30%",
+    "- 🎞️ خلفية واحدة متصلة: فيديو 27 ث (CNN، العربي الجديد) يتكرر بتلاشٍ بين نهايته وبدايته",
+    "- 🎨 قطع الكاريكاتير المعتمد تتجمّع في الهوك (1)",
+    "- 🎯 مقطع سي إن إن ترك: 4 وجوه — المتكلم أكبر وجه",
+    "- ▭ مقطع سي إن إن ترك: أُزيلت أشرطة سوداء",
+    "- ⚠️ نافذة مقطع سي إن إن بلا وجه كامل للمتحدث في الثواني 10–32 من مقطعه — راجعها",
+    "- ⚠️ نافذة مقطع سي إن إن ترك بلا وجه كامل للمتحدث في الثواني 0–7، 16–35 من مقطعه — راجعها",
+    "- 🔁 غاب وجه متحدث سي إن إن ترك عن نافذته 94% من مقطعه فأُعيد قصّها: الغياب الآن 73%",
+    "- 🎙️ الصوت: ElevenLabs (397 حرف في هذا الريل؛ الرصيد غير معروف: مفتاح ElevenLabs بلا صلاحية قراءة الاشتراك — فعّل User → Read في إعدادات المفتاح)",
+    "- 💵 كلفة الريل: 2.65$ — المقاطع والأسئلة 1.99$ · السيناريو 0.58$ · التركيب 0.08$ (Sonnet 0.32$ · Opus 0.09$ · Haiku 0.02$ · Gemini 2.20$ · صوت 0.03$ · بروكسي 77 MB) · البروكسي خارج المجموع"
+  ],
+  "reel_review_issue": 2127
 }
