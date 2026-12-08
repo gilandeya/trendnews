@@ -3,6 +3,15 @@
 gemini_quota:
   markers: ["prepayment credits are depleted", "credits are depleted"]
 
+# قضية 2121: حلقة CNN Türk عن هجوم الحوثيين على الرياض حجبها مرشّح أمان Gemini (finishReason SAFETY) فلم يخرج منها مقطع.
+# كلامنا عن حروب وهجمات ومسيّرات دائمًا، والطلب بلا safetySettings يأخذ عتبات Google الافتراضية. كل نداء Gemini (gemini.generate)
+# يحمل هذه العتبة ما لم يضع المستدعي غيرها، والحجب الباقي يُعاد له طلب المقاطع retries مرة. enabled: false ← الطلب كما كان.
+gemini_safety:
+  enabled: true
+  threshold: BLOCK_NONE
+  categories: [HARM_CATEGORY_HARASSMENT, HARM_CATEGORY_HATE_SPEECH, HARM_CATEGORY_SEXUALLY_EXPLICIT, HARM_CATEGORY_DANGEROUS_CONTENT]
+  retries: 1
+
 # نقطة التحويل الوحيدة لنموذج Haiku (Issue #1416، src/llm.py): كل مفاتيح النماذج الرخيصة أدناه قيمتها «haiku»
 # وهذا الموضع وحده يعرف المعرّف الحقيقي. التراجع إلى الجيل السابق = سطر واحد: haiku_model: "claude-haiku-4-5-20251001"
 # (فيسقط تلقائيًا thinking/output_config وضرب max_tokens، لأنها لـHaiku 5 وحده).
