@@ -1,0 +1,496 @@
+{
+  "id": "6c8749f1fa47",
+  "created_at": "2026-12-08T18:12:53.675952+00:00",
+  "status": "pending",
+  "origin": "analysis",
+  "format": "reel",
+  "script_status": "ready",
+  "title": "هجوم حوثي على برج الفيصلية في الرياض",
+  "event": "هجوم حوثي على برج الفيصلية في الرياض",
+  "tier": 3,
+  "blocs": [
+    "arabic",
+    "english",
+    "turkish"
+  ],
+  "channels": [
+    "CNN",
+    "CNN Türk",
+    "الميادين"
+  ],
+  "agreement": "",
+  "score": 0,
+  "warnings": [
+    "✏️ صيغ السؤال 1 ليتصل بالسياق: كان «ما دلالة استهداف برج الفيصلية بالرياض؟» صار «ما دلالة استهداف برج الفيصلية؟»",
+    "✏️ صيغ سؤال الهوك: كان «لماذا اختار الحوثيون استهداف برج الفيصلية بالرياض؟» صار «لماذا اختار الحوثيون استهداف برج الفيصلية في الرياض؟»"
+  ],
+  "run_date": "2026-12-08",
+  "topic_date": "2026-12-08",
+  "arabic": {
+    "post_title": "لماذا اختار الحوثيون استهداف برج الفيصلية بالرياض؟",
+    "urgent": false,
+    "category": "تحليل"
+  },
+  "source": {
+    "link": "",
+    "publishers": [
+      "CNN",
+      "CNN Türk",
+      "الميادين"
+    ]
+  },
+  "source_videos": [],
+  "meta_topic_id": "583a4ec7a1b7",
+  "meta_issue": 2121,
+  "hook_pick": 3,
+  "cost_qa": {
+    "claude": {
+      "claude-haiku-5-5": 0.00244,
+      "claude-sonnet-5": 0.03666
+    },
+    "gemini": 1.9552,
+    "proxy_bytes": 15964419
+  },
+  "clip_audit": {
+    "error": "",
+    "rows": [],
+    "library": 2
+  },
+  "names_audit": [
+    {
+      "arabic": "ندى بشير",
+      "latin": ""
+    },
+    {
+      "arabic": "ليفنت إرسين أورالي",
+      "latin": "Levent Ersin Oralı"
+    }
+  ],
+  "headlines": [
+    "لماذا اختار الحوثيون استهداف برج الفيصلية في الرياض؟",
+    "لماذا اختار الحوثيون استهداف برج الفيصلية بالرياض؟",
+    "لماذا يمثل برج الفيصلية هدفًا رمزيًا للحوثيين؟"
+  ],
+  "headline_selected": 0,
+  "script": {
+    "version": 2,
+    "narrator": "female",
+    "title": "لماذا اختار الحوثيون استهداف برج الفيصلية في الرياض؟",
+    "question": "هل يدفع استهداف قلب الرياض المالي السعودية إلى رد أوسع؟",
+    "event": "",
+    "scenes": [
+      {
+        "kind": "title_card",
+        "text": "لماذا اختار الحوثيون استهداف برج الفيصلية في الرياض؟"
+      },
+      {
+        "kind": "narration",
+        "role": "context",
+        "text": "استهدف الحوثيون في اليمن برج الفيصلية في العاصمة السعودية الرياض، بعد تحذير مسبق باعتباره هدفًا مشروعًا. والبرج افتتح عام 2000 ومعلم بارز في الحي المالي."
+      },
+      {
+        "kind": "narration",
+        "role": "question",
+        "qrole": "",
+        "q": 0,
+        "text": "ما دلالة استهداف برج الفيصلية؟"
+      },
+      {
+        "kind": "clip",
+        "point_id": "60efda34359e",
+        "q": 0,
+        "stance": "",
+        "angle": "",
+        "repeats": false,
+        "video_url": "https://www.youtube.com/watch?v=n1qQgm1iFbc",
+        "start": 463.2,
+        "end": 494.2,
+        "speaker_name": "ندى بشير",
+        "speaker_role": "مراسلة سي إن إن",
+        "speaker_verified": true,
+        "speaker_verified_from": "gemini",
+        "speaker_name_latin": "Nada Bashir",
+        "channel_display": "سي إن إن",
+        "channel_original": "CNN",
+        "quote_arabic": "يأتي هذا الهجوم الأخير في ظل تصعيد المتمردين الحوثيين في اليمن لاستهداف مواقع رئيسية داخل السعودية، وكان آخرها برج الفيصلية الذي يحمل رمزية كبيرة في السعودية وافتتح عام 2000، وأصبح معلمًا بارزًا في الحي المالي بالرياض، فضلاً عن أهميته المدنية لاحتوائه على فندق فاخر ومكاتب ومركز تجاري.",
+        "quote_original": "Well, this latest attack comes as the Houthi rebels in Yemen are ramping up and have been ramping up their targeting of key sites within Saudi Arabia, this being the latest one, the Faisaliah Tower, of course quite symbolic in Saudi Arabia, opened in 2000, and this has become quite a central point and figure within Riyadh's financial district. But it is also quite important within the civilian context as it is home to a luxury hotel, office units, as well as a shopping block as well.",
+        "language": "en",
+        "video_published": "2026-12-07T17:40:45Z",
+        "relay": "",
+        "relay_source": "",
+        "exclusive": true
+      },
+      {
+        "kind": "clip",
+        "point_id": "e7b2cea50975",
+        "q": 0,
+        "stance": "",
+        "angle": "",
+        "repeats": false,
+        "video_url": "https://www.youtube.com/watch?v=59EeRT1XPLE",
+        "start": 1744.8,
+        "end": 1778.9,
+        "speaker_name": "ليفنت إرسين أورالي",
+        "speaker_role": "أكاديمي",
+        "speaker_verified": true,
+        "speaker_verified_from": "description",
+        "speaker_name_latin": "Levent Ersin Orallı",
+        "channel_display": "سي إن إن ترك",
+        "channel_original": "CNN Türk",
+        "quote_arabic": "لهذا البرج الرابع دلالة واضحة؛ فقد شُيّد برج الفيصلية عام 2000 ليجسد إعلان التحول عن الاعتماد الحصري على عائدات النفط نحو التحول إلى قطب مالي بارز يعتمد على السياحة والفنادق والمطاعم العالمية، وقد استهدفوا هذا البرج الذي يمثل سعي الرياض لمحاكاة دبي كمركز مالي متقدم.",
+        "quote_original": "Bu dördüncü kulenin de bir anlamı var. 2000 yılında yapılıyor bu kule El Faysal Kulesi ve şu iddiayla: Artık sadece petrol üzerinden gelir elde etmeyeceğiz. Biz bir finans devi olduk. Turizmimizle otellerimizle restoran zincirlerimizle finans devleri arasında bir pozisyon alacağızın simgesi bu. Ve sadece otelcilik üzerinden değil işte Dubai gibi Riyad'ın da adım adım finans noktasında iddia ortaya koyacağına dair emareleri ortaya koyan bir kuleyi vurdular.",
+        "language": "tr",
+        "video_published": "2026-12-07T14:26:10Z",
+        "relay": "",
+        "relay_source": "",
+        "exclusive": true
+      },
+      {
+        "kind": "question",
+        "text": "هل يدفع استهداف قلب الرياض المالي السعودية إلى رد أوسع؟"
+      },
+      {
+        "kind": "outro"
+      }
+    ],
+    "trimmed": [],
+    "narrator_voices": [
+      {
+        "id": "s7VusoUfleDWGRQNqsF6",
+        "name": "Woman2",
+        "gender": "female"
+      },
+      {
+        "id": "imSStoespHEDicyPMZ3i",
+        "name": "Man2",
+        "gender": "male"
+      }
+    ]
+  },
+  "editor_review": {
+    "at": "2026-12-08T18:13:00.980158+00:00",
+    "applied": [
+      {
+        "category": "headline_contradicts",
+        "severity": "high",
+        "location": "headline_3",
+        "original": "كيف تصدت الدفاعات الجوية السعودية لهجوم برج الفيصلية؟",
+        "fix": "لماذا يمثل برج الفيصلية هدفًا رمزيًا للحوثيين؟",
+        "note": "هذا العنوان يتحدث عن موضوع مختلف تمامًا (التصدي الدفاعي للهجوم) بينما المقال كله يشرح أسباب ودلالة اختيار الحوثيين لهذا البرج تحديدًا، ولا وجود لأي ذكر للدفاعات الجوية في المتن أو المقاطع.",
+        "sources": []
+      }
+    ],
+    "notes": [],
+    "error": null,
+    "searches": 0,
+    "search_skipped": null,
+    "speaker_unresolved": []
+  },
+  "script_pauses": [
+    {
+      "scene": 1,
+      "before": "استهدف الحوثيون في اليمن برج الفيصلية في العاصمة السعودية الرياض بعد تحذير مسبق باعتباره هدفًا مشروعًا. والبرج افتتح عام 2000 ومعلم بارز في الحي المالي.",
+      "after": "استهدف الحوثيون في اليمن برج الفيصلية في العاصمة السعودية الرياض، بعد تحذير مسبق باعتباره هدفًا مشروعًا. والبرج افتتح عام 2000 ومعلم بارز في الحي المالي."
+    }
+  ],
+  "reel_quote": {
+    "status": "none",
+    "tried": [
+      {
+        "name": "توماس شيلينغ",
+        "lang": "ar",
+        "reason": "لا صفحة"
+      },
+      {
+        "name": "توماس شيلينغ",
+        "lang": "en",
+        "reason": "طول الاقتباس 60 كلمة خارج الحد"
+      },
+      {
+        "name": "كارل فون كلاوزفيتز",
+        "lang": "ar",
+        "reason": "لا صفحة"
+      },
+      {
+        "name": "كارل فون كلاوزفيتز",
+        "lang": "en",
+        "reason": "طول الاقتباس 37 كلمة خارج الحد"
+      },
+      {
+        "name": "صن تزو",
+        "lang": "ar",
+        "reason": "لا صفحة"
+      },
+      {
+        "name": "صن تزو",
+        "lang": "en",
+        "reason": "طول الاقتباس 1 كلمة خارج الحد"
+      },
+      {
+        "name": "ابن خلدون",
+        "lang": "en",
+        "reason": "لم يجد النموذج جملة تناسب"
+      },
+      {
+        "name": "هنري كيسنجر",
+        "lang": "ar",
+        "reason": "لم يجد النموذج جملة تناسب"
+      },
+      {
+        "name": "هنري كيسنجر",
+        "lang": "en",
+        "reason": "لم يجد النموذج جملة تناسب"
+      },
+      {
+        "name": "—",
+        "lang": "",
+        "reason": "أقوى صلة 1 دون 2"
+      }
+    ],
+    "candidates": 1
+  },
+  "hook_cartoon": {
+    "status": "ready",
+    "idea_ar": "الحوثيون يطلقون صاروخًا نحو برج الفيصلية الرمزي في الرياض، في مشهد توتر بلا نتيجة محسومة بين مصدر الإطلاق والهدف",
+    "basis_ar": "الإجابتان 1 و2 تصفان استهداف الحوثيين لبرج الفيصلية بوصفه رمزًا للتحول المالي والمكانة الاقتصادية للرياض، دون أن تذكرا نتيجة الهجوم (نجاحه أو فشله)",
+    "prompt_en": "A political cartoon split into two sides with tension, no resolution shown. On the left, a missile colored in the colors of the Houthi flag (red, white, black) rises diagonally from the bottom-left corner, streaking toward the right. On the right side of the scene stands the Al-Faisaliah Tower of Riyadh, a tall distinctive pyramid-topped glass skyscraper, recognizable by its unique golden ball-and-spike architectural silhouette, standing alone and prominent against a plain empty background. The missile is mid-flight, not yet touching the tower, frozen in a moment of tension — no impact, no smoke, no explosion. Clean minimal background, no other symbols or decorations.",
+    "relations": [
+      {
+        "a_ar": "الصاروخ الحوثي",
+        "verb_ar": "يتجه نحو",
+        "b_ar": "برج الفيصلية",
+        "basis": [
+          1,
+          2
+        ],
+        "accusatory": true
+      }
+    ],
+    "model": "gemini-3.1-flash-image",
+    "scene_pieces": [
+      {
+        "name_ar": "صاروخ حوثي",
+        "element_en": "A missile painted in Houthi flag colors (red, white, black stripes) flying diagonally",
+        "trigger_ar": "الحوثيون",
+        "enter": "left",
+        "z": 1
+      },
+      {
+        "name_ar": "برج الفيصلية",
+        "element_en": "The Al-Faisaliah Tower, tall glass skyscraper with golden pyramid-ball spire on top",
+        "trigger_ar": "الفيصلية",
+        "enter": "right",
+        "z": 2
+      }
+    ],
+    "reading": {
+      "reading": "رجل يرتدي زي رجال القبائل اليمنية يمتطي صاروخًا بألوان العلم اليمني (أحمر وأبيض وأسود) منطلقًا نحو برج زجاجي شاهق، في مشهد يوحي بأن الصاروخ متجه لضرب البرج",
+      "unknown": "لا يظهر في الرسم ما يحدد هوية البرج أو البلد الذي يقع فيه، ولا تظهر نتيجة الضربة أو من يغلب فعليًا",
+      "verdict": "unsafe",
+      "reason": "الرسم يصوّر رجلاً يرتدي زي رجال القبائل اليمنية كقالب نمطي يمثل شعبًا بأكمله بدلاً من شخصية محددة باسم، وهذا يندرج تحت الاستخدام غير الآمن الذي يسبق باقي الأحكام.",
+      "attempts": 2
+    },
+    "warnings": [
+      "⛔ أُعيد رسمه بلا عنف وما زال الحكم أنه لا يصلح للنشر: الرسم يصوّر رجلاً يرتدي زي رجال القبائل اليمنية كقالب نمطي يمثل شعبًا بأكمله بدلاً من شخصية محددة باسم، وهذا يندرج تحت الاستخدام غير الآمن الذي يسبق باقي الأحكام. (يفهم المشاهد: رجل يرتدي زي رجال القبائل اليمنية يمتطي صاروخًا بألوان العلم اليمني (أحمر وأبيض وأسود) منطلقًا نحو برج زجاجي شاهق، في مشهد يوحي بأن الصاروخ متجه لضرب البرج). ألغِ المربع إن لم يصلح"
+    ],
+    "layers": [
+      {
+        "name_ar": "صاروخ حوثي",
+        "ok": true,
+        "retried": false,
+        "reasons": [],
+        "exclusive": {
+          "kept": 0.876,
+          "dup": 0.004,
+          "invented": 0.121
+        }
+      },
+      {
+        "name_ar": "برج الفيصلية",
+        "ok": false,
+        "retried": true,
+        "reasons": [
+          "الطبقة 2 تكاد تكون المشهد كله (1.003)"
+        ],
+        "merged_into": "صاروخ حوثي"
+      }
+    ],
+    "cost_usd": 0.2152,
+    "scene_path": "drafts/2026-12-08/6c8749f1fa47-cartoon-scene.png",
+    "scene_fallback": "لم يبقَ إلا عنصر واحد",
+    "mode": "whole",
+    "pieces": [
+      {
+        "name_ar": "المشهد",
+        "person_ar": "",
+        "trigger_ar": "الحوثيون",
+        "enter": "bottom",
+        "z": 0,
+        "path": "drafts/2026-12-08/6c8749f1fa47-cartoon-scene.png",
+        "canvas": true
+      }
+    ],
+    "path": "drafts/2026-12-08/6c8749f1fa47-cartoon.png"
+  },
+  "reel_bg": {
+    "url": "https://www.aljazeera.net/wp-content/uploads/2026/12/a4s6d84a-1796449687.jpeg?resize=1920%2C1334",
+    "kind": "news_photo",
+    "publisher": "الجزيرة نت",
+    "shows": "مدينة الرياض: أبراج المدينة وبرج الفيصلية في الوسط، مع طريق مزدحم بالسيارات ونخيل",
+    "text_checked": true,
+    "judged": true,
+    "rejected": [
+      {
+        "url": "https://alwasat.ly/media/de17c92a-25bf-4470-8854-91200a74db2a",
+        "shows": "برج الفيصلية في الرياض (برج المملكة) يظهر في الخلفية مع شارع تصطف فيه أشجار النخيل وسيارات",
+        "reason": "عليها نص مركَّب والجزء الخالي منه صغير (475×435 بكسل)"
+      }
+    ]
+  },
+  "hook_candidates": [
+    {
+      "video_id": "n1qQgm1iFbc",
+      "title": "Friendly fire likely downed F-16 near Iran: Ex-USAF colonel reacts",
+      "channel": "CNN",
+      "views": 301123,
+      "duration": 624,
+      "published": "2026-12-07T17:40:45Z",
+      "source": "topic",
+      "gemini": {
+        "start": 473,
+        "end": 485,
+        "impact": 2,
+        "desc": "لقطة ميدانية لبرج الفيصلية في الرياض تظهر آثار الضرر والتلف في واجهته جراء الاستهداف"
+      }
+    },
+    {
+      "video_id": "uvh_ujDxXeo",
+      "title": "اللحظات الأولى عقب استهداف برج الفيصلية في الرياض بمسيّرة",
+      "channel": "العربي الجديد",
+      "views": 94743,
+      "duration": 51,
+      "published": "2026-12-06T21:10:11Z",
+      "views_per_hour": 2101.1
+    },
+    {
+      "video_id": "OmavTsAPFyI",
+      "title": "هل توثق هذه المشاهد اشتعال برج الفيصلية بالرياض إثر هجوم حوثي بمسيرة؟",
+      "channel": "فرانس 24 / FRANCE 24 Arabic",
+      "views": 866,
+      "duration": 113,
+      "published": "2026-12-08T15:34:33Z",
+      "views_per_hour": 288.7
+    }
+  ],
+  "hook_search": {
+    "attempts": [
+      {
+        "broad": false,
+        "window": [
+          "2026-12-06T00:00:00Z",
+          "2026-12-10T00:00:00Z"
+        ],
+        "queries": [
+          {
+            "query": "أضرار برج الفيصلية الرياض بعد الهجوم",
+            "raw": 24,
+            "channel_ok": 2
+          },
+          {
+            "query": "Riyadh Faisaliah tower attack aftermath footage",
+            "raw": 7,
+            "channel_ok": 0
+          },
+          {
+            "query": "برج الفيصلية الرياض الدخان فوق المبنى",
+            "raw": 1,
+            "channel_ok": 0
+          }
+        ],
+        "duration_ok": 2,
+        "judged_ok": 2,
+        "rejected_channels": [
+          "قناة عاجل الإخبارية",
+          "Trendova - تريندوفا",
+          "W360News",
+          "أخبار اليمن | Yemen News",
+          "CNBC-TV18",
+          "Shireen Ibrahim",
+          "XBrief News",
+          "ارشيف العالم"
+        ]
+      }
+    ],
+    "topic_fallback": [
+      "n1qQgm1iFbc"
+    ],
+    "gemini_vet": {
+      "checked": 3,
+      "ok": 1,
+      "rejected": [
+        {
+          "video_id": "uvh_ujDxXeo",
+          "reason": "جميع اللقطات الميدانية يعلوها نص كتابي كبير وتوضيحي مدمج على امتداد الفيديو بما يخالف الشروط."
+        },
+        {
+          "video_id": "OmavTsAPFyI",
+          "reason": "الفيديو عبارة عن حلقة برنامج تدقيق معلومات داخل الأستوديو تتحدث فيه المذيعة، والمشاهد المعروضة تظهر داخل إطارات شاشات ورسوم مع نصوص توضيحية كبيرة أو مفبركة/قديم"
+        }
+      ],
+      "errors": 0,
+      "cost": 0.0253
+    },
+    "picked": [
+      "n1qQgm1iFbc",
+      "uvh_ujDxXeo",
+      "OmavTsAPFyI"
+    ]
+  },
+  "broll_plan": [
+    {
+      "scene": 1,
+      "sentence": 0,
+      "text": "استهدف الحوثيون في اليمن برج الفيصلية في العاصمة السعودية الرياض، بعد تحذير مسبق باعتباره هدفًا مشروعًا.",
+      "visual": "برج شاهق يتصاعد منه دخان في مدينة ليلاً",
+      "map": {
+        "places": [
+          "الرياض"
+        ],
+        "countries": [
+          "اليمن",
+          "السعودية"
+        ],
+        "arrows": []
+      }
+    },
+    {
+      "scene": 1,
+      "sentence": 1,
+      "text": "والبرج افتتح عام 2000 ومعلم بارز في الحي المالي.",
+      "visual": "برج الفيصلية يتوسط ناطحات سحاب الحي المالي",
+      "map": {
+        "places": [
+          "الرياض"
+        ],
+        "countries": []
+      }
+    },
+    {
+      "scene": 2,
+      "sentence": 0,
+      "text": "ما دلالة استهداف برج الفيصلية؟",
+      "visual": ""
+    }
+  ],
+  "cost_script": {
+    "claude": {
+      "claude-sonnet-5": 0.24281,
+      "claude-haiku-5-5": 0.00204,
+      "claude-opus-5": 0.08691,
+      "claude-opus-5-5": 0.00589
+    },
+    "gemini": 0.2405
+  },
+  "review_issue": 2126,
+  "stage2_issue": 2126
+}
