@@ -1,7 +1,7 @@
 {
   "id": "3761a5b4bd02",
   "created_at": "2026-12-08T08:23:55.399025+00:00",
-  "status": "approved_script",
+  "status": "published",
   "origin": "analysis",
   "format": "reel",
   "script_status": "ready",
@@ -2360,5 +2360,12 @@
     "- 🔤 نُطقت أسماء أجنبية برسمها الأصلي: غادي آيزنكوت ← Gadi Eisenkot، ستيفان عمار ← Stéphane Amar، آيزنكوت ← Eisenkot، نتنياهو ← Netanyahu",
     "- 💵 كلفة الريل: 1.70$ — المقاطع والأسئلة 0.86$ · السيناريو 0.71$ · التركيب 0.13$ (Sonnet 0.40$ · Opus 0.13$ · Haiku 0.04$ · Gemini 1.08$ · صوت 0.06$ · بروكسي 102 MB) · البروكسي خارج المجموع"
   ],
-  "reel_review_issue": 2116
+  "reel_review_issue": 2116,
+  "published_at": "2026-12-08T10:15:46.849995+00:00",
+  "facebook": {
+    "post_id": "1049837424804422",
+    "kind": "reel",
+    "url": "https://www.facebook.com/reel/1049837424804422"
+  },
+  "reel_seconds": 209
 }
