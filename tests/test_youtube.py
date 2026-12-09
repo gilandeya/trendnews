@@ -13191,6 +13191,8 @@ def test_reel_context_rebuild_2811() -> None:
     from src.config import load_config as real_load
 
     cfg = real_load()
+    # ردود هذا الاختبار المزيَّفة نصوص قصيرة لا جمل الكاتب؛ حدّ التغيير (ريل b8c4eb7a6ce5) يختبره test_reel_ukraine_0912
+    cfg["reel"]["render"]["context_rebuild"]["changed_per_lost"] = None
     script = {"version": 2, "title": "لماذا ينهار الريال الإيراني؟", "scenes": [
         {"kind": "title_card", "text": "لماذا ينهار الريال الإيراني؟"},
         {"kind": "narration", "role": "context", "text": "يتراجع الريال. سائق شاحنة إيراني يقارن ما دفعه العام الماضي بما يدفعه اليوم."},
