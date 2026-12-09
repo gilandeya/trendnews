@@ -2182,6 +2182,25 @@ start/end offsets (`split_windows`، حتى `max_minutes`) وتعليمة `note`
   سبب `texts.brief_failed` لا فكرة آلية بدلها. يُحفظ `hook_cartoon.brief` و`review` ({reviews, draws, prompts})، وفي قضية السيناريو سطرا «✍️» و«🧐»
   والمربع معلَّم. `brief.enabled: false` ← كما كان. `render_version` بلا تغيير. الاختبار `tests/test_youtube.py:test_reel_cartoon_brief_0912`.
 
+## ملاحظات ريل a69df7faf228 (9/12): كلمة الراوي الأخيرة، ورسوم القناة في صورة الشخص، والصوت الغريب، والمتكلم الغائب — `tests/test_youtube.py:test_reel_notes_0912`
+
+`render_version` = 104 (للقادم فقط، S11). `tests.helpers.load_config` يطفئ كل ما يلي.
+- **ذيل الراوي (`reel_render.speech_tail`، `reel.render.speech_hold`):** مشهد الراوي كان بلا ذيل وصمت آخر الجملة (0.35) يساوي الانتقال فبدأ التلاشي
+  مع آخر كلمة («الكنيست»). بين آخر صوت ومطلع الانتقال `speech_hold` ثانية على الأقل في الهوك والراوي وبطاقة السؤال (وكل حساب لمدة الراوي الكلية)،
+  وسقف الهوك `max_seconds` لا يقطع كلام عنوانه.
+- **صورة الشخص (`_crop_lower_graphics`، `bottom_fade`):** لقطة نتنياهو من تي في بي إس حملت حروفًا صينية. لقطة الحدث تُقصّ عند رسوم القناة
+  (`lower_graphics`، نداء لكل فيديو)، وأسفل كل صورة شخص (لقطة أو ويب أو صوت فقط) يذوب في لون العلامة من `figures.bottom_fade.start` حتى `solid`.
+- **حارس اللغة (`language_bounds`/`_language_guard`، `reel.render.language_guard`):** كلمات التفريغ بلغة المتكلم جعلت راوي القناة الصيني أول
+  الاقتباس. بعد ضبط كل بوابة (آخر `_fetch_clips`) يفحص كاشف لغة whisper (`reel_clips.language_probs`، `Deps.language_probs`) نوافذ من أولها وآخرها:
+  الغريب يُقصّ (البوابة والتجميد وأول كلمة، سطر 🗣️)، والغريب كله حذف (`drop_foreign_audio`). عطل الفحص ← البوابة كما هي. يُحفظ `clip["lang_guard"]`.
+- **ظهور المتكلم (`_screen_check`، `reel.render.screen_check`):** غفار ياقينجا يتكلم والصورة لآيزنكوت على المنصة، وإعادة القصّ اختارت أكبر وجه. قبل
+  بناء اللوحات (في `_prune_mismatched` قبل `_audio_only_photos`) يرى Sonnet لقطات من داخل البوابة ويحكم لكل لقطة؛ `screen_verdict` (خالصة): غائب ←
+  `audio_only` (صورته بصوته، وبلا صورة الحذف) وسطر 👁️. لكل المقاطع المسمّاة ومنها الموثَّق في المكتبة. `render_screen_check` في `RENDER_KEYS`.
+- **أخطاء أخرى في التشغيلة نفسها:** (أ) «المصحح» (Opus) رُفض بـ«tool_choice … not supported» في كل مشهد: `llm.send` بديل فرض الأداة وحده لكل نداء
+  مباشر (tts، `reel_script._create`، `editor._create`، عنقدة `youtube_cluster`)، و`llm.create` يمر به. (ب) مشهدان قُرئا بلا تشكيل لأن النموذج غيّر كلمة:
+  `tts.salvage_tashkeel` تُبقي الكلمات المطابقة مشكولة والمغيَّرة كما كُتبت (`diacritize.salvage_min_share`). (ج) تنزيل أقسام خريطة المتكلمين بقي 18.5
+  دقيقة بلا حارس (ffmpeg لا ينادي progress_hooks) فأكل وقت الخرائط ولقطات الحدث: `speaker_map.download_episode` يمر بـ`TierWatchdog` ولا يُعاد بعد مهلة.
+
 ## Retired paths
 
 - **«مقال» (`src/article.py`, label `مقال`, `.github/workflows/article.yml`) and «طلب» (`src/request.py`, label `طلب`

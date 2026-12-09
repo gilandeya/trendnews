@@ -65,6 +65,18 @@ def load_config(path=None):
     sg = ((cfg.get("reel") or {}).get("sfx") or {}).get("generate")
     if isinstance(sg, dict):
         sg["enabled"] = False
+    # ملاحظات ريل a69df7faf228 (9/12): ذيل الراوي وتدرّج أسفل صورة الشخص وحارس اللغة وفحص ظهور المتكلم وإنقاذ التشكيل الجزئي تغيّر مدد
+    # المشاهد وأوامرها ونداءاتها في اختبارات قديمة؛ test_reel_notes_0912 يعيدها
+    rr = cfg.get("reel") if isinstance(cfg.get("reel"), dict) else {}
+    if isinstance(rr.get("render"), dict):
+        rr["render"]["speech_hold"] = 0
+        for key in ("language_guard", "screen_check"):
+            if isinstance(rr["render"].get(key), dict):
+                rr["render"][key]["enabled"] = False
+    if isinstance((rr.get("figures") or {}).get("bottom_fade"), dict):
+        rr["figures"]["bottom_fade"]["enabled"] = False
+    if isinstance((rr.get("tts") or {}).get("diacritize"), dict):
+        rr["tts"]["diacritize"]["salvage_min_share"] = 1.1
     # مزج المؤثرات (9/12) يغيّر أمر التمريرة الأخيرة؛ test_reel_sfx_mix_0912 يعيده
     sm = ((cfg.get("reel") or {}).get("sfx") or {}).get("mix")
     if isinstance(sm, dict):

@@ -281,8 +281,11 @@ def download_episode(video_id: str, height: int, out_dir: Path, proxy: str | Non
             bite_audio._ffmpeg_on_path()
         try:
             try:
-                with yt_dlp.YoutubeDL(opts) as ydl:
-                    ydl.download([f"https://www.youtube.com/watch?v={video_id}"])
+                # ريل a69df7faf228 (9/12): تنزيل أقسام الحلقة يمرّ بـffmpeg فلا تُنادى progress_hooks، فلم يقطعه حارس التقدّم: بقي 18.5 دقيقة
+                # (حدّه 480 ث) وأكل وقت الخرائط ولقطات الحدث. حارس الدرجة من خارج yt-dlp (حجم ما كُتب على القرص والمدة والموعد) يقطعه كما
+                # يقطع تنزيل المقاطع
+                with reel_clips.TierWatchdog(out, lim) as dog, yt_dlp.YoutubeDL(opts) as ydl:
+                    reel_clips._download_watched(ydl, f"https://www.youtube.com/watch?v={video_id}", dog)
             finally:
                 from src import costs
                 costs.add("proxy_bytes", sum(seen.values()))   # المحاولة الفاشلة استهلكت رصيدًا أيضًا
@@ -303,8 +306,8 @@ def download_episode(video_id: str, height: int, out_dir: Path, proxy: str | Non
         except Exception as exc:  # noqa: BLE001 -- يُعاد ثم يرفع آخر سبب
             last = exc
             left = reel_clips.deadline_left()
-            if left is not None and left <= 0:
-                break
+            if (left is not None and left <= 0) or reel_clips.timed_out(exc):
+                break       # مهلة لا عطل عابر: إعادتها تضيّع المهلة نفسها مرة أخرى
             time.sleep(wait)
     raise RuntimeError(reel_clips.scrub_text(str(last))[:200])
 
