@@ -2848,42 +2848,76 @@ reel:
   # استعمالها تجاريًا داخل الفيديو) في تشغيلة التركيب وتُحفظ في reels/_sfx/ بالمستودع الخاص؛ لكل مؤثر variants صيغ يختار صاحب المشروع
   # منها بأذنه قبل أن تدخل أي ريل (src/reel_sfx.py). الوصف بالإنجليزية لأن نموذج المؤثرات يفهمها أدق، وكلها قصيرة خافتة تحت الكلام.
   sfx:
+    # الأصوات المصمَّمة بالكود (طلب صاحب المشروع 9/12: «أصوات الانتقالات لم تعجبني، أريد أصواتًا أكثر احترافًا»؛ src/reel_sfx_synth.py).
+    # ما يولّده نموذج الأصوات من وصف يختلف في كل طلب ويحمل ذيولًا وطابعًا سينمائيًا؛ أصوات الحركة في النشرات بسيطة مصمَّمة بدقة، فتُبنى هنا
+    # بالأرقام وتتطابق في كل تشغيلة بلا ملف في المستودع ولا حروف اشتراك. الصيغة k = variants[k-1] (tone يحرّك نطاق الـwhoosh والصاعد،
+    # وpitch نغمة النقرة واللمعة). كلها بمستوى RMS واحد (rms_db) فيصير volume_db في المزج مستواها الفعلي.
+    designed:
+      rate: 48000
+      seed: 9
+      rms_db: -20
+      peak_db: -1
+      # يحذف ما تحت 60 هرتز: لا دويّ يعكّر الكلام على سماعات الهاتف
+      highpass_hz: 60
+      variants:
+        - {tone: 1.0, pitch: 1.0}
+        - {tone: 0.8, pitch: 0.89}
+        - {tone: 1.25, pitch: 1.12}
+      effects:
+        # الدخول يكبر ثم يحطّ عند 80% من مدته (حين تستقر النافذة)، ونطاقه يصعد من 350 إلى 2600 هرتز
+        enter: {seconds: 0.55, from_hz: 350, to_hz: 2600, q: 2.0, peak: 0.8, curve: 1.0, body: 0.05, body_hz: 70, fade_out: 0.05}
+        # الخروج عكسه: ينطلق بسرعة وينزل نطاقه وهو يتلاشى نحو نقطة السؤال
+        exit: {seconds: 0.45, from_hz: 2400, to_hz: 420, q: 1.8, peak: 0.18, curve: 0.8, fade_out: 0.06}
+        # نقرة قصيرة 0.14 ث بلا رنين؛ تضاؤل 22 ملي ثانية
+        tick: {seconds: 0.14, hz: 2350, decay: 0.022, click: 0.6, fade_out: 0.02}
+        # بريق يعبر الإطار: خمس نغمات من تآلف كبير متتابعة كل 45 ملي ثانية
+        shine: {seconds: 0.9, hz: 1760, ratios: [1.0, 1.26, 1.5, 2.0, 2.52], stagger: 0.045, decay: 0.28, air: 0.25, fade_out: 0.12}
+        # الصاعد يكبر حتى آخره ويقف نظيفًا حين تبدأ كلمات السؤال (offset.riser = −المدة)
+        riser: {seconds: 1.0, from_hz: 280, to_hz: 5200, q: 2.2, swell: 2.6, glide: 0.1, glide_from_hz: 330, fade_out: 0.02}
     generate:
       enabled: true
       model_id: eleven_text_to_sound_v2
       output_format: mp3_44100_192
       variants: 3
+      # مجموعة أوصاف ثانية بلغة مؤثرات النشرات (9/12) بعد أن لم تعجب الأولى صاحبَ المشروع: الملفات {مؤثر}_s2_{k} فلا تُكتب فوق الأولى،
+      # وتُولَّد الناقصة في تشغيلة التركيب التالية ويصل إشعار بروابطها للمقارنة بالمصمَّمة. 1 ← الأسماء القديمة
+      set: 2
       # أعلى من الافتراضي (0.3): نريد ما وُصف لا تنويعات بعيدة عنه
       prompt_influence: 0.6
       effects:
         enter:
           label: "دخول نافذة الكلام"
-          prompt: "soft cinematic whoosh swelling in, short airy transition swoosh, clean, no music, no voice"
+          prompt: "modern broadcast news motion graphics whoosh in, tight filtered air swoosh rising and landing softly, subtle low end, dry, no reverb tail, no music, no voice"
           seconds: 0.6
         exit:
           label: "خروج النافذة إلى نقطة السؤال"
-          prompt: "gentle short reverse whoosh fading away, soft airy swoosh out, clean, no music, no voice"
+          prompt: "modern broadcast news motion graphics whoosh out, quick airy swipe falling in pitch and fading, dry, no reverb tail, no music, no voice"
           seconds: 0.5
         tick:
           label: "انتقال مؤشر الأسئلة"
-          prompt: "single soft subtle UI click tick, clean and minimal, no music, no voice"
+          prompt: "single crisp glassy UI tick, premium app interface click, very short, dry, no reverb, no music, no voice"
           seconds: 0.5
         shine:
           label: "لمعة الإطار الذهبي"
-          prompt: "delicate short magical shimmer sparkle chime, bright and elegant, no music, no voice"
+          prompt: "refined short metallic shimmer, elegant luxury logo sting sparkle passing left to right, high and soft, dry, no music, no voice"
           seconds: 0.8
         riser:
           label: "قبل بطاقة السؤال"
-          prompt: "short subtle cinematic tension riser building up then stopping, news broadcast style, no music, no voice"
+          prompt: "short tight broadcast news riser, filtered noise sweep rising to a clean stop, modern and subtle, no impact, dry, no music, no voice"
           seconds: 1.0
     # المزج (اختيار صاحب المشروع 9/12 بعد السماع): رقم الصيغة لكل مؤثر من reels/_sfx، والمؤثر بلا رقم لا يُسمع.
     # المستوى بالديسيبل قبل loudnorm النهائي: الصيغ المختارة مقيسة بين -12 و-24 LUFS والكلام حول -14، فتُخفض كلٌّ بقدره
     # لتبقى تحت الكلام لا فوقه (الصاعد والدخول أعلاها فيُخفضان أكثر، والنقرة واللمعة أهدأ فأقل).
     # offset ثوانٍ تُضاف إلى لحظة كل مؤثر؛ riser سالب بطوله كي ينتهي حين تبدأ كلمات بطاقة السؤال، وtick قبل حطّ النافذة بقليل.
+    # source (9/12، بعد أن لم تعجب الأصوات الأولى): designed ← الأصوات المصمَّمة أعلاه (pick رقم صيغتها)، elevenlabs ← ملفات reels/_sfx
+    # (set أدناه مجموعتها، وvolume_db القديمة مقيسة لها). مستوى المصمَّمة: كلها بـ−20 RMS والكلام حول −14، فـ−9 تضع الحركة نحو 15 dB
+    # تحت الكلام كما في النشرات، والنقرة القصيرة أعلى قليلًا لأن الأذن تسمع القصير أخفض من مستواه
     mix:
       enabled: true
-      pick: {enter: 3, exit: 2, tick: 1, shine: 2, riser: 3}
-      volume_db: {enter: -14, exit: -12, tick: -6, shine: -8, riser: -16}
+      source: designed
+      set: 1
+      pick: {enter: 1, exit: 1, tick: 1, shine: 1, riser: 1}
+      volume_db: {enter: -9, exit: -10, tick: -7, shine: -11, riser: -10}
       offset: {enter: 0.0, exit: 0.0, tick: -0.08, shine: 0.0, riser: -1.0}
     texts:
       ready: "🔊 مؤثرات الريل جاهزة للسماع (كل رقم صيغة؛ افتح الرابط ثم «View raw» للتشغيل):"
@@ -3206,7 +3240,7 @@ reel:
     # على الأقل (reel_render.speech_tail)، وسقف الهوك لا يقطع كلام عنوانه. 0 ← كما كان
     speech_hold: 0.45
     # نسخة التركيب: رفعها تعيد --pending تركيب كل ريل معتمد مُركَّب بنسخة أقدم (المنشور والمرفوض لا يُمسّان)
-    version: 104
+    version: 105
     # أسطر بالجمل (قرار صاحب المشروع 7/11): في كل نص على الشاشة (الراوي والترجمة وكلام المتكلم والعنوان والسؤال) تبدأ كل جملة سطرًا
     # جديدًا، وما لا يسعه سطر يُكمل تحته قبل أن تبدأ التالية. marks: العلامات التي تنهي الجملة إن تلتها مسافة. false ← التقسيم بالعرض وحده
     clause_lines: {enabled: true, marks: "،,؛;.!?؟",

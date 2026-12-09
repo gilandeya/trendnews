@@ -32,9 +32,13 @@ def _gcfg(cfg) -> dict:
     return cfg.path("reel.sfx.generate") or {}
 
 
-def file_name(effect: str, k: int, cfg) -> str:
-    ext = str(_gcfg(cfg).get("output_format", "mp3_44100_128")).split("_")[0]
-    return f"{effect}_{k}.{ext}"
+def file_name(effect: str, k: int, cfg, set_no: int | None = None) -> str:
+    """اسم الصيغة k. المجموعة 1 بالأسماء الأولى (enter_3.mp3)، وما بعدها {مؤثر}_s{n}_{k} (9/12: أوصاف جديدة بعد أن لم تعجب الأولى
+    صاحبَ المشروع) فلا تُكتب فوق ما سمعه ولا يتخطاها التوليد لوجود الأولى. set_no None ← مجموعة التوليد الحالية."""
+    g = _gcfg(cfg)
+    ext = str(g.get("output_format", "mp3_44100_128")).split("_")[0]
+    n = int(set_no if set_no is not None else g.get("set", 1) or 1)
+    return f"{effect}_{k}.{ext}" if n <= 1 else f"{effect}_s{n}_{k}.{ext}"
 
 
 def _post(url: str, headers: dict, body: dict, timeout: int) -> bytes:
@@ -108,7 +112,7 @@ def ensure(cfg, post=None, notify=None) -> dict:
                 continue
             folder.mkdir(parents=True, exist_ok=True)
             target.write_bytes(audio)
-            files[fname] = {"effect": name, "variant": k, "prompt": effect.get("prompt", ""),
+            files[fname] = {"effect": name, "variant": k, "set": int(g.get("set", 1) or 1), "prompt": effect.get("prompt", ""),
                             "seconds": effect.get("seconds"), "at": datetime.now(timezone.utc).isoformat()}
             out["generated"].append(fname)
     if out["generated"] or out["failed"]:

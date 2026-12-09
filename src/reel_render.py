@@ -9939,12 +9939,17 @@ def sfx_timeline(scene_files: list, starts: list[float]) -> list[tuple[float, st
 
 
 def sfx_file(effect: str, cfg) -> Path | None:
-    """ملف الصيغة التي اختارها صاحب المشروع للمؤثر (reels/_sfx في المستودع الخاص)، أو None إن غاب."""
+    """ملف الصيغة التي اختارها صاحب المشروع للمؤثر، أو None إن غاب. mix.source: designed ← الصوت المصمَّم بالكود (reel_sfx_synth،
+    9/12: الأصوات المولَّدة لم تعجبه)، elevenlabs ← reels/_sfx في المستودع الخاص بمجموعة mix.set."""
     from . import reel_sfx
-    k = (sfx_mix_cfg(cfg).get("pick") or {}).get(effect)
+    mc = sfx_mix_cfg(cfg)
+    k = (mc.get("pick") or {}).get(effect)
     if not k:
         return None
-    f = reel_sfx.sfx_dir() / reel_sfx.file_name(effect, int(k), cfg)
+    if mc.get("source", "elevenlabs") == "designed":
+        from . import reel_sfx_synth
+        return reel_sfx_synth.ensure_file(effect, int(k), cfg)
+    f = reel_sfx.sfx_dir() / reel_sfx.file_name(effect, int(k), cfg, set_no=int(mc.get("set", 1) or 1))
     return f if f.exists() and f.stat().st_size else None
 
 
