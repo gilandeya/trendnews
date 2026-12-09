@@ -57,6 +57,8 @@ Q_RE = re.compile(r"^\s*-\s*\[([ xX])\][^\n]*?<!--\s*mq:(\d+)\s*-->", re.MULTILI
 A_RE = re.compile(r"^\s*-\s*\[([ xX])\][^\n]*?<!--\s*ma:(\d+):(\S+?)\s*-->", re.MULTILINE)
 C_RE = re.compile(r"^\s*-\s*\[([ xX])\][^\n]*?<!--\s*mc:(\S+?)\s*-->", re.MULTILINE)
 HL_RE = re.compile(r"^\s*-\s*\[([ xX])\][^\n]*?<!--\s*mhl:(\d+)\s*-->", re.MULTILINE)
+# أفكار الكاريكاتير الثلاث (9/12): المعلَّمة الأولى تعليمات الرسم ما لم يغلبها تعليق /كاريكاتور
+CART_RE = re.compile(r"^\s*-\s*\[([ xX])\][^\n]*?<!--\s*mcartoon:(\d+)\s*-->", re.MULTILINE)
 
 
 def _qcfg(cfg) -> dict:
@@ -1014,6 +1016,15 @@ def issue_body(topic: dict, data: dict, qa: dict, cfg, full_bites: list | None =
         for k, title in enumerate(qa["titles"]):
             lines.append(f"- [{'x' if k == 0 else ' '}] {title} <!-- mhl:{k} -->")
         lines.append("")
+    if qa.get("cartoon_options"):
+        # 9/12 (طلب صاحب المشروع): ثلاث أفكار للكاريكاتير قبل الأسئلة؛ أو تعليق /كاريكاتور بتعليماته يغلبها
+        from . import reel_cartoon
+        mark = "x" if (reel_cartoon.bcfg(cfg).get("options") or {}).get("default_checked", False) else " "
+        lines += [t.get("cartoon_header", "### 🎨 كاريكاتير الهوك"), "", t.get("cartoon_explainer", ""), ""]
+        for k, opt in enumerate(qa["cartoon_options"]):
+            text = t.get("cartoon_box", "{idea} ({basis})").format(idea=opt.get("idea_ar", ""), basis=opt.get("basis_ar", ""))
+            lines.append(f"- [{mark if k == 0 else ' '}] {text} <!-- mcartoon:{k} -->")
+        lines.append("")
     if gone:
         lines += [t.get("excluded_header", "### 🚫 مقاطع سقطت في التركيب ولن تُعرض"), ""]
         by_id = {b.get("bite_id"): b for b in bites}
@@ -1243,7 +1254,9 @@ def read_marks(body: str) -> dict:
         if m.lower() == "x" and int(qi) in qs:
             answers.setdefault(int(qi), []).append(bid)
     context = [bid for m, bid in C_RE.findall(body or "") if m.lower() == "x"]
-    return {"title": hl[0] if hl else 0, "questions": sorted(qs), "answers": answers, "context": context}
+    cart = [int(k) for m, k in CART_RE.findall(body or "") if m.lower() == "x"]
+    return {"title": hl[0] if hl else 0, "questions": sorted(qs), "answers": answers, "context": context,
+            "cartoon": cart[0] if cart else None}
 
 
 # ───────────── التنسيق ─────────────
@@ -1420,6 +1433,13 @@ def _process_topic(topic: dict, data: dict, cfg, client=None, fetch=None, now: d
             b = actors[e["n"] - 1]
             kept.append(b)
             e.update(n=len(kept), bite_id=b["bite_id"])
+        # أفكار الكاريكاتير (9/12): من الأسئلة والإجابات المختارة نفسها؛ ملخصات عربية بلا كلام المتحدثين فتُحفظ في العام
+        from . import reel_cartoon
+        options = reel_cartoon.topic_options(topic["title"], titles, questions, kept, cfg, client)
+        if options:
+            qa["cartoon_options"] = options
+        else:
+            qa.pop("cartoon_options", None)
         path = private_path(topic["id"])
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text(json.dumps({"topic_id": topic["id"], "title": topic["title"], "date": data["date"],

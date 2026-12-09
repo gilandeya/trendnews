@@ -593,7 +593,16 @@ def plan(draft: dict, cfg: Any, client=None) -> dict | None:
     try:
         # 28/11: المشهد المبني قطعةً قطعة أولًا؛ فشله (لا مخطط، لا صورة) ← القطع المنفصلة كما كانت، وسببه في scene_error
         # السيناريو 2054: مشهد رُسم وقرأه المشاهد غير المقصود ← لا كاريكاتير (stop)، لا القطع المنفصلة التي لا تُقرأ
-        outcome = _plan_scene(draft, cfg, client, key, rec) if scene_mode(cfg) else ""
+        brief = brief_of(draft, cfg)
+        if brief:
+            rec["brief"] = brief
+        outcome = _plan_scene(draft, cfg, client, key, rec) if (scene_mode(cfg) or brief) else ""
+        if brief and not outcome:
+            # تعليمات صاحب المشروع لا تُستبدل بفكرة آلية: فشل رسمها سبب يراه في القضية، لا قطع منفصلة من فكرة غيرها
+            rec["error"] = str((c.get("texts") or {}).get("brief_failed", "تعذّر رسم الكاريكاتير من تعليماتك: {why}")).format(
+                why=rec.get("scene_error") or rec.get("error") or "")
+            draft["hook_cartoon"] = rec
+            return rec
         if outcome:
             draft["hook_cartoon"] = rec
             return rec
@@ -741,7 +750,7 @@ def review_lines(d: dict, cfg, image_url: str = "") -> list[str]:
     if rec.get("status") != "ready":
         # القضية 2059: السبب وحده لا يقول ماذا حاولنا؛ الفكرة معه كي يُعرف أن الرسم تُرك عن قصد
         idea = [f"  <sub>{t.get('tried', 'الفكرة التي جُرّبت')}: {rec['idea_ar']}</sub>"] if rec.get("idea_ar") else []
-        return [f"  {t.get('none', '🎨 لا كاريكاتير للهوك')}: {rec.get('error', '')}", *idea, ""]
+        return [f"  {t.get('none', '🎨 لا كاريكاتير للهوك')}: {rec.get('error', '')}", *idea, *brief_review_lines(rec, cfg), ""]
     out = [f"  {t.get('header', '🎨 كاريكاتير مقترح للهوك')}: {rec.get('idea_ar', '')}",
            f"  <sub>{t.get('basis', 'الأساس')}: {rec.get('basis_ar', '')}</sub>"]
     names = [p.get("name_ar") for p in rec.get("pieces") or [] if isinstance(p, dict) and p.get("name_ar")]
@@ -749,6 +758,7 @@ def review_lines(d: dict, cfg, image_url: str = "") -> list[str]:
         out += scene_review_lines(rec, cfg)
     elif names:
         out.append(f"  <sub>{t.get('pieces', 'القطع')}: {' · '.join(names)}</sub>")
+    out += brief_review_lines(rec, cfg)
     for w in rec.get("warnings") or []:
         out.append(f"  <sub>{w}</sub>")
     if rec.get("scene_error") and rec.get("mode") not in ("scene", "whole"):
@@ -767,6 +777,8 @@ def review_lines(d: dict, cfg, image_url: str = "") -> list[str]:
     verdict = (rec.get("reading") or {}).get("verdict") if isinstance(rec.get("reading"), dict) else None
     if scfg(cfg).get("unchecked_if_unread", False) and verdict and verdict != "match":
         mark = " "
+    if rec.get("brief"):
+        mark = "x"     # 9/12: الرسم من تعليمات صاحب المشروع أو خياره نفسه، فهو مختار ما لم يُلغِه
     out += [f"  - [{mark}] {t.get('approve', 'استعمله خلفيةً للهوك')} <!-- cartoonok:{d['id']} -->", ""]
     return out
 
@@ -1281,10 +1293,13 @@ def _plan_scene(draft: dict, cfg, client, key: str, rec: dict) -> str:
     عنصر فشل عزله يُعاد مرة بتلميح سببه، ثم يُقصّ من بكسلات المشهد ما بقي خارج الطبقات السليمة: يُدمج مع ما يلامسه أو يصير طبقته
     (السيناريو 2054: فشل عنصر واحد فنزل المشهد كله قطعة واحدة ورُميت طبقتان سليمتان)."""
     from . import costs, store
-    con, why = scene_concept(draft["script"], cfg, client)
+    brief = brief_of(draft, cfg)
+    con, why = brief_concept(draft["script"], brief, cfg, client) if brief else scene_concept(draft["script"], cfg, client)
     if not con:
         rec["scene_error"] = why
         return ""
+    if brief:
+        rec["brief"] = {"source": brief["source"], "text": brief["text"]}
     sc = scfg(cfg)
     title = str(draft["script"].get("title") or "")
     rec.update({"idea_ar": con["idea_ar"], "basis_ar": con["basis_ar"], "prompt_en": con["prompt_en"],
@@ -1292,7 +1307,8 @@ def _plan_scene(draft: dict, cfg, client, key: str, rec: dict) -> str:
                 "scene_pieces": [{k: p[k] for k in ("name_ar", "element_en", "trigger_ar", "enter", "z")} for p in con["pieces"]]})
     for w in con.get("warnings") or []:
         warn(rec, str((ccfg(cfg).get("texts") or {}).get("concept_kept", "⚠️ في فكرة الرسم ما يخالف القواعد: {why}")).format(why=w))
-    scene_rgb, scene, usd, stop = _draw_read(con, title, cfg, client, key, rec)
+    draw = _draw_review if brief else _draw_read
+    scene_rgb, scene, usd, stop = draw(con, title, cfg, client, key, rec)
     if scene is None:
         costs.add("gemini", round(usd, 4))
         rec["cost_usd"] = round(usd, 4)
@@ -1460,4 +1476,218 @@ def scene_review_lines(rec: dict, cfg) -> list[str]:
     if rec.get("mode") == "whole":
         out.append("  <sub>" + str(t.get("scene_whole", "⚠️ تعذّر فصل العناصر فينزل المشهد كاملًا: {why}")).format(
             why=rec.get("scene_fallback", "")) + "</sub>")
+    return out
+
+
+# ───────────── كاريكاتير بتوجيه صاحب المشروع (طلبه 9/12) ─────────────
+# الفكرة الآلية تُكتب من الأسئلة والإجابات وحدها، وكثيرًا ما أراد صاحب المشروع رسمًا آخر. فصار يرى في قضية اختيار الأسئلة ثلاث أفكار
+# يعلّم واحدة، أو يكتب تعليمه «/كاريكاتور» قبل الاعتماد. من النص يكتب Opus مخطط المشهد وبرومبت Gemini، ثم يرى الصورة بنفسه: يوافق،
+# أو يعدّل البرومبت فيُرسم مرة أخيرة (لا قراءة عمياء: الحكم لمن يعرف ما أراده صاحب المشروع). ما بعده (العزل والطبقات والتركيب) كما كان.
+
+OPTIONS_TOOL = {
+    "name": "cartoon_options",
+    "description": "أفكار مختلفة لمشهد كاريكاتيري واحد يلخّص ما يقوله المحللون",
+    "input_schema": {"type": "object", "properties": {
+        "options": {"type": "array", "items": {"type": "object", "properties": {
+            "idea_ar": {"type": "string", "description": "المشهد بجملة واحدة"},
+            "basis_ar": {"type": "string", "description": "الإجابات التي يقوم عليها"}},
+            "required": ["idea_ar", "basis_ar"]}}},
+        "required": ["options"]},
+}
+
+REVIEW_TOOL = {
+    "name": "review_cartoon",
+    "description": "حكم على رسم الكاريكاتير مقابل تعليمات صاحب المشروع",
+    "input_schema": {"type": "object", "properties": {
+        "approve": {"type": "boolean"},
+        "seen_ar": {"type": "string", "description": "ما يظهر في الرسم بجملة"},
+        "issues_ar": {"type": "string", "description": "ما لا يصلح، فارغ عند الموافقة"},
+        "prompt_en": {"type": "string", "description": "برومبت معدَّل كامل حين لا توافق، وإلا فارغ"}},
+        "required": ["approve", "seen_ar", "issues_ar", "prompt_en"]},
+}
+
+
+def bcfg(cfg) -> dict:
+    return ccfg(cfg).get("brief") or {}
+
+
+def brief_enabled(cfg) -> bool:
+    return enabled(cfg) and bool(bcfg(cfg).get("enabled", False))
+
+
+def options_enabled(cfg) -> bool:
+    return brief_enabled(cfg) and bool((bcfg(cfg).get("options") or {}).get("enabled", False))
+
+
+def brief_of(draft: dict, cfg) -> dict | None:
+    """{source, text} إن حملت المسودة تعليمات صاحب المشروع والخاصية مفعّلة، وإلا None."""
+    b = draft.get("cartoon_brief")
+    if not brief_enabled(cfg) or not isinstance(b, dict) or not str(b.get("text") or "").strip():
+        return None
+    return {"source": str(b.get("source") or "comment"), "text": str(b["text"]).strip()}
+
+
+def parse_brief_comment(comments: list[str], command: str) -> str:
+    """نص آخر تعليق أوله الأمر (بعد الأمر في سطره وما تحته)؛ "" إن لم يوجد. الأحدث يغلب: صاحب المشروع قد يصحّح تعليماته."""
+    if not command:
+        return ""
+    for body in reversed(comments or []):
+        text = str(body or "").strip()
+        if not text.startswith(command):
+            continue
+        rest = text[len(command):].strip()
+        if rest:
+            return rest
+    return ""
+
+
+def options_material(topic_title: str, titles: list[str], questions: list[dict], bites: list[dict]) -> str:
+    """مدخل الخيارات: الحدث والعناوين والأسئلة بإجاباتها المرقّمة (ملخص كل إجابة وقائلها)."""
+    lines = [f"الحدث: {topic_title}", "عناوين الهوك: " + " | ".join(titles or []), ""]
+    k = 0
+    for qi, qu in enumerate(questions or [], 1):
+        lines.append(f"السؤال {qi}: {qu.get('text', '')}")
+        for a in qu.get("answers") or []:
+            n = a.get("n")
+            b = bites[n - 1] if isinstance(n, int) and 0 < n <= len(bites) else {}
+            k += 1
+            who = b.get("speaker") or b.get("speaker_original") or b.get("channel") or ""
+            lines.append(f"  ({k}) {who}: {b.get('summary_ar') or b.get('text_ar') or ''}")
+    return "\n".join(lines)
+
+
+def topic_options(topic_title: str, titles: list[str], questions: list[dict], bites: list[dict], cfg, client=None) -> list[dict]:
+    """ثلاث أفكار للكاريكاتير تُعرض في قضية اختيار الأسئلة: [{idea_ar, basis_ar}]. لا يرفع؛ العطل أو الرد المقطوع ← []."""
+    if not options_enabled(cfg):
+        return []
+    from .meta_topics import _tool_input
+    o = bcfg(cfg).get("options") or {}
+    n = int(o.get("count", 3))
+    try:
+        resp = _create(client, cfg=cfg, model=o.get("model", "claude-opus-5-5"), max_tokens=int(o.get("max_tokens", 2500)),
+                       system=llm.with_notes(str(o.get("system", "")).replace("{count}", str(n)), cfg),
+                       tools=[OPTIONS_TOOL], tool_choice={"type": "tool", "name": OPTIONS_TOOL["name"]},
+                       messages=[{"role": "user", "content": options_material(topic_title, titles, questions, bites)}])
+        if str(getattr(resp, "stop_reason", "") or "") == "max_tokens":
+            return []
+        got = llm.tool_json((_tool_input(resp, OPTIONS_TOOL["name"]) or {}).get("options"), list) or []
+    except Exception as exc:  # noqa: BLE001 -- الخيارات إضافة: القضية تُفتح بدونها
+        log.warning("تعذّرت أفكار الكاريكاتير: %s", str(exc)[:150])
+        return []
+    out = []
+    for g in got:
+        if isinstance(g, dict) and str(g.get("idea_ar") or "").strip():
+            out.append({"idea_ar": " ".join(str(g["idea_ar"]).split()), "basis_ar": " ".join(str(g.get("basis_ar") or "").split())})
+    return out[:n]
+
+
+def option_text(opt: dict) -> str:
+    """نص الخيار المعلَّم كما يُعطى لـOpus تعليماتٍ."""
+    basis = f" (يقوم على: {opt['basis_ar']})" if opt.get("basis_ar") else ""
+    return f"{opt.get('idea_ar', '')}{basis}"
+
+
+def brief_concept(script: dict, brief: dict, cfg, client=None) -> tuple[dict | None, str]:
+    """(المخطط، "") أو (None، السبب) من تعليمات صاحب المشروع بنموذج brief.model. المخالفة تُعاد مرة في المحادثة ثم تبقى تنبيهًا:
+    التعليمات قرار صاحب المشروع، فلا يُسقطها قانون كتبناه نحن للفكرة الآلية."""
+    from .meta_topics import _tool_input
+    b = bcfg(cfg)
+    title = str(script.get("title") or "")
+    n = answer_count(script)
+    messages: list = [{"role": "user", "content": f"تعليمات صاحب المشروع للكاريكاتير:\n{brief['text']}\n\n"
+                                                  f"سؤال الهوك (كلمات النزول من هنا حرفيًا): {title}\n\n" + material(script)}]
+    got, problems = {}, []
+    for _ in range(2):
+        resp = _create(client, cfg=cfg, model=b.get("model", "claude-opus-5-5"), max_tokens=int(b.get("max_tokens", 4000)),
+                       system=llm.with_notes(str(b.get("system", "")), cfg), tools=[SCENE_TOOL],
+                       tool_choice={"type": "tool", "name": SCENE_TOOL["name"]}, messages=messages)
+        if str(getattr(resp, "stop_reason", "") or "") == "max_tokens":
+            return None, "الرد مقطوع"
+        got = _tool_input(resp, SCENE_TOOL["name"]) or {}
+        got["feasible"] = True
+        problems = scene_problems(got, title, n, cfg, source=material(script) + "\n" + brief["text"])
+        if not problems:
+            break
+        block = next((x for x in getattr(resp, "content", []) or [] if getattr(x, "type", "") == "tool_use"), None)
+        if getattr(block, "id", None) is None:
+            break
+        messages += [{"role": "assistant", "content": [{"type": "tool_use", "id": block.id, "name": block.name, "input": got}]},
+                     {"role": "user", "content": [{"type": "tool_result", "tool_use_id": block.id, "is_error": True,
+                                                   "content": "صحّح دون أن تخالف تعليمات صاحب المشروع: " + "؛ ".join(problems)}]}]
+    con = clean_scene(got, title, cfg)
+    if not con["prompt_en"]:
+        return None, "لم يُكتب برومبت للرسم"
+    hard = [p for p in problems if not p.startswith("كلمة نزول")]
+    if hard:
+        con["warnings"] = hard
+    return con, ""
+
+
+def review_image(img, con: dict, title: str, brief_text: str, cfg, client=None) -> dict:
+    """حكم Opus على الرسم: {approve, seen, issues, prompt_en} أو {error}. لا يرفع."""
+    from .meta_topics import _tool_input
+    b = bcfg(cfg)
+    try:
+        msg = (f"تعليمات صاحب المشروع: {brief_text}\nسؤال الهوك: {title}\nالفكرة: {con.get('idea_ar', '')}\n"
+               f"البرومبت الذي رُسم به: {con.get('prompt_en', '')}")
+        resp = _create(client, cfg=cfg, model=b.get("model", "claude-opus-5-5"), max_tokens=int(b.get("max_tokens", 4000)),
+                       system=str(b.get("review_system", "")), tools=[REVIEW_TOOL],
+                       tool_choice={"type": "tool", "name": REVIEW_TOOL["name"]},
+                       messages=[{"role": "user", "content": [_jpeg_block(img, cfg), {"type": "text", "text": msg}]}])
+        got = _tool_input(resp, REVIEW_TOOL["name"]) or {}
+        if "approve" not in got:
+            return {"error": "لم يُرجع الحكم"}
+        return {"approve": bool(got.get("approve")), "seen": " ".join(str(got.get("seen_ar") or "").split()),
+                "issues": " ".join(str(got.get("issues_ar") or "").split()), "prompt_en": str(got.get("prompt_en") or "").strip()}
+    except Exception as exc:  # noqa: BLE001 -- الحكم تحسين: عطله يُبقي الرسم
+        log.warning("تعذّر حكم Opus على الكاريكاتير: %s", str(exc)[:150])
+        return {"error": f"{type(exc).__name__}: {str(exc)[:120]}"}
+
+
+def _draw_review(con: dict, title: str, cfg, client, key: str, rec: dict) -> tuple[Any, Any, float, str]:
+    """يرسم من برومبت Opus ثم يريه الصورة: يوافق، أو يعدّل البرومبت فيُرسم مرة أخيرة (max_redraws) ويُستعمل الأخير بلا حكم ثانٍ.
+    عطل الحكم ← الرسم كما هو. التوقيع كتوقيع _draw_read."""
+    b = bcfg(cfg)
+    brief_text = (rec.get("brief") or {}).get("text", "")
+    tries = 1 + max(0, int(b.get("max_redraws", 1)))
+    usd, reviews, prompts = 0.0, [], []
+    scene_rgb = scene = None
+    for i in range(tries):
+        prompts.append(con["prompt_en"])
+        scene_rgb, cost, err = _gen_image([{"text": scene_prompt(con, cfg)}], cfg, key)
+        usd += cost
+        scene = cutout(scene_rgb, cfg, crop=False) if scene_rgb is not None else None
+        if scene is None:
+            rec["review"] = {"reviews": reviews, "draws": len(prompts)}
+            return None, None, usd, err or "لم يُفصل المشهد عن خلفيته"
+        if i == tries - 1:
+            break
+        got = review_image(scene, con, title, brief_text, cfg, client)
+        reviews.append(got)
+        if got.get("error") or got.get("approve") or not got.get("prompt_en"):
+            break
+        con["prompt_en"] = got["prompt_en"]
+    rec["prompt_en"] = con["prompt_en"]
+    rec["review"] = {"reviews": reviews, "draws": len(prompts), "prompts": prompts}
+    return scene_rgb, scene, usd, ""
+
+
+def brief_review_lines(rec: dict, cfg) -> list[str]:
+    """مصدر التعليمات وحكم Opus في قضية السيناريو."""
+    if not rec.get("brief"):
+        return []
+    t = ccfg(cfg).get("texts") or {}
+    src = rec["brief"]
+    key = "brief_option" if src.get("source") == "option" else "brief_comment"
+    out = ["  <sub>" + str(t.get(key, "✍️ {text}")).format(text=src.get("text", "")) + "</sub>"]
+    rv = rec.get("review") or {}
+    for k, r in enumerate(rv.get("reviews") or []):
+        if r.get("error"):
+            continue
+        if r.get("approve"):
+            out.append("  <sub>" + str(t.get("brief_approved", "🧐 وافق Opus")) + "</sub>")
+        elif r.get("prompt_en") and int(rv.get("draws") or 0) > k + 1:
+            out.append("  <sub>" + str(t.get("brief_revised", "🧐 عدّل Opus: {issues}")).format(issues=r.get("issues", "")) + "</sub>")
+        else:
+            out.append("  <sub>" + str(t.get("brief_kept", "🧐 لم يوافق Opus: {issues}")).format(issues=r.get("issues", "")) + "</sub>")
     return out

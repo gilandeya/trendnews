@@ -2168,6 +2168,20 @@ start/end offsets (`split_windows`، حتى `max_minutes`) وتعليمة `note`
 بطول الصوت قبل الموسيقى (فيخفضها الضغط الجانبي) أو قبل loudnorm بلا موسيقى. ملف غائب ← لا مزج والأمر كما كان. يُحفظ `render_sfx`. `render_version` = 103
 (للقادم فقط، S11). `tests.helpers.load_config` يطفئه؛ الاختبار `tests/test_youtube.py:test_reel_sfx_mix_0912` (فيه ffmpeg حقيقي).
 
+## كاريكاتير الهوك بتوجيه صاحب المشروع (طلبه 9/12) — `reel_cartoon.topic_options`، `reel_cartoon.brief_concept`، `reel_cartoon._draw_review`
+
+- **الخيارات:** في `meta_qa._process_topic` بعد اختيار الإجابات، نداء Opus (`reel.cartoon.brief.options`، أداة `cartoon_options`) يقترح ثلاث أفكار
+  (`idea_ar`/`basis_ar`) من الأسئلة وملخصات الإجابات، تُحفظ `qa.cartoon_options` (ملف الحالة العام: ملخصات بلا كلام) وتُعرض في قضية اختيار الأسئلة
+  تحت العنوان بمربعات `<!-- mcartoon:k -->` غير معلَّمة، و`read_marks` يعيد `cartoon` (أول معلَّم أو None). العطل ← بلا قسم.
+- **التعليمات (`meta_script.cartoon_brief`، عند الاعتماد):** آخر تعليق في قضية الموضوع أوله `brief.command` («/كاريكاتور») ونصه تحته يغلب
+  (`review.list_comments` + `parse_brief_comment`)، وإلا الخيار المعلَّم؛ يُحفظ `draft["cartoon_brief"] = {source: comment|option, text}`. بلا شيء ←
+  الفكرة الآلية كما كانت. عطل قراءة التعليقات ← الخيار.
+- **الرسم (`reel_cartoon.plan` ← `_plan_scene`):** مع تعليمات: `brief_concept` (Opus، `brief.model`، أداة المشهد نفسها) يكتب المخطط وبرومبت Gemini من
+  النص؛ المخالفة تُعاد مرة في المحادثة ثم تبقى تنبيهًا. `_draw_review` بدل القراءة العمياء: يرسم، ثم `review_image` (Opus يرى الصورة) يوافق، أو يعيد
+  `prompt_en` معدَّلًا فيُرسم مرة أخيرة (`brief.max_redraws`) ويُستعمل بلا حكم ثانٍ. ما بعده (العزل والطبقات والتركيب) كما كان. فشل الرسم من التعليمات ←
+  سبب `texts.brief_failed` لا فكرة آلية بدلها. يُحفظ `hook_cartoon.brief` و`review` ({reviews, draws, prompts})، وفي قضية السيناريو سطرا «✍️» و«🧐»
+  والمربع معلَّم. `brief.enabled: false` ← كما كان. `render_version` بلا تغيير. الاختبار `tests/test_youtube.py:test_reel_cartoon_brief_0912`.
+
 ## Retired paths
 
 - **«مقال» (`src/article.py`, label `مقال`, `.github/workflows/article.yml`) and «طلب» (`src/request.py`, label `طلب`

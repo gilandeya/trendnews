@@ -716,6 +716,27 @@ def requeue_qa(issue_number: int, topic: dict, data: dict, cfg, now: datetime | 
     return True
 
 
+def cartoon_brief(issue_number: int, marks: dict, topic: dict, cfg) -> dict | None:
+    """تعليمات الكاريكاتير (9/12): آخر تعليق أوله «/كاريكاتور» يغلب، وإلا الفكرة المعلَّمة من الخيارات الثلاثة؛ وإلا None (الفكرة الآلية).
+    عطل قراءة التعليقات لا يمنع السيناريو: يبقى الخيار المعلَّم."""
+    from . import reel_cartoon, review
+    if not reel_cartoon.brief_enabled(cfg):
+        return None
+    try:
+        text = reel_cartoon.parse_brief_comment(review.list_comments(issue_number),
+                                                str(reel_cartoon.bcfg(cfg).get("command", "/كاريكاتور")))
+    except Exception as exc:  # noqa: BLE001
+        log.warning("تعذّرت قراءة تعليقات القضية #%s: %s", issue_number, str(exc)[:150])
+        text = ""
+    if text:
+        return {"source": "comment", "text": text}
+    options = (topic.get("qa") or {}).get("cartoon_options") or []
+    k = marks.get("cartoon")
+    if isinstance(k, int) and 0 <= k < len(options):
+        return {"source": "option", "text": reel_cartoon.option_text(options[k])}
+    return None
+
+
 def finalize(issue_number: int, body: str, cfg, client=None) -> int:
     """اعتماد قضية الموضوع: سيناريو من المعلَّم ← مسودة ← قضية سيناريو، ثم تعليق برابطها وإغلاق قضية الموضوع. لا علامة ← تعليق
     وتبقى القضية مفتوحة (تُزال approved) ليعلّم صاحب المشروع ويعيد الوسم."""
@@ -760,6 +781,9 @@ def finalize(issue_number: int, body: str, cfg, client=None) -> int:
     facts = [b.get("summary_ar", "") for b in priv.get("bites") or [] if b.get("type") == "fact" and b.get("summary_ar")]
     facts = facts[: int(cfg.path("reel.script.v2.facts_max", 6))]
     draft = build_draft(topic, data, title, int(_scfg(cfg).get("hook_options", 3)))
+    brief = cartoon_brief(issue_number, marks, topic, cfg)
+    if brief:
+        draft["cartoon_brief"] = brief
     builder = make_builder(title, titles, topic, questions, by_bite, pid_of, facts, cfg, client, notes,
                            context_ids=[b["bite_id"] for b in ctx_bites])
     result = reel_script.write_for_draft(draft, topic, points, "", [], cfg, client, builder=builder)

@@ -609,6 +609,14 @@ def comment(issue_number: int, text: str) -> None:
     ).raise_for_status()
 
 
+def list_comments(issue_number: int) -> list[str]:
+    """نصوص تعليقات القضية بترتيبها (الأقدم أولًا). ترفع عند العطل."""
+    resp = requests.get(f"{API}/repos/{_repo()}/issues/{issue_number}/comments", headers=_headers(), timeout=45,
+                        params={"per_page": 100})
+    resp.raise_for_status()
+    return [c.get("body") or "" for c in resp.json()]
+
+
 IMG_BOX_RE = re.compile(r"^(\s*)-\s*\[([ xX])\]\s*(.*?)<!--\s*img:([0-9a-f]+)\s*-->",
                         re.MULTILINE)
 IMG_URL_RE = re.compile(r"<!--\s*imgurl:([0-9a-f]+)\s*-->")
