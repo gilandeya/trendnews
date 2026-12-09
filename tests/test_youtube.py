@@ -12075,6 +12075,8 @@ def test_reel_lux_window_0912() -> None:
           real.path("reel.render.panel.lux.enabled") is True and real.path("reel.render.version") >= 102)
     cfg = load_config()
     cfg["reel"]["render"]["panel"]["lux"] = copy.deepcopy(real.path("reel.render.panel.lux"))
+    # هذا الاختبار للحركة الفاخرة نفسها؛ الانبثاق من نقطة الضوء في test_reel_spark_0912
+    cfg["reel"]["render"]["panel"]["lux"]["spark"]["enabled"] = False
     frame = reel_render.panel_layout(1, cfg)["frame"]
     fx, fy, fw, fh = frame
     a, b = 1.0, 6.0
@@ -14577,6 +14579,101 @@ def test_reel_sfx_mix_0912():
         cfg_mod.REELS_DIR = old_dir
         reel_render.sfx_reset()
         shutil.rmtree(tmp, ignore_errors=True)
+
+
+def test_reel_spark_0912() -> None:
+    """انبثاق نافذة المتحدث وشريط تعريفه من نقطة ضوء (طلب صاحب المشروع 9/12): الشعاع يبدأ مع أول الصوت والانطواء ينتهي مع آخره، والطيران
+    قبله وبعده؛ النافذة شعاع أفقي ثم انفتاح رأسي، والشريط بخطواته الأربع في الوقت نفسه؛ والقوس قطع مكافئ يمر فوق الخط المستقيم؛ وبـffmpeg
+    حقيقي: لا شيء من النافذة قبل الصوت، والنافذة مفتوحة كلها في وسطه، والترجمة لا تظهر أثناء الانفتاح."""
+    import copy
+    import shutil
+    import subprocess
+    import tempfile
+    import numpy as np
+    from src import reel_render, reel_spark
+    from src.config import load_config as real_load
+    real = real_load()
+    check("spark: مفعَّل في config.yaml والإصدار 106", real.path("reel.render.panel.lux.spark.enabled") is True
+          and real.path("reel.render.version") >= 106)
+    cfg = load_config()
+    for key in ("lux", "border"):
+        cfg["reel"]["render"]["panel"][key] = copy.deepcopy(real.path(f"reel.render.panel.{key}"))
+    cfg["reel"]["render"]["band"] = copy.deepcopy(real.path("reel.render.band"))
+    sc = cfg.path("reel.render.panel.lux.spark")
+    reveal = float(sc["beam"]) + float(sc["open"])
+    t = reel_spark.spark_times(4.0, {"start": 1.0, "end": 3.0}, cfg)
+    check("spark: الشعاع مع أول الصوت والانطواء مع آخره", t["open0"] == 1.0 and t["closed"] == 3.0
+          and abs(t["full"] - (1.0 + reveal)) < 1e-6 and abs(t["close0"] - (3.0 - reveal)) < 1e-6, t)
+    check("spark: الطيران قبل الصوت وبعده بطوله", abs(t["fly0"] - (1.0 - float(sc["travel"]))) < 1e-6
+          and abs(t["gone"] - (3.0 + float(sc["travel"]))) < 1e-6, t)
+    short = reel_spark.spark_times(4.0, {"start": 0.2, "end": 3.0}, cfg)
+    check("spark: ما قبل الصوت أقصر من الطيران ← يُضغط", short and abs(short["fly0"]) < 1e-6 and short["open0"] == 0.2, short)
+    check("spark: لا وقت للانفتاح والانطواء ← الحركة القديمة", reel_spark.spark_times(4.0, {"start": 1.6, "end": 2.2}, cfg) is None)
+    off = copy.deepcopy(cfg)
+    off["reel"]["render"]["panel"]["lux"]["spark"]["enabled"] = False
+    check("spark: مطفأ ← None", reel_spark.spark_times(4.0, {"start": 1.0, "end": 3.0}, off) is None)
+    frame = reel_render.panel_layout(1, cfg)["frame"]
+    fx, fy, fw, fh = frame
+    bar, band = reel_spark.band_boxes(cfg)
+    share = float(sc["beam"]) / reveal
+    w0, b0 = reel_spark.spark_rects(share * 0.99, frame, bar, band, cfg)
+    check("spark: الشعاع أفقي رفيع بعرض النافذة قبل أن ينفتح", w0[3] - w0[1] <= float(sc["beam_px"]) + 1e-6
+          and w0[2] - w0[0] > 0.98 * fw, w0)
+    w1, b1 = reel_spark.spark_rects(1.0, frame, bar, band, cfg)
+    check("spark: آخر الانفتاح النافذة كلها وشريط التعريف كله", tuple(round(v) for v in w1) == (fx, fy, fx + fw, fy + fh)
+          and tuple(round(float(v)) for v in b1) == tuple(band), (w1, b1))
+    steps = np.cumsum(sc["band_steps"]) / sum(sc["band_steps"])
+    _, r1 = reel_spark.spark_rects(steps[0] - 1e-3, frame, bar, band, cfg)
+    _, r2 = reel_spark.spark_rects(steps[1] - 1e-3, frame, bar, band, cfg)
+    _, r3 = reel_spark.spark_rects(steps[2] - 1e-3, frame, bar, band, cfg)
+    check("spark: الشريط: عرض الذهبي ثم ارتفاعه ثم ارتفاع الشريط ثم عرضه",
+          r1[3] - r1[1] <= float(sc["beam_px"]) + 1e-6 and abs((r1[2] - r1[0]) - (bar[2] - bar[0])) < 1
+          and abs((r2[3] - r2[1]) - (bar[3] - bar[1])) < 1 and r2[2] - r2[0] == bar[2] - bar[0]
+          and abs(r3[1] - band[1]) < 1 and abs(r3[3] - band[3]) < 1 and r3[2] - r3[0] == bar[2] - bar[0], (r1, r2, r3))
+    p0, p1 = (100.0, 1200.0), (500.0, 600.0)
+    mid = reel_spark.bezier(p0, p1, 0.5, 0.28)
+    check("spark: القطع المكافئ يمر فوق الخط المستقيم ويبدأ وينتهي بطرفيه",
+          reel_spark.bezier(p0, p1, 0, 0.28) == p0 and reel_spark.bezier(p0, p1, 1, 0.28) == p1 and mid[1] < (p0[1] + p1[1]) / 2, mid)
+    st = np.array(reel_spark.star(30, 1.0, (255, 214, 140), 0.9))
+    check("spark: النجمة قلبها أبيض معتم وحوافها شفافة", st[st.shape[0] // 2, st.shape[1] // 2, 3] == 255
+          and st[0, 0, 3] < 10 and st[st.shape[0] // 2, st.shape[1] // 2, :3].min() > 240)
+    qe = reel_spark.quote_end(cfg, "كلام قصير")
+    check("spark: آخر الكلام المكتوب يسار منتصف الشاشة فوق الشريط", qe and qe[0] < int(cfg.path("reel.render.width")) / 2
+          and qe[1] < band[1], qe)
+    exe = shutil.which("ffmpeg")
+    if not exe:
+        check("spark: تُخطّي التركيب — لا ffmpeg", True)
+        return
+    with tempfile.TemporaryDirectory() as td:
+        d = Path(td)
+        vid = d / "g.mp4"
+        subprocess.run([exe, "-v", "error", "-y", "-f", "lavfi", "-i", "color=c=green:s=1920x1080:r=30:d=4", "-f", "lavfi", "-i",
+                        "sine=frequency=440:duration=4", "-t", "4", "-c:v", "libx264", "-pix_fmt", "yuv420p", "-c:a", "aac", str(vid)],
+                       check=True, capture_output=True)
+        clips = {1: {"file": vid, "seconds": 4.0, "gate": {"start": 1.0, "end": 3.0}, "spark_from": (300.0, 700.0)}}
+        deps = reel_render.Deps(faces=lambda f, fr: (1920, 1080, []), frames=reel_render._extract_gray_frames_real,
+                                read_chyron=lambda f, c: None, streams=lambda p: {"video", "audio"}, sleep=lambda s: None,
+                                download_clip=lambda *a, **k: {}).resolved(cfg)
+        members = [(1, {"kind": "clip", "q": "2", "channel_display": "قناة", "quote_arabic": "كلام المتحدث"})]
+        out = d / "scene_01.mp4"
+        reel_render._panel_scene(members, clips, out, cfg, deps, d, {}, [])
+        W, H = int(cfg.path("reel.render.width")), int(cfg.path("reel.render.height"))
+
+        def img(tt):
+            raw = subprocess.run([exe, "-v", "error", "-ss", f"{tt:.3f}", "-i", str(out), "-frames:v", "1", "-f", "rawvideo",
+                                  "-pix_fmt", "rgb24", "-"], capture_output=True, check=True).stdout
+            return np.frombuffer(raw, np.uint8).reshape(H, W, 3).astype(int)
+        green = lambda a: (a[..., 1] > 100) & (a[..., 0] < 60) & (a[..., 2] < 60)  # noqa: E731
+        win = (slice(fy, fy + fh), slice(fx, fx + fw))
+        before, middle, after = img(0.5), img(2.0), img(3.6)
+        check("spark (ffmpeg): لا شيء من النافذة قبل الصوت ولا بعد انطفاء النقطتين",
+              green(before[win]).mean() < 0.01 and green(after[win]).mean() < 0.01,
+              (green(before[win]).mean(), green(after[win]).mean()))
+        check("spark (ffmpeg): النافذة مفتوحة كلها في وسط الكلام (الترجمة تغطي أسفلها)", green(middle[win]).mean() > 0.8, green(middle[win]).mean())
+        early = img(1.0 + float(sc["beam"]) * 0.6)
+        check("spark (ffmpeg): أول الانفتاح شعاع رفيع لا نافذة", 0 < green(early[win]).mean() < 0.05, green(early[win]).mean())
+        flying = img(0.85)
+        check("spark (ffmpeg): نقطتا الضوء في الطيران قبل الصوت", (flying.min(axis=2) > 230).sum() > 20, int((flying.min(axis=2) > 230).sum()))
 
 
 def test_reel_sfx_designed_0912() -> None:

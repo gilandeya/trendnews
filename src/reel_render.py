@@ -26,7 +26,7 @@ from typing import Any, Callable
 
 from PIL import Image, ImageDraw
 
-from . import imaging, notify, reel_bgtrack, reel_broll, reel_clash, reel_clips, reel_figures, reel_hook_search, reel_map, reel_quality, reel_script, store, tts
+from . import imaging, notify, reel_bgtrack, reel_broll, reel_clash, reel_clips, reel_figures, reel_hook_search, reel_map, reel_quality, reel_script, reel_spark, store, tts
 from . import gemini_speakers as gemini_speakers_mod
 from .config import MUSIC_DIR, REELS_DIR, load_config
 
@@ -6637,6 +6637,60 @@ def _lux_window(vg: list, add, cur: str, k: int, fi: int, frame_expr: str, clip:
     return cur
 
 
+def _spark_text(scene: dict, clip: dict) -> str:
+    """نص الترجمة المعروض لمقطع كما يرسمه _clip_layers (display_text ثم quote_arabic)."""
+    return (clip.get("display_text") or scene.get("quote_arabic") or "").strip()
+
+
+def _spark_window(vg: list, add, cur: str, k: int, fi: int, frame_expr: str, clip: dict, a: float, frame: tuple, scene: dict,
+                  times: dict, prev_text: str, band_png, cfg, tmp: Path) -> tuple[str, Path]:
+    """نافذة الكلام بانبثاق نقطة الضوء (reel_spark): فيديو المتحدث في موضعه الثابت بقناع يتغير إطارًا إطارًا (شعاع أفقي ثم انفتاح رأسي،
+    وعكسه عند الخروج)، والإطار الذهبي وشريط الكتلة ثابتان والنافذة مفتوحة كلها. يعيد (اسم الناتج، قائمة طبقة الضوء) لتُركَّب طبقة الضوء
+    فوق الشريط والترجمة. الأصل: آخر الكلام المكتوب قبل المتحدث (ترجمة السابق، أو آخر كلمة في بطاقة السؤال المحفوظة على المقطع)،
+    والعودة إلى آخر ما كُتب من ترجمته."""
+    fps = int(cfg.path("reel.render.fps"))
+    lc = lux_cfg(cfg)
+    fx, fy, fw, fh = frame
+    centre = (fx + fw / 2, fy + fh / 2)
+    origin = (reel_spark.quote_end(cfg, prev_text) if prev_text else None) or clip.get("spark_from") or centre
+    target = reel_spark.quote_end(cfg, _spark_text(scene, clip)) or origin
+    built = reel_spark.build(k, float(clip["seconds"]), times, frame, tuple(origin), tuple(target), band_png, cfg, tmp, fps)
+    aa, bb = _fmt(a), _fmt(a + float(clip["seconds"]))
+    mi = add("-f", "concat", "-safe", "0", "-i", str(built["mask"]))
+    vg.append(f"[{fi}:v]{_video_prefix(clip)}{frame_expr},scale={fw}:{fh},fps={fps},setpts=PTS-STARTPTS+{aa}/TB,format=rgba[fv{k}];"
+              f"[{mi}:v]fps={fps},format=gray,setpts=PTS-STARTPTS+{aa}/TB[fm{k}];[fv{k}][fm{k}]alphamerge[f{k}];"
+              f"[{cur}][f{k}]overlay={fx}:{fy}:enable='between(t,{aa},{bb})'[o{k}]")
+    cur = f"o{k}"
+    en = f"enable='between(t,{_fmt(a + times['full'])},{_fmt(a + times['close0'])})'"
+    border = border_draw_frames(cfg, fw, fh, tmp)
+    if border:
+        bw = border["width"]
+        still = border["pattern"].replace("%03d", f"{border['count'] - 1:03d}")
+        ri = add("-loop", "1", "-framerate", str(fps), "-i", still)
+        vg.append(f"[{ri}:v]fps={fps},format=rgba[r{k}];[{cur}][r{k}]overlay={fx - bw}:{fy - bw}:{en}[ob{k}]")
+        cur = f"ob{k}"
+        bar = lc.get("bloc_bar") or {}
+        color = (bar.get("colors") or {}).get(channel_bloc(cfg, scene)) if bar.get("enabled") else None
+        if color:
+            r, g, bl = imaging.hex_rgb(color)
+            bwid = int(bar.get("width", 160))
+            vg.append(f"[{cur}]drawbox=x={fx + fw // 2 - bwid // 2}:y={fy + fh}:w={bwid}:h={bw}:color=0x{r:02X}{g:02X}{bl:02X}:t=fill:{en}"
+                      f"[bc{k}]")
+            cur = f"bc{k}"
+    return cur, built["fx"]
+
+
+def _spark_sfx(out: Path, a: float, times: dict, cfg) -> None:
+    """مؤثرات الانبثاق بأزمنته: الدخول مع بدء الطيران، واللمعة مع اكتمال الانفتاح، والخروج مع بدء الانطواء."""
+    mc = sfx_mix_cfg(cfg)
+    if not mc:
+        return
+    off = mc.get("offset") or {}
+    sfx_note(out, a + times["fly0"] + float(off.get("enter", 0.0)), "enter", cfg)
+    sfx_note(out, a + times["full"] + float(off.get("shine", 0.0)), "shine", cfg)
+    sfx_note(out, a + times["close0"] + float(off.get("exit", 0.0)), "exit", cfg)
+
+
 def _lux_sfx(out: Path, a: float, b: float, progress: tuple | None, cfg) -> None:
     """لحظات مؤثرات نافذة الكلام الفاخرة [a، b] بثواني المشهد، بالأزمنة نفسها التي ترسم بها: الدخول مع بدء الكبر، ولمعة الإطار
     حين يعبره الشريط بعد رسمه (border.draw)، والخروج مع بدء الانكماش، والنقرة حين تحطّ النافذة على نقطة سؤالها."""
@@ -6696,6 +6750,9 @@ def _panel_scene_once(members: list[tuple[int, dict]], clips: dict, out: Path, c
     lux = {k: (not pop) and lux_fits(clips[i]["seconds"], cfg) for k, (i, _) in enumerate(members)}
     lc = lux_cfg(cfg)
     lgrow, lshrink = float(lc.get("grow", 0.5)), float(lc.get("shrink", 0.45))
+    # انبثاق النافذة والشريط من نقطة ضوء (طلب صاحب المشروع 9/12، reel_spark): أزمنته من بوابة صوت المقطع، وما لا يتسع له ← الحركة الفاخرة
+    spark = {k: (reel_spark.spark_times(clips[i]["seconds"], clips[i].get("gate"), cfg) if lux[k] else None)
+             for k, (i, _) in enumerate(members)}
     prepared = []
     for k, (i, scene) in enumerate(members):
         clip = clips[i]
@@ -6704,6 +6761,8 @@ def _panel_scene_once(members: list[tuple[int, dict]], clips: dict, out: Path, c
                                              cfg, deps, notes)
         # آخر كلمة من الترجمة قبل أن تبدأ النافذة بالخروج
         vend = float(clip["seconds"]) - shrink if pop else (float(clip["seconds"]) - lshrink if lux[k] else None)
+        if spark[k]:
+            vend = spark[k]["close0"]
         overlays, qframes = _clip_layers(i, scene, clip, cfg, deps, tmp, speakers, notes, cover=False, visible_end=vend)
         # Q5: _prepare_crop بنى السجل قبل أن يضبط _clip_layers وضع الترجمة وتزامنها، فتُكتبان فيه الآن
         for key in ("quote_sync", "quote_mode"):
@@ -6735,12 +6794,20 @@ def _panel_scene_once(members: list[tuple[int, dict]], clips: dict, out: Path, c
         vg.append(f"[0:v]fps={fps}[base]")
     cur = "base"
     fidx = []
+    spark_fx: list = []
     border = border_frames(cfg, fw, fh, tmp)
     for k, (i, _) in enumerate(members):
         a, bb = _fmt(starts[k]), _fmt(starts[k] + float(clips[i]["seconds"]))
         fi = add("-i", str(clips[i]["file"]))
         fidx.append(fi)
         rnd = _round_inputs(cfg, fw, fh, tmp, add, a, float(clips[i]["seconds"]), k)
+        if not pop and spark[k]:
+            prev_text = _spark_text(members[k - 1][1], clips[members[k - 1][0]]) if k else ""
+            cur, fx_list = _spark_window(vg, add, cur, k, fi, prepared[k][1], clips[i], starts[k], lay["frame"], members[k][1],
+                                         spark[k], prev_text, prepared[k][2][1], cfg, tmp)
+            spark_fx.append((starts[k], fx_list))
+            _spark_sfx(out, starts[k], spark[k], cfg)
+            continue
         if not pop and lux[k]:
             end_k = starts[k] + float(clips[i]["seconds"])
             cur = _lux_window(vg, add, cur, k, fi, prepared[k][1], clips[i], rnd, starts[k], end_k,
@@ -6788,6 +6855,9 @@ def _panel_scene_once(members: list[tuple[int, dict]], clips: dict, out: Path, c
         # في الانبثاق لا شريط ولا ترجمة والإطار يتحرك: الطبقات محصورة بين انتهاء الكبر وبدء العودة
         if pop:
             en = f"enable='between(t,{_fmt(starts[k] + grow)},{_fmt(starts[k] + float(clips[i]['seconds']) - shrink)})'"
+        elif spark[k]:
+            # الشريط ينكشف في طبقة الضوء نفسها؛ الطبقة الكاملة والترجمة لا تظهران إلا والنافذة مفتوحة كلها
+            en = f"enable='between(t,{_fmt(starts[k] + spark[k]['full'])},{_fmt(starts[k] + spark[k]['close0'])})'"
         elif lux[k]:
             # الشريط والترجمة بعد استقرار النافذة وحتى يبدأ خروجها: لا حركة كبيرة والعين تقرأ
             en = f"enable='between(t,{_fmt(starts[k] + lgrow)},{_fmt(starts[k] + float(clips[i]['seconds']) - lshrink)})'"
@@ -6807,9 +6877,13 @@ def _panel_scene_once(members: list[tuple[int, dict]], clips: dict, out: Path, c
             cur = f"q{k}o"
         bi = add("-loop", "1", "-framerate", str(fps), "-i", str(band_png))
         t0 = starts[k] + grow if pop else (starts[k] + lgrow if lux[k] else (lead if k == 0 else starts[k]))
-        pos = (f"x='W*pow(1-min(max((t-{_fmt(t0)})/{_fmt(slide)},0),1),3)':y=0" if slide > 0 else "0:0")
+        pos = (f"x='W*pow(1-min(max((t-{_fmt(t0)})/{_fmt(slide)},0),1),3)':y=0" if slide > 0 and not spark[k] else "0:0")
         vg.append(f"[{bi}:v]fps={fps},format=rgba,setpts=PTS-STARTPTS+{a}/TB[bd{k}];[{cur}][bd{k}]overlay={pos}:{en}[bd{k}o]")
         cur = f"bd{k}o"
+    for j, (st0, lst) in enumerate(spark_fx):
+        xi = add("-f", "concat", "-safe", "0", "-i", str(lst))
+        vg.append(f"[{xi}:v]fps={fps},format=rgba,setpts=PTS-STARTPTS+{_fmt(st0)}/TB[sx{j}];[{cur}][sx{j}]overlay=0:0:eof_action=pass[sxo{j}]")
+        cur = f"sxo{j}"
     pcfg = lc.get("progress") or {}
     if progress and any(lux.values()) and pcfg.get("enabled"):
         dots = _save(frame_progress(cfg, *progress), tmp / f"panel_progress_{members[0][0]}.png")
@@ -9385,6 +9459,16 @@ def _assemble(script: dict, clips: dict, cfg, deps: Deps, tmp: Path, voice: str,
                                   nar_plan if on_bg else None, nar_t)
             else:
                 on_bg = (len(members) == 1 or not panel_tiles(cfg)) and bg is not None and nar_plan is not None
+                # نقطة الضوء الأولى تنطلق من آخر كلمة في بطاقة السؤال التي سبقت اللوحة (reel_spark)
+                if reel_spark.spark_cfg(cfg) and members[0][0] in clips:
+                    qcard = next((sc for sc in script["scenes"] if sc.get("kind") == "narration" and sc.get("role") == "question"
+                                  and sc.get("q") == members[0][1].get("q")), None)
+                    if qcard:
+                        try:
+                            clips[members[0][0]]["spark_from"] = reel_spark.text_end(
+                                cfg, qcard.get("text", ""), int(cfg.path("reel.render.qcard.text_top")), "question")
+                        except Exception as exc:  # noqa: BLE001 -- بلا موضع تنطلق من مركز النافذة
+                            log.warning("تعذّر حساب آخر كلمة في بطاقة السؤال: %s", str(exc)[:120])
                 dur = _panel_scene(members, clips, out, cfg, deps, tmp, speakers if speakers is not None else {},
                                    notes if notes is not None else [], nar_bg if on_bg else None, nar_plan if on_bg else None, nar_t,
                                    **_progress_kw(question_progress(script, groups, members[0][1].get("q"))))
