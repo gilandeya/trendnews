@@ -3544,7 +3544,7 @@ def _language_guard(clip: dict, scene: dict, cfg, deps: Deps, notes: list | None
     بلا كاشف (المزيَّفات) أو معطّل أو بلا لغة معروفة أو عطل ← لا شيء (البوابة كما ضُبطت)."""
     lcfg = cfg.path("reel.render.language_guard") or {}
     gate = clip.get("gate")
-    if not lcfg.get("enabled", False) or deps.language_probs is None or not isinstance(gate, dict) or not clip.get("file"):
+    if not lcfg.get("enabled", False) or getattr(deps, "language_probs", None) is None or not isinstance(gate, dict) or not clip.get("file"):
         return ""
     lang = clip.get("speech_lang") or (scene.get("language") if scene.get("language") not in (None, "", "other") else "")
     if not lang:
@@ -8535,7 +8535,7 @@ def _screen_check(script: dict, live: dict, cfg, deps: Deps, notes: list, meta: 
     الظاهر يتكلم هو صاحب الكلام (بصفته وقناته)، أم لقطات حدث أو شخص آخر أو المتكلم في مربع صغير؟ غيابه ← صوته وصورته (audio_only في
     _audio_only_photos، وبلا صورة الحذف). لكل المقاطع المسمّاة بلا استثناء (الموثَّق في المكتبة أيضًا). عطل ← لا تغيير وسطر في السجل."""
     sc = cfg.path("reel.render.screen_check") or {}
-    if not sc.get("enabled", False) or deps.speaker_shown is None:
+    if not sc.get("enabled", False) or getattr(deps, "speaker_shown", None) is None:
         return
     rows = []
     for i in sorted(live):
