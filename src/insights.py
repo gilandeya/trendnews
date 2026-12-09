@@ -146,6 +146,9 @@ def reel_row(draft: dict, m: dict, cfg) -> dict:
         "replays": m.get("fb_reels_replay_count"),
         "errors": m.get("_errors") or [],
         "cost": costs.draft_total(draft, cfg),   # كلفة الريل بكل مراحله (costs)؛ None لريل قبل الدفتر
+        # نسخة التركيب وصيغة التجربة: بهما يُقارن أثر كل تغيير في الشكل على ريلات منشورة فعلًا (version_section)
+        "render_version": draft.get("render_version"),
+        "variant": draft.get("reel_variant") or "",
     }
 
 
@@ -185,6 +188,16 @@ def collect_reels(days: int, api_version: str, cfg) -> list[dict]:
     return rows
 
 
+def _within(when: str | None, days: int) -> bool:
+    try:
+        t = datetime.fromisoformat(when or "")
+    except ValueError:
+        return False
+    if t.tzinfo is None:
+        t = t.replace(tzinfo=timezone.utc)
+    return t >= datetime.now(timezone.utc) - timedelta(days=days)
+
+
 def _fmt_num(v, digits: int = 0, suffix: str = "") -> str:
     if v is None:
         return "—"
@@ -219,6 +232,53 @@ def reel_costs(days: int, cfg) -> dict:
     out["parts"] = costs.merge(*stages)
     out["usd"] = costs.usd(out["parts"], cfg)
     return out
+
+
+def _median(values: list[float]) -> float | None:
+    return median(values) if values else None
+
+
+def version_groups(rows: list[dict], cfg) -> list[dict]:
+    """يجمع الريلات المنشورة بنسخة التركيب (وصيغة التجربة إن وُجدت) ويحسب لكل مجموعة وسيط المشاهدات ومتوسط نسبة المشاهدة
+    و«أكملوه». الوسيط لا المتوسط للمشاهدات: ريل واحد انتشر يرفع متوسط مجموعته فيبدو التغيير ناجحًا وهو لم يُحدث شيئًا.
+    الأحدث نسخةً أولًا؛ الريل بلا نسخة (قبل حفظها) أو بلا أرقام لا يدخل."""
+    vc = cfg.path("facebook.reel_metrics.by_version") or {}
+    groups: dict[tuple, list[dict]] = defaultdict(list)
+    for r in rows:
+        if r.get("error") or not isinstance(r.get("render_version"), int):
+            continue
+        groups[(r["render_version"], r.get("variant") or "")].append(r)
+    out = []
+    for (ver, variant), rs in groups.items():
+        plays = [r["plays"] for r in rs if isinstance(r.get("plays"), (int, float))]
+        watch = [r["avg_seconds"] / r["length"] * 100 for r in rs
+                 if r.get("avg_seconds") is not None and r.get("length")]
+        done = [r["completion"] for r in rs if r.get("completion") is not None]
+        out.append({"version": ver, "variant": variant, "n": len(rs), "plays": _median(plays),
+                    "watch": _avg(watch) if watch else None, "completion": _avg(done) if done else None,
+                    "enough": len(rs) >= int(vc.get("min_reels", 3))})
+    out.sort(key=lambda g: (-g["version"], g["variant"]))
+    return out
+
+
+def version_section(rows: list[dict], cfg) -> list[str]:
+    """«📐 الريلات بنسخة التركيب»: جدول لكل نسخة أو صيغة تجربة. مجموعة دون min_reels تُعلَّم «قليلة» لأن ريلين لا يحكمان
+    على تغيير؛ والجدول يظهر فقط حين توجد مجموعتان فأكثر (بلا مقارنة لا معنى له)."""
+    vc = cfg.path("facebook.reel_metrics.by_version") or {}
+    if not vc.get("enabled"):
+        return []
+    gs = version_groups(rows, cfg)
+    if len(gs) < 2:
+        return []
+    lines = ["", "#### 📐 الريلات بنسخة التركيب",
+             "| النسخة | الريلات | وسيط المشاهدات | نسبة المشاهدة | أكملوه |", "|---|---|---|---|---|"]
+    for g in gs:
+        name = f"{g['version']}" + (f" · {g['variant']}" if g["variant"] else "")
+        n = f"{g['n']}" + ("" if g["enough"] else " (قليلة)")
+        lines.append(f"| {name} | {n} | {_fmt_num(g['plays'])} | {_fmt_num(g['watch'], 0, '%')} | "
+                     f"{_fmt_num(g['completion'], 0, '%')} |")
+    lines.append(f"<sub>آخر {vc.get('days', 30)} يومًا. الوسيط لا المتوسط للمشاهدات كي لا يرفع ريل واحد انتشر مجموعته.</sub>")
+    return lines
 
 
 def reels_section(rows: list[dict], cost: dict | None = None, cfg=None) -> list[str]:
@@ -932,9 +992,12 @@ def main() -> int:
         visible_recs = []
 
     # الريلات قسم مستقل عن أقسام الأداء: تُجمع من video_insights وتظهر حتى في أسبوع لا منشورات صور فيه
-    reel_rows = collect_reels(args.days, api_version, cfg)
-    report = build_report(a, visible_recs, args.days, decisions_report(cfg),
-                          learned_names_section(cfg), reels_section(reel_rows, reel_costs(args.days, cfg), cfg))
+    # مقارنة النسخ تحتاج نافذة أطول من الأسبوع (ريلات قليلة في اليوم)، فتُجلب الأرقام مرة للأطول ويُقصّ الجدول للأسبوع
+    vdays = int(cfg.path("facebook.reel_metrics.by_version.days", 0) or 0)
+    all_reels = collect_reels(max(args.days, vdays), api_version, cfg)
+    reel_rows = [r for r in all_reels if _within(r.get("published_at"), args.days)]
+    report = build_report(a, visible_recs, args.days, decisions_report(cfg), learned_names_section(cfg),
+                          reels_section(reel_rows, reel_costs(args.days, cfg), cfg) + version_section(all_reels, cfg))
     print(report)
 
     summary = os.environ.get("GITHUB_STEP_SUMMARY")
