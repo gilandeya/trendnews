@@ -12055,6 +12055,134 @@ def test_reel_notes_2020() -> None:
           and reel_render.band_bar_color(pen, {}) == pen.gold)
 
 
+def test_reel_lux_window_0912() -> None:
+    """طلب صاحب المشروع 9/12 (مداولة «المجلس»): نافذة الكلام تدخل بتجاوز وارتداد قبل الكلام وتخرج إلى نقطة سؤالها بعده، والإطار
+    الذهبي يرسم نفسه ثم تعبره لمعة واحدة، ونقاط الأسئلة تقول كم بقي، وشريط بلون كتلة القناة. الترجمة لا تظهر أثناء الحركة."""
+    import copy
+    import os
+    import shutil
+    import subprocess
+    import tempfile
+    from pathlib import Path
+
+    import numpy as np
+
+    from src import reel_render
+    from src.config import load_config as real_load
+    from tests.helpers import load_config
+    real = real_load()
+    check("0912l: الحركة الفاخرة مفعَّلة في config.yaml والإصدار مرفوع",
+          real.path("reel.render.panel.lux.enabled") is True and real.path("reel.render.version") >= 102)
+    cfg = load_config()
+    cfg["reel"]["render"]["panel"]["lux"] = copy.deepcopy(real.path("reel.render.panel.lux"))
+    frame = reel_render.panel_layout(1, cfg)["frame"]
+    fx, fy, fw, fh = frame
+    a, b = 1.0, 6.0
+    target = reel_render.progress_dots(cfg, 2, 3)[1]
+    st = lambda t: reel_render.lux_state(t, a, b, cfg, frame, target)  # noqa: E731
+    s0 = cfg.path("reel.render.panel.lux.enter_scale")
+    check("0912l: الدخول يبدأ أصغر ويستقر على مقاس الإطار", abs(st(a)["scale"] - s0) < 1e-9 and abs(st(3.0)["scale"] - 1) < 1e-9,
+          [st(a)["scale"], st(3.0)["scale"]])
+    grow = cfg.path("reel.render.panel.lux.grow")
+    peak = max(st(a + grow * k / 20)["scale"] for k in range(21))
+    check("0912l: تجاوز ثم ارتداد (أكبر من 1 أثناء الدخول)", peak > 1.02, peak)
+    end = st(b)
+    check("0912l: الخروج ينكمش إلى نقطة السؤال", end["scale"] < 0.1 and abs(end["cx"] - target[0]) < 1e-6 and abs(end["cy"] - target[1]) < 1e-6,
+          end)
+    ex = reel_render._lux_exprs(cfg, a, b, frame, target)
+
+    def ev(e, t):
+        e = e.replace("pow(", "_pow(").replace("min(", "_min(").replace("max(", "_max(")
+        return eval(e, {"_pow": pow, "_min": min, "_max": max, "t": t})
+    times = [0.5, 1.0, 1.2, 1.35, 1.5, 3.0, 5.6, 5.8, 6.0, 7.0]
+    check("0912l: التعابير تطابق الدالة", all(abs(ev(ex[k], t) - st(t)[k]) < 1e-3 for t in times for k in ("scale", "cx", "cy")),
+          [(t, ev(ex["scale"], t), st(t)["scale"]) for t in times])
+    check("0912l: التعابير بلا if/lt", not any("if(" in v or "lt(" in v for v in ex.values()))
+    off = copy.deepcopy(cfg)
+    off["reel"]["render"]["panel"]["lux"]["enabled"] = False
+    check("0912l: مطفأة أو مقطع قصير ← العرض القديم", not reel_render.lux_fits(5, off) and not reel_render.lux_fits(1.5, cfg)
+          and reel_render.lux_fits(3.0, cfg))
+    script = {"scenes": [{"kind": "narration"}, {"kind": "clip", "q": "c1"}, {"kind": "clip", "q": "1"}, {"kind": "clip", "q": "1"},
+                         {"kind": "narration"}, {"kind": "clip", "q": "2"}, {"kind": "clip", "q": "3"}]}
+    groups = {1: [1], 2: [2, 3], 5: [5], 6: [6]}
+    check("0912l: رقم السؤال وعدد الأسئلة بلا مقاطع السياق", reel_render.question_progress(script, groups, "2") == (2, 3)
+          and reel_render.question_progress(script, groups, "c1") is None
+          and reel_render.question_progress(script, {2: [2, 3]}, "1") is None)
+    arab = {"name_ar": next(ch["name"] for ch in real.get("channels") if ch.get("bloc") == "arabic")}
+    turk = next(ch for ch in real.get("channels") if ch.get("bloc") == "turkish" and ch.get("name_ar"))
+    check("0912l: كتلة القناة من اسمها أو اسمها العربي", reel_render.channel_bloc(real, {"channel_display": arab["name_ar"]}) == "arabic"
+          and reel_render.channel_bloc(real, {"channel_display": turk["name_ar"]}) == "turkish"
+          and reel_render.channel_bloc(real, {"channel_display": "قناة لا وجود لها"}) == "")
+    check("0912l: لكل كتلة في القنوات لون", {ch.get("bloc") for ch in real.get("channels") if ch.get("bloc")}
+          <= set(real.path("reel.render.panel.lux.bloc_bar.colors")))
+    img = np.array(reel_render.frame_progress(cfg, 2, 3))
+    dots = reel_render.progress_dots(cfg, 2, 3)
+    px = [img[int(y), int(x)].tolist() for x, y in dots]
+    check("0912l: الماضي والحالي ذهبيان والقادم حلقة لا ممتلئ", px[0][3] == 255 and px[1][3] == 255 and px[2][3] == 0
+          and px[0][0] > 180 and px[0][2] < 120, px)
+    with tempfile.TemporaryDirectory() as td:
+        tmp = Path(td)
+        bd = reel_render.border_draw_frames(cfg, 200, 240, tmp)
+        files = sorted(tmp.glob("bdraw_*.png"))
+        first = np.array(Image.open(files[0]))[..., 3]
+        last = np.array(Image.open(files[-1]))[..., 3]
+        check("0912l: الإطار يرسم نفسه (أول إطار جزء من الحلقة والأخير كاملها)", bd and len(files) == bd["count"]
+              and 0 < first.sum() < last.sum() * 0.5, (len(files), int(first.sum()), int(last.sum())))
+
+    # بـffmpeg حقيقي: لوحة إجابة واحدة بالحركة الفاخرة
+    exe = shutil.which("ffmpeg")
+    bindir = None
+    if not exe:
+        try:
+            import imageio_ffmpeg
+            src_exe = imageio_ffmpeg.get_ffmpeg_exe()
+        except Exception:  # noqa: BLE001
+            src_exe = None
+        if not src_exe:
+            check("0912l: تُخطّي التركيب — لا ffmpeg", True)
+            return
+        bindir = Path(tempfile.mkdtemp())
+        (bindir / "ffmpeg").symlink_to(src_exe)
+        exe = str(bindir / "ffmpeg")
+    old_path = os.environ.get("PATH", "")
+    if bindir is not None:
+        os.environ["PATH"] = f"{bindir}{os.pathsep}{old_path}"
+    try:
+        with tempfile.TemporaryDirectory() as td:
+            d = Path(td)
+            vid = d / "g.mp4"
+            subprocess.run([exe, "-v", "error", "-y", "-f", "lavfi", "-i", "color=c=green:s=1920x1080:r=30:d=4", "-f", "lavfi", "-i",
+                            "sine=frequency=440:duration=4", "-t", "4", "-c:v", "libx264", "-pix_fmt", "yuv420p", "-c:a", "aac", str(vid)],
+                           check=True, capture_output=True)
+            clips = {1: {"file": vid, "seconds": 4.0}}
+            deps = reel_render.Deps(
+                faces=lambda f, fr: (1920, 1080, []), frames=reel_render._extract_gray_frames_real,
+                read_chyron=lambda f, c: None, streams=lambda p: {"video", "audio"}, sleep=lambda s: None,
+                download_clip=lambda *a, **k: {}).resolved(cfg)
+            members = [(1, {"kind": "clip", "q": "2", "channel_display": arab["name_ar"]})]
+            out = d / "scene_01.mp4"
+            reel_render._panel_scene(members, clips, out, cfg, deps, d, {}, [], progress=(2, 3))
+            W, H = int(cfg.path("reel.render.width")), int(cfg.path("reel.render.height"))
+
+            def pix(t, x, y):
+                raw = subprocess.run([exe, "-v", "error", "-ss", f"{t:.3f}", "-i", str(out), "-frames:v", "1", "-f", "rawvideo",
+                                      "-pix_fmt", "rgb24", "-"], capture_output=True, check=True).stdout
+                return np.frombuffer(raw, np.uint8).reshape(H, W, 3).astype(int)[y, x].tolist()
+            corner = (fx + 20, fy + 20)
+            c0, c1 = pix(0.1, *corner), pix(2.0, *corner)
+            check("0912l: ركن الإطار خالٍ أول الدخول ومملوء بعد الاستقرار", c0[1] < 100 and c1[1] > 100, (c0, c1))
+            mid = pix(3.9, fx + fw // 2, fy + fh // 2)
+            check("0912l: آخر المقطع انكمشت النافذة (المركز لم يعد أخضر)", mid[1] < 100, mid)
+            dot = pix(2.0, int(dots[1][0]), int(dots[1][1]))
+            check("0912l: نقطة السؤال الحالي ذهبية في الإطار", dot[0] > 170 and dot[2] < 120, dot)
+            ring = pix(2.0, fx - 4, fy + fh // 2)
+            check("0912l: الإطار الذهبي مرسوم بعد الاستقرار", ring[0] > 150 and ring[2] < 120, ring)
+            bar = pix(2.0, fx + fw // 2, fy + fh + 3)
+            check("0912l: شريط الكتلة على حافة الإطار السفلى", bar[1] > bar[0] and bar[1] > 120, bar)
+    finally:
+        os.environ["PATH"] = old_path
+
+
 def test_reel_last_word_kept_0912() -> None:
     """ريل 6c8749f1fa47: قُطعت «well» آخر كلام ندى بشير. البوابة انتهت عند هبوط بين «as» و«well» قبل نهاية الكلمة عند المفرِّغ
     بـ0.36 ث، لأن البحث عن النهاية بدأ داخل الكلمة الأخيرة وأخذ أول لحظة هادئة. الآن لا يدخل الحدّ الكلمة إلا إن التصق بها جارها."""
