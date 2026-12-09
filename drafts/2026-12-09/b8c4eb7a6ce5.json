@@ -1,7 +1,7 @@
 {
   "id": "b8c4eb7a6ce5",
   "created_at": "2026-12-09T16:55:17.201109+00:00",
-  "status": "pending",
+  "status": "approved_script",
   "origin": "analysis",
   "format": "reel",
   "script_status": "ready",
@@ -566,7 +566,8 @@
         "end": 55,
         "impact": 2,
         "desc": "حفرة ناجمة عن قصف ودمار في محيط مبنى متضرر في أوكرانيا مع وجود عناصر طوارئ"
-      }
+      },
+      "picked": true
     },
     {
       "video_id": "OfGuEvVR70M",
@@ -825,5 +826,16 @@
     "gemini": 0.2383
   },
   "review_issue": 2150,
-  "stage2_issue": 2150
+  "stage2_issue": 2150,
+  "render_status": "queued",
+  "approved_script_at": "2026-12-09T17:07:05.687427+00:00",
+  "editor_override": {
+    "at": "2026-12-09T17:07:05.687402+00:00",
+    "reasons": [
+      "اسم المراسل غير محسوم الرسم بالعربية بين نطاقات مختلفة (نيك باتون والش/نيك بيتون والش)؛ يحتاج تأكيدًا قبل النشر.",
+      "اسم متحدث لم يُحسم: نيك باتون والش",
+      "اسم متحدث لم يُحسم: دون باير"
+    ]
+  },
+  "hook_picked": 0
 }
