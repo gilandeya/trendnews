@@ -1245,6 +1245,30 @@ def _isolate(scene_rgb, scene, piece: dict, con: dict, cfg, key: str, hint: str 
     return lay, cost, ("" if lay is not None else (err or "لم تُفصل عن خلفيتها"))
 
 
+def _redraw_failed_text(cfg, err: str) -> str:
+    t = ccfg(cfg).get("texts") or {}
+    return str(t.get("redraw_failed_kept", "⚠️ فشلت إعادة الرسم ({why}) فاستُعمل الرسم الأول")).format(
+        why=err or "لم يُفصل المشهد عن خلفيته")
+
+
+def _draw_scene_once(con: dict, cfg, key: str, note: str = "") -> tuple[Any, Any, float, str]:
+    """(صورة RGB، المشهد بلا خلفية أو None، الكلفة، السبب): رسمة واحدة، وإن لم تنفصل عن خلفيتها رسمة ثانية بتذكير الخلفية
+    (scene.background_retry_note). القضية 2150: البرومبت وصف «خلفية كريمية وشريط أرض» فغلب تعليمة لون المفتاح، وقصّ الخلفية لا يجد
+    لونها فيُرفض الرسم كله؛ التذكير يُلحق بآخر البرومبت لأن المولّد يأخذ بآخر ما يقال. فارغ ← لا إعادة كما كان."""
+    base = scene_prompt(con, cfg) + (f"\n\n{note}" if note else "")
+    retry = str(scfg(cfg).get("background_retry_note", "") or "").strip()
+    usd, err = 0.0, ""
+    for extra in ([""] + ([retry] if retry else [])):
+        img, cost, err = _gen_image([{"text": base + (f"\n\n{extra}" if extra else "")}], cfg, key)
+        usd += cost
+        scene = cutout(img, cfg, crop=False) if img is not None else None
+        if scene is not None:
+            return img, scene, usd, ""
+        if img is None:
+            break
+    return None, None, usd, err or "لم يُفصل المشهد عن خلفيته"
+
+
 def _draw_read(con: dict, title: str, cfg, client, key: str, rec: dict) -> tuple[Any, Any, float, str]:
     """يرسم المشهد ويقرؤه قراءة عمياء؛ غير المطابق يُعاد رسمه حتى max_redraws مرة بالقراءة وسببها. (صورة RGB، المشهد بلا خلفية، الكلفة،
     سبب الإيقاف): سبب غير فارغ مع مشهد ← القراءة خالفت بعد كل المحاولات (لا كاريكاتير)؛ بلا مشهد ← فشل الرسم نفسه."""
@@ -1252,13 +1276,18 @@ def _draw_read(con: dict, title: str, cfg, client, key: str, rec: dict) -> tuple
     usd, note, attempts = 0.0, "", []
     tries = 1 + (int(rd.get("max_redraws", 1)) if rd.get("enabled", False) else 0)
     scene_rgb = scene = None
+    prev = None
     for _ in range(tries):
-        prompt = scene_prompt(con, cfg) + (f"\n\n{note}" if note else "")
-        scene_rgb, cost, err = _gen_image([{"text": prompt}], cfg, key)
+        scene_rgb, scene, cost, err = _draw_scene_once(con, cfg, key, note)
         usd += cost
-        scene = cutout(scene_rgb, cfg, crop=False) if scene_rgb is not None else None
         if scene is None:
+            if prev is not None:
+                # القضية 2150: الرسم الأول انفصل عن خلفيته والإعادة لم تنفصل؛ لا يُرمى رسم صالح بسبب إعادة فاشلة
+                scene_rgb, scene = prev
+                warn(rec, _redraw_failed_text(cfg, err))
+                return scene_rgb, scene, usd, ""
             return None, None, usd, err or "لم يُفصل المشهد عن خلفيته"
+        prev = (scene_rgb, scene)
         if not rd.get("enabled", False):
             return scene_rgb, scene, usd, ""
         got = read_scene(scene, con, title, cfg, client)
@@ -1683,14 +1712,22 @@ def _draw_review(con: dict, title: str, cfg, client, key: str, rec: dict) -> tup
     tries = 1 + max(0, int(b.get("max_redraws", 1)))
     usd, reviews, prompts = 0.0, [], []
     scene_rgb = scene = None
+    prev = None
     for i in range(tries):
         prompts.append(con["prompt_en"])
-        scene_rgb, cost, err = _gen_image([{"text": scene_prompt(con, cfg)}], cfg, key)
+        scene_rgb, scene, cost, err = _draw_scene_once(con, cfg, key)
         usd += cost
-        scene = cutout(scene_rgb, cfg, crop=False) if scene_rgb is not None else None
         if scene is None:
-            rec["review"] = {"reviews": reviews, "draws": len(prompts)}
+            rec["review"] = {"reviews": reviews, "draws": len(prompts), "prompts": prompts}
+            if prev is not None:
+                # القضية 2150: برومبت Opus المعدَّل وصف «خلفية كريمية» فرُسمت بلا لون المفتاح ولم تنفصل، فسقط الكاريكاتير كله
+                # والرسم الأول صالح؛ يُستعمل الأول بتنبيه بدل لا شيء
+                scene_rgb, scene = prev
+                con["prompt_en"] = prompts[-2]
+                warn(rec, _redraw_failed_text(cfg, err))
+                break
             return None, None, usd, err or "لم يُفصل المشهد عن خلفيته"
+        prev = (scene_rgb, scene)
         if i == tries - 1:
             break
         got = review_image(scene, con, title, brief_text, cfg, client)

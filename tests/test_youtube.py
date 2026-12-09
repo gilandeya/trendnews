@@ -14911,6 +14911,103 @@ def test_reel_cartoon_brief_0912() -> None:
             os.environ["GEMINI_API_KEY"] = old[2]
 
 
+def test_cartoon_bg_fallback_2150() -> None:
+    """القضية 2150: الرسم الأول انفصل عن خلفيته، وبرومبت Opus المعدَّل وصف «خلفية كريمية» فلم تنفصل الإعادة فسقط الكاريكاتير كله.
+    الآن: رسم لا ينفصل يُعاد مرة بتذكير الخلفية، وإن فشلت إعادة بعد رسم صالح يُستعمل الصالح بتنبيه، وبرومبتا Opus لا يصفان الخلفية."""
+    import base64
+    import copy
+    import io
+    import os
+    from types import SimpleNamespace as NS
+
+    import numpy as np
+    from PIL import Image
+
+    from src import reel_cartoon
+    from src.config import load_config as real_load
+    real = real_load()
+    note = real.path("reel.cartoon.scene.background_retry_note") or ""
+    check("2150: config.yaml فيه تذكير الخلفية وتنبيه الرسم الأول", "#FF00FF" in note
+          and "{why}" in (real.path("reel.cartoon.texts.redraw_failed_kept") or ""))
+    check("2150: برومبتا Opus يمنعان وصف الخلفية", "لا تصف الخلفية" in real.path("reel.cartoon.brief.system")
+          and "لا تصف في prompt_en خلفية" in real.path("reel.cartoon.brief.review_system"))
+    cfg = copy.deepcopy(load_config())
+    cfg["reel"]["cartoon"] = copy.deepcopy(real.path("reel.cartoon"))
+    cfg["reel"]["cartoon"]["thinker"]["enabled"] = False
+    title = "هل يصمد الحصار الأمريكي على إيران؟"
+    script = {"title": title, "scenes": [
+        {"kind": "title_card", "text": title},
+        {"kind": "clip", "q": 0, "speaker_name": "محلل", "channel_display": "قناة", "quote_arabic": "ترامب يشدّ الحبل"},
+        {"kind": "question", "text": "ما رأيك؟"}, {"kind": "outro", "text": ""}]}
+    good = np.zeros((300, 400, 3), np.uint8)
+    good[:] = (255, 0, 255)
+    good[60:240, 80:320] = (30, 120, 200)
+    cream = np.zeros((300, 400, 3), np.uint8)
+    cream[:] = (240, 230, 210)
+    cream[60:240, 80:320] = (30, 120, 200)
+
+    def b64(a):
+        buf = io.BytesIO()
+        Image.fromarray(a).save(buf, "PNG")
+        return base64.b64encode(buf.getvalue()).decode()
+    draws: list = []
+
+    def fake_gen(body, model, key, timeout):
+        parts = body["contents"][0]["parts"]
+        text = parts[0].get("text", "") if parts else ""
+        if not any("inlineData" in p for p in parts):
+            draws.append(text)
+        use = good
+        if "CREAM" in text and not (fixable[0] and "overriding anything above" in text):
+            use = cream
+        return 200, {"candidates": [{"finishReason": "STOP", "content": {"parts": [
+            {"inlineData": {"mimeType": "image/png", "data": b64(use)}}]}}], "usageMetadata": {}}, 1.0
+    first = ["FIRST PROMPT"]
+    fixable = [False]
+    verdicts: list = []
+
+    def fake_create(client, **kw):
+        tool = kw["tools"][0]["name"]
+        if tool == "cartoon_scene":
+            data = {"feasible": True, "idea_ar": "ترامب يشدّ حبلًا", "basis_ar": "1", "prompt_en": first[0],
+                    "pieces": [{"name_ar": "ترامب", "element_en": "trump", "trigger_ar": "الأمريكي", "enter": "left", "z": 0}],
+                    "relations": []}
+        else:
+            data = verdicts.pop(0)
+        return NS(stop_reason="tool_use", content=[NS(type="tool_use", name=tool, id="t1", input=data)])
+    old = (reel_cartoon._create, reel_cartoon._generate, os.environ.get("GEMINI_API_KEY"))
+    try:
+        os.environ["GEMINI_API_KEY"] = "k"
+        reel_cartoon._create, reel_cartoon._generate = fake_create, fake_gen
+        # (أ) الإعادة بخلفية كريمية لا تنفصل حتى بالتذكير ← يُستعمل الرسم الأول بتنبيه
+        verdicts[:] = [{"approve": False, "seen_ar": "حبل مقطوع", "issues_ar": "الحبل مقطوع", "prompt_en": "CREAM PROMPT"}]
+        d = {"id": "cafe2150a", "script": script, "cartoon_brief": {"source": "option", "text": "ترامب يشد الحبل"}}
+        rec = reel_cartoon.plan(d, cfg)
+        check("2150: إعادة فاشلة بعد رسم صالح ← الكاريكاتير جاهز بالرسم الأول",
+              rec.get("status") == "ready" and rec.get("prompt_en") == "FIRST PROMPT", rec)
+        check("2150: ثلاث رسمات (الأولى، والإعادة، وتذكير الخلفية)", len(draws) == 3 and "overriding anything above" in draws[2], len(draws))
+        check("2150: تنبيه «فشلت إعادة الرسم» في القضية", any("فشلت إعادة الرسم" in w for w in rec.get("warnings") or []),
+              rec.get("warnings"))
+        # (ب) أول رسم بخلفية كريمية ينفصل بالتذكير
+        draws.clear()
+        first[0], fixable[0] = "CREAM PROMPT", True
+        verdicts[:] = [{"approve": True, "seen_ar": "ترامب", "issues_ar": "", "prompt_en": ""}]
+        r2 = reel_cartoon.plan({"id": "cafe2150b", "script": script, "cartoon_brief": {"source": "option", "text": "x"}}, cfg)
+        check("2150: تذكير الخلفية يُنقذ الرسم الأول", r2.get("status") == "ready" and len(draws) == 2, (r2.get("error"), len(draws)))
+        # (ج) بلا تذكير ← كما كان: لا كاريكاتير برسمة واحدة
+        draws.clear()
+        fixable[0] = False
+        cfg["reel"]["cartoon"]["scene"]["background_retry_note"] = ""
+        r3 = reel_cartoon.plan({"id": "cafe2150c", "script": script, "cartoon_brief": {"source": "option", "text": "x"}}, cfg)
+        check("2150: background_retry_note فارغ ← رسمة واحدة ولا كاريكاتير", r3.get("status") == "none" and len(draws) == 1,
+              (r3.get("status"), len(draws)))
+    finally:
+        reel_cartoon._create, reel_cartoon._generate = old[0], old[1]
+        if old[2] is None:
+            os.environ.pop("GEMINI_API_KEY", None)
+        else:
+            os.environ["GEMINI_API_KEY"] = old[2]
+
 def test_reel_notes_0912() -> None:
     """ملاحظات ريل a69df7faf228 (9/12): «الكنيست» لم تكتمل قبل النافذة التالية، وحروف صينية أسفل صورة نتنياهو، وصوت صيني قبل كلامه،
     وصورة آيزنكوت وغفار ياقينجا يتكلم؛ ومعها: المصحح رُفض لفرض الأداة، والتشكيل يُرمى كله لكلمة، وتنزيل خريطة المتكلمين بلا حارس."""

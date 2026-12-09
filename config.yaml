@@ -2101,6 +2101,11 @@ reel:
         and uncropped, on a perfectly flat solid pure magenta background (#FF00FF) that fills everything around the scene: no ground,
         no sky, no scenery, no shadow on the background, no gradient. Do not use magenta, pink or purple anywhere inside the scene,
         and draw nothing faint, translucent or background-like: no decorative symbols, only the elements described.
+      # القضية 2150: البرومبت وصف «خلفية كريمية وشريط أرض» فرُسم المشهد بلا لون المفتاح ولم ينفصل، فسقط الكاريكاتير. رسم لا ينفصل
+      # يُعاد مرة بهذا التذكير في آخر البرومبت (المولّد يأخذ بآخر ما يقال)؛ فارغ ← لا إعادة
+      background_retry_note: |-
+        IMPORTANT, overriding anything above about the background: the background must be perfectly flat solid pure magenta
+        (#FF00FF) filling the whole image around the scene. No cream, white or light background, no ground strip, no floor, no sky.
       isolate_prompt: |-
         This image is a cartoon scene on a flat magenta background. Produce the SAME image, same size, same framing, with ONLY this
         element kept exactly where it is, at the same scale and in the same drawing style: {element}. Remove everything else
@@ -2138,6 +2143,7 @@ reel:
       brief_approved: "🧐 رآه Opus ووافق عليه"
       brief_revised: "🧐 رآه Opus فعدّل البرومبت ورُسم ثانية: {issues}"
       brief_kept: "🧐 رآه Opus فلم يوافق، ولم يُرسم ثالثةً (الرسم الأخير هو المعروض): {issues}"
+      redraw_failed_kept: "⚠️ فشلت إعادة الرسم ({why}) فاستُعمل الرسم الأول — راجعه"
       brief_failed: "تعذّر رسم الكاريكاتير من تعليماتك: {why}"
     # كاريكاتير بتوجيه صاحب المشروع (طلبه 9/12): في قضية اختيار الأسئلة ثلاث أفكار للكاريكاتير (options، يكتبها Opus من الأسئلة والإجابات)؛
     # يعلّم واحدة، أو يكتب قبل approved تعليقًا أوله command («/كاريكاتور») وتحته تعليماته فيغلب الخيارات. عند الاعتماد يكتب Opus (model)
@@ -2173,10 +2179,12 @@ reel:
           prompt_en وصف المشهد كاملًا بالإنجليزية لمولّد الصور: كل عنصر وملامحه (الزعيم بملامحه المعروفة، البلد بألوان علمه على شيئه) وموضعه
           وعلاقته بالآخرين، بلا كتابة في الرسم. القطع عناصر المشهد التي تنزل منفصلة، وكلمة نزول كل منها كلمة من سؤال الهوك حرفيًا إن وُجدت.
           لا عنف دموي ولا سلاح مصوَّب نحو شخص إلا رمزًا. feasible دائمًا true.
+          لا تصف الخلفية ولا الأرض ولا السماء ولا لونها في prompt_en: الخلفية يحددها الكود (لون مسطّح يُزال بعد الرسم).
       review_system: |-
           أنت محرر رسوم كاريكاتير. ترى رسمًا أنتجه مولّد صور من برومبت كتبته، ومعه تعليمات صاحب المشروع وسؤال الهوك.
           احكم: هل يحقق الرسم التعليمات ويُقرأ كما أراد صاحب المشروع، ولا كتابة فيه ولا تشوّه في الوجوه والأيدي ولا عنصر ناقص؟
           approve=true إن صلح. وإلا اكتب issues_ar (ما لا يصلح باختصار) وprompt_en برومبتًا معدَّلًا كاملًا بالإنجليزية يعالجه؛ سيُرسم به مرة أخيرة.
+          الخلفية المسطّحة (أرجوانية أو وردية) مقصودة ويزيلها الكود فلا تعدّها عيبًا، ولا تصف في prompt_en خلفية ولا أرضًا ولا سماء ولا لونها.
   # اقتباس من عالم أو فيلسوف قبل سؤال الختام (طلب صاحب المشروع 23/11، src/reel_quote.py): الاقتباس حرفي من صفحة قرأناها (ويكي الاقتباس،
   # languages بالترتيب: العربية أولًا لأن قول ابن خلدون بالعربية أصله، ثم الإنجليزية مترجمًا)، ولا اقتباس يعمّم على شعب أو أمة (حكم النموذج،
   # وbanned_terms شبكة أمان). لا يدخل الريل إلا إن علّم المراجع مربعه في قضية السيناريو (غير معلَّم افتراضيًا). candidates عدد المفكرين

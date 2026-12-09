@@ -2235,6 +2235,16 @@ start/end offsets (`split_windows`، حتى `max_minutes`) وتعليمة `note`
 العنوان فوق فكرته (`texts.cartoon_box_title`) بلا «يقوم على»، و`option_text` يضع العنوان في تعليمات الرسم. الاختبار
 `tests/test_youtube.py:test_cartoon_title_ideas_0912`.
 
+## رسم كاريكاتير لا ينفصل عن خلفيته لا يُسقط الكاريكاتير (القضية 2150، 9/12) — `reel_cartoon._draw_scene_once`
+
+الحادثة: الرسم الأول انفصل عن خلفيته (Opus رأى «خلفية وردية بنفسجية»)، ثم كتب Opus في برومبت إعادة الرسم «plain light cream background»
+فلم يكن في الرسم الثاني لون المفتاح، فأعاد `cutout` None («لم يُفصل المشهد عن خلفيته») وسقط الكاريكاتير كله مع أن الرسم الأول صالح.
+- **تذكير الخلفية:** رسم لا ينفصل يُعاد مرة بإلحاق `reel.cartoon.scene.background_retry_note` (أرجواني مسطّح يغلب ما قبله)؛ فارغ ← كما كان.
+- **الرسم الأول يبقى:** إعادة رسم فشلت بعد رسم صالح (`_draw_review` و`_draw_read`) ← يُستعمل الرسم الصالح ببرومبته وتنبيه
+  `texts.redraw_failed_kept`، و`review.prompts` يُحفظ في الفشل أيضًا.
+- **الوقاية:** `brief.system` و`brief.review_system` يمنعان وصف الخلفية والأرض والسماء في `prompt_en`، ويقول الثاني إن الخلفية المسطّحة مقصودة.
+- `render_version` بلا تغيير. الاختبار `tests/test_youtube.py:test_cartoon_bg_fallback_2150`.
+
 ## Retired paths
 
 - **«مقال» (`src/article.py`, label `مقال`, `.github/workflows/article.yml`) and «طلب» (`src/request.py`, label `طلب`
