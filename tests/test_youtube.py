@@ -14404,6 +14404,7 @@ def test_reel_sfx_0912() -> None:
     g = cfg["reel"]["sfx"]["generate"]
     g["enabled"] = True
     g["variants"] = 2
+    g["set"] = 1    # أسماء المجموعة الأولى؛ الثانية في test_reel_sfx_designed_0912
     g["effects"] = {"enter": {"label": "دخول", "prompt": "whoosh", "seconds": 0.2},
                     "tick": {"label": "نقرة", "prompt": "tick", "seconds": 0.6}}
     calls: list = []
@@ -14489,8 +14490,12 @@ def test_reel_sfx_mix_0912():
     real = _real_load_config_for_sfx()
     check("sfx mix: الإنتاج مفعّل باختيار صاحب المشروع",
           real.path("reel.sfx.mix.enabled") is True
-          and real.path("reel.sfx.mix.pick") == {"enter": 3, "exit": 2, "tick": 1, "shine": 2, "riser": 3}
-          and real.path("reel.render.version") >= 103)
+          and real.path("reel.sfx.mix.source") == "designed"
+          and set(real.path("reel.sfx.mix.pick")) == {"enter", "exit", "tick", "shine", "riser"}
+          and real.path("reel.render.version") >= 105)
+    # هذا الاختبار لمسار ملفات ElevenLabs (المجموعة 1)؛ المصمَّمة في test_reel_sfx_designed_0912
+    mix["source"] = "elevenlabs"
+    mix["set"] = 1
     reel_render.sfx_reset()
     reel_render.sfx_note(Path("/x/scene_3.mp4"), 1.0, "enter", cfg)
     check("sfx mix: مطفأ ← لا تسجيل", not reel_render._SFX_EVENTS)
@@ -14523,7 +14528,7 @@ def test_reel_sfx_mix_0912():
         folder.mkdir(parents=True)
         ff = shutil.which("ffmpeg")
         for e, k in mix["pick"].items():
-            f = folder / reel_sfx.file_name(e, k, cfg)
+            f = folder / reel_sfx.file_name(e, k, cfg, set_no=1)
             if ff:
                 subprocess.run([ff, "-y", "-loglevel", "error", "-f", "lavfi", "-i", "sine=f=880:d=0.4", f], check=True)
             else:
@@ -14572,6 +14577,68 @@ def test_reel_sfx_mix_0912():
         cfg_mod.REELS_DIR = old_dir
         reel_render.sfx_reset()
         shutil.rmtree(tmp, ignore_errors=True)
+
+
+def test_reel_sfx_designed_0912() -> None:
+    """أصوات الانتقالات المصمَّمة بالكود (طلب صاحب المشروع 9/12: «لم تعجبني، أريد أصواتًا أكثر احترافًا»): كل مؤثر بصيغه الثلاث يُبنى
+    مطابقًا في كل مرة، ستيريو بلا طقطقة في طرفيه، بمستوى واحد وقمة تحت السقف، والصاعد يكبر حتى آخره والدخول يحطّ قبل نهايته؛ والمزج
+    يأخذه حين source: designed؛ ومجموعة ElevenLabs الثانية بأسماء لا تكتب فوق الأولى."""
+    import copy
+    import wave
+    import numpy as np
+    from src import reel_render, reel_sfx, reel_sfx_synth
+    real = _real_load_config_for_sfx()
+    cfg = copy.deepcopy(load_config())
+    cfg["reel"]["sfx"]["designed"] = copy.deepcopy(real.path("reel.sfx.designed"))
+    d = real.path("reel.sfx.designed")
+    check("sfx d: الإنتاج يمزج المصمَّمة ومؤثراتها الخمسة بثلاث صيغ",
+          real.path("reel.sfx.mix.source") == "designed" and set(d["effects"]) == set(reel_sfx_synth.EFFECTS)
+          and len(d["variants"]) == 3)
+    rate = int(d["rate"])
+    for e in reel_sfx_synth.EFFECTS:
+        for k in (1, 2, 3):
+            sig, r = reel_sfx_synth.synth(e, k, cfg)
+            sig2, _ = reel_sfx_synth.synth(e, k, cfg)
+            n = sig.shape[1]
+            check(f"sfx d: {e}{k} مطابق في كل بناء وبمدته", np.array_equal(sig, sig2) and r == rate
+                  and abs(n / rate - float(d["effects"][e]["seconds"])) < 0.01, (n / rate,))
+            check(f"sfx d: {e}{k} ستيريو بلا طقطقة في طرفيه وقمته تحت السقف",
+                  sig.shape[0] == 2 and np.abs(sig[:, 0]).max() < 1e-3 and np.abs(sig[:, -1]).max() < 1e-3
+                  and np.abs(sig).max() <= 10 ** (float(d["peak_db"]) / 20) + 1e-6)
+    a, _ = reel_sfx_synth.synth("enter", 1, cfg)
+    b, _ = reel_sfx_synth.synth("enter", 2, cfg)
+    check("sfx d: الصيغتان مختلفتان", not np.array_equal(a, b))
+
+    def rms(x):
+        return float(np.sqrt(np.mean(x ** 2)))
+    q = a.shape[1] // 10
+    check("sfx d: الدخول يكبر ثم يحطّ (قمته بعد منتصفه وآخره أخفض منها)",
+          rms(a[:, 7 * q:8 * q]) > 3 * rms(a[:, :q]) and rms(a[:, -q // 2:]) < rms(a[:, 7 * q:8 * q]))
+    rs, _ = reel_sfx_synth.synth("riser", 1, cfg)
+    q = rs.shape[1] // 10
+    check("sfx d: الصاعد يكبر حتى آخره", rms(rs[:, 8 * q:9 * q]) > 2 * rms(rs[:, 4 * q:5 * q]) > 0)
+    ex, _ = reel_sfx_synth.synth("exit", 1, cfg)
+    q = ex.shape[1] // 10
+    check("sfx d: الخروج يبدأ قويًا ويتلاشى", rms(ex[:, q:2 * q]) > 3 * rms(ex[:, 8 * q:9 * q]))
+    tk, _ = reel_sfx_synth.synth("tick", 1, cfg)
+    check("sfx d: النقرة بلا رنين بعد 80 ملي ثانية", np.abs(tk[:, int(0.08 * rate):]).max() < 0.05 * np.abs(tk).max())
+    # المزج: الملف من المجلد المؤقت بلا ElevenLabs، وwav صالح يقرؤه ffmpeg
+    cfg["reel"]["sfx"]["mix"].update({"enabled": True, "source": "designed", "pick": {"enter": 2, "tick": 1}})
+    f = reel_render.sfx_file("enter", cfg)
+    check("sfx d: المزج يأخذ المصمَّمة", f is not None and f.name == "enter_d2.wav" and f.stat().st_size > 1000, f)
+    with wave.open(str(f)) as w:
+        check("sfx d: wav ستيريو 16 بت", w.getnchannels() == 2 and w.getsampwidth() == 2 and w.getframerate() == rate)
+    check("sfx d: مؤثر بلا رقم لا يُمزج", reel_render.sfx_file("shine", cfg) is None)
+    ins, flt = reel_render.sfx_audio([(1.0, "enter")], 2, cfg)
+    check("sfx d: sfx_audio بالملف المصمَّم", str(f) in ins and "adelay=1000|1000" in flt, (ins, flt))
+    # مجموعة ElevenLabs الثانية بأسماء مستقلة، والأولى كما هي
+    g = cfg["reel"]["sfx"]["generate"]
+    g["set"] = 2
+    check("sfx d: أسماء المجموعة الثانية لا تكتب فوق الأولى",
+          reel_sfx.file_name("enter", 3, cfg) == "enter_s2_3.mp3" and reel_sfx.file_name("enter", 3, cfg, set_no=1) == "enter_3.mp3")
+    check("sfx d: أوصاف الإنتاج الجديدة بلا صدى ولا موسيقى",
+          real.path("reel.sfx.generate.set") == 2
+          and all("dry" in v["prompt"] and "no music" in v["prompt"] for v in real.path("reel.sfx.generate.effects").values()))
 
 
 def test_reel_cartoon_brief_0912() -> None:

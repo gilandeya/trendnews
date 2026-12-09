@@ -2201,6 +2201,19 @@ start/end offsets (`split_windows`، حتى `max_minutes`) وتعليمة `note`
   `tts.salvage_tashkeel` تُبقي الكلمات المطابقة مشكولة والمغيَّرة كما كُتبت (`diacritize.salvage_min_share`). (ج) تنزيل أقسام خريطة المتكلمين بقي 18.5
   دقيقة بلا حارس (ffmpeg لا ينادي progress_hooks) فأكل وقت الخرائط ولقطات الحدث: `speaker_map.download_episode` يمر بـ`TierWatchdog` ولا يُعاد بعد مهلة.
 
+## أصوات الانتقالات مصمَّمة بالكود (طلب صاحب المشروع 9/12: «لم تعجبني، أريد أصواتًا أكثر احترافًا») — `src/reel_sfx_synth.py`
+
+ما يولّده ElevenLabs من وصف يختلف في كل طلب ويحمل ذيولًا وطابعًا سينمائيًا؛ أصوات الحركة في النشرات بسيطة مصمَّمة بدقة. `synth(effect, k, cfg)`
+يبني بـnumpy وحدها من `reel.sfx.designed`: الدخول والخروج whoosh من ضجيج وردي يمرّ بمرشح نطاق يتحرك ترددُه (`svf_bandpass`، SVF بصيغة TPT)
+بغلاف يكبر ثم يحطّ (أو العكس) وجسم منخفض خفيف؛ النقرة نغمتان زجاجيتان بتضاؤل 22 ملي ثانية ورأس ضجيج بلا رنين؛ اللمعة خمس نغمات من تآلف كبير
+تدخل متتابعة وتعبر المجال الستيريو؛ الصاعد نطاق ضجيج يصعد ويقف نظيفًا. ستيريو بضجيج غير مترابط، وتلاشٍ قصير في الطرفين، ومستوى RMS واحد
+(`rms_db`) وسقف قمة، وبذرة ثابتة لكل (مؤثر، صيغة) فالمسموع هو ما يدخل الريل. الصيغة k = `variants[k-1]` (tone/pitch).
+- **المزج:** `reel.sfx.mix.source: designed` ← `reel_render.sfx_file` يأخذ `reel_sfx_synth.ensure_file` (wav في مجلد مؤقت يُبنى مرة في العملية، لا
+  يُودَع)؛ `elevenlabs` ← ملفات `reels/_sfx` بمجموعة `mix.set`. `volume_db` أُعيد ضبطه للمصمَّمة (نحو 15 dB تحت الكلام).
+- **ElevenLabs مجموعة ثانية:** أوصاف بلغة مؤثرات النشرات (dry، بلا صدى ولا موسيقى) و`generate.set: 2` ← الملفات `{مؤثر}_s2_{k}` فلا تُكتب فوق
+  الأولى، تُولَّد في تشغيلة التركيب التالية ويصل إشعار بروابطها للمقارنة.
+- **السماع:** `python -m src.reel_sfx_synth --out DIR`. `render_version` = 105 (للقادم فقط، S11). الاختبار `tests/test_youtube.py:test_reel_sfx_designed_0912`.
+
 ## Retired paths
 
 - **«مقال» (`src/article.py`, label `مقال`, `.github/workflows/article.yml`) and «طلب» (`src/request.py`, label `طلب`
