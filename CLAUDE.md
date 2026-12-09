@@ -2155,6 +2155,8 @@ start/end offsets (`split_windows`، حتى `max_minutes`) وتعليمة `note`
 و`notified`) في المستودع الخاص. عطل صيغة لا يوقف غيرها ويُعاد في التشغيلة التالية، والخطأ بلا المفتاح. أول اكتمال لجديد ← إشعار واحد في صندوق
 صاحب المشروع بروابط الصيغ (`reel.sfx.texts`). بلا مفتاح أو `generate.enabled: false` ← لا طلب. **لا شيء في التركيب يقرؤها بعد:** المزج يُبنى بعد
 اختيار صاحب المشروع. `tests.helpers.load_config` يطفئ التوليد؛ الاختبار `tests/test_youtube.py:test_reel_sfx_0912`.
+**الفشل لا يبقى صامتًا (تشغيلة 9/12):** مفتاح بلا صلاحية `sound_generation` أعاد 401 لكل الصيغ الخمس عشرة في سجل Actions وحده. عطل 401/403
+يوقف بقية الطلبات، وفشل بلا أي ملف جديد يُشعَر به مرة لكل سبب (`report.failure_notified`) بنص `reel.sfx.texts.failed` وحلّه `permission_hint`.
 
 ## Retired paths
 

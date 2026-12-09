@@ -86,7 +86,10 @@ def ensure(cfg, post=None, notify=None) -> dict:
     files = report.setdefault("files", {})
     variants = max(int(g.get("variants", 1)), 1)
     effects = g.get("effects") or {}
+    stop = False
     for name, effect in effects.items():
+        if stop:
+            break
         for k in range(1, variants + 1):
             fname = file_name(name, k, cfg)
             target = folder / fname
@@ -98,6 +101,10 @@ def ensure(cfg, post=None, notify=None) -> dict:
                 msg = str(exc).replace(key, "***")[:200]
                 out["failed"].append({"file": fname, "error": msg})
                 log.warning("تعذّر توليد مؤثر %s: %s", fname, msg)
+                # 401/403 عطل المفتاح نفسه (صلاحية sound_generation)، فلا معنى لتكرار الطلب لكل صيغة
+                if "HTTP 401" in msg or "HTTP 403" in msg:
+                    stop = True
+                    break
                 continue
             folder.mkdir(parents=True, exist_ok=True)
             target.write_bytes(audio)
@@ -109,6 +116,14 @@ def ensure(cfg, post=None, notify=None) -> dict:
         report["notified"] = bool(report.get("notified")) and not out["generated"]
         folder.mkdir(parents=True, exist_ok=True)
         report_path.write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")
+    # الفشل كان يبقى في سجل Actions وحده فلم يعرف صاحب المشروع لماذا لم يصله شيء (تشغيلة 9/12: المفتاح بلا صلاحية
+    # sound_generation). إشعار واحد لكل سبب جديد؛ السبب نفسه في تشغيلة تالية لا يُكرَّر.
+    if out["failed"] and not out["generated"]:
+        reason = out["failed"][0]["error"]
+        sig = reason[:80]
+        if report.get("failure_notified") != sig and _notify_failure(cfg, reason, notify):
+            report["failure_notified"] = sig
+            report_path.write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")
     if out["generated"] and not report.get("notified"):
         if _notify(cfg, effects, variants, notify):
             report["notified"] = True
@@ -141,6 +156,22 @@ def _notify(cfg, effects: dict, variants: int, notify=None) -> bool:
         return bool(notify(listing(cfg, effects, variants), cfg))
     except Exception as exc:  # noqa: BLE001 — الإشعار لا يُفشل التركيب
         log.warning("تعذّر إشعار مؤثرات الريل: %s", exc)
+        return False
+
+
+def _notify_failure(cfg, reason: str, notify=None) -> bool:
+    t = cfg.path("reel.sfx.texts") or {}
+    hint = ""
+    if "sound_generation" in reason:
+        hint = t.get("permission_hint", "")
+    text = t.get("failed", "⚠️ تعذّر توليد مؤثرات الريل: {reason}").format(reason=reason) + (f"\n{hint}" if hint else "")
+    try:
+        if notify is None:
+            from . import notify as notify_mod
+            notify = notify_mod.owner
+        return bool(notify(text, cfg))
+    except Exception as exc:  # noqa: BLE001
+        log.warning("تعذّر إشعار فشل المؤثرات: %s", exc)
         return False
 
 

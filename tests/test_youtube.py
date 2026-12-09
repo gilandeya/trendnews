@@ -14445,6 +14445,21 @@ def test_reel_sfx_0912() -> None:
         check("sfx: اكتمل فلا طلب ولا إشعار", not calls and len(notes) == 2)
         cfg["reel"]["sfx"]["generate"]["enabled"] = False
         check("sfx: مطفأ", reel_sfx.ensure(cfg, post=post)["skipped"] == "disabled")
+        # فشل الصلاحية (تشغيلة 9/12): طلب واحد لا خمسة عشر، وإشعار واحد بالسبب والحل، ولا يتكرر للسبب نفسه
+        cfg["reel"]["sfx"]["generate"]["enabled"] = True
+        import shutil
+        shutil.rmtree(folder)
+        denied = []
+        def post401(url, headers, body, timeout):
+            denied.append(body["text"])
+            raise RuntimeError('ElevenLabs HTTP 401: {"detail":{"message":"missing the permission sound_generation"}}')
+        fails = []
+        r3 = reel_sfx.ensure(cfg, post=post401, notify=lambda text, c: fails.append(text) or True)
+        check("sfx 0912b: عطل المفتاح يوقف الطلبات", len(denied) == 1 and not r3["generated"], denied)
+        check("sfx 0912b: إشعار الفشل بسببه والحل", len(fails) == 1 and "sound_generation" in fails[0]
+              and "Sound Effects" in fails[0], fails)
+        reel_sfx.ensure(cfg, post=post401, notify=lambda text, c: fails.append(text) or True)
+        check("sfx 0912b: السبب نفسه لا يُشعَر ثانية", len(fails) == 1, fails)
         real = _real_load_config_for_sfx()
         check("sfx: الإنتاج مفعّل بخمسة مؤثرات وثلاث صيغ",
               real["reel"]["sfx"]["generate"]["enabled"] and len(real["reel"]["sfx"]["generate"]["effects"]) == 5
