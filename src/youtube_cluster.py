@@ -630,8 +630,8 @@ def cluster_points(points: list[dict], cfg: Config, client: Anthropic | None = N
     last_resp = None
     for attempt in range(1, max_retries + 1):
         try:
-            resp = client.messages.create(
-                model=model,
+            resp = llm.send(
+                client, model=model,
                 max_tokens=max_tokens,
                 tools=[CLUSTER_SCHEMA],
                 tool_choice={"type": "tool", "name": "cluster_points"},

@@ -14715,3 +14715,136 @@ def test_reel_cartoon_brief_0912() -> None:
             os.environ.pop("GEMINI_API_KEY", None)
         else:
             os.environ["GEMINI_API_KEY"] = old[2]
+
+
+def test_reel_notes_0912() -> None:
+    """ملاحظات ريل a69df7faf228 (9/12): «الكنيست» لم تكتمل قبل النافذة التالية، وحروف صينية أسفل صورة نتنياهو، وصوت صيني قبل كلامه،
+    وصورة آيزنكوت وغفار ياقينجا يتكلم؛ ومعها: المصحح رُفض لفرض الأداة، والتشكيل يُرمى كله لكلمة، وتنزيل خريطة المتكلمين بلا حارس."""
+    import copy
+    from types import SimpleNamespace as NS
+
+    from anthropic import BadRequestError
+    from PIL import Image
+
+    from src import imaging, llm, reel_render, tts
+    from src.config import load_config as real_load
+    real = real_load()
+    cfg = copy.deepcopy(load_config())
+
+    # (1) ذيل الراوي: بين آخر صوت ومطلع الانتقال speech_hold
+    check("0912n: config.yaml يفعّل الذيل والتدرّج وحارس اللغة وفحص الظهور والإنقاذ، ونسخة التركيب 104",
+          real.path("reel.render.speech_hold") > 0 and real.path("reel.figures.bottom_fade.enabled") is True
+          and real.path("reel.render.language_guard.enabled") is True and real.path("reel.render.screen_check.enabled") is True
+          and real.path("reel.tts.diacritize.salvage_min_share") <= 1 and real.path("reel.render.version") >= 104)
+    c1 = copy.deepcopy(cfg)
+    c1["reel"]["render"]["speech_hold"] = 0.45
+    trans, sil = reel_render.transition_seconds(c1), float(c1.path("reel.tts.sentence_silence"))
+    check("0912n: ذيل الراوي 0 يصير الانتقال + الإمساك − صمت الجملة، وذيل أطول يبقى",
+          abs(reel_render.speech_tail(c1, 0.0) - (trans + 0.45 - sil)) < 1e-9 and reel_render.speech_tail(c1, 5.0) == 5.0)
+    check("0912n: speech_hold 0 ← الذيل كما مُرِّر", reel_render.speech_tail(cfg, 0.0) == 0.0)
+
+    # (2) أسفل صورة الشخص يذوب في الكحلي، واللقطة من مقطع قناة تُقصّ عند رسومها
+    c2 = copy.deepcopy(cfg)
+    c2["reel"]["figures"]["bottom_fade"] = {"enabled": True, "start": 0.6, "solid": 0.8}
+    img = reel_render.bottom_fade(Image.new("RGB", (100, 200), (255, 255, 255)), c2)
+    navy = imaging.hex_rgb(c2.path("brand.primary_color"))
+    check("0912n: أعلى الصورة كما هو وأسفلها كحلي معتم وبينهما تدرّج",
+          img.getpixel((50, 10)) == (255, 255, 255) and img.getpixel((50, 195)) == navy
+          and navy[0] < img.getpixel((50, 140))[0] < 255, [img.getpixel((50, y)) for y in (10, 140, 195)])
+    check("0912n: التدرّج مطفأ ← الصورة كما هي",
+          reel_render.bottom_fade(Image.new("RGB", (10, 20), (255, 255, 255)), cfg).getpixel((5, 19)) == (255, 255, 255))
+    deps = reel_render.Deps(read_lower_graphics=lambda f, c: [{"graphics_top": 0.7, "what": "شريط"}] * 3)
+    cut = reel_render._crop_lower_graphics(Image.new("RGB", (640, 360)), {"file": "x.mp4", "video_id": "v1"}, cfg, deps)
+    check("0912n: لقطة الشخص تُقصّ عند بداية رسوم القناة", cut.size == (640, int(360 * 0.68)), cut.size)
+
+    # (3) حارس اللغة: صوت صيني قبل كلام المتكلم يُقصّ، والصوت الغريب كله يحذف المقطع
+    c3 = copy.deepcopy(cfg)
+    c3["reel"]["render"]["language_guard"]["enabled"] = True
+
+    def probe_head(a, b):
+        return {"zh": 0.9, "he": 0.05} if (a + b) / 2 < 4.2 else {"he": 0.9, "zh": 0.02}
+    r = reel_render.language_bounds(probe_head, 1.0, 20.0, "he", c3)
+    check("0912n: صوت صيني في أول البوابة ← البداية بعد آخره، والنهاية كما هي",
+          3.5 <= r["start"] <= 5.0 and r["end"] == 20.0 and r["foreign"] == "zh" and not r["drop"], r)
+    r = reel_render.language_bounds(lambda a, b: {"zh": 0.95}, 1.0, 20.0, "he", c3)
+    check("0912n: الصوت كله بلغة أخرى ← drop", r["drop"] and r["foreign"] == "zh", r)
+    r = reel_render.language_bounds(lambda a, b: {"he": 0.9} if b < 17 else {"ar": 0.9}, 1.0, 20.0, "he", c3)
+    check("0912n: كلام بلغة أخرى في آخر البوابة ← النهاية قبله", r["start"] == 1.0 and 15.0 <= r["end"] < 17.5, r)
+    r = reel_render.language_bounds(lambda a, b: {"he": 0.6, "yi": 0.3}, 1.0, 20.0, "he", c3)
+    check("0912n: لغة المتكلم ← البوابة كما هي", (r["start"], r["end"], r["foreign"]) == (1.0, 20.0, ""), r)
+    clip = {"file": "c.mp4", "trim": (2.0, 30.0), "seconds": 28.0, "speech_lang": "he", "wstart": 100.0,
+            "gate": {"start": 1.0, "end": 20.0, "source": "edges"}, "segs": [(101.0, "a"), (106.0, "b")]}
+    notes: list = []
+    seen: list = []
+
+    def lp(f, a, b, c):
+        seen.append((a, b))
+        return probe_head(a - 2.0, b - 2.0)
+    why = reel_render._language_guard(clip, {"channel_display": "تي في بي إس", "speaker_name": "نتنياهو"}, c3,
+                                      reel_render.Deps(language_probs=lp), notes)
+    check("0912n: الحارس يحرّك البوابة والتجميد وأول كلمة ويكتب سطرًا، ويفحص بثواني الملف",
+          not why and clip["gate"]["start"] > 3 and clip["freeze"]["pre"] == clip["gate"]["start"]
+          and clip["segs"][0][0] >= 100.0 + clip["gate"]["start"] and seen[0] == (3.0, 4.5)
+          and any("🗣️" in n for n in notes), (clip, seen[:2], notes))
+    why = reel_render._language_guard(dict(clip, gate={"start": 1.0, "end": 20.0}), {"channel_display": "x"}, c3,
+                                      reel_render.Deps(language_probs=lambda f, a, b, c: {"zh": 0.99}), [])
+    check("0912n: صوت غريب كله ← سبب حذف", "بلغة أخرى" in why, why)
+    check("0912n: بلا كاشف ← لا شيء",
+          reel_render._language_guard(dict(clip), {}, c3, reel_render.Deps(), []) == "")
+
+    # (4) فحص ظهور المتكلم: غيابه عن أغلب اللقطات ← صوته وصورته
+    c4 = copy.deepcopy(cfg)
+    c4["reel"]["render"]["screen_check"]["enabled"] = True
+    v = reel_render.screen_verdict([{"speaker_visible": "no", "what": "آيزنكوت على منصة"}] * 4 + [{"speaker_visible": "yes"}], c4)
+    check("0912n: غائب عن أربع لقطات من خمس ← absent", v["verdict"] == "absent" and v["what"] == "آيزنكوت على منصة", v)
+    check("0912n: ظاهر في ثلاث ← shown",
+          reel_render.screen_verdict([{"speaker_visible": "yes"}] * 3 + [{"speaker_visible": "no"}] * 2, c4)["verdict"] == "shown")
+    script = {"scenes": [{"kind": "clip", "speaker_name": "غفار ياقينجا", "channel_display": "سي إن إن ترك", "point_id": "p8"},
+                         {"kind": "clip", "speaker_name": "تانيا كريمر", "channel_display": "دويتشه فيله", "point_id": "p7"}]}
+    live = {0: {"file": "a.mp4", "seconds": 20.0, "gate": {"start": 1.0, "end": 18.0}},
+            1: {"file": "b.mp4", "seconds": 20.0, "gate": {"start": 1.0, "end": 18.0}}}
+    asked: list = []
+
+    def shown(f, times, info, c):
+        asked.append((f, times, info["speaker"]))
+        return [{"speaker_visible": "no" if f == "a.mp4" else "yes", "what": "لقطات حدث"}] * 5
+    meta: dict = {}
+    notes = []
+    reel_render._screen_check(script, live, c4, reel_render.Deps(speaker_shown=shown), notes, meta)
+    check("0912n: المتكلم الغائب يصير صوتًا وصورة، والظاهر كما هو، واللقطات من داخل البوابة",
+          script["scenes"][0].get("audio_only") is True and not script["scenes"][1].get("audio_only")
+          and len(meta["screen_check"]) == 2 and all(1.0 < t < 18.0 for t in asked[0][1]) and any("👁️" in n for n in notes),
+          (script, meta, notes))
+
+    # (5) إنقاذ التشكيل الجزئي: الكلمة المغيَّرة تبقى كما كُتبت والباقي مشكول
+    out, share = tts.salvage_tashkeel("ذهب الولد إلى المدرسة", "ذَهَبَ الوَلَدُ إلي المَدْرَسَةِ")
+    check("0912n: الكلمات التي بقيت حروفها مشكولة والمغيَّرة كما كُتبت",
+          out == "ذَهَبَ الوَلَدُ إلى المَدْرَسَةِ" and abs(share - 0.75) < 1e-9, (out, share))
+    check("0912n: حروف النص المنقذ حروف الأصل", tts.strip_tashkeel(out) == "ذهب الولد إلى المدرسة")
+
+    # (6) المصحح ونداءات مباشرة أخرى تمر بـllm.send: نموذج يرفض فرض الأداة ← auto
+    llm._reset_for_tests()
+    sent = []
+
+    class Msgs:
+        def create(self, **kw):
+            sent.append(kw.get("tool_choice"))
+            if kw.get("tool_choice", {}).get("type") == "tool":
+                resp = NS(status_code=400, headers={}, request=NS(method="POST", url="x"))
+                raise BadRequestError('tool_choice: type "tool" and "any" are not supported for this model', response=resp, body=None)
+            return NS(stop_reason="tool_use", content=[NS(type="tool_use", name="report_tashkeel_fixes", input={"fixes": []})],
+                      usage=None)
+    dcfg = {"review": {"enabled": True, "model": "claude-opus-5-5"}}
+    got = tts.review_tashkeel("ذَهَبَ", dcfg, NS(messages=Msgs()))
+    check("0912n: المصحح المرفوض لفرض الأداة يُعاد بـauto ولا يُرمى", got == "ذَهَبَ" and sent == [
+        {"type": "tool", "name": "report_tashkeel_fixes"}, {"type": "auto"}], sent)
+    llm._reset_for_tests()
+    import inspect
+
+    from src import editor, reel_script, speaker_map, youtube_cluster
+    check("0912n: النداءات المباشرة تمر بـllm.send",
+          all("from .llm import send" in inspect.getsource(m) for m in (reel_script, editor, tts))
+          and "llm.send(" in inspect.getsource(youtube_cluster) and "client.messages.create(" not in inspect.getsource(tts))
+    check("0912n: تنزيل خريطة المتكلمين بحارس الدرجة ولا يُعاد بعد مهلة",
+          "TierWatchdog" in inspect.getsource(speaker_map.download_episode)
+          and "timed_out" in inspect.getsource(speaker_map.download_episode))

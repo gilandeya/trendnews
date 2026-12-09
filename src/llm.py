@@ -67,6 +67,27 @@ def _forced(kwargs: dict) -> bool:
     return isinstance(kwargs.get("tool_choice"), dict) and kwargs["tool_choice"].get("type") in ("tool", "any")
 
 
+def send(client, **kwargs):
+    """client.messages.create مع بديل فرض الأداة وحده (بلا حلّ أسماء النماذج ولا معاملات Haiku): لكل نداء مباشر لا يمر بـcreate.
+    ريل a69df7faf228 (9/12): «المصحح» في التشكيل (Opus 5.5) نادى client.messages.create مباشرة بأداة مفروضة فرُفض في كل مشهد
+    بـ«tool_choice: type "tool" and "any" are not supported» وعاد التشكيل بلا مراجعة؛ البديل كان في create وحدها. فكل نداء مباشر
+    (tts، reel_script، editor، youtube_cluster، youtube_article) يمر من هنا، والنموذج الذي يرفض الفرض يُرسَل له auto بعدها مباشرة."""
+    model = kwargs.get("model")
+    if model in _TOOL_CHOICE_REJECTED and _forced(kwargs):
+        kwargs["tool_choice"] = {"type": "auto"}
+    try:
+        return client.messages.create(**kwargs)
+    except BadRequestError as exc:
+        if "tool_choice" not in str(exc).lower() or not _forced(kwargs):
+            raise
+        _TOOL_CHOICE_REJECTED.add(model)
+        if "tool_choice" not in _FALLBACK_LOGGED:
+            _FALLBACK_LOGGED.add("tool_choice")
+            log.error("رفض النموذج %s فرض الأداة (%s) — يُرسَل tool_choice auto", model, str(exc)[:200])
+        kwargs["tool_choice"] = {"type": "auto"}
+        return client.messages.create(**kwargs)
+
+
 def default_cfg():
     """الإعداد الافتراضي يُحمَّل مرة واحدة؛ المستدعون الذين لا يمرّرون cfg (دوال الفرز والدمج…) يقرؤون منه."""
     global _DEFAULT
@@ -129,20 +150,8 @@ def create(client, *, cfg=None, **kwargs):
             kwargs.update(params)
         else:
             params = {}
-    if model in _TOOL_CHOICE_REJECTED and _forced(kwargs):
-        kwargs["tool_choice"] = {"type": "auto"}
     try:
-        try:
-            resp = client.messages.create(**kwargs)
-        except BadRequestError as exc:
-            if "tool_choice" not in str(exc).lower() or not _forced(kwargs):
-                raise
-            _TOOL_CHOICE_REJECTED.add(model)
-            if "tool_choice" not in _FALLBACK_LOGGED:
-                _FALLBACK_LOGGED.add("tool_choice")
-                log.error("رفض النموذج %s فرض الأداة (%s) — يُرسَل tool_choice auto", model, str(exc)[:200])
-            kwargs["tool_choice"] = {"type": "auto"}
-            resp = client.messages.create(**kwargs)
+        resp = send(client, **kwargs)
     except BadRequestError as exc:
         text = str(exc).lower()
         if not params or not any(w in text for w in _PARAM_WORDS):
@@ -154,7 +163,7 @@ def create(client, *, cfg=None, **kwargs):
                       "راجع llm.haiku_thinking وllm.haiku_effort", model, exc)
         for k in params:
             kwargs.pop(k, None)
-        resp = client.messages.create(**kwargs)
+        resp = send(client, **kwargs)
     if getattr(resp, "stop_reason", "") == "refusal":
         # نترك الرد كما هو: لا نص ولا أداة، فتسلك الدالة المستدعية طريق فشلها القائم
         log.warning("رفض النموذج %s الطلب (stop_reason=refusal): %s", model,

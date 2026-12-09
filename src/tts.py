@@ -226,6 +226,7 @@ def all_voices(cfg) -> list[tuple[str, str]]:
 
 _TASHKEEL_RE = re.compile("[ً-ْٰـ]")
 DIACRITIZE_WARNING = "تعذّر التشكيل: غيّر النموذج النص"
+DIACRITIZE_PARTIAL = "تشكيل جزئي: غيّر النموذج بعض الكلمات فبقيت بلا تشكيل"
 DIACRITIZE_TOOL = {
     "name": "report_diacritized",
     "description": "النص العربي نفسه مشكولًا",
@@ -259,8 +260,9 @@ def _diacritize_once(text: str, dcfg: dict, client, reason: str | None) -> tuple
     from .writer import record_usage
     prompt = text if not reason else f"{text}\n\nرُفضت المحاولة السابقة لهذا السبب: {reason} — صحّحه."
     model = dcfg.get("model", "claude-sonnet-5")
-    resp = client.messages.create(
-        model=model, max_tokens=int(dcfg.get("max_tokens", 4000)), system=dcfg.get("system", ""),
+    from .llm import send
+    resp = send(
+        client, model=model, max_tokens=int(dcfg.get("max_tokens", 4000)), system=dcfg.get("system", ""),
         tools=[DIACRITIZE_TOOL], tool_choice={"type": "tool", "name": "report_diacritized"},
         messages=[{"role": "user", "content": prompt}])
     record_usage(resp, model)
@@ -281,6 +283,7 @@ def diacritize_full(text: str, cfg, client=None) -> tuple[str, str | None, list]
         return text, None, []
     want = strip_tashkeel(text)
     reason = None
+    out, nouns = "", []
     try:
         client = client or _client()
         for _ in range(2):
@@ -289,9 +292,33 @@ def diacritize_full(text: str, cfg, client=None) -> tuple[str, str | None, list]
                 fixed = fix_tashkeel(text, out, dcfg)
                 return review_tashkeel(fixed, dcfg, client), None, nouns
             reason = "الناتج بعد حذف الحركات لا يطابق الأصل حرفيًا (حرف مغيَّر أو كلمة مضافة/محذوفة)"
+        # ريل a69df7faf228 (9/12): مشهدان من ستة قُرئا بلا تشكيل لأن النموذج غيّر حرفًا أو كلمة في المحاولتين فرُمي التشكيل كله.
+        # الكلمات التي بقيت حروفها كما هي تأخذ تشكيلها، والمغيَّرة وحدها تبقى كما كتبها الكاتب (salvage_tashkeel)
+        salvaged, share = salvage_tashkeel(text, out)
+        if salvaged and share >= float(dcfg.get("salvage_min_share", 1.1)):
+            fixed = fix_tashkeel(text, salvaged, dcfg)
+            return review_tashkeel(fixed, dcfg, client), f"{DIACRITIZE_PARTIAL} ({round(share * 100)}%)", nouns
     except Exception as exc:  # noqa: BLE001 -- عطل التشكيل لا يوقف القياس
         log.warning("تشكيل: %s", str(exc)[:200])
     return text, DIACRITIZE_WARNING, []
+
+
+def salvage_tashkeel(src: str, out: str) -> tuple[str, float]:
+    """(دالة خالصة) تشكيل جزئي لنص غيّر النموذج بعض كلماته: كلمات الأصل بترتيبها، وكل كلمة بقيت حروفها في الناتج بلا تغيير (بمحاذاة
+    SequenceMatcher على الكلمات بلا حركات) تأخذ تشكيل الناتج، والباقي كما كتبه الكاتب. يعيد (النص، نسبة الكلمات المشكولة)؛ بلا ناتج ←
+    ("", 0). حروف النص المعاد هي حروف الأصل دائمًا، فلا يغيّر مولّد الصوت كلمة واحدة."""
+    import difflib
+    sw, ow = (src or "").split(), (out or "").split()
+    if not sw or not ow:
+        return "", 0.0
+    a, b = [strip_tashkeel(w) for w in sw], [strip_tashkeel(w) for w in ow]
+    res, matched = list(sw), 0
+    for tag, i1, i2, j1, _j2 in difflib.SequenceMatcher(None, a, b, autojunk=False).get_opcodes():
+        if tag == "equal":
+            for k in range(i2 - i1):
+                res[i1 + k] = ow[j1 + k]
+                matched += 1
+    return " ".join(res), matched / len(sw)
 
 
 # ─────────── المصحح: مراجعة ثانية لقراءة كل كلمة بمعناها (ريل برج الفيصلية، 8/12) ───────────
@@ -351,8 +378,9 @@ def review_tashkeel(text: str, dcfg: dict, client) -> str:
     try:
         from .writer import record_usage
         model = rcfg.get("model", "claude-opus-5-5")
-        resp = client.messages.create(
-            model=model, max_tokens=int(rcfg.get("max_tokens", 3000)), system=rcfg.get("system", ""),
+        from .llm import send
+        resp = send(
+            client, model=model, max_tokens=int(rcfg.get("max_tokens", 3000)), system=rcfg.get("system", ""),
             tools=[REVIEW_TOOL], tool_choice={"type": "tool", "name": REVIEW_TOOL["name"]},
             messages=[{"role": "user", "content": numbered_words(text)}])
         record_usage(resp, model)

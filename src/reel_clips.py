@@ -324,6 +324,35 @@ def transcribe_words(path, lang: str | None, cfg=None, model: str | None = None)
     return [(float(w.start), float(w.end), str(w.word).strip()) for seg in segments for w in (seg.words or []) if str(w.word).strip()]
 
 
+_PCM_LAST: dict = {}
+
+
+def language_probs(path, start: float, end: float, cfg=None, model: str | None = None) -> dict[str, float]:
+    """احتمال كل لغة في صوت [start، end] من الملف (ريل a69df7faf228، 9/12): كاشف لغة faster-whisper على القطعة وحدها بنموذج
+    exact.model نفسه. يعيد {رمز اللغة: الاحتمال}؛ يرفع عند العطل (المستدعي يترك البوابة كما هي)."""
+    from .config import load_config
+    cfg = cfg or load_config()
+    from faster_whisper import WhisperModel      # noqa: PLC0415 — اختيارية عمدًا
+    key = (str(path), os.path.getmtime(path))
+    if _PCM_LAST.get("key") != key:      # نوافذ كثيرة من الملف نفسه: يُفكّ مرة
+        _PCM_LAST.update(key=key, audio=_decode_pcm(path))
+    audio = _PCM_LAST["audio"]
+    a, b = max(int(float(start) * 16000), 0), max(int(float(end) * 16000), 0)
+    piece = audio[a:b]
+    if len(piece) < 16000 * 0.5:
+        raise RuntimeError("قطعة أقصر من نصف ثانية")
+    name = str(model or cfg.path("reel.render.exact.model", "small"))
+    if name not in _WHISPER_MODELS:
+        _WHISPER_MODELS[name] = WhisperModel(name, device="cpu", compute_type="int8")
+    wm = _WHISPER_MODELS[name]
+    if hasattr(wm, "detect_language"):
+        _, _, probs = wm.detect_language(audio=piece)
+    else:      # نسخ أقدم: التفريغ يكشف اللغة قبل أي مقطع (المولّد لا يُستهلك)
+        _, info = wm.transcribe(piece, language=None)
+        probs = info.all_language_probs or [(info.language, info.language_probability)]
+    return {str(k): float(v) for k, v in (probs or [])}
+
+
 def transcriber_selfcheck(cfg=None, model: str | None = None) -> tuple[bool, str]:
     """فحص ذاتي مرة لكل تركيب (Issue #1686، Q13b): ثانية صمت بـffmpeg تمرّ بـtranscribe_words نفسها. نجاح (ولو بلا كلمات) ← (True، "")،
     وإلا (False، السبب) فيُعطَّل الضبط للتركيب كله بسطر واحد بدل سطر لكل مقطع."""

@@ -1191,6 +1191,12 @@ class Deps:
     # (ملف المقطع، رمز اللغة أو None، cfg) ← [(بداية، نهاية، كلمة)] بثواني الملف (Issue #1681، Q13)؛ يرفع عند العطل. None للمزيَّفات
     # القديمة ← لا ضبط كلمة بكلمة ويبقى ضبط السطر
     transcribe_words: Callable[[Any, str | None, Any], list] | None = None
+    # (ملف المقطع، بداية، نهاية بثواني الملف، cfg) ← {رمز لغة: احتمال} لحارس لغة البوابة (ريل a69df7faf228)؛ يرفع عند العطل.
+    # None للمزيَّفات القديمة ← لا فحص
+    language_probs: Callable[[Any, float, float, Any], dict] | None = None
+    # (ملف المقطع، لحظات بثواني الملف، {speaker، role، channel، quote}، cfg) ← [{speaker_visible، what}] لفحص ظهور المتكلم في الصورة
+    # (ريل a69df7faf228)؛ يرفع عند العطل. None للمزيَّفات القديمة ← لا فحص
+    speaker_shown: Callable[[Any, list, dict, Any], list] | None = None
     # (القائمة، [{point_id, speaker, quote, lines}] لفيديو واحد، cfg) ← [{point_id, speaker, evidence, reason}]
     attribute_clips: Callable[[list, list, Any], list | None] | None = None
     # (مراجع [{name, name_original, jpegs}]، مرشّحون [{n, point_id, speaker, jpegs}] لفيديو واحد، cfg) ← [{point_id, same_as, reason}]
@@ -1292,6 +1298,9 @@ class Deps:
             audio_envelope=self.audio_envelope or (_real_audio_envelope if real else None),
             speech_pauses=self.speech_pauses or (_real_speech_pauses if real else None),
             transcribe_words=self.transcribe_words or ((lambda f, lang, c: reel_clips.transcribe_words(f, lang, c)) if real else None),
+            speaker_shown=self.speaker_shown or (_real_speaker_shown if self.download_clip is None and self.faces is None else None),
+            language_probs=self.language_probs or (
+                (lambda f, a, b, c: reel_clips.language_probs(f, a, b, c)) if real and self.transcribe_words is None else None),
             transcriber_selfcheck=self.transcriber_selfcheck or (
                 (lambda c: reel_clips.transcriber_selfcheck(c)) if real and self.transcribe_words is None else None),
             pick_speaker=self.pick_speaker or (_real_pick_speaker if self.download_clip is None else (lambda *a: None)),
@@ -3376,6 +3385,7 @@ def _exact_apply(clip: dict, scene: dict, point: dict, dstart: int, wstart: int,
     if xcfg.get("language_from_text", True):
         lang = reel_clips.speech_language(point.get("quote_original", ""), lang)
     fsecs = float(clip["seconds"])
+    clip["speech_lang"] = lang or ""      # لغة الكلام التي سيفحص حارس اللغة البوابةَ بها (language_guard)
     # off: الفحص الذاتي فشل (Q13b) ← لا نداء تفريغ، والسبب واحد يُكتب مرة في التعليق لا مقطعًا مقطعًا
     diag: dict = {}
     # المرحلة «أ»: كلمات الصوت المحفوظة من الجمع تُستعمل أولًا (ولو تعطّل المفرِّغ في التركيب)، فلا تفريغ ثانٍ ولا اختلاف بين التشغيلتين
@@ -3458,6 +3468,122 @@ def _exact_apply(clip: dict, scene: dict, point: dict, dstart: int, wstart: int,
     if is_approx and approx:
         approx[-1]["aligned"] = True
     return "words", ""
+
+
+def _lang_codes(lang: str, cfg) -> set[str]:
+    """رموز whisper التي تُعدّ لغة المتكلم نفسها (reel.render.language_guard.aliases: العبرية واليديشية…)."""
+    base = str(lang or "").split("-")[0].lower()
+    al = (cfg.path("reel.render.language_guard.aliases") or {}).get(base) or []
+    return {base, *[str(x) for x in al]}
+
+
+def _foreign(probs: dict, codes: set[str], lcfg: dict) -> str:
+    """رمز اللغة الغريبة إن غلبت نافذةً لا تكاد لغة المتكلم تُسمع فيها، وإلا "" (دالة خالصة)."""
+    if not probs:
+        return ""
+    exp = sum(float(probs.get(c, 0) or 0) for c in codes)
+    top, tp = max(probs.items(), key=lambda kv: kv[1])
+    if exp < float(lcfg.get("min_expected", 0.3)) and top not in codes and tp >= float(lcfg.get("foreign_prob", 0.5)):
+        return str(top)
+    return ""
+
+
+def language_bounds(probe, g0: float, g1: float, lang: str, cfg) -> dict:
+    """حدّا البوابة بعد فحص اللغة (دالة خالصة بالنسبة لـprobe(t0، t1) ← {لغة: احتمال}، ريل a69df7faf228، 9/12).
+    مقطع نتنياهو من تي في بي إس سُمع في أوله راوي القناة بالصينية: كلمات التفريغ (بلغة المتكلم) جعلت كلام الراوي الصيني أولَ كلمات
+    الاقتباس فانفتحت البوابة عليه. الكشف لا يثق بالتفريغ: نوافذ window ثانية بخطوة step من أول البوابة (حتى max_head) ومن آخرها (حتى
+    max_tail)، وما غلبته لغة أخرى (_foreign) يُقصّ: البداية بعد آخر نافذة غريبة متصلة بأول البوابة بـstep، والنهاية قبل أول نافذة غريبة
+    متصلة بآخرها. البوابة كلها غريبة في الأول (حتى max_head) وفي middle_checks نافذة من وسطها ← drop (الصوت ليس صوت المتكلم).
+    يعيد {start، end، head، tail، foreign، drop، windows}."""
+    lcfg = cfg.path("reel.render.language_guard") or {}
+    win, step = float(lcfg.get("window", 1.5)), float(lcfg.get("step", 0.5))
+    codes = _lang_codes(lang, cfg)
+    res = {"start": g0, "end": g1, "head": 0.0, "tail": 0.0, "foreign": "", "drop": False, "windows": 0}
+    if g1 - g0 < win:
+        return res
+    t, bad = g0, ""
+    while t + win <= g1 + 1e-6 and t < g0 + float(lcfg.get("max_head", 8)):
+        res["windows"] += 1
+        f = _foreign(probe(t, t + win), codes, lcfg)
+        if not f:
+            break
+        bad, t = f, t + step
+    else:
+        if bad:
+            # كل ما فُحص من الأول غريب: نوافذ من الوسط تحسم أهو صوت آخر كله أم مقدّمة طويلة
+            rest = [g0 + float(lcfg.get("max_head", 8)) + k * (g1 - win - g0 - float(lcfg.get("max_head", 8))) / max(
+                int(lcfg.get("middle_checks", 3)) - 1, 1) for k in range(int(lcfg.get("middle_checks", 3)))]
+            rest = [x for x in rest if g0 <= x <= g1 - win]
+            res["windows"] += len(rest)
+            goods = [x for x in rest if not _foreign(probe(x, x + win), codes, lcfg)]
+            if not goods:
+                res.update(drop=True, foreign=bad)
+                return res
+            t = goods[0]
+    if bad:
+        # النافذة السابقة غريبة وقد تمتد إلى هذه: البداية بعد خطوة احتياطًا (فقد نصف ثانية من أول الكلام أهون من صوت غريب)
+        res.update(start=round(min(t + step, g1 - win), 3), foreign=bad)
+        res["head"] = round(res["start"] - g0, 3)
+    lo = res["start"]
+    t, tail_bad = g1 - win, ""
+    while t >= lo - 1e-6 and t > g1 - win - float(lcfg.get("max_tail", 6)):
+        res["windows"] += 1
+        f = _foreign(probe(t, t + win), codes, lcfg)
+        if not f:
+            break
+        tail_bad, t = f, t - step
+    if tail_bad:
+        res["end"] = round(max(t + win - step, lo + win), 3)
+        res["tail"] = round(g1 - res["end"], 3)
+        res["foreign"] = res["foreign"] or tail_bad
+    return res
+
+
+def _language_guard(clip: dict, scene: dict, cfg, deps: Deps, notes: list | None) -> str:
+    """يطبّق language_bounds على بوابة المقطع (بثواني الملف = trim + البوابة) ويحرّك البوابة والتجميد وأول كلمة. يعيد سبب الحذف أو "".
+    بلا كاشف (المزيَّفات) أو معطّل أو بلا لغة معروفة أو عطل ← لا شيء (البوابة كما ضُبطت)."""
+    lcfg = cfg.path("reel.render.language_guard") or {}
+    gate = clip.get("gate")
+    if not lcfg.get("enabled", False) or getattr(deps, "language_probs", None) is None or not isinstance(gate, dict) or not clip.get("file"):
+        return ""
+    lang = clip.get("speech_lang") or (scene.get("language") if scene.get("language") not in (None, "", "other") else "")
+    if not lang:
+        return ""
+    off = float((clip.get("trim") or (0.0, 0.0))[0])
+    cache: dict = {}
+
+    def probe(a: float, b: float) -> dict:
+        key = (round(a, 3), round(b, 3))
+        if key not in cache:
+            cache[key] = deps.language_probs(clip["file"], off + a, off + b, cfg) or {}
+        return cache[key]
+    try:
+        res = language_bounds(probe, float(gate["start"]), float(gate["end"]), lang, cfg)
+    except Exception as exc:  # noqa: BLE001 -- الفحص تحسين: عطله يترك البوابة كما هي
+        log.warning("تعذّر فحص لغة مقطع %s: %s", scene.get("channel_display", ""), reel_clips.scrub_text(str(exc))[:120])
+        return ""
+    t = cfg.path("reel.render.texts")
+    channel = scene.get("channel_display", "")
+    speaker = scene.get("speaker_name") or scene.get("speaker_text") or ""
+    clip["lang_guard"] = {"lang": lang, "foreign": res["foreign"], "head": res["head"], "tail": res["tail"],
+                          "windows": res["windows"], **({"drop": True} if res["drop"] else {})}
+    if res["drop"]:
+        return t["drop_foreign_audio"].format(channel=channel, speaker=speaker, lang=res["foreign"])
+    if res["head"] <= 0 and res["tail"] <= 0:
+        return ""
+    gate.update(start=round(res["start"], 2), end=round(res["end"], 2))
+    gate["edges"] = list(gate.get("edges") or []) + ["language"]
+    tr0 = off
+    clip["freeze"] = {"src0": round(tr0 + gate["start"], 3), "src1": round(tr0 + gate["end"], 3), "pre": gate["start"],
+                      "post": round(float(clip["seconds"]) - gate["end"], 3)}
+    if clip.get("segs") and res["head"] > 0:
+        # أول كلمة على الشاشة مع أول صوت المتكلم لا مع الصوت الغريب قبله (segs بثواني الفيديو الأصلي)
+        first = float(clip.get("wstart", 0.0)) + gate["start"]
+        clip["segs"] = [(max(float(a), first), w) for a, w in clip["segs"]]
+    if notes is not None:
+        notes.append(t["comment_foreign_audio"].format(channel=channel, speaker=speaker, lang=res["foreign"],
+                                                       head=round(res["head"], 1), tail=round(res["tail"], 1)))
+    return ""
 
 
 def _decide_span(scene: dict, point: dict, segs: list, loc: dict, old: tuple[int, int], cfg, deps: Deps) -> dict:
@@ -3775,6 +3901,14 @@ def _fetch_clips(script: dict, draft: dict, cfg, deps: Deps, tmp: Path, notes: l
             tr0 = clips[i]["trim"][0]
             clips[i]["freeze"] = {"src0": tr0 + g["start"], "src1": tr0 + g["end"], "pre": g["start"],
                                   "post": round(clips[i]["seconds"] - g["end"], 3)}
+    # حارس اللغة بعد ضبط كل بوابة (ريل a69df7faf228): لا يُسمع في مقطع إلا لغة متكلمه
+    if not exact_off:
+        for i in sorted(clips):
+            scene = script["scenes"][i]
+            why = _language_guard(clips[i], scene, cfg, deps, notes)
+            if why:
+                _drop(dropped, scene, why)
+                clips.pop(i)
     if notes is not None:
         t = cfg.path("reel.render.texts")
         if exact_off and exact_tried:
@@ -3927,6 +4061,18 @@ def scene_seconds(body: float, tail: float, lead: float) -> float:
     """مدة مشهد صوتي: مدة كلامه + tail + lead. دالة واحدة يقرؤها _timed_scene وحساب مدة الراوي الكلية قبل التركيب (خطة حركة
     الخلفية تحتاجها قبل رسم أي مشهد) فلا تنحرف نسختان من الصيغة (Issue #1447)."""
     return body + (tail if tail > 0 else 0.0) + (lead if lead > 0 else 0.0)
+
+
+def speech_tail(cfg, tail: float) -> float:
+    """ذيل مشهد يتكلم فيه الراوي بعد آخر جملة (ريل a69df7faf228، 9/12): «الكنيست» آخر كلمة في جملة الراوي لم تكتمل حتى ظهرت النافذة
+    التالية، لأن مشهد الراوي بلا ذيل (0) وصمت آخر الجملة (reel.tts.sentence_silence) يساوي مدة الانتقال نفسها، فيبدأ التلاشي إلى
+    المشهد التالي (صورةً وصوتًا acrossfade) لحظة انتهاء الكلمة الأخيرة أو قبلها. القاعدة لكل مشهد صوتي (الهوك والراوي وبطاقة السؤال):
+    بين آخر صوت ومطلع الانتقال reel.render.speech_hold ثانية على الأقل. 0 ← الذيل كما مُرِّر (السلوك القديم)."""
+    hold = float(cfg.path("reel.render.speech_hold", 0) or 0)
+    if hold <= 0:
+        return tail
+    silence = float(cfg.path("reel.tts.sentence_silence", 0.35) or 0)
+    return max(float(tail or 0), transition_seconds(cfg) + hold - silence)
 
 
 def _still_bg_prefix(fps) -> str:
@@ -5525,7 +5671,10 @@ def _hook_scene(i: int, scene: dict, script: dict, draft: dict, bg: dict | None,
     voice_at = hook_voice_at(cfg)
     # الضباب يكتمل قبل أول كلمة بقدر voice_delay كما كان، فيُقرأ العنوان فوق اللقطة من أول لحظة حين يُقدَّم السؤال
     strong = max(voice_at - delay, 0.0)
-    seconds = min(voice_at + speech + float(hk["tail"]), float(hk["max_seconds"]))
+    seconds = min(voice_at + speech + speech_tail(cfg, float(hk["tail"])), float(hk["max_seconds"]))
+    # السقف لا يقطع كلام العنوان نفسه: الكلام كله وذيل الانتقال ولو تجاوز max_seconds (ريل a69df7faf228)
+    spoken_end = voice_at + speech + speech_tail(cfg, 0.0) if float(cfg.path("reel.render.speech_hold", 0) or 0) > 0 else 0.0
+    seconds = max(seconds, spoken_end)
     clip = None
     hv = draft.get("hook_video")
     # كاريكاتير الهوك (23/11): قطع بلا خلفية تتجمّع فوق خلفية الهوك المعتادة (قضية 2007، 25/11) — لا تغيّر الخلفية ولا تمنع فيديوه
@@ -5556,7 +5705,7 @@ def _hook_scene(i: int, scene: dict, script: dict, draft: dict, bg: dict | None,
         scene_t = reel_cartoon.scene_cues(cartoon, title, times, voice_at + speech, cfg)
         settle = max(scene_t) + float(reel_cartoon.ccfg(cfg).get("enter_seconds", 0.7)) + float(
             reel_cartoon.scfg(cfg).get("hold", 0.6))
-        seconds = min(max(seconds, settle), float(hk["max_seconds"]))
+        seconds = max(min(max(seconds, settle), float(hk["max_seconds"])), spoken_end)
     frames = word_drop_frames(cfg, title, times, seconds, text_top, tmp, f"hw{i}")
     lst = tmp / f"hook_{i}_words.txt"
     lst.write_text("".join(f"file '{f}'\nduration {_fmt(d)}\n" for f, d in frames) + f"file '{frames[-1][0]}'\n", encoding="utf-8")
@@ -5969,7 +6118,7 @@ def _qcard_scene(i: int, scene: dict, audio: Path, parts: list, out: Path, cfg, 
     w, h, fps = int(rcfg["width"]), int(rcfg["height"]), rcfg["fps"]
     text = scene.get("text", "")
     speech = sum(d for _, d in parts)
-    seconds = scene_seconds(speech, float(qc["tail"]), lead)
+    seconds = scene_seconds(speech, speech_tail(cfg, float(qc["tail"])), lead)
     # المؤثر الصاعد ينتهي حين تبدأ كلمات السؤال بالنزول (lead)، فيبدأ قبله بطوله تقريبًا ولو وقع في آخر المشهد السابق
     sfx_note(out, lead + float((sfx_mix_cfg(cfg).get("offset") or {}).get("riser", -1.0)), "riser", cfg)
     times = narration_word_times(parts, lead, cfg)
@@ -8023,6 +8172,7 @@ def _prune_mismatched(script: dict, clips: dict, cfg, deps: Deps, speakers: dict
             if mm:
                 pending[i] = mm
                 live.pop(i)
+    _screen_check(script, live, cfg, deps, notes, meta)
     _audio_only_photos(script, live, cfg, deps, notes, pending)
     _face_check(script, live, rosters, cfg, deps, speakers, notes, meta, pending)
     for members in _iter_runs(order):
@@ -8194,8 +8344,42 @@ def _figure_portrait(img, deps: Deps, cfg) -> tuple[dict | None, str]:
     if box is None:
         return None, "small"
     sc = H / (box[3] - box[1])
-    return {"image": img.crop(box).resize((W, H), _Image.LANCZOS),
+    return {"image": bottom_fade(img.crop(box).resize((W, H), _Image.LANCZOS), cfg),
             "fx": (face[0] + face[2] / 2 - box[0]) * sc, "fy": (face[1] + face[3] / 2 - box[1]) * sc}, ""
+
+
+def bottom_fade(img, cfg):
+    """صورة الشخص بأسفلها مغطّى بلون العلامة تدريجيًا (ريل a69df7faf228، 9/12، اقتراح صاحب المشروع): لقطة نتنياهو من تي في بي إس ظهرت
+    خلف جملة الراوي وفي أسفلها حروف صينية من شريط القناة. القصّ عند رسوم القناة (lower_graphics) يخطئ بسطر أحيانًا، والصورة من الويب
+    قد تحمل عنوانًا مطبوعًا، فأسفل كل صورة شخص يذوب في الكحلي: شفاف حتى start من الارتفاع ثم يتدرج حتى يصير معتمًا عند solid، وما
+    تحته معتم. الوجه (figures.face_y) ونص الراوي فوق start. figures.bottom_fade.enabled: false ← الصورة كما هي."""
+    fc = (cfg.path("reel.figures.bottom_fade") or {})
+    if not fc.get("enabled", False):
+        return img
+    from PIL import Image as _Image
+    w, h = img.size
+    a, b = float(fc.get("start", 0.6)), float(fc.get("solid", 0.8))
+    y0, y1 = int(h * a), max(int(h * b), int(h * a) + 1)
+    mask = _Image.new("L", (1, h), 0)
+    for y in range(y0, h):
+        t = min(max((y - y0) / (y1 - y0), 0.0), 1.0)
+        mask.putpixel((0, y), int(round(255 * t * t * (3 - 2 * t))))
+    color = _Image.new("RGB", (w, h), imaging.hex_rgb(cfg.path("brand.primary_color")))
+    return _Image.composite(color, img.convert("RGB"), mask.resize((w, h)))
+
+
+def _crop_lower_graphics(img, clip: dict, cfg, deps: Deps, channel: str = ""):
+    """لقطة من مقطع قناة بلا رسومها السفلية: lower_graphics (المحفوظ لكل فيديو أو نداء واحد) يعطي بداية الرسوم نسبةً من الارتفاع.
+    عطل أو لا رسوم ← اللقطة كما هي. لا ترفع."""
+    try:
+        top = float(lower_graphics(clip["file"], cfg, deps, key=clip.get("video_id") or None, channel=channel).get("top", 1))
+    except Exception as exc:  # noqa: BLE001 -- القصّ تحسين؛ تدرّج الأسفل (bottom_fade) يبقى شبكة الأمان
+        log.warning("تعذّر قصّ رسوم القناة من لقطة الشخص: %s", str(exc)[:100])
+        return img
+    w, h = img.size
+    if top >= 1 or top <= 0.3:
+        return img
+    return img.crop((0, 0, w, int(h * top)))
 
 
 def _find_figure(person: dict, clips: dict, script: dict, cfg, deps: Deps, tmp: Path, tag: str,
@@ -8220,6 +8404,9 @@ def _find_figure(person: dict, clips: dict, script: dict, cfg, deps: Deps, tmp: 
                     continue
                 if img is None:
                     continue
+                # ريل a69df7faf228: لقطة من حلقة قناة تحمل رسومها السفلية (حروف صينية تحت نتنياهو)؛ تُقصّ عندها بالحكم نفسه الذي يقصّ
+                # المقطع في نافذته (نداء واحد لكل فيديو في التركيب كله)
+                img = _crop_lower_graphics(img, c, cfg, deps, script["scenes"][idx].get("channel_display", ""))
                 got, why = _figure_portrait(img, deps, cfg)
                 if got:
                     png = tmp / f"figure_{tag}.png"
@@ -8299,6 +8486,120 @@ def _cast_plan(script: dict, nar_idx: list[int], people: list[dict], cfg) -> dic
                 out[(i, k)] = cur
             prev = cur
     return out
+
+
+SCREEN_TOOL = {
+    "name": "judge_speaker_on_screen",
+    "description": "لكل لقطة: هل صاحب الكلام المسموع هو الشخص الظاهر يتكلم في الصورة؟",
+    "input_schema": {"type": "object", "properties": {"frames": {"type": "array", "items": {
+        "type": "object",
+        "properties": {"speaker_visible": {"type": "string", "enum": ["yes", "no", "unsure"]},
+                       "what": {"type": "string", "description": "ما تُظهره اللقطة في جملة قصيرة"}},
+        "required": ["speaker_visible", "what"]}}},
+        "required": ["frames"]},
+}
+
+
+def screen_verdict(frames: list, cfg) -> dict:
+    """(دالة خالصة) حكم الصورة من أحكام اللقطات: shown إن ظهر المتكلم في min_shown منها فأكثر، absent إن غاب عن absent_share منها
+    فأكثر ولم يبلغ ظهوره min_shown، وإلا unsure (لا تغيير). يعيد {verdict، yes، no، n، what}."""
+    sc = cfg.path("reel.render.screen_check") or {}
+    rows = [f for f in frames or [] if isinstance(f, dict)]
+    n = len(rows)
+    yes = sum(1 for f in rows if f.get("speaker_visible") == "yes")
+    no = sum(1 for f in rows if f.get("speaker_visible") == "no")
+    what = next((str(f.get("what") or "") for f in rows if f.get("speaker_visible") == "no"), "")
+    verdict = "unsure"
+    if n and yes / n >= float(sc.get("min_shown", 0.5)):
+        verdict = "shown"
+    elif n and no / n >= float(sc.get("absent_share", 0.5)):
+        verdict = "absent"
+    return {"verdict": verdict, "yes": yes, "no": no, "n": n, "what": " ".join(what.split())[:120]}
+
+
+def _screen_times(clip: dict, cfg) -> list[float]:
+    """لحظات اللقطات بثواني الملف: موزّعة داخل البوابة (ما يُسمع فيه المتكلم) بعد ضبطها، وإلا داخل المقطع كله."""
+    n = int((cfg.path("reel.render.screen_check") or {}).get("frames", 5))
+    off = float((clip.get("trim") or (0.0, 0.0))[0])
+    g = clip.get("gate") if isinstance(clip.get("gate"), dict) else {"start": 0.0, "end": float(clip.get("seconds") or 0)}
+    a, b = float(g["start"]) + 0.3, float(g["end"]) - 0.3
+    if b <= a:
+        a, b = float(g["start"]), float(g["end"])
+    return [round(off + a + (b - a) * (k + 0.5) / max(n, 1), 2) for k in range(max(n, 1))]
+
+
+def _screen_check(script: dict, live: dict, cfg, deps: Deps, notes: list, meta: dict) -> None:
+    """هل المتكلم في الصورة؟ (ريل a69df7faf228، 9/12): غفار ياقينجا (سي إن إن ترك) يتكلم والصورة لآيزنكوت على المنصة في لقطات الحدث؛
+    فحص الوجه لا يعرف من الوجه، فأعاد قصّ النافذة على «أكبر وجه» (آيزنكوت) وعدّ الغياب 0%. وحكم Gemini في الاستخراج قال «most»، ومكتبة
+    المقاطع الموثَّقة توثّق القائل بالصوت لا بالصورة. قبل بناء اللوحة يرى نموذج لقطات من داخل البوابة نفسها ويحكم لكل لقطة: هل الشخص
+    الظاهر يتكلم هو صاحب الكلام (بصفته وقناته)، أم لقطات حدث أو شخص آخر أو المتكلم في مربع صغير؟ غيابه ← صوته وصورته (audio_only في
+    _audio_only_photos، وبلا صورة الحذف). لكل المقاطع المسمّاة بلا استثناء (الموثَّق في المكتبة أيضًا). عطل ← لا تغيير وسطر في السجل."""
+    sc = cfg.path("reel.render.screen_check") or {}
+    if not sc.get("enabled", False) or getattr(deps, "speaker_shown", None) is None:
+        return
+    rows = []
+    for i in sorted(live):
+        scene, c = script["scenes"][i], live[i]
+        speaker = scene.get("speaker_name") or ""
+        if not speaker or scene.get("audio_only") or not c.get("file"):
+            continue
+        info = {"speaker": speaker, "role": scene.get("speaker_role", ""), "channel": scene.get("channel_display", ""),
+                "quote": scene.get("quote_arabic", "")}
+        try:
+            v = screen_verdict(deps.speaker_shown(c["file"], _screen_times(c, cfg), info, cfg) or [], cfg)
+        except Exception as exc:  # noqa: BLE001 -- الفحص تحسين: عطله لا يغيّر شيئًا
+            log.warning("تعذّر فحص ظهور المتكلم في مقطع %s: %s", scene.get("channel_display", ""), str(exc)[:120])
+            continue
+        rows.append({"point_id": scene.get("point_id", ""), **v})
+        if v["verdict"] == "absent":
+            scene["audio_only"] = True
+            notes.append(cfg.path("reel.render.texts.comment_screen_check").format(
+                speaker=speaker, channel=scene.get("channel_display", ""), what=v["what"] or "لقطات أخرى"))
+    if rows:
+        meta["screen_check"] = rows
+
+
+def _screen_jpegs(clip_file, times: list[float], cfg) -> list[bytes]:
+    """لقطات كاملة عند لحظات بثواني الملف، مصغَّرة إلى عرض screen_check.max_width بصيغة JPEG؛ يرفع إن تعذّر استخراج لقطة."""
+    import io
+    width = int((cfg.path("reel.render.screen_check") or {}).get("max_width", 768))
+    out = []
+    for t in times:
+        raw = subprocess.run(["ffmpeg", "-v", "error", "-ss", f"{max(float(t), 0):.2f}", "-i", str(clip_file),
+                              "-frames:v", "1", "-f", "image2pipe", "-vcodec", "png", "-"], capture_output=True, timeout=60).stdout
+        if not raw:
+            raise RuntimeError("تعذّر استخراج لقطة")
+        img = Image.open(io.BytesIO(raw)).convert("RGB")
+        if img.width > width:
+            img = img.resize((width, round(img.height * width / img.width)), Image.LANCZOS)
+        buf = io.BytesIO()
+        img.save(buf, "JPEG", quality=85)
+        out.append(buf.getvalue())
+    return out
+
+
+def _real_speaker_shown(clip_file, times: list[float], info: dict, cfg) -> list[dict]:
+    """نداء رؤية واحد بلقطات المقطع وأداة judge_speaker_on_screen ← قائمة بعدد اللقطات؛ الرفض أو ردّ غير صالح يرفع."""
+    import base64
+
+    from . import llm
+    sc = cfg.path("reel.render.screen_check") or {}
+    jpegs = _screen_jpegs(clip_file, times, cfg)
+    content = [{"type": "image", "source": {"type": "base64", "media_type": "image/jpeg",
+                                            "data": base64.b64encode(b).decode("ascii")}} for b in jpegs]
+    content.append({"type": "text", "text": (
+        f"المتكلم المسموع: {info.get('speaker', '')} — {info.get('role', '')} — على قناة {info.get('channel', '')}.\n"
+        f"ترجمة كلامه: {info.get('quote', '')[:400]}\n"
+        f"اللقطات {len(jpegs)} بالترتيب من داخل كلامه؛ أعد حكمًا واحدًا لكل لقطة.")})
+    resp = llm.create(None, cfg=cfg, model=sc.get("model", "claude-sonnet-5"), max_tokens=int(sc.get("max_tokens", 800)),
+                      system=str(sc.get("system", "")), tools=[SCREEN_TOOL],
+                      tool_choice={"type": "tool", "name": SCREEN_TOOL["name"]}, messages=[{"role": "user", "content": content}])
+    for b in getattr(resp, "content", None) or []:
+        if getattr(b, "type", "") == "tool_use" and getattr(b, "name", "") == SCREEN_TOOL["name"]:
+            frames = llm.tool_json((getattr(b, "input", None) or {}).get("frames"), list)
+            if frames and all(isinstance(f, dict) for f in frames):
+                return frames
+    raise RuntimeError("ردّ غير صالح من فحص ظهور المتكلم")
 
 
 def _audio_only_photos(script: dict, live: dict, cfg, deps: Deps, notes: list, pending: dict) -> None:
@@ -8457,7 +8758,7 @@ def _bg_clock(order: list, script: dict, hook_idx, panel_skip: set, groups: dict
             spans = [(0.0, None)]
         elif sc.get("kind") == "narration" and i in speech_cache:
             parts = speech_cache[i][1]
-            dur = scene_seconds(sum(d for _, d in parts), qtail if sc.get("role") == "question" else 0.0, lead)
+            dur = scene_seconds(sum(d for _, d in parts), speech_tail(cfg, qtail if sc.get("role") == "question" else 0.0), lead)
             # ملف النافذة المنزَّل وتعبير قصّها يُحملان مع النافذة فلا يُنزَّل ما نزل مرة ثانية
             wins = {e["sentence"]: {**e["win"], "_clip": e["clip"], "_cexpr": e["cexpr"], "_wstart": e["wstart"]}
                     for e in scene_broll.get(i, []) if isinstance(e.get("win"), dict)}
@@ -8937,7 +9238,7 @@ def _assemble(script: dict, clips: dict, cfg, deps: Deps, tmp: Path, voice: str,
         # لوحة إجابة واحدة (n = 1) تتحرك فوق الخلفية نفسها فمدتها تدخل هنا أيضًا (P2c-1)
         single = [clips[g[0]]["seconds"] for g in groups.values() if len(g) == 1]
         total_nar = sum(scene_seconds(sum(d for _, d in speech_cache[i][1]),
-                                      qtail if script["scenes"][i].get("role") == "question" else 0.0, lead)
+                                      speech_tail(cfg, qtail if script["scenes"][i].get("role") == "question" else 0.0), lead)
                         for i in nar_idx) + sum(single) - lead * (len(nar_idx) + len(single) - 1)
         wide, wcx = _wide_of(bg)
         nar_plan = pan_plan(cfg, "narration_bg", wide.size[0], wide.size[1], total_nar, wcx)
@@ -9118,7 +9419,7 @@ def _assemble(script: dict, clips: dict, cfg, deps: Deps, tmp: Path, voice: str,
                                            cast={k: v for (ii, k), v in cast_plan.items() if ii == i}
                                            if len(parts) == len(tts.split_sentences(scene.get("text", ""))) else None,
                                            end_reserve=transition_seconds(cfg))
-                tail = 0.0
+                tail = speech_tail(cfg, 0.0)
                 if bg is not None and nar_plan is not None:
                     dur = _timed_scene(frames, audio, out, cfg, deps, tmp, tail, lead, bg_png=nar_bg, bg_start=nar_t,
                                        bg_pan=_pan_of(nar_plan), broll=scene_broll.get(i),
@@ -9429,7 +9730,8 @@ RENDER_META_KEYS = (("render_roster", "roster"), ("render_roster_source", "roste
                     ("render_map_errors", "map_errors"), ("render_maps", "maps"), ("render_figures", "figures"),
                     ("render_gemini_speakers", "gemini_speakers"), ("render_gemini_errors", "gemini_errors"),
                     ("render_gemini_cost", "gemini_cost"), ("render_bg_track", "bg_track"),
-                    ("render_context_rebuild", "context_rebuild"), ("render_library_trusted", "library_trusted"))
+                    ("render_context_rebuild", "context_rebuild"), ("render_library_trusted", "library_trusted"),
+                    ("render_screen_check", "screen_check"))
 RENDER_KEYS = tuple(k for k, _ in RENDER_META_KEYS) + ("render_exact_selfcheck", "render_budget", "render_timing", "render_sfx")
 
 
