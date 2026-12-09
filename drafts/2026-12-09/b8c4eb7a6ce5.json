@@ -1,7 +1,7 @@
 {
   "id": "b8c4eb7a6ce5",
   "created_at": "2026-12-09T16:55:17.201109+00:00",
-  "status": "approved_script",
+  "status": "published",
   "origin": "analysis",
   "format": "reel",
   "script_status": "ready",
@@ -2073,5 +2073,12 @@
     "- 🔤 نُطقت أسماء أجنبية برسمها الأصلي: دونالد ترامب ← Donald Trump، دون بيكون ← Don Bacon، دون باير ← Don Beyer، ترامب ← Trump",
     "- 💵 كلفة الريل: 1.70$ — المقاطع والأسئلة 0.70$ · السيناريو 0.71$ · التركيب 0.30$ (Sonnet 0.41$ · Opus 0.25$ · Haiku 0.03$ · Gemini 0.93$ · صوت 0.08$ · بروكسي 108 MB) · البروكسي خارج المجموع"
   ],
-  "reel_review_issue": 2151
+  "reel_review_issue": 2151,
+  "published_at": "2026-12-09T18:03:30.356846+00:00",
+  "facebook": {
+    "post_id": "1164369346313652",
+    "kind": "reel",
+    "url": "https://www.facebook.com/reel/1164369346313652"
+  },
+  "reel_seconds": 141
 }
