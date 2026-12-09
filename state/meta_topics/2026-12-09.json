@@ -338,7 +338,930 @@
     }
    ],
    "qa_requested_at": "2026-12-09T06:51:03.410159+00:00",
-   "selected_from": 2131
+   "selected_from": 2131,
+   "topic_issue": 2134,
+   "qa": {
+    "attempts": 1,
+    "at": "2026-12-09T06:52:23.914237+00:00",
+    "videos": [
+     {
+      "video_id": "XOfewNonI_E",
+      "channel": "العربية",
+      "bloc": "arabic",
+      "minutes": 48.1,
+      "bites": 7,
+      "rejected": 0
+     },
+     {
+      "video_id": "NnyTx885xOc",
+      "channel": "Haaretz",
+      "bloc": "israeli",
+      "minutes": 34.8,
+      "bites": 3,
+      "rejected": 0
+     },
+     {
+      "video_id": "APgbaRdBb4s",
+      "channel": "BBC Persian",
+      "bloc": "persian",
+      "minutes": 19.0,
+      "bites": 1,
+      "rejected": 8,
+      "rejected_why": {
+       "ترجمة صوتية بلغة غير العربية فوق المتحدث": 8
+      }
+     },
+     {
+      "video_id": "jsCicaUP_9g",
+      "channel": "TVBS新聞",
+      "bloc": "chinese",
+      "minutes": 10.5,
+      "bites": 7,
+      "rejected": 2,
+      "rejected_why": {
+       "المدة N ث خارج [N، N]": 2
+      }
+     },
+     {
+      "video_id": "pfbGe9atk-w",
+      "channel": "DW News",
+      "bloc": "english",
+      "minutes": 6.8,
+      "bites": 17,
+      "rejected": 1,
+      "rejected_why": {
+       "المدة N ث خارج [N، N]": 1
+      }
+     },
+     {
+      "video_id": "59EeRT1XPLE",
+      "channel": "CNN Türk",
+      "bloc": "turkish",
+      "minutes": 23.6,
+      "bites": 17,
+      "rejected": 0
+     },
+     {
+      "video_id": "MiQl8RjHzTM",
+      "channel": "سكاي نيوز عربية",
+      "bloc": "arabic",
+      "minutes": 26.1,
+      "bites": 13,
+      "rejected": 0
+     }
+    ],
+    "video_scores": {
+     "x0gT9aQ-Dk8": 3,
+     "qDBXBy1qy28": 3,
+     "APgbaRdBb4s": 3,
+     "t3lYMuSJY1Q": 2,
+     "Uw1ZGYiphVA": 1,
+     "rvEdSTVOmEU": 1,
+     "59EeRT1XPLE": 2,
+     "nYZuXi3XlOQ": 2,
+     "pfbGe9atk-w": 3,
+     "NnyTx885xOc": 3,
+     "DOoaJ-WLf_k": 3,
+     "GGPDODi63-I": 3,
+     "BfVDb0nK5lI": 2,
+     "QVxGaMqqdOs": 3,
+     "xVX56mtZw7s": 2,
+     "QqS9nvU2IEI": 3,
+     "KsqEqzny78I": 3,
+     "jsCicaUP_9g": 3,
+     "S6tlLwK9nEY": 0,
+     "ExijJsKsjhk": 2,
+     "_5vmzupUvUE": 1,
+     "s35jd9XSG0o": 2,
+     "UuE5xunkk8U": 2,
+     "sTS0zEY_Z38": 3,
+     "IyXP35S4xRY": 2,
+     "GBQTxJvWZPI": 3,
+     "e8-_RwXNrQ0": 2,
+     "dQCZAxHXmg4": 2,
+     "Gtu5TZwgKtw": 2,
+     "Gi5i7i4856g": 3,
+     "Csp_zG4szI8": 2,
+     "d5B1pzn-l_w": 2,
+     "X9AjXpuly7I": 2,
+     "XOfewNonI_E": 3,
+     "mPbW8Fe1oIA": 3,
+     "wXFvl2K6BfU": 2,
+     "cjkzSUQc3-0": 1,
+     "ydc_3PCpx7c": 1,
+     "7xWYeYjp958": 2,
+     "rRnxLCLDWaw": 3,
+     "MiQl8RjHzTM": 3,
+     "BqJWqCnlju4": 3,
+     "NI1D5hd3gCA": 1
+    },
+    "gemini_cost": 1.0263,
+    "gemini_rejected": 11,
+    "channels": 7,
+    "answer_channels": 6,
+    "originals": [
+     {
+      "bite_id": "APgbaRdBb4s:g243",
+      "source_channel": "",
+      "found": false,
+      "queries": [
+       "נתניהו גנץ ממשלת מיעוט הצבעת אמון כנסת",
+       "Netanyahu Gantz minority government Knesset confidence vote speech",
+       "Benjamin Netanyahu"
+      ],
+      "candidate": "uy4c3rNXKhM",
+      "candidates": [
+       "gnDFyDt5jso",
+       "2Pr3KDKoK9k",
+       "uy4c3rNXKhM"
+      ],
+      "reason": "لم يُعثر على الكلام"
+     },
+     {
+      "bite_id": "59EeRT1XPLE:g2012",
+      "source_channel": "",
+      "found": false,
+      "queries": [
+       "גדי איזנקוט הממשלה ה-38 הצבעת אמון בכנסת",
+       "Gadi Eisenkot 38th government Knesset confidence vote announcement",
+       "Gadi Eisenkot"
+      ],
+      "candidate": "IZuUv1GmrAI",
+      "candidates": [
+       "1vH7wZ6_2pA",
+       "iy6jOoCTFNA",
+       "IZuUv1GmrAI"
+      ],
+      "reason": "لم يُعثر على الكلام"
+     },
+     {
+      "bite_id": "59EeRT1XPLE:g2417",
+      "source_channel": "",
+      "found": false,
+      "queries": [
+       "Emrah Çakmak Gantz hükümet Knesset güven oyu",
+       "Emrah Çakmak Gantz Knesset confidence vote new government",
+       "Emrah Çakmak"
+      ],
+      "candidate": "iBTlAgUTwOs",
+      "candidates": [
+       "AR_h_CplDEw",
+       "jnwNOoztWwE",
+       "iBTlAgUTwOs"
+      ],
+      "reason": "لم يُعثر على الكلام"
+     },
+     {
+      "bite_id": "59EeRT1XPLE:g3814",
+      "source_channel": "",
+      "found": false,
+      "queries": [
+       "בנימין נתניהו גנץ ממשלה הצבעת אמון כנסת",
+       "Netanyahu Gantz government confidence vote Knesset speech",
+       "נתניהו נאום מליאת הכנסת גנץ ממשלה אמון",
+       "Benjamin Netanyahu"
+      ],
+      "candidate": "rRhXfZOz1F8",
+      "candidates": [
+       "jEGwR_b3d34",
+       "gnDFyDt5jso",
+       "rRhXfZOz1F8"
+      ],
+      "reason": "لم يُعثر على الكلام"
+     }
+    ],
+    "originals_found": 0,
+    "read_dropped": 9,
+    "read_dropped_speakers": [
+     "إسرائيل كاتس",
+     "إمراه تشاكماك",
+     "بنيامين نتانياهو",
+     "بنيامين نتنياهو",
+     "غادي آيزنكوت"
+    ],
+    "source": "gemini",
+    "failures": [],
+    "unproven": 0,
+    "audit": {
+     "checked": 56,
+     "errors": 0,
+     "dropped": [
+      {
+       "bite_id": "jsCicaUP_9g:g901",
+       "channel": "TVBS新聞",
+       "reason": "ملخّص النقطة ينسبها إلى شخص آخر: مات ريفرز ينقل عن آيزنكوت"
+      },
+      {
+       "bite_id": "59EeRT1XPLE:g4540",
+       "channel": "CNN Türk",
+       "reason": "اقتباس مبتور — مبتور من آخره: ينتهي بعبارة معلّقة (ضعف قدرة الدفاع)"
+      }
+     ]
+    },
+    "plan": {
+     "attempts": [
+      {
+       "model": "claude-sonnet-5",
+       "stop_reason": "tool_use",
+       "bites": 50,
+       "rows": 5,
+       "raw_type": "list",
+       "answers": 23,
+       "bad_n": 0,
+       "error": ""
+      }
+     ]
+    },
+    "verify": {
+     "checked": 19,
+     "ok": 14,
+     "no_match": 2,
+     "failed": 3,
+     "no_text": 0,
+     "left": 6,
+     "audio_seconds": 979,
+     "skipped": "",
+     "unit_log": [
+      {
+       "unit": "jsCicaUP_9g@0",
+       "seconds": 54,
+       "cut": false,
+       "kb": 768,
+       "sections": 1
+      },
+      {
+       "unit": "pfbGe9atk-w@213",
+       "seconds": 103,
+       "cut": false,
+       "kb": 3997,
+       "sections": 1
+      },
+      {
+       "unit": "XOfewNonI_E@335",
+       "seconds": 103,
+       "cut": false,
+       "kb": 512,
+       "sections": 1
+      },
+      {
+       "unit": "jsCicaUP_9g@143",
+       "seconds": 72,
+       "cut": false,
+       "kb": 1280,
+       "sections": 1
+      },
+      {
+       "unit": "MiQl8RjHzTM@1455",
+       "seconds": 304,
+       "cut": true,
+       "kb": 0,
+       "sections": 0
+      },
+      {
+       "unit": "MiQl8RjHzTM@191",
+       "seconds": 304,
+       "cut": false,
+       "kb": 5632,
+       "sections": 1
+      },
+      {
+       "unit": "XOfewNonI_E@734",
+       "seconds": 304,
+       "cut": false,
+       "kb": 0,
+       "sections": 1
+      },
+      {
+       "unit": "jsCicaUP_9g@224",
+       "seconds": 194,
+       "cut": false,
+       "kb": 0,
+       "sections": 1
+      },
+      {
+       "unit": "jsCicaUP_9g@1036",
+       "seconds": 194,
+       "cut": false,
+       "kb": 0,
+       "sections": 1
+      },
+      {
+       "unit": "MiQl8RjHzTM@782",
+       "seconds": 78,
+       "cut": false,
+       "kb": 0,
+       "sections": 1
+      },
+      {
+       "unit": "MiQl8RjHzTM@927",
+       "seconds": 78,
+       "cut": false,
+       "kb": 0,
+       "sections": 1
+      },
+      {
+       "unit": "XOfewNonI_E@164",
+       "seconds": 114,
+       "cut": false,
+       "kb": 2304,
+       "sections": 1
+      },
+      {
+       "unit": "MiQl8RjHzTM@479",
+       "seconds": 114,
+       "cut": false,
+       "kb": 512,
+       "sections": 1
+      },
+      {
+       "unit": "pfbGe9atk-w@508",
+       "seconds": 153,
+       "cut": true,
+       "kb": 0,
+       "sections": 0
+      },
+      {
+       "unit": "59EeRT1XPLE@2784",
+       "seconds": 153,
+       "cut": true,
+       "kb": 0,
+       "sections": 0
+      },
+      {
+       "unit": "59EeRT1XPLE@2240",
+       "seconds": 70,
+       "cut": true,
+       "deadline": true,
+       "kb": 0,
+       "sections": 0
+      },
+      {
+       "unit": "59EeRT1XPLE@5268",
+       "seconds": 70,
+       "cut": true,
+       "deadline": true,
+       "kb": 0,
+       "sections": 0
+      },
+      {
+       "unit": "XOfewNonI_E@482",
+       "seconds": 56,
+       "cut": true,
+       "deadline": true,
+       "kb": 0,
+       "sections": 0
+      },
+      {
+       "unit": "59EeRT1XPLE@4108",
+       "seconds": 56,
+       "cut": true,
+       "deadline": true,
+       "kb": 0,
+       "sections": 0
+      }
+     ],
+     "cut_off": 7,
+     "units": 19,
+     "seconds": 488
+    },
+    "capped": 8,
+    "selected_seconds": 109.1,
+    "status": "ready",
+    "titles": [
+     "هل تصمد حكومة آيزنكوت أمام مناورات نتنياهو؟",
+     "لماذا يتردد آيزنكوت في الاعتماد على الأحزاب العربية؟",
+     "هل يستطيع آيزنكوت تجاوز عقبة 61 مقعداً في الكنيست؟"
+    ],
+    "questions": [
+     {
+      "text": "هل تحتاج حكومة آيزنكوت فعلاً إلى 61 مقعداً لنيل الثقة؟",
+      "answers": [
+       {
+        "n": 4,
+        "fit": "direct",
+        "view": "يكفي أغلبية بسيطة لا مطلقة",
+        "side": "آيزنكوت",
+        "view_count": 3,
+        "selected": true,
+        "bite_id": "pfbGe9atk-w:g283"
+       },
+       {
+        "n": 7,
+        "fit": "direct",
+        "view": "يكفي أغلبية بسيطة لا مطلقة",
+        "side": "آيزنكوت",
+        "view_count": 3,
+        "selected": true,
+        "bite_id": "59EeRT1XPLE:g2804"
+       },
+       {
+        "n": 1,
+        "fit": "direct",
+        "view": "يكفي أغلبية بسيطة لا مطلقة",
+        "side": "آيزنكوت",
+        "view_count": 3,
+        "selected": false,
+        "bite_id": "XOfewNonI_E:g184"
+       }
+      ]
+     },
+     {
+      "text": "هل ستعتمد حكومة آيزنكوت على النواب العرب لتمرير الثقة؟",
+      "answers": [
+       {
+        "n": 8,
+        "fit": "weak",
+        "view": "اضطر للتحالف مع العرب رغم تحفظه",
+        "side": "آيزنكوت",
+        "view_count": 1,
+        "selected": false,
+        "bite_id": "59EeRT1XPLE:g4128"
+       },
+       {
+        "n": 13,
+        "fit": "direct",
+        "view": "ستعتمد على دعم العرب لنيل الثقة",
+        "side": "آيزنكوت",
+        "view_count": 1,
+        "selected": true,
+        "bite_id": "MiQl8RjHzTM:g802"
+       },
+       {
+        "n": 10,
+        "fit": "direct",
+        "view": "الاعتماد الحصري على العرب سيسقطها",
+        "side": "نتنياهو",
+        "view_count": 1,
+        "selected": true,
+        "bite_id": "MiQl8RjHzTM:g211"
+       }
+      ]
+     },
+     {
+      "text": "لماذا يتردد آيزنكوت في إعلان اعتماده على الأحزاب العربية؟",
+      "answers": [
+       {
+        "n": 9,
+        "fit": "weak",
+        "view": "يستخدم غطاءً لتجميل صورة إسرائيل",
+        "side": "آيزنكوت",
+        "view_count": 1,
+        "selected": false,
+        "bite_id": "59EeRT1XPLE:g5288"
+       },
+       {
+        "n": 11,
+        "fit": "direct",
+        "view": "يفتقر للجرأة الكافية لإعلان ذلك",
+        "side": "آيزنكوت",
+        "view_count": 1,
+        "selected": false,
+        "bite_id": "MiQl8RjHzTM:g290"
+       },
+       {
+        "n": 12,
+        "fit": "direct",
+        "view": "لا يريد وصم حكومته بالاعتماد على العرب",
+        "side": "نتنياهو",
+        "view_count": 1,
+        "selected": false,
+        "bite_id": "MiQl8RjHzTM:g499"
+       }
+      ]
+     },
+     {
+      "text": "ما العقبات التي تواجه آيزنكوت قبل جلسة التصويت على الثقة؟",
+      "answers": [
+       {
+        "n": 5,
+        "fit": "direct",
+        "view": "ضمان عدم امتناع نواب الكتلة",
+        "side": "آيزنكوت",
+        "view_count": 1,
+        "selected": false,
+        "bite_id": "pfbGe9atk-w:g318"
+       },
+       {
+        "n": 2,
+        "fit": "direct",
+        "view": "إجراءات برلمانية ملزمة قبل التصويت",
+        "side": "آيزنكوت",
+        "view_count": 1,
+        "selected": false,
+        "bite_id": "XOfewNonI_E:g502"
+       }
+      ]
+     },
+     {
+      "text": "هل ستنجح حكومة آيزنكوت في النهاية في نيل ثقة الكنيست؟",
+      "answers": [
+       {
+        "n": 6,
+        "fit": "direct",
+        "view": "ستؤدي اليمين الدستورية قريباً",
+        "side": "آيزنكوت",
+        "view_count": 1,
+        "selected": false,
+        "bite_id": "pfbGe9atk-w:g528"
+       },
+       {
+        "n": 3,
+        "fit": "direct",
+        "view": "ستمر لأن نتنياهو خسر التصويت",
+        "side": "آيزنكوت",
+        "view_count": 1,
+        "selected": false,
+        "bite_id": "XOfewNonI_E:g754"
+       },
+       {
+        "n": 14,
+        "fit": "direct",
+        "view": "ستنجح بدعم النواب العرب",
+        "side": "آيزنكوت",
+        "view_count": 1,
+        "selected": false,
+        "bite_id": "MiQl8RjHzTM:g1475"
+       }
+      ]
+     }
+    ],
+    "context": [
+     {
+      "n": 15,
+      "selected": true,
+      "bite_id": "jsCicaUP_9g:g1056"
+     },
+     {
+      "n": 16,
+      "selected": true,
+      "bite_id": "jsCicaUP_9g:g244"
+     }
+    ],
+    "bites": [
+     {
+      "bite_id": "XOfewNonI_E:g184",
+      "video_id": "XOfewNonI_E",
+      "channel": "العربية",
+      "bloc": "arabic",
+      "orientation": "سعودي",
+      "speaker": "حنان المصري",
+      "speaker_original": "حنان المصري",
+      "speaker_role": "صحفية في شبكة العربية",
+      "is_host": false,
+      "type": "opinion",
+      "start": 183.36,
+      "end": 215.08,
+      "summary_ar": "توضح حنان المصري أن نجاح حكومة آيزنكوت في الكنيست لا يتطلب بالضرورة 61 صوتاً بل يعتمد على نيل أصوات تفوق معارضيها.",
+      "setting": "studio",
+      "source_channel": "",
+      "voice": "analyst",
+      "original_of": null,
+      "heard": true,
+      "speaker_proof": "chyron",
+      "audited": true
+     },
+     {
+      "bite_id": "XOfewNonI_E:g502",
+      "video_id": "XOfewNonI_E",
+      "channel": "العربية",
+      "bloc": "arabic",
+      "orientation": "سعودي",
+      "speaker": "إسلام عبد الكريم",
+      "speaker_original": "إسلام عبد الكريم",
+      "speaker_role": "صحفي في شبكة العربية",
+      "is_host": false,
+      "type": "fact",
+      "start": 502.0,
+      "end": 532.0,
+      "summary_ar": "يوضح إسلام عبد الكريم الإجراءات البرلمانية الملزمة قبل جلسة تصويت الكنيست وإخطار النواب المنشقين رسمياً بالخروج من كتلهم.",
+      "setting": "studio",
+      "source_channel": "",
+      "voice": "analyst",
+      "original_of": null,
+      "heard": null,
+      "speaker_proof": "chyron",
+      "audited": true
+     },
+     {
+      "bite_id": "XOfewNonI_E:g754",
+      "video_id": "XOfewNonI_E",
+      "channel": "العربية",
+      "bloc": "arabic",
+      "orientation": "سعودي",
+      "speaker": "عبد المنعم سعيد",
+      "speaker_original": "عبد المنعم سعيد",
+      "speaker_role": "عضو سابق في مجلس الشيوخ المصري ومحلل سياسي",
+      "is_host": false,
+      "type": "forecast",
+      "start": 753.64,
+      "end": 772.9,
+      "summary_ar": "يرى عبد المنعم سعيد أن حكومة آيزنكوت ستمر لأن نتنياهو خسر التصويت ولأن تقاسم الحقائب الوزارية يحمي التكتل من التفكك.",
+      "setting": "studio",
+      "source_channel": "",
+      "voice": "analyst",
+      "original_of": null,
+      "heard": true,
+      "speaker_proof": "chyron",
+      "audited": true
+     },
+     {
+      "bite_id": "pfbGe9atk-w:g283",
+      "video_id": "pfbGe9atk-w",
+      "channel": "DW News",
+      "bloc": "english",
+      "orientation": "ألماني حكومي",
+      "speaker": "تانيا كريمر",
+      "speaker_original": "Tania Krämer",
+      "speaker_role": "مراسلة دويتشه فيله في القدس",
+      "is_host": false,
+      "type": "fact",
+      "start": 283.42,
+      "end": 317.46,
+      "summary_ar": "آيزنكوت يحتاج إلى دعم الأحزاب العربية وحزب يهدوت هتوراة لنيل الأغلبية في الكنيست الإسرائيلي.",
+      "setting": "studio",
+      "source_channel": "",
+      "voice": "analyst",
+      "original_of": null,
+      "heard": true,
+      "speaker_proof": "chyron",
+      "audited": true
+     },
+     {
+      "bite_id": "pfbGe9atk-w:g318",
+      "video_id": "pfbGe9atk-w",
+      "channel": "DW News",
+      "bloc": "english",
+      "orientation": "ألماني حكومي",
+      "speaker": "تانيا كريمر",
+      "speaker_original": "Tania Krämer",
+      "speaker_role": "مراسلة دويتشه فيله في القدس",
+      "is_host": false,
+      "type": "forecast",
+      "start": 318.24,
+      "end": 336.82,
+      "summary_ar": "تصويت الكنيست الإسرائيلي سيكون حرجًا للغاية ويتطلب ضمان التزام نواب كتلة آيزنكوت بعدم الامتناع.",
+      "setting": "studio",
+      "source_channel": "",
+      "voice": "analyst",
+      "original_of": null,
+      "heard": true,
+      "speaker_proof": "chyron",
+      "audited": true
+     },
+     {
+      "bite_id": "pfbGe9atk-w:g528",
+      "video_id": "pfbGe9atk-w",
+      "channel": "DW News",
+      "bloc": "english",
+      "orientation": "ألماني حكومي",
+      "speaker": "ميرف زونسزاين",
+      "speaker_original": "Mairav Zonszein",
+      "speaker_role": "محللة الشؤون الإسرائيلية في مجموعة الأزمات الدولية",
+      "is_host": false,
+      "type": "forecast",
+      "start": 528.0,
+      "end": 547.0,
+      "summary_ar": "آيزنكوت عازم على استبدال نتنياهو ويرجح أن تؤدي حكومته اليمين الدستورية الأسبوع المقبل.",
+      "setting": "studio",
+      "source_channel": "",
+      "voice": "analyst",
+      "original_of": null,
+      "heard": null,
+      "speaker_proof": "chyron",
+      "audited": true
+     },
+     {
+      "bite_id": "59EeRT1XPLE:g2804",
+      "video_id": "59EeRT1XPLE",
+      "channel": "CNN Türk",
+      "bloc": "turkish",
+      "orientation": "قريب من الحكومة",
+      "speaker": "غفار ياقينجا",
+      "speaker_original": "Gaffar Yakınca",
+      "speaker_role": "صحفي تركي",
+      "is_host": false,
+      "type": "opinion",
+      "start": 2804.0,
+      "end": 2824.0,
+      "summary_ar": "غفار ياقينجا يشير إلى أن نيل الثقة قد يتحقق بأغلبية نسبية في حال امتناع نواب الأحزاب الدينية المتشددة عن التصويت.",
+      "setting": "studio",
+      "source_channel": "",
+      "voice": "analyst",
+      "original_of": null,
+      "heard": null,
+      "speaker_proof": "chyron",
+      "audited": true
+     },
+     {
+      "bite_id": "59EeRT1XPLE:g4128",
+      "video_id": "59EeRT1XPLE",
+      "channel": "CNN Türk",
+      "bloc": "turkish",
+      "orientation": "قريب من الحكومة",
+      "speaker": "إرهان يلدريم",
+      "speaker_original": "Erhan Yıldırım",
+      "speaker_role": "محلل سياسة خارجية",
+      "is_host": false,
+      "type": "opinion",
+      "start": 4128.0,
+      "end": 4155.0,
+      "summary_ar": "إرهان يلدريم يوضح أن آيزنكوت اضطر لتشكيل حكومة طوارئ مع الأحزاب العربية لأن نتنياهو كان يصر على التناوب في رئاسة الحكومة.",
+      "setting": "studio",
+      "source_channel": "",
+      "voice": "analyst",
+      "original_of": null,
+      "heard": null,
+      "speaker_proof": "chyron",
+      "audited": true
+     },
+     {
+      "bite_id": "59EeRT1XPLE:g5288",
+      "video_id": "59EeRT1XPLE",
+      "channel": "CNN Türk",
+      "bloc": "turkish",
+      "orientation": "قريب من الحكومة",
+      "speaker": "ليفنت إرسين أورالي",
+      "speaker_original": "Levent Ersin Orallı",
+      "speaker_role": "أكاديمي تركي",
+      "is_host": false,
+      "type": "opinion",
+      "start": 5288.0,
+      "end": 5310.0,
+      "summary_ar": "ليفنت إرسين أورالي يرى أن آيزنكوت يمثل قناعًا لتغيير مظهر القيادة الإسرائيلية أمام الغرب من خلال حكومة تدعمها أصوات عربية.",
+      "setting": "studio",
+      "source_channel": "",
+      "voice": "analyst",
+      "original_of": null,
+      "heard": null,
+      "speaker_proof": "chyron",
+      "audited": true
+     },
+     {
+      "bite_id": "MiQl8RjHzTM:g211",
+      "video_id": "MiQl8RjHzTM",
+      "channel": "سكاي نيوز عربية",
+      "bloc": "arabic",
+      "orientation": "إماراتي",
+      "speaker": "أكرم حسون",
+      "speaker_original": "أكرم حسون",
+      "speaker_role": "النائب السابق لرئيس الكنيست الإسرائيلي",
+      "is_host": false,
+      "type": "opinion",
+      "start": 210.56,
+      "end": 235.9,
+      "summary_ar": "يرى أكرم حسون أن حكومة آيزنكوت لن تصمد إذا اعتمدت حصراً على النواب العرب بسبب رفض الشارع اليهودي لذلك.",
+      "setting": "studio",
+      "source_channel": "",
+      "voice": "analyst",
+      "original_of": null,
+      "heard": true,
+      "speaker_proof": "chyron",
+      "audited": true
+     },
+     {
+      "bite_id": "MiQl8RjHzTM:g290",
+      "video_id": "MiQl8RjHzTM",
+      "channel": "سكاي نيوز عربية",
+      "bloc": "arabic",
+      "orientation": "إماراتي",
+      "speaker": "عمر واكد نصار",
+      "speaker_original": "عمر واكد نصار",
+      "speaker_role": "عضو الأمانة العامة للجبهة الديمقراطية للسلام والمساواة",
+      "is_host": false,
+      "type": "opinion",
+      "start": 289.42,
+      "end": 324.34,
+      "summary_ar": "عمر واكد نصار يرى أن آيزنكوت يفتقر للجرأة لإعلان حكومته بالتحالف مع العرب بعد الإنجاز الانتخابي للمواطنين العرب.",
+      "setting": "studio",
+      "source_channel": "",
+      "voice": "analyst",
+      "original_of": null,
+      "heard": true,
+      "speaker_proof": "chyron",
+      "audited": true
+     },
+     {
+      "bite_id": "MiQl8RjHzTM:g499",
+      "video_id": "MiQl8RjHzTM",
+      "channel": "سكاي نيوز عربية",
+      "bloc": "arabic",
+      "orientation": "إماراتي",
+      "speaker": "أكرم حسون",
+      "speaker_original": "أكرم حسون",
+      "speaker_role": "النائب السابق لرئيس الكنيست الإسرائيلي",
+      "is_host": false,
+      "type": "opinion",
+      "start": 499.38,
+      "end": 534.64,
+      "summary_ar": "أكرم حسون يرى أن آيزنكوت ماطل حتى اللحظات الأخيرة لأنه لا يريد لحكومته أن توصم بالاعتماد على العرب.",
+      "setting": "studio",
+      "source_channel": "",
+      "voice": "analyst",
+      "original_of": null,
+      "heard": true,
+      "speaker_proof": "chyron",
+      "audited": true
+     },
+     {
+      "bite_id": "MiQl8RjHzTM:g802",
+      "video_id": "MiQl8RjHzTM",
+      "channel": "سكاي نيوز عربية",
+      "bloc": "arabic",
+      "orientation": "إماراتي",
+      "speaker": "عمر واكد نصار",
+      "speaker_original": "عمر واكد نصار",
+      "speaker_role": "عضو الأمانة العامة للجبهة الديمقراطية للسلام والمساواة",
+      "is_host": false,
+      "type": "forecast",
+      "start": 799.78,
+      "end": 829.6,
+      "summary_ar": "يتوقع نصار توسيع تحالف آيزنكوت خلال الأيام القادمة بالاعتماد على أصوات النواب العرب ليشكل قاعدة دعم عريضة.",
+      "setting": "studio",
+      "source_channel": "",
+      "voice": "analyst",
+      "original_of": null,
+      "heard": true,
+      "speaker_proof": "chyron",
+      "audited": true
+     },
+     {
+      "bite_id": "MiQl8RjHzTM:g1475",
+      "video_id": "MiQl8RjHzTM",
+      "channel": "سكاي نيوز عربية",
+      "bloc": "arabic",
+      "orientation": "إماراتي",
+      "speaker": "عمر واكد نصار",
+      "speaker_original": "عمر واكد نصار",
+      "speaker_role": "عضو الأمانة العامة للجبهة الديمقراطية للسلام والمساواة",
+      "is_host": false,
+      "type": "forecast",
+      "start": 1475.0,
+      "end": 1496.0,
+      "summary_ar": "يتوقع نصار حصول حكومة آيزنكوت على الثقة في الكنيست بالاعتماد على دعم النواب العرب.",
+      "setting": "studio",
+      "source_channel": "",
+      "voice": "analyst",
+      "original_of": null,
+      "heard": null,
+      "speaker_proof": "chyron",
+      "audited": true
+     },
+     {
+      "bite_id": "jsCicaUP_9g:g1056",
+      "video_id": "jsCicaUP_9g",
+      "channel": "TVBS新聞",
+      "bloc": "chinese",
+      "orientation": "تايواني",
+      "speaker": "غادي آيزنكوت",
+      "speaker_original": "Gadi Eisenkot",
+      "speaker_role": "زعيم المعارضة الإسرائيلية ورئيس حزب يشار",
+      "is_host": false,
+      "type": "opinion",
+      "start": 1056.06,
+      "end": 1067.58,
+      "summary_ar": "آيزنكوت يدعو معسكر التغيير للارتقاء إلى مستوى المسؤولية والابتعاد عن المناورات السياسية.",
+      "setting": "external",
+      "source_channel": "",
+      "voice": "actor",
+      "original_of": null,
+      "heard": true,
+      "speaker_proof": "chyron",
+      "audited": true
+     },
+     {
+      "bite_id": "jsCicaUP_9g:g244",
+      "video_id": "jsCicaUP_9g",
+      "channel": "TVBS新聞",
+      "bloc": "chinese",
+      "orientation": "تايواني",
+      "speaker": "بنيامين نتنياهو",
+      "speaker_original": "Benjamin Netanyahu",
+      "speaker_role": "رئيس الوزراء الإسرائيلي",
+      "is_host": false,
+      "type": "opinion",
+      "start": 240.3,
+      "end": 265.7,
+      "summary_ar": "نتنياهو يتعهد بحماية الهوية اليهودية لإسرائيل ويدعو أعضاء معسكر اليسار إلى عدم الانجرار وراء مسار كارثي.",
+      "setting": "external",
+      "source_channel": "",
+      "voice": "actor",
+      "original_of": null,
+      "heard": true,
+      "speaker_proof": "chyron",
+      "audited": true
+     }
+    ],
+    "error": "",
+    "extracted": 50,
+    "cost": {
+     "claude": {
+      "claude-haiku-5-5": 0.00823,
+      "claude-sonnet-5": 0.05651
+     },
+     "gemini": 1.0263,
+     "proxy_bytes": 45399516
+    }
+   }
   },
   {
    "id": "4477c4be514b",
