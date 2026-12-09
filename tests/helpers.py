@@ -77,6 +77,19 @@ def load_config(path=None):
         rr["figures"]["bottom_fade"]["enabled"] = False
     if isinstance((rr.get("tts") or {}).get("diacritize"), dict):
         rr["tts"]["diacritize"]["salvage_min_share"] = 1.1
+    # ريل b8c4eb7a6ce5 (9/12): اسم العائلة والنافذة المسموعة وفاصلة العبارة القصيرة وضمّ المقطع القصير وحدّ تغيير السياق تغيّر نتائج
+    # اختبارات قديمة؛ test_reel_ukraine_0912 يعيدها
+    if isinstance(rr.get("figures"), dict):
+        rr["figures"]["require_family_name"] = False
+    if isinstance(rr.get("tts"), dict):
+        rr["tts"]["short_clause_comma"] = {"enabled": False}
+    if isinstance(rr.get("render"), dict):
+        if isinstance(rr["render"].get("exact"), dict):
+            rr["render"]["exact"]["verified_window"] = False
+        if isinstance(rr["render"].get("reveal"), dict):
+            rr["render"]["reveal"]["min_segment_words"] = 0
+        if isinstance(rr["render"].get("context_rebuild"), dict):
+            rr["render"]["context_rebuild"]["changed_per_lost"] = None
     # مزج المؤثرات (9/12) يغيّر أمر التمريرة الأخيرة؛ test_reel_sfx_mix_0912 يعيده
     sm = ((cfg.get("reel") or {}).get("sfx") or {}).get("mix")
     if isinstance(sm, dict):

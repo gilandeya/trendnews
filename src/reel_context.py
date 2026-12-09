@@ -103,6 +103,20 @@ def message(script: dict, lay: dict) -> str:
     return "\n".join(lines)
 
 
+def _sent_key(text: str) -> str:
+    from . import youtube_extract
+    return " ".join(youtube_extract._normalize_for_anchor(str(text or "")).split())
+
+
+def changed_sentences(parts: list, lay: dict, script: dict) -> list[str]:
+    """جمل الأجزاء الجديدة التي ليست منقولة حرفيًا من كلام الراوي الأصلي (بعد التطبيع؛ دالة خالصة؛ ريل b8c4eb7a6ce5)."""
+    from . import tts
+    scenes = script["scenes"]
+    original = {_sent_key(x) for i in lay["scenes"] if scenes[i].get("kind") == "narration"
+                for x in tts.split_sentences(str(scenes[i].get("text") or ""))}
+    return [x for p in parts for x in tts.split_sentences(str(p or "")) if _sent_key(x) and _sent_key(x) not in original]
+
+
 def problems(parts: list, lay: dict, script: dict, cfg) -> list[str]:
     """ما يرفضه الكود من الرد (دالة خالصة): عدد الأجزاء، وفراغ بلا مكان كُتب له كلام، وسياق صار فارغًا، وتمهيد مقطع مسمّى لا يسمّي
     قائله (قاعدة meta_script.speaker_problems نفسها)."""
@@ -115,6 +129,13 @@ def problems(parts: list, lay: dict, script: dict, cfg) -> list[str]:
             out.append(f"الجزء {g + 1} لا مكان له ويجب أن يُترك فارغًا")
     if not any(_words(p) for p, s in zip(parts, lay["gaps"]) if s):
         out.append("السياق صار فارغًا")
+    limit = _rcfg(cfg).get("changed_per_lost")
+    if limit is not None:
+        changed = changed_sentences(parts, lay, script)
+        allowed = int(limit) * len(lay["lost"])
+        if len(changed) > allowed:
+            out.append(f"غيّرتَ {len(changed)} جمل والمسموح {allowed}: انقل جمل الراوي الأصلية حرفيًا ولا تغيّر إلا ما يمهّد للمقطع الساقط"
+                       f" — مثلًا «{changed[0][:80]}»")
     for k, i in enumerate(lay["kept"]):
         name = _speaker(script["scenes"][i])
         text = " ".join(_words(parts[k]))

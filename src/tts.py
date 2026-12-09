@@ -838,7 +838,7 @@ def spoken_numbers(text: str, nouns: list | None = None) -> str:
 def spoken_line(sentence: str, nouns: list, cfg, latin: bool = False) -> tuple[str, list]:
     """نص النطق لجملة واحدة كما يرسله التركيب وأداة القياس: الوقف ← الأسماء الأجنبية برسمها (latin) ← الأرقام بالكلمات.
     يعيد (النص، الأسماء المستبدلة). الأرقام بعد الوقف كي لا يُسكَّن آخر رقم بالقاعدة: نطقه من نداء التشكيل بحركته."""
-    spoken, used = apply_waqf(sentence), []
+    spoken, used = apply_waqf(short_clause_comma(sentence, cfg)), []
     if cfg is None or cfg.path("reel.tts.taa_marbuta_ha", True):
         spoken = taa_sukun_to_ha(spoken)
     if latin:
@@ -848,6 +848,28 @@ def spoken_line(sentence: str, nouns: list, cfg, latin: bool = False) -> tuple[s
         if cfg is None or cfg.path("reel.tts.numbers.join_taa", False):
             spoken = join_number_taa(spoken)
     return spoken, used
+
+
+def short_clause_comma(sentence: str, cfg) -> str:
+    """نص النطق بلا فاصلة تأتي بعد عبارة افتتاحية قصيرة (دالة خالصة؛ ريل b8c4eb7a6ce5): «وفي الكونغرس الأمريكي، ردّ…» قرأها الصوت
+    بوقفة بعد ثلاث كلمات. تُحذف الفاصلة «،» إن كان ما بينها وبين أول الجملة أو الفاصلة السابقة بين min_words وmax_words كلمة؛ الكلمة الواحدة
+    («برأيك،») تبقى وقفتها لأنها نداء أو تمهيد يُوقف عنده."""
+    c = (cfg.path("reel.tts.short_clause_comma") or {}) if cfg is not None else {}
+    if not c.get("enabled"):
+        return sentence
+    lo, hi = int(c.get("min_words", 2)), int(c.get("max_words", 3))
+    parts = re.split(r"(،)", sentence)
+    out, clause = [], 0
+    for part in parts:
+        if part == "،":
+            if lo <= clause <= hi:
+                continue
+            out.append(part)
+            clause = 0
+            continue
+        out.append(part)
+        clause += len(part.split())
+    return "".join(out)
 
 
 def split_sentences(text: str) -> list[str]:

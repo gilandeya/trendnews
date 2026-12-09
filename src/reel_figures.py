@@ -42,6 +42,10 @@ def name_in_sentence(name: str, sentence: str, cfg) -> bool:
     min_len = int(fcfg.get("min_word", 3))
     sim = float(fcfg.get("name_similarity", 0.75))
     words = [_strip(w) for w in _tokens(name) if reel_map.norm(w) not in skip]
+    # ريل b8c4eb7a6ce5 (9/12): كتب الكاتب «دون بيكون» تمهيدًا لمقطع «دون باير» فقبله فحص القائل لأن «دون» وحدها طابقت، و«دون» كلمة
+    # عربية شائعة أيضًا. الاسم الأول يشترك فيه كثيرون، فاسم من كلمتين فأكثر يُعرف بما بعد أوله (اسم العائلة)
+    if fcfg.get("require_family_name", False) and len(words) >= 2:
+        words = words[1:]
     words = [w for w in words if len(w) >= min_len]
     if not words:
         return False

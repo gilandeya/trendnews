@@ -2245,6 +2245,21 @@ start/end offsets (`split_windows`، حتى `max_minutes`) وتعليمة `note`
 - **الوقاية:** `brief.system` و`brief.review_system` يمنعان وصف الخلفية والأرض والسماء في `prompt_en`، ويقول الثاني إن الخلفية المسطّحة مقصودة.
 - `render_version` بلا تغيير. الاختبار `tests/test_youtube.py:test_cartoon_bg_fallback_2150`.
 
+## مقطع ترامب الساقط والسياق الركيك (ريل b8c4eb7a6ce5، 9/12) — `tests/test_youtube.py:test_reel_ukraine_0912`
+
+`render_version` بلا تغيير. `tests.helpers.load_config` يطفئ كل ما يلي.
+- **الموضع المسموع يغلب بحث النص (`reel_render.verified_window`، `reel.render.exact.verified_window`):** مقطع ترامب سُمع وطابق كلامه قبل
+  الاختيار (meta_verify، 27.9–40.4 ث، شاهده الشريط)، لكن `_fetch_clips` بحث عن الاقتباس في نص يوتيوب فوجده حيث أعادت CNN بثه تحت شريط
+  مراسلتها (109 ث)، فلم تقع الكلمات المحفوظة في الملف ولم يُعدّ موثَّقًا، وحكم Gemini أن المتكلمة ألينا ترين فحُذف. نقطة لها `audio_words`
+  بحالة ok/open وحدّان ← النافذة منهما (لا بحث نص ولا span)، فيُضبط بالكلمات المحفوظة و`library_trusted` يقبله.
+- **اسم العائلة (`reel.figures.require_family_name`):** `reel_figures.name_in_sentence` لاسم من كلمتين فأكثر لا يقبل الاسم الأول وحده؛ «دون بيكون»
+  قُبل تمهيدًا لمقطع «دون باير» («دون» أيضًا كلمة عربية). يشمل فحص تمهيد القائل وصورة الشخص والكاريكاتير.
+- **إعادة بناء السياق تنقل جمل الكاتب (`context_rebuild.changed_per_lost`):** البرومبت يمنع الإلحاق والصياغة الجديدة، و`reel_context.changed_sentences`
+  يرفض أكثر من جملة غير منقولة حرفيًا لكل مقطع ساقط (إعادة في المحادثة كما كانت).
+- **لا وقفة بعد عبارة افتتاحية قصيرة (`reel.tts.short_clause_comma`):** `tts.short_clause_comma` في `spoken_line` يحذف من نص النطق «،» بعد 2–3
+  كلمات منذ أول الجملة أو الفاصلة السابقة («وفي الكونغرس الأمريكي، ردّ…»)؛ «برأيك،» تبقى. و`reel_render._merge_short_segments`
+  (`reveal.min_segment_words`) يضمّ شاشة أقصر من 5 كلمات إلى جارها ويعيد قسمتهما من الوسط.
+
 ## Retired paths
 
 - **«مقال» (`src/article.py`, label `مقال`, `.github/workflows/article.yml`) and «طلب» (`src/request.py`, label `طلب`

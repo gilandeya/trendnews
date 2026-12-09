@@ -2069,7 +2069,33 @@ def narration_segments(cfg, sentence: str, bg: dict | None = None) -> list[str]:
             out.extend(_split_mid(p.d, clause, font, p.max_w, kw["max_lines"], cfg))
     if cur:
         out.append(cur)
-    return out
+    return _merge_short_segments(out, cfg, lambda t: _fits(p.d, t, font, p.max_w, kw["max_lines"], marks),
+                                 lambda t: _split_mid(p.d, t, font, p.max_w, kw["max_lines"], cfg))
+
+
+def _merge_short_segments(segs: list[str], cfg, fits, split) -> list[str]:
+    """مقطع أقصر من reveal.min_segment_words كلمة يُضمّ إلى جاره (التالي، أو السابق إن كان الأخير)، وما لا يسعه الاثنان معًا يُقسم من
+    وسطه (split، بلا فاصلة) فلا تبقى شاشة لعبارة افتتاحية وحدها (ريل b8c4eb7a6ce5: «وفي الكونغرس الأمريكي،»). لا كلمة تُحذف أو تتكرر."""
+    n = int(cfg.path("reel.render.reveal.min_segment_words", 0) or 0)
+    if n <= 0 or len(segs) < 2:
+        return segs
+    segs = list(segs)
+    k, guard = 0, 4 * len(segs) + 4      # حدّ للدوران: تقسيم من الوسط قد يعيد قصيرًا فلا يُعاد بلا نهاية
+    while k < len(segs) and len(segs) > 1 and guard > 0:
+        guard -= 1
+        if len(segs[k].split()) >= n:
+            k += 1
+            continue
+        j = k + 1 if k + 1 < len(segs) else k - 1
+        a, b = min(k, j), max(k, j)
+        both = f"{segs[a]} {segs[b]}"
+        repl = [both] if fits(both) else split(both)
+        if len(repl) == 2 and repl == [segs[a], segs[b]]:
+            k += 1      # التقسيم من الوسط أعاد القسمة نفسها: لا تحسين ممكن
+            continue
+        segs[a:b + 1] = repl
+        k = a
+    return segs
 
 
 def narration_lines(cfg, segment: str, bg: dict | None = None) -> list[str]:
@@ -3052,6 +3078,21 @@ def _known_seconds(point: dict, scene: dict) -> float | None:
     return None
 
 
+def verified_window(point: dict, cfg) -> tuple[float, float] | None:
+    """موضع المقطع كما سُمع قبل الاختيار (دالة خالصة): نقطة لها كلمات صوت محفوظة (audio_words) وحالة ok/open وحدّان ← (start، end)
+    بثواني الفيديو، وإلا None. ريل b8c4eb7a6ce5: الاقتباس يتكرر في الحلقة (القناة تعيد بثه تحت شريط مراسلها) فبحث النص يجد غير موضعه،
+    والموضع المسموع لا يحتمل ذلك."""
+    if not cfg.path("reel.render.exact.verified_window", False) or not point:
+        return None
+    if not point.get("audio_words") or point.get("audio_status") not in ("ok", "open"):
+        return None
+    try:
+        a, b = float(point["start"]), float(point["end"])
+    except (KeyError, TypeError, ValueError):
+        return None
+    return (a, b) if b > a else None
+
+
 def _approx_window(point: dict, scene: dict) -> tuple[int, int] | None:
     """نافذة احتياطية من المشهد المحفوظ عند تعذّر نص الفيديو: تتطلب timestamp في النقطة (حُسم من النص عند الاستخراج)
     وstart/end في المشهد؛ غير ذلك None فيُسقط المقطع كما كان."""
@@ -3728,7 +3769,16 @@ def _fetch_clips(script: dict, draft: dict, cfg, deps: Deps, tmp: Path, notes: l
                 lead = "" if isinstance(exc, TranscriptUnavailable) else type(exc).__name__ + ": "
                 fetch_reasons[vid] = "تعذّر جلب نص الفيديو: " + lead + " ".join(safe.split())[:int(cfg.path("reel.render.transcript_reason_chars", 200))]
             transcripts[vid] = youtube_extract.parse_transcript_segments(text) if text else []
-        if not transcripts[vid]:
+        vwin = verified_window(point, cfg)
+        verified_loc = None
+        if vwin is not None:
+            # الموضع المسموع يغلب بحث النص (ريل b8c4eb7a6ce5): لا تقدير ولا span، والضبط بالكلمات المحفوظة نفسها (saved_words)
+            lead_s = float(scfg.get("lead_seconds", 1))
+            wstart = int(max(0, math.floor(vwin[0] - lead_s)))
+            wend = int(math.ceil(vwin[1] + float(scfg.get("clip_tail_seconds", 1.0))))
+            ex_margin = float(xcfg.get("margin", 4))
+            verified_loc = {"start": vwin[0], "end": vwin[1]}
+        elif not transcripts[vid]:
             win = _approx_window(point, scene)
             why = fetch_reasons.get(vid, "تعذّر جلب نص الفيديو")
             if win is None:
@@ -3876,7 +3926,7 @@ def _fetch_clips(script: dict, draft: dict, cfg, deps: Deps, tmp: Path, notes: l
         if retried and notes is not None and aligned == "words":
             notes.append(cfg.path("reel.render.texts.comment_approx_retry").format(
                 channel=scene.get("channel_display", ""), margin=round(wide)))
-        loc_found = (span_info or {}).get("loc")
+        loc_found = (span_info or {}).get("loc") or verified_loc
         if transcripts[vid] and loc_found:
             # Q12: النص الكامل وموضع الاقتباس فيه لقائمة الضيوف وإسناد القائل (يُمرَّران ولا يُجلبان ثانية). قبل خروج المضبوط بالكلمات:
             # كان يُتخطّى فبدا فيديو مقطعه مضبوط «بلا نص» فلا قائمة ضيوف له (ريل هرمز 1/11، الجزيرة) والنص محفوظ
