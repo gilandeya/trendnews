@@ -2138,6 +2138,14 @@ start/end offsets (`split_windows`، حتى `max_minutes`) وتعليمة `note`
 لوحة البلاطات (pop) والصدى بلا تغيير. الكلفة نحو 1.5 ث لكل لوحة وبضع ثوانٍ مرة لبناء الإطار. `render_version` = 102 (للقادم فقط، S11).
 `tests.helpers.load_config` يطفئها؛ الاختبار `tests/test_youtube.py:test_reel_lux_window_0912` (فيه ffmpeg حقيقي).
 
+## أثر كل نسخة تركيب في التقرير الأسبوعي (خطة «المجلس»، المرحلة 5، 9/12) — `insights.version_section`
+
+السبب: تغييرات الشكل (الحركة الفاخرة، مؤشر الأسئلة…) تُحكم بالانطباع. `reel_row` يحمل `render_version` و`variant` (حقل `reel_variant` على
+المسودة، لتجربة A/B لاحقة)، و`version_groups` (خالصة) تجمع الريلات المنشورة بهما: العدد، **وسيط** المشاهدات (ريل واحد انتشر لا يرفع مجموعته)،
+ومتوسط نسبة المشاهدة من الطول و«أكملوه»؛ مجموعة دون `facebook.reel_metrics.by_version.min_reels` (3) تُعلَّم «قليلة». القسم «📐 الريلات بنسخة
+التركيب» يظهر بمجموعتين فأكثر. الأرقام تُجلب مرة لآخر `by_version.days` (30) يومًا، والجدول اليومي للريلات يُقصّ للأسبوع (`_within`).
+`by_version.enabled: false` ← بلا قسم. الاختبار داخل `tests/test_review.py:test_insights_reels_section`.
+
 ## Retired paths
 
 - **«مقال» (`src/article.py`, label `مقال`, `.github/workflows/article.yml`) and «طلب» (`src/request.py`, label `طلب`

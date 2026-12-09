@@ -7363,6 +7363,26 @@ def test_insights_reels_section() -> None:
     check("منحنى بصيغ مختلفة", insights._retention_end([0.9, 0.3]) == 30.0 and insights._retention_end({"0": 100, "40": 22}) == 22.0
           and insights._retention_end(None) is None)
 
+    # مقارنة النسخ: الوسيط لا المتوسط، والقليلة معلَّمة، ولا جدول بمجموعة واحدة
+    def row(v, plays, var="", avg=18.0, length=72, done=15.0):
+        return {"render_version": v, "variant": var, "plays": plays, "avg_seconds": avg, "length": length, "completion": done}
+    vrows = [row(102, 100), row(102, 120), row(102, 9000), row(101, 300), row(101, 310), row(102, 50, "face"),
+             {**row(102, 1), "error": "x"}, row(None, 5)]
+    gs = insights.version_groups(vrows, cfg)
+    g102 = next(g for g in gs if g["version"] == 102 and not g["variant"])
+    check("نسخة 102: وسيط المشاهدات 120 لا متوسطها (ريل انتشر لا يرفع المجموعة)", g102["plays"] == 120 and g102["n"] == 3, g102)
+    check("المجموعة الأحدث أولًا وصيغة التجربة مجموعة مستقلة", [(g["version"], g["variant"]) for g in gs]
+          == [(102, ""), (102, "face"), (101, "")], gs)
+    check("دون min_reels تُعلَّم قليلة", not next(g for g in gs if g["version"] == 101)["enough"])
+    vsec = "\n".join(insights.version_section(vrows, cfg))
+    check("قسم 📐 بنسخه ونسبة المشاهدة", "📐" in vsec and "102 · face" in vsec and "2 (قليلة)" in vsec and "25%" in vsec, vsec)
+    check("مجموعة واحدة ← لا جدول", insights.version_section([row(102, 1), row(102, 2)], cfg) == [])
+    check("reel_row يحمل نسخة التركيب وصيغة التجربة",
+          insights.reel_row({"render_version": 102, "reel_variant": "face"}, {}, cfg)["render_version"] == 102
+          and insights.reel_row({"reel_variant": "face"}, {}, cfg)["variant"] == "face")
+    check("_within: الأسبوع يقصّ الأقدم", insights._within(now, 7)
+          and not insights._within((datetime.now(timezone.utc) - timedelta(days=20)).isoformat(), 7))
+
 
 def test_insights_weakest_performing_section() -> None:
     """Issue #769: قسم «📉 أضعف أداءً» نظير «🏆 الأفضل أداءً» القائم -- يعرض

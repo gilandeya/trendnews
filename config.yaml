@@ -4179,6 +4179,12 @@ facebook:
               total_video_views, total_video_complete_views, total_video_retention_graph]
     plays_keys: [blue_reels_play_count, fb_reels_total_plays, total_video_views]
     retention_keys: [post_video_retention_graph, total_video_retention_graph]
+    # مقارنة الريلات المنشورة بنسخة التركيب (render_version) وصيغة التجربة (reel_variant): بها يُعرف أثر كل تغيير في الشكل
+    # (الحركة الفاخرة، مؤشر الأسئلة…) لا بالانطباع. days أطول من الأسبوع لأن الريلات قليلة؛ min_reels حدّ ما يُعدّ حكمًا.
+    by_version:
+      enabled: true
+      days: 30
+      min_reels: 3
 
   # الرابط في التعليق الأول بدل المتن: فيسبوك يخفض وصول المنشورات
   # التي تُخرج المستخدم من المنصة عبر رابط خارجي.
