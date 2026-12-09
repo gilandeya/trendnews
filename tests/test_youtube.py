@@ -14572,3 +14572,146 @@ def test_reel_sfx_mix_0912():
         cfg_mod.REELS_DIR = old_dir
         reel_render.sfx_reset()
         shutil.rmtree(tmp, ignore_errors=True)
+
+
+def test_reel_cartoon_brief_0912() -> None:
+    """كاريكاتير بتوجيه صاحب المشروع (طلبه 9/12): ثلاث أفكار في قضية اختيار الأسئلة، أو تعليق «/كاريكاتور» بتعليماته يغلبها؛ من النص يكتب
+    Opus برومبت Gemini، ثم يرى الرسم فيوافق أو يعدّل البرومبت فيُرسم مرة أخيرة."""
+    import base64
+    import copy
+    import io
+    import os
+    from types import SimpleNamespace as NS
+
+    import numpy as np
+    from PIL import Image
+
+    from src import meta_qa, meta_script, reel_cartoon, review
+    from src.config import load_config as real_load
+    real = real_load()
+    check("0912c: config.yaml يفعّل الكاريكاتير بالتوجيه وخياراته الثلاث بنموذج Opus",
+          real.path("reel.cartoon.brief.enabled") is True and real.path("reel.cartoon.brief.options.count") == 3
+          and real.path("reel.cartoon.brief.model") == "claude-opus-5-5" and real.path("reel.cartoon.brief.command") == "/كاريكاتور")
+    cfg = copy.deepcopy(load_config())
+    cfg["reel"]["cartoon"] = copy.deepcopy(real.path("reel.cartoon"))
+    cfg["reel"]["cartoon"]["thinker"]["enabled"] = False
+
+    # (1) التعليق: الأحدث يغلب، والأمر وحده بلا نص لا يُعدّ
+    cm = ["رأي عادي", "/كاريكاتور\nترامب يمسك حبلًا", "/كاريكاتور", "/كاريكاتور ترامب يقطع الحبل\nونتنياهو يتفرّج"]
+    check("0912c: آخر تعليق بنص يغلب", reel_cartoon.parse_brief_comment(cm, "/كاريكاتور") == "ترامب يقطع الحبل\nونتنياهو يتفرّج")
+    check("0912c: بلا تعليق أمر ← فارغ", reel_cartoon.parse_brief_comment(["/كاريكاتور  ", "نص"], "/كاريكاتور") == "")
+
+    # (2) الخيارات في القضية وقراءة المعلَّم
+    qs = [{"text": "هل يصمد الحصار؟", "answers": [{"n": 1, "fit": "direct", "selected": True}]}]
+    bites = [{"bite_id": "v:g1", "video_id": "v", "channel": "CNN", "speaker": "محلل", "summary_ar": "الحصار يخنق إيران",
+              "type": "opinion", "start": 0, "end": 10}]
+    opts = [{"idea_ar": f"فكرة {k}", "basis_ar": "الإجابة 1"} for k in range(3)]
+    qa = {"titles": ["ع؟"], "questions": qs, "bites": [meta_qa.public_bite(b) for b in bites], "cartoon_options": opts}
+    topic = {"id": "t0912c", "title": "حدث", "blocs": ["arabic"], "orientations": 1, "minutes": 10, "channels": [], "videos": []}
+    body = meta_qa.issue_body(topic, {"date": "2026-12-09"}, qa, cfg, full_bites=bites)
+    check("0912c: قسم الكاريكاتير بثلاث مربعات غير معلَّمة وشرح التعليق",
+          "🎨 كاريكاتير الهوك" in body and body.count("<!-- mcartoon:") == 3 and "- [x] فكرة" not in body and "/كاريكاتور" in body, body)
+    check("0912c: بلا تعليم ← لا خيار", meta_qa.read_marks(body)["cartoon"] is None)
+    marked = body.replace("- [ ] فكرة 1", "- [x] فكرة 1")
+    check("0912c: الخيار المعلَّم يُقرأ", meta_qa.read_marks(marked)["cartoon"] == 1)
+    check("0912c: بلا خيارات ← لا قسم", "mcartoon" not in meta_qa.issue_body(topic, {"date": "2026-12-09"},
+                                                                         {k: v for k, v in qa.items() if k != "cartoon_options"}, cfg,
+                                                                         full_bites=bites))
+
+    # (3) اختيار التعليمات عند الاعتماد: التعليق يغلب الخيار، وعطل التعليقات يُبقي الخيار
+    old_lc = review.list_comments
+    try:
+        topic["qa"] = qa
+        review.list_comments = lambda n: ["/كاريكاتور\nمن التعليق"]
+        b1 = meta_script.cartoon_brief(5, {"cartoon": 1}, topic, cfg)
+        review.list_comments = lambda n: (_ for _ in ()).throw(RuntimeError("x"))
+        b2 = meta_script.cartoon_brief(5, {"cartoon": 1}, topic, cfg)
+        b3 = meta_script.cartoon_brief(5, {"cartoon": None}, topic, cfg)
+    finally:
+        review.list_comments = old_lc
+    check("0912c: التعليق يغلب الخيار", b1 == {"source": "comment", "text": "من التعليق"}, b1)
+    check("0912c: عطل التعليقات ← الخيار المعلَّم", b2 and b2["source"] == "option" and b2["text"].startswith("فكرة 1"), b2)
+    check("0912c: بلا تعليم ولا تعليق ← الفكرة الآلية", b3 is None)
+
+    # (4) الرسم: Opus يكتب البرومبت من التعليمات، يرى الرسم فيعدّل، فيُرسم مرة أخيرة ويُستعمل
+    title = "هل يصمد الحصار الأمريكي على إيران؟"
+    script = {"title": title, "scenes": [
+        {"kind": "title_card", "text": title},
+        {"kind": "clip", "q": 0, "speaker_name": "محلل", "channel_display": "قناة", "quote_arabic": "ترامب يشدّ الحبل"},
+        {"kind": "clip", "q": 0, "speaker_name": "محلل 2", "channel_display": "قناة 2", "quote_arabic": "الحصار يضعف"},
+        {"kind": "question", "text": "ما رأيك؟"}, {"kind": "outro", "text": ""}]}
+    arr = np.zeros((300, 400, 3), np.uint8)
+    arr[:] = (255, 0, 255)
+    arr[60:240, 80:320] = (30, 120, 200)
+
+    def b64(a):
+        buf = io.BytesIO()
+        Image.fromarray(a).save(buf, "PNG")
+        return base64.b64encode(buf.getvalue()).decode()
+    draws, msgs = [], []
+
+    def fake_gen(body, model, key, timeout):
+        parts = body["contents"][0]["parts"]
+        if not any("inlineData" in p for p in parts):
+            draws.append(parts[0]["text"])
+        return 200, {"candidates": [{"finishReason": "STOP", "content": {"parts": [
+            {"inlineData": {"mimeType": "image/png", "data": b64(arr)}}]}}], "usageMetadata": {}}, 1.0
+    verdicts: list = []
+
+    def fake_create(client, **kw):
+        tool = kw["tools"][0]["name"]
+        msgs.append((tool, kw["model"], kw["messages"]))
+        if tool == "cartoon_scene":
+            data = {"feasible": True, "idea_ar": "ترامب يقطع حبلًا", "basis_ar": "1", "prompt_en": "FIRST PROMPT",
+                    "pieces": [{"name_ar": "ترامب", "element_en": "trump", "trigger_ar": "الأمريكي", "enter": "left", "z": 0}],
+                    "relations": []}
+        else:
+            data = verdicts.pop(0)
+        return NS(stop_reason="tool_use", content=[NS(type="tool_use", name=tool, id="t1", input=data)])
+    old = (reel_cartoon._create, reel_cartoon._generate, os.environ.get("GEMINI_API_KEY"))
+    try:
+        os.environ["GEMINI_API_KEY"] = "k"
+        reel_cartoon._create, reel_cartoon._generate = fake_create, fake_gen
+        verdicts[:] = [{"approve": False, "seen_ar": "رجل", "issues_ar": "الحبل غائب", "prompt_en": "SECOND PROMPT"}]
+        d = {"id": "cafe0912c001", "script": script, "cartoon_brief": {"source": "comment", "text": "ترامب يقطع الحبل"}}
+        rec = reel_cartoon.plan(d, cfg)
+        scene_calls = [m for m in msgs if m[0] == "cartoon_scene"]
+        check("0912c: Opus يكتب المخطط والتعليمات في رسالته",
+              scene_calls and scene_calls[0][1] == "claude-opus-5-5" and "ترامب يقطع الحبل" in str(scene_calls[0][2]), scene_calls[:1])
+        review_calls = [m for m in msgs if m[0] == "review_cartoon"]
+        check("0912c: Opus يرى الصورة مرة واحدة", len(review_calls) == 1 and "'type': 'image'" in str(review_calls[0][2]))
+        check("0912c: رسمان: الأول بالبرومبت الأول والأخير بالمعدَّل",
+              len(draws) == 2 and "FIRST PROMPT" in draws[0] and "SECOND PROMPT" in draws[1], draws)
+        check("0912c: الكاريكاتير جاهز ومصدره وحكم Opus محفوظان",
+              rec["status"] == "ready" and rec["brief"]["source"] == "comment" and rec["review"]["draws"] == 2
+              and rec["prompt_en"] == "SECOND PROMPT", rec)
+        lines = "\n".join(reel_cartoon.review_lines(d, cfg))
+        check("0912c: القضية تذكر التعليمات وتعديل Opus، والمربع معلَّم",
+              "من تعليماتك" in lines and "عدّل البرومبت" in lines and "- [x] " in lines, lines)
+
+        draws.clear()
+        msgs.clear()
+        verdicts[:] = [{"approve": True, "seen_ar": "ترامب يقطع الحبل", "issues_ar": "", "prompt_en": ""}]
+        d2 = {"id": "cafe0912c002", "script": script, "cartoon_brief": {"source": "option", "text": "فكرة 1"}}
+        r2 = reel_cartoon.plan(d2, cfg)
+        check("0912c: موافقة Opus ← رسم واحد", len(draws) == 1 and r2["review"]["draws"] == 1
+              and "وافق" in "\n".join(reel_cartoon.review_lines(d2, cfg)), r2)
+
+        reel_cartoon._create = lambda client, **kw: NS(stop_reason="tool_use", content=[NS(
+            type="tool_use", name="cartoon_options", id="t", input={"options": '[{"idea_ar": "أ", "basis_ar": "1"}, '
+                                                                             '{"idea_ar": "ب", "basis_ar": "2"}, {"idea_ar": "ج", "basis_ar": ""}, '
+                                                                             '{"idea_ar": "د", "basis_ar": ""}]'})])
+        got = reel_cartoon.topic_options("حدث", ["ع؟"], qs, bites, cfg)
+        check("0912c: الخيارات تُقرأ ولو وصلت نصًا JSON، وبعددها", [o["idea_ar"] for o in got] == ["أ", "ب", "ج"], got)
+        reel_cartoon._create = fake_create
+        draws.clear()
+        cfg["reel"]["cartoon"]["brief"]["enabled"] = False
+        msgs.clear()
+        reel_cartoon.plan({"id": "cafe0912c003", "script": script, "cartoon_brief": {"source": "comment", "text": "x"}}, cfg)
+        check("0912c: brief.enabled=false ← لا حكم Opus (الفكرة الآلية)", not any(m[0] == "review_cartoon" for m in msgs))
+    finally:
+        reel_cartoon._create, reel_cartoon._generate = old[0], old[1]
+        if old[2] is None:
+            os.environ.pop("GEMINI_API_KEY", None)
+        else:
+            os.environ["GEMINI_API_KEY"] = old[2]
