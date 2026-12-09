@@ -1,0 +1,775 @@
+{
+  "id": "a69df7faf228",
+  "created_at": "2026-12-09T09:40:48.203272+00:00",
+  "status": "pending",
+  "origin": "analysis",
+  "format": "reel",
+  "script_status": "ready",
+  "title": "إعلان آيزنكوت تشكيل حكومة إسرائيلية جديدة وتصويت الثقة في الكنيست",
+  "event": "إعلان آيزنكوت تشكيل حكومة إسرائيلية جديدة وتصويت الثقة في الكنيست",
+  "tier": 7,
+  "blocs": [
+    "arabic",
+    "chinese",
+    "english",
+    "israeli",
+    "persian",
+    "russian",
+    "turkish"
+  ],
+  "channels": [
+    "BBC News",
+    "BBC Persian",
+    "CCTV中文",
+    "CGTN",
+    "CNN Türk",
+    "DW News",
+    "Haaretz",
+    "ILTV",
+    "Iran International",
+    "TVBS新聞",
+    "Дождь",
+    "ערוץ 14",
+    "الجزيرة",
+    "العربية",
+    "سكاي نيوز عربية",
+    "凤凰卫视"
+  ],
+  "agreement": "",
+  "score": 0,
+  "warnings": [
+    "⏱️ السياق 54 كلمة (الحد 49) فقُبل كما هو لأن المادة من اختيارك — راجعه",
+    "✏️ صيغ السؤال 2 ليتصل بالسياق: كان «هل ستعتمد حكومة آيزنكوت على النواب العرب لتمرير الثقة؟» صار «هل تعتمد حكومة آيزنكوت على النواب العرب لتمرير الثقة؟»",
+    "✏️ صيغ سؤال الهوك: كان «هل تصمد حكومة آيزنكوت أمام مناورات نتنياهو؟» صار «هل تصمد حكومة آيزنكوت أمام مناورات نتنياهو في الكنيست؟»"
+  ],
+  "run_date": "2026-12-09",
+  "topic_date": "2026-12-09",
+  "arabic": {
+    "post_title": "هل تصمد حكومة آيزنكوت أمام مناورات نتنياهو؟",
+    "urgent": false,
+    "category": "تحليل"
+  },
+  "source": {
+    "link": "",
+    "publishers": [
+      "BBC News",
+      "BBC Persian",
+      "CCTV中文",
+      "CGTN",
+      "CNN Türk",
+      "DW News",
+      "Haaretz",
+      "ILTV",
+      "Iran International",
+      "TVBS新聞",
+      "Дождь",
+      "ערוץ 14",
+      "الجزيرة",
+      "العربية",
+      "سكاي نيوز عربية",
+      "凤凰卫视"
+    ]
+  },
+  "source_videos": [],
+  "meta_topic_id": "a98481d65aa7",
+  "meta_issue": 2134,
+  "hook_pick": 3,
+  "cost_qa": {
+    "claude": {
+      "claude-haiku-5-5": 0.00823,
+      "claude-sonnet-5": 0.05651
+    },
+    "gemini": 1.0263,
+    "proxy_bytes": 45399516
+  },
+  "clip_audit": {
+    "error": "",
+    "rows": [],
+    "library": 6
+  },
+  "names_audit": [
+    {
+      "arabic": "تانيا كريمر",
+      "latin": "Tanya Kramer"
+    },
+    {
+      "arabic": "غفار ياقينجا",
+      "latin": "Gaffar Yakinca"
+    },
+    {
+      "arabic": "عمر واكد نصار",
+      "latin": ""
+    },
+    {
+      "arabic": "أكرم حسون",
+      "latin": ""
+    },
+    {
+      "arabic": "غادي آيزنكوت",
+      "latin": "Gadi Eisenkot"
+    },
+    {
+      "arabic": "بنيامين نتنياهو",
+      "latin": "Benjamin Netanyahu"
+    }
+  ],
+  "script_attempts": [
+    {
+      "attempt": 1,
+      "reasons": [
+        "السياق أطول من 49 كلمة (54)"
+      ]
+    }
+  ],
+  "headlines": [
+    "هل تصمد حكومة آيزنكوت أمام مناورات نتنياهو في الكنيست؟",
+    "هل تصمد حكومة آيزنكوت أمام مناورات نتنياهو؟"
+  ],
+  "headline_selected": 0,
+  "script": {
+    "version": 2,
+    "narrator": "female",
+    "title": "هل تصمد حكومة آيزنكوت أمام مناورات نتنياهو في الكنيست؟",
+    "question": "هل يستطيع آيزنكوت الحكم بحكومة تقوم على أصوات النواب العرب؟",
+    "event": "",
+    "scenes": [
+      {
+        "kind": "title_card",
+        "text": "هل تصمد حكومة آيزنكوت أمام مناورات نتنياهو في الكنيست؟"
+      },
+      {
+        "kind": "narration",
+        "role": "context",
+        "text": "في إسرائيل، يحتاج زعيم المعارضة ورئيس حزب يشار غادي آيزنكوت إلى دعم الأحزاب العربية وحزب يهدوت هتوراة لنيل الأغلبية في الكنيست."
+      },
+      {
+        "kind": "clip",
+        "role": "context",
+        "point_id": "d5e1065974cb",
+        "q": "c0",
+        "stance": "",
+        "angle": "",
+        "repeats": false,
+        "video_url": "https://www.youtube.com/watch?v=jsCicaUP_9g",
+        "start": 1055.1,
+        "end": 1067.6,
+        "speaker_name": "غادي آيزنكوت",
+        "speaker_role": "رئيس حزب ياشار ورئيس أركان الجيش الإسرائيلي السابق",
+        "speaker_verified": true,
+        "speaker_verified_from": "description",
+        "speaker_name_latin": "Gadi Eisenkot",
+        "channel_display": "تي في بي إس",
+        "channel_original": "TVBS新聞",
+        "quote_arabic": "أتوقع ممن يرى نفسه جزءًا من أحزاب التغيير والإصلاح أن يرتقي إلى مستوى هذه اللحظة ويتحلى بالمسؤولية؛ فليس هذا وقت المناورات السياسية وليّ الأذرع.",
+        "quote_original": "אני מצפה ממי שרואה את עצמו חלק ממפלגות השינוי והתיקון להתעלות לגודל השעה ולגלות אחריות. אין זמן לתרגילים פוליטיים וכיפופי ידיים.",
+        "language": "he",
+        "video_published": "2026-12-08T08:00:45Z",
+        "relay": "external",
+        "relay_source": "",
+        "exclusive": false,
+        "hide_channel": true
+      },
+      {
+        "kind": "narration",
+        "role": "context",
+        "text": "ويسعى رئيس الوزراء الإسرائيلي بنيامين نتنياهو إلى منع سقوط حكومته أمام هذا المسعى."
+      },
+      {
+        "kind": "clip",
+        "role": "context",
+        "point_id": "126f2ad54425",
+        "q": "c1",
+        "stance": "",
+        "angle": "",
+        "repeats": false,
+        "video_url": "https://www.youtube.com/watch?v=jsCicaUP_9g",
+        "start": 239.3,
+        "end": 265.7,
+        "speaker_name": "بنيامين نتنياهو",
+        "speaker_role": "رئيس الوزراء الإسرائيلي",
+        "speaker_verified": true,
+        "speaker_verified_from": "description",
+        "speaker_name_latin": "Benjamin Netanyahu",
+        "channel_display": "تي في بي إس",
+        "channel_original": "TVBS新聞",
+        "quote_arabic": "سنبذل كل ما في وسعنا للحفاظ على الهوية اليهودية لدولتنا وضمان بقائها. وأود التوجه إلى أولئك الأعضاء في كتلة اليسار الذين لم يفقدوا البوصلة والضمير؛ أعلم أنكم تدركون الكارثة التي تُقادون إليها، وأدعوكم للوفاء بالتزامكم.",
+        "quote_original": "אנחנו נעשה כל מה שביכולתנו לשמור על זהותה היהודית של המדינה שלנו להבטיח את קיומה. אני רוצה לפנות לאותם חברים בגוש השמאל שלא איבדו את המצפן והמצפון. אני יודע שאתם מבינים לאיזה אסון מובילים אתכם. אני קורא לכם לעמוד בהתחייבות שלכם.",
+        "language": "he",
+        "video_published": "2026-12-08T08:00:45Z",
+        "relay": "external",
+        "relay_source": "",
+        "exclusive": false,
+        "hide_channel": true
+      },
+      {
+        "kind": "narration",
+        "role": "context",
+        "text": "ويحتاج آيزنكوت إلى دعم الأحزاب العربية وحزب يهدوت هتوراة الحريدي لتمرير الثقة في الكنيست."
+      },
+      {
+        "kind": "narration",
+        "role": "question",
+        "qrole": "",
+        "q": 0,
+        "text": "هل تحتاج حكومة آيزنكوت فعلاً إلى 61 مقعداً لنيل الثقة؟"
+      },
+      {
+        "kind": "clip",
+        "point_id": "14a985823613",
+        "q": 0,
+        "stance": "",
+        "angle": "",
+        "repeats": false,
+        "video_url": "https://www.youtube.com/watch?v=pfbGe9atk-w",
+        "start": 282.4,
+        "end": 317.5,
+        "speaker_name": "تانيا كريمر",
+        "speaker_role": "مراسلة دويتشه فيله في القدس",
+        "speaker_verified": true,
+        "speaker_verified_from": "description",
+        "speaker_name_latin": "Tania Krämer",
+        "channel_display": "دويتشه فيله",
+        "channel_original": "DW News",
+        "quote_arabic": "يحتاج آيزنكوت لأغلبية بسيطة لنيل الثقة وليس للأغلبية المطلقة المعتادة وهي 61 مقعدًا من أصل 120 في الكنيست الإسرائيلي. ولتحقيق ذلك يعتمد على دعم الأحزاب العربية، ويأمل في استقطاب حزب يهدوت هتوراة الحريدي للانضمام أو الدعم من الخارج.",
+        "quote_original": "For this he needs actually a simple majority, not the absolute majority. Usually you have the government majority when you have 61 out of the 120 Knesset seats. And for him to have this majority, he needs the support of the Arab parties that representing Palestinian citizens in Israel, and also they're hoping to get another of the, at least one of the ultra-Orthodox parties, the United Torah Judaism party, to join or to support from the outside.",
+        "language": "en",
+        "video_published": "2026-12-07T18:30:09Z",
+        "relay": "",
+        "relay_source": "",
+        "exclusive": true
+      },
+      {
+        "kind": "clip",
+        "point_id": "6e0ec0d1840a",
+        "q": 0,
+        "stance": "",
+        "angle": "",
+        "repeats": false,
+        "video_url": "https://www.youtube.com/watch?v=59EeRT1XPLE",
+        "start": 2803.0,
+        "end": 2824.0,
+        "speaker_name": "غفار ياقينجا",
+        "speaker_role": "صحفي",
+        "speaker_verified": true,
+        "speaker_verified_from": "description",
+        "speaker_name_latin": "Gaffar Yakınca",
+        "channel_display": "سي إن إن ترك",
+        "channel_original": "CNN Türk",
+        "quote_arabic": "الحصول على واحد وستين صوتًا ليس شرطًا ملزمًا بالضرورة، إذ يكفي أن يمتنع نواب بعض الأحزاب عن التصويت بدل التصويت بالرفض مع معسكر رئيس الوزراء الإسرائيلي بنيامين نتنياهو.",
+        "quote_original": "Hayır değil değil, 61 şart değil. Tabi tabi, o şart değil. Ama işte burada yani çekimser kalma, itiraz etmeseler bile çekimser kalmaları lazım. Yani Netanyahu tarafına geçip hayır oyu verirlerse o zaman kapanır bu dosya. Şu an alacakmış gibi görünüyor.",
+        "language": "tr",
+        "video_published": "2026-12-07T14:26:10Z",
+        "relay": "",
+        "relay_source": "",
+        "exclusive": true
+      },
+      {
+        "kind": "narration",
+        "role": "question",
+        "qrole": "",
+        "q": 1,
+        "text": "هل تعتمد حكومة آيزنكوت على النواب العرب لتمرير الثقة؟"
+      },
+      {
+        "kind": "clip",
+        "point_id": "cda5384e8ead",
+        "q": 1,
+        "stance": "",
+        "angle": "",
+        "repeats": false,
+        "video_url": "https://www.youtube.com/watch?v=MiQl8RjHzTM",
+        "start": 798.8,
+        "end": 829.6,
+        "speaker_name": "عمر واكد نصار",
+        "speaker_role": "عضو الأمانة العامة للجبهة الديمقراطية للسلام والمساواة",
+        "speaker_verified": true,
+        "speaker_verified_from": "gemini",
+        "speaker_name_latin": "عمر واكد نصار",
+        "channel_display": "سكاي نيوز عربية",
+        "channel_original": "سكاي نيوز عربية",
+        "quote_arabic": "أعتقد أن آيزنكوت سيوسع تحالفه خلال الأيام القادمة. ورغم وصفها بحكومة أقلية لتجاهلهم العرب، إلا أن إضافة أصوات النواب العرب التسعة عشر ستمنح الحكومة قاعدة دعم برلمانية واسعة، وهذا ما سيتحقق.",
+        "quote_original": "أنا أعتقد أنه خلال الأيام القريبة القادمة سيوسع تحالفه. صحيح أنها حكومة تقوم على أقلية، والمقصود عندما يتحدثون عن أنها حكومة أقلية لا يأخذون العرب بعين الاعتبار، ولكن إذا أضفت إلى حكومته أصوات الـ 19 نائباً عربياً تصبح هذه الحكومة لها قاعدة واسعة، دعم واسع في الكنيست، وهذا ما سيحدث.",
+        "language": "ar",
+        "video_published": "2026-12-07T17:31:32Z",
+        "relay": "",
+        "relay_source": "",
+        "exclusive": true
+      },
+      {
+        "kind": "clip",
+        "point_id": "2355d207d62a",
+        "q": 1,
+        "stance": "",
+        "angle": "",
+        "repeats": false,
+        "video_url": "https://www.youtube.com/watch?v=MiQl8RjHzTM",
+        "start": 209.6,
+        "end": 235.9,
+        "speaker_name": "أكرم حسون",
+        "speaker_role": "النائب السابق لرئيس الكنيست الإسرائيلي",
+        "speaker_verified": true,
+        "speaker_verified_from": "gemini",
+        "speaker_name_latin": "أكرم حسون",
+        "channel_display": "سكاي نيوز عربية",
+        "channel_original": "سكاي نيوز عربية",
+        "quote_arabic": "برأيي، اعتماد آيزنكوت في حكومته فقط على حكومة مصغرة مع أعضاء الكنيست العرب لن يستمر طويلاً وستسقط الحكومة، لأن الشارع اليهودي لا يتقبل ذلك. نتنياهو نال أغلبية ساحقة في الوسط اليهودي، لكن النواب العرب يستطيعون تقرير مصير هذه الحكومة.",
+        "quote_original": "برأيي، اعتماد آيزنكوت حكومته فقط على حكومة مصغرة مع الأعضاء الكنيست العرب لن تستقيم لفترة طويلة جدا، وستسقط هذه الحكومة، لأن الشارع اليهودي للأسف الشديد لا يتقبل ذلك. نتنياهو حصل على أغلبية ساحقة في الوسط اليهودي، ولكن أعضاء الكنيست العرب يستطيعون تقرير مصير هذه الحكومة.",
+        "language": "ar",
+        "video_published": "2026-12-07T17:31:32Z",
+        "relay": "",
+        "relay_source": "",
+        "exclusive": true
+      },
+      {
+        "kind": "question",
+        "text": "هل يستطيع آيزنكوت الحكم بحكومة تقوم على أصوات النواب العرب؟"
+      },
+      {
+        "kind": "outro"
+      }
+    ],
+    "trimmed": [],
+    "narrator_voices": [
+      {
+        "id": "s7VusoUfleDWGRQNqsF6",
+        "name": "Woman2",
+        "gender": "female"
+      },
+      {
+        "id": "imSStoespHEDicyPMZ3i",
+        "name": "Man2",
+        "gender": "male"
+      }
+    ]
+  },
+  "editor_revision": {
+    "at": "2026-12-09T09:41:05.765440+00:00",
+    "applied": true,
+    "error": null,
+    "before": [
+      {
+        "category": "other",
+        "severity": "high",
+        "location": "body",
+        "original": "في إسرائيل، أعلن زعيم المعارضة ورئيس حزب يشار غادي آيزنكوت تشكيل حكومة جديدة، وتوجه إلى أحزاب معسكر التغيير قبل جلسة التصويت في الكنيست.",
+        "fix": "",
+        "note": "مشهد السياق [2] يصف دعوة آيزنكوت العامة (من المقطع) بدل سرد وقائع الحدث المرفقة (حاجته لدعم الأحزاب العربية ويهدوت هتوراة)، وهذا تكرار لمضمون [6] بدل وصف فعل محدد بتاريخه.",
+        "sources": []
+      },
+      {
+        "category": "other",
+        "severity": "low",
+        "location": "body",
+        "original": "في المقابل، يسعى رئيس الوزراء الإسرائيلي بنيامين نتنياهو إلى منع سقوط حكومته، فخاطب نواب كتلة اليسار مباشرة.",
+        "fix": "",
+        "note": "السياق مجموع كلماته [2]+[4]+[6] يتجاوز الحد المسموح (54 كلمة مقابل حد 49) وتم قبوله استثناءً، لكنه يصف خطاب نتنياهو ونيته بدل التركيز على وقائع الحدث (حاجة آيزنكوت لدعم الأحزاب العربية ويهدوت هتوراة) وفق المصدر المرفق.",
+        "sources": []
+      }
+    ],
+    "unresolved": []
+  },
+  "editor_review": {
+    "at": "2026-12-09T09:41:05.765440+00:00",
+    "applied": [
+      {
+        "category": "headline_judgmental",
+        "severity": "low",
+        "location": "headline_3",
+        "original": "لماذا يتردد آيزنكوت في الاعتماد على الأحزاب العربية؟",
+        "fix": "",
+        "note": "لا يوجد في المتن أو المقاطع ما يفيد أن آيزنكوت 'يتردد'؛ بل المصادر تقول إنه يسعى لاستقطاب دعمهم ويعتمد عليه فعلاً (نصار يتحدث عن توسيع التحالف عبرهم). العنوان يفترض موقفاً له لم يصرّح به ويناقض مضمون المقاطع.",
+        "sources": []
+      }
+    ],
+    "notes": [],
+    "error": null,
+    "searches": 0,
+    "search_skipped": null,
+    "speaker_unresolved": []
+  },
+  "reel_quote": {
+    "status": "none",
+    "tried": [
+      {
+        "name": "ابن خلدون",
+        "lang": "en",
+        "reason": "طول الاقتباس 65 كلمة خارج الحد"
+      },
+      {
+        "name": "نيكولو مكيافيلي",
+        "lang": "ar",
+        "reason": "لم يجد النموذج جملة تناسب"
+      },
+      {
+        "name": "نيكولو مكيافيلي",
+        "lang": "en",
+        "reason": "طول الاقتباس 38 كلمة خارج الحد"
+      },
+      {
+        "name": "جيوفاني سارتوري",
+        "lang": "ar",
+        "reason": "لا صفحة"
+      },
+      {
+        "name": "جيوفاني سارتوري",
+        "lang": "en",
+        "reason": "لم يجد النموذج جملة تناسب"
+      },
+      {
+        "name": "أرند ليبهارت",
+        "lang": "ar",
+        "reason": "لا صفحة"
+      },
+      {
+        "name": "أرند ليبهارت",
+        "lang": "en",
+        "reason": "لا صفحة"
+      },
+      {
+        "name": "ماكس فيبر",
+        "lang": "ar",
+        "reason": "لا صفحة"
+      },
+      {
+        "name": "ماكس فيبر",
+        "lang": "en",
+        "reason": "طول الاقتباس 36 كلمة خارج الحد"
+      },
+      {
+        "name": "—",
+        "lang": "",
+        "reason": "أقوى صلة 1 دون 2"
+      }
+    ],
+    "candidates": 1
+  },
+  "hook_cartoon": {
+    "status": "ready",
+    "scene_error": "الكاريكاتير مطلوب دائمًا. اقترح مشهدًا الآن: أطراف سؤال الهوك متقابلون بتوتر لا يحسم، كلٌّ بملامحه أو بألوان علمه، ولا ترسم علاقة لا تقولها إجابة. سبب رفضك السابق: نتنياهو وآيزنكوت يشدّان طرفي حبل متوتر متقابلَين، كل منهما ينظر للآخر بإصرار دون أن يميل الحبل لأي جهة، في قاعة الكنيست",
+    "idea_ar": "آيزنكوت يحاول الوقوف على أرجوحة برلمانية مائلة تعتمد على ثقل النواب العرب وحزب يهدوت هتوراة في الطرف الآخر، بينما يمد نتنياهو يده محاولًا قلب الميزان وإسقاط الحكومة",
+    "basis_ar": "الإجابات [1][2] تقول إن آيزنكوت يحتاج أغلبية بسيطة لا 61 مقعدًا، معتمدًا على دعم أو امتناع الأحزاب العربية ويهدوت هتوراة؛ الإجابات [3][4] تقولان إن النواب العرب هم من يرجّح كفة بقاء الحكومة أو سقوطها، وأن نتنياهو يسعى لمنع سقوط حكمه عبر مناوراته في الكنيست",
+    "prompt_en": "Political satire cartoon style, bold ink outlines with flat color shading, exaggerated caricature features, formal political attire, dramatic lighting, no text, no numbers, no flags with words, isolated figures with no background or ground",
+    "cost_usd": 0.1772,
+    "path": "drafts/2026-12-09/a69df7faf228-cartoon.png",
+    "model": "gemini-3.1-flash-image",
+    "pieces": [
+      {
+        "name_ar": "ثقل النواب العرب وحزب يهدوت هتوراة على الطرف الآخر",
+        "prompt_en": "Full body caricature of a cluster of three diverse Arab Israeli Knesset members in formal business suits standing together closely on the opposite end of a tilting wooden seesaw plank acting as the counterweight, serious determined expressions, no ground or background",
+        "person_ar": "النواب العرب",
+        "person_en": "Arab Knesset members",
+        "cue_ar": "",
+        "x": 0.15,
+        "y": 0.65,
+        "width": 0.35,
+        "enter": "bottom",
+        "path": "drafts/2026-12-09/a69df7faf228-cartoon-0.png"
+      },
+      {
+        "name_ar": "آيزنكوت على أرجوحة متوازنة بصعوبة",
+        "prompt_en": "Full body caricature of Gadi Eisenkot, a balding middle-aged Israeli politician with a stern military-style face, wearing a dark formal suit, standing with arms outstretched trying to balance precariously on a tilting wooden parliamentary seesaw plank, legs bent for balance, no ground or background",
+        "person_ar": "آيزنكوت",
+        "person_en": "Benny Gantz Eisenkot / Gadi Eisenkot",
+        "cue_ar": "",
+        "x": 0.45,
+        "y": 0.45,
+        "width": 0.3,
+        "enter": "left",
+        "path": "drafts/2026-12-09/a69df7faf228-cartoon-1.png"
+      },
+      {
+        "name_ar": "نتنياهو يدفع الميزان ليسقط الحكومة",
+        "prompt_en": "Full body caricature of Benjamin Netanyahu, a stocky older Israeli politician with distinctive gray hair and heavy eyebrows, wearing a dark formal suit, leaning forward with one arm stretched out pushing down on one end of a tilting wooden seesaw plank, a sly scheming grin, no ground or background",
+        "person_ar": "نتنياهو",
+        "person_en": "Benjamin Netanyahu",
+        "cue_ar": "",
+        "x": 0.85,
+        "y": 0.55,
+        "width": 0.3,
+        "enter": "right",
+        "path": "drafts/2026-12-09/a69df7faf228-cartoon-2.png"
+      }
+    ]
+  },
+  "reel_bg": {
+    "url": "https://www.aljazeera.net/wp-content/uploads/2026/11/2303710508-1-1795191786.jpg?resize=570,380&quality=80",
+    "kind": "web_search",
+    "publisher": "aljazeera.net",
+    "shows": "رجل بدلة داكنة يقف خلف منصة، إلى جانب علم إسرائيل وعلم أزرق بشعار، في قاعة رسمية",
+    "text_checked": true,
+    "judged": true,
+    "rejected": [
+      {
+        "url": "https://static.srpcdigital.com/styles/1200x600/public/2026-12/1905099.jpeg.webp?VersionId=roybeGIVzaua68y1bzD0dmFEtPQt1gRc",
+        "shows": "رجل يمشي في الشارع ويتحدث بالهاتف أمام شاشات تلفاز تعرض مرشحًا يرفع إبهامه في حملة انتخابية (شاشات تعرض شعار قناة الجزير",
+        "reason": "الصورة لحملة انتخابية في بلد آخر (يبدو عربيًا) لا علاقة لها بالكنيست الإسرائيلي أو آيزنكوت أو نتنياهو، كما أن فيها شاشات قناة تلفزيونية وهذا لا يصلح كخلفية."
+      },
+      {
+        "url": "https://static.srpcdigital.com/styles/657x371/public/2026-12/1904131.jpeg.webp?VersionId=58t81R49yFBtRKkHhE_27TKXef2f5dcR",
+        "shows": "رجل بدلة زرقاء وربطة عنق داكنة، يُرى من الصدر إلى الأسفل، وعلى صدره دبوس علم إسرائيل",
+        "reason": "الصورة تُظهر شخصًا مجهول الهوية من الصدر إلى الأسفل دون وجه، ولا تُظهر موضوع السؤال عن الكنيست أو الحكومة بوضوح، وإن كان دبوس العلم يوحي بسياق إسرائيلي؛ الأفضل استخدام صورة لقاعة الكنيست أو لأحد الأطر"
+      },
+      {
+        "url": "https://imgs.search.brave.com/QntGw_zoaYO1nL48xdj6QBE55qyS48lVN4kg-AIkH6w/rs:fit:500:0:1:0/g:ce/aHR0cHM6Ly9zdGF0/aWMuc3JwY2RpZ2l0/YWwuY29tL3N0eWxl/cy82NTd4MzcxL3B1/YmxpYy8yMDI2LTEy/LzE5MDQxMzEuanBl/Zy53ZWJwP1ZlcnNp/b25JZD01OHQ4MVI0/OXlGQnRSS2tIaEVf/MjdUS1hlZjJmNWRj/Ug",
+        "shows": "رجل بدلة زرقاء كحلية وربطة عنق داكنة وشارة على الصدر، في قاعة داخلية",
+        "reason": "الصورة لشخص غير محدد ولا تُظهر موضوع الكنيست أو أحد أطراف السؤال بوضوح، والكادر مقطوع عند الوجه، فلا تصلح كخلفية مرتبطة بالسؤال."
+      }
+    ]
+  },
+  "hook_candidates": [
+    {
+      "video_id": "hTmngE0_POU",
+      "title": "Gadi Eisenkot says he's formed a new government and will seek parliament's approval",
+      "channel": "Associated Press",
+      "views": 87169,
+      "duration": 115,
+      "published": "2026-12-07T14:14:12Z",
+      "views_per_hour": 2002.5,
+      "gemini": {
+        "start": 24,
+        "end": 29,
+        "impact": 1,
+        "desc": "لقطة خارجية لمبنى الكنيست الإسرائيلي في القدس تعلوه الأعلام الإسرائيلية وتحيط به الأشجار"
+      }
+    },
+    {
+      "video_id": "-HWEk6XXqv0",
+      "title": "Israel's Eisenkot announces new government in bid to unseat Netanyahu • FRANCE 24 English",
+      "channel": "FRANCE 24 English",
+      "views": 93480,
+      "duration": 116,
+      "published": "2026-12-07T11:28:40Z",
+      "views_per_hour": 2019.5,
+      "gemini": {
+        "start": 56,
+        "end": 62,
+        "impact": 1,
+        "desc": "أعضاء الكنيست الإسرائيلي يقفون داخل القاعة العامة للبرلمان في جلسة رسمية"
+      }
+    },
+    {
+      "video_id": "MJHrbxu0qwc",
+      "title": "كارثة خيام غزة تحت مجهر إسرائيل وارتباك حكومة آيزنكوت المرتقبة وحقيقة ضربة إيران| قراءة وائل عواد",
+      "channel": "Alghad TV - قناة الغد",
+      "views": 184130,
+      "duration": 779,
+      "published": "2026-12-07T21:31:44Z",
+      "views_per_hour": 5082.9
+    },
+    {
+      "video_id": "OR0lKegPyU8",
+      "title": "انشقاقات داخل حزب \"يشار\" تهدد طرح حكومة آيزنكوت لنيل ثقة الكنيست",
+      "channel": "AlJazeera Arabic  قناة الجزيرة",
+      "views": 57032,
+      "duration": 117,
+      "published": "2026-12-07T16:08:10Z",
+      "views_per_hour": 1370.4
+    },
+    {
+      "video_id": "eD--I3-JLQs",
+      "title": "مفاوضات اللحظات الأخيرة في إسرائيل..هل ينقذ «يهدوت هتوراه» حكومة آيزنكوت المقبلة؟",
+      "channel": "Alghad TV - قناة الغد",
+      "views": 13103,
+      "duration": 228,
+      "published": "2026-12-08T16:55:47Z",
+      "views_per_hour": 778.8
+    },
+    {
+      "video_id": "IgbbbmyhAyQ",
+      "title": "نتنياهو يهاجم حكومة آيزنكوت وسط خلافات بشأن تأمين الأغلبية البرلمانية",
+      "channel": "AlJazeera Arabic  قناة الجزيرة",
+      "views": 29845,
+      "duration": 245,
+      "published": "2026-12-07T07:30:00Z",
+      "views_per_hour": 593.9
+    },
+    {
+      "video_id": "yhNJl0IvEbk",
+      "title": "Israel's Gadi Eisenkot says he's formed a new government for parliament approval",
+      "channel": "Associated Press",
+      "views": 54570,
+      "duration": 76,
+      "published": "2026-12-06T22:31:47Z",
+      "views_per_hour": 921.2
+    },
+    {
+      "video_id": "E99vEjAosWM",
+      "title": "Eisenkot unveils new Israeli govt, sets stage for Netanyahu’s exit",
+      "channel": "CNN",
+      "views": 384413,
+      "duration": 547,
+      "published": "2026-12-06T21:32:05Z",
+      "views_per_hour": 6382.2
+    }
+  ],
+  "hook_search": {
+    "attempts": [
+      {
+        "broad": false,
+        "window": [
+          "2026-12-07T00:00:00Z",
+          "2026-12-11T00:00:00Z"
+        ],
+        "queries": [
+          {
+            "query": "تصويت الكنيست على الثقة بالحكومة",
+            "raw": 30,
+            "channel_ok": 21
+          },
+          {
+            "query": "Knesset vote of confidence Israel parliament session",
+            "raw": 30,
+            "channel_ok": 7
+          },
+          {
+            "query": "Knesset Jerusalem Israeli lawmakers vote crowd outside parliament",
+            "raw": 0,
+            "channel_ok": 0
+          }
+        ],
+        "duration_ok": 25,
+        "judged_ok": 25,
+        "rejected_channels": [
+          "Yahya Al-Nuri",
+          "تريند اليوم",
+          "Shireen Ibrahim",
+          "Cross World News",
+          "MIRROR NOW",
+          "من صلب الواقع",
+          "NewsX World",
+          "Orbis Now"
+        ]
+      },
+      {
+        "broad": "footage",
+        "window": [
+          "2026-12-05T00:00:00Z",
+          "2026-12-12T00:00:00Z"
+        ],
+        "queries": [
+          {
+            "query": "איזנקוט נאום מליאת הכנסת הצבעת אמון",
+            "raw": 0,
+            "channel_ok": 0
+          },
+          {
+            "query": "Eisenkot Knesset confidence vote speech footage",
+            "raw": 26,
+            "channel_ok": 2
+          },
+          {
+            "query": "Eisenkot press conference new government Knesset",
+            "raw": 30,
+            "channel_ok": 13
+          }
+        ],
+        "duration_ok": 15,
+        "judged_ok": 15,
+        "rejected_channels": [
+          "ET Digital",
+          "Alibi & Ashes",
+          "Cross World News",
+          "India Today Global",
+          "NewsX Live",
+          "NEWS9 Live",
+          "Republic World",
+          "First Alert 6"
+        ],
+        "footage": true
+      }
+    ],
+    "gemini_vet": {
+      "checked": 4,
+      "ok": 0,
+      "rejected": [
+        {
+          "video_id": "MJHrbxu0qwc",
+          "reason": "الفيديو عبارة عن حلقة استوديو وقراءة صحفية مع المذيع، والمشاهد المعروضة تظهر كشاشات مدمجة داخل الاستوديو دون لقطات ميدانية كاملة الإطار ومستقلة."
+        },
+        {
+          "video_id": "OR0lKegPyU8",
+          "reason": "الفيديو بالكامل عبارة عن حديث لمحلل في أستوديو الأخبار ولا يحتوي على أي لقطات ميدانية."
+        },
+        {
+          "video_id": "eD--I3-JLQs",
+          "reason": "كافة اللقطات الأرشيفية للمؤتمرات معروضة ضمن شاشة منقسمة يظهر فيها وجه المراسلة دون وجود لقطة تملأ كامل الكادر لمدة 3 ثوانٍ متصلة."
+        },
+        {
+          "video_id": "IgbbbmyhAyQ",
+          "reason": "الفيديو يقتصر على المذيع في الأستوديو ومداخلة المراسل المتحدث مع شاشة أرشيفية جانبية دون عرض لقطات ميدانية تملأ الشاشة."
+        }
+      ],
+      "errors": 0,
+      "cost": 0.0429
+    },
+    "footage_vet": {
+      "checked": 4,
+      "ok": 2,
+      "rejected": [
+        {
+          "video_id": "yhNJl0IvEbk",
+          "reason": "الفيديو عبارة عن كلمة لسياسي أمام منبر وميكروفون طوال المقطع ولا توجد أي لقطات ميدانية."
+        },
+        {
+          "video_id": "E99vEjAosWM",
+          "reason": "الفيديو عبارة عن حوار استوديو إخباري مع مراسل وضيف ومخططات بيانية وشاشات مقسمة، ولا يتضمن أي لقطات ميدانية مستقلة تملأ كامل الإطار."
+        }
+      ],
+      "errors": 0,
+      "cost": 0.0292
+    },
+    "picked": [
+      "hTmngE0_POU",
+      "-HWEk6XXqv0",
+      "MJHrbxu0qwc",
+      "OR0lKegPyU8",
+      "eD--I3-JLQs",
+      "IgbbbmyhAyQ",
+      "yhNJl0IvEbk",
+      "E99vEjAosWM"
+    ]
+  },
+  "broll_plan": [
+    {
+      "scene": 1,
+      "sentence": 0,
+      "text": "في إسرائيل، يحتاج زعيم المعارضة ورئيس حزب يشار غادي آيزنكوت إلى دعم الأحزاب العربية وحزب يهدوت هتوراة لنيل الأغلبية في الكنيست.",
+      "visual": ""
+    },
+    {
+      "scene": 3,
+      "sentence": 0,
+      "text": "ويسعى رئيس الوزراء الإسرائيلي بنيامين نتنياهو إلى منع سقوط حكومته أمام هذا المسعى.",
+      "visual": ""
+    },
+    {
+      "scene": 5,
+      "sentence": 0,
+      "text": "ويحتاج آيزنكوت إلى دعم الأحزاب العربية وحزب يهدوت هتوراة الحريدي لتمرير الثقة في الكنيست.",
+      "visual": ""
+    },
+    {
+      "scene": 6,
+      "sentence": 0,
+      "text": "هل تحتاج حكومة آيزنكوت فعلاً إلى 61 مقعداً لنيل الثقة؟",
+      "visual": ""
+    },
+    {
+      "scene": 9,
+      "sentence": 0,
+      "text": "هل تعتمد حكومة آيزنكوت على النواب العرب لتمرير الثقة؟",
+      "visual": ""
+    }
+  ],
+  "cost_script": {
+    "claude": {
+      "claude-sonnet-5": 0.35555,
+      "claude-haiku-5-5": 0.00447,
+      "claude-opus-5": 0.14001,
+      "claude-opus-5-5": 0.00718
+    },
+    "gemini": 0.2493
+  },
+  "review_issue": 2139,
+  "stage2_issue": 2139
+}
