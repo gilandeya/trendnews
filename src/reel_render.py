@@ -40,6 +40,9 @@ SAMPLE_DATE = "2099/01/01"
 # الساعة حالة عامة لا معامل: المراحل تمتد من _render إلى _assemble فما تحته، وتمريرها في كل توقيع كان سيغيّر عشرات النداءات
 # والمزيَّفات بلا فائدة (نهج rank.PRESS_GROUPS)؛ وتركيب واحد يجري في العملية الواحدة فلا تزاحم عليها.
 _BUDGET: dict = {"start": None, "skipped": [], "deadline": None, "timing": [], "stage": ""}
+# مؤثرات الحركة الفاخرة (9/12): كل مشهد يسجّل لحظات مؤثراته بثوانيه هو تحت مفتاح ملفه (scene_<n>)، ثم تُحوَّل إلى ثواني الريل
+# المضموم ببدايات المشاهد في _join وتُمزج في التمريرة الأخيرة. المفتاح بلا لاحقة _redo/_wide لأن اللوحة المعادة قد تحلّ محل الأولى
+_SFX_EVENTS: dict[str, list] = {}
 
 
 class RenderTimeout(BaseException):
@@ -5967,6 +5970,8 @@ def _qcard_scene(i: int, scene: dict, audio: Path, parts: list, out: Path, cfg, 
     text = scene.get("text", "")
     speech = sum(d for _, d in parts)
     seconds = scene_seconds(speech, float(qc["tail"]), lead)
+    # المؤثر الصاعد ينتهي حين تبدأ كلمات السؤال بالنزول (lead)، فيبدأ قبله بطوله تقريبًا ولو وقع في آخر المشهد السابق
+    sfx_note(out, lead + float((sfx_mix_cfg(cfg).get("offset") or {}).get("riser", -1.0)), "riser", cfg)
     times = narration_word_times(parts, lead, cfg)
     if len(times) != len(text.split()):
         # التشكيل قد يغيّر عدد الكلمات: يوزَّع الزمن على كلمات السؤال المعروض بالحروف على مدة الكلام كله
@@ -6483,6 +6488,22 @@ def _lux_window(vg: list, add, cur: str, k: int, fi: int, frame_expr: str, clip:
     return cur
 
 
+def _lux_sfx(out: Path, a: float, b: float, progress: tuple | None, cfg) -> None:
+    """لحظات مؤثرات نافذة الكلام الفاخرة [a، b] بثواني المشهد، بالأزمنة نفسها التي ترسم بها: الدخول مع بدء الكبر، ولمعة الإطار
+    حين يعبره الشريط بعد رسمه (border.draw)، والخروج مع بدء الانكماش، والنقرة حين تحطّ النافذة على نقطة سؤالها."""
+    mc = sfx_mix_cfg(cfg)
+    if not mc:
+        return
+    lc = lux_cfg(cfg)
+    off = mc.get("offset") or {}
+    sfx_note(out, a + float(off.get("enter", 0.0)), "enter", cfg)
+    if (cfg.path("reel.render.panel.border") or {}).get("enabled") and lc.get("border"):
+        sfx_note(out, a + float((lc.get("border") or {}).get("draw", 0.45)) + float(off.get("shine", 0.0)), "shine", cfg)
+    sfx_note(out, b - float(lc.get("shrink", 0.45)) + float(off.get("exit", 0.0)), "exit", cfg)
+    if progress and (lc.get("progress") or {}).get("enabled") and 1 <= progress[0] <= progress[1]:
+        sfx_note(out, b + float(off.get("tick", -0.08)), "tick", cfg)
+
+
 def _panel_scene_once(members: list[tuple[int, dict]], clips: dict, out: Path, cfg, deps: Deps, tmp: Path, speakers: dict,
                       notes: list, nar_bg: Path | None = None, nar_plan: dict | None = None, bg_start: float = 0.0,
                       progress: tuple | None = None) -> float:
@@ -6572,8 +6593,10 @@ def _panel_scene_once(members: list[tuple[int, dict]], clips: dict, out: Path, c
         fidx.append(fi)
         rnd = _round_inputs(cfg, fw, fh, tmp, add, a, float(clips[i]["seconds"]), k)
         if not pop and lux[k]:
-            cur = _lux_window(vg, add, cur, k, fi, prepared[k][1], clips[i], rnd, starts[k], starts[k] + float(clips[i]["seconds"]),
+            end_k = starts[k] + float(clips[i]["seconds"])
+            cur = _lux_window(vg, add, cur, k, fi, prepared[k][1], clips[i], rnd, starts[k], end_k,
                               lay["frame"], members[k][1], progress, cfg, tmp)
+            _lux_sfx(out, starts[k], end_k, progress, cfg)
             continue
         if not pop:
             vg.append(f"[{fi}:v]{_video_prefix(clips[i])}{prepared[k][1]},scale={fw}:{fh},fps={fps},setpts=PTS-STARTPTS+{a}/TB{rnd}[f{k}];"
@@ -9155,6 +9178,9 @@ def _join(scene_files: list[Path], kinds: list[str], durs: list[float], cfg, dep
     scene_files, real = _unify_scenes(scene_files, durs, cfg, deps, tmp)
     if info is not None:
         info["expected"] = sum(real) - max(secs, 0.0) * max(len(real) - 1, 0) if len(real) > 1 else sum(real)
+        # بداية كل مشهد في الريل المضموم: كل انتقال يأكل مدته (وبلا انتقال تتتابع المدد)
+        step = max(secs, 0.0) if len(real) > 1 else 0.0
+        info["starts"] = [sum(real[:k]) - k * step for k in range(len(real))]
     if secs <= 0 or len(scene_files) < 2:
         lst = tmp / "scenes.txt"
         lst.write_text("".join(f"file '{f}'\n" for f in scene_files), encoding="utf-8")
@@ -9404,7 +9430,7 @@ RENDER_META_KEYS = (("render_roster", "roster"), ("render_roster_source", "roste
                     ("render_gemini_speakers", "gemini_speakers"), ("render_gemini_errors", "gemini_errors"),
                     ("render_gemini_cost", "gemini_cost"), ("render_bg_track", "bg_track"),
                     ("render_context_rebuild", "context_rebuild"), ("render_library_trusted", "library_trusted"))
-RENDER_KEYS = tuple(k for k, _ in RENDER_META_KEYS) + ("render_exact_selfcheck", "render_budget", "render_timing")
+RENDER_KEYS = tuple(k for k, _ in RENDER_META_KEYS) + ("render_exact_selfcheck", "render_budget", "render_timing", "render_sfx")
 
 
 def _saved_render_fields(draft: dict, speaker_meta: dict) -> dict:
@@ -9429,6 +9455,7 @@ def _render(path: Path, draft: dict, cfg, deps: Deps, reels_dir: Path, tmp: Path
             approx: list, notes: list | None = None) -> dict:
     rcfg, scfg = cfg.path("reel.render"), cfg.path("reel.script")
     budget_start(cfg)   # ساعة الميزانية تبدأ مع التركيب نفسه (#1922)
+    sfx_reset()
     prior_roster, rebuild_roster = _roster_prior(draft)   # قبل المسح: القائمة المحفوظة تُعاد (Q16)
     # S4: الخريطة المحفوظة تُعاد كالقائمة (بلا تنزيل الحلقة)؛ render_roster_rebuild يعيد بناءهما معًا
     prior_map = {} if rebuild_roster else {k: v for k, v in (draft.get("render_speaker_map") or {}).items() if isinstance(v, dict)}
@@ -9491,7 +9518,10 @@ def _render(path: Path, draft: dict, cfg, deps: Deps, reels_dir: Path, tmp: Path
     # التمريرة الأخيرة تكتب إلى ملف مؤقت لا إلى dest: dest هو ملف الريل السابق نفسه، وفشل حارس المدة يجب ألا يُتلفه
     final = tmp / "final.mp4"
     stage_mark("final")
-    music = _final_pass(joined, final, kinds, durs, cfg, deps, tmp, draft)
+    sfx_events = sfx_timeline(scene_files, join_info.get("starts") or [])
+    music = _final_pass(joined, final, kinds, durs, cfg, deps, tmp, draft, sfx=sfx_events)
+    if sfx_events:
+        draft["render_sfx"] = [{"t": t, "effect": e} for t, e in sfx_events]
     # للتمريرتين في _final_pass مسار صوت إلزامي، سواء خُلطت الموسيقى أم لا.
     stage_mark("quality")
     total = reel_quality.validate_mp4(
@@ -9569,8 +9599,91 @@ def shine_frames(cfg, logo: Path, tmp: Path) -> list[tuple[Path, float]]:
     return frames
 
 
+
+# ───────────────────── مؤثرات الحركة الصوتية (خطة «المجلس»، المرحلة 3؛ اختيار صاحب المشروع 9/12) ─────────────────────
+
+def sfx_mix_cfg(cfg) -> dict:
+    """إعداد مزج المؤثرات أو {} إن كان مطفأ."""
+    mc = cfg.path("reel.sfx.mix") or {}
+    return mc if mc.get("enabled") else {}
+
+
+def _sfx_key(path) -> str:
+    stem = Path(str(path)).stem
+    m = re.match(r"(scene_\d+)", stem)
+    return m.group(1) if m else stem
+
+
+def sfx_note(out, t: float, effect: str, cfg) -> None:
+    """يسجّل مؤثرًا عند الثانية t من المشهد الذي يُكتب إلى out (لا شيء والمزج مطفأ أو المؤثر بلا صيغة مختارة)."""
+    mc = sfx_mix_cfg(cfg)
+    if not mc or not (mc.get("pick") or {}).get(effect):
+        return
+    _SFX_EVENTS.setdefault(_sfx_key(out), []).append((float(t), effect))
+
+
+def sfx_reset() -> None:
+    _SFX_EVENTS.clear()
+
+
+def sfx_timeline(scene_files: list, starts: list[float]) -> list[tuple[float, str]]:
+    """(دالة خالصة على حالة التسجيل) لحظات المؤثرات بثواني الريل المضموم: لحظة المشهد + بدايته فيه، مرتبة. اللوحة المعادة
+    تكتب أحداثها مرة ثانية بالأزمنة نفسها، فيُحذف المكرر."""
+    out: set = set()
+    for f, s0 in zip(scene_files, starts):
+        for t, effect in _SFX_EVENTS.get(_sfx_key(f), []):
+            out.add((round(max(s0 + t, 0.0), 3), effect))
+    return sorted(out)
+
+
+def sfx_file(effect: str, cfg) -> Path | None:
+    """ملف الصيغة التي اختارها صاحب المشروع للمؤثر (reels/_sfx في المستودع الخاص)، أو None إن غاب."""
+    from . import reel_sfx
+    k = (sfx_mix_cfg(cfg).get("pick") or {}).get(effect)
+    if not k:
+        return None
+    f = reel_sfx.sfx_dir() / reel_sfx.file_name(effect, int(k), cfg)
+    return f if f.exists() and f.stat().st_size else None
+
+
+def sfx_audio(events: list[tuple[float, str]], first_index: int, cfg, src: str = "[0:a]",
+              label: str = "sfxmix") -> tuple[list[str], str]:
+    """(مدخلات، مرشح) يمزج المؤثرات فوق صوت الريل src: مدخل واحد لكل مؤثر مستعمل، ونسخة (asplit) لكل لحظة تُؤخَّر بـadelay
+    وتُضبط بمستواه (volume_db)، ثم amix بلا تطبيع (normalize=0) بطول الصوت الأصلي فلا ينخفض الكلام. مؤثر بلا ملف يُترك.
+    بلا لحظات صالحة ← ([]، "") فيبقى الصوت كما كان حرفًا."""
+    mc = sfx_mix_cfg(cfg)
+    vols = mc.get("volume_db") or {}
+    rate = cfg.path("reel.render.audio_rate", 48000)
+    files: dict[str, Path] = {}
+    for _, effect in events:
+        if effect not in files:
+            f = sfx_file(effect, cfg)
+            if f is not None:
+                files[effect] = f
+            else:
+                files[effect] = None
+    used = [(t, e) for t, e in events if files.get(e)]
+    if not used:
+        return [], ""
+    inputs, parts, legs = [], [], []
+    idx = first_index
+    for effect in dict.fromkeys(e for _, e in used):
+        times = [t for t, e in used if e == effect]
+        inputs += ["-i", str(files[effect])]
+        base = f"[{idx}:a]aresample={rate},aformat=channel_layouts=stereo,volume={_fmt(float(vols.get(effect, -12)))}dB"
+        names = [f"x{idx}_{j}" for j in range(len(times))]
+        parts.append(base + (f",asplit={len(times)}" + "".join(f"[{n}]" for n in names) if len(times) > 1 else f"[{names[0]}]"))
+        for n, t in zip(names, times):
+            ms = int(round(t * 1000))
+            parts.append(f"[{n}]adelay={ms}|{ms}[{n}d]")
+            legs.append(f"[{n}d]")
+        idx += 1
+    parts.append(f"{src}" + "".join(legs) + f"amix=inputs={len(legs) + 1}:normalize=0:duration=first[{label}]")
+    return inputs, ";".join(parts)
+
+
 def _final_pass(joined: Path, final: Path, kinds: list[str], durs: list[float], cfg, deps: Deps, tmp: Path,
-                draft: dict) -> str | None:
+                draft: dict, sfx: list | None = None) -> str | None:
     """التمريرة الأخيرة (الشعار والموسيقى) مستخرجة من _render لتُختبر وحدها (Issue #1592، R5h). تمرّر outro_start إلى
     logo_state/_logo_exprs: عند الختام ينتقل الشعار من الزاوية إلى موضع عبارة «تابعوا الموجز» المحذوفة بتيار مدخل ثانٍ
     للشعار مزاح زمنيًا (setpts) ومكرَّر آخر إطاره (eof_action=repeat) فيثبت إلى النهاية."""
@@ -9655,15 +9768,26 @@ def _final_pass(joined: Path, final: Path, kinds: list[str], durs: list[float], 
         # المدة المقيسة للمجمَّع تحدد بداية الاختفاء التدريجي؛ فشل القياس ← مجموع المدد ناقص الانتقالات
         seconds = deps.probe(joined) or (sum(durs) - transition_seconds(cfg) * max(len(durs) - 1, 0))
         music_in, audio_f = _music_mix(cfg, Path(MUSIC_DIR) / music, float(seconds))
-        deps.run(_base("-i", str(joined), *logo_in, "-i", str(logo), *music_in, *logo_static, *outro_in, *shine_in,
+        pre = ["-i", str(joined), *logo_in, "-i", str(logo), *music_in, *logo_static, *outro_in, *shine_in]
+        # المؤثرات تُمزج في صوت الريل قبل الموسيقى، فيخفض الضغط الجانبي الموسيقى تحتها كما تحت الكلام
+        sfx_in, sfx_f = sfx_audio(sfx or [], pre.count("-i"), cfg)
+        if sfx_f:
+            audio_f = sfx_f + ";" + audio_f.replace("[0:a]", "[sfxmix]", 1)
+        deps.run(_base(*pre, *sfx_in,
                        "-filter_complex", video_f + ";" + audio_f,
                        "-map", "[v]", "-map", "[a]", "-c:v", "libx264", "-preset", "veryfast",
                        "-crf", str(rcfg.get("crf", 22)), "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "128k",
                        "-ar", str(rcfg.get("audio_rate", 48000)), "-ac", "2", "-movflags", "+faststart", str(final)))
     else:
-        deps.run(_base("-i", str(joined), *logo_in, "-i", str(logo), *logo_static, *outro_in, *shine_in, "-filter_complex", video_f,
-                       "-map", "[v]", "-map", "0:a", "-c:v", "libx264", "-preset", "veryfast",
-                       "-crf", str(rcfg.get("crf", 22)), "-pix_fmt", "yuv420p", "-af", _loudnorm(cfg), "-c:a", "aac",
+        pre = ["-i", str(joined), *logo_in, "-i", str(logo), *logo_static, *outro_in, *shine_in]
+        sfx_in, sfx_f = sfx_audio(sfx or [], pre.count("-i"), cfg)
+        # بلا مؤثرات الأمر كما كان حرفًا (-map 0:a و-af)؛ معها يُمزج الصوت في filter_complex ثم loudnorm نفسه
+        amap, aflt = (["-map", "[a]"], []) if sfx_f else (["-map", "0:a"], ["-af", _loudnorm(cfg)])
+        if sfx_f:
+            video_f += ";" + sfx_f + f";[sfxmix]{_loudnorm(cfg)}[a]"
+        deps.run(_base(*pre, *sfx_in, "-filter_complex", video_f,
+                       "-map", "[v]", *amap, "-c:v", "libx264", "-preset", "veryfast",
+                       "-crf", str(rcfg.get("crf", 22)), "-pix_fmt", "yuv420p", *aflt, "-c:a", "aac",
                        "-b:a", "128k", "-ar", str(rcfg.get("audio_rate", 48000)), "-ac", "2", "-movflags", "+faststart",
                        str(final)))
     return music

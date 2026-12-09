@@ -14475,3 +14475,100 @@ def test_reel_sfx_0912() -> None:
 def _real_load_config_for_sfx():
     from src.config import load_config as real
     return real()
+
+
+def test_reel_sfx_mix_0912():
+    """مزج المؤثرات التي اختارها صاحب المشروع (9/12): لحظاتها بأزمنة الحركة الفاخرة، وتحويلها إلى ثواني الريل ببدايات المشاهد،
+    ومزجها فوق الصوت بلا تطبيع (مع ffmpeg حقيقي إن وُجد)."""
+    import shutil
+    import subprocess
+    import tempfile
+    from src import config as cfg_mod, reel_render, reel_sfx
+    cfg = load_config()
+    mix = cfg["reel"]["sfx"]["mix"]
+    real = _real_load_config_for_sfx()
+    check("sfx mix: الإنتاج مفعّل باختيار صاحب المشروع",
+          real.path("reel.sfx.mix.enabled") is True
+          and real.path("reel.sfx.mix.pick") == {"enter": 3, "exit": 2, "tick": 1, "shine": 2, "riser": 3}
+          and real.path("reel.render.version") >= 103)
+    reel_render.sfx_reset()
+    reel_render.sfx_note(Path("/x/scene_3.mp4"), 1.0, "enter", cfg)
+    check("sfx mix: مطفأ ← لا تسجيل", not reel_render._SFX_EVENTS)
+    mix["enabled"] = True
+    cfg["reel"]["render"]["panel"]["lux"]["enabled"] = True
+    cfg["reel"]["render"]["panel"]["border"]["enabled"] = True
+    old_dir = cfg_mod.REELS_DIR
+    tmp = Path(tempfile.mkdtemp())
+    try:
+        cfg_mod.REELS_DIR = tmp / "reels"
+        reel_render._lux_sfx(Path("/x/scene_3_redo.mp4"), 2.0, 10.0, (1, 3), cfg)
+        reel_render._lux_sfx(Path("/x/scene_3.mp4"), 2.0, 10.0, (1, 3), cfg)   # اللوحة المعادة بالأزمنة نفسها
+        lc = reel_render.lux_cfg(cfg)
+        draw = float(lc["border"]["draw"])
+        tl = reel_render.sfx_timeline([Path("/t/scene_1.mp4"), Path("/t/scene_3.mp4")], [0.0, 5.0])
+        expect = sorted([(7.0, "enter"), (round(7.0 + draw, 3), "shine"), (round(15.0 - float(lc["shrink"]), 3), "exit"),
+                         (round(15.0 - 0.08, 3), "tick")])
+        check("sfx mix: لحظات النافذة بثواني الريل بلا تكرار", tl == expect, tl)
+        reel_render.sfx_reset()
+        reel_render._lux_sfx(Path("/x/scene_2.mp4"), 0.0, 6.0, None, cfg)
+        check("sfx mix: بلا مؤشر أسئلة ← بلا نقرة",
+              "tick" not in {e for _, e in reel_render.sfx_timeline([Path("scene_2.mp4")], [0.0])})
+        reel_render.sfx_reset()
+        reel_render.sfx_note(Path("scene_0.mp4"), -1.0, "riser", cfg)
+        check("sfx mix: لحظة قبل أول الريل تُحصر عند الصفر",
+              reel_render.sfx_timeline([Path("scene_0.mp4")], [0.0]) == [(0.0, "riser")])
+        ins, flt = reel_render.sfx_audio([(1.0, "enter")], 3, cfg)
+        check("sfx mix: ملف غائب ← لا مزج فيبقى الصوت كما كان", ins == [] and flt == "")
+        folder = reel_sfx.sfx_dir()
+        folder.mkdir(parents=True)
+        ff = shutil.which("ffmpeg")
+        for e, k in mix["pick"].items():
+            f = folder / reel_sfx.file_name(e, k, cfg)
+            if ff:
+                subprocess.run([ff, "-y", "-loglevel", "error", "-f", "lavfi", "-i", "sine=f=880:d=0.4", f], check=True)
+            else:
+                f.write_bytes(b"ID3")
+        ins, flt = reel_render.sfx_audio([(1.0, "enter"), (3.0, "enter"), (2.0, "tick")], 2, cfg)
+        check("sfx mix: مدخل لكل مؤثر ونسخة لكل لحظة",
+              ins.count("-i") == 2 and "[2:a]" in flt and "[3:a]" in flt and "asplit=2" in flt
+              and "adelay=1000|1000" in flt and "adelay=3000|3000" in flt and "adelay=2000|2000" in flt
+              and "amix=inputs=4:normalize=0:duration=first[sfxmix]" in flt, flt)
+        check("sfx mix: المستوى من الإعداد", f"volume={reel_render._fmt(float(mix['volume_db']['enter']))}dB" in flt, flt)
+        if ff:
+            src = tmp / "base.wav"
+            subprocess.run([ff, "-y", "-loglevel", "error", "-f", "lavfi", "-i", "anullsrc=r=48000:cl=stereo", "-t", "4", src],
+                           check=True)
+            outw = tmp / "mixed.wav"
+            ins, flt = reel_render.sfx_audio([(2.0, "enter")], 1, cfg)
+            subprocess.run([ff, "-y", "-loglevel", "error", "-i", src, *ins, "-filter_complex", flt, "-map", "[sfxmix]", outw],
+                           check=True)
+            import wave
+            import struct
+            with wave.open(str(outw)) as w:
+                rate, n = w.getframerate(), w.getnframes()
+                data = w.readframes(n)
+            vals = struct.unpack(f"<{len(data) // 2}h", data)
+
+            def peak(a, b):
+                return max(abs(v) for v in vals[int(a * rate) * 2:int(b * rate) * 2])
+            check("sfx mix (ffmpeg): صامت قبل اللحظة ومسموع عندها وبطول الأصل",
+                  peak(0, 1.9) == 0 and peak(2.0, 2.4) > 500 and abs(n / rate - 4.0) < 0.05, (peak(0, 1.9), peak(2.0, 2.4), n / rate))
+            # التمريرة الأخيرة كاملة: الأمر يُقبل والمؤثر يُسمع في الريل الناتج عند لحظته فوق صوت صامت
+            W, H, fps = (int(cfg.path("reel.render.width")), int(cfg.path("reel.render.height")), cfg.path("reel.render.fps"))
+            joined, final = tmp / "joined.mp4", tmp / "final.mp4"
+            subprocess.run([ff, "-y", "-loglevel", "error", "-f", "lavfi", "-i", f"color=c=black:s={W}x{H}:r={fps}:d=4",
+                            "-f", "lavfi", "-i", "anullsrc=r=48000:cl=stereo", "-t", "4", "-pix_fmt", "yuv420p", joined], check=True)
+            reel_render._final_pass(joined, final, ["clip"], [4.0], cfg, reel_render.Deps().resolved(cfg), tmp,
+                                    {"id": "sfxmix"}, sfx=[(2.0, "tick")])
+            fw = tmp / "final.wav"
+            subprocess.run([ff, "-y", "-loglevel", "error", "-i", final, "-ac", "1", "-ar", "8000", fw], check=True)
+            with wave.open(str(fw)) as w:
+                r2, n2 = w.getframerate(), w.getnframes()
+                d2 = struct.unpack(f"<{n2}h", w.readframes(n2))
+            q1 = max(abs(v) for v in d2[: int(1.5 * r2)])
+            q2 = max(abs(v) for v in d2[int(1.95 * r2): int(2.5 * r2)])
+            check("sfx mix (ffmpeg): التمريرة الأخيرة تمزج المؤثر عند لحظته", q2 > 200 and q2 > 10 * max(q1, 1), (q1, q2))
+    finally:
+        cfg_mod.REELS_DIR = old_dir
+        reel_render.sfx_reset()
+        shutil.rmtree(tmp, ignore_errors=True)

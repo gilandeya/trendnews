@@ -65,6 +65,10 @@ def load_config(path=None):
     sg = ((cfg.get("reel") or {}).get("sfx") or {}).get("generate")
     if isinstance(sg, dict):
         sg["enabled"] = False
+    # مزج المؤثرات (9/12) يغيّر أمر التمريرة الأخيرة؛ test_reel_sfx_mix_0912 يعيده
+    sm = ((cfg.get("reel") or {}).get("sfx") or {}).get("mix")
+    if isinstance(sm, dict):
+        sm["enabled"] = False
     # حكم العناوين القديم (الصلة واللقطات معًا) في الاختبارات: g339 يثبّت فلاتره الثلاثة؛ test_reel_scenario_fallbacks_1313 يقرأ
     # config.yaml الحقيقي فيثبّت require_footage_title: false في الإنتاج
     # ترتيب فيديوهات الموضوع بنداء Haiku (قضية 1938) نداء إضافي تعدّه اختبارات meta_qa القديمة؛ test_meta_qa_depth_1938 يطلبه
