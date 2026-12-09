@@ -61,6 +61,10 @@ def load_config(path=None):
     # إشعار صاحب المشروع في الصندوق (16/11) نداءات GitHub إضافية تكسر عدّادات اختبارات قديمة؛ test_meta_notify_remaining يطلبه
     if isinstance(cfg.get("notifications"), dict):
         cfg["notifications"]["mention"] = ""
+    # توليد مؤثرات الريل (9/12) طلبات ElevenLabs من تشغيلة التركيب؛ test_reel_sfx_0912 يطلبه بطلب مزيَّف
+    sg = ((cfg.get("reel") or {}).get("sfx") or {}).get("generate")
+    if isinstance(sg, dict):
+        sg["enabled"] = False
     # حكم العناوين القديم (الصلة واللقطات معًا) في الاختبارات: g339 يثبّت فلاتره الثلاثة؛ test_reel_scenario_fallbacks_1313 يقرأ
     # config.yaml الحقيقي فيثبّت require_footage_title: false في الإنتاج
     # ترتيب فيديوهات الموضوع بنداء Haiku (قضية 1938) نداء إضافي تعدّه اختبارات meta_qa القديمة؛ test_meta_qa_depth_1938 يطلبه
