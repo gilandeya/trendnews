@@ -1486,12 +1486,17 @@ def scene_review_lines(rec: dict, cfg) -> list[str]:
 
 OPTIONS_TOOL = {
     "name": "cartoon_options",
-    "description": "أفكار مختلفة لمشهد كاريكاتيري واحد يلخّص ما يقوله المحللون",
+    "description": "فكرة كاريكاتير لكل عنوان من عناوين الهوك: أجزاء المشهد وهيئتها وموضعها على الشاشة",
     "input_schema": {"type": "object", "properties": {
         "options": {"type": "array", "items": {"type": "object", "properties": {
-            "idea_ar": {"type": "string", "description": "المشهد بجملة واحدة"},
+            "title_n": {"type": "integer", "description": "رقم عنوان الهوك الذي تقوم عليه الفكرة (1، 2، 3)"},
+            "parts": {"type": "array", "description": "أجزاء المشهد، كل جزء مجموعة في موضع واحد",
+                      "items": {"type": "object", "properties": {
+                          "desc_ar": {"type": "string", "description": "من/ما في الجزء وهيئته وما يفعل، بعبارة قصيرة"},
+                          "side": {"type": "string", "enum": ["right", "left", "center"]}},
+                          "required": ["desc_ar", "side"]}},
             "basis_ar": {"type": "string", "description": "الإجابات التي يقوم عليها"}},
-            "required": ["idea_ar", "basis_ar"]}}},
+            "required": ["title_n", "parts", "basis_ar"]}}},
         "required": ["options"]},
 }
 
@@ -1574,17 +1579,43 @@ def topic_options(topic_title: str, titles: list[str], questions: list[dict], bi
     except Exception as exc:  # noqa: BLE001 -- الخيارات إضافة: القضية تُفتح بدونها
         log.warning("تعذّرت أفكار الكاريكاتير: %s", str(exc)[:150])
         return []
-    out = []
-    for g in got:
-        if isinstance(g, dict) and str(g.get("idea_ar") or "").strip():
-            out.append({"idea_ar": " ".join(str(g["idea_ar"]).split()), "basis_ar": " ".join(str(g.get("basis_ar") or "").split())})
+    return clean_options(got, titles, n, cfg)
+
+
+def clean_options(got: list, titles: list[str], n: int, cfg) -> list[dict]:
+    """(دالة خالصة) طلب صاحب المشروع 9/12: الأفكار الرئيسية لا وصف برومبت، فكرة لكل عنوان من عناوين الهوك بترتيبها، أجزاؤها بهيئتها
+    وموضعها على الشاشة. فكرة بلا أجزاء أو برقم عنوان غير معروف أو مكرر تُترك؛ idea_ar يُبنى في الكود من الأجزاء («… (يمين الشاشة) و…»).
+    رد بالشكل القديم (idea_ar وحده) يُقبل كما كان."""
+    sides = (bcfg(cfg).get("options") or {}).get("sides") or {"right": "يمين الشاشة", "left": "يسار الشاشة", "center": "وسط الشاشة"}
+    by_title: dict = {}
+    loose = []
+    for g in llm.tool_json(got, list) or []:
+        if not isinstance(g, dict):
+            continue
+        basis = " ".join(str(g.get("basis_ar") or "").split())
+        parts = [p for p in (llm.tool_json(g.get("parts"), list) or []) if isinstance(p, dict) and str(p.get("desc_ar") or "").strip()]
+        if parts:
+            try:
+                tn = int(g.get("title_n"))
+            except (TypeError, ValueError):
+                continue
+            if not 1 <= tn <= len(titles or []) or tn in by_title:
+                continue
+            clean = [{"desc_ar": " ".join(str(p["desc_ar"]).split()), "side": p.get("side") if p.get("side") in sides else "center"}
+                     for p in parts]
+            idea = " و".join(f"{p['desc_ar']} ({sides[p['side']]})" for p in clean)
+            by_title[tn] = {"idea_ar": idea, "basis_ar": basis, "title_n": tn, "title": titles[tn - 1], "parts": clean}
+        elif str(g.get("idea_ar") or "").strip():
+            loose.append({"idea_ar": " ".join(str(g["idea_ar"]).split()), "basis_ar": basis})
+    out = [by_title[k] for k in sorted(by_title)] or loose
     return out[:n]
 
 
 def option_text(opt: dict) -> str:
     """نص الخيار المعلَّم كما يُعطى لـOpus تعليماتٍ."""
     basis = f" (يقوم على: {opt['basis_ar']})" if opt.get("basis_ar") else ""
-    return f"{opt.get('idea_ar', '')}{basis}"
+    about = f"الفكرة عن العنوان «{opt['title']}»: " if opt.get("title") else ""
+    return f"{about}{opt.get('idea_ar', '')}{basis}"
 
 
 def brief_concept(script: dict, brief: dict, cfg, client=None) -> tuple[dict | None, str]:

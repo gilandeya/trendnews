@@ -2227,6 +2227,14 @@ start/end offsets (`split_windows`، حتى `max_minutes`) وتعليمة `note`
 مع اكتمال الانفتاح والخروج مع الانطواء (`_spark_sfx`). لا يتسع المقطع ← الحركة الفاخرة القديمة. `panel.lux.spark.enabled: false` ← كما كان.
 `render_version` = 106 (للقادم فقط، S11). الاختبار `tests/test_youtube.py:test_reel_spark_0912` (فيه ffmpeg حقيقي).
 
+## أفكار الكاريكاتير فكرة لكل عنوان بأجزائها ومواضعها (طلب صاحب المشروع 9/12) — `reel_cartoon.clean_options`
+
+الخيارات الثلاثة في قضية اختيار الأسئلة كانت أوصافًا طويلة كبرومبت. `OPTIONS_TOOL` صار لكل فكرة `title_n` (رقم عنوان الهوك الذي تقوم عليه) و`parts`
+(كل جزء `desc_ar` من فيه وهيئته وما يفعل، و`side` right|left|center)؛ `clean_options` (خالصة) يأخذ فكرة واحدة لكل عنوان بترتيب العناوين ويترك المكرر
+وغير المعروف، ويبني الجملة في الكود «… (يمين الشاشة) و… (يسار الشاشة)» (`brief.options.sides`)، ويقبل الرد القديم (idea_ar وحده). القضية تعرض
+العنوان فوق فكرته (`texts.cartoon_box_title`) بلا «يقوم على»، و`option_text` يضع العنوان في تعليمات الرسم. الاختبار
+`tests/test_youtube.py:test_cartoon_title_ideas_0912`.
+
 ## Retired paths
 
 - **«مقال» (`src/article.py`, label `مقال`, `.github/workflows/article.yml`) and «طلب» (`src/request.py`, label `طلب`

@@ -14738,6 +14738,36 @@ def test_reel_sfx_designed_0912() -> None:
           and all("dry" in v["prompt"] and "no music" in v["prompt"] for v in real.path("reel.sfx.generate.effects").values()))
 
 
+def test_cartoon_title_ideas_0912() -> None:
+    """أفكار الكاريكاتير الرئيسية (طلب صاحب المشروع 9/12): فكرة لكل عنوان من عناوين الهوك بترتيبها، أجزاء المشهد بهيئتها وموضعها على الشاشة
+    لا وصف برومبت، والجملة تُبنى في الكود؛ رقم عنوان مكرر أو غير معروف يُترك؛ والقضية تعرض العنوان فوق فكرته، والتعليمات تحمل العنوان."""
+    from src import meta_qa, reel_cartoon
+    from src.config import load_config as real_load
+    real = real_load()
+    titles = ["هل يشعل خامنئي حربًا مع نتنياهو؟", "آيزنكوت حائر بين الطرفين", "من يربح من الشجار؟"]
+    got = [{"title_n": 2, "basis_ar": "1", "parts": [{"desc_ar": "آيزنكوت في وضعية حيرة يحك شعر رأسه", "side": "left"}]},
+           {"title_n": 1, "basis_ar": "2 و3", "parts": [{"desc_ar": "خامنئي ممسكًا برقبة نتنياهو ونتنياهو ممسك برقبته في وضع شجار",
+                                                        "side": "right"},
+                                                       {"desc_ar": "آيزنكوت يحك رأسه", "side": "left"}]},
+           {"title_n": 1, "basis_ar": "", "parts": [{"desc_ar": "مكرر", "side": "right"}]},
+           {"title_n": 9, "basis_ar": "", "parts": [{"desc_ar": "عنوان غير معروف", "side": "right"}]},
+           {"title_n": 3, "basis_ar": "", "parts": '[{"desc_ar": "ترامب يتفرّج مبتسمًا", "side": "nowhere"}]'}]
+    out = reel_cartoon.clean_options(got, titles, 3, real)
+    check("cti: فكرة لكل عنوان بترتيب العناوين", [o["title_n"] for o in out] == [1, 2, 3], out)
+    check("cti: الجملة من الأجزاء بمواضعها", out[0]["idea_ar"] == "خامنئي ممسكًا برقبة نتنياهو ونتنياهو ممسك برقبته في وضع شجار "
+          "(يمين الشاشة) وآيزنكوت يحك رأسه (يسار الشاشة)", out[0]["idea_ar"])
+    check("cti: موضع غير معروف ← الوسط، والأجزاء نصًا JSON تُقرأ", out[2]["idea_ar"] == "ترامب يتفرّج مبتسمًا (وسط الشاشة)", out[2])
+    check("cti: التعليمات تحمل العنوان", reel_cartoon.option_text(out[1]).startswith(f"الفكرة عن العنوان «{titles[1]}»"))
+    check("cti: الشكل القديم يُقبل", [o["idea_ar"] for o in reel_cartoon.clean_options([{"idea_ar": "أ"}], titles, 3, real)] == ["أ"])
+    qa = {"titles": titles, "questions": [], "bites": [], "cartoon_options": out}
+    topic = {"id": "tcti", "title": "حدث", "blocs": [], "orientations": 0, "minutes": 1, "channels": [], "videos": []}
+    body = meta_qa.issue_body(topic, {"date": "2026-12-09"}, qa, real, full_bites=[])
+    check("cti: القضية تعرض العنوان فوق فكرته بلا «يقوم على»", f"**{titles[0]}**<br>خامنئي" in body and "يقوم على" not in body
+          and body.count("<!-- mcartoon:") == 3, body)
+    check("cti: البرومبت يطلب فكرة لكل عنوان بأجزاء ومواضع", "لكل عنوان" in real.path("reel.cartoon.brief.options.system")
+          and "يسار الشاشة" in real.path("reel.cartoon.brief.options.sides.left"))
+
+
 def test_reel_cartoon_brief_0912() -> None:
     """كاريكاتير بتوجيه صاحب المشروع (طلبه 9/12): ثلاث أفكار في قضية اختيار الأسئلة، أو تعليق «/كاريكاتور» بتعليماته يغلبها؛ من النص يكتب
     Opus برومبت Gemini، ثم يرى الرسم فيوافق أو يعدّل البرومبت فيُرسم مرة أخيرة."""

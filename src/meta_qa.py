@@ -1022,7 +1022,11 @@ def issue_body(topic: dict, data: dict, qa: dict, cfg, full_bites: list | None =
         mark = "x" if (reel_cartoon.bcfg(cfg).get("options") or {}).get("default_checked", False) else " "
         lines += [t.get("cartoon_header", "### 🎨 كاريكاتير الهوك"), "", t.get("cartoon_explainer", ""), ""]
         for k, opt in enumerate(qa["cartoon_options"]):
-            text = t.get("cartoon_box", "{idea} ({basis})").format(idea=opt.get("idea_ar", ""), basis=opt.get("basis_ar", ""))
+            # فكرة لكل عنوان (طلب صاحب المشروع 9/12): العنوان فوق الفكرة، والفكرة أجزاء المشهد بهيئتها ومواضعها بلا وصف برومبت
+            if opt.get("title"):
+                text = t.get("cartoon_box_title", "{title}: {idea}").format(title=opt["title"], idea=opt.get("idea_ar", ""))
+            else:
+                text = t.get("cartoon_box", "{idea} ({basis})").format(idea=opt.get("idea_ar", ""), basis=opt.get("basis_ar", ""))
             lines.append(f"- [{mark if k == 0 else ' '}] {text} <!-- mcartoon:{k} -->")
         lines.append("")
     if gone:
