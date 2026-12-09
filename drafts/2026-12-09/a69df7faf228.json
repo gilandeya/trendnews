@@ -1,7 +1,7 @@
 {
   "id": "a69df7faf228",
   "created_at": "2026-12-09T09:40:48.203272+00:00",
-  "status": "pending",
+  "status": "approved_script",
   "origin": "analysis",
   "format": "reel",
   "script_status": "ready",
@@ -489,7 +489,8 @@
         "enter": "right",
         "path": "drafts/2026-12-09/a69df7faf228-cartoon-2.png"
       }
-    ]
+    ],
+    "approved": true
   },
   "reel_bg": {
     "url": "https://www.aljazeera.net/wp-content/uploads/2026/11/2303710508-1-1795191786.jpg?resize=570,380&quality=80",
@@ -530,7 +531,8 @@
         "end": 29,
         "impact": 1,
         "desc": "لقطة خارجية لمبنى الكنيست الإسرائيلي في القدس تعلوه الأعلام الإسرائيلية وتحيط به الأشجار"
-      }
+      },
+      "picked": true
     },
     {
       "video_id": "-HWEk6XXqv0",
@@ -771,5 +773,8 @@
     "gemini": 0.2493
   },
   "review_issue": 2139,
-  "stage2_issue": 2139
+  "stage2_issue": 2139,
+  "render_status": "queued",
+  "approved_script_at": "2026-12-09T09:54:28.810844+00:00",
+  "hook_picked": 0
 }
