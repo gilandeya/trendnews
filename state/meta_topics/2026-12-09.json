@@ -1491,7 +1491,728 @@
     }
    ],
    "qa_requested_at": "2026-12-09T13:06:10.757469+00:00",
-   "selected_from": 2133
+   "selected_from": 2133,
+   "topic_issue": 2144,
+   "qa": {
+    "attempts": 1,
+    "at": "2026-12-09T13:08:10.637703+00:00",
+    "videos": [
+     {
+      "video_id": "HaHUYl0nLp4",
+      "channel": "Iran International",
+      "bloc": "persian",
+      "minutes": 44.0,
+      "bites": 4,
+      "rejected": 0
+     },
+     {
+      "video_id": "BqJWqCnlju4",
+      "channel": "سكاي نيوز عربية",
+      "bloc": "arabic",
+      "minutes": 19.0,
+      "bites": 10,
+      "rejected": 0
+     },
+     {
+      "video_id": "qlLbugHaNRw",
+      "channel": "ILTV",
+      "bloc": "israeli",
+      "minutes": 17.0,
+      "bites": 2,
+      "rejected": 0
+     },
+     {
+      "video_id": "rvEdSTVOmEU",
+      "channel": "CGTN",
+      "bloc": "english",
+      "minutes": 9.1,
+      "bites": 6,
+      "rejected": 0
+     },
+     {
+      "video_id": "t3lYMuSJY1Q",
+      "channel": "CCTV中文",
+      "bloc": "chinese",
+      "minutes": 8.2,
+      "bites": 1,
+      "rejected": 0
+     },
+     {
+      "video_id": "nYZuXi3XlOQ",
+      "channel": "CNN Türk",
+      "bloc": "turkish",
+      "minutes": 8.1,
+      "bites": 3,
+      "rejected": 0
+     },
+     {
+      "video_id": "APgbaRdBb4s",
+      "channel": "BBC Persian",
+      "bloc": "persian",
+      "minutes": 19.0,
+      "bites": 0,
+      "rejected": 2,
+      "rejected_why": {
+       "ترجمة صوتية بلغة غير العربية فوق المتحدث": 2
+      }
+     }
+    ],
+    "video_scores": {
+     "3xXHSwzAKp4": 0,
+     "x0gT9aQ-Dk8": 2,
+     "-9e1UwjKl-E": 0,
+     "APgbaRdBb4s": 3,
+     "t3lYMuSJY1Q": 2,
+     "rvEdSTVOmEU": 2,
+     "nYZuXi3XlOQ": 2,
+     "Kd8ZXdW-RkI": 0,
+     "tw1H0ceZWE0": 1,
+     "fsfPMe1hCW0": 2,
+     "GGPDODi63-I": 2,
+     "JN20oqd1WRQ": 0,
+     "uFakTLoJOeM": 2,
+     "BfVDb0nK5lI": 2,
+     "QVxGaMqqdOs": 3,
+     "qlLbugHaNRw": 3,
+     "xVX56mtZw7s": 2,
+     "3Vga6XH4lUs": 3,
+     "HaHUYl0nLp4": 3,
+     "KsqEqzny78I": 3,
+     "n291mA7r9vM": 3,
+     "Eo8uml1jGec": 2,
+     "axSXl2ElIjA": 0,
+     "X9AjXpuly7I": 2,
+     "UOS2p80k4dw": 0,
+     "H1sBqO-OL70": 2,
+     "BqJWqCnlju4": 3,
+     "xyqx1b6TUXU": 2
+    },
+    "gemini_cost": 0.8842,
+    "gemini_rejected": 2,
+    "channels": 6,
+    "answer_channels": 5,
+    "originals": [
+     {
+      "bite_id": "qlLbugHaNRw:g246",
+      "source_channel": "",
+      "found": false,
+      "queries": [
+       "ישראל כ״ץ איראן ממשלה חדשה גדי איזנקוט",
+       "Israel Katz Gadi Eisenkot new government Iran strike",
+       "ישראל כ״ץ הודעה תקיפה משותפת איראן ממשלה",
+       "Israel Katz"
+      ],
+      "candidate": "CUg48eMrJHA",
+      "candidates": [
+       "KsqEqzny78I",
+       "M1rVc-xuQ6o",
+       "CUg48eMrJHA"
+      ],
+      "reason": "لم يُعثر على الكلام"
+     },
+     {
+      "bite_id": "qlLbugHaNRw:g257",
+      "source_channel": "",
+      "found": false,
+      "queries": [
+       "גדי איזנקוט נתניהו טראמפ איראן מבצע צבאי מתואם",
+       "Gadi Eisenkot Netanyahu Trump coordinated military operation Iran",
+       "גדי איזנקוט נאום איראן תקיפה מתואמת",
+       "Gadi Eisenkot"
+      ],
+      "candidate": "9Wt90E9peAU",
+      "candidates": [
+       "YPouCsgUK9E",
+       "KsqEqzny78I",
+       "9Wt90E9peAU"
+      ],
+      "reason": "لم يُعثر على الكلام"
+     },
+     {
+      "bite_id": "rvEdSTVOmEU:g344",
+      "source_channel": "",
+      "found": false,
+      "queries": [
+       "علی‌اکبر دارینی نتانیاهو آیزنکوت ایران",
+       "Ali Akbar Dareini Netanyahu Eisenkot Iran strike",
+       "علی اکبر دارینی مصاحبه اسرائیل ایران",
+       "Ali Akbar Dareini"
+      ],
+      "candidate": "VbvKiA54AdM",
+      "candidates": [
+       "G7h_a-Dk-7I",
+       "n5nLbf2i7Wk",
+       "VbvKiA54AdM"
+      ],
+      "reason": "زمن غير صالح"
+     }
+    ],
+    "originals_found": 0,
+    "read_dropped": 3,
+    "read_dropped_speakers": [
+     "علي أكبر داريني",
+     "غادي آيزنكوت",
+     "يسرائيل كاتس"
+    ],
+    "source": "gemini",
+    "failures": [],
+    "unproven": 0,
+    "audit": {
+     "checked": 23,
+     "errors": 0,
+     "dropped": [
+      {
+       "bite_id": "HaHUYl0nLp4:g1140",
+       "channel": "Iran International",
+       "reason": "ملخّص النقطة ينسبها إلى شخص آخر: مقدّم البرنامج"
+      },
+      {
+       "bite_id": "rvEdSTVOmEU:g380",
+       "channel": "CGTN",
+       "reason": "اقتباس مبتور — يبدأ من منتصف جملة (and that they will...)"
+      },
+      {
+       "bite_id": "rvEdSTVOmEU:g932",
+       "channel": "CGTN",
+       "reason": "اقتباس مبتور — يبدأ بأداة ربط (but) ويتعلق بسياق سابق"
+      },
+      {
+       "bite_id": "nYZuXi3XlOQ:g666",
+       "channel": "CNN Türk",
+       "reason": "اقتباس مبتور — مبتور من آخره (الجملة لم تكتمل)"
+      },
+      {
+       "bite_id": "nYZuXi3XlOQ:g855",
+       "channel": "CNN Türk",
+       "reason": "اقتباس مبتور — مبتور من آخره (الجملة لم تكتمل)"
+      }
+     ]
+    },
+    "plan": {
+     "attempts": [
+      {
+       "model": "claude-sonnet-5",
+       "stop_reason": "tool_use",
+       "bites": 18,
+       "rows": 5,
+       "raw_type": "list",
+       "answers": 19,
+       "bad_n": 0,
+       "error": ""
+      }
+     ]
+    },
+    "verify": {
+     "checked": 17,
+     "ok": 13,
+     "no_match": 2,
+     "failed": 2,
+     "no_text": 0,
+     "left": 0,
+     "audio_seconds": 914,
+     "skipped": "",
+     "unit_log": [
+      {
+       "unit": "rvEdSTVOmEU@1368",
+       "seconds": 64,
+       "cut": false,
+       "kb": 2256,
+       "sections": 1
+      },
+      {
+       "unit": "HaHUYl0nLp4@1845",
+       "seconds": 78,
+       "cut": false,
+       "kb": 0,
+       "sections": 0
+      },
+      {
+       "unit": "HaHUYl0nLp4@620",
+       "seconds": 91,
+       "cut": false,
+       "kb": 1280,
+       "sections": 1
+      },
+      {
+       "unit": "rvEdSTVOmEU@883",
+       "seconds": 171,
+       "cut": false,
+       "kb": 0,
+       "sections": 1
+      },
+      {
+       "unit": "BqJWqCnlju4@130",
+       "seconds": 105,
+       "cut": false,
+       "kb": 2170,
+       "sections": 1
+      },
+      {
+       "unit": "BqJWqCnlju4@542",
+       "seconds": 133,
+       "cut": false,
+       "kb": 3072,
+       "sections": 1
+      },
+      {
+       "unit": "t3lYMuSJY1Q@876",
+       "seconds": 240,
+       "cut": true,
+       "kb": 0,
+       "sections": 0
+      },
+      {
+       "unit": "BqJWqCnlju4@291",
+       "seconds": 294,
+       "cut": false,
+       "kb": 10456,
+       "sections": 1
+      },
+      {
+       "unit": "BqJWqCnlju4@1219",
+       "seconds": 111,
+       "cut": false,
+       "kb": 1884,
+       "sections": 1
+      },
+      {
+       "unit": "BqJWqCnlju4@1320",
+       "seconds": 98,
+       "cut": false,
+       "kb": 1280,
+       "sections": 1
+      },
+      {
+       "unit": "HaHUYl0nLp4@2434",
+       "seconds": 71,
+       "cut": false,
+       "kb": 0,
+       "sections": 1
+      },
+      {
+       "unit": "BqJWqCnlju4@790",
+       "seconds": 236,
+       "cut": false,
+       "kb": 768,
+       "sections": 1
+      }
+     ],
+     "cut_off": 1,
+     "units": 12,
+     "download_error": "ClipDownloadError: فشلت كل الدرجات: ERROR: [youtube] HaHUYl0nLp4: Sign in to confirm you’re not a bot. This helps protect our community. Us",
+     "seconds": 423
+    },
+    "capped": 4,
+    "selected_seconds": 101.7,
+    "cartoon_options": [
+     {
+      "idea_ar": "رئيس الحكومة الإسرائيلية الجديدة غادي آيزنكوت يجلس خلف المقود مكان رئيس الوزراء الإسرائيلي السابق بنيامين نتنياهو، الذي يقف على الرصيف يلوّح له، بينما تبقى السيارة على الطريق نفسه المتجه نحو قباب منشأة نووية إيرانية في الأفق، ويجلس الرئيس الأمريكي دونالد ترامب في المقعد المجاور ممسكًا بالخريطة.",
+      "basis_ar": "تقوم على إجابات آرون ماتيه (1) وكوبي لافي (3) عن غياب أي تغيير جوهري أو خلاف حقيقي بين آيزنكوت ونتنياهو وترامب، وعلى إجابتَي إيلي نيسان (10) ووائل محمود (11) عن التنسيق مع واشنطن وأن ترامب يريد إدارة المعركة وفق رؤيته."
+     },
+     {
+      "idea_ar": "رئيس الحكومة الإسرائيلية الجديدة غادي آيزنكوت يرتدي قفازًا مخمليًا فوق قبضة حديدية، ويشدّ بهدوء حزامًا يلتفّ حول منشأة نووية إيرانية، بينما يظهر رئيس الوزراء الإسرائيلي السابق بنيامين نتنياهو خلفه وهو يقرع طبلًا ضخمًا بحماس صاخب.",
+      "basis_ar": "تقوم على إجابتَي إيلي الهندي (4) و(7) عن تعامل آيزنكوت بالقوة الناعمة واحتواء إيران بالعقوبات والضربات المحدودة دون اندفاع نتنياهو، وعلى إجابة حسين بنائي (9) بأنه ليس حمامة سلام، وإجابة كوبي لافي (6) بأن نفي رغبته في الحرب تضليل للرأي العام."
+     },
+     {
+      "idea_ar": "رئيس الحكومة الإسرائيلية الجديدة غادي آيزنكوت يجلس في المقعد الخلفي لدراجة ترادفية ويدوّس بقوة، بينما يمسك الرئيس الأمريكي دونالد ترامب في المقعد الأمامي بالمقود وحده ويحدد الاتجاه.",
+      "basis_ar": "تقوم على إجابتَي لي شاو شيان (2) و(5) بأن الحكومة الجديدة ستكون أكثر انصياعًا لواشنطن ولن تهاجم إيران وحدها، وإجابة مائير جافدانفر (8) عن إدراك آيزنكوت أن إسرائيل عاجزة عن إسقاط النظام الإيراني وحدها دون دعم أمريكي، وإجابة وائل محمود (11) بأن ترامب يدير المعركة ولن يمتنع آيزنكوت عن المشاركة فيها."
+     }
+    ],
+    "status": "ready",
+    "titles": [
+     "هل تغير حكومة آيزنكوت موقف إسرائيل من ضرب إيران؟",
+     "هل يملك نتنياهو وحده قرار ضرب إيران؟",
+     "هل تنسق إسرائيل مع واشنطن لضرب إيران؟"
+    ],
+    "questions": [
+     {
+      "text": "هل تغير حكومة آيزنكوت الجديدة سياسة إسرائيل تجاه ضرب إيران؟",
+      "answers": [
+       {
+        "n": 10,
+        "fit": "direct",
+        "view": "لا تغيير، آيزنكوت أيد الحرب",
+        "side": "إيران",
+        "view_count": 1,
+        "selected": true,
+        "bite_id": "rvEdSTVOmEU:g1388"
+       },
+       {
+        "n": 11,
+        "fit": "direct",
+        "view": "لا تغيير لكن انصياع أكبر لأمريكا",
+        "side": "إيران",
+        "view_count": 1,
+        "selected": false,
+        "bite_id": "t3lYMuSJY1Q:g896"
+       },
+       {
+        "n": 4,
+        "fit": "direct",
+        "view": "لا خلاف جوهري مع نتنياهو وترامب",
+        "side": "إسرائيل",
+        "view_count": 1,
+        "selected": true,
+        "bite_id": "BqJWqCnlju4:g562"
+       },
+       {
+        "n": 8,
+        "fit": "direct",
+        "view": "نفس الأهداف بقوة ناعمة أذكى",
+        "side": "إسرائيل",
+        "view_count": 1,
+        "selected": false,
+        "bite_id": "BqJWqCnlju4:g1340"
+       }
+      ]
+     },
+     {
+      "text": "هل سيبادر آيزنكوت بشن ضربة عسكرية فورية على إيران؟",
+      "answers": [
+       {
+        "n": 11,
+        "fit": "direct",
+        "view": "لن يبادر دون موقف أمريكي",
+        "side": "إيران",
+        "view_count": 1,
+        "selected": true,
+        "bite_id": "t3lYMuSJY1Q:g896"
+       },
+       {
+        "n": 5,
+        "fit": "direct",
+        "view": "لن يتجنب الحرب فعليا",
+        "side": "إسرائيل",
+        "view_count": 1,
+        "selected": false,
+        "bite_id": "BqJWqCnlju4:g636"
+       },
+       {
+        "n": 7,
+        "fit": "direct",
+        "view": "احتواء بعقوبات وضربات محدودة",
+        "view_count": 1,
+        "selected": true,
+        "bite_id": "BqJWqCnlju4:g1239"
+       }
+      ]
+     },
+     {
+      "text": "هل تملك إسرائيل القدرة على إسقاط النظام الإيراني بمفردها؟",
+      "answers": [
+       {
+        "n": 1,
+        "fit": "direct",
+        "view": "لا، تحتاج دعم أمريكيا",
+        "side": "إيران",
+        "view_count": 1,
+        "selected": false,
+        "bite_id": "HaHUYl0nLp4:g1865"
+       },
+       {
+        "n": 9,
+        "fit": "direct",
+        "view": "لإسرائيل حق ضرب البرنامج النووي",
+        "side": "إسرائيل",
+        "view_count": 1,
+        "selected": false,
+        "bite_id": "rvEdSTVOmEU:g903"
+       }
+      ]
+     },
+     {
+      "text": "هل يوجد تنسيق بين إسرائيل وأمريكا بشأن عملية عسكرية ضد إيران؟",
+      "answers": [
+       {
+        "n": 2,
+        "fit": "direct",
+        "view": "تنسيق تام في وجهات النظر",
+        "view_count": 1,
+        "selected": false,
+        "bite_id": "BqJWqCnlju4:g311"
+       },
+       {
+        "n": 6,
+        "fit": "direct",
+        "view": "ترامب يدير المعركة بتوافق إسرائيلي",
+        "side": "إسرائيل",
+        "view_count": 1,
+        "selected": false,
+        "bite_id": "BqJWqCnlju4:g810"
+       }
+      ]
+     },
+     {
+      "text": "من يملك قرار الحرب على إيران داخل إسرائيل، السياسي أم العسكري؟",
+      "answers": [
+       {
+        "n": 3,
+        "fit": "direct",
+        "view": "يتطلب إجماعا سياسيا وعسكريا",
+        "view_count": 1,
+        "selected": false,
+        "bite_id": "BqJWqCnlju4:g393"
+       }
+      ]
+     }
+    ],
+    "context": [],
+    "bites": [
+     {
+      "bite_id": "HaHUYl0nLp4:g1865",
+      "video_id": "HaHUYl0nLp4",
+      "channel": "Iran International",
+      "bloc": "persian",
+      "orientation": "معارض للنظام",
+      "speaker": "مائير جافدانفر",
+      "speaker_original": "مئیر جاودانفر",
+      "speaker_role": "محلل سياسي وخبير بالشؤون الإسرائيلية",
+      "is_host": false,
+      "type": "opinion",
+      "start": 1865.0,
+      "end": 1892.0,
+      "summary_ar": "يبين المحلل السياسي الإسرائيلي مائير جافدانفر إدراك غادي آيزنكوت لعجز إسرائيل عن إسقاط النظام الإيراني بمفردها دون دعم الولايات المتحدة.",
+      "setting": "studio",
+      "source_channel": "",
+      "voice": "analyst",
+      "original_of": null,
+      "heard": null,
+      "speaker_proof": "chyron",
+      "audited": true
+     },
+     {
+      "bite_id": "BqJWqCnlju4:g311",
+      "video_id": "BqJWqCnlju4",
+      "channel": "سكاي نيوز عربية",
+      "bloc": "arabic",
+      "orientation": "إماراتي",
+      "speaker": "إيلي نيسان",
+      "speaker_original": "إيلي نيسان",
+      "speaker_role": "كاتب وباحث سياسي",
+      "is_host": false,
+      "type": "opinion",
+      "start": 310.14,
+      "end": 327.66,
+      "summary_ar": "إيلي نيسان يرى وجود تنسيق وتطابق في وجهات النظر بين تل أبيب وواشنطن بشأن توجيه ضربة لإيران.",
+      "setting": "studio",
+      "source_channel": "",
+      "voice": "analyst",
+      "original_of": null,
+      "heard": true,
+      "speaker_proof": "chyron",
+      "audited": true
+     },
+     {
+      "bite_id": "BqJWqCnlju4:g393",
+      "video_id": "BqJWqCnlju4",
+      "channel": "سكاي نيوز عربية",
+      "bloc": "arabic",
+      "orientation": "إماراتي",
+      "speaker": "إيلي نيسان",
+      "speaker_original": "إيلي نيسان",
+      "speaker_role": "كاتب وباحث سياسي",
+      "is_host": false,
+      "type": "opinion",
+      "start": 390.38,
+      "end": 422.96,
+      "summary_ar": "إيلي نيسان يشدد على أن اتخاذ قرار ضرب إيران يتطلب إجماعًا وتوافقًا تامًا بين المستويين السياسي والعسكري.",
+      "setting": "studio",
+      "source_channel": "",
+      "voice": "analyst",
+      "original_of": null,
+      "heard": true,
+      "speaker_proof": "chyron",
+      "audited": true
+     },
+     {
+      "bite_id": "BqJWqCnlju4:g562",
+      "video_id": "BqJWqCnlju4",
+      "channel": "سكاي نيوز عربية",
+      "bloc": "arabic",
+      "orientation": "إماراتي",
+      "speaker": "كوبي لافي",
+      "speaker_original": "كوبي لافي",
+      "speaker_role": "مستشار الشؤون العربية في وزارة الدفاع الإسرائيلية سابقًا",
+      "is_host": false,
+      "type": "opinion",
+      "start": 562.08,
+      "end": 578.12,
+      "summary_ar": "كوبي لافي يؤكد عدم وجود خلاف جوهري بين آيزنكوت ونتنياهو وترامب حول ضرورة معالجة النظام الإيراني.",
+      "setting": "studio",
+      "source_channel": "",
+      "voice": "analyst",
+      "original_of": null,
+      "heard": true,
+      "speaker_proof": "chyron",
+      "audited": true
+     },
+     {
+      "bite_id": "BqJWqCnlju4:g636",
+      "video_id": "BqJWqCnlju4",
+      "channel": "سكاي نيوز عربية",
+      "bloc": "arabic",
+      "orientation": "إماراتي",
+      "speaker": "كوبي لافي",
+      "speaker_original": "كوبي لافي",
+      "speaker_role": "مستشار الشؤون العربية في وزارة الدفاع الإسرائيلية سابقًا",
+      "is_host": false,
+      "type": "opinion",
+      "start": 636.24,
+      "end": 664.02,
+      "summary_ar": "كوبي لافي يرى أن استهداف ممولي الفصائل في إيران حتمي، معتبراً نفي رغبة آيزنكوت بالحرب تضليلاً للرأي العام.",
+      "setting": "studio",
+      "source_channel": "",
+      "voice": "analyst",
+      "original_of": null,
+      "heard": true,
+      "speaker_proof": "chyron",
+      "audited": true
+     },
+     {
+      "bite_id": "BqJWqCnlju4:g810",
+      "video_id": "BqJWqCnlju4",
+      "channel": "سكاي نيوز عربية",
+      "bloc": "arabic",
+      "orientation": "إماراتي",
+      "speaker": "وائل محمود",
+      "speaker_original": "وائل محمود",
+      "speaker_role": "صحفي متخصص في الشؤون الفلسطينية والإسرائيلية",
+      "is_host": false,
+      "type": "opinion",
+      "start": 808.74,
+      "end": 832.78,
+      "summary_ar": "وائل محمود يوضح أن ترامب يرغب في إدارة المعركة مع إيران وفق رؤيته الخاصة ولن يمتنع آيزنكوت عن المشاركة فيها.",
+      "setting": "studio",
+      "source_channel": "",
+      "voice": "analyst",
+      "original_of": null,
+      "heard": true,
+      "speaker_proof": "chyron",
+      "audited": true
+     },
+     {
+      "bite_id": "BqJWqCnlju4:g1239",
+      "video_id": "BqJWqCnlju4",
+      "channel": "سكاي نيوز عربية",
+      "bloc": "arabic",
+      "orientation": "إماراتي",
+      "speaker": "إيلي الهندي",
+      "speaker_original": "إيلي الهندي",
+      "speaker_role": "باحث في العلاقات الدولية",
+      "is_host": false,
+      "type": "forecast",
+      "start": 1239.22,
+      "end": 1272.32,
+      "summary_ar": "إيلي الهندي يتوقع أن خيار حكومة آيزنكوت الأفضل سيكون احتواء إيران بالعقوبات والضربات المحدودة دون اندفاع نتنياهو.",
+      "setting": "studio",
+      "source_channel": "",
+      "voice": "analyst",
+      "original_of": null,
+      "heard": true,
+      "speaker_proof": "chyron",
+      "audited": true
+     },
+     {
+      "bite_id": "BqJWqCnlju4:g1340",
+      "video_id": "BqJWqCnlju4",
+      "channel": "سكاي نيوز عربية",
+      "bloc": "arabic",
+      "orientation": "إماراتي",
+      "speaker": "إيلي الهندي",
+      "speaker_original": "إيلي الهندي",
+      "speaker_role": "باحث في العلاقات الدولية",
+      "is_host": false,
+      "type": "opinion",
+      "start": 1339.64,
+      "end": 1359.84,
+      "summary_ar": "إيلي الهندي يرى أن آيزنكوت سيتعامل بذكاء وقوة ناعمة في مواجهة إيران محققاً ذات الأهداف دون إثارة الرأي العام.",
+      "setting": "studio",
+      "source_channel": "",
+      "voice": "analyst",
+      "original_of": null,
+      "heard": true,
+      "speaker_proof": "chyron",
+      "audited": true
+     },
+     {
+      "bite_id": "rvEdSTVOmEU:g903",
+      "video_id": "rvEdSTVOmEU",
+      "channel": "CGTN",
+      "bloc": "english",
+      "orientation": "صيني حكومي",
+      "speaker": "حسين بنائي",
+      "speaker_original": "Hussein Banai",
+      "speaker_role": "أستاذ مشارك للدراسات الدولية في جامعة إنديانا بلومينغتون",
+      "is_host": false,
+      "type": "opinion",
+      "start": 903.32,
+      "end": 930.58,
+      "summary_ar": "بنائي يوضح أن غادي آيزنكوت ليس حمامة سلام ويرى أن المواجهة مع إيران حتمية ولإسرائيل الحق في استهداف برنامجها النووي.",
+      "setting": "studio",
+      "source_channel": "",
+      "voice": "analyst",
+      "original_of": null,
+      "heard": true,
+      "speaker_proof": "chyron",
+      "audited": true
+     },
+     {
+      "bite_id": "rvEdSTVOmEU:g1388",
+      "video_id": "rvEdSTVOmEU",
+      "channel": "CGTN",
+      "bloc": "english",
+      "orientation": "صيني حكومي",
+      "speaker": "آرون ماتيه",
+      "speaker_original": "Aaron Maté",
+      "speaker_role": "مقدم برنامج بوشباك في ذا غرايزون",
+      "is_host": false,
+      "type": "opinion",
+      "start": 1388.12,
+      "end": 1417.72,
+      "summary_ar": "ماتيه يرى أن غادي آيزنكوت أيد الحرب على إيران ولم يبدِ معارضة لها، مستبعدا حدوث تغيير جوهري في سياسة إسرائيل تجاهها.",
+      "setting": "studio",
+      "source_channel": "",
+      "voice": "analyst",
+      "original_of": null,
+      "heard": true,
+      "speaker_proof": "chyron",
+      "audited": true
+     },
+     {
+      "bite_id": "t3lYMuSJY1Q:g896",
+      "video_id": "t3lYMuSJY1Q",
+      "channel": "CCTV中文",
+      "bloc": "chinese",
+      "orientation": "صيني حكومي",
+      "speaker": "لي شاو شيان",
+      "speaker_original": "李绍先",
+      "speaker_role": "العميد الفخري لمعهد أبحاث الدول العربية بجامعة نينغشيا الصينية",
+      "is_host": false,
+      "type": "forecast",
+      "start": 896.0,
+      "end": 919.0,
+      "summary_ar": "لي شاو شيان يتوقع أن حكومة غادي أيزنكوت الإسرائيلية الجديدة ستكون أكثر انصياعًا للإدارة الأمريكية ولن تبادر بمهاجمة إيران بمفردها.",
+      "setting": "studio",
+      "source_channel": "",
+      "voice": "analyst",
+      "original_of": null,
+      "heard": null,
+      "speaker_proof": "chyron",
+      "audited": true
+     }
+    ],
+    "error": "",
+    "extracted": 18,
+    "cost": {
+     "claude": {
+      "claude-haiku-5-5": 0.00429,
+      "claude-sonnet-5": 0.03306,
+      "claude-opus-5-5": 0.02352
+     },
+     "gemini": 0.8842,
+     "proxy_bytes": 26039705
+    }
+   }
   },
   {
    "id": "d6dc233e989c",
