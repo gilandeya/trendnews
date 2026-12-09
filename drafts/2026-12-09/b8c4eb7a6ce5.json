@@ -1,0 +1,829 @@
+{
+  "id": "b8c4eb7a6ce5",
+  "created_at": "2026-12-09T16:55:17.201109+00:00",
+  "status": "pending",
+  "origin": "analysis",
+  "format": "reel",
+  "script_status": "ready",
+  "title": "تهديد ترامب بوقف المساعدات لأوكرانيا في حال إغلاق الحكومة الأمريكية",
+  "event": "تهديد ترامب بوقف المساعدات لأوكرانيا في حال إغلاق الحكومة الأمريكية",
+  "tier": 4,
+  "blocs": [
+    "chinese",
+    "english",
+    "russian",
+    "turkish"
+  ],
+  "channels": [
+    "CNN",
+    "CNN Türk",
+    "Дождь",
+    "Настоящее Время",
+    "凤凰卫视"
+  ],
+  "agreement": "",
+  "score": 0,
+  "warnings": [
+    "اسم لم يُحسم: نيك باتون والش (Nick Panton Walsh) — الرسم الحالي موثَّق في نطاقات عربية بالقدر نفسه",
+    "اسم لم يُحسم: دون باير (Don Bacon) — الرسم الحالي موثَّق في نطاقات عربية بالقدر نفسه",
+    "⏱️ السياق 53 كلمة (الحد 49) فقُبل كما هو لأن المادة من اختيارك — راجعه",
+    "✏️ صيغ السؤال 1 ليتصل بالسياق: كان «هل تهديدات ترامب ووزارة الحرب مجرد وسيلة ضغط على الكونغرس لتمرير التمويل؟» صار «هل تهديد ترامب مجرد وسيلة ضغط على الكونغرس؟»",
+    "✏️ صيغ السؤال 2 ليتصل بالسياق: كان «كيف يؤثر نقص المساعدات الأمريكية على دفاعات أوكرانيا وأوروبا؟» صار «كيف يؤثر نقص المساعدات الأمريكية على دفاعات كييف؟»",
+    "✏️ صيغ السؤال 3 ليتصل بالسياق: كان «ما الأسباب الحقيقية وراء ربط ترامب المساعدات بأزمة الميزانية الداخلية؟» صار «ما الأسباب الحقيقية وراء ربط ترامب المساعدات بأزمة الميزانية؟»",
+    "✏️ صيغ سؤال الهوك: كان «لماذا يربط ترامب مصير أوكرانيا بمعركته مع الديمقراطيين؟» صار «لماذا يربط ترامب مصير المساعدات لأوكرانيا بمعركته مع الديمقراطيين؟»"
+  ],
+  "run_date": "2026-12-09",
+  "topic_date": "2026-12-09",
+  "arabic": {
+    "post_title": "لماذا يربط ترامب مصير أوكرانيا بمعركته مع الديمقراطيين؟",
+    "urgent": false,
+    "category": "تحليل"
+  },
+  "source": {
+    "link": "",
+    "publishers": [
+      "CNN",
+      "CNN Türk",
+      "Дождь",
+      "Настоящее Время",
+      "凤凰卫视"
+    ]
+  },
+  "source_videos": [],
+  "meta_topic_id": "abd505cf527d",
+  "meta_issue": 2149,
+  "hook_pick": 3,
+  "cost_qa": {
+    "claude": {
+      "claude-haiku-5-5": 0.00428,
+      "claude-sonnet-5": 0.03527,
+      "claude-opus-5-5": 0.02066
+    },
+    "gemini": 0.6356,
+    "proxy_bytes": 29130288
+  },
+  "cartoon_brief": {
+    "source": "option",
+    "text": "الفكرة عن العنوان «لماذا يربط ترامب مصير أوكرانيا بمعركته مع الديمقراطيين؟»: ترامب يشدّ بكل قوته طرف حبل في لعبة شدّ الحبل (يمين الشاشة) والحبل علم أوكرانيا مشدود يكاد يتمزق من المنتصف (وسط الشاشة) وحمار الحزب الديمقراطي الأمريكي يشدّ الطرف الآخر بأسنانه وقد غرست حوافره في الأرض (يسار الشاشة) (يقوم على: (6) روغوف: ترامب يساوم بملف أوكرانيا في صراعه مع الديمقراطيين؛ (7) صالق: يلوّح بصلاحياته للضغط على الديمقراطيين؛ (10) هيرندون: يستغل كل أدوات القوة)"
+  },
+  "clip_audit": {
+    "error": "",
+    "rows": [],
+    "library": 5
+  },
+  "name_corrections": [
+    {
+      "from": "نوري صالق",
+      "to": "نوري صالح",
+      "latin": "",
+      "sources": [
+        "mofa.gov.iq",
+        "windows.net",
+        "parliament.krd",
+        "lati.ly",
+        "mwataana.com",
+        "scribd.com"
+      ],
+      "kind": "بحث"
+    }
+  ],
+  "name_unresolved": [
+    {
+      "arabic": "نيك باتون والش",
+      "latin": "Nick Panton Walsh",
+      "reason": "الرسم الحالي موثَّق في نطاقات عربية بالقدر نفسه"
+    },
+    {
+      "arabic": "دون باير",
+      "latin": "Don Bacon",
+      "reason": "الرسم الحالي موثَّق في نطاقات عربية بالقدر نفسه"
+    }
+  ],
+  "names_audit": [
+    {
+      "arabic": "نوري صالح",
+      "latin": ""
+    },
+    {
+      "arabic": "نيك باتون والش",
+      "latin": "Nick Panton Walsh"
+    },
+    {
+      "arabic": "كيريل روغوف",
+      "latin": ""
+    },
+    {
+      "arabic": "دونالد ترامب",
+      "latin": "Donald Trump"
+    },
+    {
+      "arabic": "دون باير",
+      "latin": "Don Bacon"
+    }
+  ],
+  "script_attempts": [
+    {
+      "attempt": 1,
+      "reasons": [
+        "السياق أطول من 49 كلمة (53)"
+      ]
+    }
+  ],
+  "headlines": [
+    "لماذا يربط ترامب مصير المساعدات لأوكرانيا بمعركته مع الديمقراطيين؟",
+    "لماذا يربط ترامب مصير أوكرانيا بمعركته مع الديمقراطيين؟",
+    "هل تهديد ترامب بوقف المساعدات مجرد ورقة ضغط على الكونغرس؟"
+  ],
+  "headline_selected": 0,
+  "script": {
+    "version": 2,
+    "narrator": "female",
+    "title": "لماذا يربط ترامب مصير المساعدات لأوكرانيا بمعركته مع الديمقراطيين؟",
+    "question": "هل تستطيع أوروبا تعويض المساعدات الأمريكية إذا أوقفها ترامب فعلًا؟",
+    "event": "",
+    "scenes": [
+      {
+        "kind": "title_card",
+        "text": "لماذا يربط ترامب مصير المساعدات لأوكرانيا بمعركته مع الديمقراطيين؟"
+      },
+      {
+        "kind": "narration",
+        "role": "context",
+        "text": "في واشنطن، ومع اقتراب موعد إغلاق الحكومة الأمريكية، ربط الرئيس الأمريكي دونالد ترامب استمرار المساعدات لأوكرانيا بأزمة التمويل الداخلية."
+      },
+      {
+        "kind": "clip",
+        "role": "context",
+        "point_id": "766f0abed2e1",
+        "q": "c0",
+        "stance": "",
+        "angle": "",
+        "repeats": false,
+        "video_url": "https://www.youtube.com/watch?v=gAckN5U19cE",
+        "start": 26.9,
+        "end": 40.4,
+        "speaker_name": "دونالد ترامب",
+        "speaker_role": "رئيس الولايات المتحدة",
+        "speaker_verified": true,
+        "speaker_verified_from": "description",
+        "speaker_name_latin": "Donald Trump",
+        "channel_display": "سي إن إن",
+        "channel_original": "CNN",
+        "quote_arabic": "إذا أغلقت الحكومة فلن تكون هناك أموال لتقديمها لأوكرانيا أو لأي جهة أخرى. في الواقع هذا سيؤثر في اليابان وفي كوريا الجنوبية وفي كل مكان نتواجد فيه. وسيكون تأثيره أقل في إيران لأن إيران ممولة إلى حد كبير.",
+        "quote_original": "The government shuts down there won't be money to give to Ukraine or anybody else. In fact, that affects Japan, that affects South Korea, that affects every place where we are. It'll affect less Iran, because Iran is pretty much funded.",
+        "language": "en",
+        "video_published": "2026-12-08T13:20:02Z",
+        "relay": "external",
+        "relay_source": "",
+        "exclusive": false,
+        "hide_channel": true
+      },
+      {
+        "kind": "narration",
+        "role": "context",
+        "text": "وفي الكونغرس، ردّ عضو مجلس النواب الأمريكي دون بيكون على تهديد ترامب بالتخلي عن دعم كييف."
+      },
+      {
+        "kind": "clip",
+        "role": "context",
+        "point_id": "012c675295e5",
+        "q": "c1",
+        "stance": "",
+        "angle": "",
+        "repeats": false,
+        "video_url": "https://www.youtube.com/watch?v=gAckN5U19cE",
+        "start": 311.1,
+        "end": 325.2,
+        "speaker_name": "دون باير",
+        "speaker_role": "عضو كونغرس ديمقراطي",
+        "speaker_verified": true,
+        "speaker_verified_from": "description",
+        "speaker_name_latin": "Don Beyer",
+        "channel_display": "سي إن إن",
+        "channel_original": "CNN",
+        "quote_arabic": "أما فيما يتعلق بتجاهل أوكرانيا وأولئك الشجعان هناك الذين قاتلوا ضد التوسع الروسي، فهذا الموقف لا يمثل الشعب الأمريكي ولا يمثل معظم العالم الحر. ولا أعلم لماذا يقدم على ذلك.",
+        "quote_original": "And to the extent of ignoring Ukraine, the brave people there that have fought against Russian expansionism, again, that's not where the American people are, that's not where most of the free world is. I don't know why he would do that.",
+        "language": "en",
+        "video_published": "2026-12-08T13:20:02Z",
+        "relay": "",
+        "relay_source": "",
+        "exclusive": true
+      },
+      {
+        "kind": "narration",
+        "role": "context",
+        "text": "وفي كييف، تقول تقارير ميدانية إن نقص الدعم الأمريكي أضعف الدفاعات الجوية مع استمرار الهجمات الروسية بالصواريخ والمسيرات."
+      },
+      {
+        "kind": "narration",
+        "role": "question",
+        "qrole": "",
+        "q": 0,
+        "text": "هل تهديد ترامب مجرد وسيلة ضغط على الكونغرس؟"
+      },
+      {
+        "kind": "clip",
+        "point_id": "195a57687ad5",
+        "q": 0,
+        "stance": "",
+        "angle": "",
+        "repeats": false,
+        "video_url": "https://www.youtube.com/watch?v=GtHRiPEwT5Q",
+        "start": 484.8,
+        "end": 506.0,
+        "speaker_name": "نوري صالح",
+        "speaker_role": "أستاذ مشارك في جامعة يلدريم بيازيد",
+        "speaker_verified": true,
+        "speaker_verified_from": "gemini",
+        "speaker_name_latin": "Nuri Salık",
+        "channel_display": "سي إن إن ترك",
+        "channel_original": "CNN Türk",
+        "quote_arabic": "دونالد ترامب يكرر هذا الموقف منذ سنوات طويلة وليس موقفا جديدا يعلنه. الولايات المتحدة قلصت دعمها الاقتصادي في الساحة الأوكرانية على فترات وأعلنت ذلك للرأي العام. وهذا هو أحد المحاور الأساسية للخلاف القائم بين الكونغرس الأمريكي وترامب.",
+        "quote_original": "Göksu Hanım zaten Donald Trump bu angajmanını uzun yıllardır söylüyor. Bu Donald Trump'ın yeni açıkladığı bir pozisyon değil. Amerika Birleşik Devletleri Ukrayna sahasındaki ekonomik desteklerini dönem dönem azalttı, bunu kamuoyuna deklare etti. Zaten Kongre ile Trump arasındaki uzlaşmazlığın temel noktalarından bir tanesi de bu.",
+        "language": "tr",
+        "video_published": "2026-12-08T14:30:33Z",
+        "relay": "",
+        "relay_source": "",
+        "exclusive": true
+      },
+      {
+        "kind": "narration",
+        "role": "question",
+        "qrole": "",
+        "q": 1,
+        "text": "كيف يؤثر نقص المساعدات الأمريكية على دفاعات كييف؟"
+      },
+      {
+        "kind": "clip",
+        "point_id": "a7b5a9a1e526",
+        "q": 1,
+        "stance": "",
+        "angle": "",
+        "repeats": false,
+        "video_url": "https://www.youtube.com/watch?v=gAckN5U19cE",
+        "start": 496.4,
+        "end": 520.4,
+        "speaker_name": "نيك باتون والش",
+        "speaker_role": "كبير مراسلي الأمن الدولي",
+        "speaker_verified": true,
+        "speaker_verified_from": "description",
+        "speaker_name_latin": "Nick Paton Walsh",
+        "channel_display": "سي إن إن",
+        "channel_original": "CNN",
+        "quote_arabic": "في نهاية المطاف تبدو العاصمة بلا دفاعات بسبب غياب المساعدات الأمريكية حاليا، ولا سيما صواريخ باتريوت الاعتراضية التي يحتاجونها لوقف الصواريخ الباليستية القادمة، فضلا عن عقبات واضحة أمام منظومة دفاع ستار شيلد القادرة على إسقاط بعض المسيرات الروسية النفاثة. ويضاف إلى ذلك الاستيقاظ على التجربة المألوفة بسماع الرئيس الأمريكي ترامب يهدد أوكرانيا مجددا إن لم يحصل على ما يريد.",
+        "quote_original": "Ultimately the capital defenseless because already of the lack of American assistance, namely the Patriot interceptors they want to stop ballistic missiles from coming in, and indeed some apparent impediments to the Starshield defense system that can take down some of Russia's jet-powered drones. Add to that, the perhaps familiar experience now of waking up and hearing President Trump threatening Ukraine again if he doesn't get his way.",
+        "language": "en",
+        "video_published": "2026-12-08T13:20:02Z",
+        "relay": "",
+        "relay_source": "",
+        "exclusive": true
+      },
+      {
+        "kind": "narration",
+        "role": "question",
+        "qrole": "",
+        "q": 2,
+        "text": "ما الأسباب الحقيقية وراء ربط ترامب المساعدات بأزمة الميزانية؟"
+      },
+      {
+        "kind": "clip",
+        "point_id": "6555b231dfdd",
+        "q": 2,
+        "stance": "",
+        "angle": "",
+        "repeats": false,
+        "video_url": "https://www.youtube.com/watch?v=A93Bsbsz-Hg",
+        "start": 1544.0,
+        "end": 1582.0,
+        "speaker_name": "كيريل روغوف",
+        "speaker_role": "عالم سياسي ومؤسس مشروع Re:Russia التحليلي",
+        "speaker_verified": true,
+        "speaker_verified_from": "gemini",
+        "speaker_name_latin": "Кирилл Рогов",
+        "channel_display": "تلفزيون دوشد",
+        "channel_original": "Дождь",
+        "quote_arabic": "الأمر يتعلق بأن الكونغرس الأمريكي الديمقراطي الذي سيبدأ عمله قريبًا سيطالب الرئيس الأمريكي دونالد ترامب بتنازلات، وترامب يستعد لهذه الحرب. والاختبار الأول لهذه المواجهة يبدأ بالفعل في ديسمبر، والمقايضة المطروحة هي أن الكونغرس يعارض الإنفاق على الحرب في إيران، بينما يهدد ترامب الديمقراطيين بوقف المساعدات الحالية لأوكرانيا وسحب القوات الأمريكية من أوروبا.",
+        "quote_original": "Значит, речь идет о том, что демократический Конгресс, который приступит скоро к работе, будет требовать от Трампа уступок, и Трамп готовится к этой войне. И первый как бы камень, первая проба этой войны, она наступает уже в декабре. И речь идет о размене: Конгресс возражает против расходов на войну в Иране, а Трамп грозит как бы демократам, грозит прекращением помощи Украине, той, которая есть, и выводом из Европы войск.",
+        "language": "ru",
+        "video_published": "2026-12-08T16:11:58Z",
+        "relay": "",
+        "relay_source": "",
+        "exclusive": true
+      },
+      {
+        "kind": "question",
+        "text": "هل تستطيع أوروبا تعويض المساعدات الأمريكية إذا أوقفها ترامب فعلًا؟"
+      },
+      {
+        "kind": "outro"
+      }
+    ],
+    "trimmed": [],
+    "narrator_voices": [
+      {
+        "id": "s7VusoUfleDWGRQNqsF6",
+        "name": "Woman2",
+        "gender": "female"
+      },
+      {
+        "id": "imSStoespHEDicyPMZ3i",
+        "name": "Man2",
+        "gender": "male"
+      }
+    ]
+  },
+  "editor_revision": {
+    "at": "2026-12-09T16:55:41.855728+00:00",
+    "applied": true,
+    "error": null,
+    "before": [
+      {
+        "category": "name_doubtful",
+        "severity": "high",
+        "location": "body",
+        "original": "نيك باتون والش · كبير مراسلي الأمن الدولي · سي إن إن",
+        "fix": "",
+        "note": "اسم المراسل غير محسوم الرسم بالعربية بين نطاقات مختلفة (نيك باتون والش/نيك بيتون والش)؛ يحتاج تأكيدًا قبل النشر.",
+        "sources": [],
+        "video": ""
+      },
+      {
+        "category": "name_doubtful",
+        "severity": "high",
+        "location": "body",
+        "original": "دون باير · عضو كونغرس ديمقراطي · سي إن إن",
+        "fix": "",
+        "note": "الاسم المدرج في البيانات المصدرية الأصلية هو Don Bacon (دون بيكون) وليس Don Beyer (دون باير)؛ هناك التباس حقيقي في هوية المتحدث يجب حسمه قبل النشر.",
+        "sources": [],
+        "video": ""
+      },
+      {
+        "category": "other",
+        "severity": "low",
+        "location": "body",
+        "original": "في واشنطن، ومع اقتراب موعد إغلاق الحكومة الأمريكية، ربط الرئيس الأمريكي دونالد ترامب استمرار المساعدات لأوكرانيا بأزمة التمويل الداخلية.",
+        "fix": "",
+        "note": "جملة السياق [2] تتجاوز الحد الأسلوبي العام (53 كلمة إجمالاً في مشاهد السياق مجتمعة) كما أشارت المسودة، لكنها مقبولة كحد أقصى؛ يُنصح بتقصيرها قليلاً إن أمكن.",
+        "sources": []
+      }
+    ],
+    "unresolved": [
+      {
+        "n": 1,
+        "reason": "اسم المراسل في المقطع a7b5a9a1e526 غير محسوم الرسم بالعربية بين نطاقات مختلفة (نيك باتون والش/نيك بيتون والش)، ولا يوجد في المصادر المرفقة ما يحسم الرسم الصحيح؛ يحتاج تأكيدًا خارجيًا قبل النشر."
+      }
+    ]
+  },
+  "editor_review": {
+    "at": "2026-12-09T16:55:41.855728+00:00",
+    "applied": [],
+    "notes": [
+      {
+        "category": "name_doubtful",
+        "severity": "high",
+        "location": "body",
+        "original": "نيك باتون والش · كبير مراسلي الأمن الدولي · سي إن إن",
+        "fix": "",
+        "note": "اسم المراسل غير محسوم الرسم بالعربية بين نطاقات مختلفة (نيك باتون والش/نيك بيتون والش)؛ يحتاج تأكيدًا قبل النشر.",
+        "sources": [],
+        "video": ""
+      }
+    ],
+    "error": null,
+    "searches": 0,
+    "search_skipped": null,
+    "speaker_unresolved": [
+      "نيك باتون والش",
+      "دون باير"
+    ]
+  },
+  "reel_quote": {
+    "status": "ready",
+    "tried": [
+      {
+        "name": "توماس شيلينغ",
+        "lang": "ar",
+        "reason": "لا صفحة"
+      },
+      {
+        "name": "توماس شيلينغ",
+        "lang": "en",
+        "reason": "لم يجد النموذج جملة تناسب"
+      },
+      {
+        "name": "نيكولو مكيافيلي",
+        "lang": "ar",
+        "reason": "لم يجد النموذج جملة تناسب"
+      },
+      {
+        "name": "نيكولو مكيافيلي",
+        "lang": "en",
+        "reason": "طول الاقتباس 31 كلمة خارج الحد"
+      },
+      {
+        "name": "كارل فون كلاوزفيتز",
+        "lang": "ar",
+        "reason": "لا صفحة"
+      },
+      {
+        "name": "كارل فون كلاوزفيتز",
+        "lang": "en",
+        "reason": "طول الاقتباس 50 كلمة خارج الحد"
+      },
+      {
+        "name": "توماس هوبز",
+        "lang": "ar",
+        "reason": "لم يجد النموذج جملة تناسب"
+      },
+      {
+        "name": "هانز مورغنتاو",
+        "lang": "ar",
+        "reason": "لا صفحة"
+      },
+      {
+        "name": "هانز مورغنتاو",
+        "lang": "en",
+        "reason": "لم يجد النموذج جملة تناسب"
+      }
+    ],
+    "candidates": 1,
+    "speaker_ar": "توماس هوبز",
+    "speaker_en": "Thomas Hobbes",
+    "url": "https://en.wikiquote.org/wiki/Thomas_Hobbes",
+    "why": "يضيء ما ينتج عن الحدث: تعهدات دعم كييف تبقى كلمات لا تحمي أحدًا إذا غاب السلاح الأمريكي، كما يظهر في ضعف الدفاعات الجوية الأوكرانية. لكنه لا يفسّر لماذا يستخدم الرئيس الأمريكي دونالد ترامب المساعدات ورقة ضغط في معركته الداخلية مع الديمقراطيين.",
+    "quote": "And Covenants, without the Sword, are but Words, and of no strength to secure a man at all.",
+    "text_ar": "والعهود، من دون السيف، ليست سوى كلمات، لا قوة لها على حماية أحد على الإطلاق.",
+    "lang": "en",
+    "fit": 2,
+    "cartoon": {
+      "path": "drafts/2026-12-09/b8c4eb7a6ce5-thinker.png",
+      "cost_usd": 0.043
+    }
+  },
+  "hook_cartoon": {
+    "status": "none",
+    "brief": {
+      "source": "option",
+      "text": "الفكرة عن العنوان «لماذا يربط ترامب مصير أوكرانيا بمعركته مع الديمقراطيين؟»: ترامب يشدّ بكل قوته طرف حبل في لعبة شدّ الحبل (يمين الشاشة) والحبل علم أوكرانيا مشدود يكاد يتمزق من المنتصف (وسط الشاشة) وحمار الحزب الديمقراطي الأمريكي يشدّ الطرف الآخر بأسنانه وقد غرست حوافره في الأرض (يسار الشاشة) (يقوم على: (6) روغوف: ترامب يساوم بملف أوكرانيا في صراعه مع الديمقراطيين؛ (7) صالق: يلوّح بصلاحياته للضغط على الديمقراطيين؛ (10) هيرندون: يستغل كل أدوات القوة)"
+    },
+    "idea_ar": "ترامب يشدّ بكل قوته طرف حبل في لعبة شدّ الحبل من يمين المشهد، والحبل بلونَي علم أوكرانيا مشدود يكاد يتمزق من المنتصف، وحمار الحزب الديمقراطي الأمريكي يشدّ الطرف الآخر بأسنانه وقد غرس حوافره في الأرض من اليسار.",
+    "basis_ar": "الإجابات (6) و(7) و(10) المذكورة في التعليمات ليست في المادة المتاحة، فيقوم المشهد على ما يقول المعنى نفسه: (3) روغوف (تلفزيون دوشد): الكونغرس الأمريكي الديمقراطي سيطالب ترامب بتنازلات، وترامب يهدد الديمقراطيين بوقف المساعدات الحالية لأوكرانيا في مقايضة على الإنفاق على الحرب في إيران، فأوكرانيا هي الحبل بين الطرفين. (2) باتون والش (سي إن إن): ترامب يهدد أوكرانيا مجددًا إن لم يحصل على ما يريد، وكييف تبدو بلا دفاعات، وهذا ما يرمز إليه الحبل الذي يكاد يتمزق. (1) نوري صالح (سي إن إن ترك): هذا محور أساسي للخلاف بين الكونغرس الأمريكي وترامب.",
+    "prompt_en": "Political editorial cartoon, clean bold ink lines with flat colors, wide horizontal composition, plain light background with a strip of dusty ground. Tug-of-war scene. On the RIGHT: Donald Trump, recognizable caricature with swept blond hair, orange-tan face, dark navy suit, white shirt, long red tie. He leans far back and pulls with all his strength, gripping the rope's right end in both fists. His face is red and strained and his teeth are clenched, and his heels dig in. In the CENTER: a long thick rope made of two twisted strands, one sky blue and one yellow, the colors of the Ukrainian flag. The rope is stretched very tight, and at its exact middle the fibers are visibly fraying and splitting with loose blue and yellow threads springing out, so it is about to snap. On the LEFT: the Democratic Party donkey, a sturdy blue cartoon donkey, bites the rope's left end hard with its teeth. Its four hooves are planted deep in the ground, kicking up dirt, its body leans backward, and its ears are pinned back in stubborn determination. Both sides pull in opposite directions with equal force and the rope between them is about to tear. No text, no letters, no labels, no words anywhere in the image. Each of the three elements (Trump, the rope, the donkey) is clearly separated, with clean outlines so each can be isolated.",
+    "relations": [
+      {
+        "a_ar": "ترامب",
+        "verb_ar": "يشدّ بقوة طرف الحبل الذي هو أوكرانيا (يستعمل المساعدات لأوكرانيا ورقة ضغط)",
+        "b_ar": "الحبل بلونَي علم أوكرانيا",
+        "basis": [
+          3,
+          2
+        ],
+        "accusatory": true
+      },
+      {
+        "a_ar": "حمار الحزب الديمقراطي الأمريكي",
+        "verb_ar": "يشدّ الطرف الآخر بأسنانه في مواجهة ترامب (الكونغرس الديمقراطي يطالب بتنازلات ويعارض الإنفاق)",
+        "b_ar": "الحبل بلونَي علم أوكرانيا",
+        "basis": [
+          3,
+          1
+        ],
+        "accusatory": false
+      },
+      {
+        "a_ar": "الحبل بلونَي علم أوكرانيا",
+        "verb_ar": "يكاد يتمزق بين الطرفين (كييف تبدو بلا دفاعات بسبب غياب المساعدات الأمريكية)",
+        "b_ar": "ترامب وحمار الحزب الديمقراطي الأمريكي",
+        "basis": [
+          2
+        ],
+        "accusatory": false
+      }
+    ],
+    "model": "gemini-3.1-flash-image",
+    "scene_pieces": [
+      {
+        "name_ar": "الحبل بلونَي علم أوكرانيا",
+        "element_en": "the long tight blue-and-yellow twisted rope fraying at its middle",
+        "trigger_ar": "لأوكرانيا",
+        "enter": "bottom",
+        "z": 1
+      },
+      {
+        "name_ar": "ترامب",
+        "element_en": "Donald Trump leaning back pulling the rope's right end",
+        "trigger_ar": "ترامب",
+        "enter": "right",
+        "z": 2
+      },
+      {
+        "name_ar": "حمار الحزب الديمقراطي الأمريكي",
+        "element_en": "the blue Democratic donkey biting the rope's left end with hooves dug into the ground",
+        "trigger_ar": "الديمقراطيين",
+        "enter": "left",
+        "z": 2
+      }
+    ],
+    "review": {
+      "reviews": [
+        {
+          "approve": false,
+          "seen": "ترامب على اليمين يشد حبلًا مجدولًا بالأزرق والأصفر، وحمار ديمقراطي أزرق على اليسار يعضّ طرفه وحوافره مغروسة في الأرض، والحبل في الوسط منقطع إلى طرفين منفصلين تتطاير منهما الخيوط، والخلفية وردية بنفسجية.",
+          "issues": "الحبل يبدو مقطوعًا فعلًا في المنتصف وبين طرفيه فراغ، والمطلوب حبل متصل مشدود يكاد يتمزق، فتغيّر المعنى. وفي الرسم حبال زائدة غير مفهومة: حبل ملتف حول عنق الحمار ونازل على صدره، وآخر متدلٍّ على جسد ترامب حتى ركبته، وهذا يشوّش القراءة. وترامب لا يميل إلى الخلف بما يكفي ليظهر أنه يشد بكل قوته.",
+          "prompt_en": "Political editorial cartoon, clean bold ink lines with flat colors, wide horizontal composition, plain light cream background with a thin strip of dusty ground. Tug-of-war scene with ONE single continuous rope running in a straight taut line from Trump's fists to the donkey's mouth. On the RIGHT: Donald Trump, recognizable caricature with swept blond hair, orange-tan face, dark navy suit, white shirt, long red tie. He leans far backward at a steep angle, pulling with all his strength, both fists gripping the rope's right end in front of his chest. His face is red and strained, teeth clenched, heels digging into the dirt. In the CENTER: the rope, made of two twisted strands, one sky blue and one yellow (Ukrainian flag colors), stretched extremely tight in a straight horizontal line. At its exact middle the rope is STILL CONNECTED but thinned and badly frayed: most fibers have snapped and stick out as loose blue and yellow threads, and only a few thin strands still hold the two halves together, so it is about to tear but has not torn yet. There is no gap in the rope. On the LEFT: the Democratic Party donkey, a sturdy blue cartoon donkey, bites hard on the rope's left end with its teeth. Its four hooves are planted deep in the ground, kicking up dirt, its body leans backward, and its ears are pinned back in stubborn determination. The rope exists ONLY between Trump's hands and the donkey's mouth: no extra rope ends, no rope wrapped around the donkey's neck or body, no rope hanging from Trump's body. Correct anatomy, five fingers per hand. No text, no letters, no labels, no words anywhere in the image. Each of the three elements (Trump, the rope, the donkey) is clearly separated, with clean outlines."
+        }
+      ],
+      "draws": 2
+    },
+    "cost_usd": 0.091,
+    "scene_error": "لم يُفصل المشهد عن خلفيته",
+    "error": "تعذّر رسم الكاريكاتير من تعليماتك: لم يُفصل المشهد عن خلفيته"
+  },
+  "reel_bg": {
+    "url": "",
+    "kind": "none",
+    "publisher": "",
+    "judged": true,
+    "rejected": [
+      {
+        "url": "https://cdn-cabinet.ua.news/uploads/images/no-image.webp",
+        "shows": "شعار موقع ua.news على خلفية رمادية فاتحة مع مربعات حمراء",
+        "reason": "الصورة شعار لموقع إخباري ولا تُظهر موضوع السؤال (ترامب أو الكونغرس أو أوكرانيا أو مكانًا متعلقًا بالخبر)، والمحتوى الأساسي فيها نص وشعار."
+      }
+    ]
+  },
+  "hook_candidates": [
+    {
+      "video_id": "Vi4rbZ3foBc",
+      "title": "Trump threatens to cut aid for Ukraine, pull U.S. troops if government shuts down",
+      "channel": "13WHAM ABC News",
+      "views": 20056,
+      "duration": 109,
+      "published": "2026-12-08T18:28:40Z",
+      "views_per_hour": 890.0,
+      "gemini": {
+        "start": 52,
+        "end": 55,
+        "impact": 2,
+        "desc": "حفرة ناجمة عن قصف ودمار في محيط مبنى متضرر في أوكرانيا مع وجود عناصر طوارئ"
+      }
+    },
+    {
+      "video_id": "OfGuEvVR70M",
+      "title": "Trump threatens Ukraine aid cuts, troop withdrawals if government shuts down",
+      "channel": "LiveNOW from FOX",
+      "views": 159579,
+      "duration": 627,
+      "published": "2026-12-08T01:27:44Z",
+      "views_per_hour": 4034.9,
+      "gemini": {
+        "start": 150,
+        "end": 154,
+        "impact": 1,
+        "desc": "لقطة خارجية لمبنى الكابيتول الأمريكي في واشنطن مع حركة المارة أمامه."
+      }
+    },
+    {
+      "video_id": "ePHaadzt3uM",
+      "title": "SHUTDOWN SHOWDOWN: Democrats push to cut Iran war funding",
+      "channel": "Fox News Clips",
+      "views": 71393,
+      "duration": 562,
+      "published": "2026-12-09T11:30:13Z",
+      "views_per_hour": 13018.1
+    },
+    {
+      "video_id": "SKSmMLRWim0",
+      "title": "Lawmakers keep ‘as many options on the table’ to avert shutdown",
+      "channel": "NBC News",
+      "views": 42003,
+      "duration": 1011,
+      "published": "2026-12-08T21:40:34Z",
+      "views_per_hour": 2175.0
+    },
+    {
+      "video_id": "FN0OSX3q9i8",
+      "title": "ترمب يهدد بسحب القوات الأميركية من العالم أجمع إذا أغلقت الحكومة",
+      "channel": "Alghad TV - قناة الغد",
+      "views": 20800,
+      "duration": 299,
+      "published": "2026-12-07T22:01:41Z",
+      "views_per_hour": 484.2
+    },
+    {
+      "video_id": "kmPWsBdc8fU",
+      "title": "Government Shutdown by Saturday? Trump’s 7-Vote Problem",
+      "channel": "Capitol Side Eye",
+      "views": 236,
+      "duration": 635,
+      "published": "2026-12-07T20:44:27Z",
+      "views_per_hour": 5.3
+    },
+    {
+      "video_id": "RDIKwN73O3A",
+      "title": "Trump threatens to CUT Ukraine aid",
+      "channel": "Fox News",
+      "views": 6833,
+      "duration": 38,
+      "published": "2026-12-09T14:45:38Z",
+      "views_per_hour": 2277.7
+    },
+    {
+      "video_id": "CAGnK9DXShI",
+      "title": "Trump Threatens to Cut Ukraine Aid Over Government Shutdown",
+      "channel": "Bloomberg News",
+      "views": 19533,
+      "duration": 16,
+      "published": "2026-12-08T15:30:04Z",
+      "views_per_hour": 765.7
+    }
+  ],
+  "hook_search": {
+    "attempts": [
+      {
+        "broad": false,
+        "window": [
+          "2026-12-07T00:00:00Z",
+          "2026-12-11T00:00:00Z"
+        ],
+        "queries": [
+          {
+            "query": "ترامب يتحدث للصحافيين في واشنطن",
+            "raw": 10,
+            "channel_ok": 3
+          },
+          {
+            "query": "Trump speaking to reporters at White House",
+            "raw": 30,
+            "channel_ok": 6
+          },
+          {
+            "query": "Capitol Hill lawmakers government shutdown Washington",
+            "raw": 30,
+            "channel_ok": 3
+          }
+        ],
+        "duration_ok": 12,
+        "judged_ok": 4,
+        "rejected_channels": [
+          "FOX 10 Phoenix",
+          "WXOW News 19",
+          "Accompany Akki",
+          "NDTV",
+          "NationalDefence",
+          "Zawaya24 | World in Focus",
+          "PECHII NEWS",
+          "New York Post"
+        ]
+      },
+      {
+        "broad": "footage",
+        "window": [
+          "2026-12-05T00:00:00Z",
+          "2026-12-12T00:00:00Z"
+        ],
+        "queries": [
+          {
+            "query": "ترامب مساعدات أوكرانيا إغلاق الحكومة",
+            "raw": 30,
+            "channel_ok": 6
+          },
+          {
+            "query": "Trump Ukraine aid government shutdown press conference",
+            "raw": 30,
+            "channel_ok": 5
+          },
+          {
+            "query": "Trump Congress shutdown Ukraine footage Washington",
+            "raw": 30,
+            "channel_ok": 4
+          }
+        ],
+        "duration_ok": 12,
+        "judged_ok": 12,
+        "rejected_channels": [
+          "KGW News",
+          "New York Post",
+          "FOX 10 Phoenix",
+          "Island News",
+          "Brut America",
+          "KUTV 2 News Salt Lake City",
+          "محمد صلاح الجابرى",
+          "4 News Now"
+        ],
+        "footage": true
+      }
+    ],
+    "gemini_vet": {
+      "checked": 4,
+      "ok": 0,
+      "rejected": [
+        {
+          "video_id": "ePHaadzt3uM",
+          "reason": "الفيديو عبارة عن حلقة نقاشية داخل أستوديو إخباري مع تصريحات سياسية في أروقة الكونغرس ورسوم نصوص بيانية، ولا يحتوي على لقطات ميدانية مستقلة تملأ الشاشة."
+        },
+        {
+          "video_id": "SKSmMLRWim0",
+          "reason": "الفيديو عبارة عن تغطية استوديو ونقاشات صحفية وتصريحات لمسؤولين في الكونغرس دون وجود أي لقطات ميدانية حقيقية تملأ الإطار."
+        },
+        {
+          "video_id": "FN0OSX3q9i8",
+          "reason": "الفيديو يقتصر بالكامل على المذيع في الأستوديو والمراسل عبر الأقمار الصناعية دون أي لقطات ميدانية أو مشاهد مصورة للحدث."
+        },
+        {
+          "video_id": "kmPWsBdc8fU",
+          "reason": "لا توجد في الفيديو لقطات ميدانية حقيقية متعلقة بأوكرانيا أو الحرب أو المساعدات العسكرية؛ إذ يقتصر المحتوى على لقطات أرشيفية لمبنى الكابيتول ومطارات ورسوم بيانية"
+        }
+      ],
+      "errors": 0,
+      "cost": 0.0757
+    },
+    "footage_vet": {
+      "checked": 4,
+      "ok": 2,
+      "rejected": [
+        {
+          "video_id": "RDIKwN73O3A",
+          "reason": "الفيديو عبارة عن حوار إخباري في الأستوديو ومقابلات ولقطات كلامية لوجوه متحدثين فقط دون أي مشاهد ميدانية."
+        },
+        {
+          "video_id": "CAGnK9DXShI",
+          "reason": "الفيديو يقتصر على لقطات لدونالد ترامب في مؤتمر صحفي ومناسبة رسمية، ولا يحتوي على أي لقطات ميدانية حقيقية لأوكرانيا أو القوات العسكرية."
+        }
+      ],
+      "errors": 0,
+      "cost": 0.0286
+    },
+    "picked": [
+      "Vi4rbZ3foBc",
+      "OfGuEvVR70M",
+      "ePHaadzt3uM",
+      "SKSmMLRWim0",
+      "FN0OSX3q9i8",
+      "kmPWsBdc8fU",
+      "RDIKwN73O3A",
+      "CAGnK9DXShI"
+    ]
+  },
+  "broll_plan": [
+    {
+      "scene": 1,
+      "sentence": 0,
+      "text": "في واشنطن، ومع اقتراب موعد إغلاق الحكومة الأمريكية، ربط الرئيس الأمريكي دونالد ترامب استمرار المساعدات لأوكرانيا بأزمة التمويل الداخلية.",
+      "visual": "",
+      "map": {
+        "places": [
+          "واشنطن"
+        ],
+        "countries": [
+          "الولايات المتحدة"
+        ]
+      },
+      "person": {
+        "name_ar": "دونالد ترامب",
+        "name_en": "Donald Trump"
+      }
+    },
+    {
+      "scene": 3,
+      "sentence": 0,
+      "text": "وفي الكونغرس، ردّ عضو مجلس النواب الأمريكي دون بيكون على تهديد ترامب بالتخلي عن دعم كييف.",
+      "visual": ""
+    },
+    {
+      "scene": 5,
+      "sentence": 0,
+      "text": "وفي كييف، تقول تقارير ميدانية إن نقص الدعم الأمريكي أضعف الدفاعات الجوية مع استمرار الهجمات الروسية بالصواريخ والمسيرات.",
+      "visual": ""
+    },
+    {
+      "scene": 6,
+      "sentence": 0,
+      "text": "هل تهديد ترامب مجرد وسيلة ضغط على الكونغرس؟",
+      "visual": ""
+    },
+    {
+      "scene": 8,
+      "sentence": 0,
+      "text": "كيف يؤثر نقص المساعدات الأمريكية على دفاعات كييف؟",
+      "visual": ""
+    },
+    {
+      "scene": 10,
+      "sentence": 0,
+      "text": "ما الأسباب الحقيقية وراء ربط ترامب المساعدات بأزمة الميزانية؟",
+      "visual": ""
+    }
+  ],
+  "cost_script": {
+    "claude": {
+      "claude-sonnet-5": 0.26292,
+      "claude-haiku-5-5": 0.0034,
+      "claude-opus-5": 0.14217,
+      "claude-opus-5-5": 0.05884
+    },
+    "gemini": 0.2383
+  },
+  "review_issue": 2150,
+  "stage2_issue": 2150
+}
