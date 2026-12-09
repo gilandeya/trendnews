@@ -2369,7 +2369,804 @@
     }
    ],
    "qa_requested_at": "2026-12-09T16:21:51.963482+00:00",
-   "selected_from": 2143
+   "selected_from": 2143,
+   "topic_issue": 2149,
+   "qa": {
+    "attempts": 1,
+    "at": "2026-12-09T16:23:42.432875+00:00",
+    "videos": [
+     {
+      "video_id": "gAckN5U19cE",
+      "channel": "CNN",
+      "bloc": "english",
+      "minutes": 11.2,
+      "bites": 19,
+      "rejected": 0
+     },
+     {
+      "video_id": "A93Bsbsz-Hg",
+      "channel": "Дождь",
+      "bloc": "russian",
+      "minutes": 11.2,
+      "bites": 4,
+      "rejected": 0
+     },
+     {
+      "video_id": "GtHRiPEwT5Q",
+      "channel": "CNN Türk",
+      "bloc": "turkish",
+      "minutes": 13.7,
+      "bites": 6,
+      "rejected": 0
+     },
+     {
+      "video_id": "NI1D5hd3gCA",
+      "channel": "凤凰卫视",
+      "bloc": "chinese",
+      "minutes": 3.6,
+      "bites": 1,
+      "rejected": 0
+     },
+     {
+      "video_id": "JxZkyWKCkMA",
+      "channel": "Настоящее Время",
+      "bloc": "russian",
+      "minutes": 7.5,
+      "bites": 1,
+      "rejected": 0
+     },
+     {
+      "video_id": "e2wvgMrVQSs",
+      "channel": "Настоящее Время",
+      "bloc": "russian",
+      "minutes": 7.3,
+      "bites": 3,
+      "rejected": 0
+     }
+    ],
+    "video_scores": {
+     "gAckN5U19cE": 2,
+     "GtHRiPEwT5Q": 1,
+     "A93Bsbsz-Hg": 2,
+     "JxZkyWKCkMA": 2,
+     "e2wvgMrVQSs": 2,
+     "NI1D5hd3gCA": 1
+    },
+    "gemini_cost": 0.6356,
+    "gemini_rejected": 0,
+    "channels": 5,
+    "answer_channels": 4,
+    "originals": [
+     {
+      "bite_id": "gAckN5U19cE:g520",
+      "source_channel": "",
+      "found": false,
+      "queries": [
+       "Nick Paton Walsh Trump Ukraine aid government shutdown",
+       "Nick Paton Walsh"
+      ],
+      "candidate": "YD96IGpVXB4",
+      "candidates": [
+       "BO7lYkViLcY",
+       "oC60dnYD294",
+       "YD96IGpVXB4"
+      ],
+      "reason": "لم يُعثر على الكلام"
+     },
+     {
+      "bite_id": "A93Bsbsz-Hg:g202",
+      "source_channel": "",
+      "found": false,
+      "queries": [
+       "Donald Trump"
+      ],
+      "candidate": "667lL3zlBlA",
+      "candidates": [
+       "wohDTKRvMA0",
+       "_c8CB4PbJ50",
+       "667lL3zlBlA"
+      ],
+      "reason": "Gemini HTTP 400"
+     },
+     {
+      "bite_id": "A93Bsbsz-Hg:g1481",
+      "source_channel": "",
+      "found": false,
+      "queries": [
+       "Володимир Зеленський пресконференція Трамп зупинка допомоги Україні",
+       "Зеленський заява Трамп допомога Україні уряд США зупинка",
+       "Volodymyr Zelenskyy"
+      ],
+      "candidate": "SCvAgQaLPMk",
+      "candidates": [
+       "O5ZTHx5_-Mo",
+       "XmDkrWsghvY",
+       "SCvAgQaLPMk"
+      ],
+      "reason": "لم يُعثر على الكلام"
+     },
+     {
+      "bite_id": "gAckN5U19cE:g256",
+      "source_channel": "",
+      "found": false,
+      "queries": [
+       "Don Beyer government shutdown Trump Ukraine aid",
+       "Don Beyer Trump shutdown Ukraine press conference",
+       "Don Beyer"
+      ],
+      "candidate": "ltqksV-9JLI",
+      "candidates": [
+       "VgKAq754rTE",
+       "Uw2A_kvajhA",
+       "ltqksV-9JLI"
+      ],
+      "reason": "لم يُعثر على الكلام"
+     }
+    ],
+    "originals_found": 0,
+    "read_dropped": 4,
+    "read_dropped_speakers": [
+     "?",
+     "دونالد ترامب",
+     "نيك باتون والش"
+    ],
+    "source": "gemini",
+    "failures": [],
+    "not_analysts": {
+     "kind": 4
+    },
+    "unproven": 0,
+    "audit": {
+     "checked": 26,
+     "errors": 0,
+     "dropped": [
+      {
+       "bite_id": "e2wvgMrVQSs:g301",
+       "channel": "Настоящее Время",
+       "reason": "ملخّص النقطة ينسبها إلى شخص آخر: أوليه ليسني (الخبير الأوكراني)"
+      }
+     ]
+    },
+    "plan": {
+     "attempts": [
+      {
+       "model": "claude-sonnet-5",
+       "stop_reason": "tool_use",
+       "bites": 17,
+       "rows": 5,
+       "raw_type": "list",
+       "answers": 18,
+       "bad_n": 0,
+       "error": ""
+      }
+     ]
+    },
+    "verify": {
+     "checked": 25,
+     "ok": 21,
+     "no_match": 0,
+     "failed": 4,
+     "no_text": 0,
+     "left": 0,
+     "audio_seconds": 936,
+     "skipped": "",
+     "unit_log": [
+      {
+       "unit": "gAckN5U19cE@182",
+       "seconds": 76,
+       "cut": false,
+       "kb": 12098,
+       "sections": 1
+      },
+      {
+       "unit": "e2wvgMrVQSs@84",
+       "seconds": 88,
+       "cut": false,
+       "kb": 1536,
+       "sections": 1
+      },
+      {
+       "unit": "GtHRiPEwT5Q@743",
+       "seconds": 127,
+       "cut": false,
+       "kb": 256,
+       "sections": 1
+      },
+      {
+       "unit": "gAckN5U19cE@8",
+       "seconds": 146,
+       "cut": false,
+       "kb": 2304,
+       "sections": 1
+      },
+      {
+       "unit": "GtHRiPEwT5Q@466",
+       "seconds": 85,
+       "cut": false,
+       "kb": 0,
+       "sections": 1
+      },
+      {
+       "unit": "A93Bsbsz-Hg@182",
+       "seconds": 252,
+       "cut": true,
+       "kb": 0,
+       "sections": 0
+      },
+      {
+       "unit": "A93Bsbsz-Hg@1461",
+       "seconds": 301,
+       "cut": true,
+       "kb": 6400,
+       "sections": 0
+      }
+     ],
+     "cut_off": 2,
+     "units": 7,
+     "seconds": 342
+    },
+    "capped": 6,
+    "selected_seconds": 94.5,
+    "cartoon_options": [
+     {
+      "idea_ar": "ترامب يمسك صندوق ذخيرة عليه علم أوكرانيا ويدلّيه من حبل فوق الأرض بنظرة مساومة (يمين الشاشة) ومبنى الكابيتول الأمريكي وفوق قبته ساعة حائط تقترب عقاربها من منتصف الليل (يسار الشاشة)",
+      "basis_ar": "(1) هيرندون: تكتيك ترهيبي للضغط على الكونغرس قبل الجمعة؛ (2) ترين: تشكيك في الكابيتول هيل؛ (3) صالق: خلاف قديم مع الكونغرس",
+      "title_n": 1,
+      "title": "هل تهديد ترامب بوقف المساعدات مجرد ورقة ضغط على الكونغرس؟",
+      "parts": [
+       {
+        "desc_ar": "ترامب يمسك صندوق ذخيرة عليه علم أوكرانيا ويدلّيه من حبل فوق الأرض بنظرة مساومة",
+        "side": "right"
+       },
+       {
+        "desc_ar": "مبنى الكابيتول الأمريكي وفوق قبته ساعة حائط تقترب عقاربها من منتصف الليل",
+        "side": "left"
+       }
+      ]
+     },
+     {
+      "idea_ar": "مبنى الكابيتول الأمريكي وعلى بابه قفل كبير، يخرج منه سلك كهرباء مقطوع (يسار الشاشة) ودرع عليه علم أوكرانيا متصل بطرف السلك المقطوع، ينطفئ ويتشقق وتقترب منه مسيّرات وصواريخ (وسط الشاشة) ودرع صغير عليه نجوم الاتحاد الأوروبي يرتجف أمام دبّ روسي ضخم يقترب (يمين الشاشة)",
+      "basis_ar": "(4) والش: نقص الدعم الأمريكي أضعف دفاعات كييف مع استمرار الهجمات بالصواريخ والمسيّرات؛ (5) تيرجان: أوروبا عاجزة عن حماية نفسها أمام روسيا",
+      "title_n": 2,
+      "title": "كيف يهدد إغلاق الحكومة الأمريكية دفاعات أوكرانيا وأوروبا؟",
+      "parts": [
+       {
+        "desc_ar": "مبنى الكابيتول الأمريكي وعلى بابه قفل كبير، يخرج منه سلك كهرباء مقطوع",
+        "side": "left"
+       },
+       {
+        "desc_ar": "درع عليه علم أوكرانيا متصل بطرف السلك المقطوع، ينطفئ ويتشقق وتقترب منه مسيّرات وصواريخ",
+        "side": "center"
+       },
+       {
+        "desc_ar": "درع صغير عليه نجوم الاتحاد الأوروبي يرتجف أمام دبّ روسي ضخم يقترب",
+        "side": "right"
+       }
+      ]
+     },
+     {
+      "idea_ar": "ترامب يشدّ بكل قوته طرف حبل في لعبة شدّ الحبل (يمين الشاشة) والحبل علم أوكرانيا مشدود يكاد يتمزق من المنتصف (وسط الشاشة) وحمار الحزب الديمقراطي الأمريكي يشدّ الطرف الآخر بأسنانه وقد غرست حوافره في الأرض (يسار الشاشة)",
+      "basis_ar": "(6) روغوف: ترامب يساوم بملف أوكرانيا في صراعه مع الديمقراطيين؛ (7) صالق: يلوّح بصلاحياته للضغط على الديمقراطيين؛ (10) هيرندون: يستغل كل أدوات القوة",
+      "title_n": 3,
+      "title": "لماذا يربط ترامب مصير أوكرانيا بمعركته مع الديمقراطيين؟",
+      "parts": [
+       {
+        "desc_ar": "ترامب يشدّ بكل قوته طرف حبل في لعبة شدّ الحبل",
+        "side": "right"
+       },
+       {
+        "desc_ar": "الحبل علم أوكرانيا مشدود يكاد يتمزق من المنتصف",
+        "side": "center"
+       },
+       {
+        "desc_ar": "حمار الحزب الديمقراطي الأمريكي يشدّ الطرف الآخر بأسنانه وقد غرست حوافره في الأرض",
+        "side": "left"
+       }
+      ]
+     }
+    ],
+    "status": "ready",
+    "titles": [
+     "هل تهديد ترامب بوقف المساعدات مجرد ورقة ضغط على الكونغرس؟",
+     "كيف يهدد إغلاق الحكومة الأمريكية دفاعات أوكرانيا وأوروبا؟",
+     "لماذا يربط ترامب مصير أوكرانيا بمعركته مع الديمقراطيين؟"
+    ],
+    "questions": [
+     {
+      "text": "هل تهديدات ترامب ووزارة الحرب مجرد وسيلة ضغط على الكونغرس لتمرير التمويل؟",
+      "answers": [
+       {
+        "n": 2,
+        "fit": "direct",
+        "view": "تكتيك ترهيب لإجبار الكونغرس على اتفاق",
+        "side": "الكونغرس الأمريكي",
+        "view_count": 1,
+        "selected": true,
+        "bite_id": "gAckN5U19cE:g363"
+       },
+       {
+        "n": 1,
+        "fit": "weak",
+        "view": "شكوك في الكابيتول حول جدية التهديد",
+        "side": "الكونغرس الأمريكي",
+        "view_count": 1,
+        "selected": true,
+        "bite_id": "gAckN5U19cE:g202"
+       },
+       {
+        "n": 8,
+        "fit": "weak",
+        "view": "تهديد متكرر منذ سنوات لا جديد",
+        "side": "ترامب",
+        "view_count": 1,
+        "selected": true,
+        "bite_id": "GtHRiPEwT5Q:g486"
+       }
+      ]
+     },
+     {
+      "text": "كيف يؤثر نقص المساعدات الأمريكية على دفاعات أوكرانيا وأوروبا؟",
+      "answers": [
+       {
+        "n": 4,
+        "fit": "direct",
+        "view": "كييف بلا دفاعات أمام الصواريخ والمسيرات",
+        "side": "الكونغرس الأمريكي",
+        "view_count": 1,
+        "selected": true,
+        "bite_id": "gAckN5U19cE:g496"
+       },
+       {
+        "n": 12,
+        "fit": "direct",
+        "view": "أوروبا أضعف وأكثر هشاشة أمام روسيا",
+        "side": "الكونغرس الأمريكي",
+        "view_count": 1,
+        "selected": true,
+        "bite_id": "GtHRiPEwT5Q:g800"
+       }
+      ]
+     },
+     {
+      "text": "ما الأسباب الحقيقية وراء ربط ترامب المساعدات بأزمة الميزانية الداخلية؟",
+      "answers": [
+       {
+        "n": 7,
+        "fit": "direct",
+        "view": "ورقة مساومة ضد الديمقراطيين في الكونغرس",
+        "side": "ترامب",
+        "view_count": 1,
+        "selected": false,
+        "bite_id": "A93Bsbsz-Hg:g1545"
+       },
+       {
+        "n": 9,
+        "fit": "direct",
+        "view": "رسالة تهديد للديمقراطيين لإضعافهم سياسيا",
+        "side": "ترامب",
+        "view_count": 1,
+        "selected": false,
+        "bite_id": "GtHRiPEwT5Q:g542"
+       }
+      ]
+     },
+     {
+      "text": "هل يمكن لترامب تنفيذ تهديده بسحب القوات من أوروبا فورا؟",
+      "answers": [
+       {
+        "n": 5,
+        "fit": "direct",
+        "view": "تنفيذ فعلي يستغرق أشهرا لا فورا",
+        "side": "ترامب",
+        "view_count": 1,
+        "selected": false,
+        "bite_id": "gAckN5U19cE:g599"
+       },
+       {
+        "n": 11,
+        "fit": "direct",
+        "view": "انسحاب مباشر غير متوقع رغم التقييد الممكن",
+        "side": "ترامب",
+        "view_count": 1,
+        "selected": false,
+        "bite_id": "GtHRiPEwT5Q:g659"
+       }
+      ]
+     },
+     {
+      "text": "كيف ينظر الديمقراطيون والمحللون لأسلوب ترامب في الضغط السياسي؟",
+      "answers": [
+       {
+        "n": 3,
+        "fit": "direct",
+        "view": "ضغوط أسلوب العصابات لإخضاع الكونغرس",
+        "side": "الكونغرس الأمريكي",
+        "view_count": 1,
+        "selected": false,
+        "bite_id": "gAckN5U19cE:g386"
+       },
+       {
+        "n": 6,
+        "fit": "direct",
+        "view": "تآكل المواقف الأمريكية التقليدية بالسياسة الخارجية",
+        "side": "الكونغرس الأمريكي",
+        "view_count": 1,
+        "selected": false,
+        "bite_id": "gAckN5U19cE:g617"
+       },
+       {
+        "n": 10,
+        "fit": "weak",
+        "view": "رد بالمثل يقلص انخراط أمريكا عالميا",
+        "side": "ترامب",
+        "view_count": 1,
+        "selected": false,
+        "bite_id": "GtHRiPEwT5Q:g604"
+       }
+      ]
+     }
+    ],
+    "context": [
+     {
+      "n": 13,
+      "selected": true,
+      "bite_id": "gAckN5U19cE:g28"
+     },
+     {
+      "n": 14,
+      "selected": true,
+      "bite_id": "gAckN5U19cE:g312"
+     },
+     {
+      "n": 15,
+      "selected": false,
+      "bite_id": "e2wvgMrVQSs:g104"
+     }
+    ],
+    "bites": [
+     {
+      "bite_id": "gAckN5U19cE:g202",
+      "video_id": "gAckN5U19cE",
+      "channel": "CNN",
+      "bloc": "english",
+      "orientation": "أمريكي ليبرالي",
+      "speaker": "ألينا ترين",
+      "speaker_original": "Alayna Treene",
+      "speaker_role": "مراسلة CNN في البيت الأبيض",
+      "is_host": false,
+      "type": "opinion",
+      "start": 202.28,
+      "end": 224.6,
+      "summary_ar": "أشارت ترين إلى وجود تشكيك في الكابيتول هيل حول ما إذا كانت هذه التهديدات مجرد وسيلة ضغط على المشرعين لتمرير التمويل.",
+      "setting": "studio",
+      "source_channel": "",
+      "voice": "analyst",
+      "original_of": null,
+      "heard": true,
+      "speaker_proof": "chyron",
+      "audited": true
+     },
+     {
+      "bite_id": "gAckN5U19cE:g363",
+      "video_id": "gAckN5U19cE",
+      "channel": "CNN",
+      "bloc": "english",
+      "orientation": "أمريكي ليبرالي",
+      "speaker": "أستيد هيرندون",
+      "speaker_original": "Astead Herndon",
+      "speaker_role": "محلل سياسي في CNN ومدير تحرير فوكس",
+      "is_host": false,
+      "type": "opinion",
+      "start": 362.76,
+      "end": 381.54,
+      "summary_ar": "وصف هيرندون تهديد ترامب بالتكتيك الترهيبي للضغط على الكونغرس من أجل التوصل لاتفاق تمويل قبل الجمعة.",
+      "setting": "studio",
+      "source_channel": "",
+      "voice": "analyst",
+      "original_of": null,
+      "heard": true,
+      "speaker_proof": "chyron",
+      "audited": true
+     },
+     {
+      "bite_id": "gAckN5U19cE:g386",
+      "video_id": "gAckN5U19cE",
+      "channel": "CNN",
+      "bloc": "english",
+      "orientation": "أمريكي ليبرالي",
+      "speaker": "أستيد هيرندون",
+      "speaker_original": "Astead Herndon",
+      "speaker_role": "محلل سياسي في CNN ومدير تحرير فوكس",
+      "is_host": false,
+      "type": "opinion",
+      "start": 381.74,
+      "end": 394.96,
+      "summary_ar": "اعتبر هيرندون أن ترامب يسعى لاستغلال كافة أدوات القوة لإخضاع حزبه والكونغرس لسياساته.",
+      "setting": "studio",
+      "source_channel": "",
+      "voice": "analyst",
+      "original_of": null,
+      "heard": true,
+      "speaker_proof": "chyron",
+      "audited": true
+     },
+     {
+      "bite_id": "gAckN5U19cE:g496",
+      "video_id": "gAckN5U19cE",
+      "channel": "CNN",
+      "bloc": "english",
+      "orientation": "أمريكي ليبرالي",
+      "speaker": "نيك باتون والش",
+      "speaker_original": "Nick Paton Walsh",
+      "speaker_role": "كبير مراسلي الأمن الدولي في CNN",
+      "is_host": false,
+      "type": "fact",
+      "start": 497.42,
+      "end": 520.38,
+      "summary_ar": "أفاد والش بأن كييف تعاني من نقص الدعم الأمريكي بالفعل مما أضعف دفاعاتها وتسبب في استمرار الهجمات بالصواريخ والمسيرات.",
+      "setting": "studio",
+      "source_channel": "",
+      "voice": "analyst",
+      "original_of": null,
+      "heard": true,
+      "speaker_proof": "chyron",
+      "audited": true
+     },
+     {
+      "bite_id": "gAckN5U19cE:g599",
+      "video_id": "gAckN5U19cE",
+      "channel": "CNN",
+      "bloc": "english",
+      "orientation": "أمريكي ليبرالي",
+      "speaker": "نيك باتون والش",
+      "speaker_original": "Nick Paton Walsh",
+      "speaker_role": "كبير مراسلي الأمن الدولي في CNN",
+      "is_host": false,
+      "type": "opinion",
+      "start": 599.1,
+      "end": 616.46,
+      "summary_ar": "أشار والش إلى أن تهديد ترامب بسحب القوات من أوروبا سيستغرق أشهرا لتنفيذه عمليا مقارنة بتهديداته الخطابية.",
+      "setting": "studio",
+      "source_channel": "",
+      "voice": "analyst",
+      "original_of": null,
+      "heard": true,
+      "speaker_proof": "chyron",
+      "audited": true
+     },
+     {
+      "bite_id": "gAckN5U19cE:g617",
+      "video_id": "gAckN5U19cE",
+      "channel": "CNN",
+      "bloc": "english",
+      "orientation": "أمريكي ليبرالي",
+      "speaker": "نيك باتون والش",
+      "speaker_original": "Nick Paton Walsh",
+      "speaker_role": "كبير مراسلي الأمن الدولي في CNN",
+      "is_host": false,
+      "type": "opinion",
+      "start": 618.62,
+      "end": 640.74,
+      "summary_ar": "اعتبر والش أن البيت الأبيض يدرك خطأ تهديداته وتعارضها مع مصالح أمريكا لكنه قد يقدم عليها بسبب عدم تحقيق مطالبه.",
+      "setting": "studio",
+      "source_channel": "",
+      "voice": "analyst",
+      "original_of": null,
+      "heard": true,
+      "speaker_proof": "chyron",
+      "audited": true
+     },
+     {
+      "bite_id": "A93Bsbsz-Hg:g1545",
+      "video_id": "A93Bsbsz-Hg",
+      "channel": "Дождь",
+      "bloc": "russian",
+      "orientation": "معارض في المنفى",
+      "speaker": "كيريل روغوف",
+      "speaker_original": "Кирилл Рогов",
+      "speaker_role": "عالم سياسي ومؤسس مشروع Re:Russia التحليلي",
+      "is_host": false,
+      "type": "opinion",
+      "start": 1545.0,
+      "end": 1582.0,
+      "summary_ar": "عالم السياسة الروسي كيريل روغوف يرى أن ترامب يستخدم ملف المساعدات لأوكرانيا للمساومة في صراعه ضد الديمقراطيين في الكونغرس الأمريكي.",
+      "setting": "studio",
+      "source_channel": "",
+      "voice": "analyst",
+      "original_of": null,
+      "heard": null,
+      "speaker_proof": "chyron",
+      "audited": true
+     },
+     {
+      "bite_id": "GtHRiPEwT5Q:g486",
+      "video_id": "GtHRiPEwT5Q",
+      "channel": "CNN Türk",
+      "bloc": "turkish",
+      "orientation": "قريب من الحكومة",
+      "speaker": "نوري صالق",
+      "speaker_original": "Nuri Salık",
+      "speaker_role": "أستاذ مشارك في جامعة يلدريم بيازيد",
+      "is_host": false,
+      "type": "opinion",
+      "start": 485.78,
+      "end": 505.96,
+      "summary_ar": "نوري صالق يوضح أن تهديد ترامب بوقف الدعم عن أوكرانيا ليس جديدا بل يعبر عن خلاف قديم مع الكونغرس الأمريكي.",
+      "setting": "studio",
+      "source_channel": "",
+      "voice": "analyst",
+      "original_of": null,
+      "heard": true,
+      "speaker_proof": "chyron",
+      "audited": true
+     },
+     {
+      "bite_id": "GtHRiPEwT5Q:g542",
+      "video_id": "GtHRiPEwT5Q",
+      "channel": "CNN Türk",
+      "bloc": "turkish",
+      "orientation": "قريب من الحكومة",
+      "speaker": "نوري صالق",
+      "speaker_original": "Nuri Salık",
+      "speaker_role": "أستاذ مشارك في جامعة يلدريم بيازيد",
+      "is_host": false,
+      "type": "opinion",
+      "start": 541.76,
+      "end": 565.52,
+      "summary_ar": "نوري صالق يرى أن ترامب يلوح بصلاحياته الرئاسية للضغط على الديمقراطيين وإيذائهم سياسيا.",
+      "setting": "studio",
+      "source_channel": "",
+      "voice": "analyst",
+      "original_of": null,
+      "heard": true,
+      "speaker_proof": "chyron",
+      "audited": true
+     },
+     {
+      "bite_id": "GtHRiPEwT5Q:g604",
+      "video_id": "GtHRiPEwT5Q",
+      "channel": "CNN Türk",
+      "bloc": "turkish",
+      "orientation": "قريب من الحكومة",
+      "speaker": "نوري صالق",
+      "speaker_original": "Nuri Salık",
+      "speaker_role": "أستاذ مشارك في جامعة يلدريم بيازيد",
+      "is_host": false,
+      "type": "opinion",
+      "start": 604.78,
+      "end": 633.24,
+      "summary_ar": "نوري صالق يشير إلى أن ترامب يهدد بتقليص انخراط واشنطن الدولي وترك الديمقراطيين مستقبلا أمام روسيا وصين أقوى.",
+      "setting": "studio",
+      "source_channel": "",
+      "voice": "analyst",
+      "original_of": null,
+      "heard": true,
+      "speaker_proof": "chyron",
+      "audited": true
+     },
+     {
+      "bite_id": "GtHRiPEwT5Q:g659",
+      "video_id": "GtHRiPEwT5Q",
+      "channel": "CNN Türk",
+      "bloc": "turkish",
+      "orientation": "قريب من الحكومة",
+      "speaker": "جانان تيرجان",
+      "speaker_original": "Canan Tercan",
+      "speaker_role": "عضو هيئة تدريس في جامعة إسطنبول أيدن",
+      "is_host": false,
+      "type": "opinion",
+      "start": 658.5,
+      "end": 684.14,
+      "summary_ar": "جانان تيرجان ترى أن ترامب يستطيع تضييق الدعم ووضع أوروبا في مأزق كبير إذا سحب الدعم الأمريكي.",
+      "setting": "studio",
+      "source_channel": "",
+      "voice": "analyst",
+      "original_of": null,
+      "heard": true,
+      "speaker_proof": "chyron",
+      "audited": true
+     },
+     {
+      "bite_id": "GtHRiPEwT5Q:g800",
+      "video_id": "GtHRiPEwT5Q",
+      "channel": "CNN Türk",
+      "bloc": "turkish",
+      "orientation": "قريب من الحكومة",
+      "speaker": "جانان تيرجان",
+      "speaker_original": "Canan Tercan",
+      "speaker_role": "عضو هيئة تدريس في جامعة إسطنبول أيدن",
+      "is_host": false,
+      "type": "opinion",
+      "start": 799.72,
+      "end": 809.88,
+      "summary_ar": "جانان تيرجان تحذر من أن سحب القوة الأمريكية سيجعل أوروبا عاجزة عن حماية نفسها أمام روسيا.",
+      "setting": "studio",
+      "source_channel": "",
+      "voice": "analyst",
+      "original_of": null,
+      "heard": true,
+      "speaker_proof": "chyron",
+      "audited": true
+     },
+     {
+      "bite_id": "gAckN5U19cE:g28",
+      "video_id": "gAckN5U19cE",
+      "channel": "CNN",
+      "bloc": "english",
+      "orientation": "أمريكي ليبرالي",
+      "speaker": "دونالد ترامب",
+      "speaker_original": "Donald Trump",
+      "speaker_role": "الرئيس الأمريكي",
+      "is_host": false,
+      "type": "fact",
+      "start": 27.94,
+      "end": 40.38,
+      "summary_ar": "أكد ترامب أنه في حال الإغلاق الحكومي لن تتوفر أموال لتقديمها إلى أوكرانيا أو غيرها وسيؤثر ذلك على دول عدة.",
+      "setting": "external",
+      "source_channel": "",
+      "voice": "actor",
+      "original_of": null,
+      "heard": true,
+      "speaker_proof": "chyron",
+      "audited": true
+     },
+     {
+      "bite_id": "gAckN5U19cE:g312",
+      "video_id": "gAckN5U19cE",
+      "channel": "CNN",
+      "bloc": "english",
+      "orientation": "أمريكي ليبرالي",
+      "speaker": "دون باير",
+      "speaker_original": "Don Beyer",
+      "speaker_role": "عضو مجلس النواب الأمريكي",
+      "is_host": false,
+      "type": "opinion",
+      "start": 312.1,
+      "end": 325.16,
+      "summary_ar": "اعتبر باير أن تجاهل أوكرانيا والتخلي عن دعمها لا يمثل رغبة الشعب الأمريكي ولا العالم الحر.",
+      "setting": "studio",
+      "source_channel": "",
+      "voice": "actor",
+      "original_of": null,
+      "heard": true,
+      "speaker_proof": "chyron",
+      "audited": true
+     },
+     {
+      "bite_id": "e2wvgMrVQSs:g104",
+      "video_id": "e2wvgMrVQSs",
+      "channel": "Настоящее Время",
+      "bloc": "russian",
+      "orientation": "أمريكي حكومي",
+      "speaker": "فولوديمير زيلينسكي",
+      "speaker_original": "Володимир Зеленський",
+      "speaker_role": "رئيس أوكرانيا",
+      "is_host": false,
+      "type": "opinion",
+      "start": 103.54,
+      "end": 114.02,
+      "summary_ar": "زيلينسكي يرى أنه حان الوقت لقطع الخدمات داخل روسيا والضغط عليها بدلًا من الضغط على أوكرانيا الساعية للسلام.",
+      "setting": "external",
+      "source_channel": "",
+      "voice": "actor",
+      "original_of": null,
+      "heard": true,
+      "speaker_proof": "chyron",
+      "audited": true
+     }
+    ],
+    "error": "",
+    "extracted": 17,
+    "cost": {
+     "claude": {
+      "claude-haiku-5-5": 0.00428,
+      "claude-sonnet-5": 0.03527,
+      "claude-opus-5-5": 0.02066
+     },
+     "gemini": 0.6356,
+     "proxy_bytes": 29130288
+    }
+   }
   },
   {
    "id": "e26c44254f57",
