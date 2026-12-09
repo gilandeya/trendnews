@@ -515,7 +515,8 @@
         "shows": "رجل بدلة زرقاء كحلية وربطة عنق داكنة وشارة على الصدر، في قاعة داخلية",
         "reason": "الصورة لشخص غير محدد ولا تُظهر موضوع الكنيست أو أحد أطراف السؤال بوضوح، والكادر مقطوع عند الوجه، فلا تصلح كخلفية مرتبطة بالسؤال."
       }
-    ]
+    ],
+    "layout": "A"
   },
   "hook_candidates": [
     {
@@ -721,14 +722,7 @@
       "cost": 0.0292
     },
     "picked": [
-      "hTmngE0_POU",
-      "-HWEk6XXqv0",
-      "MJHrbxu0qwc",
-      "OR0lKegPyU8",
-      "eD--I3-JLQs",
-      "IgbbbmyhAyQ",
-      "yhNJl0IvEbk",
-      "E99vEjAosWM"
+      "hTmngE0_POU"
     ]
   },
   "broll_plan": [
@@ -774,7 +768,1629 @@
   },
   "review_issue": 2139,
   "stage2_issue": 2139,
-  "render_status": "queued",
+  "render_status": "rendered",
   "approved_script_at": "2026-12-09T09:54:28.810844+00:00",
-  "hook_picked": 0
+  "hook_picked": 0,
+  "hook_video": {
+    "video_id": "hTmngE0_POU",
+    "start": 24,
+    "end": 29,
+    "channel": "Associated Press",
+    "title": "Gadi Eisenkot says he's formed a new government and will seek parliament's approval",
+    "source": "auto",
+    "views": 87169,
+    "impact": 1,
+    "pre_ok": false,
+    "strong_start": 24,
+    "reason": "لقطة وجدها Gemini: لقطة خارجية لمبنى الكنيست الإسرائيلي في القدس تعلوه الأعلام الإسرائيلية وتحيط به الأشجار",
+    "gemini": true,
+    "render_version": 103
+  },
+  "reel_file": "reels/2026-12-09/a69df7faf228.mp4",
+  "reel_gif": "reels/2026-12-09/a69df7faf228.gif",
+  "duration_seconds": 201.5,
+  "render_version": 103,
+  "render_attempts": 0,
+  "reel_music": "sigmamusicart-breaking-news-551355.mp3",
+  "render_sources": "تي في بي إس، دويتشه فيله، سي إن إن ترك، سكاي نيوز عربية، Associated Press",
+  "render_crops": {
+    "2": {
+      "x": 441,
+      "source": "speaker",
+      "speaker_score": 1.09,
+      "tracks": 1,
+      "gate": {
+        "start": 0.73,
+        "end": 12.55,
+        "source": "edges",
+        "edges": [
+          "valley",
+          "valley"
+        ],
+        "fade": 0.03
+      },
+      "exact": {
+        "t0": 1056.06,
+        "t1": 1067.58,
+        "ratio": 0.857,
+        "source": "words",
+        "saved": true
+      },
+      "faces": {
+        "samples": [
+          [
+            1.148,
+            647
+          ],
+          [
+            2.032,
+            645
+          ],
+          [
+            2.915,
+            648
+          ],
+          [
+            3.799,
+            648
+          ],
+          [
+            4.683,
+            649
+          ],
+          [
+            5.566,
+            650
+          ],
+          [
+            6.45,
+            649
+          ],
+          [
+            7.334,
+            648
+          ],
+          [
+            8.217,
+            648
+          ],
+          [
+            9.101,
+            645
+          ],
+          [
+            9.985,
+            651
+          ],
+          [
+            10.868,
+            645
+          ]
+        ],
+        "cuts": [
+          12.139
+        ],
+        "identity": {
+          "ref": 21,
+          "matched": 15,
+          "path": 7,
+          "single": 1
+        }
+      },
+      "panel_q": "c0",
+      "tile_crop": null,
+      "frame_crop": {
+        "x": 394,
+        "y": 0,
+        "w": 500,
+        "h": 582,
+        "mode": "full_height"
+      },
+      "bars": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "ticker": true,
+      "lower_graphics": {
+        "top": 0.81,
+        "source": "model",
+        "clamped": false,
+        "frames": [
+          0.83,
+          0.83,
+          0.83
+        ]
+      },
+      "quote_sync": "words",
+      "quote_mode": "line",
+      "frame_check": {
+        "samples": 27,
+        "lost": []
+      }
+    },
+    "4": {
+      "x": 393,
+      "source": "speaker",
+      "speaker_score": 1.59,
+      "tracks": 1,
+      "gate": {
+        "start": 1.12,
+        "end": 26.4,
+        "source": "edges",
+        "edges": [
+          "valley",
+          "valley"
+        ],
+        "fade": 0.03
+      },
+      "exact": {
+        "t0": 240.3,
+        "t1": 265.7,
+        "ratio": 0.927,
+        "source": "words",
+        "saved": true
+      },
+      "faces": {
+        "samples": [
+          [
+            2.043,
+            468
+          ],
+          [
+            3.16,
+            452
+          ],
+          [
+            4.278,
+            436
+          ],
+          [
+            5.395,
+            598
+          ],
+          [
+            6.512,
+            604
+          ],
+          [
+            7.629,
+            592
+          ],
+          [
+            8.746,
+            569
+          ],
+          [
+            9.864,
+            600
+          ],
+          [
+            10.981,
+            610
+          ],
+          [
+            12.098,
+            601
+          ],
+          [
+            13.215,
+            591
+          ],
+          [
+            14.332,
+            600
+          ],
+          [
+            15.449,
+            586
+          ],
+          [
+            16.566,
+            592
+          ],
+          [
+            17.684,
+            602
+          ],
+          [
+            18.801,
+            628
+          ],
+          [
+            19.918,
+            587
+          ],
+          [
+            21.035,
+            600
+          ],
+          [
+            22.152,
+            609
+          ],
+          [
+            23.27,
+            599
+          ],
+          [
+            24.387,
+            598
+          ],
+          [
+            25.504,
+            570
+          ]
+        ],
+        "cuts": [
+          1.422,
+          5.192,
+          26.347
+        ],
+        "identity": {
+          "ref": 18,
+          "matched": 25,
+          "path": 2,
+          "single": 2
+        }
+      },
+      "panel_q": "c1",
+      "tile_crop": null,
+      "frame_crop": {
+        "x": 218,
+        "y": 0,
+        "w": 500,
+        "h": 582,
+        "mode": "full_height"
+      },
+      "bars": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "ticker": true,
+      "lower_graphics": {
+        "top": 0.81,
+        "source": "model",
+        "clamped": false,
+        "frames": [
+          0.83,
+          0.83,
+          0.83
+        ]
+      },
+      "follow": {
+        "keys": [
+          [
+            0.0,
+            218
+          ],
+          [
+            5.191,
+            218
+          ],
+          [
+            5.192,
+            348
+          ]
+        ],
+        "moves": 1
+      },
+      "quote_sync": "words",
+      "quote_mode": "line",
+      "frame_check": {
+        "samples": 55,
+        "lost": [
+          [
+            0.0,
+            1.0
+          ]
+        ]
+      }
+    },
+    "7": {
+      "x": 395,
+      "source": "speaker",
+      "speaker_score": 1.05,
+      "tracks": 1,
+      "quote_sync": "words",
+      "quote_mode": "line",
+      "gate": {
+        "start": 1.03,
+        "end": 35.66,
+        "source": "edges",
+        "edges": [
+          "valley",
+          "valley"
+        ],
+        "fade": 0.03
+      },
+      "exact": {
+        "t0": 283.42,
+        "t1": 317.46,
+        "ratio": 0.949,
+        "source": "words",
+        "saved": true
+      },
+      "faces": {
+        "samples": [
+          [
+            1.447,
+            616
+          ],
+          [
+            2.18,
+            595
+          ],
+          [
+            2.913,
+            578
+          ],
+          [
+            3.647,
+            587
+          ],
+          [
+            4.38,
+            603
+          ],
+          [
+            5.113,
+            599
+          ],
+          [
+            5.847,
+            620
+          ],
+          [
+            6.58,
+            622
+          ],
+          [
+            7.313,
+            626
+          ],
+          [
+            8.047,
+            642
+          ],
+          [
+            8.78,
+            597
+          ],
+          [
+            9.513,
+            596
+          ],
+          [
+            10.247,
+            597
+          ],
+          [
+            10.98,
+            584
+          ],
+          [
+            11.713,
+            588
+          ],
+          [
+            12.447,
+            584
+          ],
+          [
+            13.18,
+            600
+          ],
+          [
+            13.913,
+            608
+          ],
+          [
+            14.647,
+            601
+          ],
+          [
+            15.38,
+            595
+          ],
+          [
+            16.113,
+            595
+          ],
+          [
+            16.847,
+            610
+          ],
+          [
+            17.58,
+            598
+          ],
+          [
+            18.313,
+            622
+          ],
+          [
+            19.047,
+            637
+          ],
+          [
+            19.78,
+            590
+          ],
+          [
+            20.513,
+            588
+          ],
+          [
+            21.247,
+            580
+          ],
+          [
+            21.98,
+            553
+          ],
+          [
+            22.713,
+            601
+          ],
+          [
+            23.447,
+            600
+          ],
+          [
+            24.18,
+            599
+          ],
+          [
+            24.913,
+            599
+          ],
+          [
+            25.647,
+            596
+          ],
+          [
+            26.38,
+            608
+          ],
+          [
+            27.113,
+            585
+          ],
+          [
+            27.847,
+            585
+          ],
+          [
+            28.58,
+            589
+          ],
+          [
+            29.313,
+            592
+          ],
+          [
+            30.047,
+            611
+          ],
+          [
+            30.78,
+            594
+          ],
+          [
+            31.513,
+            594
+          ],
+          [
+            32.247,
+            594
+          ],
+          [
+            32.98,
+            614
+          ],
+          [
+            33.713,
+            594
+          ],
+          [
+            34.447,
+            596
+          ],
+          [
+            35.18,
+            598
+          ]
+        ],
+        "cuts": [],
+        "identity": {
+          "ref": 58,
+          "matched": 60,
+          "path": 0,
+          "single": 0
+        }
+      },
+      "panel_q": 0,
+      "tile_crop": null,
+      "frame_crop": {
+        "x": 368,
+        "y": 42,
+        "w": 460,
+        "h": 534,
+        "mode": "full_height"
+      },
+      "bars": [
+        41,
+        0,
+        0,
+        41
+      ],
+      "ticker": false,
+      "lower_graphics": {
+        "top": 0.8,
+        "source": "model",
+        "clamped": false,
+        "frames": [
+          0.82,
+          0.82,
+          0.82
+        ]
+      },
+      "frame_check": {
+        "samples": 73,
+        "lost": []
+      }
+    },
+    "8": {
+      "x": 657,
+      "source": "face",
+      "tracks": 9,
+      "quote_sync": "words",
+      "quote_mode": "line",
+      "gate": {
+        "start": 1.0,
+        "end": 17.43,
+        "source": "edges",
+        "edges": [
+          "valley",
+          "valley"
+        ],
+        "fade": 0.03
+      },
+      "exact": {
+        "t0": 2807.1,
+        "t1": 2823.36,
+        "ratio": 0.75,
+        "source": "words"
+      },
+      "panel_q": 0,
+      "tile_crop": null,
+      "frame_crop": {
+        "x": 674,
+        "y": 0,
+        "w": 372,
+        "h": 432,
+        "mode": "full_height"
+      },
+      "bars": [
+        0,
+        25,
+        0,
+        0
+      ],
+      "ticker": true,
+      "lower_graphics": {
+        "top": 0.6,
+        "source": "model",
+        "clamped": true,
+        "frames": [
+          0.58,
+          0.58,
+          0.58
+        ]
+      },
+      "frame_check": {
+        "samples": 36,
+        "lost": []
+      },
+      "redo": {
+        "how": "face",
+        "lost_before": 0.96,
+        "lost_after": 0.0
+      }
+    },
+    "10": {
+      "x": 835,
+      "source": "speaker",
+      "speaker_score": 1.57,
+      "tracks": 1,
+      "gate": {
+        "start": 1.07,
+        "end": 30.85,
+        "source": "edges",
+        "edges": [
+          "valley",
+          "valley"
+        ],
+        "fade": 0.03
+      },
+      "exact": {
+        "t0": 799.78,
+        "t1": 829.6,
+        "ratio": 0.92,
+        "source": "words",
+        "saved": true
+      },
+      "faces": {
+        "samples": [
+          [
+            2.02,
+            1039
+          ],
+          [
+            3.22,
+            1036
+          ],
+          [
+            4.42,
+            1039
+          ],
+          [
+            5.62,
+            1042
+          ],
+          [
+            6.82,
+            1042
+          ],
+          [
+            8.02,
+            1033
+          ],
+          [
+            9.22,
+            1044
+          ],
+          [
+            10.42,
+            1043
+          ],
+          [
+            11.62,
+            1032
+          ],
+          [
+            12.82,
+            1038
+          ],
+          [
+            14.02,
+            1034
+          ],
+          [
+            15.22,
+            1031
+          ],
+          [
+            16.42,
+            1039
+          ],
+          [
+            17.62,
+            1043
+          ],
+          [
+            18.82,
+            1037
+          ],
+          [
+            20.02,
+            1036
+          ],
+          [
+            21.22,
+            1035
+          ],
+          [
+            22.42,
+            1037
+          ],
+          [
+            23.62,
+            1038
+          ],
+          [
+            24.82,
+            1038
+          ],
+          [
+            26.02,
+            1036
+          ],
+          [
+            27.22,
+            1034
+          ],
+          [
+            28.42,
+            1041
+          ],
+          [
+            29.62,
+            1035
+          ],
+          [
+            30.82,
+            1036
+          ]
+        ],
+        "cuts": [
+          2.3,
+          24.22,
+          29.3
+        ],
+        "identity": {
+          "ref": 51,
+          "matched": 51,
+          "path": 0,
+          "single": 0
+        }
+      },
+      "panel_q": 1,
+      "tile_crop": null,
+      "frame_crop": {
+        "x": 812,
+        "y": 0,
+        "w": 452,
+        "h": 526,
+        "mode": "full_height"
+      },
+      "bars": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "ticker": true,
+      "lower_graphics": {
+        "top": 0.73,
+        "source": "model",
+        "clamped": false,
+        "frames": [
+          0.75,
+          0.75,
+          0.75
+        ]
+      },
+      "quote_sync": "words",
+      "quote_mode": "word",
+      "frame_check": {
+        "samples": 64,
+        "lost": []
+      }
+    },
+    "11": {
+      "x": 875,
+      "source": "speaker_vision",
+      "speaker_score": 1.51,
+      "tracks": 4,
+      "vision": {
+        "pick": 1,
+        "agree": 3,
+        "archive": [
+          2,
+          3,
+          4
+        ]
+      },
+      "gate": {
+        "start": 0.91,
+        "end": 26.1,
+        "source": "edges",
+        "edges": [
+          "valley",
+          "valley"
+        ],
+        "fade": 0.03
+      },
+      "exact": {
+        "t0": 210.56,
+        "t1": 235.9,
+        "ratio": 0.911,
+        "source": "words",
+        "saved": true
+      },
+      "faces": {
+        "samples": [
+          [
+            0.973,
+            1084
+          ],
+          [
+            1.54,
+            1084
+          ],
+          [
+            2.107,
+            1079
+          ],
+          [
+            2.673,
+            1062
+          ],
+          [
+            3.24,
+            1073
+          ],
+          [
+            3.807,
+            1075
+          ],
+          [
+            4.373,
+            1081
+          ],
+          [
+            4.94,
+            1085
+          ],
+          [
+            5.507,
+            1073
+          ],
+          [
+            6.073,
+            1084
+          ],
+          [
+            6.64,
+            1072
+          ],
+          [
+            7.207,
+            1076
+          ],
+          [
+            7.773,
+            1088
+          ],
+          [
+            8.34,
+            1087
+          ],
+          [
+            8.907,
+            1066
+          ],
+          [
+            9.473,
+            1045
+          ],
+          [
+            10.04,
+            1064
+          ],
+          [
+            10.607,
+            1092
+          ],
+          [
+            11.173,
+            1067
+          ],
+          [
+            11.74,
+            1073
+          ],
+          [
+            12.307,
+            1073
+          ],
+          [
+            12.873,
+            1059
+          ],
+          [
+            13.44,
+            1061
+          ],
+          [
+            14.007,
+            1087
+          ],
+          [
+            14.573,
+            1078
+          ],
+          [
+            15.14,
+            1087
+          ],
+          [
+            15.707,
+            1084
+          ],
+          [
+            16.273,
+            1075
+          ],
+          [
+            16.84,
+            1080
+          ],
+          [
+            17.407,
+            1076
+          ],
+          [
+            17.973,
+            1082
+          ],
+          [
+            18.54,
+            1081
+          ],
+          [
+            19.107,
+            1073
+          ],
+          [
+            19.673,
+            1085
+          ],
+          [
+            20.24,
+            1088
+          ],
+          [
+            20.807,
+            1093
+          ],
+          [
+            21.373,
+            1089
+          ],
+          [
+            21.94,
+            1090
+          ],
+          [
+            22.507,
+            1081
+          ],
+          [
+            23.073,
+            1072
+          ],
+          [
+            23.64,
+            1071
+          ],
+          [
+            24.207,
+            1085
+          ],
+          [
+            24.773,
+            1088
+          ],
+          [
+            25.34,
+            1082
+          ],
+          [
+            25.907,
+            1076
+          ]
+        ],
+        "cuts": [
+          21.76
+        ],
+        "identity": {
+          "ref": 54,
+          "matched": 54,
+          "path": 0,
+          "single": 0
+        }
+      },
+      "panel_q": 1,
+      "tile_crop": null,
+      "frame_crop": {
+        "x": 828,
+        "y": 0,
+        "w": 452,
+        "h": 526,
+        "mode": "full_height"
+      },
+      "bars": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "ticker": false,
+      "lower_graphics": {
+        "top": 0.73,
+        "source": "model",
+        "clamped": false,
+        "frames": [
+          0.75,
+          0.75,
+          0.75
+        ]
+      },
+      "quote_sync": "words",
+      "quote_mode": "word",
+      "frame_check": {
+        "samples": 54,
+        "lost": []
+      }
+    },
+    "closing": {
+      "source": "continuous"
+    }
+  },
+  "render_speakers": {
+    "2": {
+      "accepted": false,
+      "source": "library"
+    },
+    "4": {
+      "accepted": false,
+      "source": "library"
+    },
+    "7": {
+      "accepted": false,
+      "source": "library"
+    },
+    "10": {
+      "accepted": false,
+      "source": "library"
+    },
+    "11": {
+      "accepted": false,
+      "source": "library"
+    },
+    "8": {
+      "name_original": "",
+      "name_arabic": "",
+      "role_arabic": "",
+      "is_presenter": false,
+      "frames_agreeing": 0,
+      "rejected": "",
+      "accepted": false
+    }
+  },
+  "render_roster": {
+    "59EeRT1XPLE": [
+      {
+        "name_arabic": "گوكسو أونغورداغ أوزكور",
+        "name_original": "Göksu Üngördağ Özgür",
+        "role_arabic": "مقدّمة البرنامج",
+        "is_host": true
+      },
+      {
+        "name_arabic": "كوشكون باشبوغ",
+        "name_original": "Coşkun Başbuğ",
+        "role_arabic": "خبير أمني، كاتب في صحيفة ستار",
+        "is_host": false
+      },
+      {
+        "name_arabic": "غفار ياكينجا",
+        "name_original": "Gaffar Yakınca",
+        "role_arabic": "صحفي",
+        "is_host": false
+      },
+      {
+        "name_arabic": "يونوس باكسوي",
+        "name_original": "Yunus Paksoy",
+        "role_arabic": "ممثل قناة CNN Türk في الولايات المتحدة، كاتب في صحيفة حريت",
+        "is_host": false
+      }
+    ]
+  },
+  "render_roster_source": {
+    "59EeRT1XPLE": "built"
+  },
+  "render_attribution": [
+    {
+      "point_id": "6e0ec0d1840a",
+      "speaker": "غفار ياكينجا",
+      "evidence": "",
+      "accepted": false,
+      "reason": "evidence ليس في الأسطر المعطاة"
+    }
+  ],
+  "render_map_errors": {
+    "59EeRT1XPLE": "تجاوز التنزيل 480 ثانية"
+  },
+  "render_maps": [
+    {
+      "scene": 1,
+      "sentence": 0,
+      "auto": true,
+      "map": "إسرائيل"
+    }
+  ],
+  "render_figures": [
+    {
+      "scene": 3,
+      "sentence": 0,
+      "name": "بنيامين نتنياهو",
+      "how": "auto",
+      "source": "event",
+      "channel": "تي في بي إس",
+      "video_id": "jsCicaUP_9g"
+    },
+    {
+      "scene": 5,
+      "sentence": 0,
+      "name": "غادي آيزنكوت",
+      "how": "auto",
+      "source": "event",
+      "channel": "تي في بي إس",
+      "video_id": "jsCicaUP_9g"
+    }
+  ],
+  "render_gemini_speakers": [
+    {
+      "point_id": "6e0ec0d1840a",
+      "video_id": "59EeRT1XPLE",
+      "start": 2807.1,
+      "end": 2823.4,
+      "name": "",
+      "applied": false
+    }
+  ],
+  "render_gemini_cost": 0.0813,
+  "render_library_trusted": {
+    "d5e1065974cb": "chyron",
+    "126f2ad54425": "chyron",
+    "14a985823613": "chyron",
+    "cda5384e8ead": "chyron",
+    "2355d207d62a": "chyron"
+  },
+  "render_exact_selfcheck": {
+    "ok": true,
+    "reason": ""
+  },
+  "render_sfx": [
+    {
+      "t": 14.177,
+      "effect": "enter"
+    },
+    {
+      "t": 14.627,
+      "effect": "shine"
+    },
+    {
+      "t": 27.247,
+      "effect": "exit"
+    },
+    {
+      "t": 33.877,
+      "effect": "enter"
+    },
+    {
+      "t": 34.327,
+      "effect": "shine"
+    },
+    {
+      "t": 60.827,
+      "effect": "exit"
+    },
+    {
+      "t": 67.16,
+      "effect": "riser"
+    },
+    {
+      "t": 73.07,
+      "effect": "enter"
+    },
+    {
+      "t": 73.52,
+      "effect": "shine"
+    },
+    {
+      "t": 108.66,
+      "effect": "exit"
+    },
+    {
+      "t": 109.11,
+      "effect": "enter"
+    },
+    {
+      "t": 109.56,
+      "effect": "shine"
+    },
+    {
+      "t": 126.37,
+      "effect": "riser"
+    },
+    {
+      "t": 126.92,
+      "effect": "exit"
+    },
+    {
+      "t": 131.84,
+      "effect": "enter"
+    },
+    {
+      "t": 132.29,
+      "effect": "shine"
+    },
+    {
+      "t": 163.21,
+      "effect": "exit"
+    },
+    {
+      "t": 163.66,
+      "effect": "enter"
+    },
+    {
+      "t": 164.11,
+      "effect": "shine"
+    },
+    {
+      "t": 190.55,
+      "effect": "exit"
+    }
+  ],
+  "render_broll": [
+    {
+      "scene": 1,
+      "sentence": 0,
+      "map": true
+    },
+    {
+      "scene": 3,
+      "sentence": 0,
+      "figure": true
+    },
+    {
+      "scene": 5,
+      "sentence": 0,
+      "figure": true
+    },
+    {
+      "scene": 6,
+      "sentence": 0,
+      "photo": "تعذّر التنزيل"
+    },
+    {
+      "scene": 9,
+      "sentence": 0,
+      "photo": "تعذّر التنزيل"
+    }
+  ],
+  "broll_scan": {
+    "videos": {
+      "hTmngE0_POU": {
+        "downloaded": 115,
+        "classified": 116,
+        "sheets": 5,
+        "kinds": {
+          "anchor": 4,
+          "text_heavy": 8,
+          "studio": 4,
+          "other": 6,
+          "event_footage": 94
+        },
+        "footage_relevant": 82,
+        "footage_other": 12,
+        "chains": 3,
+        "longest": 63
+      },
+      "-HWEk6XXqv0": {
+        "downloaded": 115,
+        "classified": 116,
+        "sheets": 5,
+        "kinds": {
+          "event_footage": 26,
+          "anchor": 64,
+          "studio": 12,
+          "text_heavy": 10,
+          "other": 4
+        },
+        "footage_relevant": 26,
+        "footage_other": 0,
+        "chains": 3,
+        "longest": 14
+      },
+      "MJHrbxu0qwc": {
+        "downloaded": 600,
+        "classified": 360,
+        "sheets": 15,
+        "kinds": {
+          "anchor": 324,
+          "studio": 30,
+          "text_heavy": 4,
+          "graphic": 2
+        },
+        "footage_relevant": 0,
+        "footage_other": 0,
+        "chains": 0,
+        "longest": 0
+      },
+      "OR0lKegPyU8": {
+        "downloaded": 117,
+        "classified": 118,
+        "sheets": 5,
+        "kinds": {
+          "studio": 2,
+          "text_heavy": 2,
+          "anchor": 114
+        },
+        "footage_relevant": 0,
+        "footage_other": 0,
+        "chains": 0,
+        "longest": 0
+      }
+    },
+    "sheets_used": 30,
+    "chains": [
+      {
+        "video_id": "hTmngE0_POU",
+        "start": 18,
+        "end": 24,
+        "desc": "حركة سير كثيفة على طريق سريع تحت لوحة انتخابية لآيزنكوت · سيارات تسير على طريق سريع تحت لوحة إعلانية انتخابية · علم إسرائيلي فوق مبنى في سماء رمادية",
+        "channel": "Associated Press",
+        "relevant": false
+      },
+      {
+        "video_id": "hTmngE0_POU",
+        "start": 29,
+        "end": 92,
+        "desc": "مبنى الكنيست من بعيد بين الأشجار · مؤتمر صحفي لحزب عربي أمام لافتة، متحدث يقف عند المنصة · متحدث عند المنصة وإلى جانبه قادة الحزب العربي",
+        "channel": "Associated Press",
+        "relevant": false
+      },
+      {
+        "video_id": "hTmngE0_POU",
+        "start": 94,
+        "end": 114,
+        "desc": "سيارات تعبر شارعا قرب لافتات انتخابية · شارع مع لافتات انتخابية لآيزنكوت وسيارات تمر ببطء · شارع مع لافتات انتخابية وسيارات متحركة",
+        "channel": "Associated Press",
+        "relevant": true
+      },
+      {
+        "video_id": "-HWEk6XXqv0",
+        "start": 0,
+        "end": 14,
+        "desc": "مراسم تسليم وثيقة بين رئيس الدولة ورجل في مكتب رسمي، مع ترجمة محروقة على الشاشة · رجلان يصافحان ويحملان وثيقة أمام علم إسرائيل في قاعة رسمية · تسليم وثيقة الائتلاف بين الرئيس والمرشح في القاعة الرسمية",
+        "channel": "FRANCE 24 English",
+        "relevant": true
+      },
+      {
+        "video_id": "-HWEk6XXqv0",
+        "start": 58,
+        "end": 64,
+        "desc": "نواب يقفون في صف داخل قاعة الكنيست أمام باقة زهور",
+        "channel": "FRANCE 24 English",
+        "relevant": true
+      },
+      {
+        "video_id": "-HWEk6XXqv0",
+        "start": 110,
+        "end": 116,
+        "desc": "حشد كبير في قاعة احتفال يلوّح بالأعلام · حشد كبير في قاعة احتفال مع منصة وأعلام · حشد كبير يلوّح بالأعلام في قاعة احتفال",
+        "channel": "FRANCE 24 English",
+        "relevant": true
+      }
+    ],
+    "assign": []
+  },
+  "render_timing": {
+    "minutes": 52.3,
+    "stages": [
+      [
+        "clips",
+        0.0
+      ],
+      [
+        "clip 2 تي في بي إس",
+        0.3
+      ],
+      [
+        "clip 4 تي في بي إس",
+        1.5
+      ],
+      [
+        "clip 7 دويتشه فيله",
+        2.9
+      ],
+      [
+        "clip 8 سي إن إن ترك",
+        3.9
+      ],
+      [
+        "clip 10 سكاي نيوز عربية",
+        5.2
+      ],
+      [
+        "clip 11 سكاي نيوز عربية",
+        6.4
+      ],
+      [
+        "background",
+        7.5
+      ],
+      [
+        "hook_scan",
+        7.5
+      ],
+      [
+        "broll",
+        7.5
+      ],
+      [
+        "assemble",
+        15.6
+      ],
+      [
+        "speakers",
+        15.6
+      ],
+      [
+        "maps",
+        37.4
+      ],
+      [
+        "figures",
+        37.8
+      ],
+      [
+        "scene 0 title_card",
+        39.6
+      ],
+      [
+        "scene 1 narration",
+        39.8
+      ],
+      [
+        "scene 2 clip",
+        40.0
+      ],
+      [
+        "scene 3 narration",
+        40.8
+      ],
+      [
+        "scene 4 clip",
+        40.9
+      ],
+      [
+        "scene 5 narration",
+        42.0
+      ],
+      [
+        "scene 6 narration",
+        42.1
+      ],
+      [
+        "scene 7 clip",
+        42.2
+      ],
+      [
+        "scene 8 clip",
+        46.5
+      ],
+      [
+        "scene 9 narration",
+        46.5
+      ],
+      [
+        "scene 10 clip",
+        46.6
+      ],
+      [
+        "scene 11 clip",
+        49.2
+      ],
+      [
+        "scene 12 question",
+        49.2
+      ],
+      [
+        "join",
+        49.6
+      ],
+      [
+        "final",
+        50.9
+      ],
+      [
+        "quality",
+        52.1
+      ],
+      [
+        "gif",
+        52.3
+      ]
+    ],
+    "left_minutes": 1.1
+  },
+  "render_dropped": [],
+  "render_approx": [
+    {
+      "point_id": "d5e1065974cb",
+      "kind": "clip",
+      "start": 1055,
+      "end": 1068,
+      "reason": "تعذّر جلب نص الفيديو: لا نص متاح: Could not retrieve a transcript for the video https://www.youtube.com/watch?v=jsCicaUP_9g! This is most likely caused by: Subtitles are disabled for this video If you are sure that the des",
+      "aligned": true
+    },
+    {
+      "point_id": "126f2ad54425",
+      "kind": "clip",
+      "start": 239,
+      "end": 266,
+      "reason": "تعذّر جلب نص الفيديو: لا نص متاح: Could not retrieve a transcript for the video https://www.youtube.com/watch?v=jsCicaUP_9g! This is most likely caused by: Subtitles are disabled for this video If you are sure that the des",
+      "aligned": true
+    },
+    {
+      "point_id": "cda5384e8ead",
+      "kind": "clip",
+      "start": 798,
+      "end": 830,
+      "reason": "الاقتباس غير موجود في النص المجلوب — نافذة تقريبية من طابع النقطة",
+      "aligned": true
+    }
+  ],
+  "rendered_at": "2026-12-09T10:48:31.511486+00:00",
+  "cost_renders": [
+    {
+      "claude": {
+        "claude-haiku-5-5": 0.02484,
+        "claude-sonnet-5": 0.0723
+      },
+      "gemini": 0.0813,
+      "tts": 0.04963,
+      "proxy_bytes": 104857196,
+      "at": "2026-12-09T10:48:31.511537+00:00"
+    }
+  ],
+  "render_notes": [
+    "### 🎬 تركيب الريل",
+    "- ⏱️ المدة: 201.5 ث",
+    "- 🎞️ [الملف](https://github.com/gilandeya/trendnews-data/blob/main/reels/2026-12-09/a69df7faf228.mp4) · [المعاينة](https://github.com/gilandeya/trendnews-data/blob/main/reels/2026-12-09/a69df7faf228.gif)",
+    "- ⏱️ نافذة مقطع دويتشه فيله مُدّت إلى مدته المعروفة (35 ث) — موضع الاقتباس في النص تقديري",
+    "- ⏱️ نافذة مقطع سي إن إن ترك مُدّت إلى مدته المعروفة (21 ث) — موضع الاقتباس في النص تقديري",
+    "- 🎞️ لقطة الهوك: Associated Press — [Gadi Eisenkot says he's formed a new government and will seek parliament's approval](https://www.youtube.com/watch?v=hTmngE0_POU&t=24) (24–29 ث) · 87,169 مشاهدة",
+    "- 🛡️ 5 مقاطع قائلها موثَّق في المكتبة وصوتها مطابق قبل الاختيار: لم يُعَد الحكم على قائليها في التركيب",
+    "- 👥 ضيوف سي إن إن ترك: كوشكون باشبوغ، غفار ياكينجا، يونوس باكسوي",
+    "- ⚠️ تعذّر بناء خريطة متكلمي سي إن إن ترك: تجاوز التنزيل 480 ثانية",
+    "- 🗺️ خرائط السياق: 1 — إسرائيل",
+    "- 🎨 أشخاص الكاريكاتير يتبعون الراوي في 1 جمل: آيزنكوت",
+    "- 🧑 صور الأشخاص خلف جملهم: بنيامين نتنياهو (من الحدث: تي في بي إس) · غادي آيزنكوت (من الحدث: تي في بي إس)",
+    "- 🎞️ تعذّر تنزيل لقطة الجملة 4 (Associated Press) — بالصورة",
+    "- 🎞️ تعذّر تنزيل لقطة الجملة 5 (FRANCE 24 English) — بالصورة",
+    "- 🎞️ لقطات الحدث: 0 من 5 جمل — 2 بالصورة",
+    "- ⚠️ تعذّر تنزيل قطعة من شريط الخلفية (Associated Press) — مكانها الصورة",
+    "- ⚠️ تعذّر تنزيل قطعة من شريط الخلفية (Associated Press) — مكانها الصورة",
+    "- ⚠️ تعذّر تنزيل قطعة من شريط الخلفية (FRANCE 24 English) — مكانها الصورة",
+    "- ⚠️ تعذّر تنزيل قطعة من شريط الخلفية (Associated Press) — مكانها الصورة",
+    "- ⚠️ تعذّر تنزيل قطعة من شريط الخلفية (Associated Press) — مكانها الصورة",
+    "- ⚠️ تعذّر تنزيل قطعة من شريط الخلفية (Associated Press) — مكانها الصورة",
+    "- ⚠️ تعذّر تنزيل قطعة من شريط الخلفية (Associated Press) — مكانها الصورة",
+    "- ⚠️ تعذّر تنزيل قطعة من شريط الخلفية (Associated Press) — مكانها الصورة",
+    "- 🖼️ خلفية واحدة متصلة: الصورة تتحرك ذهابًا وإيابًا طوال الريل (لا لقطات حدث تكفي فيديو)",
+    "- 🎨 قطع الكاريكاتير المعتمد تتجمّع في الهوك (3)",
+    "- ✂️ أُخفي شريط القناة في تي في بي إس: قُصّ أسفل 19%",
+    "- 🎥 نافذة مقطع تي في بي إس تتبع المتحدث: 1 حركة",
+    "- ⚠️ نافذة مقطع تي في بي إس بلا وجه كامل للمتحدث في الثواني 0–1 من مقطعه — راجعها",
+    "- ▭ مقطع دويتشه فيله: أُزيلت أشرطة سوداء",
+    "- 🎯 مقطع سي إن إن ترك: 9 وجوه — المتكلم أكبر وجه",
+    "- ▭ مقطع سي إن إن ترك: أُزيلت أشرطة سوداء",
+    "- 🔁 غاب وجه متحدث سي إن إن ترك عن نافذته 96% من مقطعه فأُعيد قصّها: الغياب الآن 0%",
+    "- ✂️ أُخفي شريط القناة في سكاي نيوز عربية: قُصّ أسفل 27%",
+    "- 🎯 مقطع سكاي نيوز عربية: 4 وجوه — المتكلم بالرؤية",
+    "- 🎙️ الصوت: ElevenLabs (709 حرف في هذا الريل؛ الرصيد غير معروف: مفتاح ElevenLabs بلا صلاحية قراءة الاشتراك — فعّل User → Read في إعدادات المفتاح)",
+    "- 🔤 نُطقت أسماء أجنبية برسمها الأصلي: بنيامين نتنياهو ← Benjamin Netanyahu، آيزنكوت ← Eisenkot، نتنياهو ← Netanyahu",
+    "- 💵 كلفة الريل: 2.08$ — المقاطع والأسئلة 1.09$ · السيناريو 0.76$ · التركيب 0.23$ (Sonnet 0.48$ · Opus 0.15$ · Haiku 0.04$ · Gemini 1.36$ · صوت 0.05$ · بروكسي 150 MB) · البروكسي خارج المجموع"
+  ],
+  "reel_review_issue": 2140
 }
