@@ -13191,6 +13191,8 @@ def test_reel_context_rebuild_2811() -> None:
     from src.config import load_config as real_load
 
     cfg = real_load()
+    # ردود هذا الاختبار المزيَّفة نصوص قصيرة لا جمل الكاتب؛ حدّ التغيير (ريل b8c4eb7a6ce5) يختبره test_reel_ukraine_0912
+    cfg["reel"]["render"]["context_rebuild"]["changed_per_lost"] = None
     script = {"version": 2, "title": "لماذا ينهار الريال الإيراني؟", "scenes": [
         {"kind": "title_card", "text": "لماذا ينهار الريال الإيراني؟"},
         {"kind": "narration", "role": "context", "text": "يتراجع الريال. سائق شاحنة إيراني يقارن ما دفعه العام الماضي بما يدفعه اليوم."},
@@ -15007,6 +15009,113 @@ def test_cartoon_bg_fallback_2150() -> None:
             os.environ.pop("GEMINI_API_KEY", None)
         else:
             os.environ["GEMINI_API_KEY"] = old[2]
+
+def test_reel_ukraine_0912() -> None:
+    """ريل b8c4eb7a6ce5 (9/12): (1) مقطع ترامب سُمع وطابق قبل الاختيار (27.9–40.4) لكن التركيب وجد اقتباسه في نص يوتيوب حيث أعادت CNN
+    بثه (109 ث) تحت شريط مراسلتها فحذفه حكم Gemini؛ (2) «دون بيكون» قُبل تمهيدًا لمقطع «دون باير» لأن «دون» وحدها طابقت؛ (3) إعادة بناء
+    السياق ألحقت جملة ركيكة بجملة الكاتب؛ (4) «وفي الكونغرس الأمريكي،» شاشة وحدها ووقفة صوت بعد ثلاث كلمات."""
+    import copy
+    import tempfile
+    from types import SimpleNamespace as NS
+
+    from src import reel_context, reel_figures, reel_render, reel_script, tts
+    from src.config import load_config as real_load
+    real = real_load()
+    cfg = copy.deepcopy(load_config())
+    check("0912u: config.yaml يفعّل الإصلاحات الخمسة",
+          real.path("reel.figures.require_family_name") is True and real.path("reel.render.exact.verified_window") is True
+          and real.path("reel.tts.short_clause_comma.enabled") is True
+          and int(real.path("reel.render.reveal.min_segment_words")) > 0
+          and real.path("reel.render.context_rebuild.changed_per_lost") is not None)
+
+    # (2) الاسم الأول لا يكفي
+    cfg["reel"]["figures"]["require_family_name"] = True
+    nis = reel_figures.name_in_sentence
+    check("0912u: «دون بيكون» لا يسمّي «دون باير»", not nis("دون باير", "ردّ عضو مجلس النواب دون بيكون على التهديد", cfg))
+    check("0912u: «دون» العربية لا تسمّي «دون باير»", not nis("دون باير", "مضى القرار دون نقاش", cfg))
+    check("0912u: اسم العائلة وحده يكفي، والاسم الواحد كما كان",
+          nis("دون باير", "وقال باير إن الموقف لا يمثل الأمريكيين", cfg) and nis("ترامب", "ربط ترمب المساعدات", cfg)
+          and nis("دونالد ترامب", "ربط الرئيس ترامب المساعدات", cfg))
+    cfg["reel"]["figures"]["require_family_name"] = False
+    check("0912u: require_family_name false ← الاسم الأول يكفي كما كان", nis("دون باير", "ردّ دون بيكون", cfg))
+
+    # (1) الموضع المسموع يغلب بحث النص
+    quote = "the government shuts down there won't be money to give to ukraine or anybody else"
+    words = [(28.0 + k * 0.6, 28.4 + k * 0.6, w) for k, w in enumerate(quote.split())]
+    point = {"video_id": "v1", "statement": "s", "quote_original": quote, "quote_arabic": "ترجمة", "speaker": "دونالد ترامب",
+             "channel": "CNN", "timestamp": 27, "start": 27.94, "end": 40.38, "language": "en",
+             "audio_words": [list(w) for w in words], "audio_status": "ok", "speaker_proof": "chyron"}
+    scene = {"kind": "clip", "point_id": reel_script.point_key_id(point), "start": 26.9, "end": 40.4,
+             "channel_display": "سي إن إن", "language": "en", "quote_arabic": "ترجمة", "speaker_name": "دونالد ترامب",
+             "speaker_verified": True}
+    transcript = "[00:20] some intro here\n[01:49] " + quote + "\n[02:10] more talk"
+
+    def run(c):
+        downloads: list = []
+
+        def download(video_id, start, end, height, out_path):
+            downloads.append((start, end))
+            Path(out_path).write_bytes(b"clip")
+            return {"tier": "a", "bytes": 4, "failures": []}
+        deps = reel_render.Deps(fetch_transcript=lambda v: transcript, download_clip=download, load_points=lambda d: [point],
+                                probe=lambda p: 30.0, streams=lambda p: {"video", "audio"}, sleep=lambda s: None,
+                                transcribe_words=lambda *a: [], detect_silence=lambda clip, c3: []).resolved(c)
+        tmp = Path(tempfile.mkdtemp(prefix="r0912u_"))
+        clips, dropped, approx = reel_render._fetch_clips({"scenes": [scene]}, {"topic_date": "2099-12-20"}, c, deps, tmp, [])
+        return clips, dropped, downloads
+    cfg["reel"]["render"]["exact"]["verified_window"] = True
+    clips, dropped, downloads = run(cfg)
+    ex = (next(iter(clips.values())).get("exact") or {}) if clips else {}
+    check("0912u: نافذة المقطع من صوته المسموع (27.9) لا من الاقتباس المعاد في النص (109)",
+          not dropped and downloads and downloads[0][0] <= 27 and downloads[0][1] < 60, (downloads, dropped))
+    check("0912u: ضُبط بالكلمات المحفوظة فيعدّه التركيب موثَّقًا في المكتبة", ex.get("saved") is True and abs(ex.get("t0", 0) - 28.0) < 0.5, ex)
+    check("0912u: library_trusted يقبله", reel_render.library_trusted(scene, next(iter(clips.values())), real) == "chyron")
+    check("0912u: verified_window بلا كلمات محفوظة ← None",
+          reel_render.verified_window(dict(point, audio_words=None), cfg) is None
+          and reel_render.verified_window(dict(point, audio_status="no_match"), cfg) is None)
+    cfg["reel"]["render"]["exact"]["verified_window"] = False
+    _, _, dl_old = run(cfg)
+    check("0912u: verified_window false ← بحث النص كما كان (109)", dl_old and dl_old[0][0] >= 100, dl_old)
+
+    # (3) إعادة بناء السياق تنقل جمل الكاتب
+    script = {"title": "س؟", "scenes": [
+        {"kind": "title_card", "text": "س؟"},
+        {"kind": "narration", "role": "context", "text": "في واشنطن ربط ترامب المساعدات بالتمويل."},
+        {"kind": "clip", "role": "context", "q": "c0", "speaker_name": "دونالد ترامب", "speaker_verified": True,
+         "channel_display": "سي إن إن", "quote_arabic": "لا أموال"},
+        {"kind": "narration", "role": "context", "text": "وفي الكونغرس ردّ النائب دون باير على التهديد."},
+        {"kind": "clip", "role": "context", "q": "c1", "speaker_name": "دون باير", "speaker_verified": True,
+         "channel_display": "سي إن إن", "quote_arabic": "لا يمثلنا"},
+        {"kind": "narration", "role": "question", "q": 0, "text": "هل هو ضغط؟"}]}
+    clips_ok = {4: {"file": "x"}}
+    lay = reel_context.context_layout(script, clips_ok)
+    c2 = copy.deepcopy(real)
+    good = ["في واشنطن ربط ترامب المساعدات بالتمويل. وفي الكونغرس ردّ النائب دون باير على التهديد.", ""]
+    bad = ["في واشنطن ربط ترامب المساعدات بالتمويل الداخلي للحكومة. وفي الكونغرس ردّ النائب دون باير على التهديد، وجاء رده في السياق"
+           " نفسه. وتشير التقارير إلى غضب واسع.", ""]
+    check("0912u: نقل جمل الكاتب حرفيًا مقبول", not reel_context.problems(good, lay, script, c2), reel_context.problems(good, lay, script, c2))
+    check("0912u: إعادة كتابة جمل الكاتب وإلحاق جديدة مرفوضة",
+          any("غيّرتَ" in r for r in reel_context.problems(bad, lay, script, c2)), reel_context.problems(bad, lay, script, c2))
+    check("0912u: برومبت الإعادة يمنع الإلحاق", "لا تضف جملة جديدة" in real.path("reel.render.context_rebuild.system"))
+
+    # (4) الفاصلة بعد عبارة قصيرة والشاشة القصيرة
+    c3 = copy.deepcopy(real)
+    sc = tts.short_clause_comma
+    check("0912u: لا وقفة بعد «وفي الكونغرس الأمريكي،»",
+          sc("وفي الكونغرس الأمريكي، ردّ النائب على التهديد", c3) == "وفي الكونغرس الأمريكي ردّ النائب على التهديد")
+    check("0912u: «برأيك،» تبقى وقفتها، وفاصلة بعد عبارة طويلة تبقى",
+          sc("برأيك، هل يصمد؟", c3) == "برأيك، هل يصمد؟"
+          and sc("ربط الرئيس الأمريكي المساعدات بالتمويل، ثم هدد", c3) == "ربط الرئيس الأمريكي المساعدات بالتمويل، ثم هدد")
+    check("0912u: short_clause_comma مطفأ ← النص كما هو", sc("في واشنطن، ربط", NS(path=lambda k, d=None: None)) == "في واشنطن، ربط")
+    merge = reel_render._merge_short_segments
+    fits = lambda t: len(t.split()) <= 12
+    split = lambda t: [" ".join(t.split()[:len(t.split()) // 2]), " ".join(t.split()[len(t.split()) // 2:])]
+    segs = ["وفي الكونغرس الأمريكي،", "ردّ عضو مجلس النواب الأمريكي دون بيكون على تهديد ترامب بالتخلي عن دعم كييف،"]
+    out = merge(segs, c3, fits, split)
+    check("0912u: العبارة القصيرة لا تبقى شاشة وحدها ولا تضيع كلمة",
+          all(len(x.split()) >= 5 for x in out) and " ".join(out).split() == " ".join(segs).split(), out)
+    c3["reel"]["render"]["reveal"]["min_segment_words"] = 0
+    check("0912u: min_segment_words 0 ← كما كان", merge(segs, c3, fits, split) == segs)
 
 def test_reel_notes_0912() -> None:
     """ملاحظات ريل a69df7faf228 (9/12): «الكنيست» لم تكتمل قبل النافذة التالية، وحروف صينية أسفل صورة نتنياهو، وصوت صيني قبل كلامه،
