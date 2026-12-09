@@ -14392,3 +14392,71 @@ def test_library_audit_0712() -> None:
     src = inspect.getsource(reel_script)
     check("0712b: السيناريو لا يفحص ما خُتم", 'fresh = [c for c in valid if not c.get("library_audited")]' in src
           and "audit_clips(fresh, cfg, client) if fresh else []" in src)
+
+
+def test_reel_sfx_0912() -> None:
+    """مؤثرات الريل (المرحلة 3، 9/12): تُولَّد مرة لكل صيغة ناقصة، والمدة في حدّي ElevenLabs، والعطل لا يوقف غيره، وإشعار واحد."""
+    import copy
+    import tempfile
+    from src import config as cfg_mod, reel_sfx
+
+    cfg = copy.deepcopy(load_config())
+    g = cfg["reel"]["sfx"]["generate"]
+    g["enabled"] = True
+    g["variants"] = 2
+    g["effects"] = {"enter": {"label": "دخول", "prompt": "whoosh", "seconds": 0.2},
+                    "tick": {"label": "نقرة", "prompt": "tick", "seconds": 0.6}}
+    calls: list = []
+
+    def post(url, headers, body, timeout):
+        calls.append((url, body))
+        if body["text"] == "tick" and len([c for c in calls if c[1]["text"] == "tick"]) == 2:
+            raise RuntimeError("HTTP 500 key-secret")
+        return b"ID3fake"
+
+    notes: list = []
+    old_dir, old_key = cfg_mod.REELS_DIR, os.environ.get("ELEVENLABS_API_KEY")
+    tmp = Path(tempfile.mkdtemp())
+    cfg_mod.REELS_DIR = tmp / "reels"
+    try:
+        os.environ.pop("ELEVENLABS_API_KEY", None)
+        check("sfx: بلا مفتاح لا طلب", reel_sfx.ensure(cfg, post=post)["skipped"] == "no_key" and not calls)
+        os.environ["ELEVENLABS_API_KEY"] = "key-secret"
+        res = reel_sfx.ensure(cfg, post=post, notify=lambda text, c: notes.append(text) or True)
+        folder = tmp / "reels" / "_sfx"
+        check("sfx: ثلاثة ملفات وفشل واحد", sorted(res["generated"]) == ["enter_1.mp3", "enter_2.mp3", "tick_1.mp3"]
+              and len(res["failed"]) == 1, res)
+        check("sfx: الخطأ بلا المفتاح", "key-secret" not in res["failed"][0]["error"], res["failed"])
+        check("sfx: المدة لا تقل عن 0.5 والصيغة في الرابط",
+              calls[0][1]["duration_seconds"] == 0.5 and "output_format=mp3_44100_192" in calls[0][0]
+              and calls[0][1]["model_id"] == "eleven_text_to_sound_v2", calls[0])
+        check("sfx: الملفات على القرص", (folder / "enter_1.mp3").read_bytes() == b"ID3fake")
+        check("sfx: إشعار واحد بروابط الملفات الموجودة", len(notes) == 1 and "reels/_sfx/enter_2.mp3" in notes[0]
+              and "tick_2" not in notes[0], notes)
+        report = json.loads((folder / "report.json").read_text(encoding="utf-8"))
+        check("sfx: التقرير يحفظ الوصف والإشعار", report["files"]["enter_1.mp3"]["prompt"] == "whoosh" and report["notified"])
+        calls.clear()
+        res2 = reel_sfx.ensure(cfg, post=post, notify=lambda text, c: notes.append(text) or True)
+        check("sfx: التشغيلة التالية تولّد الناقص وحده", [c[1]["text"] for c in calls] == ["tick"]
+              and res2["generated"] == ["tick_2.mp3"], (calls, res2))
+        check("sfx: إشعار ثانٍ للجديد", len(notes) == 2, notes)
+        calls.clear()
+        reel_sfx.ensure(cfg, post=post, notify=lambda text, c: notes.append(text) or True)
+        check("sfx: اكتمل فلا طلب ولا إشعار", not calls and len(notes) == 2)
+        cfg["reel"]["sfx"]["generate"]["enabled"] = False
+        check("sfx: مطفأ", reel_sfx.ensure(cfg, post=post)["skipped"] == "disabled")
+        real = _real_load_config_for_sfx()
+        check("sfx: الإنتاج مفعّل بخمسة مؤثرات وثلاث صيغ",
+              real["reel"]["sfx"]["generate"]["enabled"] and len(real["reel"]["sfx"]["generate"]["effects"]) == 5
+              and real["reel"]["sfx"]["generate"]["variants"] == 3)
+    finally:
+        cfg_mod.REELS_DIR = old_dir
+        if old_key is None:
+            os.environ.pop("ELEVENLABS_API_KEY", None)
+        else:
+            os.environ["ELEVENLABS_API_KEY"] = old_key
+
+
+def _real_load_config_for_sfx():
+    from src.config import load_config as real
+    return real()

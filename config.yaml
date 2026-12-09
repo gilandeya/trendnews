@@ -2802,6 +2802,41 @@ reel:
         القواعد العامة: (1) انسب كل قول إلى متحدثه باسمه وصفته وقناته، ولا تنسب لجهة مجهولة. (2) لا رأي لك ولا معلومة من
         خارج المقاطع والنص المرفق. (3) لا زمن نسبي (اليوم، أمس، الآن…)؛ اكتب التاريخ صريحًا محسوبًا من تاريخ نشر الفيديو.
         (4) فصحى إخبارية واضحة وجمل قصيرة تُسمع. (5) لا تكتب كلام المتحدثين بلسان الراوي ولا تقتبس منهم حرفيًا إلا بين « ».
+  # مؤثرات الريل الصوتية (خطة «المجلس»، المرحلة 3؛ قرار صاحب المشروع 9/12): تُولَّد مرة واحدة من ElevenLabs (الاشتراك مدفوع فيجوز
+  # استعمالها تجاريًا داخل الفيديو) في تشغيلة التركيب وتُحفظ في reels/_sfx/ بالمستودع الخاص؛ لكل مؤثر variants صيغ يختار صاحب المشروع
+  # منها بأذنه قبل أن تدخل أي ريل (src/reel_sfx.py). الوصف بالإنجليزية لأن نموذج المؤثرات يفهمها أدق، وكلها قصيرة خافتة تحت الكلام.
+  sfx:
+    generate:
+      enabled: true
+      model_id: eleven_text_to_sound_v2
+      output_format: mp3_44100_192
+      variants: 3
+      # أعلى من الافتراضي (0.3): نريد ما وُصف لا تنويعات بعيدة عنه
+      prompt_influence: 0.6
+      effects:
+        enter:
+          label: "دخول نافذة الكلام"
+          prompt: "soft cinematic whoosh swelling in, short airy transition swoosh, clean, no music, no voice"
+          seconds: 0.6
+        exit:
+          label: "خروج النافذة إلى نقطة السؤال"
+          prompt: "gentle short reverse whoosh fading away, soft airy swoosh out, clean, no music, no voice"
+          seconds: 0.5
+        tick:
+          label: "انتقال مؤشر الأسئلة"
+          prompt: "single soft subtle UI click tick, clean and minimal, no music, no voice"
+          seconds: 0.5
+        shine:
+          label: "لمعة الإطار الذهبي"
+          prompt: "delicate short magical shimmer sparkle chime, bright and elegant, no music, no voice"
+          seconds: 0.8
+        riser:
+          label: "قبل بطاقة السؤال"
+          prompt: "short subtle cinematic tension riser building up then stopping, news broadcast style, no music, no voice"
+          seconds: 1.0
+    texts:
+      ready: "🔊 مؤثرات الريل جاهزة للسماع (كل رقم صيغة؛ افتح الرابط ثم «View raw» للتشغيل):"
+      pick: "اختر رقمًا لكل مؤثر (أو «لا شيء») وأخبرني به، ولن يدخل أي منها ريلًا قبل ذلك."
   # صوت الراوي (Issue #1347، R3a): قياس عينات فقط؛ لا يقرؤه مسار التركيب بعد.
   tts:
     provider: google

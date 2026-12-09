@@ -10063,6 +10063,11 @@ def main(argv: list[str] | None = None) -> int:
         if not args.skip_qa:
             from . import meta_qa
             meta_qa.process_safe(cfg)
+        # مؤثرات الريل تُولَّد مرة واحدة هنا (المرحلة 3): التشغيلة الوحيدة التي فيها مفتاح ElevenLabs وتودِع مجلد الريلات؛ لا ترفع
+        from . import reel_sfx
+        sfx = reel_sfx.ensure_safe(cfg)
+        if sfx.get("generated"):
+            print(f"🔊 وُلّد {len(sfx['generated'])} مؤثرًا صوتيًا في reels/_sfx")
         opened = open_missing_reviews(cfg)
         if opened:
             print(f"فُتحت {opened} قضية مراجعة لريلات مركَّبة سابقًا")

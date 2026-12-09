@@ -2146,6 +2146,16 @@ start/end offsets (`split_windows`، حتى `max_minutes`) وتعليمة `note`
 التركيب» يظهر بمجموعتين فأكثر. الأرقام تُجلب مرة لآخر `by_version.days` (30) يومًا، والجدول اليومي للريلات يُقصّ للأسبوع (`_within`).
 `by_version.enabled: false` ← بلا قسم. الاختبار داخل `tests/test_review.py:test_insights_reels_section`.
 
+## مؤثرات الريل الصوتية تُولَّد مرة واحدة (خطة «المجلس»، المرحلة 3، 9/12) — `src/reel_sfx.py`
+
+قرار صاحب المشروع: أصوات قصيرة من ElevenLabs (اشتراكه مدفوع، وشروطه تجيز استعمال المولَّد تجاريًا داخل الفيديو لا بيعه ملفاتٍ وحده)، يسمعها
+قبل أن تدخل أي ريل. `reel_render.main --pending` يستدعي بعد خطوة الأسئلة `reel_sfx.ensure_safe` (التشغيلة الوحيدة فيها المفتاح وتودِع مجلد الريلات):
+لكل مؤثر في `reel.sfx.generate.effects` (enter · exit · tick · shine · riser) حتى `variants` صيغ، يُطلب الناقص وحده من `POST /v1/sound-generation`
+(`model_id`، `output_format`، `prompt_influence`، والمدة محصورة 0.5–30) ويُحفظ `reels/_sfx/<المؤثر>_<k>.mp3` و`report.json` (الوصف والأخطاء
+و`notified`) في المستودع الخاص. عطل صيغة لا يوقف غيرها ويُعاد في التشغيلة التالية، والخطأ بلا المفتاح. أول اكتمال لجديد ← إشعار واحد في صندوق
+صاحب المشروع بروابط الصيغ (`reel.sfx.texts`). بلا مفتاح أو `generate.enabled: false` ← لا طلب. **لا شيء في التركيب يقرؤها بعد:** المزج يُبنى بعد
+اختيار صاحب المشروع. `tests.helpers.load_config` يطفئ التوليد؛ الاختبار `tests/test_youtube.py:test_reel_sfx_0912`.
+
 ## Retired paths
 
 - **«مقال» (`src/article.py`, label `مقال`, `.github/workflows/article.yml`) and «طلب» (`src/request.py`, label `طلب`
