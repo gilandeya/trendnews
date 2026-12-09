@@ -2156,6 +2156,16 @@ start/end offsets (`split_windows`، حتى `max_minutes`) وتعليمة `note`
 صاحب المشروع بروابط الصيغ (`reel.sfx.texts`). بلا مفتاح أو `generate.enabled: false` ← لا طلب. **لا شيء في التركيب يقرؤها بعد:** المزج يُبنى بعد
 اختيار صاحب المشروع. `tests.helpers.load_config` يطفئ التوليد؛ الاختبار `tests/test_youtube.py:test_reel_sfx_0912`.
 
+## مزج مؤثرات الحركة في الريل (اختيار صاحب المشروع 9/12) — `reel_render.sfx_audio`
+
+بعد السماع اختار صاحب المشروع صيغة لكل مؤثر (`reel.sfx.mix.pick`: enter 3 · exit 2 · tick 1 · shine 2 · riser 3). كل مشهد يسجّل لحظات مؤثراته
+بثوانيه (`sfx_note` في `_SFX_EVENTS` بمفتاح `scene_<n>` بلا لاحقة `_redo`/`_wide`): نافذة الكلام الفاخرة (`_lux_sfx`) الدخول مع بدء الكبر، واللمعة بعد رسم
+الإطار (`border.draw`)، والخروج مع بدء الانكماش، والنقرة حين تحطّ على نقطة سؤالها (بمؤشر الأسئلة وحده)؛ وبطاقة السؤال (`_qcard_scene`) الصاعد ينتهي حين
+تبدأ كلماتها (`offset.riser` سالب). `_join` يحفظ بدايات المشاهد (`info["starts"]`)، و`sfx_timeline` يحوّلها إلى ثواني الريل (بلا تكرار)، و`_final_pass(sfx=)`
+يمزجها بـ`sfx_audio`: مدخل لكل مؤثر من `reels/_sfx`، و`adelay` لكل لحظة، و`volume_db` لكل مؤثر (مقيسة: الصيغ بين −12 و−24 LUFS)، و`amix normalize=0`
+بطول الصوت قبل الموسيقى (فيخفضها الضغط الجانبي) أو قبل loudnorm بلا موسيقى. ملف غائب ← لا مزج والأمر كما كان. يُحفظ `render_sfx`. `render_version` = 103
+(للقادم فقط، S11). `tests.helpers.load_config` يطفئه؛ الاختبار `tests/test_youtube.py:test_reel_sfx_mix_0912` (فيه ffmpeg حقيقي).
+
 ## Retired paths
 
 - **«مقال» (`src/article.py`, label `مقال`, `.github/workflows/article.yml`) and «طلب» (`src/request.py`, label `طلب`
