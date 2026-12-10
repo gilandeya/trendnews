@@ -11749,6 +11749,7 @@ def test_reel_notes_2013() -> None:
     cfg["reel"]["cartoon"]["scene"]["fallback_pieces"] = True  # القطع المنفصلة هي ما يُختبر هنا (القضية 2059 أطفأت الرجوع إليها)
     cfg["reel"]["quote"] = copy.deepcopy(real.path("reel.quote"))
     cfg["reel"]["hook_search"]["topic_fallback"] = copy.deepcopy(real.path("reel.hook_search.topic_fallback"))
+    cfg["reel"]["render"]["gemini_speaker"]["voice_card"]["enabled"] = False  # الحذف بلا صورة هو ما يُختبر هنا (بطاقة الصوت: 1012)
     W, H = int(cfg.path("reel.render.width")), int(cfg.path("reel.render.height"))
     work = Path(tempfile.mkdtemp())
 
@@ -15558,3 +15559,56 @@ def test_reel_panel_segments_173() -> None:
     concat = [c for c in on if "concat" in c and "-c" in c and "copy" in c]
     check("173a الضمّ بلا ترميز إلى المشهد", len(concat) == 1 and concat[0][-1].endswith("scene_05.mp4"), str(concat))
     check("173a المدة نفسها", abs(t_on - t_off) < 1e-6 and abs(t_on - 33.0) < 1e-6, f"{t_on} {t_off}")
+
+
+def test_reel_voice_card_1012() -> None:
+    """ريل 36315d3a97f8 (10/12): ثلاثة مقاطع موثَّقة القائل حُذفت لأن المتكلم لا يُرى ولم توجد له صورة، فسقط سؤالان. الآن بطاقة صوت."""
+    import copy
+
+    from src import reel_render
+    from src.config import load_config as real_load
+    real = real_load()
+    check("1012: بطاقة الصوت مفعَّلة في الإنتاج", real.path("reel.render.gemini_speaker.voice_card.enabled") is True)
+    cfg = copy.deepcopy(load_config())
+    cfg["reel"]["render"]["gemini_speaker"] = copy.deepcopy(real.path("reel.render.gemini_speaker"))
+    cfg["reel"]["render"]["texts"]["comment_audio_only_card"] = real.path("reel.render.texts.comment_audio_only_card")
+    W, H = int(cfg.path("reel.render.width")), int(cfg.path("reel.render.height"))
+    work = Path(tempfile.mkdtemp())
+    scene = {"kind": "clip", "q": 0, "point_id": "p1", "speaker_name": "ظافر شاهين", "speaker_role": "محلل",
+             "speaker_verified": True, "channel_display": "سي إن إن ترك", "audio_only": True}
+    card = reel_render.voice_card(cfg, scene, work / "card.png")
+    img = Image.open(card["png"]).convert("RGB")
+    accent = cfg.path("brand.accent_color").lstrip("#")
+    gold = tuple(int(accent[k:k + 2], 16) for k in (0, 2, 4))
+    px = img.getpixel((card["fx"], card["fy"]))
+    check("1012: البطاقة بمقاس الشاشة وموجتها الذهبية في وسط النافذة",
+          img.size == (W, H) and card["source"] == "card" and abs(card["fy"] - int(H * 0.4)) <= 2
+          and max(abs(a - b) for a, b in zip(px, gold)) < 30, (img.size, card, px))
+    clipf = work / "clip_0.mp4"
+    clipf.write_bytes(b"clip")
+    cmds = []
+
+    def run(cmd):
+        cmds.append([str(c) for c in cmd])
+        Path(cmd[-1]).write_bytes(b"x")
+    nophoto = reel_render.Deps(run=run, probe=lambda p: 5.0, figure_faces=lambda img: [],
+                               figure_urls=lambda p, c: [], figure_image=lambda url: None)
+    script = {"scenes": [dict(scene)]}
+    live, pending, notes = {0: {"file": clipf, "file_seconds": 5.0}}, {}, []
+    reel_render._audio_only_photos(script, live, cfg, nophoto, notes, pending)
+    cmd = " ".join(cmds[-1]) if cmds else ""
+    check("1012: بلا صورة يبقى المقطع بصوته فوق البطاقة", 0 in live and not pending and "voice_card_0.png" in cmd
+          and "-map 1:a" in cmd and live[0]["audio_only"]["source"] == "card", (cmd, pending))
+    check("1012: صفته «صوت فقط» وسطر البطاقة في التعليق", "صوت فقط" in script["scenes"][0]["speaker_role"]
+          and any("ببطاقة صوت" in n for n in notes), (script["scenes"][0]["speaker_role"], notes))
+    # بلا بحث الصور (المزيَّفات القديمة) تعمل البطاقة أيضًا، والإطفاء يعيد الحذف
+    script2 = {"scenes": [dict(scene)]}
+    live2, pending2 = {0: {"file": clipf, "file_seconds": 5.0}}, {}
+    reel_render._audio_only_photos(script2, live2, cfg, reel_render.Deps(run=run, probe=lambda p: 5.0), [], pending2)
+    check("1012: البطاقة لا تحتاج بحث الصور", 0 in live2 and not pending2, pending2)
+    off = copy.deepcopy(cfg)
+    off["reel"]["render"]["gemini_speaker"]["voice_card"]["enabled"] = False
+    script3 = {"scenes": [dict(scene)]}
+    live3, pending3 = {0: {"file": clipf, "file_seconds": 5.0}}, {}
+    reel_render._audio_only_photos(script3, live3, off, nophoto, [], pending3)
+    check("1012: مطفأة ← الحذف كما كان", 0 not in live3 and pending3[0]["reason_key"] == "drop_off_screen_no_photo")
