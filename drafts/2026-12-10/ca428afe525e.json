@@ -1,0 +1,691 @@
+{
+  "id": "ca428afe525e",
+  "created_at": "2026-12-10T06:12:01.032465+00:00",
+  "status": "pending",
+  "origin": "analysis",
+  "format": "reel",
+  "script_status": "ready",
+  "title": "الذكرى الثانية لسقوط نظام الأسد",
+  "event": "الذكرى الثانية لسقوط نظام الأسد",
+  "tier": 3,
+  "blocs": [
+    "arabic",
+    "french",
+    "turkish"
+  ],
+  "channels": [
+    "FRANCE 24",
+    "Habertürk",
+    "الجزيرة",
+    "العربية",
+    "فرانس 24 عربي"
+  ],
+  "agreement": "",
+  "score": 0,
+  "warnings": [
+    "⏱️ السياق 38 كلمة (الحد 37) فقُبل كما هو لأن المادة من اختيارك — راجعه",
+    "✏️ صيغ سؤال الهوك: كان «ماذا تحقق لسوريا بعد عامين من سقوط الأسد؟» صار «ماذا تحقق لسوريا بعد عامين من سقوط بشار الأسد؟»"
+  ],
+  "run_date": "2026-12-10",
+  "topic_date": "2026-12-10",
+  "arabic": {
+    "post_title": "ماذا تحقق لسوريا بعد عامين من سقوط الأسد؟",
+    "urgent": false,
+    "category": "تحليل"
+  },
+  "source": {
+    "link": "",
+    "publishers": [
+      "FRANCE 24",
+      "Habertürk",
+      "الجزيرة",
+      "العربية",
+      "فرانس 24 عربي"
+    ]
+  },
+  "source_videos": [],
+  "meta_topic_id": "3542a98e10fe",
+  "meta_issue": 2156,
+  "hook_pick": 3,
+  "cost_qa": {
+    "claude": {
+      "claude-haiku-5-5": 0.0079,
+      "claude-sonnet-5": 0.05578,
+      "claude-opus-5-5": 0.02627
+    },
+    "gemini": 0.954,
+    "proxy_bytes": 51139622
+  },
+  "cartoon_brief": {
+    "source": "option",
+    "text": "الفكرة عن العنوان «ماذا تحقق لسوريا بعد عامين من سقوط الأسد؟»: الرئيس السوري أحمد الشرع يحمل ميزانًا متوازنًا: في كفة خريطة سوريا موحّدة وحاجز أمني مكسور، وفي الكفة الأخرى رغيف خبز صغير ومحفظة فارغة (وسط الشاشة) وبشار الأسد من الخلف يبتعد حاملًا حقيبة سفر (يسار الشاشة) (يقوم على: إجابات أحمد قاسم (بسط السيطرة وإنهاء الحواجز)، وسيم نصر (تجنّب الحرب الأهلية)، عقيل عباس (التخلص من نظام الأسد)، وفي المقابل صوفيا عمارة وزيد العظم (مرارة الوضع المعيشي وتدني الأجور))"
+  },
+  "clip_audit": {
+    "error": "",
+    "rows": [],
+    "library": 5
+  },
+  "names_audit": [
+    {
+      "arabic": "وسيم نصر",
+      "latin": "Wassim Nasr"
+    },
+    {
+      "arabic": "عقيل عباس",
+      "latin": ""
+    },
+    {
+      "arabic": "أحمد قاسم",
+      "latin": ""
+    },
+    {
+      "arabic": "آلان أتاسي",
+      "latin": ""
+    },
+    {
+      "arabic": "أحمد الشرع",
+      "latin": "Ahmed al-Charaa"
+    },
+    {
+      "arabic": "بشار الأسد",
+      "latin": ""
+    }
+  ],
+  "script_attempts": [
+    {
+      "attempt": 1,
+      "reasons": [
+        "السياق أطول من 37 كلمة (38)"
+      ]
+    }
+  ],
+  "headlines": [
+    "ماذا تحقق لسوريا بعد عامين من سقوط بشار الأسد؟",
+    "ماذا تحقق لسوريا بعد عامين من سقوط الأسد؟"
+  ],
+  "headline_selected": 0,
+  "script": {
+    "version": 2,
+    "narrator": "female",
+    "title": "ماذا تحقق لسوريا بعد عامين من سقوط بشار الأسد؟",
+    "question": "هل تصمد هذه الإنجازات أمام تحديات سوريا في العام الثالث؟",
+    "event": "",
+    "scenes": [
+      {
+        "kind": "title_card",
+        "text": "ماذا تحقق لسوريا بعد عامين من سقوط بشار الأسد؟"
+      },
+      {
+        "kind": "narration",
+        "role": "context",
+        "text": "قبل عامين سقط نظام بشار الأسد في دمشق بعد حرب استمرت أربعة عشر عامًا، وبدأت سلطة جديدة مسار استعادة مؤسسات الدولة والقرار الأمني والعسكري."
+      },
+      {
+        "kind": "narration",
+        "role": "context",
+        "text": "وفي ذكرى السقوط، تحدث رئيس الجمهورية العربية السورية أحمد الشرع عن حصاد هذين العامين."
+      },
+      {
+        "kind": "clip",
+        "role": "context",
+        "point_id": "4d8112a9045d",
+        "q": "c0",
+        "stance": "",
+        "angle": "",
+        "repeats": false,
+        "video_url": "https://www.youtube.com/watch?v=5f09i_EoPeU",
+        "start": 826.0,
+        "end": 844.0,
+        "speaker_name": "أحمد الشرع",
+        "speaker_role": "رئيس الجمهورية العربية السورية",
+        "speaker_verified": true,
+        "speaker_verified_from": "gemini",
+        "speaker_name_latin": "أحمد الشرع",
+        "channel_display": "العربية",
+        "channel_original": "العربية",
+        "quote_arabic": "ما من بيت في سوريا إلا وطرقه باب الحرب، والحمد لله تتعافى سوريا اليوم، وهذا النصر يمثل تاريخًا جديدًا للأمة الإسلامية بأسرها.",
+        "quote_original": "ما من بيت في سوريا إلا وقد طرقته باب، طرقه باب الحرب، والحمد لله اليوم تتعافى سوريا بإذن الله، هذا النصر يا إخواني تاريخ جديد للأمة الإسلامية بأكملها",
+        "language": "ar",
+        "video_published": "2026-12-08T18:32:42Z",
+        "relay": "external",
+        "relay_source": "",
+        "exclusive": false,
+        "hide_channel": true
+      },
+      {
+        "kind": "narration",
+        "role": "question",
+        "qrole": "",
+        "q": 0,
+        "text": "ما أبرز إنجاز حققته سوريا بعد عامين من سقوط الأسد؟"
+      },
+      {
+        "kind": "clip",
+        "point_id": "db6890041b89",
+        "q": 0,
+        "stance": "",
+        "angle": "",
+        "repeats": false,
+        "video_url": "https://www.youtube.com/watch?v=G0rY9UifkEA",
+        "start": 792.8,
+        "end": 820.5,
+        "speaker_name": "وسيم نصر",
+        "speaker_role": "صحفي في فرانس 24 وباحث في مركز صوفان",
+        "speaker_verified": true,
+        "speaker_verified_from": "gemini",
+        "speaker_name_latin": "Wassim Nasr",
+        "channel_display": "فرانس 24 الفرنسية",
+        "channel_original": "FRANCE 24",
+        "quote_arabic": "النجاح الأبرز يتمثل في قدرة سلطة الرئيس السوري أحمد الشرع على منع تجدد الحرب الأهلية، ففي عام 2026 جرى دمج قوات سوريا الديمقراطية ذات القيادة الكردية بشكل جيد للغاية، واستطاعوا قيادة البلاد وإخراجها بأقل الأضرار الممكنة من نفق حكم عائلة الأسد الذي استمر نصف قرن وحرب أهلية دامت أربعة عشر عاماً.",
+        "quote_original": "En tout cas ce qui est un succès, c'est que le pouvoir d'Ahmed al-Charaa a évité que la guerre civile ne reprenne. Donc là l'année 2026, par exemple l'intégration des Forces démocratiques syriennes, donc un commandement kurde, s'est passée plutôt très très bien. Donc ils arrivent à mener cette barque, à faire sortir ce pays d'un tunnel d'un demi-siècle des Assad et de 14 ans de guerre civile avec les moindres dégâts possibles.",
+        "language": "fr",
+        "video_published": "2026-12-08T19:33:06Z",
+        "relay": "",
+        "relay_source": "",
+        "exclusive": true
+      },
+      {
+        "kind": "clip",
+        "point_id": "1ac6f84eb420",
+        "q": 0,
+        "stance": "",
+        "angle": "",
+        "repeats": false,
+        "video_url": "https://www.youtube.com/watch?v=5f09i_EoPeU",
+        "start": 494.4,
+        "end": 530.9,
+        "speaker_name": "عقيل عباس",
+        "speaker_role": "خبير وباحث سياسي عراقي",
+        "speaker_verified": true,
+        "speaker_verified_from": "gemini",
+        "speaker_name_latin": "عقيل عباس",
+        "channel_display": "العربية",
+        "channel_original": "العربية",
+        "quote_arabic": "الإيجابية الكبرى هي غياب نظام الأسد ونهاية حكم شمولي يقتل المجتمع المدني ويلغي فاعليته السياسية والثقافية، خاصة أن سوريا عانت حكمًا قاسيًا وعقوبات اقتصادية شديدة مثل قانون قيصر الأمريكي وعزلة سياسية، وقد تخلصت من هذا النظام بأيدٍ سورية، وهو أمر مهم للغاية.",
+        "quote_original": "الإيجابية الكبرى لا يوجد نظام الأسد، نهاية نظام شمولي، وهنا كلمة الشمولية مهمة، لأنه الأنظمة الشمولية كما حصل في العراق هي تقتل المجتمع المدني، فاعلية المجتمع تنتهي سياسيا ثقافيا كلها تابعة للدولة، وسوريا مرت مو فقط بنظام حكم شمولي قاسي وإنما أيضا عقوبات اقتصادية وعزل سياسي، عقوبات اقتصادية قاسية جدا يعني عقوبات قيصر الأميركية، فتخلصت من هذا النظام الشمولي وتخلصت بأيدي سورية، هذا شيء مهم",
+        "language": "ar",
+        "video_published": "2026-12-08T18:32:42Z",
+        "relay": "",
+        "relay_source": "",
+        "exclusive": true
+      },
+      {
+        "kind": "clip",
+        "point_id": "5233bf103e51",
+        "q": 0,
+        "stance": "",
+        "angle": "",
+        "repeats": false,
+        "video_url": "https://www.youtube.com/watch?v=bCi8Zi2EVnQ",
+        "start": 576.7,
+        "end": 604.7,
+        "speaker_name": "أحمد قاسم",
+        "speaker_role": "باحث سياسي سوري",
+        "speaker_verified": true,
+        "speaker_verified_from": "gemini",
+        "speaker_name_latin": "أحمد قاسم",
+        "channel_display": "الجزيرة",
+        "channel_original": "الجزيرة",
+        "quote_arabic": "حققت الحكومة السورية الجديدة المنبثقة عن الثورة إنجازات كبيرة في مدة وجيزة، أبرزها بسط السيطرة على كامل الأراضي السورية وتجاوز خطر التقسيم.",
+        "quote_original": "استطاعت الحكومة السورية الوليدة المنبثقة من رحم الثورة السورية المباركة استطاعت أن تحقق إنجازات كبيرة خلال هذه الفترة القصيرة، أهم هذه الإنجازات وكان أخطرها على الإطلاق عندما نتحدث عن بسط السيطرة على كامل الأرض السورية، هذا أمر هام للغاية عندما نتكلم عن خروج الخطر الكبير، خرجنا من بوتقة الخطر الكبير وهو خطر التقسيم على الأرض السورية.",
+        "language": "ar",
+        "video_published": "2026-12-08T18:30:16Z",
+        "relay": "",
+        "relay_source": "",
+        "exclusive": true
+      },
+      {
+        "kind": "clip",
+        "point_id": "6b123d234ec9",
+        "q": 0,
+        "stance": "",
+        "angle": "",
+        "repeats": false,
+        "video_url": "https://www.youtube.com/watch?v=aYwTsspPgBs",
+        "start": 181.8,
+        "end": 209.2,
+        "speaker_name": "آلان أتاسي",
+        "speaker_role": "مستشار اقتصادي سوري",
+        "speaker_verified": true,
+        "speaker_verified_from": "gemini",
+        "speaker_name_latin": "آلان أتاسي",
+        "channel_display": "فرانس 24 عربي",
+        "channel_original": "فرانس 24 عربي",
+        "quote_arabic": "14 سنة ثورة والحمد لله عادت الآن البلاد لأصحابها بكل مكوناتها: الكردية والعلوية والدرزية والسنية والشيعية والمسيحية. اليوم نحن نحتفل بعامين من تحرير سوريا وبتحقيقات إيجابية وسريعة جدا بصراحة مقارنة بعدة دول. لا يمكننا مقارنة سوريا بالدول العربية الأخرى، لأن ما جرى في مصر أو تونس لم يكن بنفس الطريقة.",
+        "quote_original": "14 سنة ثورة والحمد لله رجعت هلا البلاد لأصحابها بكل مكوناتها: الكردية، العلوية، الدرزية، السنية، الشيعية، المسيحية. هلا اليوم نحن عم نحتفل بعامين من تحرير سوريا وبتقدمات كثير إيجابية وسريعة بصراحة، إذا بنقارن بعدة دول، هلا الدول العربية ما فينا نقارن سوريا بالدول العربية لأنه الربيع العربي اللي اللي صار بمصر أو بتونس أو حتى ببقية الدول العربية ما صار بنفس الطريقة.",
+        "language": "ar",
+        "video_published": "2026-12-08T19:45:27Z",
+        "relay": "",
+        "relay_source": "",
+        "exclusive": true
+      },
+      {
+        "kind": "question",
+        "text": "هل تصمد هذه الإنجازات أمام تحديات سوريا في العام الثالث؟"
+      },
+      {
+        "kind": "outro"
+      }
+    ],
+    "trimmed": [],
+    "narrator_voices": [
+      {
+        "id": "s7VusoUfleDWGRQNqsF6",
+        "name": "Woman2",
+        "gender": "female"
+      },
+      {
+        "id": "imSStoespHEDicyPMZ3i",
+        "name": "Man2",
+        "gender": "male"
+      }
+    ]
+  },
+  "editor_review": {
+    "at": "2026-12-10T06:12:15.878877+00:00",
+    "applied": [
+      {
+        "category": "headline_contradicts",
+        "severity": "low",
+        "location": "headline_3",
+        "original": "هل بنت سوريا دولة المواطنة بعد سقوط الأسد؟",
+        "fix": "",
+        "note": "هذا العنوان يقحم إطارًا سياسيًا محددًا (دولة المواطنة) لا يناقشه المتن ولا أي من المقاطع المرفقة بشكل مباشر؛ أقرب إشارة هي حديث آلان أتاسي عن عودة البلاد لكل مكوناتها، لكنها لا ترقى لمناقشة صريحة لمفهوم 'دولة المواطنة'، فالعنوان يبدو منفصلًا عن محتوى الريل الذي يتناول حصيلة الإنجازات العامة لا بناء دولة المواطنة تحديدًا.",
+        "sources": []
+      }
+    ],
+    "notes": [],
+    "error": null,
+    "searches": 0,
+    "search_skipped": null,
+    "speaker_unresolved": []
+  },
+  "reel_quote": {
+    "status": "ready",
+    "tried": [
+      {
+        "name": "ابن خلدون",
+        "lang": "en",
+        "reason": "لم يجد النموذج جملة تناسب"
+      },
+      {
+        "name": "توماس هوبز",
+        "lang": "en",
+        "reason": "لم يجد النموذج جملة تناسب"
+      },
+      {
+        "name": "نيكولو مكيافيلli",
+        "lang": "ar",
+        "reason": "لا صفحة"
+      },
+      {
+        "name": "نيكولو مكيافيلli",
+        "lang": "en",
+        "reason": "طول الاقتباس 55 كلمة خارج الحد"
+      },
+      {
+        "name": "هانا أرندت",
+        "lang": "ar",
+        "reason": "لا صفحة"
+      },
+      {
+        "name": "هانا أرندت",
+        "lang": "en",
+        "reason": "طول الاقتباس 35 كلمة خارج الحد"
+      },
+      {
+        "name": "تشارلز تيلي",
+        "lang": "ar",
+        "reason": "لا صفحة"
+      },
+      {
+        "name": "تشارلز تيلي",
+        "lang": "en",
+        "reason": "لا صفحة"
+      }
+    ],
+    "candidates": 2,
+    "speaker_ar": "توماس هوبز",
+    "speaker_en": "Thomas Hobbes",
+    "url": "https://ar.wikiquote.org/wiki/توماس_هوبز",
+    "why": "يشرح ما تحاول السلطة السورية الجديدة فعله: إنهاء فوضى أربعة عشر عامًا من الحرب بإعادة سلطة مشتركة واحدة تمسك بمؤسسات الدولة وبالقرار الأمني والعسكري.",
+    "quote": "خلال وقت يعيش الناس فيه من دون سلطة مشتركة للحفاظ على كل ما يحدث، فهذه الظروف تسمى الحرب؛ هذه حرب الكل ضد الكل",
+    "text_ar": "خلال وقت يعيش الناس فيه من دون سلطة مشتركة للحفاظ على كل ما يحدث، فهذه الظروف تسمى الحرب؛ هذه حرب الكل ضد الكل",
+    "lang": "ar",
+    "fit": 3,
+    "cartoon": {
+      "path": "drafts/2026-12-10/ca428afe525e-thinker.png",
+      "cost_usd": 0.0422
+    }
+  },
+  "hook_cartoon": {
+    "status": "ready",
+    "brief": {
+      "source": "option",
+      "text": "الفكرة عن العنوان «ماذا تحقق لسوريا بعد عامين من سقوط الأسد؟»: الرئيس السوري أحمد الشرع يحمل ميزانًا متوازنًا: في كفة خريطة سوريا موحّدة وحاجز أمني مكسور، وفي الكفة الأخرى رغيف خبز صغير ومحفظة فارغة (وسط الشاشة) وبشار الأسد من الخلف يبتعد حاملًا حقيبة سفر (يسار الشاشة) (يقوم على: إجابات أحمد قاسم (بسط السيطرة وإنهاء الحواجز)، وسيم نصر (تجنّب الحرب الأهلية)، عقيل عباس (التخلص من نظام الأسد)، وفي المقابل صوفيا عمارة وزيد العظم (مرارة الوضع المعيشي وتدني الأجور))"
+    },
+    "idea_ar": "الرئيس السوري أحمد الشرع في وسط الشاشة يحمل ميزانًا متوازنًا، في كفّة خريطة سوريا موحّدة وحاجز أمني مكسور، وفي الكفّة الأخرى رغيف خبز صغير ومحفظة فارغة، وفي يسار الشاشة بشار الأسد يبتعد من الخلف حاملًا حقيبة سفر.",
+    "basis_ar": "كفّة الإنجاز: [3] أحمد قاسم (الجزيرة): بسط السيطرة على كامل الأراضي السورية وتجاوز خطر التقسيم، وهي خريطة سوريا الموحّدة والحاجز المكسور. [1] وسيم نصر (فرانس 24): منع تجدد الحرب الأهلية، وهو ما يجعل السلطة الجديدة تمسك الميزان. [2] عقيل عباس (العربية): التخلص من نظام الأسد، ومنه الأسد المبتعد بحقيبته. رغيف الخبز والمحفظة الفارغة عنصران وضعهما صاحب المشروع استنادًا إلى إجابتَي صوفيا عمارة وزيد العظم عن مرارة الوضع المعيشي، وهاتان الإجابتان ليستا ضمن المادة المرقّمة، لذا يبقى العنصران في المشهد دون أن تُسجَّل لهما علاقة مسنَدة.",
+    "prompt_en": "Political caricature, bold editorial cartoon style, exaggerated but recognizable likenesses, no text, no letters, no words anywhere in the image. CENTER: Syrian President Ahmed al-Sharaa, recognizable by his neatly trimmed dark beard, short dark hair and calm serious face, wearing a dark suit with a white shirt and no tie. He stands facing the viewer and holds up a large old-fashioned brass balance scale by its top handle with one raised hand. The scale is perfectly level, both pans at exactly the same height. LEFT PAN (viewer's left): a solid, whole map of Syria in one piece, colored in the new Syrian flag colors (green, white and black horizontal bands with three red stars). Beside it lies a small broken security checkpoint barrier, a red-and-white striped boom gate snapped in two. RIGHT PAN (viewer's right): one small, thin, modest round flatbread loaf and an open, empty brown leather wallet with nothing inside, its flaps hanging limp. FAR LEFT, slightly behind and smaller in the distance: former Syrian president Bashar al-Assad, recognizable by his tall thin build, long neck, small trimmed mustache and receding hairline. He is seen from behind in three-quarter back view, in a dark suit, walking away out of the scene and pulling a large rolling travel suitcase. He does not look back. Each element is clearly separated with space between them so it can be isolated: Sharaa with the scale in the center, Assad with his suitcase on the far left, and the contents of each pan clearly readable. No violence, no weapons.",
+    "relations": [
+      {
+        "a_ar": "الرئيس السوري أحمد الشرع",
+        "verb_ar": "يحمل ميزان",
+        "b_ar": "حصاد السلطة الجديدة",
+        "basis": [
+          1,
+          3
+        ],
+        "accusatory": false
+      },
+      {
+        "a_ar": "خريطة سوريا الموحّدة والحاجز المكسور",
+        "verb_ar": "في كفّة",
+        "b_ar": "الميزان",
+        "basis": [
+          3
+        ],
+        "accusatory": false
+      },
+      {
+        "a_ar": "بشار الأسد",
+        "verb_ar": "يبتعد حاملًا حقيبته عن",
+        "b_ar": "المشهد السوري",
+        "basis": [
+          2
+        ],
+        "accusatory": false
+      }
+    ],
+    "model": "gemini-3.1-flash-image",
+    "scene_pieces": [
+      {
+        "name_ar": "بشار الأسد بحقيبة السفر",
+        "element_en": "Bashar al-Assad seen from behind walking away pulling a rolling suitcase",
+        "trigger_ar": "بشار",
+        "enter": "left",
+        "z": 1
+      },
+      {
+        "name_ar": "أحمد الشرع حاملًا الميزان",
+        "element_en": "Ahmed al-Sharaa holding a balanced brass scale",
+        "trigger_ar": "تحقق",
+        "enter": "bottom",
+        "z": 2
+      },
+      {
+        "name_ar": "خريطة سوريا الموحّدة والحاجز المكسور",
+        "element_en": "whole map of Syria in flag colors with a broken striped checkpoint barrier on the left pan",
+        "trigger_ar": "لسوريا",
+        "enter": "left",
+        "z": 3
+      },
+      {
+        "name_ar": "رغيف الخبز والمحفظة الفارغة",
+        "element_en": "small flatbread loaf and empty open wallet on the right pan",
+        "trigger_ar": "عامين",
+        "enter": "right",
+        "z": 3
+      }
+    ],
+    "review": {
+      "reviews": [
+        {
+          "approve": true,
+          "seen": "في الوسط يقف أحمد الشرع ببدلة داكنة ويرفع بيده ميزانًا نحاسيًا متوازنًا. في كفته اليسرى خريطة سوريا بألوان العلم الجديد وحاجز أمني مكسور، وفي كفته اليمنى رغيف صغير ومحفظة جلدية. وفي يسار الصورة بشار الأسد يمشي مبتعدًا ويجرّ حقيبة سفر.",
+          "issues": "",
+          "prompt_en": ""
+        }
+      ],
+      "draws": 1,
+      "prompts": [
+        "Political caricature, bold editorial cartoon style, exaggerated but recognizable likenesses, no text, no letters, no words anywhere in the image. CENTER: Syrian President Ahmed al-Sharaa, recognizable by his neatly trimmed dark beard, short dark hair and calm serious face, wearing a dark suit with a white shirt and no tie. He stands facing the viewer and holds up a large old-fashioned brass balance scale by its top handle with one raised hand. The scale is perfectly level, both pans at exactly the same height. LEFT PAN (viewer's left): a solid, whole map of Syria in one piece, colored in the new Syrian flag colors (green, white and black horizontal bands with three red stars). Beside it lies a small broken security checkpoint barrier, a red-and-white striped boom gate snapped in two. RIGHT PAN (viewer's right): one small, thin, modest round flatbread loaf and an open, empty brown leather wallet with nothing inside, its flaps hanging limp. FAR LEFT, slightly behind and smaller in the distance: former Syrian president Bashar al-Assad, recognizable by his tall thin build, long neck, small trimmed mustache and receding hairline. He is seen from behind in three-quarter back view, in a dark suit, walking away out of the scene and pulling a large rolling travel suitcase. He does not look back. Each element is clearly separated with space between them so it can be isolated: Sharaa with the scale in the center, Assad with his suitcase on the far left, and the contents of each pan clearly readable. No violence, no weapons."
+      ]
+    },
+    "layers": [
+      {
+        "name_ar": "بشار الأسد بحقيبة السفر",
+        "ok": true,
+        "retried": false,
+        "reasons": [],
+        "exclusive": {
+          "kept": 0.95,
+          "dup": 0.002,
+          "invented": 0.049
+        }
+      },
+      {
+        "name_ar": "أحمد الشرع حاملًا الميزان",
+        "ok": true,
+        "retried": true,
+        "reasons": [],
+        "exclusive": {
+          "kept": 0.084,
+          "dup": 0.908,
+          "invented": 0.083
+        },
+        "dropped_duplicate": true
+      },
+      {
+        "name_ar": "خريطة سوريا الموحّدة والحاجز المكسور",
+        "ok": false,
+        "retried": true,
+        "reasons": [
+          "الطبقة 3 تكاد تكون المشهد كله (1.003)"
+        ],
+        "merged_into": "بشار الأسد بحقيبة السفر"
+      },
+      {
+        "name_ar": "رغيف الخبز والمحفظة الفارغة",
+        "ok": true,
+        "retried": true,
+        "reasons": [],
+        "exclusive": {
+          "kept": 0.319,
+          "dup": 0.68,
+          "invented": 0.006
+        }
+      }
+    ],
+    "cost_usd": 0.3958,
+    "scene_path": "drafts/2026-12-10/ca428afe525e-cartoon-scene.png",
+    "scene_check": {
+      "reasons": [],
+      "inside": [
+        1.0,
+        1.0
+      ],
+      "share": [
+        0.788,
+        0.211
+      ],
+      "iou": 0.999,
+      "diff": 0.1
+    },
+    "mode": "scene",
+    "pieces": [
+      {
+        "name_ar": "بشار الأسد بحقيبة السفر",
+        "person_ar": "بشار الأسد",
+        "element_en": "Bashar al-Assad seen from behind walking away pulling a rolling suitcase",
+        "trigger_ar": "لسوريا",
+        "enter": "left",
+        "z": 1,
+        "merged": [
+          "خريطة سوريا الموحّدة والحاجز المكسور"
+        ],
+        "path": "drafts/2026-12-10/ca428afe525e-cartoon-0.png",
+        "canvas": true
+      },
+      {
+        "name_ar": "رغيف الخبز والمحفظة الفارغة",
+        "person_ar": "",
+        "element_en": "small flatbread loaf and empty open wallet on the right pan",
+        "trigger_ar": "عامين",
+        "enter": "right",
+        "z": 3,
+        "path": "drafts/2026-12-10/ca428afe525e-cartoon-1.png",
+        "canvas": true
+      }
+    ],
+    "path": "drafts/2026-12-10/ca428afe525e-cartoon.png"
+  },
+  "reel_bg": {
+    "url": "https://images.euronews.com/articles/stories/10/02/67/55/1536x864_cmsv2_26285c82-1066-5e56-a1d6-533205058d5c-10026755.jpg",
+    "kind": "web_search",
+    "publisher": "arabic.euronews.com",
+    "shows": "حشد كبير من المتظاهرين في ساحة عامة بدمشق مع نافورة ونصب، وكثير من الأعلام السورية (الخضراء والبيضاء والسوداء بنجوم حمرا",
+    "text_checked": true,
+    "judged": true
+  },
+  "hook_candidates": [
+    {
+      "video_id": "F7BKx5G7r0Q",
+      "title": "أطرف فيديوهات السوريين في ذكرى التحرير - شبكات",
+      "channel": "AlJazeera Arabic  قناة الجزيرة",
+      "views": 487296,
+      "duration": 355,
+      "published": "2026-12-08T14:57:00Z",
+      "views_per_hour": 12392.4,
+      "gemini": {
+        "start": 330,
+        "end": 335,
+        "impact": 2,
+        "desc": "حشود سورية ترفع علم الثورة وسط إطلاق الألعاب النارية في السماء احتفالاً بذكرى التحرير"
+      }
+    },
+    {
+      "video_id": "Q-3bTJm0lyc",
+      "title": "مراسل \"الحدث\": السوريون يحيون الذكرى الثانية لإسقاط نظام الأسد",
+      "channel": "AlHadath الحدث",
+      "views": 12676,
+      "duration": 241,
+      "published": "2026-12-08T08:55:00Z",
+      "views_per_hour": 279.5,
+      "gemini": {
+        "start": 35,
+        "end": 45,
+        "impact": 2,
+        "desc": "مشهد واسع لساحة الأمويين في دمشق وتجمع الحشود للاحتفال بذكرى إسقاط النظام السوري"
+      }
+    },
+    {
+      "video_id": "TnPcpZUa7vo",
+      "title": "Syrians mark second anniversary of Assad regime’s fall",
+      "channel": "TRT World",
+      "views": 8226,
+      "duration": 60,
+      "published": "2026-12-08T13:03:56Z",
+      "views_per_hour": 199.6,
+      "gemini": {
+        "start": 29,
+        "end": 34,
+        "impact": 2,
+        "desc": "حشود من السوريين يلوحون بالأعلام في ساحة الأمويين بدمشق احتفالاً بذكرى سقوط النظام"
+      }
+    },
+    {
+      "video_id": "8aJ-xwLC7bU",
+      "title": "Syrians mark second anniversary of Assad regime's fall",
+      "channel": "TRT World",
+      "views": 4061,
+      "duration": 127,
+      "published": "2026-12-09T03:32:17Z",
+      "views_per_hour": 151.9,
+      "gemini": {
+        "start": 1,
+        "end": 7,
+        "impact": 2,
+        "desc": "لقطة جوية واسعة لساحة الأمويين في دمشق تمتلئ بحشود غفيرة من السوريين تزامناً مع شروق الشمس"
+      }
+    }
+  ],
+  "hook_search": {
+    "attempts": [
+      {
+        "broad": false,
+        "window": [
+          "2026-12-08T00:00:00Z",
+          "2026-12-12T00:00:00Z"
+        ],
+        "queries": [
+          {
+            "query": "احتفالات الذكرى الثانية لسقوط الأسد دمشق",
+            "raw": 22,
+            "channel_ok": 18
+          },
+          {
+            "query": "سوريون يعيدون بناء منازلهم بحمص",
+            "raw": 0,
+            "channel_ok": 0
+          },
+          {
+            "query": "Syrians celebrate second anniversary Assad fall Damascus",
+            "raw": 27,
+            "channel_ok": 12
+          }
+        ],
+        "duration_ok": 29,
+        "judged_ok": 29,
+        "rejected_channels": [
+          "DW جعفر توك",
+          "Al Mashhad المشهد",
+          "AL Jadeed Fan",
+          "وانت رايح الشغل",
+          "africanews",
+          "Roya News English",
+          "No Comment TV",
+          "NewsX Live"
+        ]
+      }
+    ],
+    "gemini_vet": {
+      "checked": 4,
+      "ok": 4,
+      "rejected": [],
+      "errors": 0,
+      "cost": 0.0287
+    },
+    "picked": [
+      "F7BKx5G7r0Q",
+      "Q-3bTJm0lyc",
+      "TnPcpZUa7vo",
+      "8aJ-xwLC7bU"
+    ]
+  },
+  "broll_plan": [
+    {
+      "scene": 1,
+      "sentence": 0,
+      "text": "قبل عامين سقط نظام بشار الأسد في دمشق بعد حرب استمرت أربعة عشر عامًا، وبدأت سلطة جديدة مسار استعادة مؤسسات الدولة والقرار الأمني والعسكري.",
+      "visual": ""
+    },
+    {
+      "scene": 2,
+      "sentence": 0,
+      "text": "وفي ذكرى السقوط، تحدث رئيس الجمهورية العربية السورية أحمد الشرع عن حصاد هذين العامين.",
+      "visual": "",
+      "person": {
+        "name_ar": "أحمد الشرع",
+        "name_en": "Ahmed al-Sharaa"
+      }
+    },
+    {
+      "scene": 4,
+      "sentence": 0,
+      "text": "ما أبرز إنجاز حققته سوريا بعد عامين من سقوط الأسد؟",
+      "visual": ""
+    }
+  ],
+  "cost_script": {
+    "claude": {
+      "claude-sonnet-5": 0.21644,
+      "claude-haiku-5-5": 0.00277,
+      "claude-opus-5": 0.11507,
+      "claude-opus-5-5": 0.0835
+    },
+    "gemini": 0.4667
+  },
+  "review_issue": 2157,
+  "stage2_issue": 2157
+}
