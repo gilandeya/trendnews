@@ -15264,7 +15264,8 @@ def test_reel_resources_1012() -> None:
           and "{signal}" in real.path("reel.render.texts.render_terminated"))
     snap = reel_render.resource_snapshot([_tf.gettempdir()])
     check("1012s قراءة الذاكرة والقرص", snap.get("mem_free_mb", 0) > 0 and snap.get("disk_free_mb", 0) > 0, str(snap))
-    check("1012s نص القراءة", "ذاكرة متاحة" in reel_render.resource_text(snap) and "قرص حرّ" in reel_render.resource_text(snap))
+    check("1012s نص القراءة", "ذاكرة متاحة" in reel_render.resource_text(snap) and "قرص حرّ" in reel_render.resource_text(snap)
+          and snap.get("proc_rss_mb", 0) > 0 and "بايثون" in reel_render.resource_text(snap))
     check("1012s مسار غير موجود لا يرفع", "disk_free_mb" not in reel_render.resource_snapshot(["/لا/يوجد"]))
 
     cfg = load_config()

@@ -193,6 +193,27 @@ def resource_snapshot(paths: list | None = None) -> dict:
             out["swap_used_mb"] = round((info["SwapTotal"] - info["SwapFree"]) / 1024)
     except Exception:  # noqa: BLE001 -- خارج لينكس لا meminfo
         pass
+    # ما تستعمله هذه العملية وعمليات ffmpeg الجارية: يقول أيهما أكل الذاكرة إن نفدت
+    try:
+        own, ff = 0, 0
+        for pid in os.listdir("/proc"):
+            if not pid.isdigit():
+                continue
+            try:
+                lines = Path(f"/proc/{pid}/status").read_text().splitlines()
+            except OSError:
+                continue
+            name = lines[0].split(":", 1)[-1].strip() if lines else ""
+            rss = next((int(x.split()[1]) for x in lines if x.startswith("VmRSS:")), 0)
+            if int(pid) == os.getpid():
+                own = rss
+            elif name == "ffmpeg":
+                ff += rss
+        out["proc_rss_mb"] = round(own / 1024)
+        if ff:
+            out["ffmpeg_rss_mb"] = round(ff / 1024)
+    except Exception:  # noqa: BLE001
+        pass
     free = []
     for p in paths or []:
         try:
@@ -208,6 +229,10 @@ def resource_text(snap: dict) -> str:
     parts = []
     if "mem_free_mb" in snap:
         parts.append(f"ذاكرة متاحة {snap['mem_free_mb']} MB" + (f" (مستعملة {snap['mem_used_mb']})" if "mem_used_mb" in snap else ""))
+    if "proc_rss_mb" in snap:
+        parts.append(f"بايثون {snap['proc_rss_mb']} MB")
+    if snap.get("ffmpeg_rss_mb"):
+        parts.append(f"ffmpeg {snap['ffmpeg_rss_mb']} MB")
     if snap.get("swap_used_mb"):
         parts.append(f"swap {snap['swap_used_mb']} MB")
     if "disk_free_mb" in snap:

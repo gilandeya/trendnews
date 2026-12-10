@@ -2273,13 +2273,15 @@ start/end offsets (`split_windows`، حتى `max_minutes`) وتعليمة `note`
 
 الحادثة: تركيب ريل سوريا خرج برمز 143 (SIGTERM) بعد 27 دقيقة، وسط مشهد لوحة بلا سطر خطأ، والخطوات `if: always()` بعده لم تُنفَّذ فلم يُحفظ شيء ولم
 تُحسب محاولة. المرجَّح نفاد ذاكرة الآلة أو امتلاء قرصها، ولا شيء يقول أيهما.
-- **القراءة (`reel.render.resources`):** `resource_snapshot` (الذاكرة المتاحة والمستعملة من `/proc/meminfo` للآلة كلها، وأقل قرص حرّ للمجلد المؤقت ومجلد الريلات)
+- **القراءة (`reel.render.resources`):** `resource_snapshot` (الذاكرة المتاحة والمستعملة من `/proc/meminfo` للآلة كلها، وما تستعمله عملية التركيب وعمليات ffmpeg الجارية، وأقل قرص حرّ للمجلد المؤقت ومجلد الريلات)
   مع كل `stage_mark` ومن خيط جانبي كل `sample_seconds`؛ سطر «📈» في سجل Actions و`::warning::` تحت `warn_mem_mb`/`warn_disk_mb`، وأقلهما وآخر القراءات في
   `render_timing.resources`.
 - **الإشارة:** `_arm_terminate` (في `render_draft`) يجعل SIGTERM/SIGINT يرفعان `RenderTerminated` (فرع `RenderTimeout`) فيسجّل `_on_timeout` محاولة محسوبة بسبب
   `texts.render_terminated` (الإشارة والمرحلة وآخر قراءة) وتعليق `comment_render_terminated` وسطر `::error::` في ملخص التشغيلة؛ و`main` لا يبدأ ريلًا بعدها ويخرج 143.
 - **الحذف (`reel.render.cleanup_after_join`):** بعد `_join` يُحذف كل ما في المجلد المؤقت عدا الملف المضموم (المشاهد وإطاراتها والمقاطع الخام)؛ التمريرة الأخيرة
   تقرأ المضموم وحده وتعيد قصّ الشعار.
+- **قياس محلي للوحة الريل نفسه** (أربع إجابات، نحو 120 ث، مقاطع 1080p مصنوعة): ffmpeg بلغ نحو 2.8 GB وأخذ 6.5 دقيقة على 8 GB، والقرص المؤقت 133 MB؛
+  فالقرص مستبعد، والذاكرة لا تُحسم إلا بأرقام آلة Actions نفسها.
 - `render_version` بلا تغيير. `tests.helpers.load_config` يطفئ القراءة والحذف؛ الاختبار `tests/test_youtube.py:test_reel_resources_1012`.
 
 ## Retired paths
