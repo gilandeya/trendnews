@@ -89,6 +89,7 @@ def load_config(path=None):
         # قراءة الذاكرة والقرص وحذف ملفات المشاهد بعد الضمّ (10/12): الاختبارات القديمة تفحص ملفات المجلد المؤقت بعد التركيب
         rr["render"]["resources"] = {"enabled": False}
         rr["render"]["cleanup_after_join"] = False
+        rr["render"]["separate_audio_input"] = False
         if isinstance(rr["render"].get("exact"), dict):
             rr["render"]["exact"]["verified_window"] = False
         if isinstance(rr["render"].get("reveal"), dict):
