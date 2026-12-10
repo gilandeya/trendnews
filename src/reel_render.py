@@ -9175,6 +9175,47 @@ def _real_speaker_shown(clip_file, times: list[float], info: dict, cfg) -> list[
     raise RuntimeError("ردّ غير صالح من فحص ظهور المتكلم")
 
 
+def voice_card(cfg, scene: dict, out: Path) -> dict:
+    """بطاقة صوت مصمَّمة بمقاس الشاشة لمقطع صوت فقط لم توجد لقائله صورة (ريل 36315d3a97f8، 10/12): كحلي العلامة، وحلقة ذهبية فيها
+    أعمدة موجة صوت، واسم المتكلم تحتها وعبارة «صوت فقط». تقع في وسط ما تقصّه نافذة الكلام (حول panel.vertical_anchor). يعيد
+    {png, fx, fy, source: card} بشكل ما يعيده _find_figure فيمرّ بأمر الترميز نفسه."""
+    r = cfg.path("reel.render")
+    vc = (cfg.path("reel.render.gemini_speaker") or {}).get("voice_card") or {}
+    W, H = int(r["width"]), int(r["height"])
+    navy = imaging.hex_rgb(cfg.path("brand.primary_color"))
+    gold = imaging.hex_rgb(cfg.path("brand.accent_color"))
+    img = Image.new("RGB", (W, H), navy)
+    draw = ImageDraw.Draw(img)
+    cx, cy = W // 2, int(H * float(vc.get("center_y", 0.4)))
+    rad = int(vc.get("ring_radius", 190))
+    draw.ellipse((cx - rad, cy - rad, cx + rad, cy + rad), outline=gold, width=int(vc.get("ring_width", 10)))
+    bars = [float(b) for b in (vc.get("bars") or [0.35, 0.6, 0.9, 0.6, 0.35])]
+    bw, gap = int(vc.get("bar_width", 26)), int(vc.get("bar_gap", 18))
+    x0 = cx - (len(bars) * bw + (len(bars) - 1) * gap) // 2
+    for k, b in enumerate(bars):
+        hh = int(rad * 1.2 * b)
+        x = x0 + k * (bw + gap)
+        draw.rounded_rectangle((x, cy - hh // 2, x + bw, cy + hh // 2), radius=bw // 2, fill=gold)
+    y = cy + rad + int(vc.get("text_gap", 70))
+    name = " ".join(str(scene.get("speaker_name") or scene.get("speaker_text") or "").split())
+    label = str(vc.get("label") or "")
+    for text, size, color, kind in ((name, int(vc.get("name_size", 72)), (255, 255, 255), "display"),
+                                    (label, int(vc.get("label_size", 48)), gold, "body")):
+        if not text:
+            continue
+        path, weight = face(cfg, text, kind)
+        font = pick_font(text, path, size, weight)
+        if font is None:
+            continue
+        lines = imaging.wrap(draw, text, font, W - 2 * int(vc.get("margin", 120)))[:2]
+        for line in lines:
+            imaging.draw_text(draw, (cx, y), line, font, color, anchor="ma")
+            y += int(size * 1.5)
+        y += int(size * 0.3)
+    img.save(out)
+    return {"png": out, "fx": cx, "fy": cy, "source": "card", "url": ""}
+
+
 def _audio_only_photos(script: dict, live: dict, cfg, deps: Deps, notes: list, pending: dict) -> None:
     """مقطع صوت فقط (قضية 2013): Gemini قال إن المتكلم لا يُرى والكاميرا على غيره. صورته من الويب (لا لقطات الحدث، فهي تُظهر غيره)
     تحلّ محل صورة المقطع بتقريب بطيء نحو وجهه وصوته كما هو، وصفته تحمل audio_only_label فلا يُظن الوجه في الحلقة. لا صورة صالحة أو
@@ -9193,6 +9234,14 @@ def _audio_only_photos(script: dict, live: dict, cfg, deps: Deps, notes: list, p
         if deps.figure_faces is not None and c.get("file"):
             person = {"name_ar": speaker, "name_en": scene.get("speaker_name_latin") or "", "scenes": []}
             got = _find_figure(person, {}, script, cfg, deps, Path(c["file"]).parent, f"ao{i}", sources=["web", "wikimedia"])
+        if got.get("png") is None and c.get("file") and (gsc.get("voice_card") or {}).get("enabled"):
+            # ريل 36315d3a97f8 (10/12): ثلاثة مقاطع موثَّقة القائل سقطت لأن الويب لم يُعطِ صورة لمحللين غير مشهورين، فسقط سؤالان كاملان
+            # وخرج الريل بإجابة واحدة. الصوت صوت صاحبه والقائل ثابت، فلا سبب لحذفه: بطاقة صوت مصمَّمة باسمه بدل الصورة
+            try:
+                got = voice_card(cfg, scene, Path(c["file"]).with_name(f"voice_card_{i}.png"))
+            except Exception as exc:  # noqa: BLE001 -- رسم البطاقة فشل: الحذف كما كان
+                log.warning("تعذّر رسم بطاقة الصوت لـ%s: %s", speaker, str(exc)[:150])
+                got = {}
         if got.get("png") is not None:
             out = Path(c["file"]).with_name(f"audio_only_{i}.mp4")
             secs = float(c.get("file_seconds") or deps.probe(Path(c["file"])) or c.get("seconds") or 0)
@@ -9213,6 +9262,9 @@ def _audio_only_photos(script: dict, live: dict, cfg, deps: Deps, notes: list, p
                 if label and label not in role:
                     scene["speaker_role"] = f"{role} · {label}" if role else label
                 labels = t.get("figure_sources") or {}
+                if got.get("source") == "card":
+                    notes.append(t["comment_audio_only_card"].format(speaker=speaker, channel=channel))
+                    continue
                 notes.append(t["comment_audio_only"].format(speaker=speaker, channel=channel,
                                                             source=labels.get(got.get("source", ""), got.get("source", ""))))
                 continue

@@ -4119,6 +4119,22 @@ reel:
       # غيره) بتقريب بطيء، وفي صفته audio_only_label. لا صورة صالحة ← الحذف كما كان. false ← الحذف دائمًا
       off_screen_photo: true
       audio_only_label: "صوت فقط"
+      # ريل 36315d3a97f8 (10/12): حكم فحص الظهور أن ثلاثة متكلمين لا يُرون (القناة تعرض لقطات فوق أصواتهم)، ولم يجد الويب صورة لمحللين
+      # غير مشهورين (ولا مفتاح Brave في تشغيلة التركيب فجُرّبت ويكيميديا وحدها) فحُذفت المقاطع الثلاثة وسقط سؤالان كاملان. القائل
+      # موثَّق والصوت صوته، فلا صورة ← بطاقة صوت مصمَّمة باسمه (كحلي وحلقة ذهبية بموجة صوت) بدل الحذف. enabled: false ← الحذف كما كان
+      voice_card:
+        enabled: true
+        label: "صوت فقط"
+        center_y: 0.4        # وسط ما تقصّه نافذة الكلام من صورة بمقاس الشاشة (panel.vertical_anchor)
+        ring_radius: 190
+        ring_width: 10
+        bars: [0.35, 0.6, 0.9, 0.6, 0.35]
+        bar_width: 26
+        bar_gap: 18
+        text_gap: 70
+        name_size: 72
+        label_size: 48
+        margin: 120
       price_per_mtok: {input: 0.30, audio: 1.00, output: 2.50}
       system: |
         أنت تحدد من يتكلم في نوافذ زمنية من حلقة تلفزيونية سياسية. شاهد الفيديو واستمع إليه.
@@ -4275,7 +4291,8 @@ reel:
       comment_audio_only: "🎙️ مقطع {speaker} ({channel}) بصوته وحده: الكاميرا على غيره فعُرضت صورته ({source})"
       comment_foreign_audio: "🗣️ مقطع {speaker} ({channel}): قُصّ من أوله {head} ث ومن آخره {tail} ث صوتٌ بلغة أخرى ({lang})"
       drop_foreign_audio: "صوت مقطع {speaker} ({channel}) بلغة أخرى ({lang}) لا بلغة المتكلم — حُذف المقطع"
-      comment_screen_check: "👁️ مقطع {speaker} ({channel}): لا يظهر المتكلم في الصورة ({what}) فعُرضت صورته بصوته"
+      comment_screen_check: "👁️ مقطع {speaker} ({channel}): لا يظهر المتكلم في الصورة ({what}) فيُعرض صوته بصورته أو ببطاقة صوت"
+      comment_audio_only_card: "🎙️ مقطع {speaker} ({channel}) بصوته وحده: الكاميرا على غيره ولم توجد له صورة فعُرض ببطاقة صوت باسمه"
       comment_off_screen_overruled: "🎥 قال Gemini إن {speaker} لا يظهر وهو يتكلم في مقطع {channel}، وخالفه {why} — بقي المقطع"
       off_screen_witness: {extract: "حكم الاستخراج (يظهر)", chyron: "قراءة اسمه من الشريط تحت وجهه"}
       drop_off_screen_no_photo: "{speaker} لا يظهر على الشاشة وهو يتكلم في مقطع {channel} ولم توجد له صورة صالحة — حُذف المقطع"

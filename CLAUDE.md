@@ -2310,6 +2310,16 @@ start/end offsets (`split_windows`، حتى `max_minutes`) وتعليمة `note`
 والصدى بلا تغيير. false ← أمر واحد كما كان؛ `tests.helpers.load_config` يطفئه. `render_version` بلا تغيير. الاختبار
 `tests/test_youtube.py:test_reel_panel_segments_173`.
 
+## مقطع صوت فقط بلا صورة لقائله: بطاقة صوت لا حذف (ريل 36315d3a97f8، 10/12) — `reel_render.voice_card`
+
+الحادثة: فحص الظهور (`_screen_check`) حكم أن ثلاثة من أربعة متكلمين لا يُرون (القناة تعرض لقطات فوق أصواتهم)، فعُلِّمت مقاطعهم صوتًا فقط، ولم
+يجد بحث الصور لمحللين غير مشهورين صورة (لا `BRAVE_API_KEY` في تشغيلة التركيب، فجُرّبت ويكيميديا وحدها)، فحُذفت الثلاثة وسقط سؤالان كاملان
+وخرج الريل بإجابة واحدة، مع أن قائليها موثَّقون في المكتبة. الآن في `_audio_only_photos` حين لا صورة: `voice_card` ترسم بطاقة بمقاس الشاشة (كحلي
+العلامة، حلقة ذهبية فيها موجة صوت حول `center_y` = وسط ما تقصّه نافذة الكلام، واسم المتكلم و«صوت فقط») وتمرّ بأمر الترميز نفسه مع صوت المقطع،
+والصفة تحمل `audio_only_label`، وسطر `comment_audio_only_card`. لا تحتاج بحث الصور (تعمل بلا `figure_faces`). عطل الرسم أو
+`reel.render.gemini_speaker.voice_card.enabled: false` ← الحذف كما كان. `render_version` بلا تغيير. `tests.helpers.load_config` يطفئها؛ الاختبار
+`tests/test_youtube.py:test_reel_voice_card_1012`. **تشغيليًا:** صورة المتكلم الحقيقية تحتاج `BRAVE_API_KEY` في env خطوة التركيب في `reel-render.yml`.
+
 ## Retired paths
 
 - **«مقال» (`src/article.py`, label `مقال`, `.github/workflows/article.yml`) and «طلب» (`src/request.py`, label `طلب`
