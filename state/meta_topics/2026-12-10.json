@@ -1168,7 +1168,1058 @@
     }
    ],
    "qa_requested_at": "2026-12-10T05:39:29.049499+00:00",
-   "selected_from": 2154
+   "selected_from": 2154,
+   "topic_issue": 2156,
+   "qa": {
+    "attempts": 1,
+    "at": "2026-12-10T05:41:17.762863+00:00",
+    "videos": [
+     {
+      "video_id": "aYwTsspPgBs",
+      "channel": "فرانس 24 عربي",
+      "bloc": "arabic",
+      "minutes": 43.3,
+      "bites": 8,
+      "rejected": 0
+     },
+     {
+      "video_id": "G0rY9UifkEA",
+      "channel": "FRANCE 24",
+      "bloc": "french",
+      "minutes": 21.2,
+      "bites": 5,
+      "rejected": 0
+     },
+     {
+      "video_id": "5f09i_EoPeU",
+      "channel": "العربية",
+      "bloc": "arabic",
+      "minutes": 23.8,
+      "bites": 13,
+      "rejected": 0
+     },
+     {
+      "video_id": "bCi8Zi2EVnQ",
+      "channel": "الجزيرة",
+      "bloc": "arabic",
+      "minutes": 15.9,
+      "bites": 7,
+      "rejected": 0
+     },
+     {
+      "video_id": "o7hpx39gZlg",
+      "channel": "العربية",
+      "bloc": "arabic",
+      "minutes": 5.4,
+      "bites": 12,
+      "rejected": 0
+     },
+     {
+      "video_id": "2zFkLeklojk",
+      "channel": "الجزيرة",
+      "bloc": "arabic",
+      "minutes": 16.6,
+      "bites": 9,
+      "rejected": 0
+     },
+     {
+      "video_id": "NJ_PFC5Drvo",
+      "channel": "الجزيرة",
+      "bloc": "arabic",
+      "minutes": 14.8,
+      "bites": 14,
+      "rejected": 1,
+      "rejected_why": {
+       "يتداخل مع مقطع قبله": 1
+      }
+     }
+    ],
+    "video_scores": {
+     "G0rY9UifkEA": 2,
+     "bjNNXwaKLjo": 0,
+     "bCi8Zi2EVnQ": 3,
+     "2zFkLeklojk": 2,
+     "NJ_PFC5Drvo": 1,
+     "zxishXdALf4": 1,
+     "5f09i_EoPeU": 3,
+     "o7hpx39gZlg": 3,
+     "aYwTsspPgBs": 3
+    },
+    "gemini_cost": 0.954,
+    "gemini_rejected": 1,
+    "channels": 4,
+    "answer_channels": 4,
+    "originals": [
+     {
+      "bite_id": "bCi8Zi2EVnQ:g123",
+      "source_channel": "",
+      "found": false,
+      "queries": [
+       "عمرو حلبي الذكرى الثانية لسقوط الأسد دمشق",
+       "Amr Halabi second anniversary fall of Assad Damascus",
+       "عمرو حلبي الجزيرة دمشق الذكرى الثانية كلمة",
+       "عمرو حلبي"
+      ],
+      "candidate": "_1hx8cD_Xn4",
+      "candidates": [
+       "Dtp4YDkRsGk",
+       "9mwVs2k-TQw",
+       "_1hx8cD_Xn4"
+      ],
+      "reason": "لم يُعثر على الكلام"
+     },
+     {
+      "bite_id": "bCi8Zi2EVnQ:g251",
+      "source_channel": "",
+      "found": false,
+      "queries": [
+       "ميلاد فضل حلب الذكرى الثانية لسقوط النظام",
+       "ميلاد فضل"
+      ],
+      "candidate": "ikEVAcevcLc",
+      "candidates": [
+       "qu0twQxTg-0",
+       "ikEVAcevcLc"
+      ],
+      "reason": "لم يُعثر على الكلام"
+     },
+     {
+      "bite_id": "2zFkLeklojk:g429",
+      "source_channel": "",
+      "found": false,
+      "queries": [
+       "أحمد الشرع الذكرى الثانية لسقوط نظام الأسد كلمة",
+       "أحمد الشرع خطاب الذكرى الثانية لسقوط الأسد",
+       "أحمد الشرع"
+      ],
+      "candidate": "nNlDsOioYNk",
+      "candidates": [
+       "kfeTJsEXIf8",
+       "5Yc5Cefl1CE",
+       "nNlDsOioYNk"
+      ],
+      "reason": "لم يُعثر على الكلام"
+     },
+     {
+      "bite_id": "NJ_PFC5Drvo:g287",
+      "source_channel": "",
+      "found": false,
+      "queries": [
+       "صهيب الخلف حمص ساحة الساعة تقرير الجزيرة",
+       "صهيب الخلف"
+      ],
+      "candidate": "VKSnB0gHj3E",
+      "candidates": [
+       "VKSnB0gHj3E"
+      ],
+      "reason": "لم يُعثر على الكلام"
+     }
+    ],
+    "originals_found": 0,
+    "read_dropped": 11,
+    "read_dropped_speakers": [
+     "أحمد الشرع",
+     "صهيب الخلف",
+     "عمرو حلبي",
+     "ميلاد فضل"
+    ],
+    "source": "gemini",
+    "failures": [],
+    "unproven": 0,
+    "audit": {
+     "checked": 57,
+     "errors": 0,
+     "dropped": [
+      {
+       "bite_id": "5f09i_EoPeU:g704",
+       "channel": "العربية",
+       "reason": "اقتباس مبتور — الجملة مبتورة عند آخرها ولم تكتمل فكرة الخط الثاني"
+      },
+      {
+       "bite_id": "5f09i_EoPeU:g2209",
+       "channel": "العربية",
+       "reason": "ملخّص النقطة ينسبها إلى شخص آخر: مسؤولون إيرانيون"
+      },
+      {
+       "bite_id": "o7hpx39gZlg:g107",
+       "channel": "العربية",
+       "reason": "اقتباس مبتور — ينتهي بجملة مبتورة (الحتة دي...) ولم تكتمل الفكرة"
+      },
+      {
+       "bite_id": "o7hpx39gZlg:g424",
+       "channel": "العربية",
+       "reason": "اقتباس مبتور — ينتهي بجملة معلّقة (واعتبار هويتهم كأفراد قادمة من هذه) لم تكتمل"
+      },
+      {
+       "bite_id": "NJ_PFC5Drvo:g137",
+       "channel": "الجزيرة",
+       "reason": "ملخّص النقطة ينسبها إلى شخص آخر: مقدّم البرنامج"
+      },
+      {
+       "bite_id": "5f09i_EoPeU:g1986",
+       "channel": "العربية",
+       "reason": "ملخّص النقطة ينسبها إلى شخص آخر: وزير المالية السوري"
+      }
+     ]
+    },
+    "plan": {
+     "attempts": [
+      {
+       "model": "claude-sonnet-5",
+       "stop_reason": "tool_use",
+       "bites": 49,
+       "rows": 5,
+       "raw_type": "list",
+       "answers": 30,
+       "bad_n": 0,
+       "error": ""
+      }
+     ]
+    },
+    "verify": {
+     "checked": 29,
+     "ok": 24,
+     "no_match": 0,
+     "failed": 5,
+     "no_text": 0,
+     "left": 3,
+     "audio_seconds": 1511,
+     "skipped": "",
+     "unit_log": [
+      {
+       "unit": "NJ_PFC5Drvo@487",
+       "seconds": 45,
+       "cut": false,
+       "kb": 5632,
+       "sections": 1
+      },
+      {
+       "unit": "o7hpx39gZlg@202",
+       "seconds": 81,
+       "cut": false,
+       "kb": 3840,
+       "sections": 1
+      },
+      {
+       "unit": "G0rY9UifkEA@954",
+       "seconds": 117,
+       "cut": false,
+       "kb": 1024,
+       "sections": 1
+      },
+      {
+       "unit": "5f09i_EoPeU@475",
+       "seconds": 150,
+       "cut": false,
+       "kb": 9216,
+       "sections": 1
+      },
+      {
+       "unit": "G0rY9UifkEA@648",
+       "seconds": 150,
+       "cut": false,
+       "kb": 1280,
+       "sections": 1
+      },
+      {
+       "unit": "bCi8Zi2EVnQ@855",
+       "seconds": 50,
+       "cut": false,
+       "kb": 0,
+       "sections": 1
+      },
+      {
+       "unit": "5f09i_EoPeU@738",
+       "seconds": 211,
+       "cut": true,
+       "kb": 1024,
+       "sections": 0
+      },
+      {
+       "unit": "aYwTsspPgBs@433",
+       "seconds": 173,
+       "cut": true,
+       "kb": 0,
+       "sections": 0
+      },
+      {
+       "unit": "o7hpx39gZlg@465",
+       "seconds": 96,
+       "cut": false,
+       "kb": 3840,
+       "sections": 1
+      },
+      {
+       "unit": "2zFkLeklojk@923",
+       "seconds": 62,
+       "cut": false,
+       "kb": 1024,
+       "sections": 1
+      },
+      {
+       "unit": "G0rY9UifkEA@774",
+       "seconds": 90,
+       "cut": false,
+       "kb": 1024,
+       "sections": 1
+      },
+      {
+       "unit": "bCi8Zi2EVnQ@423",
+       "seconds": 44,
+       "cut": false,
+       "kb": 0,
+       "sections": 1
+      },
+      {
+       "unit": "bCi8Zi2EVnQ@557",
+       "seconds": 52,
+       "cut": false,
+       "kb": 1024,
+       "sections": 1
+      },
+      {
+       "unit": "bCi8Zi2EVnQ@742",
+       "seconds": 95,
+       "cut": false,
+       "kb": 6400,
+       "sections": 1
+      },
+      {
+       "unit": "5f09i_EoPeU@376",
+       "seconds": 238,
+       "cut": false,
+       "kb": 1280,
+       "sections": 1
+      },
+      {
+       "unit": "aYwTsspPgBs@2427",
+       "seconds": 176,
+       "cut": true,
+       "kb": 0,
+       "sections": 0
+      },
+      {
+       "unit": "aYwTsspPgBs@163",
+       "seconds": 137,
+       "cut": false,
+       "kb": 1792,
+       "sections": 1
+      },
+      {
+       "unit": "5f09i_EoPeU@952",
+       "seconds": 254,
+       "cut": true,
+       "deadline": true,
+       "kb": 1536,
+       "sections": 0
+      }
+     ],
+     "cut_off": 4,
+     "units": 18,
+     "seconds": 481
+    },
+    "capped": 11,
+    "selected_seconds": 115.7,
+    "cartoon_options": [
+     {
+      "idea_ar": "الرئيس السوري أحمد الشرع يحمل ميزانًا متوازنًا: في كفة خريطة سوريا موحّدة وحاجز أمني مكسور، وفي الكفة الأخرى رغيف خبز صغير ومحفظة فارغة (وسط الشاشة) وبشار الأسد من الخلف يبتعد حاملًا حقيبة سفر (يسار الشاشة)",
+      "basis_ar": "إجابات أحمد قاسم (بسط السيطرة وإنهاء الحواجز)، وسيم نصر (تجنّب الحرب الأهلية)، عقيل عباس (التخلص من نظام الأسد)، وفي المقابل صوفيا عمارة وزيد العظم (مرارة الوضع المعيشي وتدني الأجور)",
+      "title_n": 1,
+      "title": "ماذا تحقق لسوريا بعد عامين من سقوط الأسد؟",
+      "parts": [
+       {
+        "desc_ar": "الرئيس السوري أحمد الشرع يحمل ميزانًا متوازنًا: في كفة خريطة سوريا موحّدة وحاجز أمني مكسور، وفي الكفة الأخرى رغيف خبز صغير ومحفظة فارغة",
+        "side": "center"
+       },
+       {
+        "desc_ar": "بشار الأسد من الخلف يبتعد حاملًا حقيبة سفر",
+        "side": "left"
+       }
+      ]
+     },
+     {
+      "idea_ar": "أحمد الشرع منحنٍ يركّب أحجية خريطة سوريا من قطع مختلفة الأشكال، وفي يده قطعة يبحث لها عن مكان (وسط الشاشة) وطاولة مستديرة حولها كراسٍ كثيرة مختلفة الأشكال ما زالت فارغة (يمين الشاشة) وكرسي واحد عالٍ منفرد (يسار الشاشة)",
+      "basis_ar": "إجابات عادل بكوان (إدارة التنوع الداخلي)، مسعود الفك (تحويل المكونات إلى روافد للوحدة)، إبراهيم مسلم (دولة المواطنة والمشاركة)، زيد العظم (الخشية من إعادة إنتاج حكم الفرد)",
+      "title_n": 2,
+      "title": "هل بنت سوريا دولة المواطنة بعد سقوط الأسد؟",
+      "parts": [
+       {
+        "desc_ar": "أحمد الشرع منحنٍ يركّب أحجية خريطة سوريا من قطع مختلفة الأشكال، وفي يده قطعة يبحث لها عن مكان",
+        "side": "center"
+       },
+       {
+        "desc_ar": "طاولة مستديرة حولها كراسٍ كثيرة مختلفة الأشكال ما زالت فارغة",
+        "side": "right"
+       },
+       {
+        "desc_ar": "كرسي واحد عالٍ منفرد",
+        "side": "left"
+       }
+      ]
+     },
+     {
+      "idea_ar": "أحمد الشرع يضع آخر لوح في جسر يمتد من خريطة سوريا إلى طاولة دولية مستديرة تعلوها أعلام دول (وسط الشاشة) وصندوق قديم مغلق بإحكام يخرج منه آخر خيط دخان خافت (يسار الشاشة)",
+      "basis_ar": "إجابات محمد زكوان كوكه (من تصدير الأزمات إلى شراكات موثوقة)، سالم اليامي (القناعة الدولية بمحورية دور سوريا)، أحمد قاسم (الانضمام للتحالف الدولي لمكافحة الإرهاب)، عادل بكوان (تطبيع العلاقات الدولية)",
+      "title_n": 3,
+      "title": "كيف تغير موقع سوريا الإقليمي والدولي بعد التحرير؟",
+      "parts": [
+       {
+        "desc_ar": "أحمد الشرع يضع آخر لوح في جسر يمتد من خريطة سوريا إلى طاولة دولية مستديرة تعلوها أعلام دول",
+        "side": "center"
+       },
+       {
+        "desc_ar": "صندوق قديم مغلق بإحكام يخرج منه آخر خيط دخان خافت",
+        "side": "left"
+       }
+      ]
+     }
+    ],
+    "status": "ready",
+    "titles": [
+     "ماذا تحقق لسوريا بعد عامين من سقوط الأسد؟",
+     "هل بنت سوريا دولة المواطنة بعد سقوط الأسد؟",
+     "كيف تغير موقع سوريا الإقليمي والدولي بعد التحرير؟"
+    ],
+    "questions": [
+     {
+      "text": "ما أبرز إنجاز حققته سوريا بعد عامين من سقوط الأسد؟",
+      "answers": [
+       {
+        "n": 6,
+        "fit": "direct",
+        "view": "منع تجدد الحرب الأهلية ودمج الأكراد",
+        "view_count": 1,
+        "selected": true,
+        "bite_id": "G0rY9UifkEA:g794"
+       },
+       {
+        "n": 8,
+        "fit": "direct",
+        "view": "التخلص من نظام شمولي بأيدٍ سورية",
+        "view_count": 1,
+        "selected": true,
+        "bite_id": "5f09i_EoPeU:g495"
+       },
+       {
+        "n": 12,
+        "fit": "direct",
+        "view": "بسط السيطرة على كامل الأراضي",
+        "view_count": 1,
+        "selected": true,
+        "bite_id": "bCi8Zi2EVnQ:g577"
+       },
+       {
+        "n": 17,
+        "fit": "direct",
+        "view": "استعادة مؤسسات الدولة والقرار الأمني",
+        "view_count": 1,
+        "selected": false,
+        "bite_id": "2zFkLeklojk:g943"
+       },
+       {
+        "n": 1,
+        "fit": "weak",
+        "view": "تحقيقات سريعة مقارنة بدول أخرى",
+        "view_count": 1,
+        "selected": true,
+        "bite_id": "aYwTsspPgBs:g183"
+       }
+      ]
+     },
+     {
+      "text": "ما التحدي الداخلي الأكبر أمام الدولة السورية الجديدة؟",
+      "answers": [
+       {
+        "n": 7,
+        "fit": "direct",
+        "view": "صياغة نموذج لإدارة التنوع",
+        "view_count": 1,
+        "selected": false,
+        "bite_id": "G0rY9UifkEA:g974"
+       },
+       {
+        "n": 15,
+        "fit": "direct",
+        "view": "تحويل المكونات من خطر لوحدة وطنية",
+        "view_count": 1,
+        "selected": false,
+        "bite_id": "o7hpx39gZlg:g222"
+       },
+       {
+        "n": 4,
+        "fit": "direct",
+        "view": "بناء دولة المواطنة والعدالة",
+        "view_count": 1,
+        "selected": false,
+        "bite_id": "aYwTsspPgBs:g2447"
+       },
+       {
+        "n": 9,
+        "fit": "direct",
+        "view": "تصاعد الخطاب الهوياتي الفئوي",
+        "view_count": 1,
+        "selected": false,
+        "bite_id": "5f09i_EoPeU:g552"
+       },
+       {
+        "n": 2,
+        "fit": "weak",
+        "view": "استمرار قيود الطائفية رغم سقوط الأسد",
+        "view_count": 1,
+        "selected": false,
+        "bite_id": "aYwTsspPgBs:g373"
+       }
+      ]
+     },
+     {
+      "text": "ما تقييم الوضع المعيشي والاقتصادي للسوريين بعد عامين؟",
+      "answers": [
+       {
+        "n": 5,
+        "fit": "direct",
+        "view": "حرية مرة وفقر واسع بين السكان",
+        "view_count": 1,
+        "selected": false,
+        "bite_id": "G0rY9UifkEA:g668"
+       },
+       {
+        "n": 3,
+        "fit": "direct",
+        "view": "رواتب متدنية وغلاء يضاهي أوروبا",
+        "view_count": 1,
+        "selected": false,
+        "bite_id": "aYwTsspPgBs:g453"
+       },
+       {
+        "n": 18,
+        "fit": "weak",
+        "view": "رضا أمني مع ملاحظات اقتصادية",
+        "view_count": 1,
+        "selected": false,
+        "bite_id": "NJ_PFC5Drvo:g571"
+       },
+       {
+        "n": 10,
+        "fit": "weak",
+        "view": "القومية تقوم على سوق وطنية مشتركة",
+        "view_count": 1,
+        "selected": false,
+        "bite_id": "5f09i_EoPeU:g972"
+       }
+      ]
+     },
+     {
+      "text": "كيف تغيرت العلاقة بين المواطن السوري والأجهزة الأمنية؟",
+      "answers": [
+       {
+        "n": 19,
+        "fit": "direct",
+        "view": "زوال الخوف وحرية التعبير",
+        "view_count": 1,
+        "selected": false,
+        "bite_id": "NJ_PFC5Drvo:g658"
+       },
+       {
+        "n": 14,
+        "fit": "direct",
+        "view": "استعادة التنقل بحرية دون حواجز",
+        "view_count": 1,
+        "selected": false,
+        "bite_id": "bCi8Zi2EVnQ:g911"
+       }
+      ]
+     },
+     {
+      "text": "كيف ينظر المجتمع الدولي والإقليمي إلى دور سوريا الجديد؟",
+      "answers": [
+       {
+        "n": 16,
+        "fit": "direct",
+        "view": "سوريا عنصر مهم بالتوازنات الدولية",
+        "view_count": 1,
+        "selected": false,
+        "bite_id": "o7hpx39gZlg:g584"
+       },
+       {
+        "n": 11,
+        "fit": "direct",
+        "view": "شراكات استراتيجية مع دول الجوار",
+        "view_count": 1,
+        "selected": false,
+        "bite_id": "bCi8Zi2EVnQ:g443"
+       },
+       {
+        "n": 13,
+        "fit": "direct",
+        "view": "شريك أساسي بمكافحة الإرهاب دوليا",
+        "view_count": 1,
+        "selected": false,
+        "bite_id": "bCi8Zi2EVnQ:g875"
+       }
+      ]
+     }
+    ],
+    "context": [
+     {
+      "n": 20,
+      "selected": true,
+      "bite_id": "5f09i_EoPeU:g827"
+     }
+    ],
+    "bites": [
+     {
+      "bite_id": "aYwTsspPgBs:g183",
+      "video_id": "aYwTsspPgBs",
+      "channel": "فرانس 24 عربي",
+      "bloc": "arabic",
+      "orientation": "فرنسي حكومي",
+      "speaker": "آلان أتاسي",
+      "speaker_original": "آلان أتاسي",
+      "speaker_role": "مستشار اقتصادي سوري",
+      "is_host": false,
+      "type": "opinion",
+      "start": 182.84,
+      "end": 209.24,
+      "summary_ar": "يرى أن الشعب السوري حقق إنجاز تحرير بلاده بنفسه بعد 14 سنة من الثورة دون تدخل عسكري أجنبي.",
+      "setting": "studio",
+      "source_channel": "",
+      "voice": "analyst",
+      "original_of": null,
+      "heard": true,
+      "speaker_proof": "chyron",
+      "audited": true
+     },
+     {
+      "bite_id": "aYwTsspPgBs:g373",
+      "video_id": "aYwTsspPgBs",
+      "channel": "فرانس 24 عربي",
+      "bloc": "arabic",
+      "orientation": "فرنسي حكومي",
+      "speaker": "زيد العظم",
+      "speaker_original": "زيد العظم",
+      "speaker_role": "محام وكاتب سياسي سوري",
+      "is_host": false,
+      "type": "opinion",
+      "start": 373.0,
+      "end": 404.0,
+      "summary_ar": "يرى أن أهداف الثورة كانت الديمقراطية والمشاركة الحقيقية بدلا من إعادة إنتاج حكم الفرد الواحد.",
+      "setting": "studio",
+      "source_channel": "",
+      "voice": "analyst",
+      "original_of": null,
+      "heard": null,
+      "speaker_proof": "chyron",
+      "audited": true
+     },
+     {
+      "bite_id": "aYwTsspPgBs:g453",
+      "video_id": "aYwTsspPgBs",
+      "channel": "فرانس 24 عربي",
+      "bloc": "arabic",
+      "orientation": "فرنسي حكومي",
+      "speaker": "زيد العظم",
+      "speaker_original": "زيد العظم",
+      "speaker_role": "محام وكاتب سياسي سوري",
+      "is_host": false,
+      "type": "opinion",
+      "start": 453.0,
+      "end": 482.0,
+      "summary_ar": "ينتقد تركز السلطات وتدني الأجور والخدمات المعيشية في سوريا بعد عامين من التحرير.",
+      "setting": "studio",
+      "source_channel": "",
+      "voice": "analyst",
+      "original_of": null,
+      "heard": null,
+      "speaker_proof": "chyron",
+      "audited": true
+     },
+     {
+      "bite_id": "aYwTsspPgBs:g2447",
+      "video_id": "aYwTsspPgBs",
+      "channel": "فرانس 24 عربي",
+      "bloc": "arabic",
+      "orientation": "فرنسي حكومي",
+      "speaker": "إبراهيم مسلم",
+      "speaker_original": "إبراهيم مسلم",
+      "speaker_role": "أكاديمي وباحث سياسي سوري",
+      "is_host": false,
+      "type": "opinion",
+      "start": 2447.0,
+      "end": 2475.0,
+      "summary_ar": "يؤكد أن التحدي الأكبر بعد سقوط النظام هو بناء دولة المواطنة والمساواة والعدالة ومشاركة الجميع في القرار.",
+      "setting": "studio",
+      "source_channel": "",
+      "voice": "analyst",
+      "original_of": null,
+      "heard": null,
+      "speaker_proof": "chyron",
+      "audited": true
+     },
+     {
+      "bite_id": "G0rY9UifkEA:g668",
+      "video_id": "G0rY9UifkEA",
+      "channel": "FRANCE 24",
+      "bloc": "french",
+      "orientation": "فرنسي حكومي",
+      "speaker": "صوفيا عمارة",
+      "speaker_original": "Sofia Amara",
+      "speaker_role": "صحفية ومخرجة",
+      "is_host": false,
+      "type": "opinion",
+      "start": 668.1,
+      "end": 694.34,
+      "summary_ar": "صوفيا عمارة تنقل مرارة الواقع المعيشي للسوريين بعد عامين من سقوط النظام رغم نيل الحرية.",
+      "setting": "studio",
+      "source_channel": "",
+      "voice": "analyst",
+      "original_of": null,
+      "heard": true,
+      "speaker_proof": "chyron",
+      "audited": true
+     },
+     {
+      "bite_id": "G0rY9UifkEA:g794",
+      "video_id": "G0rY9UifkEA",
+      "channel": "FRANCE 24",
+      "bloc": "french",
+      "orientation": "فرنسي حكومي",
+      "speaker": "وسيم نصر",
+      "speaker_original": "Wassim Nasr",
+      "speaker_role": "صحفي في فرانس 24 وباحث في مركز صوفان",
+      "is_host": false,
+      "type": "opinion",
+      "start": 793.76,
+      "end": 820.54,
+      "summary_ar": "وسيم نصر يرى أن سلطة أحمد الشرع نجحت بعد عامين في تجنيب سوريا حرباً أهلية جديدة وإدماج الأكراد.",
+      "setting": "studio",
+      "source_channel": "",
+      "voice": "analyst",
+      "original_of": null,
+      "heard": true,
+      "speaker_proof": "chyron",
+      "audited": true
+     },
+     {
+      "bite_id": "G0rY9UifkEA:g974",
+      "video_id": "G0rY9UifkEA",
+      "channel": "FRANCE 24",
+      "bloc": "french",
+      "orientation": "فرنسي حكومي",
+      "speaker": "عادل بكوان",
+      "speaker_original": "Adel Bakawan",
+      "speaker_role": "مدير المعهد الأوروبي لدراسات الشرق الأوسط وشمال إفريقيا",
+      "is_host": false,
+      "type": "opinion",
+      "start": 975.14,
+      "end": 1006.58,
+      "summary_ar": "عادل بكوان يوضح أن أحمد الشرع طبع علاقات سوريا دولياً لكن التحدي الأبرز يبقى إدارة التنوع الداخلي.",
+      "setting": "studio",
+      "source_channel": "",
+      "voice": "analyst",
+      "original_of": null,
+      "heard": true,
+      "speaker_proof": "chyron",
+      "audited": true
+     },
+     {
+      "bite_id": "5f09i_EoPeU:g495",
+      "video_id": "5f09i_EoPeU",
+      "channel": "العربية",
+      "bloc": "arabic",
+      "orientation": "سعودي",
+      "speaker": "عقيل عباس",
+      "speaker_original": "عقيل عباس",
+      "speaker_role": "خبير وباحث سياسي عراقي",
+      "is_host": false,
+      "type": "opinion",
+      "start": 495.4,
+      "end": 530.88,
+      "summary_ar": "عباس يؤكد أن الإنجاز الأكبر في سوريا هو التخلص من نظام الأسد الشمولي بأيدٍ سورية.",
+      "setting": "studio",
+      "source_channel": "",
+      "voice": "analyst",
+      "original_of": null,
+      "heard": true,
+      "speaker_proof": "chyron",
+      "audited": true
+     },
+     {
+      "bite_id": "5f09i_EoPeU:g552",
+      "video_id": "5f09i_EoPeU",
+      "channel": "العربية",
+      "bloc": "arabic",
+      "orientation": "سعودي",
+      "speaker": "عقيل عباس",
+      "speaker_original": "عقيل عباس",
+      "speaker_role": "خبير وباحث سياسي عراقي",
+      "is_host": false,
+      "type": "opinion",
+      "start": 552.6,
+      "end": 577.76,
+      "summary_ar": "عباس يحذر من تنامي الخطاب الهوياتي والفئوي في سوريا ويدعو لمحاسبة الأفراد لا الجماعات.",
+      "setting": "studio",
+      "source_channel": "",
+      "voice": "analyst",
+      "original_of": null,
+      "heard": true,
+      "speaker_proof": "chyron",
+      "audited": true
+     },
+     {
+      "bite_id": "5f09i_EoPeU:g972",
+      "video_id": "5f09i_EoPeU",
+      "channel": "العربية",
+      "bloc": "arabic",
+      "orientation": "سعودي",
+      "speaker": "عبد المنعم سعيد",
+      "speaker_original": "عبد المنعم سعيد",
+      "speaker_role": "عضو سابق بمجلس الشيوخ المصري",
+      "is_host": false,
+      "type": "opinion",
+      "start": 972.0,
+      "end": 1007.0,
+      "summary_ar": "سعيد يرى أن القومية الحقيقية تقوم على بناء سوق وطنية مشتركة وتثبيت الحدود.",
+      "setting": "studio",
+      "source_channel": "",
+      "voice": "analyst",
+      "original_of": null,
+      "heard": null,
+      "speaker_proof": "chyron",
+      "audited": true
+     },
+     {
+      "bite_id": "bCi8Zi2EVnQ:g443",
+      "video_id": "bCi8Zi2EVnQ",
+      "channel": "الجزيرة",
+      "bloc": "arabic",
+      "orientation": "قطري",
+      "speaker": "محمد زكوان كوكه",
+      "speaker_original": "محمد زكوان كوكه",
+      "speaker_role": "باحث متخصص في العلاقات الدولية",
+      "is_host": false,
+      "type": "opinion",
+      "start": 443.6,
+      "end": 472.72,
+      "summary_ar": "يؤكد نجاح سوريا في الانتقال من بؤرة تصدير أزمات إلى بناء شراكات استراتيجية موثوقة في المنطقة.",
+      "setting": "studio",
+      "source_channel": "",
+      "voice": "analyst",
+      "original_of": null,
+      "heard": true,
+      "speaker_proof": "chyron",
+      "audited": true
+     },
+     {
+      "bite_id": "bCi8Zi2EVnQ:g577",
+      "video_id": "bCi8Zi2EVnQ",
+      "channel": "الجزيرة",
+      "bloc": "arabic",
+      "orientation": "قطري",
+      "speaker": "أحمد قاسم",
+      "speaker_original": "أحمد قاسم",
+      "speaker_role": "باحث سياسي سوري",
+      "is_host": false,
+      "type": "opinion",
+      "start": 577.7,
+      "end": 604.72,
+      "summary_ar": "يرى أن بسط الحكومة السورية السيطرة على كامل أراضيها وإنهاء خطر التقسيم يمثل أعظم إنجازاتها.",
+      "setting": "studio",
+      "source_channel": "",
+      "voice": "analyst",
+      "original_of": null,
+      "heard": true,
+      "speaker_proof": "chyron",
+      "audited": true
+     },
+     {
+      "bite_id": "bCi8Zi2EVnQ:g875",
+      "video_id": "bCi8Zi2EVnQ",
+      "channel": "الجزيرة",
+      "bloc": "arabic",
+      "orientation": "قطري",
+      "speaker": "أحمد قاسم",
+      "speaker_original": "أحمد قاسم",
+      "speaker_role": "باحث سياسي سوري",
+      "is_host": false,
+      "type": "opinion",
+      "start": 875.24,
+      "end": 892.56,
+      "summary_ar": "يشدد على أن انضمام سوريا للتحالف الدولي لمكافحة الإرهاب يكرس دورها كشريك في تثبيت الأمن والاستقرار.",
+      "setting": "studio",
+      "source_channel": "",
+      "voice": "analyst",
+      "original_of": null,
+      "heard": true,
+      "speaker_proof": "chyron",
+      "audited": true
+     },
+     {
+      "bite_id": "bCi8Zi2EVnQ:g911",
+      "video_id": "bCi8Zi2EVnQ",
+      "channel": "الجزيرة",
+      "bloc": "arabic",
+      "orientation": "قطري",
+      "speaker": "أحمد قاسم",
+      "speaker_original": "أحمد قاسم",
+      "speaker_role": "باحث سياسي سوري",
+      "is_host": false,
+      "type": "opinion",
+      "start": 910.56,
+      "end": 938.22,
+      "summary_ar": "يؤكد استعادة السوريين نعمة الأمن والتنقل بحرية دون حواجز أمنية كثمرة رئيسية لانتصار الثورة.",
+      "setting": "studio",
+      "source_channel": "",
+      "voice": "analyst",
+      "original_of": null,
+      "heard": true,
+      "speaker_proof": "chyron",
+      "audited": true
+     },
+     {
+      "bite_id": "o7hpx39gZlg:g222",
+      "video_id": "o7hpx39gZlg",
+      "channel": "العربية",
+      "bloc": "arabic",
+      "orientation": "سعودي",
+      "speaker": "مسعود الفك",
+      "speaker_original": "",
+      "speaker_role": "مختص في شؤون إيران وآسيا الوسطى في شبكة العربية",
+      "is_host": false,
+      "type": "opinion",
+      "start": 221.48,
+      "end": 262.12,
+      "summary_ar": "يؤكد أن أبرز تحديات سوريا يكمن في تحويل مكونات الشعب من بؤر خطر إلى روافد للوحدة الوطنية والوطن.",
+      "setting": "studio",
+      "source_channel": "",
+      "voice": "analyst",
+      "original_of": null,
+      "heard": true,
+      "speaker_proof": "chyron",
+      "audited": true
+     },
+     {
+      "bite_id": "o7hpx39gZlg:g584",
+      "video_id": "o7hpx39gZlg",
+      "channel": "العربية",
+      "bloc": "arabic",
+      "orientation": "سعودي",
+      "speaker": "سالم اليامي",
+      "speaker_original": "",
+      "speaker_role": "محلل سياسي سعودي",
+      "is_host": false,
+      "type": "opinion",
+      "start": 583.68,
+      "end": 613.92,
+      "summary_ar": "يؤكد وجود قناعة دولية وأمريكية وأوروبية بمحورية دور سوريا في تحقيق التوازنات الإقليمية والدولية.",
+      "setting": "studio",
+      "source_channel": "",
+      "voice": "analyst",
+      "original_of": null,
+      "heard": true,
+      "speaker_proof": "chyron",
+      "audited": true
+     },
+     {
+      "bite_id": "2zFkLeklojk:g943",
+      "video_id": "2zFkLeklojk",
+      "channel": "الجزيرة",
+      "bloc": "arabic",
+      "orientation": "قطري",
+      "speaker": "محمد زكوان كوكه",
+      "speaker_original": "محمد زكوان كوكه",
+      "speaker_role": "باحث متخصص بالعلاقات الدولية",
+      "is_host": false,
+      "type": "fact",
+      "start": 943.0,
+      "end": 963.44,
+      "summary_ar": "محمد زكوان كوكه يوضح أن استعادة مؤسسات الدولة والقرار الأمني والعسكري كانت أولوية مسار الانتقال السياسي.",
+      "setting": "studio",
+      "source_channel": "",
+      "voice": "analyst",
+      "original_of": null,
+      "heard": true,
+      "speaker_proof": "chyron",
+      "audited": true
+     },
+     {
+      "bite_id": "NJ_PFC5Drvo:g571",
+      "video_id": "NJ_PFC5Drvo",
+      "channel": "الجزيرة",
+      "bloc": "arabic",
+      "orientation": "قطري",
+      "speaker": "أحمد جاسم الحسين",
+      "speaker_original": "أحمد جاسم الحسين",
+      "speaker_role": "باحث ومحلل سياسي",
+      "is_host": false,
+      "type": "fact",
+      "start": 572.02,
+      "end": 597.72,
+      "summary_ar": "حققت الدولة السورية مشاريع بارزة كإعادة تأهيل الطرق وحراسة الحدود وضمان الرضا الأمني الواسع بين المواطنين.",
+      "setting": "studio",
+      "source_channel": "",
+      "voice": "analyst",
+      "original_of": null,
+      "heard": true,
+      "speaker_proof": "chyron",
+      "audited": true
+     },
+     {
+      "bite_id": "NJ_PFC5Drvo:g658",
+      "video_id": "NJ_PFC5Drvo",
+      "channel": "الجزيرة",
+      "bloc": "arabic",
+      "orientation": "قطري",
+      "speaker": "هشام مصطفى",
+      "speaker_original": "هشام مصطفى",
+      "speaker_role": "خبير أمني واستراتيجي",
+      "is_host": false,
+      "type": "opinion",
+      "start": 661.86,
+      "end": 680.52,
+      "summary_ar": "تحول المفهوم الأمني في سوريا جذريا ليزول خوف المواطنين من الأجهزة الأمنية ويصبحوا قادرين على التعبير بحرية.",
+      "setting": "studio",
+      "source_channel": "",
+      "voice": "analyst",
+      "original_of": null,
+      "heard": true,
+      "speaker_proof": "chyron",
+      "audited": true
+     },
+     {
+      "bite_id": "5f09i_EoPeU:g827",
+      "video_id": "5f09i_EoPeU",
+      "channel": "العربية",
+      "bloc": "arabic",
+      "orientation": "سعودي",
+      "speaker": "أحمد الشرع",
+      "speaker_original": "أحمد الشرع",
+      "speaker_role": "رئيس الجمهورية العربية السورية",
+      "is_host": false,
+      "type": "fact",
+      "start": 827.0,
+      "end": 844.0,
+      "summary_ar": "الشرع يصف الانتصار في سوريا بأنه تاريخ جديد للأمة الإسلامية بأكملها بعد ويلات الحرب.",
+      "setting": "external",
+      "source_channel": "",
+      "voice": "actor",
+      "original_of": null,
+      "heard": null,
+      "speaker_proof": "chyron",
+      "audited": true
+     }
+    ],
+    "error": "",
+    "extracted": 49,
+    "cost": {
+     "claude": {
+      "claude-haiku-5-5": 0.0079,
+      "claude-sonnet-5": 0.05578,
+      "claude-opus-5-5": 0.02627
+     },
+     "gemini": 0.954,
+     "proxy_bytes": 51139622
+    }
+   }
   },
   {
    "id": "f2a212675acf",
