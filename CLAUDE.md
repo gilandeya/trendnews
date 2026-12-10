@@ -2260,6 +2260,15 @@ start/end offsets (`split_windows`، حتى `max_minutes`) وتعليمة `note`
   كلمات منذ أول الجملة أو الفاصلة السابقة («وفي الكونغرس الأمريكي، ردّ…»)؛ «برأيك،» تبقى. و`reel_render._merge_short_segments`
   (`reveal.min_segment_words`) يضمّ شاشة أقصر من 5 كلمات إلى جارها ويعيد قسمتهما من الوسط.
 
+## حذف الريلات الأقدم من شهر (طلب صاحب المشروع 10/12) — `reel_render.prune_old_reels`
+
+مجلد الريلات في المستودع الخاص بلغ 1.3 GB وكل تشغيلة تركيب تسحبه كاملًا إلى قرص آلة Actions (تشغيلة #170 أُوقفت من خارجها، والقرص
+أو الذاكرة مرجَّحان). `reel_render.main --pending` يحذف في كل تشغيلة، قبل التركيب، ملفات mp4/gif في مجلدات الأيام (`reels/YYYY-MM-DD`)
+الأقدم من `reel.render.retention.keep_days` (30، ولا أقل)؛ العمر من اسم المجلد لا من mtime (السحب يجعله لحظة السحب). لا يُحذف ريل
+مسودته في drafts/ بحالة من `keep_statuses` (approved_script وapproved_reel وfailed)، ولا مجلد يبدأ بـ«_» (`_sfx` و`_cache`) ولا مجلد بلا تاريخ.
+المجلد الفارغ يُحذف. خطوة «رفع الريلز» (`git add reels`) تودِع الحذف بلا تعديل workflow. لا يرفع أبدًا. الاختبار
+`tests/test_youtube.py:test_reel_retention_1012`؛ `tests.helpers.load_config` يطفئه.
+
 ## Retired paths
 
 - **«مقال» (`src/article.py`, label `مقال`, `.github/workflows/article.yml`) and «طلب» (`src/request.py`, label `طلب`
