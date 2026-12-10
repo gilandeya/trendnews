@@ -84,6 +84,8 @@ def load_config(path=None):
     if isinstance(rr.get("tts"), dict):
         rr["tts"]["short_clause_comma"] = {"enabled": False}
     if isinstance(rr.get("render"), dict):
+        # حذف الريلات القديمة (10/12) لا يمسّ مجلدات الاختبارات القديمة
+        rr["render"]["retention"] = {"enabled": False}
         if isinstance(rr["render"].get("exact"), dict):
             rr["render"]["exact"]["verified_window"] = False
         if isinstance(rr["render"].get("reveal"), dict):

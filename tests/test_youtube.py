@@ -15248,3 +15248,51 @@ def test_reel_notes_0912() -> None:
     check("0912n: تنزيل خريطة المتكلمين بحارس الدرجة ولا يُعاد بعد مهلة",
           "TierWatchdog" in inspect.getsource(speaker_map.download_episode)
           and "timed_out" in inspect.getsource(speaker_map.download_episode))
+
+
+def test_reel_retention_1012() -> None:
+    """حذف ملفات الريلات الأقدم من شهر (طلب صاحب المشروع 10/12)، مع حماية ما ينتظر المراجعة أو النشر."""
+    import datetime as _dt
+    import json as _json
+    import tempfile as _tf
+    from src import reel_render, store
+    from src.config import load_config as _real_load
+
+    real = _real_load()
+    rc = real.path("reel.render.retention")
+    check("1012r config: الحذف مفعّل بشهر", bool(rc and rc.get("enabled")) and int(rc.get("keep_days")) == 30
+          and "approved_script" in rc.get("keep_statuses", []))
+    cfg = load_config()
+    check("1012r الاختبارات القديمة بلا حذف", reel_render.prune_old_reels(cfg)["deleted"] == 0)
+    cfg["reel"]["render"]["retention"] = dict(rc)
+    today = _dt.date(2026, 12, 10)
+    with _tf.TemporaryDirectory() as tmp:
+        base = Path(tmp) / "reels"
+        for day, names in {"2026-10-20": ["aaa111", "bbb222"], "2026-11-09": ["ccc333"],
+                           "2026-11-12": ["ddd444"], "_cache": ["x_1_2_480"], "_sfx": ["enter_1"]}.items():
+            (base / day).mkdir(parents=True)
+            for n in names:
+                (base / day / f"{n}.mp4").write_bytes(b"0" * 10)
+                (base / day / f"{n}.gif").write_bytes(b"0")
+        (base / "notes").mkdir()
+        (base / "notes" / "a.txt").write_text("x")
+        ddir = store.DRAFTS_DIR / "2026-10-20"
+        ddir.mkdir(parents=True, exist_ok=True)
+        dp = ddir / "bbb222.json"
+        dp.write_text(_json.dumps({"id": "bbb222", "format": "reel", "status": "approved_script"}), encoding="utf-8")
+        try:
+            res = reel_render.prune_old_reels(cfg, base, today)
+        finally:
+            dp.unlink(missing_ok=True)
+        check("1012r حُذف ريل أقدم من شهر", not (base / "2026-10-20" / "aaa111.mp4").exists()
+              and not (base / "2026-10-20" / "aaa111.gif").exists(), str(res))
+        check("1012r ريل ينتظر المراجعة يبقى", (base / "2026-10-20" / "bbb222.mp4").exists())
+        check("1012r اليوم 31 يُحذف ومجلده الفارغ معه", not (base / "2026-11-09").exists())
+        check("1012r اليوم 28 يبقى", (base / "2026-11-12" / "ddd444.mp4").exists())
+        check("1012r المخبأ والمؤثرات ومجلد بلا تاريخ لا تُمسّ", (base / "_cache" / "x_1_2_480.mp4").exists()
+              and (base / "_sfx" / "enter_1.mp4").exists() and (base / "notes" / "a.txt").exists())
+        check("1012r الأعداد", res["deleted"] == 4 and res["kept"] == 2 and res["dirs"] == 1
+              and res["bytes"] == 22, str(res))
+        cfg["reel"]["render"]["retention"] = {**rc, "keep_days": 5}
+        reel_render.prune_old_reels(cfg, base, today)
+        check("1012r لا أقل من 30 يومًا", (base / "2026-11-12" / "ddd444.mp4").exists())

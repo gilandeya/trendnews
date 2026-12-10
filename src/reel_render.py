@@ -10,6 +10,7 @@
 from __future__ import annotations
 
 import argparse
+import json
 import logging
 import math
 import os
@@ -231,6 +232,59 @@ def _cache_open(cfg, reels_dir: Path) -> None:
                 f.unlink()
         except OSError:
             pass
+
+
+def prune_old_reels(cfg, reels_dir: Path | None = None, today=None) -> dict:
+    """يحذف ملفات الريلات المركَّبة الأقدم من reel.render.retention.keep_days (طلب صاحب المشروع 10/12).
+
+    السبب: مجلد الريلات في المستودع الخاص يكبر بلا حدّ (1.3 GB)، وكل تشغيلة تسحبه كاملًا إلى قرص آلة Actions.
+    العمر من اسم مجلد اليوم (YYYY-MM-DD) لا من mtime: السحب من git يجعل mtime كل الملفات لحظة السحب. لا يُحذف ملف ريل
+    مسودته ما زالت في drafts/ بحالة من keep_statuses (ينتظر المراجعة أو النشر)، ولا المجلدات التي تبدأ بـ«_» (المؤثرات والمخبأ).
+    لا يرفع أبدًا: الحذف تنظيف لا يُفشل التركيب."""
+    rc = cfg.path("reel.render.retention") or {}
+    out = {"deleted": 0, "kept": 0, "dirs": 0, "bytes": 0}
+    if not rc.get("enabled"):
+        return out
+    try:
+        base = Path(reels_dir) if reels_dir else REELS_DIR
+        if not base.exists():
+            return out
+        # لا أقل من 30 يومًا: أقصر من ذلك قد يحذف ريلًا لم يُراجَع بعد
+        keep = max(30, int(rc.get("keep_days", 30)))
+        now = today or datetime.now(timezone.utc).date()
+        statuses = set(rc.get("keep_statuses") or [])
+        protected = set()
+        for p in store.DRAFTS_DIR.glob("*/*.json"):
+            try:
+                d = json.loads(p.read_text(encoding="utf-8"))
+            except Exception:  # noqa: BLE001 -- مسودة تالفة لا تحمي شيئًا ولا توقف التنظيف
+                continue
+            if d.get("status") in statuses:
+                protected.add(p.stem)
+        for day in sorted(base.iterdir()):
+            if not day.is_dir() or day.name.startswith("_"):
+                continue
+            try:
+                dt = datetime.strptime(day.name, "%Y-%m-%d").date()
+            except ValueError:
+                continue
+            if (now - dt).days <= keep:
+                continue
+            for f in day.iterdir():
+                if not f.is_file():
+                    continue
+                if f.stem in protected:
+                    out["kept"] += 1
+                    continue
+                out["bytes"] += f.stat().st_size
+                f.unlink()
+                out["deleted"] += 1
+            if not any(day.iterdir()):
+                day.rmdir()
+                out["dirs"] += 1
+    except Exception as exc:  # noqa: BLE001
+        log.warning("تعذّر حذف الريلات القديمة: %s", str(exc)[:150])
+    return out
 
 
 def _cache_clear_used() -> None:
@@ -10633,6 +10687,10 @@ def main(argv: list[str] | None = None) -> int:
         sfx = reel_sfx.ensure_safe(cfg)
         if sfx.get("generated"):
             print(f"🔊 وُلّد {len(sfx['generated'])} مؤثرًا صوتيًا في reels/_sfx")
+        pruned = prune_old_reels(cfg)
+        if pruned["deleted"]:
+            print(f"🗑️ حُذف {pruned['deleted']} ملف ريل أقدم من شهر ({pruned['bytes'] / 1e6:.0f} MB)"
+                  + (f"، وبقي {pruned['kept']} لريلات تنتظر المراجعة أو النشر" if pruned["kept"] else ""))
         opened = open_missing_reviews(cfg)
         if opened:
             print(f"فُتحت {opened} قضية مراجعة لريلات مركَّبة سابقًا")
