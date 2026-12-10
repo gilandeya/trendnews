@@ -1,7 +1,7 @@
 {
   "id": "36315d3a97f8",
   "created_at": "2026-12-10T16:39:20.524619+00:00",
-  "status": "approved_script",
+  "status": "published",
   "origin": "analysis",
   "format": "reel",
   "script_status": "ready",
@@ -567,7 +567,8 @@
     "publisher": "Masrawy",
     "shows": "رجل بدلة داكنة يقف أمام أعلام إسرائيل وشعار الكنيست وشمعدان ذهبي (المنورة)",
     "text_checked": true,
-    "judged": true
+    "judged": true,
+    "layout": "A"
   },
   "hook_candidates": [
     {
@@ -674,10 +675,7 @@
       "cost": 0.0217
     },
     "picked": [
-      "QdRC3KXUGzo",
-      "yjWlwkQ1zhY",
-      "WutMTHa43Ys",
-      "m_p83rldOLw"
+      "QdRC3KXUGzo"
     ]
   },
   "broll_plan": [
@@ -726,8 +724,1247 @@
   },
   "review_issue": 2164,
   "stage2_issue": 2164,
-  "render_status": "queued",
+  "render_status": "rendered",
   "approved_script_at": "2026-12-10T17:50:08.369983+00:00",
   "hook_picked": 0,
-  "publish_on_render": true
+  "hook_video": {
+    "video_id": "QdRC3KXUGzo",
+    "start": 19,
+    "end": 24,
+    "channel": "AlHadath الحدث",
+    "title": "إسرائيليون وجنود احتياط يتظاهرون أمام الكنيست ضد الحكومة الجديدة",
+    "source": "auto",
+    "views": 217,
+    "impact": 2,
+    "pre_ok": false,
+    "strong_start": 19,
+    "reason": "لقطة وجدها Gemini: تجمع لإسرائيليين ومتظاهرين يرفعون الأعلام أمام الكنيست",
+    "gemini": true,
+    "render_version": 106
+  },
+  "reel_file": "reels/2026-12-10/36315d3a97f8.mp4",
+  "reel_gif": "reels/2026-12-10/36315d3a97f8.gif",
+  "duration_seconds": 69.9,
+  "render_version": 106,
+  "render_attempts": 0,
+  "reel_music": "nastelbom-news-501715.mp3",
+  "render_sources": "ILTV، AlHadath الحدث",
+  "render_crops": {
+    "6": {
+      "x": 284,
+      "source": "speaker",
+      "speaker_score": 0.83,
+      "tracks": 1,
+      "gate": {
+        "start": 0.95,
+        "end": 34.98,
+        "source": "edges",
+        "edges": [
+          "valley",
+          "valley"
+        ],
+        "fade": 0.03
+      },
+      "exact": {
+        "t0": 857.12,
+        "t1": 890.68,
+        "ratio": 0.935,
+        "source": "words",
+        "saved": true
+      },
+      "faces": {
+        "samples": [
+          [
+            1.013,
+            416
+          ],
+          [
+            1.747,
+            416
+          ],
+          [
+            2.48,
+            417
+          ],
+          [
+            3.213,
+            416
+          ],
+          [
+            3.947,
+            416
+          ],
+          [
+            4.68,
+            416
+          ],
+          [
+            5.413,
+            420
+          ],
+          [
+            6.147,
+            417
+          ],
+          [
+            6.88,
+            419
+          ],
+          [
+            7.613,
+            419
+          ],
+          [
+            8.347,
+            419
+          ],
+          [
+            9.08,
+            422
+          ],
+          [
+            9.813,
+            419
+          ],
+          [
+            10.547,
+            419
+          ],
+          [
+            11.28,
+            417
+          ],
+          [
+            12.013,
+            419
+          ],
+          [
+            12.747,
+            422
+          ],
+          [
+            13.48,
+            419
+          ],
+          [
+            14.213,
+            423
+          ],
+          [
+            14.947,
+            424
+          ],
+          [
+            15.68,
+            422
+          ],
+          [
+            16.413,
+            423
+          ],
+          [
+            17.147,
+            421
+          ],
+          [
+            17.88,
+            419
+          ],
+          [
+            18.613,
+            424
+          ],
+          [
+            19.347,
+            423
+          ],
+          [
+            20.08,
+            422
+          ],
+          [
+            20.813,
+            423
+          ],
+          [
+            21.547,
+            424
+          ],
+          [
+            22.28,
+            416
+          ],
+          [
+            23.013,
+            417
+          ],
+          [
+            23.747,
+            426
+          ],
+          [
+            24.48,
+            423
+          ],
+          [
+            25.213,
+            422
+          ],
+          [
+            25.947,
+            420
+          ],
+          [
+            26.68,
+            417
+          ],
+          [
+            27.413,
+            418
+          ],
+          [
+            28.147,
+            418
+          ],
+          [
+            28.88,
+            421
+          ],
+          [
+            29.613,
+            418
+          ],
+          [
+            30.347,
+            421
+          ],
+          [
+            31.08,
+            419
+          ],
+          [
+            31.813,
+            425
+          ],
+          [
+            32.547,
+            421
+          ],
+          [
+            33.28,
+            420
+          ],
+          [
+            34.013,
+            421
+          ],
+          [
+            34.747,
+            423
+          ]
+        ],
+        "cuts": [
+          1.28
+        ],
+        "identity": {
+          "ref": 55,
+          "matched": 47,
+          "path": 0,
+          "single": 1
+        }
+      },
+      "panel_q": 1,
+      "tile_crop": null,
+      "frame_crop": {
+        "x": 284,
+        "y": 0,
+        "w": 268,
+        "h": 312,
+        "mode": "full_height"
+      },
+      "bars": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "ticker": true,
+      "lower_graphics": {
+        "top": 0.65,
+        "source": "model",
+        "clamped": false,
+        "frames": [
+          0.73,
+          0.73,
+          0.67
+        ]
+      },
+      "quote_sync": "words",
+      "quote_mode": "line",
+      "frame_check": {
+        "samples": 71,
+        "lost": [
+          [
+            0.0,
+            1.0
+          ]
+        ]
+      }
+    },
+    "closing": {
+      "source": "continuous"
+    }
+  },
+  "render_speakers": {
+    "3": {
+      "accepted": false,
+      "source": "library"
+    },
+    "6": {
+      "accepted": false,
+      "source": "library"
+    },
+    "8": {
+      "accepted": false,
+      "source": "library"
+    },
+    "4": {
+      "accepted": false,
+      "source": "gemini"
+    }
+  },
+  "render_maps": [
+    {
+      "scene": 1,
+      "sentence": 0,
+      "map": "إسرائيل"
+    }
+  ],
+  "render_gemini_speakers": [
+    {
+      "point_id": "2d807cfe7149",
+      "video_id": "HnSgIvpaxtQ",
+      "start": 380.4,
+      "end": 401.8,
+      "name": "ظافر شاهين",
+      "source": "chyron",
+      "is_host": false,
+      "applied": true
+    }
+  ],
+  "render_gemini_cost": 0.0143,
+  "render_library_trusted": {
+    "2953690c071a": "chyron",
+    "dbb2c3d33222": "chyron",
+    "d55b1b749309": "chyron"
+  },
+  "render_screen_check": [
+    {
+      "point_id": "2953690c071a",
+      "verdict": "absent",
+      "yes": 1,
+      "no": 4,
+      "n": 5,
+      "what": "لقطة من داخل جلسة الكنيست تظهر رئيس الجلسة والنواب على المنصة"
+    },
+    {
+      "point_id": "2d807cfe7149",
+      "verdict": "absent",
+      "yes": 1,
+      "no": 4,
+      "n": 5,
+      "what": "شاشة معلومات عن الوضع في إسرائيل بعد الانتخابات بدون ظهور متحدث"
+    },
+    {
+      "point_id": "dbb2c3d33222",
+      "verdict": "shown",
+      "yes": 5,
+      "no": 0,
+      "n": 5,
+      "what": ""
+    },
+    {
+      "point_id": "d55b1b749309",
+      "verdict": "absent",
+      "yes": 0,
+      "no": 5,
+      "n": 5,
+      "what": "حشد صحفيين وحاخام في الشارع خارج مبنى في هرتسليا"
+    }
+  ],
+  "render_exact_selfcheck": {
+    "ok": true,
+    "reason": ""
+  },
+  "render_sfx": [
+    {
+      "t": 18.627,
+      "effect": "riser"
+    },
+    {
+      "t": 24.87,
+      "effect": "enter"
+    },
+    {
+      "t": 25.61,
+      "effect": "shine"
+    },
+    {
+      "t": 58.84,
+      "effect": "exit"
+    }
+  ],
+  "render_broll": [
+    {
+      "scene": 1,
+      "sentence": 0,
+      "map": true
+    },
+    {
+      "scene": 5,
+      "sentence": 0,
+      "video_id": "QdRC3KXUGzo",
+      "start": 33.64,
+      "end": 38.36,
+      "channel": "AlHadath الحدث",
+      "desc": "متظاهرون بأعلام إسرائيلية في شارع، حشد هادئ نسبيًا · حشد يسير بأعلام إسرائيلية وأصفر أخضر أمام مبنى · حشد متحرك بأعلام إسرائيلية وأعلام صفراء وخضراء",
+      "fallback": true
+    }
+  ],
+  "broll_scan": {
+    "videos": {
+      "QdRC3KXUGzo": {
+        "downloaded": 53,
+        "classified": 54,
+        "sheets": 3,
+        "kinds": {
+          "event_footage": 38,
+          "text_heavy": 12,
+          "studio": 4
+        },
+        "footage_relevant": 38,
+        "footage_other": 0,
+        "chains": 2,
+        "longest": 24
+      },
+      "yjWlwkQ1zhY": {
+        "downloaded": 286,
+        "classified": 286,
+        "sheets": 12,
+        "kinds": {
+          "anchor": 258,
+          "text_heavy": 28
+        },
+        "footage_relevant": 0,
+        "footage_other": 0,
+        "chains": 0,
+        "longest": 0
+      },
+      "WutMTHa43Ys": {
+        "downloaded": 271,
+        "classified": 272,
+        "sheets": 12,
+        "kinds": {
+          "studio": 2,
+          "anchor": 270
+        },
+        "footage_relevant": 0,
+        "footage_other": 0,
+        "chains": 0,
+        "longest": 0
+      },
+      "m_p83rldOLw": {
+        "downloaded": 49,
+        "classified": 50,
+        "sheets": 3,
+        "kinds": {
+          "anchor": 36,
+          "text_heavy": 4,
+          "studio": 4,
+          "event_footage": 2,
+          "graphic": 4
+        },
+        "footage_relevant": 2,
+        "footage_other": 0,
+        "chains": 0,
+        "longest": 0
+      }
+    },
+    "sheets_used": 30,
+    "chains": [
+      {
+        "video_id": "QdRC3KXUGzo",
+        "start": 12,
+        "end": 19,
+        "desc": "علم إسرائيلي كبير يرفعه متظاهرون في الواجهة · متظاهرون يحملون أعلامًا قريبة من الكاميرا · لافتة عبرية كبيرة مع مكبر صوت أمامها",
+        "channel": "AlHadath الحدث",
+        "relevant": true
+      },
+      {
+        "video_id": "QdRC3KXUGzo",
+        "start": 24,
+        "end": 48,
+        "desc": "متظاهرون بأعلام إسرائيلية في شارع، حشد هادئ نسبيًا · حشد يسير بأعلام إسرائيلية وأصفر أخضر أمام مبنى · حشد متحرك بأعلام إسرائيلية وأعلام صفراء وخضراء",
+        "channel": "AlHadath الحدث",
+        "relevant": true
+      }
+    ],
+    "assign": []
+  },
+  "render_timing": {
+    "minutes": 19.7,
+    "stages": [
+      [
+        "clips",
+        0.0
+      ],
+      [
+        "clip 3 إيران إنترناشيونال",
+        0.3
+      ],
+      [
+        "clip 4 سي إن إن ترك",
+        1.8
+      ],
+      [
+        "clip 6 ILTV",
+        3.2
+      ],
+      [
+        "clip 8 الجزيرة",
+        4.5
+      ],
+      [
+        "background",
+        6.6
+      ],
+      [
+        "hook_scan",
+        6.7
+      ],
+      [
+        "broll",
+        6.7
+      ],
+      [
+        "assemble",
+        15.5
+      ],
+      [
+        "speakers",
+        15.5
+      ],
+      [
+        "maps",
+        16.3
+      ],
+      [
+        "figures",
+        16.7
+      ],
+      [
+        "scene 0 title_card",
+        17.5
+      ],
+      [
+        "scene 1 narration",
+        17.7
+      ],
+      [
+        "scene 3 clip",
+        17.9
+      ],
+      [
+        "scene 4 clip",
+        17.9
+      ],
+      [
+        "scene 5 narration",
+        17.9
+      ],
+      [
+        "scene 6 clip",
+        17.9
+      ],
+      [
+        "scene 8 clip",
+        18.8
+      ],
+      [
+        "scene 9 question",
+        18.8
+      ],
+      [
+        "join",
+        19.1
+      ],
+      [
+        "final",
+        19.4
+      ],
+      [
+        "quality",
+        19.6
+      ],
+      [
+        "gif",
+        19.7
+      ]
+    ],
+    "left_minutes": 34.8,
+    "resources": {
+      "min_mem_free_mb": 5756,
+      "min_disk_free_mb": 82301,
+      "last": {
+        "mem_free_mb": 13925,
+        "mem_used_mb": 2058,
+        "swap_used_mb": 0,
+        "proc_rss_mb": 1123,
+        "ffmpeg_rss_mb": 147,
+        "disk_free_mb": 82555,
+        "stage": "gif",
+        "minute": 19.7
+      },
+      "samples": [
+        {
+          "mem_free_mb": 14274,
+          "mem_used_mb": 1709,
+          "swap_used_mb": 0,
+          "proc_rss_mb": 853,
+          "ffmpeg_rss_mb": 38,
+          "disk_free_mb": 82577,
+          "stage": "clip",
+          "minute": 6.3
+        },
+        {
+          "mem_free_mb": 13582,
+          "mem_used_mb": 2401,
+          "swap_used_mb": 0,
+          "proc_rss_mb": 853,
+          "disk_free_mb": 82558,
+          "stage": "background",
+          "minute": 6.6
+        },
+        {
+          "mem_free_mb": 13582,
+          "mem_used_mb": 2401,
+          "swap_used_mb": 0,
+          "proc_rss_mb": 904,
+          "disk_free_mb": 82558,
+          "stage": "hook_scan",
+          "minute": 6.7
+        },
+        {
+          "mem_free_mb": 13590,
+          "mem_used_mb": 2393,
+          "swap_used_mb": 0,
+          "proc_rss_mb": 904,
+          "disk_free_mb": 82558,
+          "stage": "broll",
+          "minute": 6.7
+        },
+        {
+          "mem_free_mb": 13590,
+          "mem_used_mb": 2393,
+          "swap_used_mb": 0,
+          "proc_rss_mb": 904,
+          "disk_free_mb": 82558,
+          "stage": "hook_scan",
+          "minute": 6.7
+        },
+        {
+          "mem_free_mb": 14059,
+          "mem_used_mb": 1924,
+          "swap_used_mb": 0,
+          "proc_rss_mb": 905,
+          "disk_free_mb": 82558,
+          "stage": "broll",
+          "minute": 7.0
+        },
+        {
+          "mem_free_mb": 14260,
+          "mem_used_mb": 1723,
+          "swap_used_mb": 0,
+          "proc_rss_mb": 905,
+          "disk_free_mb": 82558,
+          "stage": "broll",
+          "minute": 7.3
+        },
+        {
+          "mem_free_mb": 14261,
+          "mem_used_mb": 1722,
+          "swap_used_mb": 0,
+          "proc_rss_mb": 905,
+          "disk_free_mb": 82558,
+          "stage": "broll",
+          "minute": 7.7
+        },
+        {
+          "mem_free_mb": 14262,
+          "mem_used_mb": 1721,
+          "swap_used_mb": 0,
+          "proc_rss_mb": 905,
+          "ffmpeg_rss_mb": 32,
+          "disk_free_mb": 82558,
+          "stage": "broll",
+          "minute": 8.0
+        },
+        {
+          "mem_free_mb": 14286,
+          "mem_used_mb": 1697,
+          "swap_used_mb": 0,
+          "proc_rss_mb": 906,
+          "disk_free_mb": 82554,
+          "stage": "broll",
+          "minute": 8.3
+        },
+        {
+          "mem_free_mb": 14259,
+          "mem_used_mb": 1724,
+          "swap_used_mb": 0,
+          "proc_rss_mb": 907,
+          "ffmpeg_rss_mb": 32,
+          "disk_free_mb": 82554,
+          "stage": "broll",
+          "minute": 8.7
+        },
+        {
+          "mem_free_mb": 14221,
+          "mem_used_mb": 1762,
+          "swap_used_mb": 0,
+          "proc_rss_mb": 907,
+          "ffmpeg_rss_mb": 90,
+          "disk_free_mb": 82552,
+          "stage": "broll",
+          "minute": 9.0
+        },
+        {
+          "mem_free_mb": 14221,
+          "mem_used_mb": 1762,
+          "swap_used_mb": 0,
+          "proc_rss_mb": 907,
+          "ffmpeg_rss_mb": 92,
+          "disk_free_mb": 82546,
+          "stage": "broll",
+          "minute": 9.4
+        },
+        {
+          "mem_free_mb": 14279,
+          "mem_used_mb": 1704,
+          "swap_used_mb": 0,
+          "proc_rss_mb": 907,
+          "disk_free_mb": 82538,
+          "stage": "broll",
+          "minute": 9.7
+        },
+        {
+          "mem_free_mb": 14279,
+          "mem_used_mb": 1704,
+          "swap_used_mb": 0,
+          "proc_rss_mb": 907,
+          "disk_free_mb": 82538,
+          "stage": "broll",
+          "minute": 10.0
+        },
+        {
+          "mem_free_mb": 14165,
+          "mem_used_mb": 1818,
+          "swap_used_mb": 0,
+          "proc_rss_mb": 907,
+          "disk_free_mb": 82538,
+          "stage": "broll",
+          "minute": 10.4
+        },
+        {
+          "mem_free_mb": 14263,
+          "mem_used_mb": 1720,
+          "swap_used_mb": 0,
+          "proc_rss_mb": 907,
+          "ffmpeg_rss_mb": 37,
+          "disk_free_mb": 82538,
+          "stage": "broll",
+          "minute": 10.7
+        },
+        {
+          "mem_free_mb": 14255,
+          "mem_used_mb": 1728,
+          "swap_used_mb": 0,
+          "proc_rss_mb": 907,
+          "ffmpeg_rss_mb": 31,
+          "disk_free_mb": 82538,
+          "stage": "broll",
+          "minute": 11.0
+        },
+        {
+          "mem_free_mb": 14134,
+          "mem_used_mb": 1849,
+          "swap_used_mb": 0,
+          "proc_rss_mb": 907,
+          "ffmpeg_rss_mb": 171,
+          "disk_free_mb": 82514,
+          "stage": "broll",
+          "minute": 11.4
+        },
+        {
+          "mem_free_mb": 14269,
+          "mem_used_mb": 1714,
+          "swap_used_mb": 0,
+          "proc_rss_mb": 916,
+          "disk_free_mb": 82509,
+          "stage": "broll",
+          "minute": 11.7
+        },
+        {
+          "mem_free_mb": 14270,
+          "mem_used_mb": 1713,
+          "swap_used_mb": 0,
+          "proc_rss_mb": 916,
+          "disk_free_mb": 82509,
+          "stage": "broll",
+          "minute": 12.0
+        },
+        {
+          "mem_free_mb": 14164,
+          "mem_used_mb": 1819,
+          "swap_used_mb": 0,
+          "proc_rss_mb": 916,
+          "disk_free_mb": 82509,
+          "stage": "broll",
+          "minute": 12.4
+        },
+        {
+          "mem_free_mb": 14205,
+          "mem_used_mb": 1778,
+          "swap_used_mb": 0,
+          "proc_rss_mb": 916,
+          "ffmpeg_rss_mb": 32,
+          "disk_free_mb": 82509,
+          "stage": "broll",
+          "minute": 12.7
+        },
+        {
+          "mem_free_mb": 14238,
+          "mem_used_mb": 1745,
+          "swap_used_mb": 0,
+          "proc_rss_mb": 916,
+          "ffmpeg_rss_mb": 32,
+          "disk_free_mb": 82509,
+          "stage": "broll",
+          "minute": 13.0
+        },
+        {
+          "mem_free_mb": 14238,
+          "mem_used_mb": 1745,
+          "swap_used_mb": 0,
+          "proc_rss_mb": 916,
+          "ffmpeg_rss_mb": 32,
+          "disk_free_mb": 82509,
+          "stage": "broll",
+          "minute": 13.4
+        },
+        {
+          "mem_free_mb": 14166,
+          "mem_used_mb": 1817,
+          "swap_used_mb": 0,
+          "proc_rss_mb": 916,
+          "ffmpeg_rss_mb": 31,
+          "disk_free_mb": 82509,
+          "stage": "broll",
+          "minute": 13.7
+        },
+        {
+          "mem_free_mb": 14240,
+          "mem_used_mb": 1743,
+          "swap_used_mb": 0,
+          "proc_rss_mb": 916,
+          "ffmpeg_rss_mb": 32,
+          "disk_free_mb": 82509,
+          "stage": "broll",
+          "minute": 14.0
+        },
+        {
+          "mem_free_mb": 14246,
+          "mem_used_mb": 1737,
+          "swap_used_mb": 0,
+          "proc_rss_mb": 916,
+          "disk_free_mb": 82509,
+          "stage": "broll",
+          "minute": 14.4
+        },
+        {
+          "mem_free_mb": 14140,
+          "mem_used_mb": 1843,
+          "swap_used_mb": 0,
+          "proc_rss_mb": 916,
+          "ffmpeg_rss_mb": 27,
+          "disk_free_mb": 82509,
+          "stage": "broll",
+          "minute": 14.7
+        },
+        {
+          "mem_free_mb": 14205,
+          "mem_used_mb": 1778,
+          "swap_used_mb": 0,
+          "proc_rss_mb": 916,
+          "ffmpeg_rss_mb": 92,
+          "disk_free_mb": 82509,
+          "stage": "broll",
+          "minute": 15.0
+        },
+        {
+          "mem_free_mb": 14205,
+          "mem_used_mb": 1778,
+          "swap_used_mb": 0,
+          "proc_rss_mb": 916,
+          "ffmpeg_rss_mb": 93,
+          "disk_free_mb": 82508,
+          "stage": "broll",
+          "minute": 15.4
+        },
+        {
+          "mem_free_mb": 14267,
+          "mem_used_mb": 1716,
+          "swap_used_mb": 0,
+          "proc_rss_mb": 916,
+          "disk_free_mb": 82506,
+          "stage": "assemble",
+          "minute": 15.5
+        },
+        {
+          "mem_free_mb": 14268,
+          "mem_used_mb": 1716,
+          "swap_used_mb": 0,
+          "proc_rss_mb": 920,
+          "disk_free_mb": 82506,
+          "stage": "speakers",
+          "minute": 15.5
+        },
+        {
+          "mem_free_mb": 14266,
+          "mem_used_mb": 1717,
+          "swap_used_mb": 0,
+          "proc_rss_mb": 920,
+          "disk_free_mb": 82506,
+          "stage": "speakers",
+          "minute": 15.7
+        },
+        {
+          "mem_free_mb": 14250,
+          "mem_used_mb": 1733,
+          "swap_used_mb": 0,
+          "proc_rss_mb": 920,
+          "disk_free_mb": 82506,
+          "stage": "speakers",
+          "minute": 16.0
+        },
+        {
+          "mem_free_mb": 14212,
+          "mem_used_mb": 1771,
+          "swap_used_mb": 0,
+          "proc_rss_mb": 924,
+          "disk_free_mb": 82475,
+          "stage": "maps",
+          "minute": 16.3
+        },
+        {
+          "mem_free_mb": 14003,
+          "mem_used_mb": 1980,
+          "swap_used_mb": 0,
+          "proc_rss_mb": 1129,
+          "disk_free_mb": 82465,
+          "stage": "maps",
+          "minute": 16.4
+        },
+        {
+          "mem_free_mb": 14208,
+          "mem_used_mb": 1775,
+          "swap_used_mb": 0,
+          "proc_rss_mb": 914,
+          "disk_free_mb": 82403,
+          "stage": "figures",
+          "minute": 16.7
+        },
+        {
+          "mem_free_mb": 14225,
+          "mem_used_mb": 1758,
+          "swap_used_mb": 0,
+          "proc_rss_mb": 916,
+          "disk_free_mb": 82403,
+          "stage": "figures",
+          "minute": 16.7
+        },
+        {
+          "mem_free_mb": 14229,
+          "mem_used_mb": 1754,
+          "swap_used_mb": 0,
+          "proc_rss_mb": 916,
+          "ffmpeg_rss_mb": 31,
+          "disk_free_mb": 82403,
+          "stage": "figures",
+          "minute": 17.0
+        },
+        {
+          "mem_free_mb": 14245,
+          "mem_used_mb": 1738,
+          "swap_used_mb": 0,
+          "proc_rss_mb": 916,
+          "ffmpeg_rss_mb": 38,
+          "disk_free_mb": 82403,
+          "stage": "figures",
+          "minute": 17.4
+        },
+        {
+          "mem_free_mb": 14186,
+          "mem_used_mb": 1797,
+          "swap_used_mb": 0,
+          "proc_rss_mb": 917,
+          "disk_free_mb": 82403,
+          "stage": "scene 0 title_card",
+          "minute": 17.5
+        },
+        {
+          "mem_free_mb": 13583,
+          "mem_used_mb": 2400,
+          "swap_used_mb": 0,
+          "proc_rss_mb": 924,
+          "ffmpeg_rss_mb": 713,
+          "disk_free_mb": 82390,
+          "stage": "scene",
+          "minute": 17.7
+        },
+        {
+          "mem_free_mb": 14157,
+          "mem_used_mb": 1826,
+          "swap_used_mb": 0,
+          "proc_rss_mb": 924,
+          "disk_free_mb": 82390,
+          "stage": "scene 1 narration",
+          "minute": 17.7
+        },
+        {
+          "mem_free_mb": 14137,
+          "mem_used_mb": 1846,
+          "swap_used_mb": 0,
+          "proc_rss_mb": 925,
+          "disk_free_mb": 82377,
+          "stage": "scene 3 clip",
+          "minute": 17.9
+        },
+        {
+          "mem_free_mb": 14137,
+          "mem_used_mb": 1846,
+          "swap_used_mb": 0,
+          "proc_rss_mb": 925,
+          "disk_free_mb": 82377,
+          "stage": "scene 4 clip",
+          "minute": 17.9
+        },
+        {
+          "mem_free_mb": 14137,
+          "mem_used_mb": 1846,
+          "swap_used_mb": 0,
+          "proc_rss_mb": 925,
+          "disk_free_mb": 82377,
+          "stage": "scene 5 narration",
+          "minute": 17.9
+        },
+        {
+          "mem_free_mb": 14091,
+          "mem_used_mb": 1892,
+          "swap_used_mb": 0,
+          "proc_rss_mb": 925,
+          "disk_free_mb": 82372,
+          "stage": "scene 6 clip",
+          "minute": 17.9
+        },
+        {
+          "mem_free_mb": 13940,
+          "mem_used_mb": 2043,
+          "swap_used_mb": 0,
+          "proc_rss_mb": 1102,
+          "ffmpeg_rss_mb": 50,
+          "disk_free_mb": 82335,
+          "stage": "scene",
+          "minute": 18.0
+        },
+        {
+          "mem_free_mb": 6814,
+          "mem_used_mb": 9169,
+          "swap_used_mb": 0,
+          "proc_rss_mb": 1121,
+          "ffmpeg_rss_mb": 7290,
+          "disk_free_mb": 82326,
+          "stage": "scene",
+          "minute": 18.4
+        },
+        {
+          "mem_free_mb": 5756,
+          "mem_used_mb": 10227,
+          "swap_used_mb": 0,
+          "proc_rss_mb": 1121,
+          "ffmpeg_rss_mb": 8367,
+          "disk_free_mb": 82323,
+          "stage": "scene",
+          "minute": 18.7
+        },
+        {
+          "mem_free_mb": 14014,
+          "mem_used_mb": 1969,
+          "swap_used_mb": 0,
+          "proc_rss_mb": 1121,
+          "disk_free_mb": 82322,
+          "stage": "scene 8 clip",
+          "minute": 18.8
+        },
+        {
+          "mem_free_mb": 14014,
+          "mem_used_mb": 1969,
+          "swap_used_mb": 0,
+          "proc_rss_mb": 1121,
+          "disk_free_mb": 82322,
+          "stage": "scene 9 question",
+          "minute": 18.8
+        },
+        {
+          "mem_free_mb": 13159,
+          "mem_used_mb": 2824,
+          "swap_used_mb": 0,
+          "proc_rss_mb": 1122,
+          "ffmpeg_rss_mb": 892,
+          "disk_free_mb": 82309,
+          "stage": "scene",
+          "minute": 19.0
+        },
+        {
+          "mem_free_mb": 13735,
+          "mem_used_mb": 2248,
+          "swap_used_mb": 0,
+          "proc_rss_mb": 1122,
+          "disk_free_mb": 82309,
+          "stage": "join",
+          "minute": 19.1
+        },
+        {
+          "mem_free_mb": 13182,
+          "mem_used_mb": 2801,
+          "swap_used_mb": 0,
+          "proc_rss_mb": 1122,
+          "ffmpeg_rss_mb": 903,
+          "disk_free_mb": 82301,
+          "stage": "join",
+          "minute": 19.4
+        },
+        {
+          "mem_free_mb": 14002,
+          "mem_used_mb": 1981,
+          "swap_used_mb": 0,
+          "proc_rss_mb": 1122,
+          "disk_free_mb": 82576,
+          "stage": "final",
+          "minute": 19.4
+        },
+        {
+          "mem_free_mb": 14009,
+          "mem_used_mb": 1974,
+          "swap_used_mb": 0,
+          "proc_rss_mb": 1123,
+          "disk_free_mb": 82565,
+          "stage": "quality",
+          "minute": 19.6
+        },
+        {
+          "mem_free_mb": 14027,
+          "mem_used_mb": 1956,
+          "swap_used_mb": 0,
+          "proc_rss_mb": 1123,
+          "disk_free_mb": 82556,
+          "stage": "gif",
+          "minute": 19.7
+        },
+        {
+          "mem_free_mb": 13925,
+          "mem_used_mb": 2058,
+          "swap_used_mb": 0,
+          "proc_rss_mb": 1123,
+          "ffmpeg_rss_mb": 147,
+          "disk_free_mb": 82555,
+          "stage": "gif",
+          "minute": 19.7
+        }
+      ]
+    }
+  },
+  "render_dropped": [
+    {
+      "point_id": "2953690c071a",
+      "kind": "clip",
+      "reason": "بابك اسحاقي لا يظهر على الشاشة وهو يتكلم في مقطع إيران إنترناشيونال ولم توجد له صورة صالحة — حُذف المقطع"
+    },
+    {
+      "point_id": "2d807cfe7149",
+      "kind": "clip",
+      "reason": "ظافر شاهين لا يظهر على الشاشة وهو يتكلم في مقطع سي إن إن ترك ولم توجد له صورة صالحة — حُذف المقطع"
+    },
+    {
+      "point_id": "d55b1b749309",
+      "kind": "clip",
+      "reason": "وليد العمري لا يظهر على الشاشة وهو يتكلم في مقطع الجزيرة ولم توجد له صورة صالحة — حُذف المقطع"
+    }
+  ],
+  "render_approx": [
+    {
+      "point_id": "2d807cfe7149",
+      "kind": "clip",
+      "start": 380,
+      "end": 402,
+      "reason": "الاقتباس غير موجود في النص المجلوب — نافذة تقريبية من طابع النقطة",
+      "aligned": true
+    }
+  ],
+  "rendered_at": "2026-12-10T18:11:20.846930+00:00",
+  "cost_renders": [
+    {
+      "claude": {
+        "claude-haiku-5-5": 0.01841,
+        "claude-sonnet-5": 0.0729,
+        "claude-opus-5-5": 0.01899
+      },
+      "gemini": 0.0143,
+      "tts": 0.03752,
+      "proxy_bytes": 58995068,
+      "at": "2026-12-10T18:11:20.846972+00:00"
+    }
+  ],
+  "render_notes": [
+    "### 🎬 تركيب الريل",
+    "- ⏱️ المدة: 69.9 ث",
+    "- 🎞️ [الملف](https://github.com/gilandeya/trendnews-data/blob/main/reels/2026-12-10/36315d3a97f8.mp4) · [المعاينة](https://github.com/gilandeya/trendnews-data/blob/main/reels/2026-12-10/36315d3a97f8.gif)",
+    "- ✂️ حُذف 3: clip (بابك اسحاقي لا يظهر على الشاشة وهو يتكلم في مقطع إيران إنترناشيونال ولم توجد له صورة صالحة — حُذف المقطع)؛ clip (ظافر شاهين لا يظهر على الشاشة وهو يتكلم في مقطع سي إن إن ترك ولم توجد له صورة صالحة — حُذف المقطع)؛ clip (وليد العمري لا يظهر على الشاشة وهو يتكلم في مقطع الجزيرة ولم توجد له صورة صالحة — حُذف المقطع)",
+    "- 📏 آخر اقتباس مقطع الجزيرة لم يطابق التفريغ فمُدّ المقطع 3 كلمات مسموعة بعده كي لا يُقطع الكلام",
+    "- 🗣️ مقطع بابك اسحاقي (إيران إنترناشيونال): قُصّ من أوله 1.0 ث ومن آخره 0.0 ث صوتٌ بلغة أخرى (it)",
+    "- 🎞️ لقطة الهوك: AlHadath الحدث — [إسرائيليون وجنود احتياط يتظاهرون أمام الكنيست ضد الحكومة الجديدة](https://www.youtube.com/watch?v=QdRC3KXUGzo&t=19) (19–24 ث) · 217 مشاهدة",
+    "- 🛡️ 3 مقاطع قائلها موثَّق في المكتبة وصوتها مطابق قبل الاختيار: لم يُعَد الحكم على قائليها في التركيب",
+    "- ✅ Gemini يؤكد المتكلم: ظافر شاهين (سي إن إن ترك)",
+    "- 👁️ مقطع بابك اسحاقي (إيران إنترناشيونال): لا يظهر المتكلم في الصورة (لقطة من داخل جلسة الكنيست تظهر رئيس الجلسة والنواب على المنصة) فعُرضت صورته بصوته",
+    "- 👁️ مقطع ظافر شاهين (سي إن إن ترك): لا يظهر المتكلم في الصورة (شاشة معلومات عن الوضع في إسرائيل بعد الانتخابات بدون ظهور متحدث) فعُرضت صورته بصوته",
+    "- 👁️ مقطع وليد العمري (الجزيرة): لا يظهر المتكلم في الصورة (حشد صحفيين وحاخام في الشارع خارج مبنى في هرتسليا) فعُرضت صورته بصوته",
+    "- سقط سؤال «كم صوتا يضمن آيزنكوت لنيل ثقة الكنيست وتشكيل الحكومة؟» لأن كل إجاباته حُذفت",
+    "- سقط سؤال «لماذا قدم آيزنكوت تنازلات واسعة لأحزاب الحريديم؟» لأن كل إجاباته حُذفت",
+    "- 🗺️ خرائط السياق: 1 — إسرائيل",
+    "- 🎞️ لقطات الحدث: 1 من 2 جمل (منها 1 احتياطية) (AlHadath الحدث ×1) — 0 بالصورة",
+    "- 🖼️ خلفية واحدة متصلة: الصورة تتحرك ذهابًا وإيابًا طوال الريل (لا لقطات حدث تكفي فيديو)",
+    "- 🎨 قطع الكاريكاتير المعتمد تتجمّع في الهوك (3)",
+    "- ✂️ أُخفي شريط القناة في ILTV: قُصّ أسفل 35%",
+    "- ⚠️ نافذة مقطع ILTV بلا وجه كامل للمتحدث في الثواني 0–1 من مقطعه — راجعها",
+    "- 🎙️ الصوت: ElevenLabs (536 حرف في هذا الريل؛ الرصيد غير معروف: مفتاح ElevenLabs بلا صلاحية قراءة الاشتراك — فعّل User → Read في إعدادات المفتاح)",
+    "- 🔤 نُطقت أسماء أجنبية برسمها الأصلي: غادي آيزنكوت ← Gadi Eisenkot، بنيامين نتنياهو ← Benjamin Netanyahu، آيزنكوت ← Eisenkot",
+    "- 💵 كلفة الريل: 1.39$ — المقاطع والأسئلة 0.54$ · السيناريو 0.68$ · التركيب 0.16$ (Sonnet 0.41$ · Opus 0.21$ · Haiku 0.03$ · Gemini 0.70$ · صوت 0.04$ · بروكسي 82 MB) · البروكسي خارج المجموع"
+  ],
+  "published_at": "2026-12-10T18:11:33.744244+00:00",
+  "facebook": {
+    "post_id": "2314869732443047",
+    "kind": "reel",
+    "url": "https://www.facebook.com/reel/2314869732443047"
+  },
+  "reel_seconds": 70
 }
