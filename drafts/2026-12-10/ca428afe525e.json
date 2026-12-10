@@ -1,7 +1,7 @@
 {
   "id": "ca428afe525e",
   "created_at": "2026-12-10T06:12:01.032465+00:00",
-  "status": "approved_script",
+  "status": "superseded",
   "origin": "analysis",
   "format": "reel",
   "script_status": "ready",
@@ -649,10 +649,7 @@
       "cost": 0.0287
     },
     "picked": [
-      "F7BKx5G7r0Q",
-      "Q-3bTJm0lyc",
-      "TnPcpZUa7vo",
-      "8aJ-xwLC7bU"
+      "F7BKx5G7r0Q"
     ]
   },
   "broll_plan": [
@@ -690,7 +687,742 @@
   },
   "review_issue": 2157,
   "stage2_issue": 2157,
-  "render_status": "queued",
+  "render_status": "failed",
   "approved_script_at": "2026-12-10T06:28:43.923780+00:00",
-  "hook_picked": 0
+  "hook_picked": 0,
+  "hook_video": {
+    "video_id": "F7BKx5G7r0Q",
+    "start": 330,
+    "end": 335,
+    "channel": "AlJazeera Arabic  قناة الجزيرة",
+    "title": "أطرف فيديوهات السوريين في ذكرى التحرير - شبكات",
+    "source": "auto",
+    "views": 487296,
+    "impact": 2,
+    "pre_ok": false,
+    "strong_start": 330,
+    "reason": "لقطة وجدها Gemini: حشود سورية ترفع علم الثورة وسط إطلاق الألعاب النارية في السماء احتفالاً بذكرى التحرير",
+    "gemini": true,
+    "render_version": 106
+  },
+  "render_error": "أُوقف ffmpeg في مرحلة scene بعد أن بلغت ذاكرته 9029 MB (المتاحة 4777 MB) قبل أن تنفد ذاكرة الآلة؛ الأمر وفحص مدخلاته في reels/_diag/ffmpeg_oom_20261210T143001.json",
+  "render_timing": {
+    "minutes": 41.8,
+    "stages": [
+      [
+        "clips",
+        0.0
+      ],
+      [
+        "clip 3 العربية",
+        0.7
+      ],
+      [
+        "clip 3 العربية (نافذة أوسع)",
+        2.3
+      ],
+      [
+        "clip 5 فرانس 24 الفرنسية",
+        5.3
+      ],
+      [
+        "clip 6 العربية",
+        7.5
+      ],
+      [
+        "clip 7 الجزيرة",
+        9.7
+      ],
+      [
+        "clip 8 فرانس 24 عربي",
+        16.0
+      ],
+      [
+        "background",
+        17.3
+      ],
+      [
+        "hook_scan",
+        17.3
+      ],
+      [
+        "broll",
+        17.3
+      ],
+      [
+        "assemble",
+        25.7
+      ],
+      [
+        "speakers",
+        25.7
+      ],
+      [
+        "maps",
+        26.3
+      ],
+      [
+        "figures",
+        26.7
+      ],
+      [
+        "scene 0 title_card",
+        39.5
+      ],
+      [
+        "scene 1 narration",
+        39.6
+      ],
+      [
+        "scene 3 clip",
+        39.8
+      ],
+      [
+        "scene 4 narration",
+        39.8
+      ],
+      [
+        "scene 5 clip",
+        39.9
+      ]
+    ],
+    "left_minutes": 11.5,
+    "resources": {
+      "min_mem_free_mb": 4866,
+      "min_disk_free_mb": 82726,
+      "last": {
+        "mem_free_mb": 4866,
+        "mem_used_mb": 11117,
+        "swap_used_mb": 0,
+        "proc_rss_mb": 1422,
+        "ffmpeg_rss_mb": 8925,
+        "disk_free_mb": 82726,
+        "stage": "scene",
+        "minute": 41.7
+      },
+      "samples": [
+        {
+          "mem_free_mb": 14074,
+          "mem_used_mb": 1909,
+          "swap_used_mb": 0,
+          "proc_rss_mb": 987,
+          "ffmpeg_rss_mb": 26,
+          "disk_free_mb": 82958,
+          "stage": "broll",
+          "minute": 25.0
+        },
+        {
+          "mem_free_mb": 14061,
+          "mem_used_mb": 1922,
+          "swap_used_mb": 0,
+          "proc_rss_mb": 987,
+          "ffmpeg_rss_mb": 165,
+          "disk_free_mb": 82947,
+          "stage": "broll",
+          "minute": 25.3
+        },
+        {
+          "mem_free_mb": 14185,
+          "mem_used_mb": 1798,
+          "swap_used_mb": 0,
+          "proc_rss_mb": 987,
+          "disk_free_mb": 82942,
+          "stage": "broll",
+          "minute": 25.7
+        },
+        {
+          "mem_free_mb": 14185,
+          "mem_used_mb": 1798,
+          "swap_used_mb": 0,
+          "proc_rss_mb": 987,
+          "disk_free_mb": 82942,
+          "stage": "assemble",
+          "minute": 25.7
+        },
+        {
+          "mem_free_mb": 14185,
+          "mem_used_mb": 1798,
+          "swap_used_mb": 0,
+          "proc_rss_mb": 989,
+          "disk_free_mb": 82942,
+          "stage": "speakers",
+          "minute": 25.7
+        },
+        {
+          "mem_free_mb": 14146,
+          "mem_used_mb": 1837,
+          "swap_used_mb": 0,
+          "proc_rss_mb": 989,
+          "disk_free_mb": 82942,
+          "stage": "speakers",
+          "minute": 26.0
+        },
+        {
+          "mem_free_mb": 14162,
+          "mem_used_mb": 1821,
+          "swap_used_mb": 0,
+          "proc_rss_mb": 994,
+          "disk_free_mb": 82905,
+          "stage": "maps",
+          "minute": 26.3
+        },
+        {
+          "mem_free_mb": 13978,
+          "mem_used_mb": 2005,
+          "swap_used_mb": 0,
+          "proc_rss_mb": 1186,
+          "disk_free_mb": 82899,
+          "stage": "maps",
+          "minute": 26.3
+        },
+        {
+          "mem_free_mb": 13851,
+          "mem_used_mb": 2132,
+          "swap_used_mb": 0,
+          "proc_rss_mb": 970,
+          "ffmpeg_rss_mb": 399,
+          "disk_free_mb": 82830,
+          "stage": "maps",
+          "minute": 26.7
+        },
+        {
+          "mem_free_mb": 14179,
+          "mem_used_mb": 1804,
+          "swap_used_mb": 0,
+          "proc_rss_mb": 972,
+          "disk_free_mb": 82829,
+          "stage": "figures",
+          "minute": 26.7
+        },
+        {
+          "mem_free_mb": 14141,
+          "mem_used_mb": 1842,
+          "swap_used_mb": 0,
+          "proc_rss_mb": 975,
+          "ffmpeg_rss_mb": 31,
+          "disk_free_mb": 82829,
+          "stage": "figures",
+          "minute": 27.0
+        },
+        {
+          "mem_free_mb": 14180,
+          "mem_used_mb": 1803,
+          "swap_used_mb": 0,
+          "proc_rss_mb": 975,
+          "ffmpeg_rss_mb": 31,
+          "disk_free_mb": 82829,
+          "stage": "figures",
+          "minute": 27.3
+        },
+        {
+          "mem_free_mb": 14179,
+          "mem_used_mb": 1804,
+          "swap_used_mb": 0,
+          "proc_rss_mb": 975,
+          "ffmpeg_rss_mb": 31,
+          "disk_free_mb": 82829,
+          "stage": "figures",
+          "minute": 27.7
+        },
+        {
+          "mem_free_mb": 14180,
+          "mem_used_mb": 1803,
+          "swap_used_mb": 0,
+          "proc_rss_mb": 975,
+          "ffmpeg_rss_mb": 31,
+          "disk_free_mb": 82829,
+          "stage": "figures",
+          "minute": 28.0
+        },
+        {
+          "mem_free_mb": 14186,
+          "mem_used_mb": 1797,
+          "swap_used_mb": 0,
+          "proc_rss_mb": 976,
+          "ffmpeg_rss_mb": 37,
+          "disk_free_mb": 82829,
+          "stage": "figures",
+          "minute": 28.3
+        },
+        {
+          "mem_free_mb": 14186,
+          "mem_used_mb": 1797,
+          "swap_used_mb": 0,
+          "proc_rss_mb": 976,
+          "ffmpeg_rss_mb": 37,
+          "disk_free_mb": 82829,
+          "stage": "figures",
+          "minute": 28.7
+        },
+        {
+          "mem_free_mb": 14186,
+          "mem_used_mb": 1797,
+          "swap_used_mb": 0,
+          "proc_rss_mb": 976,
+          "ffmpeg_rss_mb": 38,
+          "disk_free_mb": 82829,
+          "stage": "figures",
+          "minute": 29.0
+        },
+        {
+          "mem_free_mb": 14176,
+          "mem_used_mb": 1807,
+          "swap_used_mb": 0,
+          "proc_rss_mb": 976,
+          "ffmpeg_rss_mb": 27,
+          "disk_free_mb": 82828,
+          "stage": "figures",
+          "minute": 29.3
+        },
+        {
+          "mem_free_mb": 14182,
+          "mem_used_mb": 1801,
+          "swap_used_mb": 0,
+          "proc_rss_mb": 976,
+          "ffmpeg_rss_mb": 31,
+          "disk_free_mb": 82828,
+          "stage": "figures",
+          "minute": 29.7
+        },
+        {
+          "mem_free_mb": 14182,
+          "mem_used_mb": 1801,
+          "swap_used_mb": 0,
+          "proc_rss_mb": 976,
+          "ffmpeg_rss_mb": 31,
+          "disk_free_mb": 82828,
+          "stage": "figures",
+          "minute": 30.0
+        },
+        {
+          "mem_free_mb": 14183,
+          "mem_used_mb": 1800,
+          "swap_used_mb": 0,
+          "proc_rss_mb": 976,
+          "ffmpeg_rss_mb": 31,
+          "disk_free_mb": 82828,
+          "stage": "figures",
+          "minute": 30.3
+        },
+        {
+          "mem_free_mb": 14147,
+          "mem_used_mb": 1836,
+          "swap_used_mb": 0,
+          "proc_rss_mb": 976,
+          "ffmpeg_rss_mb": 31,
+          "disk_free_mb": 82828,
+          "stage": "figures",
+          "minute": 30.7
+        },
+        {
+          "mem_free_mb": 14184,
+          "mem_used_mb": 1799,
+          "swap_used_mb": 0,
+          "proc_rss_mb": 976,
+          "ffmpeg_rss_mb": 31,
+          "disk_free_mb": 82828,
+          "stage": "figures",
+          "minute": 31.0
+        },
+        {
+          "mem_free_mb": 14183,
+          "mem_used_mb": 1800,
+          "swap_used_mb": 0,
+          "proc_rss_mb": 976,
+          "ffmpeg_rss_mb": 31,
+          "disk_free_mb": 82828,
+          "stage": "figures",
+          "minute": 31.3
+        },
+        {
+          "mem_free_mb": 14193,
+          "mem_used_mb": 1790,
+          "swap_used_mb": 0,
+          "proc_rss_mb": 976,
+          "disk_free_mb": 82828,
+          "stage": "figures",
+          "minute": 31.7
+        },
+        {
+          "mem_free_mb": 14189,
+          "mem_used_mb": 1794,
+          "swap_used_mb": 0,
+          "proc_rss_mb": 976,
+          "disk_free_mb": 82828,
+          "stage": "figures",
+          "minute": 32.0
+        },
+        {
+          "mem_free_mb": 14085,
+          "mem_used_mb": 1898,
+          "swap_used_mb": 0,
+          "proc_rss_mb": 976,
+          "disk_free_mb": 82828,
+          "stage": "figures",
+          "minute": 32.3
+        },
+        {
+          "mem_free_mb": 14108,
+          "mem_used_mb": 1875,
+          "swap_used_mb": 0,
+          "proc_rss_mb": 976,
+          "ffmpeg_rss_mb": 27,
+          "disk_free_mb": 82828,
+          "stage": "figures",
+          "minute": 32.7
+        },
+        {
+          "mem_free_mb": 14170,
+          "mem_used_mb": 1813,
+          "swap_used_mb": 0,
+          "proc_rss_mb": 976,
+          "ffmpeg_rss_mb": 37,
+          "disk_free_mb": 82828,
+          "stage": "figures",
+          "minute": 33.0
+        },
+        {
+          "mem_free_mb": 14078,
+          "mem_used_mb": 1905,
+          "swap_used_mb": 0,
+          "proc_rss_mb": 976,
+          "ffmpeg_rss_mb": 26,
+          "disk_free_mb": 82827,
+          "stage": "figures",
+          "minute": 33.3
+        },
+        {
+          "mem_free_mb": 14171,
+          "mem_used_mb": 1812,
+          "swap_used_mb": 0,
+          "proc_rss_mb": 976,
+          "ffmpeg_rss_mb": 37,
+          "disk_free_mb": 82827,
+          "stage": "figures",
+          "minute": 33.7
+        },
+        {
+          "mem_free_mb": 14172,
+          "mem_used_mb": 1811,
+          "swap_used_mb": 0,
+          "proc_rss_mb": 976,
+          "ffmpeg_rss_mb": 37,
+          "disk_free_mb": 82827,
+          "stage": "figures",
+          "minute": 34.0
+        },
+        {
+          "mem_free_mb": 14171,
+          "mem_used_mb": 1812,
+          "swap_used_mb": 0,
+          "proc_rss_mb": 976,
+          "ffmpeg_rss_mb": 37,
+          "disk_free_mb": 82827,
+          "stage": "figures",
+          "minute": 34.3
+        },
+        {
+          "mem_free_mb": 14178,
+          "mem_used_mb": 1805,
+          "swap_used_mb": 0,
+          "proc_rss_mb": 976,
+          "disk_free_mb": 82827,
+          "stage": "figures",
+          "minute": 34.7
+        },
+        {
+          "mem_free_mb": 14173,
+          "mem_used_mb": 1811,
+          "swap_used_mb": 0,
+          "proc_rss_mb": 976,
+          "ffmpeg_rss_mb": 37,
+          "disk_free_mb": 82827,
+          "stage": "figures",
+          "minute": 35.0
+        },
+        {
+          "mem_free_mb": 14175,
+          "mem_used_mb": 1808,
+          "swap_used_mb": 0,
+          "proc_rss_mb": 976,
+          "ffmpeg_rss_mb": 37,
+          "disk_free_mb": 82827,
+          "stage": "figures",
+          "minute": 35.4
+        },
+        {
+          "mem_free_mb": 14175,
+          "mem_used_mb": 1808,
+          "swap_used_mb": 0,
+          "proc_rss_mb": 976,
+          "ffmpeg_rss_mb": 37,
+          "disk_free_mb": 82827,
+          "stage": "figures",
+          "minute": 35.7
+        },
+        {
+          "mem_free_mb": 14175,
+          "mem_used_mb": 1808,
+          "swap_used_mb": 0,
+          "proc_rss_mb": 976,
+          "ffmpeg_rss_mb": 37,
+          "disk_free_mb": 82827,
+          "stage": "figures",
+          "minute": 36.0
+        },
+        {
+          "mem_free_mb": 14154,
+          "mem_used_mb": 1829,
+          "swap_used_mb": 0,
+          "proc_rss_mb": 976,
+          "ffmpeg_rss_mb": 37,
+          "disk_free_mb": 82827,
+          "stage": "figures",
+          "minute": 36.4
+        },
+        {
+          "mem_free_mb": 14179,
+          "mem_used_mb": 1804,
+          "swap_used_mb": 0,
+          "proc_rss_mb": 976,
+          "ffmpeg_rss_mb": 37,
+          "disk_free_mb": 82827,
+          "stage": "figures",
+          "minute": 36.7
+        },
+        {
+          "mem_free_mb": 14179,
+          "mem_used_mb": 1804,
+          "swap_used_mb": 0,
+          "proc_rss_mb": 980,
+          "ffmpeg_rss_mb": 37,
+          "disk_free_mb": 82827,
+          "stage": "figures",
+          "minute": 37.0
+        },
+        {
+          "mem_free_mb": 14179,
+          "mem_used_mb": 1804,
+          "swap_used_mb": 0,
+          "proc_rss_mb": 980,
+          "ffmpeg_rss_mb": 37,
+          "disk_free_mb": 82827,
+          "stage": "figures",
+          "minute": 37.4
+        },
+        {
+          "mem_free_mb": 14184,
+          "mem_used_mb": 1799,
+          "swap_used_mb": 0,
+          "proc_rss_mb": 980,
+          "disk_free_mb": 82827,
+          "stage": "figures",
+          "minute": 37.7
+        },
+        {
+          "mem_free_mb": 14120,
+          "mem_used_mb": 1863,
+          "swap_used_mb": 0,
+          "proc_rss_mb": 980,
+          "ffmpeg_rss_mb": 37,
+          "disk_free_mb": 82827,
+          "stage": "figures",
+          "minute": 38.0
+        },
+        {
+          "mem_free_mb": 14170,
+          "mem_used_mb": 1813,
+          "swap_used_mb": 0,
+          "proc_rss_mb": 980,
+          "ffmpeg_rss_mb": 38,
+          "disk_free_mb": 82827,
+          "stage": "figures",
+          "minute": 38.4
+        },
+        {
+          "mem_free_mb": 14170,
+          "mem_used_mb": 1813,
+          "swap_used_mb": 0,
+          "proc_rss_mb": 980,
+          "ffmpeg_rss_mb": 38,
+          "disk_free_mb": 82827,
+          "stage": "figures",
+          "minute": 38.7
+        },
+        {
+          "mem_free_mb": 14170,
+          "mem_used_mb": 1813,
+          "swap_used_mb": 0,
+          "proc_rss_mb": 980,
+          "ffmpeg_rss_mb": 38,
+          "disk_free_mb": 82827,
+          "stage": "figures",
+          "minute": 39.0
+        },
+        {
+          "mem_free_mb": 13919,
+          "mem_used_mb": 2064,
+          "swap_used_mb": 0,
+          "proc_rss_mb": 980,
+          "ffmpeg_rss_mb": 310,
+          "disk_free_mb": 82824,
+          "stage": "figures",
+          "minute": 39.4
+        },
+        {
+          "mem_free_mb": 14133,
+          "mem_used_mb": 1850,
+          "swap_used_mb": 0,
+          "proc_rss_mb": 980,
+          "disk_free_mb": 82819,
+          "stage": "scene 0 title_card",
+          "minute": 39.5
+        },
+        {
+          "mem_free_mb": 14086,
+          "mem_used_mb": 1897,
+          "swap_used_mb": 0,
+          "proc_rss_mb": 987,
+          "disk_free_mb": 82806,
+          "stage": "scene 1 narration",
+          "minute": 39.6
+        },
+        {
+          "mem_free_mb": 14089,
+          "mem_used_mb": 1894,
+          "swap_used_mb": 0,
+          "proc_rss_mb": 988,
+          "disk_free_mb": 82796,
+          "stage": "scene",
+          "minute": 39.7
+        },
+        {
+          "mem_free_mb": 13984,
+          "mem_used_mb": 1999,
+          "swap_used_mb": 0,
+          "proc_rss_mb": 988,
+          "disk_free_mb": 82794,
+          "stage": "scene 3 clip",
+          "minute": 39.8
+        },
+        {
+          "mem_free_mb": 13985,
+          "mem_used_mb": 1998,
+          "swap_used_mb": 0,
+          "proc_rss_mb": 988,
+          "disk_free_mb": 82794,
+          "stage": "scene 4 narration",
+          "minute": 39.8
+        },
+        {
+          "mem_free_mb": 14092,
+          "mem_used_mb": 1891,
+          "swap_used_mb": 0,
+          "proc_rss_mb": 988,
+          "disk_free_mb": 82788,
+          "stage": "scene 5 clip",
+          "minute": 39.9
+        },
+        {
+          "mem_free_mb": 13804,
+          "mem_used_mb": 2179,
+          "swap_used_mb": 0,
+          "proc_rss_mb": 1254,
+          "disk_free_mb": 82788,
+          "stage": "scene",
+          "minute": 40.0
+        },
+        {
+          "mem_free_mb": 13741,
+          "mem_used_mb": 2242,
+          "swap_used_mb": 0,
+          "proc_rss_mb": 1390,
+          "ffmpeg_rss_mb": 66,
+          "disk_free_mb": 82751,
+          "stage": "scene",
+          "minute": 40.4
+        },
+        {
+          "mem_free_mb": 13743,
+          "mem_used_mb": 2240,
+          "swap_used_mb": 0,
+          "proc_rss_mb": 1422,
+          "disk_free_mb": 82748,
+          "stage": "scene",
+          "minute": 40.7
+        },
+        {
+          "mem_free_mb": 9467,
+          "mem_used_mb": 6516,
+          "swap_used_mb": 0,
+          "proc_rss_mb": 1422,
+          "ffmpeg_rss_mb": 4312,
+          "disk_free_mb": 82735,
+          "stage": "scene",
+          "minute": 41.0
+        },
+        {
+          "mem_free_mb": 4874,
+          "mem_used_mb": 11109,
+          "swap_used_mb": 0,
+          "proc_rss_mb": 1422,
+          "ffmpeg_rss_mb": 8918,
+          "disk_free_mb": 82731,
+          "stage": "scene",
+          "minute": 41.4
+        },
+        {
+          "mem_free_mb": 4866,
+          "mem_used_mb": 11117,
+          "swap_used_mb": 0,
+          "proc_rss_mb": 1422,
+          "ffmpeg_rss_mb": 8925,
+          "disk_free_mb": 82726,
+          "stage": "scene",
+          "minute": 41.7
+        }
+      ]
+    }
+  },
+  "render_dropped": [
+    {
+      "point_id": "4d8112a9045d",
+      "kind": "clip",
+      "reason": "تعذّر ضبط المقطع كلمة بكلمة: النسبة 0.214 أقل من 0.7",
+      "exact": {
+        "reason": "low_ratio",
+        "best_ratio": 0.214,
+        "heard_words": 94,
+        "lang": "ar",
+        "approx": true,
+        "saved_words": false,
+        "window": [
+          806.0,
+          864.0
+        ],
+        "quote_words": 28
+      }
+    },
+    {
+      "point_id": "6b123d234ec9",
+      "kind": "clip",
+      "reason": "آلان أتاسي لا يظهر على الشاشة وهو يتكلم في مقطع فرانس 24 عربي ولم توجد له صورة صالحة — حُذف المقطع"
+    }
+  ],
+  "render_approx": [],
+  "rendered_at": "2026-12-10T14:30:02.086641+00:00",
+  "cost_renders": [
+    {
+      "claude": {
+        "claude-haiku-5-5": 0.02064,
+        "claude-sonnet-5": 0.07013,
+        "claude-opus-5-5": 0.01323
+      },
+      "tts": 0.02765,
+      "proxy_bytes": 113197185,
+      "at": "2026-12-10T14:30:02.086699+00:00"
+    }
+  ],
+  "superseded_reason": "render_failed_reselect",
+  "superseded_at": "2026-12-10T14:30:04.051684+00:00"
 }
