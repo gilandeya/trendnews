@@ -1,0 +1,727 @@
+{
+  "id": "36315d3a97f8",
+  "created_at": "2026-12-10T16:39:20.524619+00:00",
+  "status": "pending",
+  "origin": "analysis",
+  "format": "reel",
+  "script_status": "ready",
+  "title": "محاولة آيزنكوت تشكيل حكومة إسرائيلية جديدة",
+  "event": "محاولة آيزنكوت تشكيل حكومة إسرائيلية جديدة",
+  "tier": 6,
+  "blocs": [
+    "arabic",
+    "chinese",
+    "english",
+    "israeli",
+    "persian",
+    "turkish"
+  ],
+  "channels": [
+    "BBC News",
+    "BBC Persian",
+    "CCTV中文",
+    "CNN Türk",
+    "ILTV",
+    "Iran International",
+    "TVBS新聞",
+    "الجزيرة",
+    "العربية",
+    "سكاي نيوز عربية",
+    "凤凰卫视"
+  ],
+  "agreement": "",
+  "score": 0,
+  "warnings": [
+    "🔧 غيل هوفمان أجاب سؤالًا سابقًا فتُركت إجابته عن: لماذا قدم آيزنكوت تنازلات واسعة لأحزاب الحريديم؟",
+    "⏱️ السياق 34 كلمة (الحد 25) فقُبل كما هو لأن المادة من اختيارك — راجعه",
+    "✏️ صيغ السؤال 1 ليتصل بالسياق: كان «كم صوتا يضمن آيزنكوت لنيل ثقة الكنيست وتشكيل الحكومة؟» صار «هل يضمن آيزنكوت الأصوات الـ61 اللازمة لنيل الثقة؟»",
+    "✏️ صيغ سؤال الهوك: كان «لماذا انضمت أحزاب الحريديم إلى ائتلاف آيزنكوت؟» صار «لماذا انضمت أحزاب الحريديم إلى ائتلاف آيزنكوت في إسرائيل؟»"
+  ],
+  "run_date": "2026-12-10",
+  "topic_date": "2026-12-10",
+  "arabic": {
+    "post_title": "لماذا انضمت أحزاب الحريديم إلى ائتلاف آيزنكوت؟",
+    "urgent": false,
+    "category": "تحليل"
+  },
+  "source": {
+    "link": "",
+    "publishers": [
+      "BBC News",
+      "BBC Persian",
+      "CCTV中文",
+      "CNN Türk",
+      "ILTV",
+      "Iran International",
+      "TVBS新聞",
+      "الجزيرة",
+      "العربية",
+      "سكاي نيوز عربية",
+      "凤凰卫视"
+    ]
+  },
+  "source_videos": [],
+  "meta_topic_id": "04acab767277",
+  "meta_issue": 2163,
+  "hook_pick": 3,
+  "cost_qa": {
+    "claude": {
+      "claude-haiku-5-5": 0.0079,
+      "claude-sonnet-5": 0.06456,
+      "claude-opus-5-5": 0.02452
+    },
+    "gemini": 0.4467,
+    "proxy_bytes": 22692370
+  },
+  "cartoon_brief": {
+    "source": "option",
+    "text": "الفكرة عن العنوان «لماذا انضمت أحزاب الحريديم إلى ائتلاف آيزنكوت؟»: غادي آيزنكوت يمدّ صينية مكدّسة بالهدايا المغلّفة نحو صف من القبعات السوداء الحريدية الموضوعة على كراسي فارغة، مبتسمًا (يمين الشاشة) وبنيامين نتنياهو ممسكًا بطرفَي حبل مقطوع كان يربطه بالقبعات السوداء، ينظر إليه بذهول (يسار الشاشة) (يقوم على: إجابة هوفمان (8) بأن آيزنكوت قدّم تنازلات للحريديم ليصل إلى السلطة ويقصي نتنياهو، وإجابة نهرو جمهور (9) بأن نتنياهو هو من زرع الخلاف مع يهدوت هتوراه)"
+  },
+  "clip_audit": {
+    "error": "",
+    "rows": [],
+    "library": 4
+  },
+  "names_audit": [
+    {
+      "arabic": "بابك اسحاقي",
+      "latin": "Babak Eshaghi"
+    },
+    {
+      "arabic": "ظافر شاهين",
+      "latin": "Zafer Şahin"
+    },
+    {
+      "arabic": "غيل هوفمان",
+      "latin": "Gil Hoffman"
+    },
+    {
+      "arabic": "وليد العمري",
+      "latin": "Walid Al-Omari"
+    },
+    {
+      "arabic": "آيزنكوت",
+      "latin": "Eisenkot"
+    },
+    {
+      "arabic": "نتنياهو",
+      "latin": "Netanyahu"
+    },
+    {
+      "arabic": "غادي آيزنكوت",
+      "latin": "Gadi Eisenkot"
+    },
+    {
+      "arabic": "بنيامين نتنياهو",
+      "latin": "Benjamin Netanyahu"
+    }
+  ],
+  "script_attempts": [
+    {
+      "attempt": 1,
+      "reasons": [
+        "السياق أطول من 25 كلمة (34)"
+      ]
+    }
+  ],
+  "headlines": [
+    "لماذا انضمت أحزاب الحريديم إلى ائتلاف آيزنكوت في إسرائيل؟",
+    "لماذا انضمت أحزاب الحريديم إلى ائتلاف آيزنكوت؟",
+    "هل يملك آيزنكوت أغلبية كافية لإسقاط نتنياهو؟"
+  ],
+  "headline_selected": 0,
+  "script": {
+    "version": 2,
+    "narrator": "female",
+    "title": "لماذا انضمت أحزاب الحريديم إلى ائتلاف آيزنكوت في إسرائيل؟",
+    "question": "هل تصمد حكومة آيزنكوت حتى موعد الانتخابات المقبلة؟",
+    "event": "",
+    "scenes": [
+      {
+        "kind": "title_card",
+        "text": "لماذا انضمت أحزاب الحريديم إلى ائتلاف آيزنكوت في إسرائيل؟"
+      },
+      {
+        "kind": "narration",
+        "role": "context",
+        "text": "في إسرائيل، يسعى رئيس الأركان الأسبق غادي آيزنكوت لتشكيل حكومة بديلة عن حكومة بنيامين نتنياهو بعد انضمام أحزاب الحريديم إلى ائتلافه، ويعرضها غدًا على الكنيست للتصويت على الثقة."
+      },
+      {
+        "kind": "narration",
+        "role": "question",
+        "qrole": "",
+        "q": 0,
+        "text": "كم صوتا يضمن آيزنكوت لنيل ثقة الكنيست وتشكيل الحكومة؟"
+      },
+      {
+        "kind": "clip",
+        "point_id": "2953690c071a",
+        "q": 0,
+        "stance": "",
+        "angle": "",
+        "repeats": false,
+        "video_url": "https://www.youtube.com/watch?v=_UUQhWXOzzA",
+        "start": 2328.6,
+        "end": 2363.5,
+        "speaker_name": "بابك اسحاقي",
+        "speaker_role": "مراسل القناة في إسرائيل",
+        "speaker_verified": true,
+        "speaker_verified_from": "gemini",
+        "speaker_name_latin": "Babak Eshaghi",
+        "channel_display": "إيران إنترناشيونال",
+        "channel_original": "Iran International",
+        "quote_arabic": "سيعرض غادي آيزنكوت حكومته غداً أمام البرلمان الإسرائيلي الكنيست نحو الخامسة والنصف عصراً للتصويت على الثقة، وسيحصل على المقاعد الـ61 اللازمة حتى لو امتنع نواب القائمة المشتركة عن التصويت له.",
+        "quote_original": "اما آنچه که فردا اتفاق خواهد افتاد این هستش که آیزنکوت دولت خودش را به کنست پارلمان اسرائیل می‌بره، حدود ساعت پنج و نیم بعد از ظهر ۱۲۰ نماینده قرار هستش که به رأی اعتماد به آیزنکوت بدن، حتی اگر حزب مشترک فهرست اعراب اسرائیلی هم هیچ‌کدام به آیزنکوت رأی ندن باز آیزنکوت ۶۱ کرسی لازم را به دست خواهد آورد.",
+        "language": "fa",
+        "video_published": "2026-12-09T17:35:53Z",
+        "relay": "",
+        "relay_source": "",
+        "exclusive": true
+      },
+      {
+        "kind": "clip",
+        "point_id": "2d807cfe7149",
+        "q": 0,
+        "stance": "",
+        "angle": "",
+        "repeats": false,
+        "video_url": "https://www.youtube.com/watch?v=HnSgIvpaxtQ",
+        "start": 380.0,
+        "end": 402.0,
+        "speaker_name": "ظافر شاهين",
+        "speaker_role": "كاتب في صحيفة ملييت",
+        "speaker_verified": true,
+        "speaker_verified_from": "gemini",
+        "speaker_name_latin": "Zafer Şahin",
+        "channel_display": "سي إن إن ترك",
+        "channel_original": "CNN Türk",
+        "quote_arabic": "هناك تفصيل مهم، وهو أن آيزنكوت لا يستطيع الوصول إلى النصاب المطلوب وهو واحد وستون مقعدا في الكنيست المكون من مئة وعشرين مقعدا؛ فإذا نال ثقة أغلبية الحاضرين في الجلسة، يبدو أن النتيجة لن تكون حكومة ذات بنية متماسكة وقوية.",
+        "quote_original": "Ahmet Bey, şöyle bir ayrıntı var. Bu Ayzenkot o 120 sandalyeli mecliste 61 sayısına ulaşamıyor. Öyle de ulaşamıyor, böyle de ulaşamıyor. O oylamaya katılanların çoğunluğunu alırsa güven oylaması... Yani böyle çok sağlam bir hükümet yapısı ortaya çıkmayacak gibi görünüyor.",
+        "language": "tr",
+        "video_published": "2026-12-09T21:00:15Z",
+        "relay": "",
+        "relay_source": "",
+        "exclusive": true
+      },
+      {
+        "kind": "narration",
+        "role": "question",
+        "qrole": "",
+        "q": 1,
+        "text": "هل تستطيع المعارضة إسقاط حكومة آيزنكوت بعد نيلها الثقة؟"
+      },
+      {
+        "kind": "clip",
+        "point_id": "dbb2c3d33222",
+        "q": 1,
+        "stance": "",
+        "angle": "",
+        "repeats": false,
+        "video_url": "https://www.youtube.com/watch?v=zsHAfmX24sM",
+        "start": 856.1,
+        "end": 890.7,
+        "speaker_name": "غيل هوفمان",
+        "speaker_role": "محلل سياسي إسرائيلي",
+        "speaker_verified": true,
+        "speaker_verified_from": "gemini",
+        "speaker_name_latin": "Gil Hoffman",
+        "channel_display": "ILTV",
+        "channel_original": "ILTV",
+        "quote_arabic": "يستعد نتنياهو للانتخابات المقبلة. فإذا نجح في دفع النائبين المترددين شارون شرابي وإلياساف بيرتس، إضافة إلى نائبي الحريديم المترددين بروش وستارك، لعدم دعم الحكومة، فستضطر حينها للاعتماد على القائمة المشتركة ما لم يغير بينيت رأيه مجددا. وهذا ما سيجعل الحكومة فاقدة للشرعية في نظر الناخبين ويعد نكثا لوعود إضافية قد يتجاوز الحدود المقبولة.",
+        "quote_original": "He's running the next election. If he gets Sharon Sharabi and Elyasaf Peretz, two wavering Knesset members, plus the two ultra-Orthodox wavering Knesset members, Porush and Stark, to not support the government, then it would have to rely at some point on the Joint List, as long as Bennett doesn't change his mind again. And that would make them illegitimate in the eyes of voters. That would be breaking yet another promise that may go too far.",
+        "language": "en",
+        "video_published": "2026-12-09T12:34:02Z",
+        "relay": "",
+        "relay_source": "",
+        "exclusive": true
+      },
+      {
+        "kind": "narration",
+        "role": "question",
+        "qrole": "",
+        "q": 2,
+        "text": "لماذا قدم آيزنكوت تنازلات واسعة لأحزاب الحريديم؟"
+      },
+      {
+        "kind": "clip",
+        "point_id": "d55b1b749309",
+        "q": 2,
+        "stance": "",
+        "angle": "",
+        "repeats": false,
+        "video_url": "https://www.youtube.com/watch?v=F_ED9zXh2LE",
+        "start": 511.3,
+        "end": 532.6,
+        "speaker_name": "وليد العمري",
+        "speaker_role": "مقدم",
+        "speaker_verified": true,
+        "speaker_verified_from": "description",
+        "speaker_name_latin": "وليد العمري",
+        "channel_display": "الجزيرة",
+        "channel_original": "الجزيرة",
+        "quote_arabic": "موضوع شاس ممكن نحكي إنه العلاقة مع أرييه درعي شخصية مع نتنياهو عمليا ممكن تكون هي إحدى الأسباب، لكن في النهاية هذا الخلاف الموجود مع يهدوت هتوراة هو من زرع بذوره نتنياهو بنفسه، وكان هناك محلل يقول إن التوراة في سيناء نزلت على سيدنا موسى وليس على نتنياهو، هذا جزء من الخطاب الذي يجري تداوله الآن.",
+        "quote_original": "موضوع شاس ممكن نحكي إنه العلاقة مع أرييه درعي شخصية مع نتنياهو عمليا ممكن تكون هي إحدى الأسباب، لكن في النهاية هذا الخلاف الموجود مع يهدوت هتوراة هو من زرع بذوره نتنياهو بنفسه، وكان هناك محلل يقول إن التوراة في سيناء نزلت على سيدنا موسى وليس على نتنياهو، هذا جزء من الخطاب الذي يجري تداوله الآن.",
+        "language": "ar",
+        "video_published": "2026-12-09T19:00:23Z",
+        "relay": "",
+        "relay_source": "",
+        "exclusive": true
+      },
+      {
+        "kind": "question",
+        "text": "هل تصمد حكومة آيزنكوت حتى موعد الانتخابات المقبلة؟"
+      },
+      {
+        "kind": "outro"
+      }
+    ],
+    "trimmed": [],
+    "narrator_voices": [
+      {
+        "id": "s7VusoUfleDWGRQNqsF6",
+        "name": "Woman2",
+        "gender": "female"
+      },
+      {
+        "id": "imSStoespHEDicyPMZ3i",
+        "name": "Man2",
+        "gender": "male"
+      }
+    ]
+  },
+  "editor_revision": {
+    "at": "2026-12-10T16:39:38.018000+00:00",
+    "applied": true,
+    "error": null,
+    "before": [
+      {
+        "category": "other",
+        "severity": "high",
+        "location": "body",
+        "original": "في إسرائيل، يسعى رئيس الأركان الأسبق غادي آيزنكوت إلى تشكيل حكومة جديدة بديلة عن حكومة بنيامين نتنياهو. وانضمت أحزاب الحريديم إلى ائتلافه بعد خلافها مع نتنياهو، ويعرض آيزنكوت حكومته على الكنيست للتصويت على الثقة.",
+        "fix": "في إسرائيل، يسعى رئيس الأركان الأسبق غادي آيزنكوت لتشكيل حكومة بديلة عن حكومة بنيامين نتنياهو بعد انضمام أحزاب الحريديم إلى ائتلافه، ويعرضها غدًا على الكنيست للتصويت على الثقة.",
+        "note": "السياق 34 كلمة ويتجاوز الحد الأقصى 25 كلمة المطلوب في سيناريو v2، كما تم قبوله استثناءً لكنه يحتاج اختصارًا فعليًا بدل القبول.",
+        "sources": []
+      },
+      {
+        "category": "other",
+        "severity": "low",
+        "location": "body",
+        "original": "هل يضمن آيزنكوت الأصوات الـ61 اللازمة لنيل الثقة؟",
+        "fix": "",
+        "note": "السؤال الرئيس يفترض مسبقًا رقم 61 كحقيقة ثابتة بينما المقاطع المرفقة متضاربة: مصدر يقول إنه سيحصل عليها ومصدر آخر يقول إنه لن يصل للنصاب، ما يجعل الصياغة أقرب لافتراض جواب بدل طرح المسألة محايدة.",
+        "sources": []
+      },
+      {
+        "category": "broken_quote",
+        "severity": "low",
+        "location": "body",
+        "original": "وكان هناك محلل يقول إن التوراة في سيناء نزلت على سيدنا موسى وليس على نتنياهو",
+        "fix": "",
+        "note": "هذه جملة منسوبة لمحلل غير محدد داخل كلام وليد العمري نفسه (نسبة مجهولة ضمن الاقتباس)، لكنها جزء من كلام المتحدث الموثق فلا تُعامل كعيب نسبة في المتن بل ينبغي ملاحظتها كاقتباس يحمل نسبة غامضة داخليًا.",
+        "sources": []
+      }
+    ],
+    "unresolved": [
+      {
+        "n": 3,
+        "reason": "تعذر إصلاحه ضمن حدود السيناريو: السؤال الرئيس يجب أن يبقى محايدًا دون افتراض رقم 61، والسطر مرتبط ببنية context التي عُدّلت؛ تعديله الدلالي يتجاوز نطاق الإصلاح النصي المتاح دون تغيير وقائع لم تُشر إليها ملاحظة أخرى."
+      }
+    ]
+  },
+  "editor_review": {
+    "at": "2026-12-10T16:39:38.018000+00:00",
+    "applied": [],
+    "notes": [
+      {
+        "category": "broken_quote",
+        "severity": "low",
+        "location": "body",
+        "original": "وكان هناك محلل يقول إن التوراة في سيناء نزلت على سيدنا موسى وليس على نتنياهو",
+        "fix": "",
+        "note": "هذه جملة منسوبة لمحلل غير محدد داخل كلام وليد العمري نفسه (نسبة مجهولة ضمن الاقتباس)، لكنها جزء من كلام المتحدث الموثق فلا تُعامل كعيب نسبة في المتن بل ينبغي ملاحظتها كاقتباس يحمل نسبة غامضة داخليًا.",
+        "sources": []
+      }
+    ],
+    "error": null,
+    "searches": 0,
+    "search_skipped": null,
+    "speaker_unresolved": []
+  },
+  "reel_quote": {
+    "status": "ready",
+    "tried": [
+      {
+        "name": "ابن خلدون",
+        "lang": "en",
+        "reason": "لم يجد النموذج جملة تناسب"
+      },
+      {
+        "name": "نيكولو مكيافيلي",
+        "lang": "ar",
+        "reason": "لم يجد النموذج جملة تناسب"
+      },
+      {
+        "name": "نيكولو مكيافيلي",
+        "lang": "en",
+        "reason": "طول الاقتباس 31 كلمة خارج الحد"
+      },
+      {
+        "name": "ويليام رايكر",
+        "lang": "ar",
+        "reason": "لا صفحة"
+      },
+      {
+        "name": "ويليام رايكر",
+        "lang": "en",
+        "reason": "لم يجد النموذج جملة تناسب"
+      },
+      {
+        "name": "ماكس فيبر",
+        "lang": "ar",
+        "reason": "لا صفحة"
+      },
+      {
+        "name": "ماكس فيبر",
+        "lang": "en",
+        "reason": "لم يجد النموذج جملة تناسب"
+      },
+      {
+        "name": "توماس هوبز",
+        "lang": "en",
+        "reason": "لم يجد النموذج جملة تناسب"
+      }
+    ],
+    "candidates": 2,
+    "speaker_ar": "ابن خلدون",
+    "speaker_en": "Ibn Khaldun",
+    "url": "https://ar.wikiquote.org/wiki/ابن_خلدون",
+    "why": "يضيء الشد بين جماعة دينية تحمي امتيازاتها الخاصة وسلطة الدولة، وهو ما تفاوض عليه أحزاب الحريديم الإسرائيلية حين تنتقل بين الائتلافات، لكنه لا يشرح سبب انضمامها إلى ائتلاف آيزنكوت تحديدًا.",
+    "quote": "إنّ القبيلة إذا قوي سلطانها ضعف سلطان الدولة، وإذا قوي سلطان الدولة ضعف سلطان القبيلة",
+    "text_ar": "إنّ القبيلة إذا قوي سلطانها ضعف سلطان الدولة، وإذا قوي سلطان الدولة ضعف سلطان القبيلة",
+    "lang": "ar",
+    "fit": 2,
+    "cartoon": {
+      "path": "drafts/2026-12-10/36315d3a97f8-thinker.png",
+      "cost_usd": 0.0424
+    }
+  },
+  "hook_cartoon": {
+    "status": "ready",
+    "brief": {
+      "source": "option",
+      "text": "الفكرة عن العنوان «لماذا انضمت أحزاب الحريديم إلى ائتلاف آيزنكوت؟»: غادي آيزنكوت يمدّ صينية مكدّسة بالهدايا المغلّفة نحو صف من القبعات السوداء الحريدية الموضوعة على كراسي فارغة، مبتسمًا (يمين الشاشة) وبنيامين نتنياهو ممسكًا بطرفَي حبل مقطوع كان يربطه بالقبعات السوداء، ينظر إليه بذهول (يسار الشاشة) (يقوم على: إجابة هوفمان (8) بأن آيزنكوت قدّم تنازلات للحريديم ليصل إلى السلطة ويقصي نتنياهو، وإجابة نهرو جمهور (9) بأن نتنياهو هو من زرع الخلاف مع يهدوت هتوراه)"
+    },
+    "idea_ar": "غادي آيزنكوت يمدّ مبتسمًا صينية مكدّسة بالهدايا المغلّفة نحو صف من القبعات السوداء الحريدية على كراسٍ فارغة (يمين)، وبنيامين نتنياهو يمسك بطرفَي حبل مقطوع كان يربطه بالقبعات وينظر إليه بذهول (يسار).",
+    "basis_ar": "ملاحظة للمراجع: التعليمات تشير إلى إجابتَي هوفمان (8) ونهرو جمهور (9)، لكن مادة الريل لا تضم إلا أربع إجابات. إجابة هوفمان هي [3]، ولا تذكر التنازلات؛ فهي تتحدث عن سعي نتنياهو لدفع نواب مترددين، منهم نائبا الحريديم بروش وستارك، إلى سحب دعمهم للحكومة. وعبارة «نتنياهو هو من زرع بذور الخلاف مع يهدوت هتوراه» قالها وليد العمري في [4] لا نهرو جمهور. فكرة التنازلات (الهدايا) مأخوذة من عنوان محور [4] «لماذا قدم آيزنكوت تنازلات واسعة لأحزاب الحريديم؟». والحبل المقطوع مأخوذ من [4]: نتنياهو زرع الخلاف بنفسه، وعلاقته الشخصية بأرييه درعي من شاس سبب محتمل.",
+    "prompt_en": "Political editorial cartoon, bold clean ink lines with flat colors, no text or letters anywhere. CENTER: a neat row of three or four empty wooden chairs, each with a black wide-brimmed Haredi Orthodox Jewish hat resting on the seat. RIGHT SIDE: Gadi Eisenkot, former Israeli army chief, a lean man in his sixties with a bald head, short grey hair on the sides, and a calm, slightly smug smile. He wears a dark suit and a small blue-and-white Israeli flag pin, and he leans forward to hold out a silver serving tray piled high with gift boxes wrapped in shiny paper and bows toward the hats on the chairs. LEFT SIDE: Benjamin Netanyahu, Israeli prime minister, heavyset with his recognizable swept-back white-grey hair, in a dark suit and blue tie. He holds two frayed ends of a thick rope that has been snapped in the middle. The other half of the rope still lies loosely tied around the chair legs under the black hats. He stares at the broken rope ends in his hands with wide-eyed shock, mouth open. Caricature style, exaggerated expressions, no weapons, no violence, isolated figures with no background scenery.",
+    "relations": [
+      {
+        "a_ar": "آيزنكوت",
+        "verb_ar": "يقدّم صينية هدايا (تنازلات) إلى",
+        "b_ar": "القبعات الحريدية",
+        "basis": [
+          4
+        ],
+        "accusatory": true
+      },
+      {
+        "a_ar": "نتنياهو",
+        "verb_ar": "يمسك حبلًا مقطوعًا كان يربطه بـ",
+        "b_ar": "القبعات الحريدية",
+        "basis": [
+          4
+        ],
+        "accusatory": true
+      }
+    ],
+    "model": "gemini-3.1-flash-image",
+    "scene_pieces": [
+      {
+        "name_ar": "القبعات السوداء الحريدية على الكراسي الفارغة",
+        "element_en": "row of empty wooden chairs each with a black wide-brimmed Haredi hat on the seat, with a loose rope end tied around the chair legs",
+        "trigger_ar": "الحريديم",
+        "enter": "bottom",
+        "z": 1
+      },
+      {
+        "name_ar": "آيزنكوت وصينية الهدايا",
+        "element_en": "Gadi Eisenkot smiling, holding out a silver tray piled with wrapped gift boxes",
+        "trigger_ar": "آيزنكوت",
+        "enter": "right",
+        "z": 3
+      },
+      {
+        "name_ar": "نتنياهو والحبل المقطوع",
+        "element_en": "Benjamin Netanyahu shocked, holding two frayed ends of a snapped rope",
+        "trigger_ar": "إسرائيل",
+        "enter": "left",
+        "z": 2
+      }
+    ],
+    "review": {
+      "reviews": [
+        {
+          "approve": true,
+          "seen": "نتنياهو على اليسار يمسك بذهول طرفَي حبل مقطوع، والحبل يصل إلى أرجل أربعة كراسٍ فارغة عليها قبعات حريدية سوداء، وآيزنكوت على اليمين يمدّ نحوها مبتسمًا صينية مكدّسة بالهدايا المغلّفة.",
+          "issues": "",
+          "prompt_en": ""
+        }
+      ],
+      "draws": 1,
+      "prompts": [
+        "Political editorial cartoon, bold clean ink lines with flat colors, no text or letters anywhere. CENTER: a neat row of three or four empty wooden chairs, each with a black wide-brimmed Haredi Orthodox Jewish hat resting on the seat. RIGHT SIDE: Gadi Eisenkot, former Israeli army chief, a lean man in his sixties with a bald head, short grey hair on the sides, and a calm, slightly smug smile. He wears a dark suit and a small blue-and-white Israeli flag pin, and he leans forward to hold out a silver serving tray piled high with gift boxes wrapped in shiny paper and bows toward the hats on the chairs. LEFT SIDE: Benjamin Netanyahu, Israeli prime minister, heavyset with his recognizable swept-back white-grey hair, in a dark suit and blue tie. He holds two frayed ends of a thick rope that has been snapped in the middle. The other half of the rope still lies loosely tied around the chair legs under the black hats. He stares at the broken rope ends in his hands with wide-eyed shock, mouth open. Caricature style, exaggerated expressions, no weapons, no violence, isolated figures with no background scenery."
+      ]
+    },
+    "layers": [
+      {
+        "name_ar": "القبعات السوداء الحريدية على الكراسي الفارغة",
+        "ok": true,
+        "retried": false,
+        "reasons": [],
+        "exclusive": {
+          "kept": 0.971,
+          "dup": 0.002,
+          "invented": 0.027
+        }
+      },
+      {
+        "name_ar": "نتنياهو والحبل المقطوع",
+        "ok": true,
+        "retried": false,
+        "reasons": [],
+        "exclusive": {
+          "kept": 0.972,
+          "dup": 0.026,
+          "invented": 0.003
+        }
+      },
+      {
+        "name_ar": "آيزنكوت وصينية الهدايا",
+        "ok": true,
+        "retried": false,
+        "reasons": [],
+        "exclusive": {
+          "kept": 0.464,
+          "dup": 0.529,
+          "invented": 0.014
+        }
+      }
+    ],
+    "cost_usd": 0.1726,
+    "scene_path": "drafts/2026-12-10/36315d3a97f8-cartoon-scene.png",
+    "scene_check": {
+      "reasons": [],
+      "inside": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "share": [
+        0.35,
+        0.351,
+        0.3
+      ],
+      "iou": 1.0,
+      "diff": 0.0
+    },
+    "mode": "scene",
+    "pieces": [
+      {
+        "name_ar": "القبعات السوداء الحريدية على الكراسي الفارغة",
+        "person_ar": "",
+        "element_en": "row of empty wooden chairs each with a black wide-brimmed Haredi hat on the seat, with a loose rope end tied around the chair legs",
+        "trigger_ar": "الحريديم",
+        "enter": "bottom",
+        "z": 1,
+        "path": "drafts/2026-12-10/36315d3a97f8-cartoon-0.png",
+        "canvas": true
+      },
+      {
+        "name_ar": "نتنياهو والحبل المقطوع",
+        "person_ar": "بنيامين نتنياهو",
+        "element_en": "Benjamin Netanyahu shocked, holding two frayed ends of a snapped rope",
+        "trigger_ar": "إسرائيل",
+        "enter": "left",
+        "z": 2,
+        "path": "drafts/2026-12-10/36315d3a97f8-cartoon-1.png",
+        "canvas": true
+      },
+      {
+        "name_ar": "آيزنكوت وصينية الهدايا",
+        "person_ar": "غادي آيزنكوت",
+        "element_en": "Gadi Eisenkot smiling, holding out a silver tray piled with wrapped gift boxes",
+        "trigger_ar": "آيزنكوت",
+        "enter": "right",
+        "z": 3,
+        "path": "drafts/2026-12-10/36315d3a97f8-cartoon-2.png",
+        "canvas": true
+      }
+    ],
+    "path": "drafts/2026-12-10/36315d3a97f8-cartoon.png"
+  },
+  "reel_bg": {
+    "url": "https://media.gemini.media/img/large/2026/12/10/2026_12_10_14_32_36_856.webp",
+    "kind": "news_photo",
+    "publisher": "Masrawy",
+    "shows": "رجل بدلة داكنة يقف أمام أعلام إسرائيل وشعار الكنيست وشمعدان ذهبي (المنورة)",
+    "text_checked": true,
+    "judged": true
+  },
+  "hook_candidates": [
+    {
+      "video_id": "QdRC3KXUGzo",
+      "title": "إسرائيليون وجنود احتياط يتظاهرون أمام الكنيست ضد الحكومة الجديدة",
+      "channel": "AlHadath الحدث",
+      "views": 217,
+      "duration": 54,
+      "published": "2026-12-10T15:38:38Z",
+      "views_per_hour": 72.3,
+      "gemini": {
+        "start": 19,
+        "end": 24,
+        "impact": 2,
+        "desc": "تجمع لإسرائيليين ومتظاهرين يرفعون الأعلام أمام الكنيست"
+      }
+    },
+    {
+      "video_id": "yjWlwkQ1zhY",
+      "title": "استنفار أمني وسياسي في إسرائيل قبيل جلسة تنصيب حكومة آيزنكوت وحسم مصير نتنياهو",
+      "channel": "Alghad TV - قناة الغد",
+      "views": 12699,
+      "duration": 286,
+      "published": "2026-12-10T08:23:34Z",
+      "views_per_hour": 1524.6
+    },
+    {
+      "video_id": "WutMTHa43Ys",
+      "title": "نتنياهو يذيع الأذان وسورة الفاتحة عبر مكبرات الصوت في إسرائيل.. ماذا يحدث قبل جلسة الكنيست المرتقبة",
+      "channel": "Alghad TV - قناة الغد",
+      "views": 4382,
+      "duration": 272,
+      "published": "2026-12-10T15:41:13Z",
+      "views_per_hour": 1460.7
+    },
+    {
+      "video_id": "m_p83rldOLw",
+      "title": "بن غفير: أشعر بالمرارة.. أجواء من التوتر والغضب تسيطر على جلسة الكنيست الإسرائيلي",
+      "channel": "العربي - أخبار ",
+      "views": 582,
+      "duration": 50,
+      "published": "2026-12-10T16:16:35Z",
+      "views_per_hour": 194.0
+    }
+  ],
+  "hook_search": {
+    "attempts": [
+      {
+        "broad": false,
+        "window": [
+          "2026-12-08T00:00:00Z",
+          "2026-12-12T00:00:00Z"
+        ],
+        "queries": [
+          {
+            "query": "تصويت الكنيست على حكومة جديدة",
+            "raw": 30,
+            "channel_ok": 11
+          },
+          {
+            "query": "Knesset session vote confidence Eisenkot government",
+            "raw": 30,
+            "channel_ok": 11
+          },
+          {
+            "query": "Haredi protest Jerusalem street Israel",
+            "raw": 11,
+            "channel_ok": 0
+          }
+        ],
+        "duration_ok": 19,
+        "judged_ok": 18,
+        "rejected_channels": [
+          "بالمصادر",
+          "Mehwar TV",
+          "CBN News",
+          "Unholy Podcast",
+          "Cross World News",
+          "Avi Abelow",
+          "تريندات العالم",
+          "FOX 5 New York"
+        ]
+      }
+    ],
+    "gemini_vet": {
+      "checked": 4,
+      "ok": 1,
+      "rejected": [
+        {
+          "video_id": "yjWlwkQ1zhY",
+          "reason": "الفيديو عبارة عن حوار بين مذيعة الأستوديو ومراسلة القناة فقط، ولا يتضمن أي لقطات ميدانية مستقلة وخالية من المراسل أو المذيع."
+        },
+        {
+          "video_id": "WutMTHa43Ys",
+          "reason": "الفيديو عبارة عن استوديو إخباري وتغطية مباشرة للمراسلة طوال الوقت، واللقطات الميدانية تظهر في نافذة منقسمة بجانب المراسلة ولا تملأ كامل الإطار."
+        },
+        {
+          "video_id": "m_p83rldOLw",
+          "reason": "الشاشة مقسمة طولياً طوال الفيديو حيث يظهر المراسل متحدثاً في النصف العلوي، ولا توجد لقطة تملأ كامل الإطار."
+        }
+      ],
+      "errors": 0,
+      "cost": 0.0217
+    },
+    "picked": [
+      "QdRC3KXUGzo",
+      "yjWlwkQ1zhY",
+      "WutMTHa43Ys",
+      "m_p83rldOLw"
+    ]
+  },
+  "broll_plan": [
+    {
+      "scene": 1,
+      "sentence": 0,
+      "text": "في إسرائيل، يسعى رئيس الأركان الأسبق غادي آيزنكوت لتشكيل حكومة بديلة عن حكومة بنيامين نتنياهو بعد انضمام أحزاب الحريديم إلى ائتلافه، ويعرضها غدًا على الكنيست للتصويت على الثقة.",
+      "visual": "",
+      "map": {
+        "countries": [
+          "إسرائيل"
+        ]
+      },
+      "person": {
+        "name_ar": "غادي آيزنكوت",
+        "name_en": "Gadi Eisenkot"
+      }
+    },
+    {
+      "scene": 2,
+      "sentence": 0,
+      "text": "كم صوتا يضمن آيزنكوت لنيل ثقة الكنيست وتشكيل الحكومة؟",
+      "visual": ""
+    },
+    {
+      "scene": 5,
+      "sentence": 0,
+      "text": "هل تستطيع المعارضة إسقاط حكومة آيزنكوت بعد نيلها الثقة؟",
+      "visual": ""
+    },
+    {
+      "scene": 7,
+      "sentence": 0,
+      "text": "لماذا قدم آيزنكوت تنازلات واسعة لأحزاب الحريديم؟",
+      "visual": ""
+    }
+  ],
+  "cost_script": {
+    "claude": {
+      "claude-sonnet-5": 0.27534,
+      "claude-haiku-5-5": 0.00306,
+      "claude-opus-5": 0.12035,
+      "claude-opus-5-5": 0.04897
+    },
+    "gemini": 0.2367
+  },
+  "review_issue": 2164,
+  "stage2_issue": 2164
+}
