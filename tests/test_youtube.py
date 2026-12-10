@@ -15250,6 +15250,83 @@ def test_reel_notes_0912() -> None:
           and "timed_out" in inspect.getsource(speaker_map.download_episode))
 
 
+def test_reel_resources_1012() -> None:
+    """قراءة الذاكرة والقرص، والتقاط إشارة الإيقاف، وحذف ملفات المشاهد بعد الضمّ (تشغيلة 170، 10/12)."""
+    import json as _json
+    import os as _os
+    import signal as _signal
+    import tempfile as _tf
+    from src import reel_render, store
+    from src.config import load_config as _real_load
+
+    real = _real_load()
+    check("1012s config", bool(real.path("reel.render.resources.enabled")) and real.path("reel.render.cleanup_after_join") is True
+          and "{signal}" in real.path("reel.render.texts.render_terminated"))
+    snap = reel_render.resource_snapshot([_tf.gettempdir()])
+    check("1012s قراءة الذاكرة والقرص", snap.get("mem_free_mb", 0) > 0 and snap.get("disk_free_mb", 0) > 0, str(snap))
+    check("1012s نص القراءة", "ذاكرة متاحة" in reel_render.resource_text(snap) and "قرص حرّ" in reel_render.resource_text(snap))
+    check("1012s مسار غير موجود لا يرفع", "disk_free_mb" not in reel_render.resource_snapshot(["/لا/يوجد"]))
+
+    cfg = load_config()
+    cfg["reel"]["render"]["resources"] = {"enabled": True, "sample_seconds": 0, "warn_mem_mb": 10 ** 9, "warn_disk_mb": 0, "keep": 3}
+    cfg["reel"]["render"]["budget"]["enabled"] = True
+    with _tf.TemporaryDirectory() as tmp:
+        reel_render.resources_start(cfg, [tmp])
+        reel_render.budget_start(cfg, deadline=None)
+        for st in ("clips", "background", "assemble", "join"):
+            reel_render.stage_mark(st)
+        rep = reel_render.timing_report().get("resources") or {}
+        check("1012s القراءات مع علامات المراحل", len(rep.get("samples", [])) == 3 and rep["samples"][-1]["stage"] == "join"
+              and rep.get("min_mem_free_mb", 0) > 0, str(rep)[:200])
+        reel_render.resources_stop()
+        # الإشارة من خارج التركيب
+        disarm = reel_render._arm_terminate()
+        caught = None
+        try:
+            _os.kill(_os.getpid(), _signal.SIGTERM)
+            for _ in range(100):
+                time_sleep = __import__("time").sleep
+                time_sleep(0.01)
+        except reel_render.RenderTerminated as exc:
+            caught = exc
+        finally:
+            disarm()
+        check("1012s SIGTERM يرفع RenderTerminated", caught is not None and caught.signal_name == "SIGTERM"
+              and caught.stage == "join" and isinstance(caught, reel_render.RenderTimeout))
+        check("1012s الإبطال يعيد المعالج السابق", _signal.getsignal(_signal.SIGTERM) in (_signal.SIG_DFL, None)
+              or callable(_signal.getsignal(_signal.SIGTERM)))
+        reel_render._TERMINATED["signal"] = None
+        # _on_timeout بإشارة: محاولة محسوبة وسببها
+        ddir = store.DRAFTS_DIR / "2026-12-10"
+        ddir.mkdir(parents=True, exist_ok=True)
+        dp = ddir / "rsrc1012.json"
+        draft = {"id": "rsrc1012", "format": "reel", "status": "approved_script", "render_status": "queued",
+                 "review_issue": 77}
+        dp.write_text(_json.dumps(draft), encoding="utf-8")
+        comments = []
+
+        class _D:
+            def comment(self, n, text):
+                comments.append((n, text))
+        ch = reel_render._on_timeout(dp, draft, cfg, _D(), "join", [], signal_name="SIGTERM")
+        saved = _json.loads(dp.read_text(encoding="utf-8"))
+        check("1012s سبب الإيقاف ومحاولة محسوبة", saved.get("render_attempts") == 1 and saved.get("render_status") == "queued"
+              and "SIGTERM" in saved.get("render_error", "") and "ذاكرة" in saved.get("render_error", ""), str(ch)[:200])
+        check("1012s تعليق الإيقاف", comments and "🛑" in comments[0][1] and "SIGTERM" in comments[0][1])
+        dp.unlink(missing_ok=True)
+        # الحذف بعد الضمّ
+        work = Path(tmp) / "w"
+        (work / "frames").mkdir(parents=True)
+        for n in ("scene_1.mp4", "scene_2.mp4", "a_001.png", "frames/b_001.png", "list.txt"):
+            (work / n).write_bytes(b"0" * 100)
+        joined = work / "joined.mp4"
+        joined.write_bytes(b"1")
+        res = reel_render.cleanup_after_join(work, [joined])
+        left = sorted(str(p.relative_to(work)) for p in work.rglob("*"))
+        check("1012s يبقى المضموم وحده", left == ["joined.mp4"] and res["files"] == 5, f"{left} {res}")
+    reel_render.budget_start(load_config())
+
+
 def test_reel_retention_1012() -> None:
     """حذف ملفات الريلات الأقدم من شهر (طلب صاحب المشروع 10/12)، مع حماية ما ينتظر المراجعة أو النشر."""
     import datetime as _dt

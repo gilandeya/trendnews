@@ -55,6 +55,15 @@ class RenderTimeout(BaseException):
         self.stage = stage
 
 
+class RenderTerminated(RenderTimeout):
+    """أوقف شيءٌ من خارج التركيب عمليته بإشارة (تشغيلة 170، 10/12: خرجت برمز 143 في منتصف مشهد بلا أي سطر خطأ، فلم يُكتب سبب
+    ولم تُحسب محاولة). يُعامَل كبلوغ الموعد: محاولة محسوبة وتعليق، وسببه الإشارة وآخر قراءة للذاكرة والقرص."""
+
+    def __init__(self, stage: str, signal_name: str):
+        super().__init__(stage)
+        self.signal_name = signal_name
+
+
 def deadline_from(uptime: float, now: float, job_minutes: float, reserve_minutes: float) -> float:
     """موعد التوقف (وقت الحائط) من عمر الآلة (دالة خالصة): آلة Actions المستضافة جديدة لكل وظيفة، فعمرها عمر الوظيفة."""
     return now - float(uptime) + (float(job_minutes) - float(reserve_minutes)) * 60.0
@@ -87,6 +96,7 @@ def budget_start(cfg, deadline: float | None = None) -> None:
     on = bool(cfg.path("reel.render.budget.enabled", False))
     _BUDGET["start"] = time.monotonic() if on else None
     _BUDGET["skipped"], _BUDGET["timing"], _BUDGET["stage"] = [], [], ""
+    _BUDGET["cfg"] = cfg   # قراءة الذاكرة والقرص مع كل علامة مرحلة (10/12)
     _BUDGET["deadline"] = (deadline if deadline is not None else job_deadline(cfg)) if on else None
     floor = None
     if _BUDGET["deadline"] is not None:
@@ -105,6 +115,8 @@ def stage_mark(stage: str, detail: str = "") -> None:
     _BUDGET["timing"].append([stage + (f" {detail}" if detail else ""), minutes])
     log.info("⏱️ %.1f د من التركيب%s · %s %s", minutes,
              f" · يبقى {left / 60:.0f} د" if left is not None else "", stage, detail)
+    if _BUDGET.get("cfg") is not None:
+        _note_resources(_BUDGET["cfg"], stage + (f" {detail}" if detail else ""))
 
 
 def timing_report() -> dict:
@@ -112,8 +124,10 @@ def timing_report() -> dict:
     if _BUDGET.get("start") is None or not _BUDGET["timing"]:
         return {}
     left = time_left()
+    res = resources_report()
     return {"minutes": round((time.monotonic() - float(_BUDGET["start"])) / 60.0, 1), "stages": list(_BUDGET["timing"]),
-            **({"left_minutes": round(left / 60.0, 1)} if left is not None else {})}
+            **({"left_minutes": round(left / 60.0, 1)} if left is not None else {}),
+            **({"resources": res} if res else {})}
 
 
 def budget_over(cfg, stage: str, notes: list | None = None) -> bool:
@@ -153,6 +167,174 @@ def reserve_downloads(cfg, stage: str):
     at = float(_BUDGET["deadline"]) - mins * 60.0
     reel_clips.set_deadline(at if prev is None else min(float(prev), at))
     return lambda: reel_clips.set_deadline(prev)
+
+
+# الذاكرة والقرص أثناء التركيب (تشغيلة 170، 10/12): أُوقف التركيب من خارجه بلا أثر، والمرجَّح أن آلة Actions نفدت ذاكرتها أو امتلأ
+# قرصها، ولا شيء في السجل يقول أيهما. كل علامة مرحلة تقرأ الاثنين، وخيط جانبي يقرؤهما كل sample_seconds لأن الموت وقع وسط مشهد
+# بلا علامة مرحلة ساعتين ونصفًا. أرقام وحدها، تُحفظ في render_timing.resources
+_RESOURCES: dict = {"paths": [], "samples": [], "min_mem": None, "min_disk": None, "last": None, "stop": None}
+
+
+def resource_snapshot(paths: list | None = None) -> dict:
+    """ذاكرة الآلة المتاحة (MemAvailable، ومعها ما تستعمله العمليات كلها: ffmpeg والمفرِّغ لا هذه العملية وحدها) وأقل مساحة
+    حرّة على أقراص المسارات المعطاة، بالميغابايت. ما تعذّرت قراءته يغيب ولا يرفع."""
+    out: dict = {}
+    try:
+        info = {}
+        for line in Path("/proc/meminfo").read_text().splitlines():
+            key, _, rest = line.partition(":")
+            if rest.strip():
+                info[key] = int(rest.split()[0])
+        if "MemAvailable" in info:
+            out["mem_free_mb"] = round(info["MemAvailable"] / 1024)
+            if "MemTotal" in info:
+                out["mem_used_mb"] = round((info["MemTotal"] - info["MemAvailable"]) / 1024)
+        if "SwapTotal" in info and "SwapFree" in info and info["SwapTotal"]:
+            out["swap_used_mb"] = round((info["SwapTotal"] - info["SwapFree"]) / 1024)
+    except Exception:  # noqa: BLE001 -- خارج لينكس لا meminfo
+        pass
+    free = []
+    for p in paths or []:
+        try:
+            free.append(shutil.disk_usage(p).free)
+        except Exception:  # noqa: BLE001
+            continue
+    if free:
+        out["disk_free_mb"] = round(min(free) / 1048576)
+    return out
+
+
+def resource_text(snap: dict) -> str:
+    parts = []
+    if "mem_free_mb" in snap:
+        parts.append(f"ذاكرة متاحة {snap['mem_free_mb']} MB" + (f" (مستعملة {snap['mem_used_mb']})" if "mem_used_mb" in snap else ""))
+    if snap.get("swap_used_mb"):
+        parts.append(f"swap {snap['swap_used_mb']} MB")
+    if "disk_free_mb" in snap:
+        parts.append(f"قرص حرّ {snap['disk_free_mb']} MB")
+    return " · ".join(parts)
+
+
+def _note_resources(cfg, label: str) -> dict:
+    """يقرأ الذاكرة والقرص ويحفظ أقلهما ويكتب سطرًا في سجل Actions، وتحذيرًا ::warning:: حين ينزل أحدهما تحت حدّه."""
+    rc = cfg.path("reel.render.resources") or {}
+    if not rc.get("enabled"):
+        return {}
+    snap = resource_snapshot(_RESOURCES.get("paths"))
+    if not snap:
+        return {}
+    minutes = None
+    if _BUDGET.get("start") is not None:
+        minutes = round((time.monotonic() - float(_BUDGET["start"])) / 60.0, 1)
+    _RESOURCES["last"] = dict(snap, stage=label, **({"minute": minutes} if minutes is not None else {}))
+    for key, slot in (("mem_free_mb", "min_mem"), ("disk_free_mb", "min_disk")):
+        if key in snap and (_RESOURCES[slot] is None or snap[key] < _RESOURCES[slot]):
+            _RESOURCES[slot] = snap[key]
+    samples = _RESOURCES["samples"]
+    samples.append(_RESOURCES["last"])
+    keep = int(rc.get("keep", 60) or 60)
+    if len(samples) > keep:
+        del samples[: len(samples) - keep]
+    log.info("📈 %s · %s", label, resource_text(snap))
+    low = []
+    if "mem_free_mb" in snap and snap["mem_free_mb"] < float(rc.get("warn_mem_mb", 0) or 0):
+        low.append("الذاكرة")
+    if "disk_free_mb" in snap and snap["disk_free_mb"] < float(rc.get("warn_disk_mb", 0) or 0):
+        low.append("القرص")
+    if low:
+        print(f"::warning::تركيب الريل: نقص {' و'.join(low)} عند {label} — {resource_text(snap)}", flush=True)
+    return snap
+
+
+def resources_start(cfg, paths: list) -> None:
+    """يبدأ قراءة الذاكرة والقرص لتركيب واحد، وخيطًا جانبيًا يقرؤهما كل sample_seconds حتى resources_stop."""
+    import threading
+    resources_stop()
+    _RESOURCES.update({"paths": [str(p) for p in paths if p], "samples": [], "min_mem": None, "min_disk": None, "last": None})
+    rc = cfg.path("reel.render.resources") or {}
+    if not rc.get("enabled"):
+        return
+    every = float(rc.get("sample_seconds", 0) or 0)
+    if every <= 0:
+        return
+    stop = threading.Event()
+    _RESOURCES["stop"] = stop
+
+    def _loop():
+        while not stop.wait(every):
+            try:
+                _note_resources(cfg, _BUDGET.get("stage") or "?")
+            except Exception:  # noqa: BLE001
+                pass
+    threading.Thread(target=_loop, name="reel-resources", daemon=True).start()
+
+
+def resources_stop() -> None:
+    stop = _RESOURCES.get("stop")
+    if stop is not None:
+        stop.set()
+    _RESOURCES["stop"] = None
+
+
+def resources_report() -> dict:
+    """ما يُحفظ في render_timing.resources: أقل ذاكرة متاحة وأقل قرص حرّ وآخر قراءة وآخر القراءات."""
+    if not _RESOURCES.get("samples"):
+        return {}
+    out = {k: v for k, v in (("min_mem_free_mb", _RESOURCES["min_mem"]), ("min_disk_free_mb", _RESOURCES["min_disk"]),
+                             ("last", _RESOURCES["last"])) if v is not None}
+    out["samples"] = list(_RESOURCES["samples"])
+    return out
+
+
+# الإشارة التي أوقفت التركيب من خارجه: main يقف بعدها ولا يبدأ ريلًا آخر
+_TERMINATED: dict = {"signal": None}
+
+
+def _arm_terminate():
+    """SIGTERM وSIGINT يرفعان RenderTerminated في الخيط الرئيس فيُسجَّل السبب والمحاولة (render_draft). يعيد دالة الإبطال.
+    خارج الخيط الرئيس لا شيء."""
+    import signal
+    import threading
+    if threading.current_thread() is not threading.main_thread():
+        return lambda: None
+
+    def _stop(signum, frame):  # noqa: ARG001
+        name = signal.Signals(signum).name
+        _TERMINATED["signal"] = name
+        raise RenderTerminated(_BUDGET.get("stage") or "", name)
+    prev = {}
+    for sig in (signal.SIGTERM, signal.SIGINT):
+        try:
+            prev[sig] = signal.signal(sig, _stop)
+        except (ValueError, OSError):
+            continue
+
+    def _disarm():
+        for sig, handler in prev.items():
+            try:
+                signal.signal(sig, handler)
+            except (ValueError, OSError):
+                pass
+    return _disarm
+
+
+def cleanup_after_join(tmp: Path, keep: list) -> dict:
+    """يحذف ملفات المشاهد المؤقتة بعد ضمّها (طلب صاحب المشروع 10/12): ملفات كل مشهد وإطاراتها PNG والمقاطع الخام لا يحتاجها
+    ما بعد الضمّ، والتمريرة الأخيرة تقرأ الملف المضموم وحده (والشعار تعيد قصّه)؛ بقاؤها يملأ قرص الآلة حتى نهاية التركيب.
+    يعيد عدد ما حُذف وحجمه."""
+    kept = {Path(k).resolve() for k in keep}
+    count, size = 0, 0
+    for f in sorted(Path(tmp).rglob("*"), key=lambda x: len(x.parts), reverse=True):
+        try:
+            if f.is_file() and f.resolve() not in kept:
+                size += f.stat().st_size
+                f.unlink()
+                count += 1
+            elif f.is_dir() and not any(f.iterdir()):
+                f.rmdir()
+        except OSError:
+            continue
+    return {"files": count, "mb": round(size / 1048576)}
 
 
 def _arm_watchdog(deadline: float | None):
@@ -10001,6 +10183,12 @@ def _render(path: Path, draft: dict, cfg, deps: Deps, reels_dir: Path, tmp: Path
     join_info: dict = {}
     stage_mark("join")
     joined = _join(scene_files, kinds, durs, cfg, deps, tmp, join_info)
+    if rcfg.get("cleanup_after_join"):
+        sfx_events_pre = sfx_timeline(scene_files, join_info.get("starts") or [])
+        freed = cleanup_after_join(tmp, [joined])
+        log.info("🧹 حُذفت ملفات المشاهد المؤقتة بعد الضمّ: %s ملفًا (%s MB)", freed["files"], freed["mb"])
+    else:
+        sfx_events_pre = None
 
     rel_dir = f"{path.parent.name}"
     dest = reels_dir / rel_dir / f"{path.stem}.mp4"
@@ -10008,7 +10196,7 @@ def _render(path: Path, draft: dict, cfg, deps: Deps, reels_dir: Path, tmp: Path
     # التمريرة الأخيرة تكتب إلى ملف مؤقت لا إلى dest: dest هو ملف الريل السابق نفسه، وفشل حارس المدة يجب ألا يُتلفه
     final = tmp / "final.mp4"
     stage_mark("final")
-    sfx_events = sfx_timeline(scene_files, join_info.get("starts") or [])
+    sfx_events = sfx_events_pre if sfx_events_pre is not None else sfx_timeline(scene_files, join_info.get("starts") or [])
     music = _final_pass(joined, final, kinds, durs, cfg, deps, tmp, draft, sfx=sfx_events)
     if sfx_events:
         draft["render_sfx"] = [{"t": t, "effect": e} for t, e in sfx_events]
@@ -10324,7 +10512,8 @@ def _comment_text(cfg, draft: dict, result: dict, dropped: list, approx: list | 
     return text
 
 
-def _on_timeout(path: Path, draft: dict, cfg, deps: Deps, stage: str, renders: list) -> dict:
+def _on_timeout(path: Path, draft: dict, cfg, deps: Deps, stage: str, renders: list,
+                signal_name: str | None = None) -> dict:
     """بلغ التركيب موعد التوقف (19/11): يُسجَّل كمحاولة فاشلة بمرحلته ودقائقه ويُعلَّق، ويُعاد في التشغيلة التالية حتى
     max_attempts. قبله كانت Actions تقتل الوظيفة فلا يُكتب شيء، ويعود الريل queued بلا محاولة محسوبة فيُقتل كل مرة بلا نهاية.
     مقاطعه المنزَّلة باقية في المخبأ فتبدأ التشغيلة التالية من بعدها."""
@@ -10332,19 +10521,30 @@ def _on_timeout(path: Path, draft: dict, cfg, deps: Deps, stage: str, renders: l
     label = (cfg.path("reel.render.budget.labels") or {}).get(stage.split(" ")[0], stage) or "?"
     timing = timing_report()
     minutes = round(float(timing.get("minutes", 0) or 0))
-    reason = t["render_timeout"].format(stage=label, minutes=minutes)
+    # أوقفته إشارة من خارجه (10/12): السبب الإشارة وآخر قراءة للذاكرة والقرص، لا «موعد التوقف»
+    last = (_RESOURCES.get("last") or {}) if signal_name else {}
+    if signal_name:
+        snap = _note_resources(cfg, label) or last
+        res = resource_text(snap) if snap else ""
+        reason = t["render_terminated"].format(signal=signal_name, stage=label, minutes=minutes,
+                                               resources=res or t.get("resources_unknown", "?"))
+        # سطر في ملخص التشغيلة: إن ماتت الآلة قبل الإيداع يبقى أثره في Actions نفسها
+        print(f"::error::{reason}", flush=True)
+    else:
+        reason = t["render_timeout"].format(stage=label, minutes=minutes)
     limit = int(cfg.path("reel.render.max_attempts", 3))
     attempts = int(draft.get("render_attempts") or 0) + 1
     status = "queued" if attempts < limit else "failed"
     changes = {"render_status": status, "render_attempts": attempts, "render_error": reason,
                **({"render_timing": timing} if timing else {}), **({"cost_renders": renders} if renders else {})}
-    log.warning("تجاوز تركيب الريل %s موعد التوقف في مرحلة %s", path.stem, label)
+    log.warning("توقّف تركيب الريل %s في مرحلة %s: %s", path.stem, label, reason)
     try:
         store.update_draft(path, **changes)
     except Exception as exc:  # noqa: BLE001
         log.warning("تعذّر حفظ مسودة الريل بعد التوقف: %s", str(exc)[:150])
-    text = t["comment_render_timeout"].format(stage=label, minutes=minutes, n=attempts, max=limit,
-                                              cached=len(set(_CLIP_CACHE.get("used") or [])))
+    text = t["comment_render_terminated" if signal_name else "comment_render_timeout"].format(
+        stage=label, minutes=minutes, n=attempts, max=limit, cached=len(set(_CLIP_CACHE.get("used") or [])),
+        signal=signal_name or "", reason=reason)
     if status == "failed":
         text += "\n" + t["comment_render_timeout_final"]
     if timing.get("stages"):
@@ -10387,7 +10587,14 @@ def render_draft(path: Path, draft: dict, cfg, deps: Deps | None = None, *, reel
 
     deadline = job_deadline(cfg) if cfg.path("reel.render.budget.enabled", False) else None
     _cache_open(cfg, reels_dir)
-    disarm = _arm_watchdog(deadline)
+    disarm_alarm = _arm_watchdog(deadline)
+    disarm_term = _arm_terminate()
+    resources_start(cfg, [tmp, reels_dir])
+
+    def disarm():
+        disarm_alarm()
+        disarm_term()
+        resources_stop()
     try:
         result = {"render_status": "rendered", **_render(path, draft, cfg, deps, reels_dir, tmp, dropped, approx, notes)}
         if timing := timing_report():
@@ -10395,7 +10602,7 @@ def render_draft(path: Path, draft: dict, cfg, deps: Deps | None = None, *, reel
         _cache_clear_used()     # نجح التركيب: مقاطعه في المخبأ لم تعد لازمة فلا تُرفع إلى المستودع الخاص
     except RenderTimeout as exc:
         disarm()
-        return _on_timeout(path, draft, cfg, deps, exc.stage, _cost_renders())
+        return _on_timeout(path, draft, cfg, deps, exc.stage, _cost_renders(), signal_name=getattr(exc, "signal_name", None))
     except ClipDownloadFailed as exc:
         # لا ريل ناقص: لا ملف جديد ولا مساس بـreel_file السابق؛ يُعاد في التشغيلة التالية حتى max_attempts
         shutil.rmtree(tmp, ignore_errors=True)
@@ -10704,6 +10911,10 @@ def main(argv: list[str] | None = None) -> int:
                 break
             res = render_draft(path, draft, cfg)
             print(f"{path.stem}: {res['render_status']} {res.get('render_error', '')}")
+            if _TERMINATED["signal"]:
+                # أُوقفت العملية من خارجها: لا يبدأ ريل آخر، والخروج بفشل كي تظهر الخطوة فاشلة
+                print(f"أُوقف التركيب بإشارة {_TERMINATED['signal']} فلم يُبدأ ريل آخر")
+                return 143
         if not batch:
             print("لا ريل منتظر التركيب")
     return 0

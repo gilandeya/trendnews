@@ -86,6 +86,9 @@ def load_config(path=None):
     if isinstance(rr.get("render"), dict):
         # حذف الريلات القديمة (10/12) لا يمسّ مجلدات الاختبارات القديمة
         rr["render"]["retention"] = {"enabled": False}
+        # قراءة الذاكرة والقرص وحذف ملفات المشاهد بعد الضمّ (10/12): الاختبارات القديمة تفحص ملفات المجلد المؤقت بعد التركيب
+        rr["render"]["resources"] = {"enabled": False}
+        rr["render"]["cleanup_after_join"] = False
         if isinstance(rr["render"].get("exact"), dict):
             rr["render"]["exact"]["verified_window"] = False
         if isinstance(rr["render"].get("reveal"), dict):
