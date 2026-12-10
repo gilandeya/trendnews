@@ -12427,6 +12427,8 @@ def test_reel_footage_bg_2116() -> None:
     check("2116: الجولة مطفأة ← لا بحث ثالث", "footage" not in asked[asked2:]
           and [c["video_id"] for c in draft2["hook_candidates"]] == ["s1", "s2"], asked[asked2:])
     check("2116: لا بلاطات ولا مقدمة مع الخلفية المتصلة", not reel_render.panel_tiles(cfg) and reel_script.panel_intro(cfg) == 0)
+    # يفحص الأمر الواحد للوحة؛ تقسيمها مشهدًا لكل إجابة (تشغيلة 173) له اختباره
+    cfg["reel"]["render"]["panel"]["segment_members"] = False
     cmds = []
     with tempfile.TemporaryDirectory() as td:
         tmp = Path(td)
@@ -15493,3 +15495,66 @@ def test_reel_retention_1012() -> None:
         cfg["reel"]["render"]["retention"] = {**rc, "keep_days": 5}
         reel_render.prune_old_reels(cfg, base, today)
         check("1012r لا أقل من 30 يومًا", (base / "2026-11-12" / "ddd444.mp4").exists())
+
+
+def test_reel_panel_segments_173() -> None:
+    """لوحة الإجابات فوق الخلفية المتصلة مشهدًا لكل إجابة (تشغيلة 173): أمر واحد لثلاث إجابات بلغت ذاكرته 9 GB لأن طبقات الإجابات
+    اللاحقة تُفتح من أول المشهد وتتكدس حتى يحين زمنها. مع المفتاح: أمر لكل إجابة لا يحمل إلا مقطعها، وخلفيته من زمنها، ثم ضمّ بلا ترميز."""
+    import tempfile as _tf
+    from pathlib import Path as _P
+    import numpy as np
+    from PIL import Image
+    from src import reel_render
+    from src.config import load_config as _real_load
+    from tests.helpers import continuous_bg_cfg
+
+    check("173a config", _real_load().path("reel.render.panel.segment_members") is True)
+    check("173a الاختبارات القديمة بأمر واحد", load_config().path("reel.render.panel.segment_members") is False)
+
+    def run_for(on: bool):
+        cfg = continuous_bg_cfg(load_config())
+        cfg["reel"]["render"]["continuous_bg"]["panel_tiles"] = False
+        cfg["reel"]["render"]["panel"]["segment_members"] = on
+        cmds: list = []
+
+        def run(cmd):
+            cmds.append([str(x) for x in cmd])
+            _P(cmd[-1]).parent.mkdir(parents=True, exist_ok=True)
+            _P(cmd[-1]).write_bytes(b"x")
+        deps = reel_render.Deps(
+            download_clip=lambda *a, **k: {"tier": "a", "bytes": 1, "failures": []},
+            synthesize=lambda t, v: {"ok": True, "audio": b"mp3", "chars": len(t)}, diacritize=lambda t: (t, None), run=run,
+            probe=lambda p: 6.0, sleep=lambda s: None, streams=lambda p: {"video", "audio"}, faces=lambda f, fr: (1920, 1080, []),
+            frames=lambda p, fr: [np.full((1080, 1920), 100, np.uint8)] * len(fr), read_chyron=lambda f, c: None).resolved(cfg)
+        with _tf.TemporaryDirectory() as tmp:
+            d = _P(tmp)
+            bg = d / "nar_bg.png"
+            Image.new("RGB", (4000, 1920), (10, 20, 30)).save(bg)
+            plan = reel_render.pingpong_plan(cfg, 4000, 1920, 2000)
+            members, clips = [], {}
+            for k in range(3):
+                members.append((k + 5, {"kind": "clip", "q": 1, "point_id": f"p{k}", "channel_display": f"قناة {k}",
+                                        "quote_arabic": "كلام المتحدث هنا"}))
+                clips[k + 5] = {"file": d / f"clip_{k + 5}.mp4", "seconds": 10.0 + k}
+            total = reel_render._panel_scene(members, clips, d / "scene_05.mp4", cfg, deps, d, {}, [], nar_bg=bg, nar_plan=plan,
+                                             bg_start=20.0, progress=(1, 2))
+        return cmds, total
+
+    def clip_files(c):
+        return sorted({c[i + 1] for i, a in enumerate(c) if a == "-i" and "clip_" in c[i + 1]})
+
+    on, t_on = run_for(True)
+    off, t_off = run_for(False)
+    scenes_on = [c for c in on if "-filter_complex" in c]
+    scenes_off = [c for c in off if "-filter_complex" in c]
+    check("173a بلا المفتاح: أمر واحد بالمقاطع الثلاثة", len(scenes_off) == 1 and len(clip_files(scenes_off[0])) == 3,
+          str([clip_files(c) for c in scenes_off]))
+    check("173a مع المفتاح: أمر لكل إجابة بمقطعها وحده", len(scenes_on) == 3 and all(len(clip_files(c)) == 1 for c in scenes_on)
+          and [clip_files(c)[0].rsplit("/", 1)[-1] for c in scenes_on] == ["clip_5.mp4", "clip_6.mp4", "clip_7.mp4"],
+          str([clip_files(c) for c in scenes_on]))
+    # الخلفية متصلة: تعبير crop لكل إجابة يبدأ من زمنها في المشهد (20، 30، 41)
+    fc = [c[c.index("-filter_complex") + 1] for c in scenes_on]
+    check("173a الخلفية من زمن كل إجابة", all(f"(t+{x:.3f})" in f for f, x in zip(fc, (20.0, 30.0, 41.0))), str([f[:200] for f in fc]))
+    concat = [c for c in on if "concat" in c and "-c" in c and "copy" in c]
+    check("173a الضمّ بلا ترميز إلى المشهد", len(concat) == 1 and concat[0][-1].endswith("scene_05.mp4"), str(concat))
+    check("173a المدة نفسها", abs(t_on - t_off) < 1e-6 and abs(t_on - 33.0) < 1e-6, f"{t_on} {t_off}")

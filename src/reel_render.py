@@ -7180,7 +7180,8 @@ def _audio_input(add, path, cfg, same: int) -> int:
 
 def _panel_scene_once(members: list[tuple[int, dict]], clips: dict, out: Path, cfg, deps: Deps, tmp: Path, speakers: dict,
                       notes: list, nar_bg: Path | None = None, nar_plan: dict | None = None, bg_start: float = 0.0,
-                      progress: tuple | None = None) -> float:
+                      progress: tuple | None = None, prev: tuple | None = None, sfx_out: Path | None = None,
+                      sfx_offset: float = 0.0) -> float:
     """لوحة إجابات السؤال (Issue #1615، P2c-1): مقاطع السؤال الواحد في سيناريو v2 مشهد واحد بأمر ffmpeg واحد. البلاطات (n ≥ 2) تتحرك
     كلها صامتة طوال اللوحة (-stream_loop) تحت تظليل كحلي panel.grid_dim، والإجابة النشطة وحدها في الإطار البارز الثابت بصوتها: مدخل
     ثانٍ لمقطعها بلا تكرار يبدأ عند a_k ويُركَّب بـbetween(t,a_k,b_k). n = 1 بلا بلاطات: خلفية الراوي المتحركة من حيث انتهت بطاقة
@@ -7205,6 +7206,8 @@ def _panel_scene_once(members: list[tuple[int, dict]], clips: dict, out: Path, c
     # القضية 2116 (طلب صاحب المشروع): مع الخلفية المتصلة لا بلاطات لفيديوهات التحليل؛ الإجابات تتتابع في الإطار البارز فوق فيديو
     # الحدث نفسه كإجابة واحدة، فتبقى الخلفية منسجمة من أول الريل إلى آخره
     on_track = n >= 2 and nar_bg is not None and nar_plan is not None and not panel_tiles(cfg)
+    if on_track and cfg.path("reel.render.panel.segment_members", False):
+        return _panel_segments(members, clips, out, cfg, deps, tmp, speakers, notes, nar_bg, nar_plan, bg_start, progress)
     pop = n >= 2 and not on_track
     # لوحة n ≥ 2 تبدأ بـintro صامتة تُعرَّف فيها القنوات على البلاطات قبل أي كلام؛ n = 1 بلا مقدمة فتبقى حرفًا كما كانت
     intro = float(cfg.path("reel.render.panel.intro")) if pop else 0.0
@@ -7273,17 +7276,18 @@ def _panel_scene_once(members: list[tuple[int, dict]], clips: dict, out: Path, c
         fidx.append(fi)
         rnd = _round_inputs(cfg, fw, fh, tmp, add, a, float(clips[i]["seconds"]), k)
         if not pop and spark[k]:
-            prev_text = _spark_text(members[k - 1][1], clips[members[k - 1][0]]) if k else ""
+            pk = members[k - 1] if k else prev
+            prev_text = _spark_text(pk[1], clips[pk[0]]) if pk else ""
             cur, fx_list = _spark_window(vg, add, cur, k, fi, prepared[k][1], clips[i], starts[k], lay["frame"], members[k][1],
                                          spark[k], prev_text, prepared[k][2][1], cfg, tmp)
             spark_fx.append((starts[k], fx_list))
-            _spark_sfx(out, starts[k], spark[k], cfg)
+            _spark_sfx(sfx_out or out, sfx_offset + starts[k], spark[k], cfg)
             continue
         if not pop and lux[k]:
             end_k = starts[k] + float(clips[i]["seconds"])
             cur = _lux_window(vg, add, cur, k, fi, prepared[k][1], clips[i], rnd, starts[k], end_k,
                               lay["frame"], members[k][1], progress, cfg, tmp)
-            _lux_sfx(out, starts[k], end_k, progress, cfg)
+            _lux_sfx(sfx_out or out, sfx_offset + starts[k], sfx_offset + end_k, progress, cfg)
             continue
         if not pop:
             vg.append(f"[{fi}:v]{_video_prefix(clips[i])}{prepared[k][1]},scale={fw}:{fh},fps={fps},setpts=PTS-STARTPTS+{a}/TB{rnd}[f{k}];"
@@ -7378,6 +7382,29 @@ def _panel_scene_once(members: list[tuple[int, dict]], clips: dict, out: Path, c
     spans = [(i, starts[k] + grow, starts[k] + float(clips[i]["seconds"]) - shrink) for k, (i, _) in enumerate(members)]
     _check_frame_faces(out, spans, lay["frame"], members, clips, cfg, deps, notes)
     return total
+
+
+def _panel_segments(members: list[tuple[int, dict]], clips: dict, out: Path, cfg, deps: Deps, tmp: Path, speakers: dict,
+                    notes: list, nar_bg: Path, nar_plan: dict, bg_start: float, progress: tuple | None) -> float:
+    """لوحة إجابات السؤال فوق الخلفية المتصلة مشهدًا لكل إجابة ثم ضمّها (تشغيلة 173): أمر ffmpeg واحد لكل الإجابات بلغت ذاكرته 9 GB
+    لريل بثلاث إجابات، لأن طبقات الإجابة الثانية والثالثة (مقطعها وقناعها وطبقة الضوء والترجمة) تُفتح من أول المشهد مزاحةً بـa_k فتتكدس
+    إطاراتها في طوابير المرشحات حتى يحين زمنها. الإجابات هنا تتتابع بلا تداخل ولا بلاطات، فكل إجابة مشهد وحده بمدخلاته وحدها، والخلفية من
+    زمنها (bg_start + بدايتها) فتتصل، ونقطة الضوء تنطلق من ترجمة السابقة (prev)، والمؤثرات تُسجَّل على المشهد كله بزمنها فيه."""
+    parts, acc = [], 0.0
+    for k, member in enumerate(members):
+        seg = out.with_name(f"{out.stem}_m{k}{out.suffix}")
+        acc += _panel_scene_once([member], clips, seg, cfg, deps, tmp, speakers, notes, nar_bg, nar_plan, bg_start + acc, progress,
+                                 prev=members[k - 1] if k else None, sfx_out=out, sfx_offset=acc)
+        parts.append(seg)
+    lst = out.with_name(f"{out.stem}_parts.txt")
+    lst.write_text("".join(f"file '{p.resolve()}'\n" for p in parts), encoding="utf-8")
+    deps.run(_base("-f", "concat", "-safe", "0", "-i", str(lst), "-c", "copy", str(out)))
+    for p in parts:
+        try:
+            p.unlink()
+        except OSError:
+            pass
+    return acc
 
 
 # ───────────────────── الإجابة الأم وصداها (طلب صاحب المشروع 23/11، meta_echo) ─────────────────────
