@@ -2284,6 +2284,21 @@ start/end offsets (`split_windows`، حتى `max_minutes`) وتعليمة `note`
   فالقرص مستبعد، والذاكرة لا تُحسم إلا بأرقام آلة Actions نفسها.
 - `render_version` بلا تغيير. `tests.helpers.load_config` يطفئ القراءة والحذف؛ الاختبار `tests/test_youtube.py:test_reel_resources_1012`.
 
+## صوت المقطع من مدخل مستقل، وحارس ذاكرة ffmpeg (تشغيلة 172، 10/12) — `reel_render._audio_input`، `ffmpeg_guard_verdict`
+
+الحادثة: سطور «📈» (#2159) كشفت السبب: أمر ffmpeg للوحة إجابات السؤال الأول (أربع إجابات، الريل ca428afe525e) بلغ 9.2 GB في أقل من
+20 ث ثم 14.8 GB فنفدت ذاكرة الآلة (16 GB) وأُلغيت الوظيفة بلا إيداع (التشغيلات 170 و171 و172 في الموضع نفسه). الآلية (أُعيد إنتاجها هنا
+بـffmpeg 6.1 نفسه): ffmpeg يفكّ من ملف المدخل ما يطلبه أيٌّ من تياريه ويدفع التيار الآخر إلى طوابير المرشحات، فمقطع يبدأ صوته بعد صورته
+(تنزيل بمدى يقصّ الصورة عند إطار مفتاحي أسبق) يجعل اللوحة تفكّ الصورة سابقًا ما تحتاجه وتحفظها: إزاحة 5 ث بلغت 3 GB، و30 ث قُتلت عند 6 GB؛
+ومقاطع الاختبار المصنوعة متزامنة فلم يظهر في القياس السابق.
+- **الفصل (`reel.render.separate_audio_input`):** الملف نفسه مدخلٌ ثانٍ للصوت وحده (`_audio_input(add, path, cfg, same)`) في لوحة الإجابات
+  (`_panel_scene_once`) والصدى (`_echo_scene`) ولقطة الهوك (`_hook_scene`، صوت الأجواء) والمقطع المنفرد (`_clip_scene`، v1)؛ فكل تيار يُقرأ حين
+  يُطلب ولا يُفكّ ما لا يُستعمل (الإزاحتان نفسهما مفصولتين: 262 MB). false ← مدخل واحد كما كان؛ `tests.helpers.load_config` يطفئه (مراجع الأوامر).
+- **الحارس (`resources.ffmpeg_guard`):** خيط يقرأ كل `poll_seconds` ذاكرة عمليات ffmpeg التي أطلقها التركيب (`_ffmpeg_children`: الأب نحن)، و
+  `ffmpeg_guard_verdict` (خالصة) يقتل الأكبر إن تجاوز `max_ffmpeg_mb` أو نزلت ذاكرة الآلة تحت `min_free_mb` وهو فوق `floor_mb`؛ فيفشل الريل بسبب
+  `texts.render_ffmpeg_oom` وتبقى الوظيفة حيّة فتودِع، ويُحفظ الأمر كاملًا وفحص ffprobe لمدخلاته في `reels/_diag/ffmpeg_oom_<الوقت>.json` (المستودع الخاص).
+- الاختباران `tests/test_youtube.py:test_reel_ffmpeg_guard_172` و`test_reel_separate_audio_172`. `render_version` بلا تغيير (لا شيء يتغير في الإطار).
+
 ## Retired paths
 
 - **«مقال» (`src/article.py`, label `مقال`, `.github/workflows/article.yml`) and «طلب» (`src/request.py`, label `طلب`

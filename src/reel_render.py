@@ -279,6 +279,7 @@ def resources_start(cfg, paths: list) -> None:
     rc = cfg.path("reel.render.resources") or {}
     if not rc.get("enabled"):
         return
+    _ffmpeg_guard_start(cfg)
     every = float(rc.get("sample_seconds", 0) or 0)
     if every <= 0:
         return
@@ -295,10 +296,150 @@ def resources_start(cfg, paths: list) -> None:
 
 
 def resources_stop() -> None:
-    stop = _RESOURCES.get("stop")
-    if stop is not None:
-        stop.set()
-    _RESOURCES["stop"] = None
+    for key in ("stop", "guard_stop"):
+        stop = _RESOURCES.get(key)
+        if stop is not None:
+            stop.set()
+        _RESOURCES[key] = None
+
+
+# حارس ذاكرة ffmpeg (تشغيلة 172، 10/12): أمر ffmpeg واحد في لوحة الإجابات بلغ 14.8 GB في أقل من دقيقة فنفدت ذاكرة الآلة (16 GB)
+# وأُوقفت الوظيفة كلها: لا ريل ولا إيداع ولا رفع، وضاع معها أمر ffmpeg الذي يفسّر السبب. الحارس يقتل أمر ffmpeg المتضخم وحده قبل
+# أن تنفد الذاكرة، فيفشل الريل بسببه وتبقى الوظيفة حيّة فتودِع وتكمل، ويحفظ الأمر كاملًا وفحص مدخلاته في المستودع الخاص
+_FFMPEG_KILLED: dict = {}
+
+
+def _ffmpeg_children() -> list[tuple[int, int, int]]:
+    """عمليات ffmpeg التي أطلقتها هذه العملية (الأب = نحن): [(pid، الذاكرة بالكيلوبايت)]. ffmpeg غيرنا على الآلة لا يُمسّ."""
+    me, out = os.getpid(), []
+    for pid in os.listdir("/proc"):
+        if not pid.isdigit():
+            continue
+        try:
+            lines = Path(f"/proc/{pid}/status").read_text().splitlines()
+        except OSError:
+            continue
+        info = {k: v.strip() for k, _, v in (ln.partition(":") for ln in lines)}
+        if info.get("Name") != "ffmpeg" or info.get("PPid") != str(me):
+            continue
+        rss = int((info.get("VmRSS") or "0 kB").split()[0])
+        out.append((int(pid), rss, 0))
+    return out
+
+
+def ffmpeg_guard_verdict(children: list, mem_free_mb: float | None, gcfg: dict) -> int | None:
+    """أيّ ffmpeg يُقتل؟ دالة خالصة: الأكبر ذاكرةً إن تجاوز max_ffmpeg_mb، أو إن نزلت ذاكرة الآلة المتاحة تحت min_free_mb وهو
+    فوق floor_mb (فلا يُقتل أمر صغير بريء حين يأكل غيرُه الذاكرة). None ← لا شيء."""
+    if not children:
+        return None
+    pid, rss, _ = max(children, key=lambda c: c[1])
+    mb = rss / 1024
+    if mb > float(gcfg.get("max_ffmpeg_mb", 0) or 0) > 0:
+        return pid
+    low = float(gcfg.get("min_free_mb", 0) or 0)
+    if mem_free_mb is not None and low > 0 and mem_free_mb < low and mb > float(gcfg.get("floor_mb", 0) or 0):
+        return pid
+    return None
+
+
+def _ffmpeg_inputs(argv: list[str]) -> list[str]:
+    """ملفات مدخلات أمر ffmpeg (ما بعد -i) غير المولَّدة (lavfi)."""
+    out = []
+    for k, a in enumerate(argv[:-1]):
+        if a == "-i" and Path(argv[k + 1]).suffix and not argv[k + 1].startswith(("color=", "anullsrc", "sine=")):
+            out.append(argv[k + 1])
+    return out
+
+
+def _probe_inputs(paths: list[str]) -> list[dict]:
+    """فحص ffprobe لكل مدخل: الحاوية ومددها وبداية أزمنتها، والصورة (الترميز والأبعاد والمعدل)، والصوت — ما يفسّر تضخّمًا
+    (أزمنة تبدأ بعيدًا، معدل متغيّر، مقطع أطول من المتوقع). أرقام ومسارات وحدها."""
+    rows = []
+    probe = shutil.which("ffprobe")
+    for p in paths:
+        row: dict = {"file": Path(p).name}
+        if probe and Path(p).suffix.lower() not in (".png", ".jpg", ".jpeg", ".txt"):
+            try:
+                pr = subprocess.run([probe, "-v", "error", "-show_entries",
+                                     "format=duration,start_time,size:stream=codec_type,codec_name,width,height,r_frame_rate,"
+                                     "avg_frame_rate,start_time,duration,nb_frames", "-of", "json", p],
+                                    capture_output=True, text=True, timeout=20)
+                data = json.loads(pr.stdout or "{}")
+                row["format"] = data.get("format")
+                row["streams"] = data.get("streams")
+            except Exception as exc:  # noqa: BLE001
+                row["error"] = str(exc)[:120]
+        rows.append(row)
+    return rows
+
+
+def _ffmpeg_kill(pid: int, rss_kb: int, mem_free_mb, cfg) -> None:
+    """يقتل ffmpeg المتضخم ويحفظ أمره ومدخلاته: الأمر كاملًا وفحص مدخلاته في ملف بمجلد التشخيص (المستودع الخاص)، وسطر خطأ بالمرحلة
+    والذاكرة وملفات المدخلات في سجل Actions."""
+    import signal
+    try:
+        argv = Path(f"/proc/{pid}/cmdline").read_bytes().split(b"\0")
+        argv = [a.decode("utf-8", "replace") for a in argv if a]
+    except OSError:
+        argv = []
+    try:
+        os.kill(pid, signal.SIGKILL)
+    except OSError:
+        return
+    stage = _BUDGET.get("stage") or "?"
+    info = {"pid": pid, "rss_mb": round(rss_kb / 1024), "mem_free_mb": mem_free_mb, "stage": stage,
+            "at": datetime.now(timezone.utc).isoformat()}
+    _FFMPEG_KILLED.clear()
+    _FFMPEG_KILLED.update(info)
+    files = _ffmpeg_inputs(argv)
+    try:
+        diag = _RESOURCES.get("diag_dir")
+        if diag:
+            ddir = Path(diag)
+            ddir.mkdir(parents=True, exist_ok=True)
+            out = ddir / f"ffmpeg_oom_{datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%S')}.json"
+            out.write_text(json.dumps(dict(info, draft=_RESOURCES.get("draft"), argv=argv, inputs=_probe_inputs(files)),
+                                      ensure_ascii=False, indent=1), encoding="utf-8")
+            _FFMPEG_KILLED["diag"] = out.name
+    except Exception as exc:  # noqa: BLE001
+        log.warning("تعذّر حفظ تشخيص ffmpeg: %s", str(exc)[:150])
+    names = "، ".join(Path(f).name for f in files)[:600]
+    print(f"::error::تركيب الريل: أُوقف ffmpeg عند {stage} بعد أن بلغ {info['rss_mb']} MB (ذاكرة متاحة {mem_free_mb} MB) — "
+          f"مدخلاته: {names}", flush=True)
+
+
+def _ffmpeg_guard_start(cfg) -> None:
+    import threading
+    gcfg = (cfg.path("reel.render.resources") or {}).get("ffmpeg_guard") or {}
+    _FFMPEG_KILLED.clear()
+    if not gcfg.get("enabled") or not Path("/proc").is_dir():
+        return
+    every = max(0.2, float(gcfg.get("poll_seconds", 2) or 2))
+    stop = threading.Event()
+    _RESOURCES["guard_stop"] = stop
+
+    def _loop():
+        while not stop.wait(every):
+            try:
+                kids = _ffmpeg_children()
+                if not kids:
+                    continue
+                free = resource_snapshot().get("mem_free_mb")
+                pid = ffmpeg_guard_verdict(kids, free, gcfg)
+                if pid is not None:
+                    _ffmpeg_kill(pid, dict((c[0], c[1]) for c in kids)[pid], free, cfg)
+            except Exception:  # noqa: BLE001
+                pass
+    threading.Thread(target=_loop, name="reel-ffmpeg-guard", daemon=True).start()
+
+
+def ffmpeg_killed_reason(cfg) -> str | None:
+    """سبب فشل الريل حين قتل الحارس ffmpeg في هذا التركيب، وإلا None."""
+    if not _FFMPEG_KILLED:
+        return None
+    k = _FFMPEG_KILLED
+    return cfg.path("reel.render.texts.render_ffmpeg_oom").format(
+        stage=k.get("stage", "?"), mb=k.get("rss_mb", "?"), free=k.get("mem_free_mb", "?"), diag=k.get("diag") or "—")
 
 
 def resources_report() -> dict:
@@ -4780,8 +4921,10 @@ def _clip_scene(clip: dict, overlays: tuple[Path, Path], out: Path, cfg, deps: D
         graph = (f"[0:v]{_video_prefix(clip)}{cexpr},scale={w}:{h}[v0];"
                  f"[v0][1:v]overlay=0:0:shortest=1[v1];"
                  f"[v1][2:v]overlay={pos}:shortest=1,fps={rcfg['fps']},format=yuv420p[v]")
-    deps.run(_base("-i", str(clip["file"]), *loops,
-                   "-filter_complex", graph, "-map", "[v]", "-map", "0:a:0", "-af",
+    # صوت المقطع من مدخل مستقل عن صورته (_audio_input، تشغيلة 172)
+    a_in, amap = ([], "0:a:0") if not separate_audio(cfg) else (["-i", str(clip["file"])], f"{1 + loops.count('-i')}:a:0")
+    deps.run(_base("-i", str(clip["file"]), *loops, *a_in,
+                   "-filter_complex", graph, "-map", "[v]", "-map", amap, "-af",
                    f"aresample={rcfg.get('audio_rate', 48000)},aformat=channel_layouts=stereo,{_audio_prefix(clip)}{_gate_filter(clip, cfg)}{_loudnorm(cfg)}",
                    "-t", _fmt(clip["seconds"]), *_enc(rcfg), str(out)))
     return clip["seconds"]
@@ -6069,7 +6212,12 @@ def _hook_scene(i: int, scene: dict, script: dict, draft: dict, bg: dict | None,
         inputs = ["-i", str(clip), *fog_in]
         vg = (f"[0:v]{cexpr},scale={w}:{h},tpad=stop_mode=clone:stop_duration={_fmt(seconds)},fps={fps}[b];" + fog_f)
         vol = f"if(lt(t,{_fmt(voice_at)}),{_fmt(float(hk['ambient_clean']))},{_fmt(float(hk['ambient']))})"
-        ag = (f"[0:a]aresample={rate},aformat=channel_layouts=stereo,volume='{vol}':eval=frame[am];"
+        # صوت اللقطة من مدخل مستقل بعد قطع الكاريكاتير (_audio_input، تشغيلة 172)
+        amb = "[0:a]"
+        if separate_audio(cfg):
+            amb = f"[{4 + piece_in.count('-i')}:a]"
+            piece_in = [*piece_in, "-i", str(clip)]
+        ag = (f"{amb}aresample={rate},aformat=channel_layouts=stereo,volume='{vol}':eval=frame[am];"
               f"[3:a]{sp}[sp];[sp][am]amix=inputs=2:normalize=0:duration=first[a]")
     elif bg is not None:
         wide, wcx = _wide_of(bg)
@@ -7018,6 +7166,18 @@ def _lux_sfx(out: Path, a: float, b: float, progress: tuple | None, cfg) -> None
         sfx_note(out, b + float(off.get("tick", -0.08)), "tick", cfg)
 
 
+def separate_audio(cfg) -> bool:
+    return bool(cfg.path("reel.render.separate_audio_input", False))
+
+
+def _audio_input(add, path, cfg, same: int) -> int:
+    """صوت المقطع من مدخل مستقل عن صورته (تشغيلة 172، 10/12): ffmpeg يدفع كل ما يفكّه من ملف إلى كل مستعمليه، فمقطع يبدأ صوته
+    بعد صورته بثوانٍ (تنزيل بمدى يقصّ الصورة عند إطار مفتاحي أسبق) يجعله يفكّ الصورة سابقًا ما تحتاجه اللوحة ويحفظها في طوابير
+    المرشحات: لوحة بأربع إجابات بلغت 14.8 GB فقتلت الآلة. الملف نفسه مدخلًا ثانيًا للصوت وحده، فيُقرأ كل تيار حين يُطلب ولا يُفكّ ما
+    لا يُستعمل منه (قيس هنا: إزاحة 30 ث بلغت 6 GB وقُتلت، ومفصولةً 262 MB). same = مدخل الصورة، يُستعمل حين يُطفأ المفتاح."""
+    return add("-i", str(path)) if separate_audio(cfg) else same
+
+
 def _panel_scene_once(members: list[tuple[int, dict]], clips: dict, out: Path, cfg, deps: Deps, tmp: Path, speakers: dict,
                       notes: list, nar_bg: Path | None = None, nar_plan: dict | None = None, bg_start: float = 0.0,
                       progress: tuple | None = None) -> float:
@@ -7208,7 +7368,8 @@ def _panel_scene_once(members: list[tuple[int, dict]], clips: dict, out: Path, c
         ag.append(f"anullsrc=r={rate}:cl=stereo,atrim=duration={_fmt(intro)},asetpts=PTS-STARTPTS[am_s]")
     for k, (i, _) in enumerate(members):
         sec = _fmt(float(clips[i]["seconds"]))
-        ag.append(f"[{fidx[k]}:a]aresample={rate},aformat=channel_layouts=stereo,"
+        ai = _audio_input(add, clips[i]["file"], cfg, fidx[k])
+        ag.append(f"[{ai}:a]aresample={rate},aformat=channel_layouts=stereo,"
                   f"{_audio_prefix(clips[i]) or f'atrim=duration={sec},asetpts=PTS-STARTPTS,'}"
                   f"{_gate_filter(clips[i], cfg)}apad=whole_dur={sec}[am{k}]")
     ag.append(("[am_s]" if pop else "") + "".join(f"[am{k}]" for k in range(n)) + f"concat=n={n + (1 if pop else 0)}:v=0:a=1,{_loudnorm(cfg)}[a]")
@@ -7501,7 +7662,7 @@ def _echo_scene(seq: list[dict], members: list[tuple[int, dict]], clips: dict, o
         clip = clips[x["i"]]
         st, un = _fmt(x["start"]), _fmt(x["until"])
         fi = add("-i", str(clip["file"]))
-        a_idx.append(fi)
+        a_idx.append(_audio_input(add, clip["file"], cfg, fi))
         hold = max(x["until"] - x["start"] - x["seconds"], 0.0)
         if x["role"] == "plain":
             head = _video_prefix(clip)
@@ -10615,6 +10776,7 @@ def render_draft(path: Path, draft: dict, cfg, deps: Deps | None = None, *, reel
     disarm_alarm = _arm_watchdog(deadline)
     disarm_term = _arm_terminate()
     resources_start(cfg, [tmp, reels_dir])
+    _RESOURCES.update(diag_dir=str(Path(reels_dir) / "_diag") if reels_dir else None, draft=path.stem)
 
     def disarm():
         disarm_alarm()
@@ -10664,6 +10826,8 @@ def render_draft(path: Path, draft: dict, cfg, deps: Deps | None = None, *, reel
     except Exception as exc:  # noqa: BLE001 -- failed يجب أن يحمل سببه ويُحيى بـ--retry
         reason = reel_clips.scrub_text(str(exc))
         reason = " ".join(reason.split())[:300] or exc.__class__.__name__
+        # الحارس قتل ffmpeg متضخمًا: السبب هو الذاكرة لا رسالة ffmpeg المبتورة (-9)
+        reason = ffmpeg_killed_reason(cfg) or reason
         log.error("فشل تركيب الريل %s: %s", path.stem, reason)
         keep_files = isinstance(exc, reel_quality.ReelQualityError)
         result = {"render_status": "failed", "render_error": reason}

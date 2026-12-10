@@ -15328,6 +15328,125 @@ def test_reel_resources_1012() -> None:
     reel_render.budget_start(load_config())
 
 
+
+def test_reel_ffmpeg_guard_172() -> None:
+    """حارس ذاكرة ffmpeg (تشغيلة 172، 10/12): أمر ffmpeg بلغ 14.8 GB فأُوقفت الوظيفة كلها؛ يُقتل المتضخم وحده ويُحفظ أمره."""
+    import os as _os
+    import shutil as _sh
+    import subprocess as _sp
+    import tempfile as _tf
+    import time as _time
+    from pathlib import Path as _P
+    from src import reel_render
+    from src.config import load_config as _real_load
+
+    real = _real_load()
+    g = real.path("reel.render.resources.ffmpeg_guard")
+    check("172g config", g.get("enabled") is True and 0 < g["max_ffmpeg_mb"] < 16000 and "{mb}" in real.path("reel.render.texts.render_ffmpeg_oom"))
+    gc = {"max_ffmpeg_mb": 9000, "min_free_mb": 1500, "floor_mb": 2000}
+    kids = [(11, 3000 * 1024, 0), (12, 10000 * 1024, 0)]
+    check("172g فوق الحد ← الأكبر", reel_render.ffmpeg_guard_verdict(kids, 5000, gc) == 12)
+    check("172g تحت الحد وذاكرة كافية ← لا شيء", reel_render.ffmpeg_guard_verdict([(11, 4000 * 1024, 0)], 6000, gc) is None)
+    check("172g ذاكرة الآلة تنفد ← الأكبر فوق floor", reel_render.ffmpeg_guard_verdict([(11, 4000 * 1024, 0)], 900, gc) == 11)
+    check("172g ذاكرة تنفد وأمر صغير ← لا يُقتل", reel_render.ffmpeg_guard_verdict([(11, 500 * 1024, 0)], 900, gc) is None)
+    check("172g بلا أوامر", reel_render.ffmpeg_guard_verdict([], 100, gc) is None)
+    check("172g مدخلات الأمر", reel_render._ffmpeg_inputs(["ffmpeg", "-f", "lavfi", "-i", "color=c=red", "-i", "/t/clip_5.mp4",
+                                                         "-f", "concat", "-i", "/t/m.txt", "out.mp4"]) == ["/t/clip_5.mp4", "/t/m.txt"])
+
+    # قتل حقيقي: عملية اسمها ffmpeg أطلقناها نحن (رابط إلى sleep)، ثم السبب والتشخيص
+    cfg = load_config()
+    with _tf.TemporaryDirectory() as tmp:
+        fake = _P(tmp) / "ffmpeg"
+        _os.symlink(_sh.which("sleep"), fake)
+        proc = _sp.Popen([str(fake), "60"])
+        try:
+            _time.sleep(0.3)
+            kids = reel_render._ffmpeg_children()
+            check("172g يجد ffmpeg الابن", any(k[0] == proc.pid for k in kids), str(kids))
+            reel_render._RESOURCES.update(diag_dir=str(_P(tmp) / "_diag"), draft="d1")
+            reel_render._BUDGET["stage"] = "scene"
+            reel_render._ffmpeg_kill(proc.pid, 12000 * 1024, 300, cfg)
+            proc.wait(timeout=5)
+            check("172g قُتل", proc.returncode is not None and proc.returncode < 0)
+            files = list((_P(tmp) / "_diag").glob("ffmpeg_oom_*.json"))
+            check("172g التشخيص محفوظ بالأمر", len(files) == 1 and "60" in files[0].read_text(), str(files))
+            why = reel_render.ffmpeg_killed_reason(cfg)
+            check("172g السبب", why is not None and "12000" in why and "scene" in why and files[0].name in why, str(why))
+        finally:
+            if proc.poll() is None:
+                proc.kill()
+            reel_render._FFMPEG_KILLED.clear()
+            reel_render._RESOURCES.update(diag_dir=None, draft=None)
+            reel_render._BUDGET["stage"] = ""
+    check("172g بلا قتل لا سبب", reel_render.ffmpeg_killed_reason(cfg) is None)
+
+def test_reel_separate_audio_172() -> None:
+    """صوت كل مقطع من مدخل مستقل عن صورته (تشغيلة 172، 10/12): لوحة إجابات بمقاطع يبدأ صوتها بعد صورتها جعلت ffmpeg يحفظ ثواني من
+    الصورة المفكوكة (14.8 GB). مع المفتاح لا يُقرأ تيارا الصورة والصوت من مدخل واحد في لوحة الإجابات ولا في المقطع المنفرد."""
+    import re as _re
+    import tempfile as _tf
+    from pathlib import Path as _P
+    import numpy as np
+    from src import reel_render
+    from src.config import load_config as _real_load
+
+    check("172a config", _real_load().path("reel.render.separate_audio_input") is True)
+    base = load_config()
+    check("172a الاختبارات القديمة بلا فصل", reel_render.separate_audio(base) is False)
+
+    def cmds_for(on: bool, version: int):
+        cfg = load_config()
+        cfg["reel"]["render"]["separate_audio_input"] = on
+        cmds: list = []
+
+        def run(cmd):
+            cmds.append([str(x) for x in cmd])
+            _P(cmd[-1]).parent.mkdir(parents=True, exist_ok=True)
+            _P(cmd[-1]).write_bytes(b"x")
+        deps = reel_render.Deps(
+            download_clip=lambda *a, **k: {"tier": "a", "bytes": 1, "failures": []},
+            synthesize=lambda t, v: {"ok": True, "audio": b"mp3", "chars": len(t)}, diacritize=lambda t: (t, None), run=run,
+            probe=lambda p: 6.0, sleep=lambda s: None, streams=lambda p: {"video", "audio"}, faces=lambda f, fr: (1920, 1080, []),
+            frames=lambda p, fr: [np.full((1080, 1920), 100, np.uint8)] * len(fr), read_chyron=lambda f, c: None).resolved(cfg)
+        with _tf.TemporaryDirectory() as tmp:
+            d = _P(tmp)
+            clip_sc = [{"kind": "clip", "q": 0, "point_id": f"p{k}", "channel_display": f"قناة {k}", "quote_arabic": "كلام المتحدث هنا"}
+                       for k in range(2)]
+            if version == 2:
+                script = {"version": 2, "scenes": [
+                    {"kind": "narration", "role": "question", "qrole": "core", "q": 0, "text": "ما أصل الخلاف؟"}, *clip_sc,
+                    {"kind": "question", "text": "برأيك؟"}, {"kind": "outro", "text": ""}]}
+                clips = {1: {"file": d / "c1.mp4", "seconds": 3.0}, 2: {"file": d / "c2.mp4", "seconds": 3.0}}
+            else:
+                script = {"scenes": [{"kind": "narration", "text": "جملة."}, dict(clip_sc[0], q=None), {"kind": "outro", "text": ""}]}
+                clips = {1: {"file": d / "c1.mp4", "seconds": 3.0}}
+            reel_render._assemble(script, clips, cfg, deps, d, "v", None, "", {}, [], {})
+        return cmds
+
+    def shared(cmds):
+        """مدخلات مقطع تُقرأ منها الصورة والصوت معًا (فهرس في [k:v] و[k:a]، أو -map k:a)."""
+        bad = []
+        for c in cmds:
+            files = {k: c[i + 1] for k, i in enumerate([j for j, a in enumerate(c) if a == "-i"])}
+            text = " ".join(c)
+            for k, f in files.items():
+                if not _re.search(r"c\d\.mp4$", f):
+                    continue
+                vid = f"[{k}:v]" in text
+                aud = f"[{k}:a]" in text or f" {k}:a" in text
+                if vid and aud:
+                    bad.append(k)
+        return bad
+
+    on2, off2 = cmds_for(True, 2), cmds_for(False, 2)
+    check("172a اللوحة: مدخل واحد للصورة والصوت حين يُطفأ", bool(shared(off2)), str(shared(off2)))
+    check("172a اللوحة: الصوت من مدخل مستقل", not shared(on2) and any("[" in " ".join(c) and ":a]" in " ".join(c) for c in on2),
+          str(shared(on2)))
+    on1, off1 = cmds_for(True, 1), cmds_for(False, 1)
+    check("172a المقطع المنفرد: كما كان حين يُطفأ", bool(shared(off1)), str(shared(off1)))
+    check("172a المقطع المنفرد: الصوت من مدخل مستقل", not shared(on1), str(shared(on1)))
+
+
 def test_reel_retention_1012() -> None:
     """حذف ملفات الريلات الأقدم من شهر (طلب صاحب المشروع 10/12)، مع حماية ما ينتظر المراجعة أو النشر."""
     import datetime as _dt
