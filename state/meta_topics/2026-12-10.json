@@ -192,7 +192,935 @@
     }
    ],
    "qa_requested_at": "2026-12-10T15:56:19.978183+00:00",
-   "selected_from": 2155
+   "selected_from": 2155,
+   "topic_issue": 2163,
+   "qa": {
+    "attempts": 1,
+    "at": "2026-12-10T15:58:54.232901+00:00",
+    "videos": [
+     {
+      "video_id": "zsHAfmX24sM",
+      "channel": "ILTV",
+      "bloc": "israeli",
+      "minutes": 30.8,
+      "bites": 9,
+      "rejected": 1,
+      "rejected_why": {
+       "المدة N ث خارج [N، N]": 1
+      }
+     },
+     {
+      "video_id": "islQdS1UbgI",
+      "channel": "سكاي نيوز عربية",
+      "bloc": "arabic",
+      "minutes": 19.6,
+      "bites": 2,
+      "rejected": 0
+     },
+     {
+      "video_id": "WjVx7qKAY6g",
+      "channel": "凤凰卫视",
+      "bloc": "chinese",
+      "minutes": 8.0,
+      "bites": 14,
+      "rejected": 0
+     },
+     {
+      "video_id": "5ZyDCeIyiXE",
+      "channel": "BBC News",
+      "bloc": "english",
+      "minutes": 27.9,
+      "bites": 11,
+      "rejected": 1,
+      "rejected_why": {
+       "يتداخل مع مقطع قبله": 1
+      }
+     },
+     {
+      "video_id": "HnSgIvpaxtQ",
+      "channel": "CNN Türk",
+      "bloc": "turkish",
+      "minutes": 16.7,
+      "bites": 9,
+      "rejected": 1,
+      "rejected_why": {
+       "المدة N ث خارج [N، N]": 1
+      }
+     },
+     {
+      "video_id": "_UUQhWXOzzA",
+      "channel": "Iran International",
+      "bloc": "persian",
+      "minutes": 14.6,
+      "bites": 3,
+      "rejected": 1,
+      "rejected_why": {
+       "المدة N ث خارج [N، N]": 1
+      }
+     },
+     {
+      "video_id": "F_ED9zXh2LE",
+      "channel": "الجزيرة",
+      "bloc": "arabic",
+      "minutes": 14.6,
+      "bites": 17,
+      "rejected": 0
+     }
+    ],
+    "video_scores": {
+     "5ZyDCeIyiXE": 2,
+     "Q294dnZMrT4": 0,
+     "K8OIQ3Ukh_k": 1,
+     "agCCCwH9EK8": 2,
+     "HnSgIvpaxtQ": 1,
+     "QVxGaMqqdOs": 3,
+     "xVX56mtZw7s": 2,
+     "QqS9nvU2IEI": 3,
+     "zsHAfmX24sM": 3,
+     "3Io8pc9Z39Y": 2,
+     "nHTbD1sNE50": 3,
+     "sl4mJivlvR0": 2,
+     "n7j5jb3EwPE": 2,
+     "_UUQhWXOzzA": 1,
+     "49QRJ0aBVO0": 2,
+     "F_ED9zXh2LE": 3,
+     "ydc_3PCpx7c": 2,
+     "7xWYeYjp958": 3,
+     "0RzLtNSXEug": 1,
+     "CK9wBhu6xQM": 2,
+     "islQdS1UbgI": 3,
+     "e4hVOPf7XJk": 2,
+     "WjVx7qKAY6g": 3
+    },
+    "gemini_cost": 0.4467,
+    "gemini_rejected": 4,
+    "channels": 7,
+    "answer_channels": 7,
+    "originals": [
+     {
+      "bite_id": "WjVx7qKAY6g:g947",
+      "source_channel": "",
+      "found": false,
+      "queries": [
+       "黃迪瑋 艾森科特 組閣 卡茨",
+       "כ״ץ איזנקוט הקמת ממשלה איראן ימות טיפשים",
+       "黃迪瑋"
+      ],
+      "reason": "لا مرشّح"
+     },
+     {
+      "bite_id": "HnSgIvpaxtQ:g60",
+      "source_channel": "",
+      "found": false,
+      "queries": [
+       "Abdulkadir Selvi Eisenkot Knesset güven oylaması saldırı",
+       "Abdulkadir Selvi Eisenkot government Knesset vote attack",
+       "Abdulkadir Selvi Gantz Eisenkot hükümet Knesset güvenoyu",
+       "Abdulkadir Selvi"
+      ],
+      "candidate": "X6cXPVWEfmI",
+      "candidates": [
+       "qw9amZ2_E20",
+       "_8vCHF_dFK4",
+       "X6cXPVWEfmI"
+      ],
+      "reason": "لم يُعثر على الكلام"
+     },
+     {
+      "bite_id": "HnSgIvpaxtQ:g180",
+      "source_channel": "",
+      "found": false,
+      "queries": [
+       "Zafer Şahin Gantz Netanyahu hükümet güvensoyu",
+       "Zafer Sahin Gantz Netanyahu confidence vote Arab parties",
+       "Zafer Şahin Gantz Netanyahu açıklama",
+       "Zafer Şahin"
+      ],
+      "candidate": "nLbS7YZBpcg",
+      "candidates": [
+       "jDf-pU_DxGw",
+       "IK2Ft1MUGk4",
+       "nLbS7YZBpcg"
+      ],
+      "reason": "لم يُعثر على الكلام"
+     }
+    ],
+    "originals_found": 0,
+    "read_dropped": 5,
+    "read_dropped_speakers": [
+     "ظافر شاهين",
+     "عبد القادر سيلفي",
+     "هوانغ ديتشي"
+    ],
+    "source": "gemini",
+    "failures": [],
+    "not_analysts": {
+     "kind": 1
+    },
+    "unproven": 0,
+    "audit": {
+     "checked": 59,
+     "errors": 0,
+     "dropped": [
+      {
+       "bite_id": "5ZyDCeIyiXE:g271",
+       "channel": "BBC News",
+       "reason": "ملخّص النقطة ينسبها إلى شخص آخر: عضوة كنيست من أحد الأحزاب العربية"
+      },
+      {
+       "bite_id": "F_ED9zXh2LE:g817",
+       "channel": "الجزيرة",
+       "reason": "ملخّص النقطة ينسبها إلى شخص آخر: منصور عباس والقائمة العربية (المطالِبون)"
+      }
+     ]
+    },
+    "plan": {
+     "attempts": [
+      {
+       "model": "claude-sonnet-5",
+       "stop_reason": "tool_use",
+       "bites": 57,
+       "rows": 5,
+       "raw_type": "list",
+       "answers": 25,
+       "bad_n": 0,
+       "error": ""
+      }
+     ]
+    },
+    "verify": {
+     "checked": 25,
+     "ok": 10,
+     "no_match": 2,
+     "failed": 13,
+     "no_text": 0,
+     "left": 0,
+     "audio_seconds": 778,
+     "skipped": "",
+     "unit_log": [
+      {
+       "unit": "_UUQhWXOzzA@2250",
+       "seconds": 93,
+       "cut": false,
+       "kb": 2560,
+       "sections": 1
+      },
+      {
+       "unit": "5ZyDCeIyiXE@484",
+       "seconds": 121,
+       "cut": false,
+       "kb": 2816,
+       "sections": 1
+      },
+      {
+       "unit": "F_ED9zXh2LE@129",
+       "seconds": 161,
+       "cut": true,
+       "kb": 0,
+       "sections": 0
+      },
+      {
+       "unit": "zsHAfmX24sM@486",
+       "seconds": 161,
+       "cut": true,
+       "kb": 0,
+       "sections": 0
+      },
+      {
+       "unit": "zsHAfmX24sM@1172",
+       "seconds": 161,
+       "cut": true,
+       "kb": 0,
+       "sections": 0
+      },
+      {
+       "unit": "HnSgIvpaxtQ@527",
+       "seconds": 161,
+       "cut": true,
+       "kb": 0,
+       "sections": 0
+      },
+      {
+       "unit": "HnSgIvpaxtQ@621",
+       "seconds": 110,
+       "cut": false,
+       "kb": 1280,
+       "sections": 1
+      },
+      {
+       "unit": "zsHAfmX24sM@317",
+       "seconds": 122,
+       "cut": false,
+       "kb": 1024,
+       "sections": 1
+      },
+      {
+       "unit": "zsHAfmX24sM@837",
+       "seconds": 92,
+       "cut": false,
+       "kb": 1646,
+       "sections": 1
+      },
+      {
+       "unit": "F_ED9zXh2LE@492",
+       "seconds": 92,
+       "cut": false,
+       "kb": 0,
+       "sections": 1
+      },
+      {
+       "unit": "WjVx7qKAY6g@528",
+       "seconds": 58,
+       "cut": false,
+       "kb": 0,
+       "sections": 1
+      },
+      {
+       "unit": "WjVx7qKAY6g@1023",
+       "seconds": 53,
+       "cut": false,
+       "kb": 0,
+       "sections": 1
+      },
+      {
+       "unit": "F_ED9zXh2LE@693",
+       "seconds": 178,
+       "cut": true,
+       "kb": 0,
+       "sections": 0
+      },
+      {
+       "unit": "islQdS1UbgI@315",
+       "seconds": 201,
+       "cut": false,
+       "kb": 3840,
+       "sections": 1
+      },
+      {
+       "unit": "HnSgIvpaxtQ@361",
+       "seconds": 161,
+       "cut": true,
+       "kb": 0,
+       "sections": 0
+      },
+      {
+       "unit": "WjVx7qKAY6g@40",
+       "seconds": 161,
+       "cut": true,
+       "kb": 0,
+       "sections": 0
+      },
+      {
+       "unit": "WjVx7qKAY6g@765",
+       "seconds": 160,
+       "cut": true,
+       "kb": 0,
+       "sections": 0
+      }
+     ],
+     "cut_off": 8,
+     "units": 17,
+     "seconds": 459
+    },
+    "capped": 7,
+    "selected_seconds": 111.4,
+    "cartoon_options": [
+     {
+      "idea_ar": "رئيس الأركان الإسرائيلي الأسبق غادي آيزنكوت واقفًا على كفة ميزان كبير، يعدّ على أصابعه بقلق (يمين الشاشة) ورئيس الوزراء الإسرائيلي بنيامين نتنياهو واقفًا على الكفة الأخرى، متكتّف الذراعين ينظر إلى الميزان بترقّب (يسار الشاشة) وميزان كبير متأرجح، كفتاه شبه متساويتين، فوق كل كفة كومة صغيرة من كراسي البرلمان (وسط الشاشة)",
+      "basis_ar": "إجابة هوفمان (2) عن أغلبية تفوق ما يملكه نتنياهو مع غموض مواقف بعض النواب، وإجابة شاهين (3) عن العجز عن تأمين 61 مقعدًا، وإجابة خمايسي (4) عن 62 صوتًا بدعم القائمة العربية الموحدة، وإجابة تشو تشاوتشين (7) عن تساوي الفرص؛ فالميزان المتأرجح لا يحسم السؤال",
+      "title_n": 1,
+      "title": "هل يملك آيزنكوت أغلبية كافية لإسقاط نتنياهو؟",
+      "parts": [
+       {
+        "desc_ar": "رئيس الأركان الإسرائيلي الأسبق غادي آيزنكوت واقفًا على كفة ميزان كبير، يعدّ على أصابعه بقلق",
+        "side": "right"
+       },
+       {
+        "desc_ar": "رئيس الوزراء الإسرائيلي بنيامين نتنياهو واقفًا على الكفة الأخرى، متكتّف الذراعين ينظر إلى الميزان بترقّب",
+        "side": "left"
+       },
+       {
+        "desc_ar": "ميزان كبير متأرجح، كفتاه شبه متساويتين، فوق كل كفة كومة صغيرة من كراسي البرلمان",
+        "side": "center"
+       }
+      ]
+     },
+     {
+      "idea_ar": "غادي آيزنكوت يمدّ صينية مكدّسة بالهدايا المغلّفة نحو صف من القبعات السوداء الحريدية الموضوعة على كراسي فارغة، مبتسمًا (يمين الشاشة) وبنيامين نتنياهو ممسكًا بطرفَي حبل مقطوع كان يربطه بالقبعات السوداء، ينظر إليه بذهول (يسار الشاشة)",
+      "basis_ar": "إجابة هوفمان (8) بأن آيزنكوت قدّم تنازلات للحريديم ليصل إلى السلطة ويقصي نتنياهو، وإجابة نهرو جمهور (9) بأن نتنياهو هو من زرع الخلاف مع يهدوت هتوراه",
+      "title_n": 2,
+      "title": "لماذا انضمت أحزاب الحريديم إلى ائتلاف آيزنكوت؟",
+      "parts": [
+       {
+        "desc_ar": "غادي آيزنكوت يمدّ صينية مكدّسة بالهدايا المغلّفة نحو صف من القبعات السوداء الحريدية الموضوعة على كراسي فارغة، مبتسمًا",
+        "side": "right"
+       },
+       {
+        "desc_ar": "بنيامين نتنياهو ممسكًا بطرفَي حبل مقطوع كان يربطه بالقبعات السوداء، ينظر إليه بذهول",
+        "side": "left"
+       }
+      ]
+     },
+     {
+      "idea_ar": "بنيامين نتنياهو يسند ظهره إلى باب مكتب رئاسة الحكومة ليمنع فتحه، ويرفع بيده صفارة إنذار (يسار الشاشة) وغادي آيزنكوت يدفع الباب من الجهة الأخرى بكتفه، وتحت ذراعه حزمة أوراق اقتراع (يمين الشاشة)",
+      "basis_ar": "إجابة تشودوف (10) بأن تحذيرات نتنياهو الأمنية مناورة أخيرة لمنع التنصيب، وإجابة أبو عرقوب (13) بأنه سيحرّك كل الأوراق لإفشاله، وإجابة دوكيل (11) عن أصوات النواب العرب في يد آيزنكوت؛ والباب يبقى بين الدفع والصد دون حسم",
+      "title_n": 3,
+      "title": "هل يستطيع نتنياهو عرقلة تنصيب حكومة آيزنكوت؟",
+      "parts": [
+       {
+        "desc_ar": "بنيامين نتنياهو يسند ظهره إلى باب مكتب رئاسة الحكومة ليمنع فتحه، ويرفع بيده صفارة إنذار",
+        "side": "left"
+       },
+       {
+        "desc_ar": "غادي آيزنكوت يدفع الباب من الجهة الأخرى بكتفه، وتحت ذراعه حزمة أوراق اقتراع",
+        "side": "right"
+       }
+      ]
+     }
+    ],
+    "status": "ready",
+    "titles": [
+     "هل يملك آيزنكوت أغلبية كافية لإسقاط نتنياهو؟",
+     "لماذا انضمت أحزاب الحريديم إلى ائتلاف آيزنكوت؟",
+     "هل يستطيع نتنياهو عرقلة تنصيب حكومة آيزنكوت؟"
+    ],
+    "questions": [
+     {
+      "text": "كم صوتا يضمن آيزنكوت لنيل ثقة الكنيست وتشكيل الحكومة؟",
+      "answers": [
+       {
+        "n": 12,
+        "fit": "direct",
+        "view": "61 مقعدا حتى دون المشتركة",
+        "side": "آيزنكوت",
+        "view_count": 1,
+        "selected": true,
+        "bite_id": "_UUQhWXOzzA:g2329"
+       },
+       {
+        "n": 1,
+        "fit": "direct",
+        "view": "أغلبية تفوق نتنياهو رغم غموض أربعة نواب",
+        "side": "آيزنكوت",
+        "view_count": 1,
+        "selected": false,
+        "bite_id": "zsHAfmX24sM:g337"
+       },
+       {
+        "n": 9,
+        "fit": "weak",
+        "view": "لا يصل لنصاب 61 بثقة حقيقية",
+        "side": "نتنياهو",
+        "view_count": 1,
+        "selected": true,
+        "bite_id": "HnSgIvpaxtQ:g381"
+       },
+       {
+        "n": 13,
+        "fit": "direct",
+        "view": "62 صوتا بدعم القائمة الموحدة",
+        "side": "آيزنكوت",
+        "view_count": 1,
+        "selected": false,
+        "bite_id": "F_ED9zXh2LE:g149"
+       }
+      ]
+     },
+     {
+      "text": "هل تستطيع المعارضة إسقاط حكومة آيزنكوت بعد نيلها الثقة؟",
+      "answers": [
+       {
+        "n": 10,
+        "fit": "direct",
+        "view": "هشة وتسقط فور سحب دعم العرب",
+        "side": "نتنياهو",
+        "view_count": 1,
+        "selected": false,
+        "bite_id": "HnSgIvpaxtQ:g547"
+       },
+       {
+        "n": 3,
+        "fit": "direct",
+        "view": "نتنياهو يسعى لدفع نواب مترددين للتمرد",
+        "side": "نتنياهو",
+        "view_count": 1,
+        "selected": true,
+        "bite_id": "zsHAfmX24sM:g857"
+       },
+       {
+        "n": 6,
+        "fit": "weak",
+        "view": "فرصة نجاح الثقة مناصفة",
+        "view_count": 1,
+        "selected": true,
+        "bite_id": "WjVx7qKAY6g:g60"
+       }
+      ]
+     },
+     {
+      "text": "لماذا قدم آيزنكوت تنازلات واسعة لأحزاب الحريديم؟",
+      "answers": [
+       {
+        "n": 2,
+        "fit": "direct",
+        "view": "أولوية الوصول للسلطة وإقصاء نتنياهو",
+        "side": "آيزنكوت",
+        "view_count": 1,
+        "selected": false,
+        "bite_id": "zsHAfmX24sM:g587"
+       },
+       {
+        "n": 15,
+        "fit": "direct",
+        "view": "خلاف شخصي زرعه نتنياهو مع يهدوت هتوراه",
+        "side": "نتنياهو",
+        "view_count": 1,
+        "selected": false,
+        "bite_id": "F_ED9zXh2LE:g512"
+       }
+      ]
+     },
+     {
+      "text": "هل يستطيع نتنياهو عرقلة تنصيب حكومة آيزنكوت؟",
+      "answers": [
+       {
+        "n": 4,
+        "fit": "direct",
+        "view": "تحذيراته مناورة أخيرة فاشلة",
+        "side": "نتنياهو",
+        "view_count": 1,
+        "selected": false,
+        "bite_id": "zsHAfmX24sM:g1192"
+       },
+       {
+        "n": 11,
+        "fit": "direct",
+        "view": "مساعيه ستفشل أمام دعم النواب العرب",
+        "side": "آيزنكوت",
+        "view_count": 1,
+        "selected": false,
+        "bite_id": "HnSgIvpaxtQ:g641"
+       },
+       {
+        "n": 5,
+        "fit": "direct",
+        "view": "استبعاد افتعال أزمة لفوات الأوان",
+        "side": "آيزنكوت",
+        "view_count": 1,
+        "selected": false,
+        "bite_id": "islQdS1UbgI:g335"
+       },
+       {
+        "n": 14,
+        "fit": "weak",
+        "view": "سيحرك كل الأوراق في ساعاته الأخيرة",
+        "side": "نتنياهو",
+        "view_count": 1,
+        "selected": false,
+        "bite_id": "F_ED9zXh2LE:g221"
+       }
+      ]
+     },
+     {
+      "text": "كيف ستتعامل حكومة آيزنكوت مع ملفي غزة والاستيطان؟",
+      "answers": [
+       {
+        "n": 8,
+        "fit": "direct",
+        "view": "تبني خطة ترامب وزيادة المساعدات",
+        "side": "آيزنكوت",
+        "view_count": 1,
+        "selected": false,
+        "bite_id": "5ZyDCeIyiXE:g504"
+       },
+       {
+        "n": 7,
+        "fit": "weak",
+        "view": "ميل عسكري لتجنب التصعيد",
+        "side": "آيزنكوت",
+        "view_count": 1,
+        "selected": false,
+        "bite_id": "WjVx7qKAY6g:g785"
+       },
+       {
+        "n": 16,
+        "fit": "direct",
+        "view": "ضبط الاستيطان وفق حسابات أمنية أمريكية",
+        "side": "آيزنكوت",
+        "view_count": 1,
+        "selected": false,
+        "bite_id": "F_ED9zXh2LE:g753"
+       }
+      ]
+     }
+    ],
+    "context": [],
+    "bites": [
+     {
+      "bite_id": "zsHAfmX24sM:g337",
+      "video_id": "zsHAfmX24sM",
+      "channel": "ILTV",
+      "bloc": "israeli",
+      "orientation": "يمين",
+      "speaker": "غيل هوفمان",
+      "speaker_original": "Gil Hoffman",
+      "speaker_role": "محلل سياسي إسرائيلي",
+      "is_host": false,
+      "type": "fact",
+      "start": 337.42,
+      "end": 363.98,
+      "summary_ar": "يوضح هوفمان الحسابات العددية التي تمنح آيزنكوت أغلبية تفوق ما يملكه نتنياهو رغم عدم وضوح موقف بعض النواب.",
+      "setting": "studio",
+      "source_channel": "",
+      "voice": "analyst",
+      "original_of": null,
+      "heard": true,
+      "speaker_proof": "chyron",
+      "audited": true
+     },
+     {
+      "bite_id": "zsHAfmX24sM:g587",
+      "video_id": "zsHAfmX24sM",
+      "channel": "ILTV",
+      "bloc": "israeli",
+      "orientation": "يمين",
+      "speaker": "غيل هوفمان",
+      "speaker_original": "Gil Hoffman",
+      "speaker_role": "محلل سياسي إسرائيلي",
+      "is_host": false,
+      "type": "opinion",
+      "start": 587.0,
+      "end": 624.0,
+      "summary_ar": "يوضح هوفمان أن أولويات آيزنكوت تمثلت في الوصول إلى السلطة وإقصاء نتنياهو عبر تقديم تنازلات للحريديم والعرب.",
+      "setting": "studio",
+      "source_channel": "",
+      "voice": "analyst",
+      "original_of": null,
+      "heard": null,
+      "speaker_proof": "chyron",
+      "audited": true
+     },
+     {
+      "bite_id": "zsHAfmX24sM:g857",
+      "video_id": "zsHAfmX24sM",
+      "channel": "ILTV",
+      "bloc": "israeli",
+      "orientation": "يمين",
+      "speaker": "غيل هوفمان",
+      "speaker_original": "Gil Hoffman",
+      "speaker_role": "محلل سياسي إسرائيلي",
+      "is_host": false,
+      "type": "forecast",
+      "start": 857.12,
+      "end": 890.68,
+      "summary_ar": "يوضح هوفمان كيف قد يجبر تمرد بعض النواب حكومة آيزنكوت على الارتهان للقائمة المشتركة مما يفقدها شرعيتها الانتخابية.",
+      "setting": "studio",
+      "source_channel": "",
+      "voice": "analyst",
+      "original_of": null,
+      "heard": true,
+      "speaker_proof": "chyron",
+      "audited": true
+     },
+     {
+      "bite_id": "zsHAfmX24sM:g1192",
+      "video_id": "zsHAfmX24sM",
+      "channel": "ILTV",
+      "bloc": "israeli",
+      "orientation": "يمين",
+      "speaker": "إليوت تشودوف",
+      "speaker_original": "Elliot Chodoff",
+      "speaker_role": "محلل عسكري وسياسي إسرائيلي",
+      "is_host": false,
+      "type": "opinion",
+      "start": 1192.0,
+      "end": 1225.0,
+      "summary_ar": "يرى تشودوف أن تحذيرات نتنياهو الأمنية مجرد مناورة سياسية ومحاولة أخيرة لمنع تنصيب حكومة آيزنكوت والتمهيد للانتخابات.",
+      "setting": "studio",
+      "source_channel": "",
+      "voice": "analyst",
+      "original_of": null,
+      "heard": null,
+      "speaker_proof": "chyron",
+      "audited": true
+     },
+     {
+      "bite_id": "islQdS1UbgI:g335",
+      "video_id": "islQdS1UbgI",
+      "channel": "سكاي نيوز عربية",
+      "bloc": "arabic",
+      "orientation": "إماراتي",
+      "speaker": "أكرم حسون",
+      "speaker_original": "أكرم حسون",
+      "speaker_role": "النائب السابق لرئيس الكنيست الإسرائيلي",
+      "is_host": false,
+      "type": "opinion",
+      "start": 335.12,
+      "end": 364.44,
+      "summary_ar": "أكرم حسون يستبعد لجوء نتنياهو لافتعال حرب لعرقلة انتقال السلطة، موضحًا أن آيزنكوت أضاع مهلة شهر كان يمكنه خلالها تشكيل حكومة بدعم النواب العرب.",
+      "setting": "studio",
+      "source_channel": "",
+      "voice": "analyst",
+      "original_of": null,
+      "heard": true,
+      "speaker_proof": "chyron",
+      "audited": true
+     },
+     {
+      "bite_id": "WjVx7qKAY6g:g60",
+      "video_id": "WjVx7qKAY6g",
+      "channel": "凤凰卫视",
+      "bloc": "chinese",
+      "orientation": "هونغ كونغ قريب من بكين",
+      "speaker": "تشو تشاوتشين",
+      "speaker_original": "朱兆麟",
+      "speaker_role": "باحث في العلاقات الدولية",
+      "is_host": false,
+      "type": "opinion",
+      "start": 60.0,
+      "end": 83.0,
+      "summary_ar": "يرى أن فرصة نجاح الحكومة في نيل الثقة متساوية، مشيرًا لتجربة سابقة لنتنياهو عام 2021 رغم امتلاك المعارضة حينها مقاعد أكثر.",
+      "setting": "studio",
+      "source_channel": "",
+      "voice": "analyst",
+      "original_of": null,
+      "heard": null,
+      "speaker_proof": "chyron",
+      "audited": true
+     },
+     {
+      "bite_id": "WjVx7qKAY6g:g785",
+      "video_id": "WjVx7qKAY6g",
+      "channel": "凤凰卫视",
+      "bloc": "chinese",
+      "orientation": "هونغ كونغ قريب من بكين",
+      "speaker": "تشو تشاوتشين",
+      "speaker_original": "朱兆麟",
+      "speaker_role": "باحث في العلاقات الدولية",
+      "is_host": false,
+      "type": "opinion",
+      "start": 785.0,
+      "end": 808.0,
+      "summary_ar": "يوضح أن التغيير الأكبر مع آيزنكوت سيكون في الموقف المباشر من الحرب والسعي لوقفها كونه عسكريًا يعرف ويلاتها.",
+      "setting": "studio",
+      "source_channel": "",
+      "voice": "analyst",
+      "original_of": null,
+      "heard": null,
+      "speaker_proof": "chyron",
+      "audited": true
+     },
+     {
+      "bite_id": "5ZyDCeIyiXE:g504",
+      "video_id": "5ZyDCeIyiXE",
+      "channel": "BBC News",
+      "bloc": "english",
+      "orientation": "بريطاني عام",
+      "speaker": "جون دونيسون",
+      "speaker_original": "Jon Donnison",
+      "speaker_role": "مراسل بي بي سي في القدس",
+      "is_host": false,
+      "type": "forecast",
+      "start": 504.54,
+      "end": 534.18,
+      "summary_ar": "يتوقع أن يتبنى آيزنكوت خطة ترامب للسلام في غزة ويسمح بدخول مزيد من المساعدات.",
+      "setting": "studio",
+      "source_channel": "",
+      "voice": "analyst",
+      "original_of": null,
+      "heard": true,
+      "speaker_proof": "chyron",
+      "audited": true
+     },
+     {
+      "bite_id": "HnSgIvpaxtQ:g381",
+      "video_id": "HnSgIvpaxtQ",
+      "channel": "CNN Türk",
+      "bloc": "turkish",
+      "orientation": "قريب من الحكومة",
+      "speaker": "ظافر شاهين",
+      "speaker_original": "Zafer Şahin",
+      "speaker_role": "كاتب في صحيفة ملييت",
+      "is_host": false,
+      "type": "opinion",
+      "start": 381.0,
+      "end": 402.0,
+      "summary_ar": "شاهين يؤكد أن حكومة آيزنكوت المرتقبة ستكون هشة لعجزها عن تأمين أغلبية 61 مقعداً في الكنيست.",
+      "setting": "studio",
+      "source_channel": "",
+      "voice": "analyst",
+      "original_of": null,
+      "heard": null,
+      "speaker_proof": "chyron",
+      "audited": true
+     },
+     {
+      "bite_id": "HnSgIvpaxtQ:g547",
+      "video_id": "HnSgIvpaxtQ",
+      "channel": "CNN Türk",
+      "bloc": "turkish",
+      "orientation": "قريب من الحكومة",
+      "speaker": "عبد القادر سيلفي",
+      "speaker_original": "Abdulkadir Selvi",
+      "speaker_role": "كاتب في صحيفة حرييت",
+      "is_host": false,
+      "type": "opinion",
+      "start": 547.0,
+      "end": 571.0,
+      "summary_ar": "سيلفي يوضح أن حكومة آيزنكوت هشة ومعرضة للسقوط الفوري إذا سحبت الأحزاب العربية في إسرائيل دعمها.",
+      "setting": "studio",
+      "source_channel": "",
+      "voice": "analyst",
+      "original_of": null,
+      "heard": null,
+      "speaker_proof": "chyron",
+      "audited": true
+     },
+     {
+      "bite_id": "HnSgIvpaxtQ:g641",
+      "video_id": "HnSgIvpaxtQ",
+      "channel": "CNN Türk",
+      "bloc": "turkish",
+      "orientation": "قريب من الحكومة",
+      "speaker": "إسماعيل دوكيل",
+      "speaker_original": "İsmail Dükel",
+      "speaker_role": "صحفي تركي",
+      "is_host": false,
+      "type": "forecast",
+      "start": 642.06,
+      "end": 661.16,
+      "summary_ar": "دوكيل يرى أن تحركات نتنياهو لن تجدي نفعاً لحسم نواب الأحزاب العربية مواقفهم تجاه منح الثقة لحكومة آيزنكوت.",
+      "setting": "studio",
+      "source_channel": "",
+      "voice": "analyst",
+      "original_of": null,
+      "heard": true,
+      "speaker_proof": "chyron",
+      "audited": true
+     },
+     {
+      "bite_id": "_UUQhWXOzzA:g2329",
+      "video_id": "_UUQhWXOzzA",
+      "channel": "Iran International",
+      "bloc": "persian",
+      "orientation": "معارض للنظام",
+      "speaker": "بابك اسحاقي",
+      "speaker_original": "Babak Eshaghi",
+      "speaker_role": "مراسل القناة في إسرائيل",
+      "is_host": false,
+      "type": "forecast",
+      "start": 2329.64,
+      "end": 2363.46,
+      "summary_ar": "آيزنكوت سيعرض تشكيلة حكومته أمام الكنيست للتصويت على منح الثقة في جلسة حاسمة.",
+      "setting": "studio",
+      "source_channel": "",
+      "voice": "analyst",
+      "original_of": null,
+      "heard": true,
+      "speaker_proof": "chyron",
+      "audited": true
+     },
+     {
+      "bite_id": "F_ED9zXh2LE:g149",
+      "video_id": "F_ED9zXh2LE",
+      "channel": "الجزيرة",
+      "bloc": "arabic",
+      "orientation": "قطري",
+      "speaker": "فاطمة خمايسي",
+      "speaker_original": "فاطمة خمايسي",
+      "speaker_role": "مراسلة الجزيرة",
+      "is_host": false,
+      "type": "forecast",
+      "start": 149.0,
+      "end": 178.0,
+      "summary_ar": "حظوظ حكومة آيزنكوت لنيل الثقة مرتفعة بفضل دعم القائمة العربية الموحدة ليصل الدعم إلى 62 صوتا.",
+      "setting": "studio",
+      "source_channel": "",
+      "voice": "analyst",
+      "original_of": null,
+      "heard": null,
+      "speaker_proof": "chyron",
+      "audited": true
+     },
+     {
+      "bite_id": "F_ED9zXh2LE:g221",
+      "video_id": "F_ED9zXh2LE",
+      "channel": "الجزيرة",
+      "bloc": "arabic",
+      "orientation": "قطري",
+      "speaker": "أنس أبو عرقوب",
+      "speaker_original": "أنس أبو عرقوب",
+      "speaker_role": "محلل سياسي ومختص بالشأن الإسرائيلي",
+      "is_host": false,
+      "type": "forecast",
+      "start": 221.0,
+      "end": 250.0,
+      "summary_ar": "عهد نتنياهو يقترب من نهايته وسيلجأ لتحريك كل الأوراق والشارع لإفشال تنصيب آيزنكوت.",
+      "setting": "studio",
+      "source_channel": "",
+      "voice": "analyst",
+      "original_of": null,
+      "heard": null,
+      "speaker_proof": "chyron",
+      "audited": true
+     },
+     {
+      "bite_id": "F_ED9zXh2LE:g512",
+      "video_id": "F_ED9zXh2LE",
+      "channel": "الجزيرة",
+      "bloc": "arabic",
+      "orientation": "قطري",
+      "speaker": "نهرو جمهور",
+      "speaker_original": "نهرو جمهور",
+      "speaker_role": "خبير بالشأن الإسرائيلي",
+      "is_host": false,
+      "type": "opinion",
+      "start": 512.3,
+      "end": 532.62,
+      "summary_ar": "الخلاف بين نتنياهو ويهدوت هتوراه زرعه نتنياهو بنفسه ودفعت بخطاب يفصل التوراة عن ولائه.",
+      "setting": "studio",
+      "source_channel": "",
+      "voice": "analyst",
+      "original_of": null,
+      "heard": true,
+      "speaker_proof": "chyron",
+      "audited": true
+     },
+     {
+      "bite_id": "F_ED9zXh2LE:g753",
+      "video_id": "F_ED9zXh2LE",
+      "channel": "الجزيرة",
+      "bloc": "arabic",
+      "orientation": "قطري",
+      "speaker": "نهرو جمهور",
+      "speaker_original": "نهرو جمهور",
+      "speaker_role": "خبير بالشأن الإسرائيلي",
+      "is_host": false,
+      "type": "forecast",
+      "start": 753.0,
+      "end": 770.0,
+      "summary_ar": "حكومة آيزنكوت ستكبح التوسع الاستيطاني العشوائي وتخضعه لحسابات أمنية متوافقة مع الإدارة الأمريكية.",
+      "setting": "studio",
+      "source_channel": "",
+      "voice": "analyst",
+      "original_of": null,
+      "heard": null,
+      "speaker_proof": "chyron",
+      "audited": true
+     }
+    ],
+    "error": "",
+    "extracted": 57,
+    "cost": {
+     "claude": {
+      "claude-haiku-5-5": 0.0079,
+      "claude-sonnet-5": 0.06456,
+      "claude-opus-5-5": 0.02452
+     },
+     "gemini": 0.4467,
+     "proxy_bytes": 22692370
+    }
+   }
   },
   {
    "id": "6f78feb743fa",
