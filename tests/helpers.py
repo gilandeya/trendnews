@@ -90,6 +90,7 @@ def load_config(path=None):
         rr["render"]["resources"] = {"enabled": False}
         rr["render"]["cleanup_after_join"] = False
         rr["render"]["separate_audio_input"] = False
+        rr["render"]["panel"]["segment_members"] = False
         if isinstance(rr["render"].get("exact"), dict):
             rr["render"]["exact"]["verified_window"] = False
         if isinstance(rr["render"].get("reveal"), dict):

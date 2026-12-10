@@ -2299,6 +2299,17 @@ start/end offsets (`split_windows`، حتى `max_minutes`) وتعليمة `note`
   `texts.render_ffmpeg_oom` وتبقى الوظيفة حيّة فتودِع، ويُحفظ الأمر كاملًا وفحص ffprobe لمدخلاته في `reels/_diag/ffmpeg_oom_<الوقت>.json` (المستودع الخاص).
 - الاختباران `tests/test_youtube.py:test_reel_ffmpeg_guard_172` و`test_reel_separate_audio_172`. `render_version` بلا تغيير (لا شيء يتغير في الإطار).
 
+## لوحة الإجابات مشهدًا لكل إجابة (تشغيلة 173، 10/12) — `reel_render._panel_segments`
+
+الحادثة: بعد فصل الصوت (#2160) أوقف حارس الذاكرة ffmpeg لوحة الريل ca428afe525e عند 9029 MB، ومقاطعها متزامنة الصوت والصورة (ffprobe
+في `reels/_diag`)، فلم يكن الصوت سببها. الأمر الواحد للوحة فوق الخلفية المتصلة يفتح كل مدخلات الإجابات الثلاث (المقطع وقناع الانبثاق وطبقة
+الضوء والترجمة والشريط) من أول المشهد ويزيح الإجابة k بـ`setpts=…+a_k`، فتتكدس إطارات اللاحقة في طوابير المرشحات حتى يحين زمنها. مع
+`reel.render.panel.segment_members` (والمسار `on_track`: الخلفية المتصلة بلا بلاطات) يُركَّب كل عضو مشهدًا وحده بـ`_panel_scene_once([عضو])`
+(الرسم نفسه لإجابة واحدة) وخلفيته من `bg_start` + بدايته فتتصل، ونقطة الضوء تنطلق من ترجمة السابق (`prev`)، والمؤثرات تُسجَّل على المشهد كله
+بزمنها فيه (`sfx_out`/`sfx_offset`)، ثم ضمّ بلا ترميز (concat demuxer، `-c copy`) وحذف الأجزاء. الصوت يُوحَّد لكل إجابة وحدها. لوحة البلاطات
+والصدى بلا تغيير. false ← أمر واحد كما كان؛ `tests.helpers.load_config` يطفئه. `render_version` بلا تغيير. الاختبار
+`tests/test_youtube.py:test_reel_panel_segments_173`.
+
 ## Retired paths
 
 - **«مقال» (`src/article.py`, label `مقال`, `.github/workflows/article.yml`) and «طلب» (`src/request.py`, label `طلب`
