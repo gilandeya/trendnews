@@ -10205,6 +10205,37 @@ def _unify_scenes(scene_files: list[Path], durs: list[float], cfg, deps: Deps, t
     return out_files, unified
 
 
+def _join_normalized(scene_files: list[Path], durations: list[float], cfg, deps: Deps, tmp: Path, joined: Path) -> None:
+    """يبدأ كل مشهد من الصفر بترميز موحّد، ثم يجمع الملفات بقطعات مباشرة."""
+    rcfg = cfg.path("reel.render")
+    fps = rcfg.get("fps", 30)
+    rate = rcfg.get("audio_rate", 48000)
+    with tempfile.TemporaryDirectory(prefix="join_", dir=tmp) as work:
+        root = Path(work)
+        entries = []
+        for k, (scene, expected) in enumerate(zip(scene_files, durations)):
+            segment = root / f"{k:04d}.mp4"
+            deps.run(_base("-xerror", "-i", str(scene), "-map", "0:v:0", "-map", "0:a:0",
+                           "-vf", f"setpts=PTS-STARTPTS,fps={fps},setsar=1",
+                           "-af", f"asetpts=PTS-STARTPTS,aresample={rate}:async=1:first_pts=0",
+                           *_enc(rcfg), str(segment)))
+            if (short := _joined_short(segment, expected, cfg, deps)) is not None:
+                raise reel_quality.ReelQualityError(
+                    f"المشهد {k} بعد توحيد التوقيت أقصر من المتوقع: {short:.1f} ث بدل {expected:.1f} ث")
+            entries.append(f"file '{segment.name}'\n")
+        manifest = root / "scenes.txt"
+        manifest.write_text("".join(entries), encoding="utf-8")
+        deps.run(_base("-f", "concat", "-i", str(manifest), "-map", "0:v:0", "-map", "0:a:0",
+                       "-c", "copy", str(joined)))
+
+
+def _require_join_duration(joined: Path, info: dict, cfg, deps: Deps) -> None:
+    expected = info["expected"]
+    if (short := _joined_short(joined, expected, cfg, deps)) is not None:
+        detail = _short_detail(joined, info, deps)
+        raise reel_quality.ReelQualityError(f"الضمّ أقصر من المتوقع: {short:.1f} ث بدل {expected:.1f} ث — {detail}")
+
+
 def _join(scene_files: list[Path], kinds: list[str], durs: list[float], cfg, deps: Deps, tmp: Path,
           info: dict | None = None) -> Path:
     """يضمّ ملفات المشاهد: بانتقالات xfade/acrossfade بأمر واحد، أو concat -c copy حين لا انتقال (seconds=0 أو مشهد واحد).
@@ -10213,20 +10244,22 @@ def _join(scene_files: list[Path], kinds: list[str], durs: list[float], cfg, dep
     rcfg = cfg.path("reel.render")
     joined = tmp / "joined.mp4"
     secs = transition_seconds(cfg)
+    if info is None:
+        info = {}
     report: list = []
     scene_files, real = _unify_scenes(scene_files, durs, cfg, deps, tmp, report)
-    if info is not None:
-        info["scenes"] = report
-        info["expected"] = sum(real) - max(secs, 0.0) * max(len(real) - 1, 0) if len(real) > 1 else sum(real)
-        # بداية كل مشهد في الريل المضموم: كل انتقال يأكل مدته (وبلا انتقال تتتابع المدد)
-        step = max(secs, 0.0) if len(real) > 1 else 0.0
-        info["starts"] = [sum(real[:k]) - k * step for k in range(len(real))]
+    info["scenes"] = report
+    step = max(secs, 0.0) if len(real) > 1 else 0.0
+    info["expected"] = sum(real) - step * max(len(real) - 1, 0)
+    info["starts"] = [sum(real[:k]) - k * step for k in range(len(real))]
     if secs <= 0 or len(scene_files) < 2:
         lst = tmp / "scenes.txt"
         lst.write_text("".join(f"file '{f}'\n" for f in scene_files), encoding="utf-8")
         deps.run(_base("-f", "concat", "-safe", "0", "-i", str(lst), "-c", "copy", str(joined)))
+        if _joined_short(joined, info["expected"], cfg, deps) is not None:
+            _join_normalized(scene_files, real, cfg, deps, tmp, joined)
+            _require_join_duration(joined, info, cfg, deps)
         return joined
-    tcfg = cfg.path("reel.render.transition")
     vparts, aparts = [], []
     vprev, aprev, acc = "0:v", "0:a", 0.0
     for k in range(1, len(scene_files)):
@@ -10239,23 +10272,19 @@ def _join(scene_files: list[Path], kinds: list[str], durs: list[float], cfg, dep
     inputs = [x for f in scene_files for x in ("-i", str(f))]
     deps.run(_base(*inputs, "-filter_complex", ";".join(vparts + aparts), "-map", f"[v{last}]", "-map", f"[a{last}]",
                    *_enc(rcfg), str(joined)))
-    expected = sum(real) - secs * (len(real) - 1)
+    expected = info["expected"]
     short = _joined_short(joined, expected, cfg, deps)
     if short is None:
         return joined
-    # تشغيلة 178: الضمّ بالانتقالات خرج أقصر من مجموع مشاهده (xfade يقف عند أول مُدخل تنفد إطاراته)، فيُعاد الضمّ بلا انتقالات
-    # بمرشح concat الذي يتابع كل مشهد بإطاراته كما هي؛ ريل بقطعات بلا تلاشٍ أهون من ريل يقف في منتصفه
-    where = scene_at(short, [sum(real[:k]) - k * secs for k in range(len(real))])
-    log.warning("الضمّ بالانتقالات خرج %.1f ث بدل %.1f (وقف عند المشهد %s %s) — يُعاد الضمّ بلا انتقالات", short, expected, where,
-                kinds[where] if where is not None and where < len(kinds) else "")
-    streams = "".join(f"[{k}:v][{k}:a]" for k in range(len(scene_files)))
-    deps.run(_base(*inputs, "-filter_complex", f"{streams}concat=n={len(scene_files)}:v=1:a=1[v][a]", "-map", "[v]", "-map", "[a]",
-                   *_enc(rcfg), str(joined)))
-    if info is not None:
-        info["expected"] = sum(real)
-        info["starts"] = [sum(real[:k]) for k in range(len(real))]
-        info["join_fallback"] = {"short": round(short, 2), "expected": round(expected, 2), "scene": where,
-                                 "kind": kinds[where] if where is not None and where < len(kinds) else ""}
+    # في تشغيلة 179 قصر concat بمرشح واحد أيضًا. نفصل إعادة الترميز لكل مشهد عن عملية الجمع.
+    where = scene_at(short, info["starts"])
+    kind = kinds[where] if where is not None and where < len(kinds) else ""
+    log.warning("الضمّ بالانتقالات خرج %.1f ث بدل %.1f (وقف عند المشهد %s %s) — توحيد المشاهد ثم ضمّ بلا انتقالات",
+                short, expected, where, kind)
+    info.update(expected=sum(real), starts=[sum(real[:k]) for k in range(len(real))],
+                join_fallback={"short": round(short, 2), "expected": round(expected, 2), "scene": where, "kind": kind})
+    _join_normalized(scene_files, real, cfg, deps, tmp, joined)
+    _require_join_duration(joined, info, cfg, deps)
     return joined
 
 

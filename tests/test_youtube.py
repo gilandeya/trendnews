@@ -15713,13 +15713,16 @@ def test_reel_join_frames_178() -> None:
     files, real = reel_render._unify_scenes([f0], [10.0], cfg, deps, work, rep)
     check("178: صورة بلا إطار ← لون العلامة", any("lavfi" in c and any(x.startswith("color=c=0x") for x in c) for c in cmds)
           and rep[0].get("fixed") == "no_frames" and abs(real[0] - 10.0) < 1e-6, (cmds, rep))
-    # (2) الضمّ بالانتقالات خرج أقصر ← يُعاد بمرشح concat، والمتوقع بلا انتقالات
+    # (2) الضمّ القصير يعاد بمشاهد موحّدة، وخطأ المحاولة الثانية يظهر قبل التمريرة الأخيرة.
     cmds.clear()
 
     def sd(p):
-        return (60.0, 100.0) if Path(p).name == "joined.mp4" else (40.0, 40.0)
+        if Path(p).name == "joined.mp4":
+            return (120.0, 120.0) if "-c" in cmds[-1] else (60.0, 100.0)
+        return (40.0, 40.0)
+
     deps2 = reel_render.Deps(download_clip=lambda *a, **k: {}, run=run, probe=lambda p: 40.0, stream_durations=sd,
-                             video_seconds=lambda p: 60.0 if Path(p).name == "joined.mp4" else 40.0).resolved(cfg)
+                             video_seconds=lambda p: sd(p)[0]).resolved(cfg)
     scenes = []
     for k in range(3):
         f = work / f"j{k}.mp4"
@@ -15727,13 +15730,26 @@ def test_reel_join_frames_178() -> None:
         scenes.append(f)
     info = {}
     reel_render._join(scenes, ["narration", "panel", "closing"], [40.0] * 3, cfg, deps2, work, info)
-    fc = [c[c.index("-filter_complex") + 1] for c in cmds if "-filter_complex" in c]
     secs = reel_render.transition_seconds(cfg)
-    check("178: الضمّ القصير يُعاد بلا انتقالات", len(fc) == 2 and "xfade" in fc[0] and "concat=n=3:v=1:a=1" in fc[1]
-          and abs(info["expected"] - 120.0) < 1e-6 and info["starts"] == [0.0, 40.0, 80.0]
-          and info["join_fallback"]["scene"] == 1 and info["join_fallback"]["kind"] == "panel", (fc, info))
-    detail = reel_render._short_detail(work / "joined.mp4", info, deps2)
-    check("178: تشخيص الخطأ", "الضمّ: صورة 60.0 صوت 100.0" in detail and "بلا انتقالات" in detail, detail)
+    check("178: الضمّ القصير يعاد بعد توحيد كل مشهد",
+          sum("-filter_complex" in c for c in cmds) == 1 and sum("setpts=PTS-STARTPTS" in " ".join(c) for c in cmds) == 3
+          and cmds[-1][-3:-1] == ["-c", "copy"] and abs(info["expected"] - 120.0) < 1e-6
+          and info["starts"] == [0.0, 40.0, 80.0] and info["join_fallback"]["scene"] == 1
+          and info["join_fallback"]["kind"] == "panel", (cmds, info))
+
+    def short_sd(p):
+        return (60.0, 100.0) if Path(p).name == "joined.mp4" else (40.0, 40.0)
+
+    deps2.stream_durations = short_sd
+    deps2.video_seconds = lambda p: short_sd(p)[0]
+    try:
+        reel_render._join(scenes, ["narration", "panel", "closing"], [40.0] * 3, cfg, deps2, work)
+    except reel_render.reel_quality.ReelQualityError as exc:
+        detail = str(exc)
+    else:
+        detail = ""
+    check("178: الضمّ الاحتياطي القصير يُرفض مبكرًا مع التشخيص",
+          "الضمّ: صورة 60.0 صوت 100.0" in detail and "بلا انتقالات" in detail, detail)
     # (3) ضمّ كامل لا يُعاد
     cmds.clear()
     deps3 = reel_render.Deps(download_clip=lambda *a, **k: {}, run=run, probe=lambda p: 40.0,
@@ -15763,3 +15779,22 @@ def test_reel_join_frames_178() -> None:
         fixed = reel_render.probe_video_seconds(files[0], 30)
         check("178: الإصلاح يملأ الفجوة", rep[0].get("fixed") == "frames" and fixed is not None and abs(fixed - real[0]) < 0.2,
               (rep, fixed, real))
+
+        # يُحاكى قصر المحاولة الأولى فقط، وتعمل إعادة الضمّ والفحوص على ملفات FFmpeg فعلية.
+        def run_short_first(cmd):
+            if "-filter_complex" in cmd and "xfade=" in cmd[cmd.index("-filter_complex") + 1]:
+                shutil.copyfile(work / "g1.mp4", cmd[-1])
+            else:
+                reel_render._run(cmd)
+
+        real_deps.run = run_short_first
+        real_info = {}
+        joined = reel_render._join([work / "g1.mp4", work / "g2.mp4"], ["panel", "closing"],
+                                   [6.0, 4.0], cfg, real_deps, work, real_info)
+        v, a = reel_render.probe_stream_durations(joined)
+        final_pixel = sp.check_output(["ffmpeg", "-v", "error", "-ss", "9.5", "-i", str(joined),
+                                       "-frames:v", "1", "-vf", "scale=1:1", "-f", "rawvideo", "-pix_fmt", "rgb24", "-"])
+        check("179: الضمّ الاحتياطي يحفظ مساري الملف وآخر مشهد",
+              bool(v and a and abs(v - 10) < 0.2 and abs(a - 10) < 0.2)
+              and len(final_pixel) == 3 and final_pixel[2] > 200 and real_info["starts"] == [0, 6],
+              (v, a, list(final_pixel), real_info))
