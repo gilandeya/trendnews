@@ -7468,19 +7468,86 @@ def _panel_scene_once(members: list[tuple[int, dict]], clips: dict, out: Path, c
     return total
 
 
+def _panel_blink(previous: Path, current: Path, previous_seconds: float, out: Path, cfg, deps: Deps,
+                 tmp: Path, nar_bg: Path, nar_plan: dict, bg_at: float, frames: int, progress: tuple | None) -> None:
+    """Insert a silent bridge using frame and band layers from both rendered answers."""
+    from . import reel_blink
+
+    rcfg = cfg.path("reel.render")
+    fps = float(rcfg["fps"])
+    track = nar_plan.get("track")
+    fx, fy, fw, fh = panel_layout(1, cfg)["frame"]
+    border = rcfg["panel"].get("border") or {}
+    bw = int(border.get("width", 0)) if border.get("enabled") else 0
+    window = (max(0, fx - bw), max(0, fy - bw), min(int(rcfg["width"]), fx + fw + bw),
+              min(int(rcfg["height"]), fy + fh + bw))
+    _, band = reel_spark.band_boxes(cfg)
+    color = str(border.get("color") or cfg.path("brand.accent_color"))
+    with tempfile.TemporaryDirectory(dir=tmp) as directory:
+        work = Path(directory)
+        left, right, still = (work / name for name in ("left.png", "right.png", "background.png"))
+        deps.run(_base("-ss", _fmt(max(0.0, previous_seconds - 2 / fps)), "-i", str(previous),
+                       "-frames:v", "1", "-threads", "1", str(left)))
+        deps.run(_base("-i", str(current), "-frames:v", "1", "-threads", "1", str(right)))
+        fog = _save(fog_layer(cfg), work / "fog.png")
+        graph = f"{_bg_crop(cfg, _pan_of(nar_plan), bg_at, track)}[bg];[bg][1:v]overlay"
+        deps.run(_base(*_bg_input(nar_bg, track, bg_at), "-i", str(fog), "-filter_complex", graph,
+                       "-frames:v", "1", "-threads", "1", str(still)))
+        with Image.open(left) as first, Image.open(right) as second, Image.open(still) as clean:
+            first, second, clean = first.convert("RGB"), second.convert("RGB"), clean.convert("RGB")
+            if progress and (lux_cfg(cfg).get("progress") or {}).get("enabled"):
+                dots = frame_progress(cfg, *progress)
+                clean.paste(dots, (0, 0), dots)
+            line = max(4, round(int(rcfg["width"]) * 0.01))
+            for i in range(frames):
+                phase = i / (frames - 1)
+                image = reel_blink.frame(phase, clean, first, second, window, band, line, color)
+                image.save(work / f"frame_{i:03}.png", compress_level=1)
+        rate = rcfg.get("audio_rate", 48000)
+        deps.run(_base("-framerate", str(rcfg["fps"]), "-i", str(work / "frame_%03d.png"),
+                       "-f", "lavfi", "-i", f"anullsrc=r={rate}:cl=stereo",
+                       "-t", _fmt(frames / fps), *_enc(rcfg), str(out)))
+
+
+def _panel_blink_frames(cfg) -> int:
+    lc = lux_cfg(cfg)
+    seconds = float(lc.get("blink_seconds", 0) or 0) if lc.get("steady_handoff") else 0.0
+    return max(5, round(seconds * float(cfg.path("reel.render.fps")))) if seconds > 0 else 0
+
+
 def _panel_segments(members: list[tuple[int, dict]], clips: dict, out: Path, cfg, deps: Deps, tmp: Path, speakers: dict,
                     notes: list, nar_bg: Path, nar_plan: dict, bg_start: float, progress: tuple | None) -> float:
     """لوحة إجابات السؤال فوق الخلفية المتصلة مشهدًا لكل إجابة ثم ضمّها (تشغيلة 173): أمر ffmpeg واحد لكل الإجابات بلغت ذاكرته 9 GB
     لريل بثلاث إجابات، لأن طبقات الإجابة الثانية والثالثة (مقطعها وقناعها وطبقة الضوء والترجمة) تُفتح من أول المشهد مزاحةً بـa_k فتتكدس
     إطاراتها في طوابير المرشحات حتى يحين زمنها. الإجابات هنا تتتابع بلا تداخل ولا بلاطات، فكل إجابة مشهد وحده بمدخلاته وحدها، والخلفية من
     زمنها (bg_start + بدايتها) فتتصل، ونقطة الضوء تنطلق من ترجمة السابقة (prev)، والمؤثرات تُسجَّل على المشهد كله بزمنها فيه."""
-    parts, acc = [], 0.0
+    parts, acc, source_elapsed = [], 0.0, 0.0
+    fps = float(cfg.path("reel.render.fps"))
+    frames = _panel_blink_frames(cfg)
+    previous, previous_seconds = None, 0.0
     for k, member in enumerate(members):
         seg = out.with_name(f"{out.stem}_m{k}{out.suffix}")
-        acc += _panel_scene_once([member], clips, seg, cfg, deps, tmp, speakers, notes, nar_bg, nar_plan, bg_start + acc, progress,
-                                 prev=members[k - 1] if k else None, sfx_out=out, sfx_offset=acc,
-                                 has_next=k + 1 < len(members))
+        bridge_before = frames / fps if frames and previous else 0.0
+        duration = _panel_scene_once([member], clips, seg, cfg, deps, tmp, speakers, notes,
+                                     nar_bg, nar_plan, bg_start + source_elapsed, progress,
+                                     prev=members[k - 1] if k else None, sfx_out=out, sfx_offset=acc + bridge_before,
+                                     has_next=k + 1 < len(members))
+        if bridge_before:
+            bridge = out.with_name(f"{out.stem}_blink{k}{out.suffix}")
+            try:
+                _panel_blink(previous, seg, previous_seconds, bridge, cfg, deps, tmp, nar_bg, nar_plan,
+                             bg_start + source_elapsed, frames, progress)
+            except (OSError, RuntimeError, subprocess.SubprocessError) as exc:
+                log.warning("تعذّر تركيب انتقال نافذة الريل: %s", str(exc)[:160])
+                notes.append("⚠️ تعذّر تركيب انتقال النافذة بين إجابتين.")
+                bridge.unlink(missing_ok=True)
+                bridge_before = 0.0
+            else:
+                parts.append(bridge)
         parts.append(seg)
+        previous, previous_seconds = seg, duration
+        acc += bridge_before + duration
+        source_elapsed += duration
     lst = out.with_name(f"{out.stem}_parts.txt")
     lst.write_text("".join(f"file '{p.resolve()}'\n" for p in parts), encoding="utf-8")
     deps.run(_base("-f", "concat", "-safe", "0", "-i", str(lst), "-c", "copy", str(out)))
@@ -10109,7 +10176,11 @@ def _assemble(script: dict, clips: dict, cfg, deps: Deps, tmp: Path, voice: str,
                                    notes if notes is not None else [], nar_bg if on_bg else None, nar_plan if on_bg else None, nar_t,
                                    **_progress_kw(question_progress(script, groups, members[0][1].get("q"))))
                 if on_bg:
-                    nar_t += dur - lead
+                    background_duration = dur
+                    if (len(members) > 1 and cfg.path("reel.render.panel.segment_members")
+                            and _panel_blink_frames(cfg)):
+                        background_duration = sum(float(clips[i]["seconds"]) for i, _ in members)
+                    nar_t += background_duration - lead
         elif kind in reel_script.CLIP_KINDS:
             if i not in clips:
                 continue

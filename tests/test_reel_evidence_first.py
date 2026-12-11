@@ -1,5 +1,6 @@
 """Regression coverage for the evidence-first script and continuous answer window."""
 import shutil
+from array import array
 import subprocess
 import tempfile
 import unittest
@@ -8,7 +9,7 @@ from unittest.mock import patch
 
 from PIL import Image
 
-from src import meta_script, reel_render, reel_script
+from src import meta_script, reel_blink, reel_render, reel_script
 from src.config import load_config
 
 
@@ -70,7 +71,7 @@ class EvidenceFirstTests(unittest.TestCase):
 
 @unittest.skipUnless(shutil.which("ffmpeg") and shutil.which("ffprobe"), "FFmpeg tools are required")
 class SteadyWindowTests(unittest.TestCase):
-    def test_segmented_answers_keep_the_window_visible_at_the_cut(self):
+    def test_segmented_panel_inserts_blink_between_untouched_audio(self):
         from tests.helpers import continuous_bg_cfg, load_config as test_config
 
         cfg = continuous_bg_cfg(test_config())
@@ -103,7 +104,9 @@ class SteadyWindowTests(unittest.TestCase):
                 clips[i] = {"file": source, "seconds": 3.0}
                 members.append((i, {"kind": "clip", "q": 0, "channel_display": f"قناة {i}"}))
             output = work / "panel.mp4"
-            self.assertAlmostEqual(6.0, reel_render._panel_scene(
+            blink_seconds = reel_render._panel_blink_frames(cfg) / rcfg["fps"]
+            self.assertAlmostEqual(0.46, blink_seconds, delta=0.02)
+            self.assertAlmostEqual(6.0 + blink_seconds, reel_render._panel_scene(
                 members, clips, output, cfg, deps, work, {}, [], nar_bg=bg, nar_plan=plan, progress=(1, 2)))
             fx, fy, fw, fh = reel_render.panel_layout(1, cfg)["frame"]
 
@@ -113,8 +116,30 @@ class SteadyWindowTests(unittest.TestCase):
                      "-vf", f"crop=2:2:{fx + fw // 2}:{fy + fh // 2}", "-f", "rawvideo", "-pix_fmt", "rgb24", "-"]
                 )[:3]
 
-            red, green = color_at(2.93), color_at(3.07)
+            red, green = color_at(2.93), color_at(3.1 + blink_seconds)
             self.assertGreater(red[0], 200)
             self.assertGreater(green[1], 200)
             for duration in reel_render.probe_stream_durations(output):
-                self.assertAlmostEqual(duration, 6.0, delta=0.2)
+                self.assertAlmostEqual(duration, 6.0 + blink_seconds, delta=0.12)
+
+            def peak(seconds):
+                samples = subprocess.check_output(
+                    ["ffmpeg", "-v", "error", "-ss", str(seconds), "-i", str(output), "-t", "0.1",
+                     "-vn", "-ac", "1", "-f", "s16le", "-"]
+                )
+                return max(map(abs, array("h", samples)))
+
+            self.assertGreater(peak(2.75), 100)
+            self.assertLess(peak(3.18), 10)
+            self.assertGreater(peak(3.65), 100)
+
+    def test_geometry_closes_to_line_then_point_and_reverses(self):
+        self.assertEqual(reel_blink.geometry(0, 300, 400, 6), (300, 400, 1.0))
+        self.assertEqual(reel_blink.geometry(0.5, 300, 400, 6), (6, 6, 0.0))
+        width, height, fraction = reel_blink.geometry(0.3, 300, 400, 6)
+        self.assertGreater(width, 200)
+        self.assertEqual(height, 6)
+        self.assertGreater(fraction, 0)
+        opposite = reel_blink.geometry(0.7, 300, 400, 6)
+        self.assertEqual((width, height), opposite[:2])
+        self.assertAlmostEqual(fraction, opposite[2])
