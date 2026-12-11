@@ -1869,6 +1869,8 @@ cards:
 # يُبنى بـ ffmpeg من صورة الخبر وعنوانه — بلا تكلفة ولا خدمة خارجية.
 # يُنتَج بجانب الصورة، وتختار في صفحة المراجعة أيهما تنشر.
 reel:
+  # يُفعّل على عينة بعد ضبط OPENAI_API_KEY. الأسعار اختيارية بالدولار لكل مليون رمز.
+  advisory: {enabled: false, model: gpt-5-mini, max_output_tokens: 1800, prices_per_million: {}}
   # مفتاح هيكل «مقال/ريل» في مسار التحليل (Issue #1336، R1): مطفأ افتراضيًا فلا يتغير
   # أي سلوك ولا أي نص في القضايا. كان true سابقًا بلا قارئ في الكود (الريل القديم للأخبار
   # أُزيل في R1)، فتحويله إلى false لا يغيّر شيئًا.
@@ -4139,12 +4141,12 @@ reel:
         enabled: true
         label: "صوت فقط"
         center_y: 0.4        # وسط ما تقصّه نافذة الكلام من صورة بمقاس الشاشة (panel.vertical_anchor)
-        ring_radius: 190
-        ring_width: 10
+        ring_radius: 126
+        ring_width: 8
         bars: [0.35, 0.6, 0.9, 0.6, 0.35]
-        bar_width: 26
-        bar_gap: 18
-        text_gap: 70
+        bar_width: 18
+        bar_gap: 12
+        text_gap: 44
         name_size: 72
         label_size: 48
         margin: 120

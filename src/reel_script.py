@@ -2104,7 +2104,7 @@ SCRIPT_KEYS = ("script", "script_status", "script_error", "headlines", "headline
                "name_corrections", "name_unresolved", "names_audit", "reel_bg", "hook_candidates", "hook_search",
                "broll_plan", "broll_plan_error", "quote_retranslated", "clip_dropped", "clip_audit",
                "editor_revision", "script_attempts", "script_fit", "script_raw", "script_repairs", "clip_rechecked", "script_picks",
-               "cost_script", "hook_clash", "script_pauses", "reel_quote", "hook_cartoon")
+               "cost_script", "cost_script_previous", "advisory_review", "hook_clash", "script_pauses", "reel_quote", "hook_cartoon")
 
 
 def write_for_draft(draft: dict, topic: dict, member_points: list[dict], article_text: str, unresolved: list,
@@ -2112,7 +2112,9 @@ def write_for_draft(draft: dict, topic: dict, member_points: list[dict], article
     """كلفة السيناريو (costs): كل ما صُرف في الكتابة وفحوصها والمحرر والخلفية والهوك وخطة اللقطات يُحفظ في cost_script، نجحت أو فشلت؛
     إعادة الكتابة تستبدله لأنها مرحلة جديدة."""
     from . import costs
-    draft.pop("cost_script", None)
+    previous = costs.merge(draft.get("cost_script_previous"), draft.pop("cost_script", None))
+    if previous:
+        draft["cost_script_previous"] = previous
     with costs.stage(draft, "cost_script"):
         return _write_for_draft(draft, topic, member_points, article_text, unresolved, cfg, client, hook_deps, builder)
 
@@ -2232,6 +2234,8 @@ def _write_for_draft(draft: dict, topic: dict, member_points: list[dict], articl
            "points": used,
            "facts": event_facts(member_points, cfg)}
     reel_editor.run(draft, ctx, cfg, client)
+    from . import reel_advisory
+    reel_advisory.run(draft, cfg)
     # وقفات التنفّس بعد المحرر (قد يعيد كتابة نص) وقبل الهوك وخطة اللقطات (تقرآن الجمل بنصها النهائي)
     draft["script"], pauses = add_pauses(draft["script"], cfg, client)
     if pauses:

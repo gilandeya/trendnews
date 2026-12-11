@@ -1,0 +1,41 @@
+"""Reuse sentence audio on runners configured with a persistent private directory."""
+from __future__ import annotations
+
+import hashlib
+import json
+import os
+from pathlib import Path
+from tempfile import NamedTemporaryFile
+
+
+def synthesize(provider, request, generate):
+    directory = os.environ.get("TRENDNEWS_REEL_AUDIO_CACHE")
+    if not directory:
+        return generate()
+    identity = json.dumps([provider, request], sort_keys=True, ensure_ascii=False).encode()
+    path = Path(directory) / (hashlib.sha256(identity).hexdigest() + ".mp3")
+    try:
+        audio = path.read_bytes()
+        if audio:
+            return {"ok": True, "audio": audio, "cached": True}
+    except OSError:
+        pass
+    result = generate()
+    if not result.get("ok") or not result.get("audio"):
+        return result
+    temp = None
+    try:
+        path.parent.mkdir(mode=0o700, parents=True, exist_ok=True)
+        with NamedTemporaryFile(dir=path.parent, delete=False) as stream:
+            temp = Path(stream.name)
+            stream.write(result["audio"])
+        temp.replace(path)
+    except OSError:
+        pass
+    finally:
+        if temp is not None:
+            try:
+                temp.unlink(missing_ok=True)
+            except OSError:
+                pass
+    return result

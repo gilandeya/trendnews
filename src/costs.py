@@ -60,7 +60,7 @@ def delta(before: dict, after: dict | None = None) -> dict:
     claude = {m: v for m, v in claude.items() if v > 0}
     if claude:
         out["claude"] = claude
-    for k in ("gemini", "tts", "web_search", "proxy_bytes"):
+    for k in ("gemini", "tts", "web_search", "proxy_bytes", "openai", "openai_calls"):
         v = (after.get(k) or 0) - (before.get(k) or 0)
         if v:
             out[k] = round(v, 5) if isinstance(v, float) else v
@@ -75,7 +75,7 @@ def merge(*parts: dict | None) -> dict:
             continue
         for m, v in (p.get("claude") or {}).items():
             out.setdefault("claude", {})[m] = round(out.get("claude", {}).get(m, 0.0) + float(v), 5)
-        for k in ("gemini", "tts", "web_search", "proxy_bytes"):
+        for k in ("gemini", "tts", "web_search", "proxy_bytes", "openai", "openai_calls"):
             if p.get(k):
                 out[k] = (out.get(k) or 0) + p[k]
     return out
@@ -93,6 +93,7 @@ def usd(d: dict | None, cfg: Any) -> float:
     """مجموع الدولار: Claude وGemini والصوت، وبحث الويب بسعره، والبروكسي بسعره إن عُرف (وإلا لا يدخل المجموع)."""
     d = d or {}
     total = sum(float(v) for v in (d.get("claude") or {}).values()) + float(d.get("gemini") or 0) + float(d.get("tts") or 0)
+    total += float(d.get("openai") or 0)
     total += (d.get("web_search") or 0) * float(cfg.path("costs.web_search_usd_per_1000", 0) or 0) / 1000
     per_gb = cfg.path("costs.proxy_usd_per_gb")
     if per_gb:
@@ -110,6 +111,8 @@ def parts_text(d: dict | None, cfg: Any) -> str:
     items = [f"{name} {v:.2f}$" for name, v in sorted(fam.items(), key=lambda kv: -kv[1])]
     if d.get("gemini"):
         items.append(f"Gemini {float(d['gemini']):.2f}$")
+    if d.get("openai_calls"):
+        items.append(f"OpenAI {d['openai_calls']} ({d['openai']:.2f}$)" if "openai" in d else f"OpenAI {d['openai_calls']} (بلا تسعير)")
     if d.get("tts"):
         items.append(f"{t.get('tts', 'صوت')} {float(d['tts']):.2f}$")
     if d.get("web_search"):
@@ -124,8 +127,9 @@ def draft_stages(draft: dict) -> dict:
     out = {}
     if isinstance(draft.get("cost_qa"), dict):
         out["qa"] = draft["cost_qa"]
-    if isinstance(draft.get("cost_script"), dict):
-        out["script"] = draft["cost_script"]
+    script = merge(draft.get("cost_script_previous"), draft.get("cost_script"))
+    if script:
+        out["script"] = script
     renders = [r for r in draft.get("cost_renders") or [] if isinstance(r, dict)]
     if renders:
         out["render"] = merge(*renders)

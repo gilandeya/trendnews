@@ -12,6 +12,8 @@ import re
 
 import requests
 
+from . import reel_audio_cache
+
 log = logging.getLogger("trendnews.tts")
 
 URL = "https://texttospeech.googleapis.com/v1/text:synthesize"
@@ -125,6 +127,7 @@ class VoiceSession:
         self.reason = ""
         self.remaining: int | None = None
         self.el_chars = 0
+        self.el_spent = 0
         self.mixed = False
         # صوت ElevenLabs المختار لراوي هذا الريل (script.narrator_voice، تناوب الأصوات 21/11)؛ فارغ ← صوت الجنس كما كان
         self.voice_id = ""
@@ -182,15 +185,25 @@ class VoiceSession:
             extra = None
             if _el_cfg(self.cfg).get("sentence_context") and any(self.context):
                 extra = {"previous_text": self.context[0], "next_text": self.context[1]}
-            res = el_synthesize(text, vid, self.cfg, os.environ.get(EL_KEY_VAR, "").strip(), self._post, extra) if vid else \
-                {"ok": False, "error": "لا صوت ElevenLabs لهذا الجنس في الإعداد"}
+            if vid:
+                settings = _el_cfg(self.cfg)
+                request = {"text": text, "voice": vid, "context": extra, "model": settings.get("model"),
+                           "format": settings.get("output_format"), "settings": settings.get("voice_settings")}
+                res = reel_audio_cache.synthesize(
+                    "elevenlabs", request,
+                    lambda: el_synthesize(text, vid, self.cfg, os.environ.get(EL_KEY_VAR, "").strip(), self._post, extra))
+            else:
+                res = {"ok": False, "error": "لا صوت ElevenLabs لهذا الجنس في الإعداد"}
             if res.get("ok"):
                 self.el_chars += len(text)
+                if not res.get("cached"):
+                    self.el_spent += len(text)
                 return res
             log.warning("ElevenLabs رفض الجملة، يُكمل الريل بصوت Google: %s", res.get("error"))
             self.mixed = self.el_chars > 0
             self.provider, self.reason = "google", "error:" + str(res.get("error") or "")[:100]
-        return self._google(text, voice)
+        return reel_audio_cache.synthesize("google", {"text": text, "voice": voice},
+                                           lambda: self._google(text, voice))
 
     def note(self) -> str:
         """سطر تعليق التركيب: المزوّد الذي نطق الريل ولماذا. فارغ إن لم يُنطق شيء أو كان ElevenLabs مطفأً."""
@@ -205,7 +218,7 @@ class VoiceSession:
                 why = (t.get("balance_reasons") or {}).get(EL_BALANCE_ERROR.get("why", "error"), "")
                 return t.get("used_unknown", "🎙️ الصوت: ElevenLabs (الرصيد غير معروف: {why})").format(why=why, chars=self.el_chars)
             return t.get("used", "🎙️ الصوت: ElevenLabs (باقي الرصيد نحو {left} حرف)").format(
-                left=str(self.remaining - self.el_chars))
+                left=str(self.remaining - self.el_spent))
         why = (t.get("reasons") or {}).get(self.reason.split(":")[0], self.reason)
         return t.get("fallback", "🎙️ الصوت: Google ({reason})").format(reason=why)
 

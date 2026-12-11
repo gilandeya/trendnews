@@ -3525,6 +3525,10 @@ def closing_text_frames(cfg, question: str, times: list[float], seconds: float, 
 
 def _drop(dropped: list, scene: dict, reason: str, exact: dict | None = None) -> None:
     entry = {"point_id": scene.get("point_id", ""), "kind": scene.get("kind", ""), "reason": reason}
+    if scene.get("channel_display"):
+        entry["channel"] = scene["channel_display"]
+    if scene.get("video_url"):
+        entry["source"] = reel_script.video_link(scene)
     if exact:
         # قضية 1881: تركيب فاشل لا يحفظ render_crops، فبلا هذه الأرقام لا يُعرف لماذا فشل الضبط (توقيت خاطئ أم نص لا يطابق المسموع)
         entry["exact"] = exact
@@ -10982,7 +10986,13 @@ def _comment_text(cfg, draft: dict, result: dict, dropped: list, approx: list | 
         text = comment.format(seconds=result["duration_seconds"], video=base + result["reel_file"],
                               gif=base + gif if gif else "")
     if dropped:
-        details = "؛ ".join(f"{d['kind']} ({d['reason']})" for d in dropped)
+        entries = []
+        for item in dropped:
+            label = item.get("channel") or item["kind"]
+            if item.get("source"):
+                label = f"[{label}]({item['source']})"
+            entries.append(f"{label} ({item['reason']})")
+        details = "؛ ".join(entries)
         text += "\n" + t["comment_dropped"].format(n=len(dropped), details=details)
     for a in approx or []:
         if a.get("aligned"):
