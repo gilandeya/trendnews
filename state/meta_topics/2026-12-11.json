@@ -1953,7 +1953,570 @@
     }
    ],
    "qa_requested_at": "2026-12-11T18:50:39.156854+00:00",
-   "selected_from": 2167
+   "selected_from": 2167,
+   "topic_issue": 2175,
+   "qa": {
+    "attempts": 1,
+    "at": "2026-12-11T18:53:25.743552+00:00",
+    "videos": [
+     {
+      "video_id": "1nicwqUlpCY",
+      "channel": "FRANCE 24",
+      "bloc": "french",
+      "minutes": 15.2,
+      "bites": 2,
+      "rejected": 0
+     },
+     {
+      "video_id": "lTfdEq_UMUU",
+      "channel": "ערוץ 14",
+      "bloc": "israeli",
+      "minutes": 5.9,
+      "bites": 2,
+      "rejected": 0
+     },
+     {
+      "video_id": "9DjetITHxRc",
+      "channel": "TVBS新聞",
+      "bloc": "chinese",
+      "minutes": 30.2,
+      "bites": 1,
+      "rejected": 0
+     },
+     {
+      "video_id": "pkDN8OCp0Kg",
+      "channel": "العربية",
+      "bloc": "arabic",
+      "minutes": 24.1,
+      "bites": 2,
+      "rejected": 0
+     },
+     {
+      "video_id": "VMhMu2g7zRY",
+      "channel": "BBC Persian",
+      "bloc": "persian",
+      "minutes": 28.2,
+      "bites": 2,
+      "rejected": 0
+     },
+     {
+      "video_id": "YYMcClU0_y0",
+      "channel": "الجزيرة",
+      "bloc": "arabic",
+      "minutes": 6.8,
+      "bites": 0,
+      "rejected": 0
+     },
+     {
+      "video_id": "2eNw80bxYf8",
+      "channel": "الميادين",
+      "bloc": "arabic",
+      "minutes": 12.6,
+      "bites": 3,
+      "rejected": 0
+     }
+    ],
+    "video_scores": {
+     "VMhMu2g7zRY": 1,
+     "1nicwqUlpCY": 3,
+     "9DjetITHxRc": 2,
+     "UqxJW2u2eKc": 2,
+     "nBpdUYocIoU": 2,
+     "HIP9xrhU-EI": 0,
+     "lTfdEq_UMUU": 3,
+     "YYMcClU0_y0": 2,
+     "CK9wBhu6xQM": 1,
+     "s3LRpSFsN_s": 2,
+     "pkDN8OCp0Kg": 2,
+     "2eNw80bxYf8": 1,
+     "OISGHCzgk28": 1
+    },
+    "gemini_cost": 0.4683,
+    "gemini_rejected": 0,
+    "channels": 6,
+    "answer_channels": 4,
+    "originals": [
+     {
+      "bite_id": "2eNw80bxYf8:g2693",
+      "source_channel": "",
+      "found": false,
+      "queries": [
+       "בנימין נתניהו איזנקוט יהדות התורה הסכם קואליציוני",
+       "נתניהו נאום ממשלת כניעה שמאל תומכי טרור",
+       "בנימין נתניהו"
+      ],
+      "candidate": "46kLXzNZ4uA",
+      "candidates": [
+       "w3XBRCLFxbo",
+       "oo_OE2-oYoU",
+       "46kLXzNZ4uA"
+      ],
+      "reason": "لم يُعثر على الكلام"
+     }
+    ],
+    "originals_found": 0,
+    "source": "gemini",
+    "failures": [],
+    "not_analysts": {
+     "kind": 2
+    },
+    "unproven": 0,
+    "audit": {
+     "checked": 10,
+     "errors": 0,
+     "dropped": []
+    },
+    "plan": {
+     "attempts": [
+      {
+       "model": "claude-sonnet-5",
+       "stop_reason": "tool_use",
+       "bites": 8,
+       "rows": 5,
+       "raw_type": "list",
+       "answers": 10,
+       "bad_n": 0,
+       "error": ""
+      }
+     ]
+    },
+    "verify": {
+     "checked": 9,
+     "ok": 7,
+     "no_match": 1,
+     "failed": 1,
+     "no_text": 0,
+     "left": 0,
+     "audio_seconds": 496,
+     "skipped": "",
+     "unit_log": [
+      {
+       "unit": "2eNw80bxYf8@2801",
+       "seconds": 40,
+       "cut": false,
+       "kb": 1536,
+       "sections": 1
+      },
+      {
+       "unit": "2eNw80bxYf8@2903",
+       "seconds": 56,
+       "cut": false,
+       "kb": 0,
+       "sections": 1
+      },
+      {
+       "unit": "1nicwqUlpCY@176",
+       "seconds": 108,
+       "cut": false,
+       "kb": 10424,
+       "sections": 1
+      },
+      {
+       "unit": "2eNw80bxYf8@2673",
+       "seconds": 160,
+       "cut": false,
+       "kb": 0,
+       "sections": 0
+      },
+      {
+       "unit": "pkDN8OCp0Kg@1662",
+       "seconds": 93,
+       "cut": false,
+       "kb": 1792,
+       "sections": 1
+      },
+      {
+       "unit": "VMhMu2g7zRY@217",
+       "seconds": 177,
+       "cut": false,
+       "kb": 1902,
+       "sections": 1
+      },
+      {
+       "unit": "pkDN8OCp0Kg@2215",
+       "seconds": 147,
+       "cut": false,
+       "kb": 4096,
+       "sections": 1
+      },
+      {
+       "unit": "9DjetITHxRc@680",
+       "seconds": 227,
+       "cut": false,
+       "kb": 9421,
+       "sections": 1
+      }
+     ],
+     "cut_off": 0,
+     "units": 8,
+     "download_error": "ClipDownloadError: فشلت كل الدرجات: ERROR: ffmpeg exited with code 251",
+     "seconds": 311
+    },
+    "selected_seconds": 53.6,
+    "cartoon_options": [
+     {
+      "idea_ar": "رئيس الوزراء الإسرائيلي بنيامين نتنياهو جالس مذهولًا يحدّق في كرسي فارغ بجانبه كانت عليه قبعة حريدية سوداء (يمين الشاشة) وغادي آيزنكوت يضع القبعة الحريدية السوداء على كرسي بجانبه وهو يدفع أمامها ملفًا سميكًا من التنازلات (يسار الشاشة)",
+      "basis_ar": "إجابة شارل إندرلان (1) عن سابقة انتقال يهدوت هتوراه من دعم نتنياهو إلى معسكر آيزنكوت، وإجابته (3) عن التنازلات الدينية التي قدمها آيزنكوت",
+      "title_n": 1,
+      "title": "لماذا انضم حزب يهدوت هتوراه إلى معسكر آيزنكوت؟",
+      "parts": [
+       {
+        "desc_ar": "رئيس الوزراء الإسرائيلي بنيامين نتنياهو جالس مذهولًا يحدّق في كرسي فارغ بجانبه كانت عليه قبعة حريدية سوداء",
+        "side": "right"
+       },
+       {
+        "desc_ar": "غادي آيزنكوت يضع القبعة الحريدية السوداء على كرسي بجانبه وهو يدفع أمامها ملفًا سميكًا من التنازلات",
+        "side": "left"
+       }
+      ]
+     },
+     {
+      "idea_ar": "غادي آيزنكوت يمشي على حبل مشدود حاملًا عصا توازن، على أحد طرفيها قبعة حريدية سوداء وعلى الطرف الآخر ملف ميزانية ثقيل (وسط الشاشة) ورئيس الوزراء الإسرائيلي بنيامين نتنياهو واقف تحت الحبل عاقدًا ذراعيه يراقب (يمين الشاشة)",
+      "basis_ar": "إجابة موسى عاصي (5) عن الاختبار المصيري عند إقرار الميزانية، وإجابة هبة مصالحة (6) عن تردد بعض نواب يهدوت هتوراه، وإجابة حنان المصري (7) عن التحدي أمام وزيرة المالية",
+      "title_n": 2,
+      "title": "هل ستصمد حكومة آيزنكوت الائتلافية مع الحريديم؟",
+      "parts": [
+       {
+        "desc_ar": "غادي آيزنكوت يمشي على حبل مشدود حاملًا عصا توازن، على أحد طرفيها قبعة حريدية سوداء وعلى الطرف الآخر ملف ميزانية ثقيل",
+        "side": "center"
+       },
+       {
+        "desc_ar": "رئيس الوزراء الإسرائيلي بنيامين نتنياهو واقف تحت الحبل عاقدًا ذراعيه يراقب",
+        "side": "right"
+       }
+      ]
+     },
+     {
+      "idea_ar": "غادي آيزنكوت يخفي خوذة عسكرية تحت الطاولة بيد ويضع قبعة حريدية سوداء فوقها باليد الأخرى (يسار الشاشة) وكومة من خوذات وحقائب جنود الاحتياط مكدّسة احتجاجًا أمام مبنى الكنيست (يمين الشاشة)",
+      "basis_ar": "إجابة جيار غل (8) عن تظاهر جنود الاحتياط أمام الكنيست واتهامهم آيزنكوت بالتراجع عن تعهده بتجنيد المتدينين",
+      "title_n": 3,
+      "title": "لماذا غضب جنود الاحتياط الإسرائيلي من اتفاق آيزنكوت؟",
+      "parts": [
+       {
+        "desc_ar": "غادي آيزنكوت يخفي خوذة عسكرية تحت الطاولة بيد ويضع قبعة حريدية سوداء فوقها باليد الأخرى",
+        "side": "left"
+       },
+       {
+        "desc_ar": "كومة من خوذات وحقائب جنود الاحتياط مكدّسة احتجاجًا أمام مبنى الكنيست",
+        "side": "right"
+       }
+      ]
+     }
+    ],
+    "status": "ready",
+    "titles": [
+     "لماذا انضم حزب يهدوت هتوراه إلى معسكر آيزنكوت؟",
+     "هل ستصمد حكومة آيزنكوت الائتلافية مع الحريديم؟",
+     "لماذا غضب جنود الاحتياط الإسرائيلي من اتفاق آيزنكوت؟"
+    ],
+    "questions": [
+     {
+      "text": "ما دلالة انضمام حزب يهدوت هتوراه إلى معسكر آيزنكوت؟",
+      "answers": [
+       {
+        "n": 1,
+        "fit": "direct",
+        "view": "سابقة بعد دعم متواصل لنتنياهو",
+        "side": "يهدوت هتوراه",
+        "view_count": 1,
+        "selected": true,
+        "bite_id": "1nicwqUlpCY:g196"
+       },
+       {
+        "n": 7,
+        "fit": "direct",
+        "view": "منح الحكومة شرعية يهودية أكبر",
+        "view_count": 1,
+        "selected": true,
+        "bite_id": "2eNw80bxYf8:g2923"
+       }
+      ]
+     },
+     {
+      "text": "ما المقابل الذي قدمه آيزنكوت لضم يهدوت هتوراه؟",
+      "answers": [
+       {
+        "n": 2,
+        "fit": "direct",
+        "view": "تنازلات دينية مؤلمة للعلمانيين",
+        "side": "آيزنكوت",
+        "view_count": 1,
+        "selected": false,
+        "bite_id": "1nicwqUlpCY:g219"
+       },
+       {
+        "n": 4,
+        "fit": "weak",
+        "view": "اتفاقات موازنات مثار خلاف",
+        "view_count": 1,
+        "selected": false,
+        "bite_id": "pkDN8OCp0Kg:g2235"
+       }
+      ]
+     },
+     {
+      "text": "هل ستصمد حكومة آيزنكوت الائتلافية؟",
+      "answers": [
+       {
+        "n": 7,
+        "fit": "direct",
+        "view": "هشة ومهددة بالسقوط عند الميزانية",
+        "view_count": 1,
+        "selected": false,
+        "bite_id": "2eNw80bxYf8:g2923"
+       },
+       {
+        "n": 3,
+        "fit": "weak",
+        "view": "حساب أصوات الثقة لا يزال معلقًا",
+        "side": "يهدوت هتوراه",
+        "view_count": 1,
+        "selected": false,
+        "bite_id": "pkDN8OCp0Kg:g1682"
+       },
+       {
+        "n": 4,
+        "fit": "weak",
+        "view": "خلاف موازنات يهدد استقرارها",
+        "view_count": 1,
+        "selected": false,
+        "bite_id": "pkDN8OCp0Kg:g2235"
+       }
+      ]
+     },
+     {
+      "text": "لماذا تظاهر جنود الاحتياط الإسرائيلي ضد اتفاق آيزنكوت؟",
+      "answers": [
+       {
+        "n": 5,
+        "fit": "direct",
+        "view": "اتهامه بخيانة تعهد تجنيد الحريديم",
+        "view_count": 1,
+        "selected": false,
+        "bite_id": "VMhMu2g7zRY:g237"
+       },
+       {
+        "n": 4,
+        "fit": "weak",
+        "view": "غضب من إعفاء الحريديم من الخدمة",
+        "view_count": 1,
+        "selected": false,
+        "bite_id": "pkDN8OCp0Kg:g2235"
+       }
+      ]
+     },
+     {
+      "text": "هل حكومة آيزنكوت الائتلافية حكومة يسارية كما يصفها نتنياهو؟",
+      "answers": [
+       {
+        "n": 6,
+        "fit": "direct",
+        "view": "لا، غالبيتها يمين ويمين وسط",
+        "side": "آيزنكوت",
+        "view_count": 1,
+        "selected": false,
+        "bite_id": "2eNw80bxYf8:g2821"
+       }
+      ]
+     }
+    ],
+    "context": [
+     {
+      "n": 8,
+      "selected": true,
+      "bite_id": "2eNw80bxYf8:g2693"
+     }
+    ],
+    "bites": [
+     {
+      "bite_id": "1nicwqUlpCY:g196",
+      "video_id": "1nicwqUlpCY",
+      "channel": "FRANCE 24",
+      "bloc": "french",
+      "orientation": "فرنسي حكومي",
+      "speaker": "شارل إندرلان",
+      "speaker_original": "Charles Enderlin",
+      "speaker_role": "صحفي وكاتب",
+      "is_host": false,
+      "type": "fact",
+      "start": 196.24,
+      "end": 219.2,
+      "summary_ar": "انضمام حزب يهدوت هتوراه الإسرائيلي إلى معسكر غادي آيزنكوت يُعد سابقة بعد سنوات من دعمه المتواصل لرئيس الوزراء الإسرائيلي بنيامين نتنياهو.",
+      "setting": "studio",
+      "source_channel": "",
+      "voice": "analyst",
+      "original_of": null,
+      "heard": true,
+      "speaker_proof": "chyron",
+      "audited": true
+     },
+     {
+      "bite_id": "1nicwqUlpCY:g219",
+      "video_id": "1nicwqUlpCY",
+      "channel": "FRANCE 24",
+      "bloc": "french",
+      "orientation": "فرنسي حكومي",
+      "speaker": "شارل إندرلان",
+      "speaker_original": "Charles Enderlin",
+      "speaker_role": "صحفي وكاتب",
+      "is_host": false,
+      "type": "opinion",
+      "start": 219.56,
+      "end": 244.3,
+      "summary_ar": "غادي آيزنكوت قدم تنازلات دينية مؤلمة لحزب يهدوت هتوراه الإسرائيلي لإقناعه بالانضمام للائتلاف وتحقيق تغيير السلطة في إسرائيل.",
+      "setting": "studio",
+      "source_channel": "",
+      "voice": "analyst",
+      "original_of": null,
+      "heard": true,
+      "speaker_proof": "chyron",
+      "audited": true
+     },
+     {
+      "bite_id": "pkDN8OCp0Kg:g1682",
+      "video_id": "pkDN8OCp0Kg",
+      "channel": "العربية",
+      "bloc": "arabic",
+      "orientation": "سعودي",
+      "speaker": "هبة مصالحة",
+      "speaker_original": "Hiba Masalha",
+      "speaker_role": "مراسلة العربية في القدس",
+      "is_host": false,
+      "type": "fact",
+      "start": 1681.58,
+      "end": 1713.48,
+      "summary_ar": "هبة مصالحة توضح حسابات الأصوات الداعمة لحكومة آيزنكوت وتردد بعض نواب حزب يهدوت هتوراه.",
+      "setting": "external",
+      "source_channel": "",
+      "voice": "analyst",
+      "original_of": null,
+      "heard": true,
+      "speaker_proof": "chyron",
+      "audited": true
+     },
+     {
+      "bite_id": "pkDN8OCp0Kg:g2235",
+      "video_id": "pkDN8OCp0Kg",
+      "channel": "العربية",
+      "bloc": "arabic",
+      "orientation": "سعودي",
+      "speaker": "حنان المصري",
+      "speaker_original": "Hanan Al-Masri",
+      "speaker_role": "صحفية في شبكة العربية",
+      "is_host": false,
+      "type": "opinion",
+      "start": 2233.88,
+      "end": 2261.8,
+      "summary_ar": "حنان المصري ترى أن الاتفاقات الائتلافية بين آيزنكوت والحريديم تمثل تحدياً كبيراً أمام وزيرة المالية.",
+      "setting": "studio",
+      "source_channel": "",
+      "voice": "analyst",
+      "original_of": null,
+      "heard": true,
+      "speaker_proof": "chyron",
+      "audited": true
+     },
+     {
+      "bite_id": "VMhMu2g7zRY:g237",
+      "video_id": "VMhMu2g7zRY",
+      "channel": "BBC Persian",
+      "bloc": "persian",
+      "orientation": "بريطاني عام",
+      "speaker": "جيار غل",
+      "speaker_original": "ژیار گل",
+      "speaker_role": "مراسل بي بي سي في القدس",
+      "is_host": false,
+      "type": "fact",
+      "start": 237.5,
+      "end": 265.54,
+      "summary_ar": "جنود احتياط في الجيش الإسرائيلي تظاهروا أمام الكنيست متهمين آيزنكوت بالخيانة لتراجعه عن تعهده بتجنيد المتدينين.",
+      "setting": "studio",
+      "source_channel": "",
+      "voice": "analyst",
+      "original_of": null,
+      "heard": true,
+      "speaker_proof": "chyron",
+      "audited": true
+     },
+     {
+      "bite_id": "2eNw80bxYf8:g2821",
+      "video_id": "2eNw80bxYf8",
+      "channel": "الميادين",
+      "bloc": "arabic",
+      "orientation": "مقربة من النظام الإيراني",
+      "speaker": "موسى عاصي",
+      "speaker_original": "موسى عاصي",
+      "speaker_role": "محلل في الشؤون الأوروبية والدولية",
+      "is_host": false,
+      "type": "opinion",
+      "start": 2821.08,
+      "end": 2848.06,
+      "summary_ar": "عاصي يرى أن اتهامات نتنياهو لحكومة آيزنكوت باليسارية مبالغ فيها مشيرًا إلى أن غالبية الائتلاف تمثل أحزاب يمين ووسط.",
+      "setting": "studio",
+      "source_channel": "",
+      "voice": "analyst",
+      "original_of": null,
+      "heard": true,
+      "speaker_proof": "chyron",
+      "audited": true
+     },
+     {
+      "bite_id": "2eNw80bxYf8:g2923",
+      "video_id": "2eNw80bxYf8",
+      "channel": "الميادين",
+      "bloc": "arabic",
+      "orientation": "مقربة من النظام الإيراني",
+      "speaker": "موسى عاصي",
+      "speaker_original": "موسى عاصي",
+      "speaker_role": "محلل في الشؤون الأوروبية والدولية",
+      "is_host": false,
+      "type": "forecast",
+      "start": 2923.2,
+      "end": 2953.78,
+      "summary_ar": "عاصي يوضح أن انضمام يهدوت هتوراه منح حكومة آيزنكوت شرعية يهودية متوقعًا مواجهتها اختبارًا مصيريًا عند إقرار الميزانية.",
+      "setting": "studio",
+      "source_channel": "",
+      "voice": "analyst",
+      "original_of": null,
+      "heard": true,
+      "speaker_proof": "chyron",
+      "audited": true
+     },
+     {
+      "bite_id": "2eNw80bxYf8:g2693",
+      "video_id": "2eNw80bxYf8",
+      "channel": "الميادين",
+      "bloc": "arabic",
+      "orientation": "مقربة من النظام الإيراني",
+      "speaker": "بنيامين نتنياهو",
+      "speaker_original": "בנימין נתניהו",
+      "speaker_role": "رئيس الوزراء الإسرائيلي المنتهية ولايته",
+      "is_host": false,
+      "type": "opinion",
+      "start": 2693.0,
+      "end": 2714.0,
+      "summary_ar": "نتنياهو يصف الحكومة الإسرائيلية الجديدة بحكومة الخضوع ويحذر من سيطرة الأحزاب العربية عليها.",
+      "setting": "external",
+      "source_channel": "",
+      "voice": "actor",
+      "original_of": null,
+      "heard": null,
+      "speaker_proof": "introduced",
+      "audited": true
+     }
+    ],
+    "error": "",
+    "extracted": 8,
+    "cost": {
+     "claude": {
+      "claude-haiku-5-5": 0.00206,
+      "claude-sonnet-5": 0.02141,
+      "claude-opus-5-5": 0.02366
+     },
+     "gemini": 0.4683,
+     "proxy_bytes": 22209196
+    }
+   }
   },
   {
    "id": "1b9c108e1d45",
