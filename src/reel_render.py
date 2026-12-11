@@ -721,6 +721,21 @@ def probe_stream_durations(path) -> tuple[float | None, float | None]:
     return out[0], out[1]
 
 
+def probe_video_seconds(path, fps: float) -> float | None:
+    """مدة الصورة الفعلية بعدد حزمها (تشغيلة 178): مدة المسار في بيانات MP4 قد تزيد على ما فيه من إطارات (مشهد خلفيته انتهت قبله،
+    أو ملف مضموم بلا ترميز فيه فجوة)، وxfade يقف عند آخر إطار حقيقي فيضيع كل ما بعده من الريل. عدّ الحزم بلا فكّ سريع.
+    تعذّر القياس ← None فيبقى المستدعي على مدة البيانات."""
+    try:
+        proc = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-count_packets", "-show_entries",
+                               "stream=nb_read_packets", "-of", "csv=p=0", str(path)], capture_output=True, text=True, timeout=120)
+        if proc.returncode:
+            return None
+        lines = [x.strip().strip(",") for x in (proc.stdout or "").splitlines() if x.strip().strip(",")]
+        return int(lines[0]) / float(fps) if lines else 0.0
+    except Exception:  # noqa: BLE001 -- القياس تشخيص: غيابه لا يُفشل التركيب
+        return None
+
+
 def scene_fix_plan(v: float, a: float, tol: float = 0.05) -> dict:
     """ما يلزم لتساوي مسارَي مشهد: صوت أطول ← تمديد الصورة بتثبيت آخر إطار، صورة أطول ← تمديد الصوت بصمت؛ ضمن tol لا شيء."""
     diff = a - v
@@ -1605,6 +1620,8 @@ class Deps:
     bg_providers: dict | None = None
     # ملف مشهد ← (مدة الصورة، مدة الصوت) منفصلتين (Issue #1436)؛ المزيَّفات القديمة تحقن probe وحده فتُعطى مدتين متساويتين منه
     stream_durations: Callable[[Any], tuple] | None = None
+    # ملف مشهد ← ثواني صورته بعدّ الحزم (تشغيلة 178)؛ للمزيَّفات القديمة None فلا قياس ولا تغيير
+    video_seconds: Callable[[Any], Any] | None = None
     # بحث لقطة الهوك الآلي (Issue #1440، R5c2): (عبارة، بعد، قبل، العدد) ← [{video_id, channel, title}]؛ معرّفات ← {id: مدة ث}؛
     # (فيديو، ثوانٍ، ارتفاع، ملف) ← تنزيل أول ثوانيه؛ (ملف، ثوانٍ، cfg) ← لقطة كل ثانية؛ (صفيحة jpeg، الحدث، أول ثانية، العدد، cfg)
     # ← نتائج الثواني؛ (سيناريو، مسودة، cfg) ← عبارات. المزيَّفات القديمة تحقن download_clip ولا تعرفها: تبقى None فتُتخطى الخطوة
@@ -1757,6 +1774,9 @@ class Deps:
             streams=self.streams or probe_streams,
             stream_durations=self.stream_durations or (
                 probe_stream_durations if self.probe is None else (lambda p: (self.probe(p), self.probe(p)))),
+            video_seconds=self.video_seconds or (
+                (lambda p: probe_video_seconds(p, float(cfg.path("reel.render.fps"))))
+                if self.probe is None and self.stream_durations is None else None),
             frames=self.frames or (lambda clip, fractions: _extract_gray_frames(clip, fractions)),
             bg_image=self.bg_image or (lambda url: imaging.download_image(url)),
             comment=self.comment or comment,
@@ -10123,27 +10143,63 @@ def _assemble(script: dict, clips: dict, cfg, deps: Deps, tmp: Path, voice: str,
     return scene_files, kinds, durs
 
 
-def _unify_scenes(scene_files: list[Path], durs: list[float], cfg, deps: Deps, tmp: Path) -> tuple[list[Path], list[float]]:
+def _unify_scenes(scene_files: list[Path], durs: list[float], cfg, deps: Deps, tmp: Path,
+                  report: list | None = None) -> tuple[list[Path], list[float]]:
     """يوحّد طول صورة كل مشهد وصوته (Issue #1436): مقطع صوته أطول من صورته كان يضع offset الانتقال التالي بعد نهاية الصورة
-    فيتوقف الفيديو ويضيع كل ما بعده. يُعاد ترميز المسار الأقصر وحده، والمتساويان لا يُلمسان. المدة الموحَّدة = الأطول."""
+    فيتوقف الفيديو ويضيع كل ما بعده. يُعاد ترميز المسار الأقصر وحده، والمتساويان لا يُلمسان. المدة الموحَّدة = الأطول.
+    تشغيلة 178: مدة الصورة في بيانات الملف قد تزيد على إطاراته الحقيقية (فجوة أو صورة بلا إطارات بعد نقطة)، فبدت متساوية مع
+    الصوت ووقف xfade عند آخر إطار حقيقي فخرج الريل 107 ث بدل 192. مع reel.render.unify.real_frames تُعدّ الإطارات، وصورة أقصر
+    فعلًا تُعاد بإطارات متصلة (fps يملأ الفجوات وtpad يمدّ الآخر)، وصورة بلا إطار تصير لون العلامة بطول الصوت. report يُملأ بالقياس."""
     rcfg = cfg.path("reel.render")
+    ucfg = rcfg.get("unify") or {}
+    gap_tol = float(ucfg.get("real_frames_tol", 0.3))
+    fps = rcfg.get("fps", 30)
     out_files, unified = [], []
     for k, (f, d) in enumerate(zip(scene_files, durs)):
         v, a = deps.stream_durations(f)
         if not v or not a:
             # قياس المسارين تعذّر: مدة الحاوية المقيسة هي الأقرب، وإلا المحسوبة
             v = a = float(deps.probe(f) or d)
-        plan = scene_fix_plan(float(v), float(a))
+        real = deps.video_seconds(f) if ucfg.get("real_frames") and deps.video_seconds is not None else None
+        row = {"scene": k, "video": round(float(v), 2), "audio": round(float(a), 2)}
+        if real is not None:
+            row["frames_seconds"] = round(float(real), 2)
         fixed = Path(f)
-        if plan["pad_video"] > 0:
+        if real is not None and float(v) - float(real) > gap_tol:
+            target = max(float(a), float(v))
             fixed = tmp / f"fix{k}.mp4"
-            deps.run(_base("-i", str(f), "-vf", f"tpad=stop_mode=clone:stop_duration={_fmt(plan['pad_video'])}",
-                           "-c:v", "libx264", "-preset", str(rcfg.get("preset", "veryfast")), "-crf", str(rcfg.get("crf", 22)),
-                           "-pix_fmt", "yuv420p", "-c:a", "copy", str(fixed)))
-        elif plan["pad_audio"] > 0:
-            fixed = tmp / f"fix{k}.mp4"
-            deps.run(_base("-i", str(f), "-af", f"apad=whole_dur={_fmt(float(v))}", "-c:v", "copy",
-                           "-c:a", "aac", "-b:a", "128k", "-ar", str(rcfg.get("audio_rate", 48000)), "-ac", "2", str(fixed)))
+            if real <= 0:
+                color = cfg.path("brand.primary_color").lstrip("#")
+                deps.run(_base("-f", "lavfi", "-i", f"color=c=0x{color}:s={rcfg['width']}x{rcfg['height']}:r={fps}:d={_fmt(target)}",
+                               "-i", str(f), "-map", "0:v", "-map", "1:a", "-c:v", "libx264",
+                               "-preset", str(rcfg.get("preset", "veryfast")), "-crf", str(rcfg.get("crf", 22)), "-pix_fmt", "yuv420p",
+                               "-c:a", "copy", "-t", _fmt(target), str(fixed)))
+            else:
+                deps.run(_base("-i", str(f), "-vf", f"fps={fps},tpad=stop_mode=clone:stop_duration={_fmt(target)}",
+                               "-t", _fmt(target), "-c:v", "libx264", "-preset", str(rcfg.get("preset", "veryfast")),
+                               "-crf", str(rcfg.get("crf", 22)), "-pix_fmt", "yuv420p", "-c:a", "copy", str(fixed)))
+            log.warning("مشهد %s: صورته %.1f ث في البيانات و%.1f ث بإطاراتها — أُعيد ترميزها بطول %.1f ث", k, v, real, target)
+            row["fixed"] = "no_frames" if real <= 0 else "frames"
+            v = target
+            plan = scene_fix_plan(float(v), float(a))
+            if plan["pad_audio"] > 0:
+                src = fixed
+                fixed = tmp / f"fix{k}a.mp4"
+                deps.run(_base("-i", str(src), "-af", f"apad=whole_dur={_fmt(float(v))}", "-c:v", "copy",
+                               "-c:a", "aac", "-b:a", "128k", "-ar", str(rcfg.get("audio_rate", 48000)), "-ac", "2", str(fixed)))
+        else:
+            plan = scene_fix_plan(float(v), float(a))
+            if plan["pad_video"] > 0:
+                fixed = tmp / f"fix{k}.mp4"
+                deps.run(_base("-i", str(f), "-vf", f"tpad=stop_mode=clone:stop_duration={_fmt(plan['pad_video'])}",
+                               "-c:v", "libx264", "-preset", str(rcfg.get("preset", "veryfast")), "-crf", str(rcfg.get("crf", 22)),
+                               "-pix_fmt", "yuv420p", "-c:a", "copy", str(fixed)))
+            elif plan["pad_audio"] > 0:
+                fixed = tmp / f"fix{k}.mp4"
+                deps.run(_base("-i", str(f), "-af", f"apad=whole_dur={_fmt(float(v))}", "-c:v", "copy",
+                               "-c:a", "aac", "-b:a", "128k", "-ar", str(rcfg.get("audio_rate", 48000)), "-ac", "2", str(fixed)))
+        if report is not None:
+            report.append(row)
         out_files.append(fixed)
         unified.append(max(float(v), float(a)))
     return out_files, unified
@@ -10157,8 +10213,10 @@ def _join(scene_files: list[Path], kinds: list[str], durs: list[float], cfg, dep
     rcfg = cfg.path("reel.render")
     joined = tmp / "joined.mp4"
     secs = transition_seconds(cfg)
-    scene_files, real = _unify_scenes(scene_files, durs, cfg, deps, tmp)
+    report: list = []
+    scene_files, real = _unify_scenes(scene_files, durs, cfg, deps, tmp, report)
     if info is not None:
+        info["scenes"] = report
         info["expected"] = sum(real) - max(secs, 0.0) * max(len(real) - 1, 0) if len(real) > 1 else sum(real)
         # بداية كل مشهد في الريل المضموم: كل انتقال يأكل مدته (وبلا انتقال تتتابع المدد)
         step = max(secs, 0.0) if len(real) > 1 else 0.0
@@ -10181,7 +10239,69 @@ def _join(scene_files: list[Path], kinds: list[str], durs: list[float], cfg, dep
     inputs = [x for f in scene_files for x in ("-i", str(f))]
     deps.run(_base(*inputs, "-filter_complex", ";".join(vparts + aparts), "-map", f"[v{last}]", "-map", f"[a{last}]",
                    *_enc(rcfg), str(joined)))
+    expected = sum(real) - secs * (len(real) - 1)
+    short = _joined_short(joined, expected, cfg, deps)
+    if short is None:
+        return joined
+    # تشغيلة 178: الضمّ بالانتقالات خرج أقصر من مجموع مشاهده (xfade يقف عند أول مُدخل تنفد إطاراته)، فيُعاد الضمّ بلا انتقالات
+    # بمرشح concat الذي يتابع كل مشهد بإطاراته كما هي؛ ريل بقطعات بلا تلاشٍ أهون من ريل يقف في منتصفه
+    where = scene_at(short, [sum(real[:k]) - k * secs for k in range(len(real))])
+    log.warning("الضمّ بالانتقالات خرج %.1f ث بدل %.1f (وقف عند المشهد %s %s) — يُعاد الضمّ بلا انتقالات", short, expected, where,
+                kinds[where] if where is not None and where < len(kinds) else "")
+    streams = "".join(f"[{k}:v][{k}:a]" for k in range(len(scene_files)))
+    deps.run(_base(*inputs, "-filter_complex", f"{streams}concat=n={len(scene_files)}:v=1:a=1[v][a]", "-map", "[v]", "-map", "[a]",
+                   *_enc(rcfg), str(joined)))
+    if info is not None:
+        info["expected"] = sum(real)
+        info["starts"] = [sum(real[:k]) for k in range(len(real))]
+        info["join_fallback"] = {"short": round(short, 2), "expected": round(expected, 2), "scene": where,
+                                 "kind": kinds[where] if where is not None and where < len(kinds) else ""}
     return joined
+
+
+def _short_detail(joined: Path, join_info: dict, deps: Deps) -> str:
+    """سطر تشخيص لحارس المدة: مسارا الملف المضموم (وإطاراته) ومشاهد ضُبطت أو اختلفت صورتها عن بياناتها."""
+    parts = []
+    try:
+        v, a = deps.stream_durations(joined)
+        real = deps.video_seconds(joined) if deps.video_seconds is not None else None
+        parts.append(f"الضمّ: صورة {v} صوت {a}" + (f" إطارات {round(real, 1)}" if real is not None else ""))
+    except Exception:  # noqa: BLE001
+        pass
+    odd = [r for r in join_info.get("scenes") or [] if r.get("fixed") or abs(r["video"] - r["audio"]) > 0.5]
+    if odd:
+        parts.append("مشاهد: " + "، ".join(f"{r['scene']} (صورة {r['video']}/صوت {r['audio']}"
+                                           + (f"/إطارات {r['frames_seconds']}" if "frames_seconds" in r else "") + ")" for r in odd[:6]))
+    if join_info.get("join_fallback"):
+        parts.append(f"أُعيد الضمّ بلا انتقالات: {join_info['join_fallback']}")
+    return " · ".join(parts) or "لا قياس"
+
+
+def scene_at(t: float, starts: list[float]) -> int | None:
+    """(دالة خالصة) فهرس المشهد الذي تقع فيه الثانية t من الريل المضموم."""
+    k = None
+    for i, s0 in enumerate(starts):
+        if t + 1e-6 >= s0:
+            k = i
+    return k
+
+
+def _joined_short(joined: Path, expected: float, cfg, deps: Deps) -> float | None:
+    """أقصر مسارَي الملف المضموم بإطاراته إن نقص عن المتوقع بأكثر من duration_tolerance، وإلا None. القياس متاح للحقيقي وحده
+    (reel.render.unify.check_join) فلا يتغير شيء للمزيَّفات."""
+    rcfg = cfg.path("reel.render")
+    if not (rcfg.get("unify") or {}).get("check_join") or deps.video_seconds is None:
+        return None
+    try:
+        v, a = deps.stream_durations(joined)
+        real = deps.video_seconds(joined)
+    except Exception:  # noqa: BLE001 -- القياس تشخيص
+        return None
+    got = [float(x) for x in (v, a, real) if x is not None]
+    if not got:
+        return None
+    m = min(got)
+    return m if expected - m > float(rcfg.get("duration_tolerance", 1.5)) else None
 
 
 def _resolve_background(path: Path, draft: dict, cfg, deps: Deps, notes: list) -> tuple[dict | None, dict]:
@@ -10413,7 +10533,8 @@ RENDER_META_KEYS = (("render_roster", "roster"), ("render_roster_source", "roste
                     ("render_gemini_cost", "gemini_cost"), ("render_bg_track", "bg_track"),
                     ("render_context_rebuild", "context_rebuild"), ("render_library_trusted", "library_trusted"),
                     ("render_screen_check", "screen_check"))
-RENDER_KEYS = tuple(k for k, _ in RENDER_META_KEYS) + ("render_exact_selfcheck", "render_budget", "render_timing", "render_sfx")
+RENDER_KEYS = tuple(k for k, _ in RENDER_META_KEYS) + ("render_exact_selfcheck", "render_budget", "render_timing", "render_sfx",
+                                                       "render_join")
 
 
 def _saved_render_fields(draft: dict, speaker_meta: dict) -> dict:
@@ -10494,6 +10615,13 @@ def _render(path: Path, draft: dict, cfg, deps: Deps, reels_dir: Path, tmp: Path
     join_info: dict = {}
     stage_mark("join")
     joined = _join(scene_files, kinds, durs, cfg, deps, tmp, join_info)
+    if join_info.get("join_fallback"):
+        # تشغيلة 178: الضمّ بالانتقالات قصر فأُعيد بلا انتقالات؛ يُحفظ ويُكتب فيُعرف لماذا خلا الريل من التلاشي
+        draft["render_join"] = {**join_info["join_fallback"],
+                                "scenes": [r for r in join_info.get("scenes") or [] if r.get("fixed")]}
+        notes.append(rcfg["texts"]["comment_join_fallback"].format(**join_info["join_fallback"]))
+    elif any(r.get("fixed") for r in join_info.get("scenes") or []):
+        draft["render_join"] = {"scenes": [r for r in join_info["scenes"] if r.get("fixed")]}
     if rcfg.get("cleanup_after_join"):
         sfx_events_pre = sfx_timeline(scene_files, join_info.get("starts") or [])
         freed = cleanup_after_join(tmp, [joined])
@@ -10513,10 +10641,14 @@ def _render(path: Path, draft: dict, cfg, deps: Deps, reels_dir: Path, tmp: Path
         draft["render_sfx"] = [{"t": t, "effect": e} for t, e in sfx_events]
     # للتمريرتين في _final_pass مسار صوت إلزامي، سواء خُلطت الموسيقى أم لا.
     stage_mark("quality")
-    total = reel_quality.validate_mp4(
-        deps.inspect_final(final), expect_audio=True, expected=join_info.get("expected"),
-        tolerance=float(rcfg.get("duration_tolerance", 1.5)), error_short=rcfg["texts"]["error_short"],
-    )
+    try:
+        total = reel_quality.validate_mp4(
+            deps.inspect_final(final), expect_audio=True, expected=join_info.get("expected"),
+            tolerance=float(rcfg.get("duration_tolerance", 1.5)), error_short=rcfg["texts"]["error_short"],
+        )
+    except reel_quality.ReelQualityError as exc:
+        # تشغيلة 178: الخطأ وحده لم يقل أين قصر الريل؛ قياس الملف المضموم يفرّق بين الضمّ والتمريرة الأخيرة، والمشاهد بأرقامها
+        raise reel_quality.ReelQualityError(f"{exc} — {_short_detail(joined, join_info, deps)}") from exc
     _place_file(final, dest)
     sub = rcfg.get("repo_subdir", "reels")
     preview = {}

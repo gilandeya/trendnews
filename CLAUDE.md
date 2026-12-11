@@ -2329,6 +2329,19 @@ start/end offsets (`split_windows`، حتى `max_minutes`) وتعليمة `note`
 - **التأجيل يُعدّ:** ريل لم يبدأ لنقص الوقت يأخذ `render_deferrals` و`render_deferred_at`، و`continue_pending` يطلق تشغيلة له ما دام بلا محاولة وتأجيلاته
   دون `max_attempts`. `render_version` بلا تغيير. الاختبار `tests/test_youtube.py:test_reel_job_start_177`.
 
+## صورة المشهد بإطاراتها لا ببياناتها، والضمّ القصير يُعاد بلا انتقالات (تشغيلة 178، 11/12) — `reel_render._unify_scenes`، `_join`
+
+الحادثة: ريل 9e30a3fd8dd0 رُكّب كاملًا (موعد التوقف صحّ بعد #2170) ثم رفضه حارس المدة: «107.4 ث بدل 192.4 ث». ما ضاع (~85 ث) هو كل ما بعد
+الإجابة الأولى في لوحة السؤال الأول (المضمومة بلا ترميز من مشهد لكل إجابة)، فوقف xfade عند آخر إطار حقيقي لمُدخل تزيد مدة صورته في بيانات
+الملف على إطاراته. `_unify_scenes` كان يقيس المدتين من البيانات وحدها فبدتا متساويتين. لم يُعرف المشهد بعينه: الخطأ لم يحفظ قياسًا.
+- **العدّ (`reel.render.unify.real_frames`):** `probe_video_seconds` (حزم الصورة ÷ fps، بلا فكّ) لكل مشهد قبل الضمّ؛ صورة أقصر من بياناتها بأكثر من
+  `real_frames_tol` تُعاد بإطارات متصلة (`fps` يملأ الفجوة و`tpad` يمدّ الآخر) بطول أطول المسارين، وبلا إطار إطلاقًا لون العلامة بطول صوته.
+  `Deps.video_seconds` حقيقي حين لا يُحقن probe ولا stream_durations، وإلا None فلا قياس.
+- **الضمّ (`check_join`):** بعد xfade يُقاس الملف المضموم (`_joined_short`)؛ أقصر من مجموع مشاهده ← يُعاد بمرشح `concat` بلا انتقالات، و`expected`/`starts`
+  بلا انتقالات (فتتبعها المؤثرات)، ويُحفظ `render_join` (ضمن `RENDER_KEYS`) وسطر `comment_join_fallback`.
+- **التشخيص:** خطأ حارس المدة يُلحق به `_short_detail`: مسارا الملف المضموم وإطاراته والمشاهد المختلفة، فيُعرف أكان القصر في الضمّ أم التمريرة الأخيرة.
+- `tests.helpers.load_config` يطفئهما؛ الاختبار `tests/test_youtube.py:test_reel_join_frames_178` (فيه ffmpeg حقيقي). `render_version` بلا تغيير.
+
 ## Retired paths
 
 - **«مقال» (`src/article.py`, label `مقال`, `.github/workflows/article.yml`) and «طلب» (`src/request.py`, label `طلب`
