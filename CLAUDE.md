@@ -2320,6 +2320,15 @@ start/end offsets (`split_windows`، حتى `max_minutes`) وتعليمة `note`
 `reel.render.gemini_speaker.voice_card.enabled: false` ← الحذف كما كان. `render_version` بلا تغيير. `tests.helpers.load_config` يطفئها؛ الاختبار
 `tests/test_youtube.py:test_reel_voice_card_1012`. **تشغيليًا:** صورة المتكلم الحقيقية تحتاج `BRAVE_API_KEY` في env خطوة التركيب في `reel-render.yml`.
 
+## موعد التوقف من بدء الوظيفة لا عمر الآلة، والريل المؤجَّل يُكمل (تشغيلة 177، 11/12) — `reel_render.worker_start`
+
+الحادثة: ريل 9e30a3fd8dd0 (انشر فورًا) لم يُركَّب: «لم يبدأ التركيب — بقي 18 دقيقة فقط» في الدقيقة الثانية من الوظيفة، لأن `job_deadline` حسب
+بدء الوظيفة من عمر الآلة (`/proc/uptime`) والآلة صارت تُجهَّز قبل الوظيفة (43 دقيقة)؛ ولم يُعدّ ذلك محاولة فقال `--continue` «لا ريل ينتظر».
+- **بدء الوظيفة:** `worker_start` (خالصة) من وقت بدء أحدث عملية `Runner.Worker` (`_proc_worker_start`: btime + starttime من /proc)، والخادم يطلقها لكل
+  وظيفة؛ بلا عامل يُرجع إلى عمر الآلة. `reel.render.deadline.job_start: uptime` ← الحساب القديم.
+- **التأجيل يُعدّ:** ريل لم يبدأ لنقص الوقت يأخذ `render_deferrals` و`render_deferred_at`، و`continue_pending` يطلق تشغيلة له ما دام بلا محاولة وتأجيلاته
+  دون `max_attempts`. `render_version` بلا تغيير. الاختبار `tests/test_youtube.py:test_reel_job_start_177`.
+
 ## Retired paths
 
 - **«مقال» (`src/article.py`, label `مقال`, `.github/workflows/article.yml`) and «طلب» (`src/request.py`, label `طلب`

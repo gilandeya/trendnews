@@ -15612,3 +15612,72 @@ def test_reel_voice_card_1012() -> None:
     live3, pending3 = {0: {"file": clipf, "file_seconds": 5.0}}, {}
     reel_render._audio_only_photos(script3, live3, off, nophoto, [], pending3)
     check("1012: مطفأة ← الحذف كما كان", 0 not in live3 and pending3[0]["reason_key"] == "drop_off_screen_no_photo")
+
+
+def test_reel_job_start_177() -> None:
+    """تشغيلة 177 (11/12): عمر آلة Actions 43 دقيقة في دقيقة الوظيفة الثانية فلم يبدأ الريل، ولم يُعدّ ذلك محاولة فلم تُطلق تشغيلة تالية."""
+    import copy
+    import io
+    import time
+    from contextlib import redirect_stdout
+
+    from src import reel_render, store
+    # (1) بدء الوظيفة من Runner.Worker (أحدثها)، وبلا عامل None
+    entries = [("/home/runner/actions-runner/bin/Runner.Listener run", 100), ("/home/runner/bin/Runner.Worker spawnclient 1 2", 4000),
+               ("Runner.Worker old", 300), ("python -m src.reel_render", 4100)]
+    check("177: بدء الوظيفة = بدء أحدث Runner.Worker", reel_render.worker_start(entries, 1_000_000, 100) == 1_000_040.0)
+    check("177: بلا عامل لا وقت", reel_render.worker_start([("bash", 5)], 1_000_000, 100) is None)
+    # (2) job_deadline يأخذ العامل قبل عمر الآلة
+    cfg = copy.deepcopy(load_config())
+    cfg["reel"]["render"]["deadline"].update({"enabled": True, "job_minutes": 60, "reserve_minutes": 4, "job_start": "worker"})
+    real_ws, env = reel_render._proc_worker_start, os.environ.get("GITHUB_ACTIONS")
+    try:
+        os.environ["GITHUB_ACTIONS"] = "true"
+        started = time.time() - 90
+        reel_render._proc_worker_start = lambda: started
+        dl = reel_render.job_deadline(cfg)
+        check("177: الموعد من بدء العامل لا من عمر الآلة", dl is not None and abs(dl - (started + 56 * 60)) < 1, dl)
+        reel_render._proc_worker_start = lambda: None
+        cfg2 = copy.deepcopy(cfg)
+        cfg2["reel"]["render"]["deadline"]["job_start"] = "uptime"
+        a, b = reel_render.job_deadline(cfg2), reel_render.job_deadline(cfg)
+        check("177: uptime ← الحساب القديم بلا قراءة العامل", (a is None and b is None) or (a is not None and b is not None
+                                                                                    and abs(a - b) < 1), (a, b))
+    finally:
+        reel_render._proc_worker_start = real_ws
+        if env is None:
+            os.environ.pop("GITHUB_ACTIONS", None)
+        else:
+            os.environ["GITHUB_ACTIONS"] = env
+    # (3) ريل لم يبدأ يُعدّ تأجيلًا فيلتقطه --continue
+    d = {"id": "def177", "format": "reel", "status": "approved_script", "render_status": "queued", "origin": "analysis"}
+    path = store.save_draft(d)
+    real_dl, real_batch, real_rd = reel_render.job_deadline, reel_render.pending_batch, reel_render.render_draft
+    reel_render.job_deadline = lambda c: time.time() + 5 * 60
+    reel_render.pending_batch = lambda c: [(Path(path), json.loads(Path(path).read_text(encoding="utf-8")))]
+    reel_render.render_draft = lambda *a, **k: {"render_status": "rendered"}
+    buf = io.StringIO()
+    try:
+        with redirect_stdout(buf):
+            reel_render.main(["--pending", "--skip-qa"])
+    finally:
+        reel_render.job_deadline, reel_render.pending_batch, reel_render.render_draft = real_dl, real_batch, real_rd
+    saved = json.loads(Path(path).read_text(encoding="utf-8"))
+    check("177: ريل لم يبدأ يُعدّ تأجيلًا", saved.get("render_deferrals") == 1 and not saved.get("render_attempts"), saved)
+    on = copy.deepcopy(load_config())
+    on["reel"]["render"]["deadline"]["auto_continue"] = True
+    real_q = reel_render.queued_reels
+    reel_render.queued_reels = lambda c: [(Path(path), saved)]
+    fired: list = []
+    try:
+        ids = reel_render.continue_pending(on, dispatch=lambda: fired.append(1))
+        saved3 = dict(saved, render_deferrals=int(on.path("reel.render.max_attempts", 3)))
+        reel_render.queued_reels = lambda c: [(Path(path), saved3)]
+        ids3 = reel_render.continue_pending(on, dispatch=lambda: fired.append(2))
+    finally:
+        reel_render.queued_reels = real_q
+    check("177: --continue يطلق تشغيلة لريل أُجّل", ids == ["def177"] and fired[:1] == [1], (ids, fired))
+    check("177: بعد max_attempts تأجيلًا لا إطلاق", ids3 == [] and fired == [1], (ids3, fired))
+    import yaml
+    real = yaml.safe_load(open("config.yaml", encoding="utf-8"))["reel"]["render"]["deadline"]
+    check("177: config.yaml يأخذ بدء الوظيفة من العامل", real.get("job_start") == "worker")
