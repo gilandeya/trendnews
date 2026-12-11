@@ -525,7 +525,1315 @@
     }
    ],
    "qa_requested_at": "2026-12-11T05:37:33.987391+00:00",
-   "selected_from": 2166
+   "selected_from": 2166,
+   "topic_issue": 2168,
+   "qa": {
+    "attempts": 1,
+    "at": "2026-12-11T05:39:25.522948+00:00",
+    "videos": [
+     {
+      "video_id": "QVABG_FHqRU",
+      "channel": "ערוץ 14",
+      "bloc": "israeli",
+      "minutes": 179.8,
+      "bites": 26,
+      "rejected": 0
+     },
+     {
+      "video_id": "sAzyR5UsmjM",
+      "channel": "فرانس 24 عربي",
+      "bloc": "arabic",
+      "minutes": 43.0,
+      "bites": 20,
+      "rejected": 0
+     },
+     {
+      "video_id": "RU6w8kU72hE",
+      "channel": "Habertürk",
+      "bloc": "turkish",
+      "minutes": 25.1,
+      "bites": 11,
+      "rejected": 0
+     },
+     {
+      "video_id": "jUXCYs8nORw",
+      "channel": "BBC News",
+      "bloc": "english",
+      "minutes": 16.4,
+      "bites": 10,
+      "rejected": 0
+     },
+     {
+      "video_id": "ZTGKsRbVeHc",
+      "channel": "Iran International",
+      "bloc": "persian",
+      "minutes": 14.7,
+      "bites": 8,
+      "rejected": 0
+     },
+     {
+      "video_id": "E5F4wCF2xGk",
+      "channel": "FRANCE 24",
+      "bloc": "french",
+      "minutes": 12.9,
+      "bites": 9,
+      "rejected": 1,
+      "rejected_why": {
+       "المدة N ث خارج [N، N]": 1
+      }
+     },
+     {
+      "video_id": "9DjetITHxRc",
+      "channel": "TVBS新聞",
+      "bloc": "chinese",
+      "minutes": 30.2,
+      "bites": 1,
+      "rejected": 0
+     }
+    ],
+    "video_scores": {
+     "Q294dnZMrT4": 0,
+     "jUXCYs8nORw": 3,
+     "K8OIQ3Ukh_k": 1,
+     "Yrsbp9iQs7E": 3,
+     "ffG3i3QSzOU": 3,
+     "HnSgIvpaxtQ": 2,
+     "etRZRz19U88": 1,
+     "J1DWnF4Co9A": 2,
+     "1VJxOXtY4rw": 1,
+     "_lAA4Ft0xyk": 1,
+     "E5F4wCF2xGk": 3,
+     "FYFbUcxqRvI": 1,
+     "rcuen7I8ZrQ": 1,
+     "Juvfh2m4PtQ": 2,
+     "nqT-GW2PlLY": 3,
+     "RU6w8kU72hE": 3,
+     "uhWnZ4CEyGo": 1,
+     "a-w9JdeQbcQ": 2,
+     "g2-2RSkxOLU": 2,
+     "nHTbD1sNE50": 3,
+     "sl4mJivlvR0": 2,
+     "n7j5jb3EwPE": 2,
+     "fZ9I7fB0jEg": 3,
+     "vndVs73wGE4": 2,
+     "lIQIxivzqC8": 2,
+     "ZTGKsRbVeHc": 3,
+     "wXrbxplD4TA": 2,
+     "qXIt7-bZ-Zc": 2,
+     "r4iJL-i6-nc": 2,
+     "9DjetITHxRc": 2,
+     "SVIIKCPUltc": 1,
+     "lTfdEq_UMUU": 2,
+     "KCqo2KnMW0g": 3,
+     "L4x3snIufVY": 1,
+     "xWxw3_oDaJQ": 1,
+     "T1tlUtz8084": 1,
+     "kyFhKHw5hu0": 2,
+     "QVABG_FHqRU": 3,
+     "EIn6MnLqTG4": 1,
+     "qxpF_JsNVXo": 2,
+     "WRDm4XDlRZE": 0,
+     "YYMcClU0_y0": 2,
+     "jg71DYkDyrY": 1,
+     "HD6qowdASD8": 1,
+     "YITUAH9oNJY": 1,
+     "xoM2d3Uo2xk": 1,
+     "Stg4fZc_Z1Y": 2,
+     "CloYPbf-dWs": 2,
+     "s3LRpSFsN_s": 2,
+     "otxAMYw85s8": 3,
+     "2knDZtpD37A": 1,
+     "8dzI1GxOLj4": 1,
+     "m86_XQkXLHg": 2,
+     "eFqyygPcKzw": 1,
+     "VF9ETkkpROg": 2,
+     "s_U_FTCj5Q0": 3,
+     "P9dmiMYidwM": 2,
+     "dZUK1DKvQOk": 0,
+     "T1axSEOKKfk": 1,
+     "e4hVOPf7XJk": 2,
+     "OISGHCzgk28": 2,
+     "hF1rAeZHCOg": 3,
+     "00yix-VZscE": 2,
+     "6v-p-dyp6dk": 3,
+     "JdeepyNOLew": 3,
+     "gfHlhP3PmoE": 2,
+     "Ph4IGbHYg_E": 2,
+     "sAzyR5UsmjM": 3,
+     "CzWLYxgDXJ0": 1
+    },
+    "gemini_cost": 1.2745,
+    "gemini_rejected": 1,
+    "channels": 7,
+    "answer_channels": 6,
+    "originals": [
+     {
+      "bite_id": "sAzyR5UsmjM:g114",
+      "source_channel": "",
+      "found": false,
+      "queries": [
+       "גדי איזנקוט נאום הצבעה בכנסת על הממשלה",
+       "Gadi Eisenkot Knesset vote speech new page unity",
+       "גדי איזנקוט נאום בכנסת דף חדש אחדות",
+       "Gadi Eisenkot"
+      ],
+      "candidate": "L4x3snIufVY",
+      "candidates": [
+       "u5xNWpl3ke8",
+       "0O6rJUsu7f8",
+       "L4x3snIufVY"
+      ],
+      "reason": "لا ناتج مقبول (MAX_TOKENS)"
+     },
+     {
+      "bite_id": "sAzyR5UsmjM:g254",
+      "source_channel": "",
+      "found": false,
+      "queries": [
+       "בנימין נתניהו נאום כנסת ממשלת גנץ איזנקוט הונאה",
+       "נתניהו נאום הכנסת איזנקוט ממשלת הונאה סכנה קיומית",
+       "Benjamin Netanyahu"
+      ],
+      "candidate": "bZmQSXxHtSQ",
+      "candidates": [
+       "q0Rq_HnMLSk",
+       "85he9z7-bP4",
+       "bZmQSXxHtSQ"
+      ],
+      "reason": "لم يُعثر على الكلام"
+     },
+     {
+      "bite_id": "RU6w8kU72hE:g1430",
+      "source_channel": "",
+      "found": false,
+      "queries": [
+       "Gökhan Çınkara Gantz Eisenkot Netanyahu Knesset",
+       "Gökhan Çınkara"
+      ],
+      "candidate": "nqT-GW2PlLY",
+      "candidates": [
+       "CwoS5KWZjWY",
+       "nqT-GW2PlLY"
+      ],
+      "reason": "لا ناتج مقبول (MAX_TOKENS)"
+     },
+     {
+      "bite_id": "ZTGKsRbVeHc:g1092",
+      "source_channel": "",
+      "found": false,
+      "queries": [
+       "בצלאל סמוטריץ' הכנסת הממשלה איזנקוט נתניהו",
+       "Smotrich Knesset vote Eisenkot government Netanyahu speech",
+       "בצלאל סמוטריץ'"
+      ],
+      "candidate": "_Oj76zYQEl0",
+      "candidates": [
+       "u5xNWpl3ke8",
+       "6uDCUuaCe_c",
+       "_Oj76zYQEl0"
+      ],
+      "reason": "لم يُعثر على الكلام"
+     }
+    ],
+    "originals_found": 0,
+    "read_dropped": 1,
+    "read_dropped_speakers": [
+     "غوخان تشنكارا"
+    ],
+    "source": "gemini",
+    "failures": [],
+    "not_analysts": {
+     "kind": 2
+    },
+    "unproven": 0,
+    "audit": {
+     "checked": 82,
+     "errors": 0,
+     "dropped": [
+      {
+       "bite_id": "QVABG_FHqRU:g4986",
+       "channel": "ערוץ 14",
+       "reason": "ملخّص النقطة ينسبها إلى شخص آخر: مئير باروش وإلياهو شتارك"
+      },
+      {
+       "bite_id": "QVABG_FHqRU:g6000",
+       "channel": "ערוץ 14",
+       "reason": "ترجمة غير أمينة للأصل"
+      },
+      {
+       "bite_id": "RU6w8kU72hE:g2454",
+       "channel": "Habertürk",
+       "reason": "اقتباس مبتور — الكلام مبتور في آخره (ينتهي بـ«وفي هذا مشروع قانون...» دون إتمام)"
+      },
+      {
+       "bite_id": "E5F4wCF2xGk:g828",
+       "channel": "FRANCE 24",
+       "reason": "ملخّص النقطة ينسبها إلى شخص آخر: مقدّم البرنامج"
+      }
+     ]
+    },
+    "plan": {
+     "attempts": [
+      {
+       "model": "claude-sonnet-5",
+       "stop_reason": "tool_use",
+       "bites": 62,
+       "rows": 5,
+       "raw_type": "list",
+       "answers": 29,
+       "bad_n": 0,
+       "error": ""
+      }
+     ]
+    },
+    "verify": {
+     "checked": 19,
+     "ok": 11,
+     "no_match": 2,
+     "failed": 6,
+     "no_text": 0,
+     "left": 26,
+     "audio_seconds": 838,
+     "skipped": "",
+     "unit_log": [
+      {
+       "unit": "E5F4wCF2xGk@352",
+       "seconds": 79,
+       "cut": false,
+       "kb": 1792,
+       "sections": 1
+      },
+      {
+       "unit": "QVABG_FHqRU@738",
+       "seconds": 96,
+       "cut": false,
+       "kb": 3584,
+       "sections": 1
+      },
+      {
+       "unit": "jUXCYs8nORw@842",
+       "seconds": 112,
+       "cut": false,
+       "kb": 4352,
+       "sections": 1
+      },
+      {
+       "unit": "jUXCYs8nORw@348",
+       "seconds": 151,
+       "cut": true,
+       "kb": 0,
+       "sections": 0
+      },
+      {
+       "unit": "QVABG_FHqRU@1221",
+       "seconds": 184,
+       "cut": false,
+       "kb": 11190,
+       "sections": 1
+      },
+      {
+       "unit": "QVABG_FHqRU@2234",
+       "seconds": 91,
+       "cut": false,
+       "kb": 1792,
+       "sections": 1
+      },
+      {
+       "unit": "sAzyR5UsmjM@234",
+       "seconds": 220,
+       "cut": true,
+       "kb": 1280,
+       "sections": 0
+      },
+      {
+       "unit": "QVABG_FHqRU@1420",
+       "seconds": 157,
+       "cut": false,
+       "kb": 4208,
+       "sections": 1
+      },
+      {
+       "unit": "QVABG_FHqRU@4927",
+       "seconds": 275,
+       "cut": false,
+       "kb": 1280,
+       "sections": 1
+      },
+      {
+       "unit": "QVABG_FHqRU@5772",
+       "seconds": 261,
+       "cut": false,
+       "kb": 1024,
+       "sections": 1
+      },
+      {
+       "unit": "QVABG_FHqRU@6697",
+       "seconds": 217,
+       "cut": false,
+       "kb": 256,
+       "sections": 1
+      },
+      {
+       "unit": "sAzyR5UsmjM@504",
+       "seconds": 192,
+       "cut": false,
+       "kb": 0,
+       "sections": 1
+      },
+      {
+       "unit": "sAzyR5UsmjM@94",
+       "seconds": 249,
+       "cut": true,
+       "kb": 256,
+       "sections": 0
+      },
+      {
+       "unit": "sAzyR5UsmjM@2207",
+       "seconds": 44,
+       "cut": false,
+       "kb": 1542,
+       "sections": 1
+      },
+      {
+       "unit": "sAzyR5UsmjM@651",
+       "seconds": 69,
+       "cut": true,
+       "deadline": true,
+       "kb": 0,
+       "sections": 0
+      },
+      {
+       "unit": "sAzyR5UsmjM@1358",
+       "seconds": 61,
+       "cut": true,
+       "deadline": true,
+       "kb": 0,
+       "sections": 0
+      },
+      {
+       "unit": "ZTGKsRbVeHc@1072",
+       "seconds": 61,
+       "cut": true,
+       "deadline": true,
+       "kb": 768,
+       "sections": 0
+      },
+      {
+       "unit": "9DjetITHxRc@680",
+       "seconds": 61,
+       "cut": true,
+       "deadline": true,
+       "kb": 0,
+       "sections": 0
+      },
+      {
+       "unit": "sAzyR5UsmjM@1002",
+       "seconds": 22,
+       "cut": true,
+       "deadline": true,
+       "kb": 0,
+       "sections": 0
+      },
+      {
+       "unit": "sAzyR5UsmjM@405",
+       "seconds": 10,
+       "cut": true,
+       "deadline": true,
+       "kb": 0,
+       "sections": 0
+      }
+     ],
+     "cut_off": 9,
+     "units": 25,
+     "seconds": 480
+    },
+    "capped": 5,
+    "selected_seconds": 105.0,
+    "cartoon_options": [
+     {
+      "idea_ar": "نتنياهو يسقط عن كرسي الحكم بعدما سُحب من تحته، وعلى وجهه دهشة (يمين الشاشة) وآيزنكوت يمسك الكرسي نفسه بيديه ويستعد للجلوس عليه (يسار الشاشة)",
+      "basis_ar": "إجابة ليز دوسيت (1) بأن ما جمع نواب الكنيست الإسرائيلي هو الرغبة في إزاحة نتنياهو، وإجابتا رامي الخليفة العلي (4) ومقبولة نصار (5) عن دور الأصوات في إبعاده عن السلطة",
+      "title_n": 1,
+      "title": "كيف أسقط الكنيست حكم نتنياهو؟",
+      "parts": [
+       {
+        "desc_ar": "نتنياهو يسقط عن كرسي الحكم بعدما سُحب من تحته، وعلى وجهه دهشة",
+        "side": "right"
+       },
+       {
+        "desc_ar": "آيزنكوت يمسك الكرسي نفسه بيديه ويستعد للجلوس عليه",
+        "side": "left"
+       }
+      ]
+     },
+     {
+      "idea_ar": "آيزنكوت يتسلق إلى كرسي الحكم على سلّم مصنوع من كراسٍ وزارية صغيرة مكدسة، وينظر إليها بقلق (وسط الشاشة) ونتنياهو واقف أسفل السلم يشير بإصبعه نحوه في وضع من يتّهم (يسار الشاشة)",
+      "basis_ar": "إجابة ليز دوسيت (10) عن منح آيزنكوت حقائب وزارية لحزب يهودوت هتوراه مقابل أصواته، وإجابة سامي كوهين (11) عن الثمن الباهظ، واتهامات يوتام زمري (2، 14) له بالتنكر لوعوده",
+      "title_n": 2,
+      "title": "من أوصل آيزنكوت إلى الحكم في إسرائيل؟",
+      "parts": [
+       {
+        "desc_ar": "آيزنكوت يتسلق إلى كرسي الحكم على سلّم مصنوع من كراسٍ وزارية صغيرة مكدسة، وينظر إليها بقلق",
+        "side": "center"
+       },
+       {
+        "desc_ar": "نتنياهو واقف أسفل السلم يشير بإصبعه نحوه في وضع من يتّهم",
+        "side": "left"
+       }
+      ]
+     },
+     {
+      "idea_ar": "آيزنكوت جالس على كرسي حكم متمايل الأرجل، يوازن نفسه بذراعين ممدودتين (وسط الشاشة) ونتنياهو منحنٍ قرب الكرسي يهزّ إحدى أرجله بيده وينظر إلى آيزنكوت مترقبًا (يمين الشاشة)",
+      "basis_ar": "إجابة بابك إسحاقي (18) بأن الحكومة هشة وغير مستقرة، وإجابات إرئيل سيغال (20) وغوخان تشنكارا (21) وسامي كوهين (22) عن ضغوط معسكر نتنياهو لإسقاطها، مع بقاء الكرسي قائمًا كما يرى مائير جافدانفر (19)",
+      "title_n": 3,
+      "title": "هل تصمد حكومة آيزنكوت الهشة؟",
+      "parts": [
+       {
+        "desc_ar": "آيزنكوت جالس على كرسي حكم متمايل الأرجل، يوازن نفسه بذراعين ممدودتين",
+        "side": "center"
+       },
+       {
+        "desc_ar": "نتنياهو منحنٍ قرب الكرسي يهزّ إحدى أرجله بيده وينظر إلى آيزنكوت مترقبًا",
+        "side": "right"
+       }
+      ]
+     }
+    ],
+    "status": "ready",
+    "titles": [
+     "كيف أسقط الكنيست حكم نتنياهو؟",
+     "من أوصل آيزنكوت إلى الحكم في إسرائيل؟",
+     "هل تصمد حكومة آيزنكوت الهشة؟"
+    ],
+    "questions": [
+     {
+      "text": "من المسؤول الحقيقي عن تمكين حكومة آيزنكوت من نيل الثقة؟",
+      "answers": [
+       {
+        "n": 14,
+        "fit": "direct",
+        "view": "رغبة النواب في إبعاد نتنياهو",
+        "view_count": 1,
+        "selected": false,
+        "bite_id": "jUXCYs8nORw:g368"
+       },
+       {
+        "n": 6,
+        "fit": "direct",
+        "view": "حزب يهودوت هتوراه مكّنه",
+        "side": "نتنياهو",
+        "view_count": 1,
+        "selected": true,
+        "bite_id": "QVABG_FHqRU:g2739"
+       },
+       {
+        "n": 5,
+        "fit": "weak",
+        "view": "اعتماده على أصوات داعمي الإرهاب",
+        "side": "نتنياهو",
+        "view_count": 1,
+        "selected": false,
+        "bite_id": "QVABG_FHqRU:g1298"
+       },
+       {
+        "n": 10,
+        "fit": "direct",
+        "view": "تصويت المواطنين العرب الحاسم",
+        "side": "آيزنكوت",
+        "view_count": 1,
+        "selected": true,
+        "bite_id": "sAzyR5UsmjM:g1022"
+       },
+       {
+        "n": 11,
+        "fit": "direct",
+        "view": "الدور التكتيكي للقائمة المشتركة",
+        "side": "آيزنكوت",
+        "view_count": 1,
+        "selected": false,
+        "bite_id": "sAzyR5UsmjM:g1575"
+       }
+      ]
+     },
+     {
+      "text": "هل تختلف حكومة آيزنكوت فعليًا عن حكومة نتنياهو؟",
+      "answers": [
+       {
+        "n": 18,
+        "fit": "direct",
+        "view": "يوحد المجتمع بخلاف نتنياهو المشاحن",
+        "side": "آيزنكوت",
+        "view_count": 1,
+        "selected": true,
+        "bite_id": "ZTGKsRbVeHc:g773"
+       },
+       {
+        "n": 4,
+        "fit": "weak",
+        "view": "خطابه شعارات جوفاء لا قيادة حقيقية",
+        "side": "نتنياهو",
+        "view_count": 1,
+        "selected": true,
+        "bite_id": "QVABG_FHqRU:g1011"
+       },
+       {
+        "n": 9,
+        "fit": "direct",
+        "view": "لا فرق جوهري في السياسة الخارجية",
+        "side": "نتنياهو",
+        "view_count": 1,
+        "selected": false,
+        "bite_id": "sAzyR5UsmjM:g303"
+       },
+       {
+        "n": 8,
+        "fit": "direct",
+        "view": "آيزنكوت أهدأ وأكثر انضباطًا",
+        "side": "آيزنكوت",
+        "view_count": 1,
+        "selected": false,
+        "bite_id": "sAzyR5UsmjM:g163"
+       }
+      ]
+     },
+     {
+      "text": "ما الثمن الذي دفعه آيزنكوت للتحالف مع الأحزاب الدينية المتشددة؟",
+      "answers": [
+       {
+        "n": 15,
+        "fit": "direct",
+        "view": "تنازلات وزارية مقابل سبعة مقاعد",
+        "side": "آيزنكوت",
+        "view_count": 1,
+        "selected": false,
+        "bite_id": "jUXCYs8nORw:g413"
+       },
+       {
+        "n": 19,
+        "fit": "direct",
+        "view": "منحهم حق النقض على قوانين الدين",
+        "side": "آيزنكوت",
+        "view_count": 1,
+        "selected": false,
+        "bite_id": "E5F4wCF2xGk:g85"
+       },
+       {
+        "n": 21,
+        "fit": "direct",
+        "view": "التراجع عن تجنيد الحريديم إجباريًا",
+        "view_count": 1,
+        "selected": false,
+        "bite_id": "E5F4wCF2xGk:g635"
+       },
+       {
+        "n": 7,
+        "fit": "direct",
+        "view": "نقض وعد عدم تولي حقائب قبل التجنيد",
+        "side": "نتنياهو",
+        "view_count": 1,
+        "selected": false,
+        "bite_id": "QVABG_FHqRU:g2904"
+       },
+       {
+        "n": 2,
+        "fit": "weak",
+        "view": "اتهامه بالكذب على ناخبيه",
+        "side": "نتنياهو",
+        "view_count": 1,
+        "selected": false,
+        "bite_id": "QVABG_FHqRU:g807"
+       }
+      ]
+     },
+     {
+      "text": "لماذا لم يعتمد آيزنكوت على القائمة العربية بدل المتشددين؟",
+      "answers": [
+       {
+        "n": 20,
+        "fit": "direct",
+        "view": "فوّت فرصة موازنة العلاقة مع المتشددين",
+        "view_count": 1,
+        "selected": false,
+        "bite_id": "E5F4wCF2xGk:g372"
+       },
+       {
+        "n": 3,
+        "fit": "direct",
+        "view": "العرب والمتشددون معًا داعمو إرهاب",
+        "side": "نتنياهو",
+        "view_count": 1,
+        "selected": false,
+        "bite_id": "QVABG_FHqRU:g834"
+       },
+       {
+        "n": 13,
+        "fit": "weak",
+        "view": "توقع ضم القائمة الموحدة لاحقًا",
+        "side": "آيزنكوت",
+        "view_count": 1,
+        "selected": false,
+        "bite_id": "RU6w8kU72hE:g1335"
+       }
+      ]
+     },
+     {
+      "text": "هل ستصمد حكومة آيزنكوت الهشة أمام ضغوط اليمين؟",
+      "answers": [
+       {
+        "n": 16,
+        "fit": "direct",
+        "view": "حكومة حد أدنى قد تنهار بانتخابات",
+        "view_count": 1,
+        "selected": false,
+        "bite_id": "ZTGKsRbVeHc:g450"
+       },
+       {
+        "n": 17,
+        "fit": "direct",
+        "view": "لن يسقطوها خوفًا من عودة المتطرفين",
+        "side": "آيزنكوت",
+        "view_count": 1,
+        "selected": false,
+        "bite_id": "ZTGKsRbVeHc:g646"
+       },
+       {
+        "n": 1,
+        "fit": "direct",
+        "view": "اليمين سيناضل لإسقاطها",
+        "side": "نتنياهو",
+        "view_count": 1,
+        "selected": false,
+        "bite_id": "QVABG_FHqRU:g324"
+       },
+       {
+        "n": 12,
+        "fit": "direct",
+        "view": "تصعيد ميداني لترهيب المترددين",
+        "side": "نتنياهو",
+        "view_count": 1,
+        "selected": false,
+        "bite_id": "RU6w8kU72hE:g1262"
+       },
+       {
+        "n": 22,
+        "fit": "direct",
+        "view": "تضييق واحتجاجات حاشدة يقودها نتنياهو",
+        "side": "نتنياهو",
+        "view_count": 1,
+        "selected": false,
+        "bite_id": "E5F4wCF2xGk:g886"
+       }
+      ]
+     }
+    ],
+    "context": [
+     {
+      "n": 23,
+      "selected": true,
+      "bite_id": "QVABG_FHqRU:g6717"
+     },
+     {
+      "n": 24,
+      "selected": true,
+      "bite_id": "QVABG_FHqRU:g4947"
+     },
+     {
+      "n": 25,
+      "selected": false,
+      "bite_id": "QVABG_FHqRU:g2254"
+     },
+     {
+      "n": 26,
+      "selected": false,
+      "bite_id": "sAzyR5UsmjM:g2227"
+     }
+    ],
+    "bites": [
+     {
+      "bite_id": "QVABG_FHqRU:g324",
+      "video_id": "QVABG_FHqRU",
+      "channel": "ערוץ 14",
+      "bloc": "israeli",
+      "orientation": "يمين",
+      "speaker": "إرئيل سيغال",
+      "speaker_original": "אראל סג\"ל",
+      "speaker_role": "إعلامي ومحلل سياسي إسرائيلي",
+      "is_host": false,
+      "type": "opinion",
+      "start": 324.0,
+      "end": 336.0,
+      "summary_ar": "يؤكد سيغال أن معسكر اليمين ينتقل إلى مرحلة كفاح لإسقاط حكومة آيزنكوت وإنقاذ إسرائيل.",
+      "setting": "studio",
+      "source_channel": "",
+      "voice": "analyst",
+      "original_of": null,
+      "heard": null,
+      "speaker_proof": "introduced",
+      "audited": true
+     },
+     {
+      "bite_id": "QVABG_FHqRU:g807",
+      "video_id": "QVABG_FHqRU",
+      "channel": "ערוץ 14",
+      "bloc": "israeli",
+      "orientation": "يمين",
+      "speaker": "يوتام زمري",
+      "speaker_original": "יותם זמרי",
+      "speaker_role": "إعلامي وكاتب إسرائيلي",
+      "is_host": false,
+      "type": "opinion",
+      "start": 807.0,
+      "end": 824.0,
+      "summary_ar": "يشن زمري هجومًا حادًا على آيزنكوت ويتهمه بالكذب والتنكر لوعوده بشأن عدم إشراك الأحزاب الدينية.",
+      "setting": "studio",
+      "source_channel": "",
+      "voice": "analyst",
+      "original_of": null,
+      "heard": null,
+      "speaker_proof": "introduced",
+      "audited": true
+     },
+     {
+      "bite_id": "QVABG_FHqRU:g834",
+      "video_id": "QVABG_FHqRU",
+      "channel": "ערוץ 14",
+      "bloc": "israeli",
+      "orientation": "يمين",
+      "speaker": "يوتام زمري",
+      "speaker_original": "יותם זמרי",
+      "speaker_role": "إعلامي وكاتب إسرائيلي",
+      "is_host": false,
+      "type": "opinion",
+      "start": 834.0,
+      "end": 854.0,
+      "summary_ar": "يعتبر زمري أن آيزنكوت وشركاءه هم داعمو الإرهاب الحقيقيون لاعتمادهم على النواب العرب لتشكيل الحكومة.",
+      "setting": "studio",
+      "source_channel": "",
+      "voice": "analyst",
+      "original_of": null,
+      "heard": null,
+      "speaker_proof": "introduced",
+      "audited": true
+     },
+     {
+      "bite_id": "QVABG_FHqRU:g1011",
+      "video_id": "QVABG_FHqRU",
+      "channel": "ערוץ 14",
+      "bloc": "israeli",
+      "orientation": "يمين",
+      "speaker": "موشيه كوهين إليا",
+      "speaker_original": "משה כהן-אליה",
+      "speaker_role": "أستاذ القانون الدستوري الإسرائيلي",
+      "is_host": false,
+      "type": "opinion",
+      "start": 1011.0,
+      "end": 1036.0,
+      "summary_ar": "يعبر كوهين إليا عن عدم ثقته في قدرة آيزنكوت على اتخاذ قرارات مصيرية لصالح إسرائيل معتبرًا خطابه مجرد شعارات فارغة.",
+      "setting": "studio",
+      "source_channel": "",
+      "voice": "analyst",
+      "original_of": null,
+      "heard": null,
+      "speaker_proof": "chyron",
+      "audited": true
+     },
+     {
+      "bite_id": "QVABG_FHqRU:g1298",
+      "video_id": "QVABG_FHqRU",
+      "channel": "ערוץ 14",
+      "bloc": "israeli",
+      "orientation": "يمين",
+      "speaker": "إرئيل سيغال",
+      "speaker_original": "אראל סג\"ל",
+      "speaker_role": "إعلامي ومحلل سياسي إسرائيلي",
+      "is_host": false,
+      "type": "opinion",
+      "start": 1298.0,
+      "end": 1324.0,
+      "summary_ar": "يصف سيغال تشكيل الحكومة الجديدة بأنه أكبر عملية خداع وسلب لأصوات الناخبين اليمينيين في تاريخ إسرائيل.",
+      "setting": "studio",
+      "source_channel": "",
+      "voice": "analyst",
+      "original_of": null,
+      "heard": null,
+      "speaker_proof": "introduced",
+      "audited": true
+     },
+     {
+      "bite_id": "QVABG_FHqRU:g2739",
+      "video_id": "QVABG_FHqRU",
+      "channel": "ערוץ 14",
+      "bloc": "israeli",
+      "orientation": "يمين",
+      "speaker": "يوتام زمري",
+      "speaker_original": "יותם זמרי",
+      "speaker_role": "إعلامي وكاتب إسرائيلي",
+      "is_host": false,
+      "type": "opinion",
+      "start": 2739.0,
+      "end": 2769.0,
+      "summary_ar": "يحمّل زمري حزب يهودوت هتوراه المسؤولية الكاملة عن تمكين حكومة آيزنكوت من الوصول إلى السلطة.",
+      "setting": "studio",
+      "source_channel": "",
+      "voice": "analyst",
+      "original_of": null,
+      "heard": null,
+      "speaker_proof": "introduced",
+      "audited": true
+     },
+     {
+      "bite_id": "QVABG_FHqRU:g2904",
+      "video_id": "QVABG_FHqRU",
+      "channel": "ערוץ 14",
+      "bloc": "israeli",
+      "orientation": "يمين",
+      "speaker": "ياكي أدامكر",
+      "speaker_original": "יקי אדמקר",
+      "speaker_role": "صحفي ومحلل شؤون الحريديم",
+      "is_host": false,
+      "type": "opinion",
+      "start": 2904.0,
+      "end": 2930.0,
+      "summary_ar": "ينتقد أدامكر خرق قادة يهودوت هتوراه لعهودهم الانتخابية بالحصول على حقائب وزارية قبل إقرار قانون التجنيد.",
+      "setting": "studio",
+      "source_channel": "",
+      "voice": "analyst",
+      "original_of": null,
+      "heard": null,
+      "speaker_proof": "chyron",
+      "audited": true
+     },
+     {
+      "bite_id": "sAzyR5UsmjM:g163",
+      "video_id": "sAzyR5UsmjM",
+      "channel": "فرانس 24 عربي",
+      "bloc": "arabic",
+      "orientation": "فرنسي حكومي",
+      "speaker": "مقبولة نصار",
+      "speaker_original": "Makbula Nassar",
+      "speaker_role": "صحفية ومختصة بالشأن الإسرائيلي",
+      "is_host": false,
+      "type": "opinion",
+      "start": 163.0,
+      "end": 187.0,
+      "summary_ar": "توضح مقبولة نصار الفروق الشخصية والسياسية بين آيزنكوت ونتنياهو، مشيرة إلى خلفية آيزنكوت العسكرية وانضباطه.",
+      "setting": "studio",
+      "source_channel": "",
+      "voice": "analyst",
+      "original_of": null,
+      "heard": null,
+      "speaker_proof": "chyron",
+      "audited": true
+     },
+     {
+      "bite_id": "sAzyR5UsmjM:g303",
+      "video_id": "sAzyR5UsmjM",
+      "channel": "فرانس 24 عربي",
+      "bloc": "arabic",
+      "orientation": "فرنسي حكومي",
+      "speaker": "رامي الخليفة العلي",
+      "speaker_original": "Rami Al-Khalifa Al-Ali",
+      "speaker_role": "كاتب سياسي",
+      "is_host": false,
+      "type": "opinion",
+      "start": 303.0,
+      "end": 327.0,
+      "summary_ar": "يعتبر رامي الخليفة العلي أنه لا يوجد فارق جوهري في السياسة الخارجية بين حكومتي آيزنكوت ونتنياهو.",
+      "setting": "studio",
+      "source_channel": "",
+      "voice": "analyst",
+      "original_of": null,
+      "heard": null,
+      "speaker_proof": "chyron",
+      "audited": true
+     },
+     {
+      "bite_id": "sAzyR5UsmjM:g1022",
+      "video_id": "sAzyR5UsmjM",
+      "channel": "فرانس 24 عربي",
+      "bloc": "arabic",
+      "orientation": "فرنسي حكومي",
+      "speaker": "رامي الخليفة العلي",
+      "speaker_original": "Rami Al-Khalifa Al-Ali",
+      "speaker_role": "كاتب سياسي",
+      "is_host": false,
+      "type": "opinion",
+      "start": 1022.0,
+      "end": 1048.0,
+      "summary_ar": "يوضح رامي الخليفة العلي أن تصويت المواطنين العرب كان العامل الحاسم في إبعاد نتنياهو عن السلطة.",
+      "setting": "studio",
+      "source_channel": "",
+      "voice": "analyst",
+      "original_of": null,
+      "heard": null,
+      "speaker_proof": "chyron",
+      "audited": true
+     },
+     {
+      "bite_id": "sAzyR5UsmjM:g1575",
+      "video_id": "sAzyR5UsmjM",
+      "channel": "فرانس 24 عربي",
+      "bloc": "arabic",
+      "orientation": "فرنسي حكومي",
+      "speaker": "مقبولة نصار",
+      "speaker_original": "Makbula Nassar",
+      "speaker_role": "صحفية ومختصة بالشأن الإسرائيلي",
+      "is_host": false,
+      "type": "opinion",
+      "start": 1575.0,
+      "end": 1596.0,
+      "summary_ar": "تشيد مقبولة نصار بالانضباط السياسي للقائمة المشتركة وسعيها لإسقاط نتنياهو ووقف القمع الداخلي.",
+      "setting": "studio",
+      "source_channel": "",
+      "voice": "analyst",
+      "original_of": null,
+      "heard": null,
+      "speaker_proof": "chyron",
+      "audited": true
+     },
+     {
+      "bite_id": "RU6w8kU72hE:g1262",
+      "video_id": "RU6w8kU72hE",
+      "channel": "Habertürk",
+      "bloc": "turkish",
+      "orientation": "قريب من الحكومة",
+      "speaker": "غوخان تشنكارا",
+      "speaker_original": "Gökhan Çınkara",
+      "speaker_role": "خبير شؤون الشرق الأوسط",
+      "is_host": false,
+      "type": "opinion",
+      "start": 1262.0,
+      "end": 1299.0,
+      "summary_ar": "يرى أن معسكر نتنياهو سيكثف ضغوطه الميدانية والسياسية لترهيب النواب المترددين وإسقاط الحكومة الجديدة.",
+      "setting": "studio",
+      "source_channel": "",
+      "voice": "analyst",
+      "original_of": null,
+      "heard": null,
+      "speaker_proof": "chyron",
+      "audited": true
+     },
+     {
+      "bite_id": "RU6w8kU72hE:g1335",
+      "video_id": "RU6w8kU72hE",
+      "channel": "Habertürk",
+      "bloc": "turkish",
+      "orientation": "قريب من الحكومة",
+      "speaker": "غوخان تشنكارا",
+      "speaker_original": "Gökhan Çınkara",
+      "speaker_role": "خبير شؤون الشرق الأوسط",
+      "is_host": false,
+      "type": "forecast",
+      "start": 1335.0,
+      "end": 1367.0,
+      "summary_ar": "يتوقع ضم القائمة العربية الموحدة (راعم) رسميًا إلى الحكومة الإسرائيلية لاحقًا.",
+      "setting": "studio",
+      "source_channel": "",
+      "voice": "analyst",
+      "original_of": null,
+      "heard": null,
+      "speaker_proof": "chyron",
+      "audited": true
+     },
+     {
+      "bite_id": "jUXCYs8nORw:g368",
+      "video_id": "jUXCYs8nORw",
+      "channel": "BBC News",
+      "bloc": "english",
+      "orientation": "بريطاني عام",
+      "speaker": "ليز دوسيت",
+      "speaker_original": "Lyse Doucet",
+      "speaker_role": "كبيرة المراسلين الدوليين في بي بي سي",
+      "is_host": false,
+      "type": "opinion",
+      "start": 368.0,
+      "end": 397.0,
+      "summary_ar": "تبين ليز دوسيت أن الدافع الأساسي الذي جمع تأييد نواب الكنيست لآيزنكوت هو رغبتهم في إزاحة نتنياهو وحكومته اليمينية.",
+      "setting": "studio",
+      "source_channel": "",
+      "voice": "analyst",
+      "original_of": null,
+      "heard": null,
+      "speaker_proof": "chyron",
+      "audited": true
+     },
+     {
+      "bite_id": "jUXCYs8nORw:g413",
+      "video_id": "jUXCYs8nORw",
+      "channel": "BBC News",
+      "bloc": "english",
+      "orientation": "بريطاني عام",
+      "speaker": "ليز دوسيت",
+      "speaker_original": "Lyse Doucet",
+      "speaker_role": "كبيرة المراسلين الدوليين في بي بي سي",
+      "is_host": false,
+      "type": "fact",
+      "start": 413.0,
+      "end": 438.0,
+      "summary_ar": "توضح ليز دوسيت أن آيزنكوت نكث بوعده وقدم تنازلات وزارية لحزب يهودوت هتوراه لضمان أصواتهم في الكنيست.",
+      "setting": "studio",
+      "source_channel": "",
+      "voice": "analyst",
+      "original_of": null,
+      "heard": null,
+      "speaker_proof": "chyron",
+      "audited": true
+     },
+     {
+      "bite_id": "ZTGKsRbVeHc:g450",
+      "video_id": "ZTGKsRbVeHc",
+      "channel": "Iran International",
+      "bloc": "persian",
+      "orientation": "معارض للنظام",
+      "speaker": "بابك إسحاقي",
+      "speaker_original": "بابک اسحاقی",
+      "speaker_role": "مراسل القناة في إسرائيل",
+      "is_host": false,
+      "type": "opinion",
+      "start": 450.0,
+      "end": 479.0,
+      "summary_ar": "مراسل القناة يصف حكومة آيزنكوت بالهشة وغير المستقرة ويرى أن إسرائيل قد تذهب لانتخابات جديدة إن لم ينجح في ضم أحزاب أخرى.",
+      "setting": "studio",
+      "source_channel": "",
+      "voice": "analyst",
+      "original_of": null,
+      "heard": null,
+      "speaker_proof": "chyron",
+      "audited": true
+     },
+     {
+      "bite_id": "ZTGKsRbVeHc:g646",
+      "video_id": "ZTGKsRbVeHc",
+      "channel": "Iran International",
+      "bloc": "persian",
+      "orientation": "معارض للنظام",
+      "speaker": "مائير جافدانفر",
+      "speaker_original": "Meir Javedanfar",
+      "speaker_role": "محلل الشؤون الإسرائيلية",
+      "is_host": false,
+      "type": "forecast",
+      "start": 646.0,
+      "end": 671.0,
+      "summary_ar": "محلل سياسي يرى أن أطراف الائتلاف الجديد لن تسقط حكومة آيزنكوت رغم الخلافات المتوقعة لمنع عودة اليمين المتطرف للحكم.",
+      "setting": "studio",
+      "source_channel": "",
+      "voice": "analyst",
+      "original_of": null,
+      "heard": null,
+      "speaker_proof": "chyron",
+      "audited": true
+     },
+     {
+      "bite_id": "ZTGKsRbVeHc:g773",
+      "video_id": "ZTGKsRbVeHc",
+      "channel": "Iran International",
+      "bloc": "persian",
+      "orientation": "معارض للنظام",
+      "speaker": "مائير جافدانفر",
+      "speaker_original": "Meir Javedanfar",
+      "speaker_role": "محلل الشؤون الإسرائيلية",
+      "is_host": false,
+      "type": "opinion",
+      "start": 773.0,
+      "end": 797.0,
+      "summary_ar": "محلل سياسي يعتبر آيزنكوت مرشحًا مناسبًا لتوحيد المجتمع الإسرائيلي بخلاف نتنياهو الذي عمل على شق الصف بين المواطنين.",
+      "setting": "studio",
+      "source_channel": "",
+      "voice": "analyst",
+      "original_of": null,
+      "heard": null,
+      "speaker_proof": "chyron",
+      "audited": true
+     },
+     {
+      "bite_id": "E5F4wCF2xGk:g85",
+      "video_id": "E5F4wCF2xGk",
+      "channel": "FRANCE 24",
+      "bloc": "french",
+      "orientation": "فرنسي حكومي",
+      "speaker": "سامي كوهين",
+      "speaker_original": "Samy Cohen",
+      "speaker_role": "باحث أول فخري في مركز الأبحاث الدولية بباريس",
+      "is_host": false,
+      "type": "opinion",
+      "start": 85.0,
+      "end": 119.0,
+      "summary_ar": "يرى أن التخلص من نتنياهو كلف ثمنا باهظا بمنح المتدينين المتشددين صلاحيات مفرطة وحق نقض القوانين الدينية.",
+      "setting": "studio",
+      "source_channel": "",
+      "voice": "analyst",
+      "original_of": null,
+      "heard": null,
+      "speaker_proof": "chyron",
+      "audited": true
+     },
+     {
+      "bite_id": "E5F4wCF2xGk:g372",
+      "video_id": "E5F4wCF2xGk",
+      "channel": "FRANCE 24",
+      "bloc": "french",
+      "orientation": "فرنسي حكومي",
+      "speaker": "سامي كوهين",
+      "speaker_original": "Samy Cohen",
+      "speaker_role": "باحث أول فخري في مركز الأبحاث الدولية بباريس",
+      "is_host": false,
+      "type": "opinion",
+      "start": 373.1,
+      "end": 398.96,
+      "summary_ar": "ينتقد عدم اعتماد آيزنكوت على القائمة العربية الموحدة لتحقيق توازن أمام المتشددين رغم اعترافها بإسرائيل كدولة للشعب اليهودي.",
+      "setting": "studio",
+      "source_channel": "",
+      "voice": "analyst",
+      "original_of": null,
+      "heard": true,
+      "speaker_proof": "chyron",
+      "audited": true
+     },
+     {
+      "bite_id": "E5F4wCF2xGk:g635",
+      "video_id": "E5F4wCF2xGk",
+      "channel": "FRANCE 24",
+      "bloc": "french",
+      "orientation": "فرنسي حكومي",
+      "speaker": "ستيفان عمار",
+      "speaker_original": "Stéphane Amar",
+      "speaker_role": "مراسل القناة في القدس",
+      "is_host": false,
+      "type": "opinion",
+      "start": 635.0,
+      "end": 664.0,
+      "summary_ar": "يرى وجود شعور بالخيانة لدى الإسرائيليين بعد تنازل آيزنكوت عن فرض التجنيد الإجباري على الجميع لضم المتشددين.",
+      "setting": "studio",
+      "source_channel": "",
+      "voice": "analyst",
+      "original_of": null,
+      "heard": null,
+      "speaker_proof": "chyron",
+      "audited": true
+     },
+     {
+      "bite_id": "E5F4wCF2xGk:g886",
+      "video_id": "E5F4wCF2xGk",
+      "channel": "FRANCE 24",
+      "bloc": "french",
+      "orientation": "فرنسي حكومي",
+      "speaker": "سامي كوهين",
+      "speaker_original": "Samy Cohen",
+      "speaker_role": "باحث أول فخري في مركز الأبحاث الدولية بباريس",
+      "is_host": false,
+      "type": "forecast",
+      "start": 886.0,
+      "end": 914.0,
+      "summary_ar": "يتوقع تضييقا يوميا واحتجاجات يمينية حاشدة وقاسية يقودها نتنياهو لإسقاط الحكومة الجديدة.",
+      "setting": "studio",
+      "source_channel": "",
+      "voice": "analyst",
+      "original_of": null,
+      "heard": null,
+      "speaker_proof": "chyron",
+      "audited": true
+     },
+     {
+      "bite_id": "QVABG_FHqRU:g6717",
+      "video_id": "QVABG_FHqRU",
+      "channel": "ערוץ 14",
+      "bloc": "israeli",
+      "orientation": "يمين",
+      "speaker": "أحمد الطيبي",
+      "speaker_original": "אחמד טיבי",
+      "speaker_role": "عضو الكنيست الإسرائيلي",
+      "is_host": false,
+      "type": "opinion",
+      "start": 6724.74,
+      "end": 6734.04,
+      "summary_ar": "يصرح الطيبي بأن نتنياهو هو العدو الأول لإسرائيل ولعائلات المحتجزين ولكل ما هو ديمقراطي.",
+      "setting": "external",
+      "source_channel": "Channel 13",
+      "voice": "actor",
+      "original_of": null,
+      "heard": true,
+      "speaker_proof": "chyron",
+      "audited": true
+     },
+     {
+      "bite_id": "QVABG_FHqRU:g4947",
+      "video_id": "QVABG_FHqRU",
+      "channel": "ערוץ 14",
+      "bloc": "israeli",
+      "orientation": "يمين",
+      "speaker": "غادي آيزنكوت",
+      "speaker_original": "גדי איזנקוט",
+      "speaker_role": "رئيس الوزراء الإسرائيلي المكلف",
+      "is_host": false,
+      "type": "fact",
+      "start": 4950.82,
+      "end": 4971.36,
+      "summary_ar": "يؤدي غادي آيزنكوت اليمين الدستورية رئيسًا لوزراء إسرائيل متعهدًا بالحفاظ على قوانينها وتنفيذ قرارات الكنيست.",
+      "setting": "external",
+      "source_channel": "",
+      "voice": "actor",
+      "original_of": null,
+      "heard": true,
+      "speaker_proof": "chyron",
+      "audited": true
+     },
+     {
+      "bite_id": "QVABG_FHqRU:g2254",
+      "video_id": "QVABG_FHqRU",
+      "channel": "ערוץ 14",
+      "bloc": "israeli",
+      "orientation": "يمين",
+      "speaker": "أوريئيل بوسو",
+      "speaker_original": "אוריאל בוסו",
+      "speaker_role": "عضو الكنيست الإسرائيلي عن حزب شاس",
+      "is_host": false,
+      "type": "opinion",
+      "start": 2253.76,
+      "end": 2277.98,
+      "summary_ar": "يعلن بوسو رفض حزب شاس القاطع الانضمام لحكومة آيزنكوت أو البقاء في حالة انتظار مؤكدًا التوجه للمعارضة برأس مرفوع.",
+      "setting": "external",
+      "source_channel": "",
+      "voice": "actor",
+      "original_of": null,
+      "heard": true,
+      "speaker_proof": "chyron",
+      "audited": true
+     },
+     {
+      "bite_id": "sAzyR5UsmjM:g2227",
+      "video_id": "sAzyR5UsmjM",
+      "channel": "فرانس 24 عربي",
+      "bloc": "arabic",
+      "orientation": "فرنسي حكومي",
+      "speaker": "أيوب قرا",
+      "speaker_original": "Ayoub Kara",
+      "speaker_role": "وزير إسرائيلي سابق وعضو إدارة حزب الليكود",
+      "is_host": false,
+      "type": "opinion",
+      "start": 2227.6,
+      "end": 2251.8,
+      "summary_ar": "يرى أيوب قرا عدم وجود فرق أيديولوجي حقيقي بين قادة الحكومة الجديدة واليمين السابق واصفا الأمر بشهر عسل مؤقت.",
+      "setting": "studio",
+      "source_channel": "",
+      "voice": "actor",
+      "original_of": null,
+      "heard": true,
+      "speaker_proof": "chyron",
+      "audited": true
+     }
+    ],
+    "error": "",
+    "extracted": 62,
+    "cost": {
+     "claude": {
+      "claude-haiku-5-5": 0.01431,
+      "claude-sonnet-5": 0.07005,
+      "claude-opus-5-5": 0.02396
+     },
+     "gemini": 1.2745,
+     "proxy_bytes": 33166072
+    }
+   }
   },
   {
    "id": "c5f8a0ead77d",
