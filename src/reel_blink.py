@@ -28,7 +28,7 @@ def frame(phase: float, background: Image.Image, outgoing: Image.Image, incoming
         ImageDraw.Draw(result).rounded_rectangle(
             (x, y, x + width - 1, y + height - 1), radius=line // 2, fill=color)
     else:
-        picture = source.crop(window).resize((width, height), Image.Resampling.LANCZOS)
+        picture = source.crop((x, y, x + width, y + height))
         result.paste(picture, (x, y))
 
     bx0, by0, bx1, by1 = band

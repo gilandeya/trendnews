@@ -63,6 +63,45 @@ class EvidenceFirstTests(unittest.TestCase):
         self.assertEqual([s["point_id"] for s in script["scenes"] if s["kind"] == "clip"],
                          ["first", "second", "context", "last"])
 
+    def test_single_question_moves_before_context_with_or_without_context_clip(self):
+        ids = {"a": "first", "d": "context"}
+        valid = [{"point_id": point_id} for point_id in ids.values()]
+        questions = [{"text": "ما خيارات التهدئة؟", "bite_ids": ["a"]}]
+        for context_ids in ([], ["d"]):
+            with self.subTest(context_ids=context_ids):
+                response = {"opening": "ارتفع مستوى التوتر في المنطقة.", "context": ["شهدت المنطقة تصعيدًا."],
+                            "closing_question": "أي المسارات أرجح؟"}
+                builder = meta_script.make_builder(
+                    self.scenes[0]["text"], [], {}, questions, {}, ids, [], self.cfg, context_ids=context_ids)
+                with patch.object(meta_script, "write_frame", return_value=(response, "")):
+                    script, reason = builder(valid, "female", {})
+                self.assertEqual(reason, "")
+                self.assertEqual(script["scenes"][1]["role"], "opening")
+                self.assertEqual(script["scenes"][3]["point_id"], "first")
+
+    def test_caption_sits_below_identification_band(self):
+        layout = reel_render.quote_layout(self.cfg, "نص قصير")
+        overlay = reel_render.frame_quote_state(self.cfg, layout, 0, 1, below_band=True)
+        band_end = reel_render.band_top(self.cfg) + self.cfg.path("reel.render.band.height")
+        self.assertGreater(overlay.getbbox()[1], band_end)
+
+    def test_blink_masks_source_at_native_coordinates(self):
+        source = Image.new("RGB", (200, 300), "red")
+        source.paste("green", (0, 80, 200, 120))
+        clean = Image.new("RGB", source.size, "black")
+        image = reel_blink.frame(0.2, clean, source, source, (20, 10, 180, 190), (0, 200, 200, 245), 4, "gold")
+        self.assertEqual(image.getpixel((100, 87)), source.getpixel((100, 87)))
+        self.assertEqual(image.getpixel((100, 18)), (0, 0, 0))
+
+    def test_audio_portrait_retains_the_top_and_bottom_of_the_photo(self):
+        photo = Image.new("RGB", (500, 1200), "white")
+        photo.paste("green", (0, 1000, 500, 1200))
+        image = reel_render._contained_audio_portrait(photo, self.cfg)
+        _, _, width, height = reel_render.panel_layout(1, self.cfg)["frame"]
+        self.assertEqual(image.size, (width, height))
+        self.assertEqual(image.getpixel((width // 2, 3)), (255, 255, 255))
+        self.assertEqual(image.getpixel((width // 2, height - 3)), (0, 128, 0))
+
     def test_pacing_warning_skips_context_clips(self):
         revised = reel_script.put_evidence_first(self.script, "تصاعدت التوترات في المنطقة.", [], self.cfg)
         self.assertTrue(any("أول إجابة" in note for note in reel_script.pacing_notes(self.script, self.cfg)))
@@ -101,8 +140,9 @@ class SteadyWindowTests(unittest.TestCase):
                      "-c:a", "aac", "-shortest", str(source)],
                     check=True, capture_output=True,
                 )
-                clips[i] = {"file": source, "seconds": 3.0}
-                members.append((i, {"kind": "clip", "q": 0, "channel_display": f"قناة {i}"}))
+                clips[i] = {"file": source, "seconds": 3.0, "gate": {"start": 0.15, "end": 2.95}}
+                members.append((i, {"kind": "clip", "q": 0, "channel_display": f"قناة {i}",
+                                    "quote_arabic": "هذا اختبار للترجمة"}))
             output = work / "panel.mp4"
             blink_seconds = reel_render._panel_blink_frames(cfg) / rcfg["fps"]
             self.assertAlmostEqual(0.46, blink_seconds, delta=0.02)
