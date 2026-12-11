@@ -370,9 +370,9 @@ def frame_problems(data: dict, cfg, limit: int | None = None, n_clips: int = 0,
             + repeat_problems(data, clip_texts or [], cfg))
 
 
-def _evidence_opening_enabled(cfg, questions: list, context_ids: list | None) -> bool:
+def _evidence_opening_enabled(cfg, questions: list) -> bool:
     pacing = _scfg(cfg).get("evidence_opening") or {}
-    return bool(pacing.get("enabled") and context_ids and len(questions) >= 2)
+    return bool(pacing.get("enabled") and questions)
 
 
 def write_frame(title: str, topic: dict, questions: list[dict], by_bite: dict, facts: list[str], cfg, client=None,
@@ -386,13 +386,15 @@ def write_frame(title: str, topic: dict, questions: list[dict], by_bite: dict, f
     system = llm.with_notes(str(s.get("system", "")).replace("{context_max_words}", str(limit)).replace(
         "{question_max_words}", str(int(cfg.path("reel.script.v2.question_max_words", 10)))).replace(
         "{main_question_max_words}", str(int(cfg.path("reel.script.v2.main_question_max_words", 12)))), cfg)
-    if _evidence_opening_enabled(cfg, questions, context_ids):
+    if _evidence_opening_enabled(cfg, questions):
         limit_opening = int(s["evidence_opening"]["max_words"])
         system += (
             "\nإذا كفت المادة لافتتاح مستقل، سيأتي أول سؤال وإجاباته قبل قسم السياق الطويل. "
             f"اكتب في opening جملة واحدة مستقلة حتى {limit_opening} كلمة "
             "تعرّف بالحدث من المادة المعتمدة وتكفي لفهم السؤال الأول. بلا رأي ولا إعادة للعنوان أو لكلام أول مقتطف. "
             "اجعل السؤال الأول مفهومًا بلا إحالة إلى شخص أو واقعة لا يعرّفها إلا السياق اللاحق. "
+            "صُغ hook_question على ما يجيب عنه أول مقتطف مختار فعلًا: سؤال الأثر إذا كان المقتطف يشرح الأثر، "
+            "وسؤال الدافع فقط إذا كان المقتطف يستند إلى دليل عليه. حافظ على نسبة الآراء والتوقعات إلى أصحابها. "
             "قسم context وbeats سيأتي بعد أول مجموعة إجابات، فاحفظ التعريفات اللازمة لمقاطع السياق واجعل الانتقال منها لما يليها طبيعيًا. "
             "إن لم تكفِ المادة لجملة مستقلة، اترك opening فارغًا واكتب السياق بالترتيب الأصلي قبل السؤال الأول."
         )
@@ -589,8 +591,11 @@ def make_builder(title: str, titles: list[str], topic: dict, questions: list[dic
         script = reel_script._build_v2({"main_question": hook, "context": data.get("context"), "questions": qs,
                                         "context_clips": [pid_of[bid] for bid in ctx_ids], "context_beats": beats,
                                         "closing_question": data.get("closing_question")}, valid, narrator, topic, cfg)
-        if _evidence_opening_enabled(cfg, qs, ctx_ids):
-            script = reel_script.put_evidence_first(script, data.get("opening"), valid, cfg)
+        if _evidence_opening_enabled(cfg, qs):
+            revised = reel_script.put_evidence_first(script, data.get("opening"), valid, cfg)
+            if revised is script:
+                info["warnings"].append("راجع الافتتاحية: بقي السياق قبل أول جواب لعدم توفر تمهيد قصير مقبول.")
+            script = revised
         # الهوك المصوغ أول العناوين (المعلَّم افتراضيًا في المرحلة 2)، والعنوان المختار بعده كي يبقى خيارًا للمراجع
         heads = [hook] + [t for t in [title] + list(titles) if t != hook]
         info["headlines"] = list(dict.fromkeys(heads))[:max(len(titles), 1)]

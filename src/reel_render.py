@@ -3349,7 +3349,7 @@ def quote_states(layout: list[dict], mode: str = "word") -> list[tuple[int, int]
     return [(i, k) for i, ln in enumerate(layout) for k in range(1, len(ln["words"]) + 1)]
 
 
-def frame_quote_state(cfg, layout: list[dict], line: int, shown: int) -> Image.Image:
+def frame_quote_state(cfg, layout: list[dict], line: int, shown: int, *, below_band: bool = False) -> Image.Image:
     """طبقة شفافة بحجم الشاشة: الصندوق الداكن بارتفاع سطر واحد فوق الشريط في موضعه القديم، وأول `shown` كلمة من السطر في
     مواضعها النهائية (محاذاة يمينية على حافة السطر الكامل، فلا يتحرك السطر وتمتلئ الكلمات من اليمين)."""
     p = _Pen(cfg, [], transparent=True)
@@ -3359,7 +3359,11 @@ def frame_quote_state(cfg, layout: list[dict], line: int, shown: int) -> Image.I
     lh = int(int(cfg.path("reel.render.sizes.quote")[0]) * float(cfg.path("reel.render.fonts.line_factor", 1.62)))
     box_h = lh + 36
     by = top - 24 - box_h
-    p.d.rectangle((p.x0 - 24, by, p.x1 + 24, by + box_h), fill=(8, 14, 28, 175))
+    if below_band:
+        candidate = top + int(cfg.path("reel.render.band.height")) + 24
+        if candidate + box_h <= p.img.height - 8:
+            by = candidate
+    p.d.rectangle((p.x0 - 24, by, p.x1 + 24, by + box_h), fill=(8, 14, 28, 255 if below_band else 175))
     text = " ".join(ln["words"])
     path, weight = p.face(text, "body")
     font = imaging.load_font(path, size, weight)
@@ -3370,7 +3374,7 @@ def frame_quote_state(cfg, layout: list[dict], line: int, shown: int) -> Image.I
 
 
 def quote_frames(cfg, text: str, times: list[float], clip_seconds: float, tmp: Path, tag: str,
-                 mode: str = "word") -> list[tuple[Path, float]]:
+                 mode: str = "word", *, below_band: bool = False) -> list[tuple[Path, float]]:
     """ملفات تيار الحالات [(png، مدة)]: أولها شفاف إلى أول كلمة، ثم حالة لكل كلمة حتى زمن التي بعدها، والأخيرة إلى نهاية المقطع
     (وزيادة ثانية احتياطًا كي لا ينتهي التيار قبل المقطع)."""
     layout = quote_layout(cfg, text)
@@ -3383,7 +3387,7 @@ def quote_frames(cfg, text: str, times: list[float], clip_seconds: float, tmp: P
     frames = [(_save(p.img, tmp / f"{tag}_empty.png"), max(times[0], 0.04))]
     for j, (ln, shown) in enumerate(states):
         end = times[j + 1] if j + 1 < len(times) else clip_seconds + 1.0
-        frames.append((_save(frame_quote_state(cfg, layout, ln, shown), tmp / f"{tag}_{j:03d}.png"), max(end - times[j], 0.04)))
+        frames.append((_save(frame_quote_state(cfg, layout, ln, shown, below_band=below_band), tmp / f"{tag}_{j:03d}.png"), max(end - times[j], 0.04)))
     return frames
 
 
@@ -6690,7 +6694,7 @@ def _qcard_scene(i: int, scene: dict, audio: Path, parts: list, out: Path, cfg, 
 
 
 def _clip_layers(i: int, scene: dict, clip: dict, cfg, deps: Deps, tmp: Path, speakers: dict, notes: list,
-                 cover: bool | None = None, visible_end: float | None = None) -> tuple[tuple[Path, Path], list | None]:
+                 cover: bool | None = None, visible_end: float | None = None, *, quote_below_band: bool = False) -> tuple[tuple[Path, Path], list | None]:
     """طبقتا المقطع (الثابتة والشريط) وتيار حالات الترجمة: اسم المتحدث المقروء من الشاشة يغيّر نص الشريط نفسه فيُطبَّق قبل رسمه،
     والترجمة كلمةً كلمة بتزامن كلامه (Issue #1592، R5h): النص المجلوب إن وُجد وإلا توزيع متساوٍ. مستخرجة من _assemble لتشترك فيها
     المشاهد الكاملة ولوحة الإجابات (P2c-1)؛ cover=False في اللوحة لأن الإطار لا يبلغ أسفل الشاشة فلا غطاء كحلي."""
@@ -6705,7 +6709,7 @@ def _clip_layers(i: int, scene: dict, clip: dict, cfg, deps: Deps, tmp: Path, sp
         # Q6: لغة الصوت من النص المجلوب إن عُرفت (الصوت المدبلج عربي وإن كانت النقطة من غيره)
         lang = (clip.get("span") or {}).get("lang") or scene.get("language")
         mode = "line" if str(lang or "ar").lower() not in ("ar", "ara", "arabic", "") else "word"
-        qframes = quote_frames(cfg, qtext, times, clip["seconds"], tmp, f"quote_{i}", mode)
+        qframes = quote_frames(cfg, qtext, times, clip["seconds"], tmp, f"quote_{i}", mode, below_band=quote_below_band)
         clip["quote_mode"] = mode
         clip["quote_sync"] = clip.get("sync") or ("transcript" if segs else "uniform")
     static, band = (frame_clip_layers(cfg, scene, quote=qframes is None) if cover is None
@@ -6792,6 +6796,8 @@ def _panel_crops(clip: dict, crop: dict, scene: dict, q, tile: tuple | None, fra
     (has_bottom_graphics على اللقطات مقصوصةً إلى المحتوى، فيُقصّ ارتفاع الصورة إلى panel.ticker_crop من أعلاها) ثم fit_crop لكل مقاس بمركز نافذة المتكلم
     الحالية. تعذّر قراءة أبعاد المصدر ← تعبير ffmpeg بالارتفاع الكامل متمركزًا بلا حفظ نوافذ. يملأ clip["crop"] بما يُراجَع
     ويضيف سطري التعليق (أشرطة أُزيلت، مصدر ضيق). يعيد (تعبير قصّ البلاطة أو None، تعبير قصّ الإطار)."""
+    if clip.get("contained_portrait"):
+        return ("null" if tile else None), "null"
     pc = cfg.path("reel.render.panel")
     channel = scene.get("channel_display", "")
     t = cfg.path("reel.render.texts")
@@ -7296,6 +7302,7 @@ def _panel_scene_once(members: list[tuple[int, dict]], clips: dict, out: Path, c
     # الحركة الفاخرة (9/12) للإطار البارز بلا بلاطات (الإنتاج: الخلفية المتصلة)؛ مقطع لا يتسع لها يُعرض كما كان
     lc = lux_cfg(cfg)
     steady = bool(lc.get("steady_handoff")) and not pop
+    blink_active = steady and cfg.path("reel.render.panel.segment_members") and _panel_blink_frames(cfg) > 0
     if steady:
         lc = {**lc, **(lc.get("steady_motion") or {})}
     follow = {k for k in range(n) if steady and (k > 0 or prev is not None)}
@@ -7309,14 +7316,22 @@ def _panel_scene_once(members: list[tuple[int, dict]], clips: dict, out: Path, c
     prepared = []
     for k, (i, scene) in enumerate(members):
         clip = clips[i]
-        crop = _prepare_crop(clip, cfg, deps, scene, notes)
+        if clip.get("contained_portrait"):
+            crop = clip["crop"] = {"source": "contained_portrait"}
+        else:
+            crop = _prepare_crop(clip, cfg, deps, scene, notes)
         tile_expr, frame_expr = _panel_crops(clip, crop, scene, scene.get("q"), lay["tiles"][k] if pop else None, lay["frame"],
                                              cfg, deps, notes)
         # آخر كلمة من الترجمة قبل أن تبدأ النافذة بالخروج
         vend = float(clip["seconds"]) - shrink if pop else (float(clip["seconds"]) - lshrink if lux[k] and k not in hold else None)
         if spark[k]:
             vend = spark[k]["close0"]
-        overlays, qframes = _clip_layers(i, scene, clip, cfg, deps, tmp, speakers, notes, cover=False, visible_end=vend)
+        graphics = (clip.get("crop") or {}).get("lower_graphics") or {}
+        separate_quote = bool((blink_active and (k in follow or k in hold))
+                              or (graphics.get("source") not in (None, "none") and float(graphics.get("top", 1)) < 1))
+        quote_options = {"quote_below_band": True} if separate_quote else {}
+        overlays, qframes = _clip_layers(i, scene, clip, cfg, deps, tmp, speakers, notes, cover=False,
+                                         visible_end=vend, **quote_options)
         # Q5: _prepare_crop بنى السجل قبل أن يضبط _clip_layers وضع الترجمة وتزامنها، فتُكتبان فيه الآن
         for key in ("quote_sync", "quote_mode"):
             if clip.get(key) and isinstance(clip.get("crop"), dict):
@@ -7428,11 +7443,16 @@ def _panel_scene_once(members: list[tuple[int, dict]], clips: dict, out: Path, c
         vg.append(f"[{si}:v]fps={fps},format=rgba,setpts=PTS-STARTPTS+{a}/TB[s{k}];[{cur}][s{k}]overlay=0:0:{en}[s{k}o]")
         cur = f"s{k}o"
         if qframes:
+            quote_en = en
+            gate = clips[i].get("gate") or {}
+            if (blink_active and (k in follow or k in hold) and gate.get("end") is not None
+                    and cfg.path("reel.render.gate.enabled", True)):
+                quote_en = en.replace("enable='", f"enable='lte(t,{_fmt(starts[k] + float(gate['end']))})*")
             lst = out.with_name(f"{out.stem}_quote{k}.txt")
             lst.write_text("".join(f"file '{f}'\nduration {_fmt(d)}\n" for f, d in qframes) + f"file '{qframes[-1][0]}'\n",
                            encoding="utf-8")
             qi = add("-f", "concat", "-safe", "0", "-i", str(lst))
-            vg.append(f"[{qi}:v]fps={fps},format=rgba,setpts=PTS-STARTPTS+{a}/TB[q{k}];[{cur}][q{k}]overlay=0:0:{en}[q{k}o]")
+            vg.append(f"[{qi}:v]fps={fps},format=rgba,setpts=PTS-STARTPTS+{a}/TB[q{k}];[{cur}][q{k}]overlay=0:0:{quote_en}[q{k}o]")
             cur = f"q{k}o"
         bi = add("-loop", "1", "-framerate", str(fps), "-i", str(band_png))
         t0 = starts[k] + grow if pop else (starts[k] + lgrow if lux[k] else (lead if k == 0 else starts[k]))
@@ -7968,6 +7988,8 @@ def _check_frame_faces(out: Path, spans: list, frame: tuple, members: list, clip
     times = [k / fps for k in range(len(boxes_list or []))]
     t = cfg.path("reel.render.texts")
     for i, a, b in spans:
+        if clips[i].get("audio_only"):
+            continue
         idx = [k for k, tk in enumerate(times) if a <= tk <= b]
         lost = lost_spans([times[k] - a for k in idx], [boxes_list[k] for k in idx], int(frame[2]), int(frame[3]), cfg)
         if isinstance(clips[i].get("crop"), dict):
@@ -9108,7 +9130,7 @@ def _crop_lower_graphics(img, clip: dict, cfg, deps: Deps, channel: str = ""):
 
 
 def _find_figure(person: dict, clips: dict, script: dict, cfg, deps: Deps, tmp: Path, tag: str,
-                 sources: list | None = None) -> dict:
+                 sources: list | None = None, *, contain: bool = False) -> dict:
     """صورة الشخص بالترتيب: لقطة من مقطعه في الريل (الحدث نفسه) ← روابط الويب (Brave ثم ويكيميديا) بوجه بارز وحكم الصلاح.
     sources تقصر الدرجات (مقطع الصوت وحده بلا لقطات الحدث). يعيد {png, fx, fy, source, ...} أو {reason, tried}؛ لا يرفع."""
     fcfg = cfg.path("reel.figures") or {}
@@ -9164,12 +9186,18 @@ def _find_figure(person: dict, clips: dict, script: dict, cfg, deps: Deps, tmp: 
                     verdict = deps.figure_judge(img, person, cfg) or {}
                 except Exception as exc:  # noqa: BLE001 -- الحكم تحسين: الوجه البارز فُحص قبله
                     log.warning("تعذّر حكم صورة %s: %s", person.get("name_ar"), str(exc)[:120])
-                    verdict = {"clean": True}
+                    verdict = {} if contain else {"clean": True}
                 if verdict.get("clean") is False:
                     why = "judge"
                     continue
             png = tmp / f"figure_{tag}.png"
-            got["image"].save(png)
+            if contain:
+                if not judge or verdict.get("clean") is not True:
+                    why = "judge"
+                    continue
+                _contained_audio_portrait(img, cfg).save(png)
+            else:
+                got["image"].save(png)
             return {"png": png, "fx": got["fx"], "fy": got["fy"], "source": src, "url": url[:300]}
     return {"reason": why, "tried": tried}
 
@@ -9368,10 +9396,19 @@ def voice_card(cfg, scene: dict, out: Path) -> dict:
     return {"png": out, "fx": cx, "fy": cy, "source": "card", "url": ""}
 
 
+def _contained_audio_portrait(img: Image.Image, cfg) -> Image.Image:
+    """Fit the verified source photo inside the panel without cropping."""
+    _, _, width, height = panel_layout(1, cfg)["frame"]
+    canvas = Image.new("RGB", (width, height), imaging.hex_rgb(cfg.path("brand.primary_color")))
+    portrait = img.convert("RGB")
+    portrait.thumbnail((width, height), Image.Resampling.LANCZOS)
+    canvas.paste(portrait, ((width - portrait.width) // 2, (height - portrait.height) // 2))
+    return canvas
+
+
 def _audio_only_photos(script: dict, live: dict, cfg, deps: Deps, notes: list, pending: dict) -> None:
     """مقطع صوت فقط (قضية 2013): Gemini قال إن المتكلم لا يُرى والكاميرا على غيره. صورته من الويب (لا لقطات الحدث، فهي تُظهر غيره)
-    تحلّ محل صورة المقطع بتقريب بطيء نحو وجهه وصوته كما هو، وصفته تحمل audio_only_label فلا يُظن الوجه في الحلقة. لا صورة صالحة أو
-    عطل ← حذف المقطع بسببه كما كان قبل القرار."""
+    تحلّ محل صورة المقطع داخل النافذة بلا قصّ وصوته كما هو. يظهر وسم audio_only_label، وتُستعمل بطاقة الصوت إذا تعذّر اعتماد صورة."""
     gsc = cfg.path("reel.render.gemini_speaker") or {}
     t = cfg.path("reel.render.texts")
     rcfg = cfg.path("reel.render")
@@ -9385,7 +9422,7 @@ def _audio_only_photos(script: dict, live: dict, cfg, deps: Deps, notes: list, p
         got: dict = {}
         if deps.figure_faces is not None and c.get("file"):
             person = {"name_ar": speaker, "name_en": scene.get("speaker_name_latin") or "", "scenes": []}
-            got = _find_figure(person, {}, script, cfg, deps, Path(c["file"]).parent, f"ao{i}", sources=["web", "wikimedia"])
+            got = _find_figure(person, {}, script, cfg, deps, Path(c["file"]).parent, f"ao{i}", sources=["web", "wikimedia"], contain=True)
         if got.get("png") is None and c.get("file") and (gsc.get("voice_card") or {}).get("enabled"):
             # ريل 36315d3a97f8 (10/12): ثلاثة مقاطع موثَّقة القائل سقطت لأن الويب لم يُعطِ صورة لمحللين غير مشهورين، فسقط سؤالان كاملان
             # وخرج الريل بإجابة واحدة. الصوت صوت صاحبه والقائل ثابت، فلا سبب لحذفه: بطاقة صوت مصمَّمة باسمه بدل الصورة
@@ -9397,10 +9434,12 @@ def _audio_only_photos(script: dict, live: dict, cfg, deps: Deps, notes: list, p
         if got.get("png") is not None:
             out = Path(c["file"]).with_name(f"audio_only_{i}.mp4")
             secs = float(c.get("file_seconds") or deps.probe(Path(c["file"])) or c.get("seconds") or 0)
+            contained = got.get("source") != "card"
+            picture = "setsar=1" if contained else reel_figures.zoom_filter(got["fx"], got["fy"], secs, cfg)
             try:
                 deps.run(_base("-loop", "1", "-framerate", str(rcfg["fps"]), "-i", str(got["png"]), "-i", str(c["file"]),
                                "-map", "0:v", "-map", "1:a", "-vf",
-                               reel_figures.zoom_filter(got["fx"], got["fy"], secs, cfg) + f",fps={rcfg['fps']},format=yuv420p",
+                               picture + f",fps={rcfg['fps']},format=yuv420p",
                                "-t", _fmt(secs), "-c:v", "libx264", "-preset", str(rcfg.get("preset", "veryfast")),
                                "-crf", str(rcfg.get("crf", 22)), "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "160k", str(out)))
             except Exception as exc:  # noqa: BLE001 -- ترميز الصورة فشل: الحذف كما كان
@@ -9409,10 +9448,15 @@ def _audio_only_photos(script: dict, live: dict, cfg, deps: Deps, notes: list, p
             else:
                 c["file"] = out
                 c["audio_only"] = {"source": got.get("source", ""), "url": got.get("url", "")}
+                if contained:
+                    c["contained_portrait"] = True
                 label = str(gsc.get("audio_only_label") or "")
                 role = scene.get("speaker_role") or ""
                 if label and label not in role:
                     scene["speaker_role"] = f"{role} · {label}" if role else label
+                quote_seconds = float(c.get("seconds") or 0)
+                if quote_seconds > float(cfg.path("reel.script.clip_max_seconds", 15)):
+                    notes.append(f"✂️ مقطع {speaker} بصوت فقط ومدته {round(quote_seconds)} ث. راجع المصدر لاختيار فكرة مكتملة أقصر.")
                 labels = t.get("figure_sources") or {}
                 if got.get("source") == "card":
                     notes.append(t["comment_audio_only_card"].format(speaker=speaker, channel=channel))

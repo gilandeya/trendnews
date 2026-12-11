@@ -11779,8 +11779,8 @@ def test_reel_notes_2013() -> None:
     live, pending, notes = {0: {"file": clipf, "file_seconds": 5.0}}, {}, []
     reel_render._audio_only_photos(script, live, cfg, deps, notes, pending)
     cmd = " ".join(cmds[-1]) if cmds else ""
-    check("2013: صورته بتقريب وصوت المقطع نفسه في ملف جديد", 0 in live and str(live[0]["file"]).endswith("audio_only_0.mp4")
-          and "-map 0:v -map 1:a" in cmd and str(clipf) in cmd and not pending, (cmd, pending))
+    check("2013: صورته كاملة بلا قصّ وصوت المقطع نفسه في ملف جديد", 0 in live and str(live[0]["file"]).endswith("audio_only_0.mp4")
+          and live[0].get("contained_portrait") and "-map 0:v -map 1:a" in cmd and str(clipf) in cmd and not pending, (cmd, pending))
     check("2013: صفته تحمل «صوت فقط» وسطر التعليق", "صوت فقط" in script["scenes"][0]["speaker_role"]
           and any("بصوته وحده" in n for n in notes), (script["scenes"][0]["speaker_role"], notes))
     script["scenes"][0]["audio_only"] = True
