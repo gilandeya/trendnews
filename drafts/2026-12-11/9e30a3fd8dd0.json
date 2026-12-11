@@ -845,9 +845,8 @@
     "gemini": true,
     "render_version": 106
   },
-  "render_error": "الريل أقصر من المتوقع: 107.4 ث بدل 192.4 ث",
   "render_timing": {
-    "minutes": 49.6,
+    "minutes": 53.0,
     "stages": [
       [
         "clips",
@@ -859,699 +858,707 @@
       ],
       [
         "clip 4 القناة 14",
-        2.7
+        0.3
       ],
       [
         "clip 7 القناة 14",
-        3.7
+        0.3
       ],
       [
         "clip 8 فرانس 24 عربي",
-        5.2
+        0.9
       ],
       [
         "clip 10 إيران إنترناشيونال",
-        7.3
+        1.5
       ],
       [
         "clip 11 القناة 14",
-        8.4
+        1.7
       ],
       [
         "background",
-        10.9
+        2.3
       ],
       [
         "hook_scan",
-        10.9
+        2.4
       ],
       [
         "broll",
-        11.0
+        2.4
       ],
       [
         "assemble",
-        14.6
+        11.7
       ],
       [
         "speakers",
-        14.6
+        11.7
       ],
       [
         "maps",
-        36.3
+        28.2
       ],
       [
         "figures",
-        37.0
+        29.0
       ],
       [
         "scene 0 title_card",
-        40.1
+        40.7
       ],
       [
         "scene 1 narration",
-        40.3
+        40.9
       ],
       [
         "scene 2 clip",
-        40.5
-      ],
-      [
-        "scene 3 narration",
-        41.0
-      ],
-      [
-        "scene 4 clip",
         41.2
       ],
       [
+        "scene 3 narration",
+        41.8
+      ],
+      [
+        "scene 4 clip",
+        42.0
+      ],
+      [
         "scene 5 narration",
-        41.9
+        42.9
       ],
       [
         "scene 6 narration",
-        42.1
+        43.1
       ],
       [
         "scene 7 clip",
-        42.1
+        43.2
       ],
       [
         "scene 8 clip",
-        45.8
+        47.6
       ],
       [
         "scene 9 narration",
-        45.8
+        47.6
       ],
       [
         "scene 10 clip",
-        45.9
+        47.7
       ],
       [
         "scene 11 clip",
-        47.9
+        50.1
       ],
       [
         "scene 12 question",
-        47.9
+        50.1
       ],
       [
         "join",
-        48.2
+        50.4
       ],
       [
         "final",
-        48.9
+        52.1
       ],
       [
         "quality",
-        49.5
+        52.9
       ]
     ],
-    "left_minutes": 4.3,
+    "left_minutes": 1.6,
     "resources": {
-      "min_mem_free_mb": 7568,
-      "min_disk_free_mb": 82538,
+      "min_mem_free_mb": 6378,
+      "min_disk_free_mb": 82453,
       "last": {
-        "mem_free_mb": 13713,
-        "mem_used_mb": 2270,
+        "mem_free_mb": 13385,
+        "mem_used_mb": 2598,
         "swap_used_mb": 0,
-        "proc_rss_mb": 1411,
-        "disk_free_mb": 82946,
+        "proc_rss_mb": 1788,
+        "disk_free_mb": 82900,
         "stage": "quality",
-        "minute": 49.5
+        "minute": 52.9
       },
       "samples": [
         {
-          "mem_free_mb": 14203,
-          "mem_used_mb": 1781,
+          "mem_free_mb": 13701,
+          "mem_used_mb": 2282,
           "swap_used_mb": 0,
-          "proc_rss_mb": 989,
-          "disk_free_mb": 82819,
-          "stage": "speakers",
-          "minute": 35.7
-        },
-        {
-          "mem_free_mb": 14173,
-          "mem_used_mb": 1810,
-          "swap_used_mb": 0,
-          "proc_rss_mb": 995,
-          "disk_free_mb": 82787,
-          "stage": "speakers",
-          "minute": 36.0
-        },
-        {
-          "mem_free_mb": 14168,
-          "mem_used_mb": 1815,
-          "swap_used_mb": 0,
-          "proc_rss_mb": 995,
-          "disk_free_mb": 82758,
-          "stage": "maps",
-          "minute": 36.3
-        },
-        {
-          "mem_free_mb": 13933,
-          "mem_used_mb": 2050,
-          "swap_used_mb": 0,
-          "proc_rss_mb": 1231,
-          "disk_free_mb": 82752,
-          "stage": "maps",
-          "minute": 36.3
-        },
-        {
-          "mem_free_mb": 13936,
-          "mem_used_mb": 2047,
-          "swap_used_mb": 0,
-          "proc_rss_mb": 1232,
-          "disk_free_mb": 82700,
-          "stage": "maps",
-          "minute": 36.7
-        },
-        {
-          "mem_free_mb": 14182,
-          "mem_used_mb": 1801,
-          "swap_used_mb": 0,
-          "proc_rss_mb": 986,
-          "disk_free_mb": 82660,
+          "proc_rss_mb": 1391,
+          "disk_free_mb": 82571,
           "stage": "figures",
-          "minute": 37.0
-        },
-        {
-          "mem_free_mb": 13861,
-          "mem_used_mb": 2122,
-          "swap_used_mb": 0,
-          "proc_rss_mb": 994,
-          "ffmpeg_rss_mb": 387,
-          "disk_free_mb": 82659,
-          "stage": "figures",
-          "minute": 37.0
-        },
-        {
-          "mem_free_mb": 14116,
-          "mem_used_mb": 1867,
-          "swap_used_mb": 0,
-          "proc_rss_mb": 997,
-          "ffmpeg_rss_mb": 31,
-          "disk_free_mb": 82657,
-          "stage": "figures",
-          "minute": 37.3
-        },
-        {
-          "mem_free_mb": 14169,
-          "mem_used_mb": 1814,
-          "swap_used_mb": 0,
-          "proc_rss_mb": 997,
-          "ffmpeg_rss_mb": 37,
-          "disk_free_mb": 82657,
-          "stage": "figures",
-          "minute": 37.7
-        },
-        {
-          "mem_free_mb": 14169,
-          "mem_used_mb": 1814,
-          "swap_used_mb": 0,
-          "proc_rss_mb": 997,
-          "ffmpeg_rss_mb": 37,
-          "disk_free_mb": 82657,
-          "stage": "figures",
-          "minute": 38.0
-        },
-        {
-          "mem_free_mb": 14169,
-          "mem_used_mb": 1814,
-          "swap_used_mb": 0,
-          "proc_rss_mb": 997,
-          "ffmpeg_rss_mb": 37,
-          "disk_free_mb": 82657,
-          "stage": "figures",
-          "minute": 38.3
-        },
-        {
-          "mem_free_mb": 14169,
-          "mem_used_mb": 1814,
-          "swap_used_mb": 0,
-          "proc_rss_mb": 997,
-          "ffmpeg_rss_mb": 37,
-          "disk_free_mb": 82657,
-          "stage": "figures",
-          "minute": 38.7
-        },
-        {
-          "mem_free_mb": 14169,
-          "mem_used_mb": 1814,
-          "swap_used_mb": 0,
-          "proc_rss_mb": 997,
-          "ffmpeg_rss_mb": 38,
-          "disk_free_mb": 82657,
-          "stage": "figures",
-          "minute": 39.0
-        },
-        {
-          "mem_free_mb": 14106,
-          "mem_used_mb": 1877,
-          "swap_used_mb": 0,
-          "proc_rss_mb": 997,
-          "disk_free_mb": 82656,
-          "stage": "figures",
-          "minute": 39.3
-        },
-        {
-          "mem_free_mb": 14174,
-          "mem_used_mb": 1809,
-          "swap_used_mb": 0,
-          "proc_rss_mb": 997,
-          "ffmpeg_rss_mb": 37,
-          "disk_free_mb": 82656,
-          "stage": "figures",
-          "minute": 39.7
-        },
-        {
-          "mem_free_mb": 14192,
-          "mem_used_mb": 1791,
-          "swap_used_mb": 0,
-          "proc_rss_mb": 997,
-          "disk_free_mb": 82656,
-          "stage": "figures",
-          "minute": 40.0
-        },
-        {
-          "mem_free_mb": 14152,
-          "mem_used_mb": 1831,
-          "swap_used_mb": 0,
-          "proc_rss_mb": 997,
-          "disk_free_mb": 82655,
-          "stage": "scene 0 title_card",
-          "minute": 40.1
-        },
-        {
-          "mem_free_mb": 14065,
-          "mem_used_mb": 1918,
-          "swap_used_mb": 0,
-          "proc_rss_mb": 1010,
-          "disk_free_mb": 82643,
-          "stage": "scene 1 narration",
-          "minute": 40.3
-        },
-        {
-          "mem_free_mb": 13508,
-          "mem_used_mb": 2476,
-          "swap_used_mb": 0,
-          "proc_rss_mb": 1011,
-          "ffmpeg_rss_mb": 688,
-          "disk_free_mb": 82632,
-          "stage": "scene",
-          "minute": 40.4
-        },
-        {
-          "mem_free_mb": 14012,
-          "mem_used_mb": 1971,
-          "swap_used_mb": 0,
-          "proc_rss_mb": 1011,
-          "disk_free_mb": 82631,
-          "stage": "scene 2 clip",
-          "minute": 40.5
-        },
-        {
-          "mem_free_mb": 14019,
-          "mem_used_mb": 1964,
-          "swap_used_mb": 0,
-          "proc_rss_mb": 1138,
-          "disk_free_mb": 82626,
-          "stage": "scene",
-          "minute": 40.7
-        },
-        {
-          "mem_free_mb": 13875,
-          "mem_used_mb": 2108,
-          "swap_used_mb": 0,
-          "proc_rss_mb": 1138,
-          "disk_free_mb": 82622,
-          "stage": "scene 3 narration",
-          "minute": 41.0
-        },
-        {
-          "mem_free_mb": 13888,
-          "mem_used_mb": 2095,
-          "swap_used_mb": 0,
-          "proc_rss_mb": 1138,
-          "disk_free_mb": 82619,
-          "stage": "scene",
-          "minute": 41.0
-        },
-        {
-          "mem_free_mb": 13943,
-          "mem_used_mb": 2040,
-          "swap_used_mb": 0,
-          "proc_rss_mb": 1138,
-          "disk_free_mb": 82615,
-          "stage": "scene 4 clip",
-          "minute": 41.2
-        },
-        {
-          "mem_free_mb": 13708,
-          "mem_used_mb": 2275,
-          "swap_used_mb": 0,
-          "proc_rss_mb": 1388,
-          "ffmpeg_rss_mb": 70,
-          "disk_free_mb": 82615,
-          "stage": "scene",
-          "minute": 41.4
-        },
-        {
-          "mem_free_mb": 10889,
-          "mem_used_mb": 5094,
-          "swap_used_mb": 0,
-          "proc_rss_mb": 1388,
-          "ffmpeg_rss_mb": 2890,
-          "disk_free_mb": 82610,
-          "stage": "scene",
-          "minute": 41.7
-        },
-        {
-          "mem_free_mb": 13754,
-          "mem_used_mb": 2229,
-          "swap_used_mb": 0,
-          "proc_rss_mb": 1388,
-          "disk_free_mb": 82609,
-          "stage": "scene 5 narration",
-          "minute": 41.9
-        },
-        {
-          "mem_free_mb": 13174,
-          "mem_used_mb": 2809,
-          "swap_used_mb": 0,
-          "proc_rss_mb": 1388,
-          "ffmpeg_rss_mb": 658,
-          "disk_free_mb": 82602,
-          "stage": "scene",
-          "minute": 42.0
-        },
-        {
-          "mem_free_mb": 13590,
-          "mem_used_mb": 2393,
-          "swap_used_mb": 0,
-          "proc_rss_mb": 1388,
-          "disk_free_mb": 82601,
-          "stage": "scene 6 narration",
-          "minute": 42.1
-        },
-        {
-          "mem_free_mb": 13604,
-          "mem_used_mb": 2379,
-          "swap_used_mb": 0,
-          "proc_rss_mb": 1388,
-          "disk_free_mb": 82597,
-          "stage": "scene 7 clip",
-          "minute": 42.1
-        },
-        {
-          "mem_free_mb": 11341,
-          "mem_used_mb": 4642,
-          "swap_used_mb": 0,
-          "proc_rss_mb": 1404,
-          "ffmpeg_rss_mb": 2499,
-          "disk_free_mb": 82593,
-          "stage": "scene",
-          "minute": 42.4
-        },
-        {
-          "mem_free_mb": 11163,
-          "mem_used_mb": 4820,
-          "swap_used_mb": 0,
-          "proc_rss_mb": 1404,
-          "ffmpeg_rss_mb": 2641,
-          "disk_free_mb": 82592,
-          "stage": "scene",
-          "minute": 42.7
-        },
-        {
-          "mem_free_mb": 13744,
-          "mem_used_mb": 2239,
-          "swap_used_mb": 0,
-          "proc_rss_mb": 1404,
-          "disk_free_mb": 82591,
-          "stage": "scene",
-          "minute": 43.0
-        },
-        {
-          "mem_free_mb": 13707,
-          "mem_used_mb": 2276,
-          "swap_used_mb": 0,
-          "proc_rss_mb": 1404,
-          "disk_free_mb": 82591,
-          "stage": "scene",
-          "minute": 43.4
-        },
-        {
-          "mem_free_mb": 9337,
-          "mem_used_mb": 6646,
-          "swap_used_mb": 0,
-          "proc_rss_mb": 1407,
-          "ffmpeg_rss_mb": 4473,
-          "disk_free_mb": 82584,
-          "stage": "scene",
-          "minute": 43.7
-        },
-        {
-          "mem_free_mb": 13742,
-          "mem_used_mb": 2241,
-          "swap_used_mb": 0,
-          "proc_rss_mb": 1407,
-          "disk_free_mb": 82582,
-          "stage": "scene",
-          "minute": 44.0
-        },
-        {
-          "mem_free_mb": 11185,
-          "mem_used_mb": 4798,
-          "swap_used_mb": 0,
-          "proc_rss_mb": 1407,
-          "ffmpeg_rss_mb": 2625,
-          "disk_free_mb": 82581,
-          "stage": "scene",
-          "minute": 44.4
-        },
-        {
-          "mem_free_mb": 11161,
-          "mem_used_mb": 4822,
-          "swap_used_mb": 0,
-          "proc_rss_mb": 1407,
-          "ffmpeg_rss_mb": 2656,
-          "disk_free_mb": 82580,
-          "stage": "scene",
-          "minute": 44.7
+          "minute": 38.4
         },
         {
           "mem_free_mb": 13784,
           "mem_used_mb": 2199,
           "swap_used_mb": 0,
-          "proc_rss_mb": 1407,
-          "disk_free_mb": 82579,
-          "stage": "scene",
-          "minute": 45.0
-        },
-        {
-          "mem_free_mb": 9330,
-          "mem_used_mb": 6653,
-          "swap_used_mb": 0,
-          "proc_rss_mb": 1407,
-          "ffmpeg_rss_mb": 4473,
-          "disk_free_mb": 82579,
-          "stage": "scene",
-          "minute": 45.4
-        },
-        {
-          "mem_free_mb": 9296,
-          "mem_used_mb": 6687,
-          "swap_used_mb": 0,
-          "proc_rss_mb": 1407,
-          "ffmpeg_rss_mb": 4504,
-          "disk_free_mb": 82575,
-          "stage": "scene",
-          "minute": 45.7
-        },
-        {
-          "mem_free_mb": 13742,
-          "mem_used_mb": 2241,
-          "swap_used_mb": 0,
-          "proc_rss_mb": 1407,
-          "disk_free_mb": 82582,
-          "stage": "scene 8 clip",
-          "minute": 45.8
-        },
-        {
-          "mem_free_mb": 13742,
-          "mem_used_mb": 2241,
-          "swap_used_mb": 0,
-          "proc_rss_mb": 1407,
-          "disk_free_mb": 82582,
-          "stage": "scene 9 narration",
-          "minute": 45.8
-        },
-        {
-          "mem_free_mb": 13637,
-          "mem_used_mb": 2346,
-          "swap_used_mb": 0,
-          "proc_rss_mb": 1407,
-          "disk_free_mb": 82577,
-          "stage": "scene 10 clip",
-          "minute": 45.9
-        },
-        {
-          "mem_free_mb": 13763,
-          "mem_used_mb": 2220,
-          "swap_used_mb": 0,
-          "proc_rss_mb": 1407,
-          "disk_free_mb": 82577,
-          "stage": "scene",
-          "minute": 46.0
-        },
-        {
-          "mem_free_mb": 9219,
-          "mem_used_mb": 6764,
-          "swap_used_mb": 0,
-          "proc_rss_mb": 1408,
-          "ffmpeg_rss_mb": 4601,
-          "disk_free_mb": 82572,
-          "stage": "scene",
-          "minute": 46.4
-        },
-        {
-          "mem_free_mb": 9189,
-          "mem_used_mb": 6794,
-          "swap_used_mb": 0,
-          "proc_rss_mb": 1408,
-          "ffmpeg_rss_mb": 4630,
+          "proc_rss_mb": 1391,
+          "ffmpeg_rss_mb": 31,
           "disk_free_mb": 82571,
-          "stage": "scene",
-          "minute": 46.7
+          "stage": "figures",
+          "minute": 38.7
         },
         {
-          "mem_free_mb": 13760,
-          "mem_used_mb": 2223,
+          "mem_free_mb": 13784,
+          "mem_used_mb": 2199,
           "swap_used_mb": 0,
-          "proc_rss_mb": 1408,
-          "ffmpeg_rss_mb": 71,
+          "proc_rss_mb": 1391,
+          "ffmpeg_rss_mb": 31,
+          "disk_free_mb": 82571,
+          "stage": "figures",
+          "minute": 39.0
+        },
+        {
+          "mem_free_mb": 13784,
+          "mem_used_mb": 2199,
+          "swap_used_mb": 0,
+          "proc_rss_mb": 1391,
+          "ffmpeg_rss_mb": 31,
+          "disk_free_mb": 82571,
+          "stage": "figures",
+          "minute": 39.4
+        },
+        {
+          "mem_free_mb": 13733,
+          "mem_used_mb": 2250,
+          "swap_used_mb": 0,
+          "proc_rss_mb": 1391,
+          "ffmpeg_rss_mb": 30,
+          "disk_free_mb": 82571,
+          "stage": "figures",
+          "minute": 39.7
+        },
+        {
+          "mem_free_mb": 13778,
+          "mem_used_mb": 2205,
+          "swap_used_mb": 0,
+          "proc_rss_mb": 1391,
+          "ffmpeg_rss_mb": 37,
+          "disk_free_mb": 82571,
+          "stage": "figures",
+          "minute": 40.0
+        },
+        {
+          "mem_free_mb": 13712,
+          "mem_used_mb": 2271,
+          "swap_used_mb": 0,
+          "proc_rss_mb": 1391,
           "disk_free_mb": 82570,
-          "stage": "scene",
-          "minute": 47.0
+          "stage": "figures",
+          "minute": 40.4
         },
         {
-          "mem_free_mb": 8160,
-          "mem_used_mb": 7823,
+          "mem_free_mb": 13761,
+          "mem_used_mb": 2222,
           "swap_used_mb": 0,
-          "proc_rss_mb": 1408,
-          "ffmpeg_rss_mb": 5655,
-          "disk_free_mb": 82565,
-          "stage": "scene",
-          "minute": 47.4
-        },
-        {
-          "mem_free_mb": 7568,
-          "mem_used_mb": 8415,
-          "swap_used_mb": 0,
-          "proc_rss_mb": 1408,
-          "ffmpeg_rss_mb": 6242,
-          "disk_free_mb": 82562,
-          "stage": "scene",
-          "minute": 47.7
-        },
-        {
-          "mem_free_mb": 13214,
-          "mem_used_mb": 2769,
-          "swap_used_mb": 0,
-          "proc_rss_mb": 1408,
-          "disk_free_mb": 82561,
-          "stage": "scene 11 clip",
-          "minute": 47.9
-        },
-        {
-          "mem_free_mb": 13215,
-          "mem_used_mb": 2768,
-          "swap_used_mb": 0,
-          "proc_rss_mb": 1408,
-          "disk_free_mb": 82561,
-          "stage": "scene 12 question",
-          "minute": 47.9
-        },
-        {
-          "mem_free_mb": 12819,
-          "mem_used_mb": 3164,
-          "swap_used_mb": 0,
-          "proc_rss_mb": 1409,
-          "ffmpeg_rss_mb": 938,
-          "disk_free_mb": 82551,
-          "stage": "scene",
-          "minute": 48.0
-        },
-        {
-          "mem_free_mb": 13457,
-          "mem_used_mb": 2526,
-          "swap_used_mb": 0,
-          "proc_rss_mb": 1409,
-          "disk_free_mb": 82550,
-          "stage": "join",
-          "minute": 48.2
-        },
-        {
-          "mem_free_mb": 12772,
-          "mem_used_mb": 3211,
-          "swap_used_mb": 0,
-          "proc_rss_mb": 1409,
-          "ffmpeg_rss_mb": 1010,
-          "disk_free_mb": 82546,
-          "stage": "join",
-          "minute": 48.4
-        },
-        {
-          "mem_free_mb": 12510,
-          "mem_used_mb": 3473,
-          "swap_used_mb": 0,
-          "proc_rss_mb": 1409,
-          "ffmpeg_rss_mb": 1286,
-          "disk_free_mb": 82538,
-          "stage": "join",
-          "minute": 48.7
+          "proc_rss_mb": 1391,
+          "disk_free_mb": 82570,
+          "stage": "scene 0 title_card",
+          "minute": 40.7
         },
         {
           "mem_free_mb": 13768,
           "mem_used_mb": 2215,
           "swap_used_mb": 0,
-          "proc_rss_mb": 1409,
-          "disk_free_mb": 82960,
-          "stage": "final",
-          "minute": 48.9
+          "proc_rss_mb": 1391,
+          "disk_free_mb": 82570,
+          "stage": "scene",
+          "minute": 40.7
         },
         {
-          "mem_free_mb": 12965,
-          "mem_used_mb": 3018,
+          "mem_free_mb": 13493,
+          "mem_used_mb": 2490,
           "swap_used_mb": 0,
-          "proc_rss_mb": 1411,
-          "ffmpeg_rss_mb": 825,
-          "disk_free_mb": 82957,
-          "stage": "final",
+          "proc_rss_mb": 1412,
+          "disk_free_mb": 82559,
+          "stage": "scene 1 narration",
+          "minute": 40.9
+        },
+        {
+          "mem_free_mb": 13135,
+          "mem_used_mb": 2848,
+          "swap_used_mb": 0,
+          "proc_rss_mb": 1412,
+          "ffmpeg_rss_mb": 666,
+          "disk_free_mb": 82547,
+          "stage": "scene",
+          "minute": 41.0
+        },
+        {
+          "mem_free_mb": 13706,
+          "mem_used_mb": 2277,
+          "swap_used_mb": 0,
+          "proc_rss_mb": 1412,
+          "disk_free_mb": 82546,
+          "stage": "scene 2 clip",
+          "minute": 41.2
+        },
+        {
+          "mem_free_mb": 13641,
+          "mem_used_mb": 2342,
+          "swap_used_mb": 0,
+          "proc_rss_mb": 1511,
+          "ffmpeg_rss_mb": 49,
+          "disk_free_mb": 82546,
+          "stage": "scene",
+          "minute": 41.4
+        },
+        {
+          "mem_free_mb": 11286,
+          "mem_used_mb": 4697,
+          "swap_used_mb": 0,
+          "proc_rss_mb": 1528,
+          "ffmpeg_rss_mb": 2403,
+          "disk_free_mb": 82538,
+          "stage": "scene",
+          "minute": 41.7
+        },
+        {
+          "mem_free_mb": 13542,
+          "mem_used_mb": 2442,
+          "swap_used_mb": 0,
+          "proc_rss_mb": 1528,
+          "disk_free_mb": 82537,
+          "stage": "scene 3 narration",
+          "minute": 41.8
+        },
+        {
+          "mem_free_mb": 13532,
+          "mem_used_mb": 2451,
+          "swap_used_mb": 0,
+          "proc_rss_mb": 1528,
+          "disk_free_mb": 82530,
+          "stage": "scene 4 clip",
+          "minute": 42.0
+        },
+        {
+          "mem_free_mb": 13501,
+          "mem_used_mb": 2482,
+          "swap_used_mb": 0,
+          "proc_rss_mb": 1528,
+          "ffmpeg_rss_mb": 106,
+          "disk_free_mb": 82530,
+          "stage": "scene",
+          "minute": 42.0
+        },
+        {
+          "mem_free_mb": 11484,
+          "mem_used_mb": 4499,
+          "swap_used_mb": 0,
+          "proc_rss_mb": 1776,
+          "ffmpeg_rss_mb": 1965,
+          "disk_free_mb": 82526,
+          "stage": "scene",
+          "minute": 42.4
+        },
+        {
+          "mem_free_mb": 10377,
+          "mem_used_mb": 5606,
+          "swap_used_mb": 0,
+          "proc_rss_mb": 1776,
+          "ffmpeg_rss_mb": 3046,
+          "disk_free_mb": 82525,
+          "stage": "scene",
+          "minute": 42.7
+        },
+        {
+          "mem_free_mb": 13383,
+          "mem_used_mb": 2600,
+          "swap_used_mb": 0,
+          "proc_rss_mb": 1776,
+          "disk_free_mb": 82524,
+          "stage": "scene 5 narration",
+          "minute": 42.9
+        },
+        {
+          "mem_free_mb": 12747,
+          "mem_used_mb": 3237,
+          "swap_used_mb": 0,
+          "proc_rss_mb": 1776,
+          "ffmpeg_rss_mb": 700,
+          "disk_free_mb": 82517,
+          "stage": "scene",
+          "minute": 43.0
+        },
+        {
+          "mem_free_mb": 13351,
+          "mem_used_mb": 2632,
+          "swap_used_mb": 0,
+          "proc_rss_mb": 1776,
+          "disk_free_mb": 82516,
+          "stage": "scene 6 narration",
+          "minute": 43.1
+        },
+        {
+          "mem_free_mb": 13276,
+          "mem_used_mb": 2707,
+          "swap_used_mb": 0,
+          "proc_rss_mb": 1776,
+          "disk_free_mb": 82512,
+          "stage": "scene 7 clip",
+          "minute": 43.2
+        },
+        {
+          "mem_free_mb": 13149,
+          "mem_used_mb": 2835,
+          "swap_used_mb": 0,
+          "proc_rss_mb": 1776,
+          "ffmpeg_rss_mb": 90,
+          "disk_free_mb": 82512,
+          "stage": "scene",
+          "minute": 43.4
+        },
+        {
+          "mem_free_mb": 6416,
+          "mem_used_mb": 9567,
+          "swap_used_mb": 0,
+          "proc_rss_mb": 1777,
+          "ffmpeg_rss_mb": 7007,
+          "disk_free_mb": 82508,
+          "stage": "scene",
+          "minute": 43.7
+        },
+        {
+          "mem_free_mb": 6378,
+          "mem_used_mb": 9605,
+          "swap_used_mb": 0,
+          "proc_rss_mb": 1777,
+          "ffmpeg_rss_mb": 7046,
+          "disk_free_mb": 82507,
+          "stage": "scene",
+          "minute": 44.0
+        },
+        {
+          "mem_free_mb": 13197,
+          "mem_used_mb": 2786,
+          "swap_used_mb": 0,
+          "proc_rss_mb": 1777,
+          "ffmpeg_rss_mb": 99,
+          "disk_free_mb": 82506,
+          "stage": "scene",
+          "minute": 44.4
+        },
+        {
+          "mem_free_mb": 13346,
+          "mem_used_mb": 2637,
+          "swap_used_mb": 0,
+          "proc_rss_mb": 1777,
+          "ffmpeg_rss_mb": 65,
+          "disk_free_mb": 82506,
+          "stage": "scene",
+          "minute": 44.7
+        },
+        {
+          "mem_free_mb": 9026,
+          "mem_used_mb": 6957,
+          "swap_used_mb": 0,
+          "proc_rss_mb": 1780,
+          "ffmpeg_rss_mb": 4423,
+          "disk_free_mb": 82500,
+          "stage": "scene",
+          "minute": 45.0
+        },
+        {
+          "mem_free_mb": 9037,
+          "mem_used_mb": 6946,
+          "swap_used_mb": 0,
+          "proc_rss_mb": 1780,
+          "ffmpeg_rss_mb": 4396,
+          "disk_free_mb": 82497,
+          "stage": "scene",
+          "minute": 45.4
+        },
+        {
+          "mem_free_mb": 13290,
+          "mem_used_mb": 2693,
+          "swap_used_mb": 0,
+          "proc_rss_mb": 1780,
+          "disk_free_mb": 82496,
+          "stage": "scene",
+          "minute": 45.7
+        },
+        {
+          "mem_free_mb": 10815,
+          "mem_used_mb": 5168,
+          "swap_used_mb": 0,
+          "proc_rss_mb": 1780,
+          "ffmpeg_rss_mb": 2615,
+          "disk_free_mb": 82496,
+          "stage": "scene",
+          "minute": 46.0
+        },
+        {
+          "mem_free_mb": 10784,
+          "mem_used_mb": 5199,
+          "swap_used_mb": 0,
+          "proc_rss_mb": 1780,
+          "ffmpeg_rss_mb": 2645,
+          "disk_free_mb": 82495,
+          "stage": "scene",
+          "minute": 46.4
+        },
+        {
+          "mem_free_mb": 13399,
+          "mem_used_mb": 2584,
+          "swap_used_mb": 0,
+          "proc_rss_mb": 1780,
+          "disk_free_mb": 82494,
+          "stage": "scene",
+          "minute": 46.7
+        },
+        {
+          "mem_free_mb": 11014,
+          "mem_used_mb": 4969,
+          "swap_used_mb": 0,
+          "proc_rss_mb": 1780,
+          "ffmpeg_rss_mb": 2430,
+          "disk_free_mb": 82494,
+          "stage": "scene",
+          "minute": 47.0
+        },
+        {
+          "mem_free_mb": 9003,
+          "mem_used_mb": 6980,
+          "swap_used_mb": 0,
+          "proc_rss_mb": 1780,
+          "ffmpeg_rss_mb": 4434,
+          "disk_free_mb": 82491,
+          "stage": "scene",
+          "minute": 47.4
+        },
+        {
+          "mem_free_mb": 13366,
+          "mem_used_mb": 2617,
+          "swap_used_mb": 0,
+          "proc_rss_mb": 1780,
+          "disk_free_mb": 82496,
+          "stage": "scene 8 clip",
+          "minute": 47.6
+        },
+        {
+          "mem_free_mb": 13366,
+          "mem_used_mb": 2617,
+          "swap_used_mb": 0,
+          "proc_rss_mb": 1780,
+          "disk_free_mb": 82496,
+          "stage": "scene 9 narration",
+          "minute": 47.6
+        },
+        {
+          "mem_free_mb": 12810,
+          "mem_used_mb": 3173,
+          "swap_used_mb": 0,
+          "proc_rss_mb": 1780,
+          "ffmpeg_rss_mb": 640,
+          "disk_free_mb": 82492,
+          "stage": "scene",
+          "minute": 47.7
+        },
+        {
+          "mem_free_mb": 13152,
+          "mem_used_mb": 2831,
+          "swap_used_mb": 0,
+          "proc_rss_mb": 1780,
+          "disk_free_mb": 82492,
+          "stage": "scene 10 clip",
+          "minute": 47.7
+        },
+        {
+          "mem_free_mb": 13340,
+          "mem_used_mb": 2643,
+          "swap_used_mb": 0,
+          "proc_rss_mb": 1780,
+          "ffmpeg_rss_mb": 71,
+          "disk_free_mb": 82492,
+          "stage": "scene",
+          "minute": 48.0
+        },
+        {
+          "mem_free_mb": 9128,
+          "mem_used_mb": 6855,
+          "swap_used_mb": 0,
+          "proc_rss_mb": 1782,
+          "ffmpeg_rss_mb": 4315,
+          "disk_free_mb": 82487,
+          "stage": "scene",
+          "minute": 48.4
+        },
+        {
+          "mem_free_mb": 8972,
+          "mem_used_mb": 7011,
+          "swap_used_mb": 0,
+          "proc_rss_mb": 1785,
+          "ffmpeg_rss_mb": 4457,
+          "disk_free_mb": 82485,
+          "stage": "scene",
+          "minute": 48.7
+        },
+        {
+          "mem_free_mb": 13394,
+          "mem_used_mb": 2589,
+          "swap_used_mb": 0,
+          "proc_rss_mb": 1785,
+          "disk_free_mb": 82485,
+          "stage": "scene",
           "minute": 49.0
         },
         {
-          "mem_free_mb": 12980,
-          "mem_used_mb": 3003,
+          "mem_free_mb": 7870,
+          "mem_used_mb": 8113,
           "swap_used_mb": 0,
-          "proc_rss_mb": 1411,
-          "ffmpeg_rss_mb": 830,
-          "disk_free_mb": 82948,
-          "stage": "final",
+          "proc_rss_mb": 1785,
+          "ffmpeg_rss_mb": 5552,
+          "disk_free_mb": 82481,
+          "stage": "scene",
           "minute": 49.4
         },
         {
-          "mem_free_mb": 13713,
-          "mem_used_mb": 2270,
+          "mem_free_mb": 7295,
+          "mem_used_mb": 8688,
           "swap_used_mb": 0,
-          "proc_rss_mb": 1411,
-          "disk_free_mb": 82946,
+          "proc_rss_mb": 1785,
+          "ffmpeg_rss_mb": 6141,
+          "disk_free_mb": 82478,
+          "stage": "scene",
+          "minute": 49.7
+        },
+        {
+          "mem_free_mb": 13371,
+          "mem_used_mb": 2612,
+          "swap_used_mb": 0,
+          "proc_rss_mb": 1785,
+          "disk_free_mb": 82476,
+          "stage": "scene",
+          "minute": 50.0
+        },
+        {
+          "mem_free_mb": 13378,
+          "mem_used_mb": 2605,
+          "swap_used_mb": 0,
+          "proc_rss_mb": 1785,
+          "disk_free_mb": 82476,
+          "stage": "scene 11 clip",
+          "minute": 50.1
+        },
+        {
+          "mem_free_mb": 13378,
+          "mem_used_mb": 2605,
+          "swap_used_mb": 0,
+          "proc_rss_mb": 1785,
+          "disk_free_mb": 82476,
+          "stage": "scene 12 question",
+          "minute": 50.1
+        },
+        {
+          "mem_free_mb": 12521,
+          "mem_used_mb": 3462,
+          "swap_used_mb": 0,
+          "proc_rss_mb": 1786,
+          "ffmpeg_rss_mb": 908,
+          "disk_free_mb": 82465,
+          "stage": "scene",
+          "minute": 50.4
+        },
+        {
+          "mem_free_mb": 13011,
+          "mem_used_mb": 2972,
+          "swap_used_mb": 0,
+          "proc_rss_mb": 1786,
+          "disk_free_mb": 82464,
+          "stage": "join",
+          "minute": 50.4
+        },
+        {
+          "mem_free_mb": 12346,
+          "mem_used_mb": 3637,
+          "swap_used_mb": 0,
+          "proc_rss_mb": 1786,
+          "ffmpeg_rss_mb": 1091,
+          "disk_free_mb": 82459,
+          "stage": "join",
+          "minute": 50.7
+        },
+        {
+          "mem_free_mb": 12150,
+          "mem_used_mb": 3833,
+          "swap_used_mb": 0,
+          "proc_rss_mb": 1786,
+          "ffmpeg_rss_mb": 1284,
+          "disk_free_mb": 82453,
+          "stage": "join",
+          "minute": 51.0
+        },
+        {
+          "mem_free_mb": 12792,
+          "mem_used_mb": 3191,
+          "swap_used_mb": 0,
+          "proc_rss_mb": 1786,
+          "ffmpeg_rss_mb": 650,
+          "disk_free_mb": 82464,
+          "stage": "join",
+          "minute": 51.4
+        },
+        {
+          "mem_free_mb": 12700,
+          "mem_used_mb": 3283,
+          "swap_used_mb": 0,
+          "proc_rss_mb": 1786,
+          "ffmpeg_rss_mb": 750,
+          "disk_free_mb": 82457,
+          "stage": "join",
+          "minute": 51.7
+        },
+        {
+          "mem_free_mb": 12666,
+          "mem_used_mb": 3317,
+          "swap_used_mb": 0,
+          "proc_rss_mb": 1786,
+          "ffmpeg_rss_mb": 785,
+          "disk_free_mb": 82453,
+          "stage": "join",
+          "minute": 52.0
+        },
+        {
+          "mem_free_mb": 13372,
+          "mem_used_mb": 2611,
+          "swap_used_mb": 0,
+          "proc_rss_mb": 1786,
+          "disk_free_mb": 82916,
+          "stage": "final",
+          "minute": 52.1
+        },
+        {
+          "mem_free_mb": 12577,
+          "mem_used_mb": 3406,
+          "swap_used_mb": 0,
+          "proc_rss_mb": 1788,
+          "ffmpeg_rss_mb": 822,
+          "disk_free_mb": 82910,
+          "stage": "final",
+          "minute": 52.4
+        },
+        {
+          "mem_free_mb": 12552,
+          "mem_used_mb": 3431,
+          "swap_used_mb": 0,
+          "proc_rss_mb": 1788,
+          "ffmpeg_rss_mb": 857,
+          "disk_free_mb": 82903,
+          "stage": "final",
+          "minute": 52.7
+        },
+        {
+          "mem_free_mb": 13385,
+          "mem_used_mb": 2598,
+          "swap_used_mb": 0,
+          "proc_rss_mb": 1788,
+          "disk_free_mb": 82900,
           "stage": "quality",
-          "minute": 49.5
+          "minute": 52.9
         }
       ]
     }
@@ -1567,7 +1574,7 @@
       "aligned": true
     }
   ],
-  "rendered_at": "2026-12-11T10:14:15.040478+00:00",
+  "rendered_at": "2026-12-11T12:42:39.117706+00:00",
   "cost_renders": [
     {
       "claude": {
@@ -1579,6 +1586,19 @@
       "tts": 0.05929,
       "proxy_bytes": 108605392,
       "at": "2026-12-11T10:14:15.040528+00:00"
+    },
+    {
+      "claude": {
+        "claude-haiku-5-5": 0.031,
+        "claude-sonnet-5": 0.11805,
+        "claude-opus-5-5": 0.03483
+      },
+      "gemini": 0.1401,
+      "tts": 0.05929,
+      "proxy_bytes": 92962231,
+      "at": "2026-12-11T12:42:39.117747+00:00"
     }
-  ]
+  ],
+  "render_attempts": 0,
+  "render_error": "الريل أقصر من المتوقع: 119.7 ث بدل 196.6 ث — الضمّ: صورة 119.666667 صوت 119.663667 إطارات 119.6 · أُعيد الضمّ بلا انتقالات: {'short': 105.58, 'expected': 193.11, 'scene': 7, 'kind': 'panel'}"
 }
