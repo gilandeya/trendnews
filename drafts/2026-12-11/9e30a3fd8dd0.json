@@ -1,7 +1,7 @@
 {
   "id": "9e30a3fd8dd0",
   "created_at": "2026-12-11T06:12:46.220676+00:00",
-  "status": "approved_script",
+  "status": "published",
   "origin": "analysis",
   "format": "reel",
   "script_status": "ready",
@@ -643,7 +643,8 @@
     "publisher": "aawsat.com",
     "shows": "قاعة الكنيست؛ رجل بسترة زرقاء واقف بين المقاعد الجلدية والمنصات الخشبية، وخلفه نائبان يجلسان",
     "text_checked": true,
-    "judged": true
+    "judged": true,
+    "layout": "A"
   },
   "hook_candidates": [
     {
@@ -826,10 +827,9 @@
   },
   "review_issue": 2169,
   "stage2_issue": 2169,
-  "render_status": "failed",
+  "render_status": "rendered",
   "approved_script_at": "2026-12-11T06:24:05.627104+00:00",
   "hook_picked": 0,
-  "publish_on_render": true,
   "hook_video": {
     "video_id": "1tkYgy46Sxk",
     "start": 333,
@@ -846,7 +846,7 @@
     "render_version": 106
   },
   "render_timing": {
-    "minutes": 53.0,
+    "minutes": 39.9,
     "stages": [
       [
         "clips",
@@ -870,695 +870,697 @@
       ],
       [
         "clip 10 إيران إنترناشيونال",
-        1.5
+        1.4
       ],
       [
         "clip 11 القناة 14",
-        1.7
+        1.5
       ],
       [
         "background",
-        2.3
+        2.0
       ],
       [
         "hook_scan",
-        2.4
+        2.0
       ],
       [
         "broll",
-        2.4
+        2.0
       ],
       [
         "assemble",
-        11.7
+        5.3
       ],
       [
         "speakers",
-        11.7
+        5.3
       ],
       [
         "maps",
-        28.2
+        15.9
       ],
       [
         "figures",
-        29.0
+        16.5
       ],
       [
         "scene 0 title_card",
-        40.7
+        29.9
       ],
       [
         "scene 1 narration",
-        40.9
+        30.2
       ],
       [
         "scene 2 clip",
-        41.2
+        30.4
       ],
       [
         "scene 3 narration",
-        41.8
+        30.9
       ],
       [
         "scene 4 clip",
-        42.0
+        31.0
       ],
       [
         "scene 5 narration",
-        42.9
+        31.8
       ],
       [
         "scene 6 narration",
-        43.1
+        31.9
       ],
       [
         "scene 7 clip",
-        43.2
+        32.0
       ],
       [
         "scene 8 clip",
-        47.6
+        35.5
       ],
       [
         "scene 9 narration",
-        47.6
+        35.5
       ],
       [
         "scene 10 clip",
-        47.7
+        35.6
       ],
       [
         "scene 11 clip",
-        50.1
+        37.6
       ],
       [
         "scene 12 question",
-        50.1
+        37.6
       ],
       [
         "join",
-        50.4
+        37.8
       ],
       [
         "final",
-        52.1
+        38.8
       ],
       [
         "quality",
-        52.9
+        39.7
+      ],
+      [
+        "gif",
+        39.9
       ]
     ],
-    "left_minutes": 1.6,
+    "left_minutes": 14.8,
     "resources": {
-      "min_mem_free_mb": 6378,
-      "min_disk_free_mb": 82453,
+      "min_mem_free_mb": 7576,
+      "min_disk_free_mb": 82404,
       "last": {
-        "mem_free_mb": 13385,
-        "mem_used_mb": 2598,
+        "mem_free_mb": 13808,
+        "mem_used_mb": 2175,
         "swap_used_mb": 0,
-        "proc_rss_mb": 1788,
-        "disk_free_mb": 82900,
-        "stage": "quality",
-        "minute": 52.9
+        "proc_rss_mb": 1391,
+        "disk_free_mb": 82827,
+        "stage": "gif",
+        "minute": 39.9
       },
       "samples": [
         {
-          "mem_free_mb": 13701,
-          "mem_used_mb": 2282,
+          "mem_free_mb": 14146,
+          "mem_used_mb": 1837,
           "swap_used_mb": 0,
-          "proc_rss_mb": 1391,
-          "disk_free_mb": 82571,
+          "proc_rss_mb": 944,
+          "disk_free_mb": 82633,
           "stage": "figures",
+          "minute": 25.7
+        },
+        {
+          "mem_free_mb": 14231,
+          "mem_used_mb": 1752,
+          "swap_used_mb": 0,
+          "proc_rss_mb": 944,
+          "ffmpeg_rss_mb": 37,
+          "disk_free_mb": 82633,
+          "stage": "figures",
+          "minute": 26.0
+        },
+        {
+          "mem_free_mb": 14168,
+          "mem_used_mb": 1815,
+          "swap_used_mb": 0,
+          "proc_rss_mb": 944,
+          "disk_free_mb": 82629,
+          "stage": "figures",
+          "minute": 26.4
+        },
+        {
+          "mem_free_mb": 14219,
+          "mem_used_mb": 1764,
+          "swap_used_mb": 0,
+          "proc_rss_mb": 944,
+          "ffmpeg_rss_mb": 31,
+          "disk_free_mb": 82629,
+          "stage": "figures",
+          "minute": 26.7
+        },
+        {
+          "mem_free_mb": 14223,
+          "mem_used_mb": 1760,
+          "swap_used_mb": 0,
+          "proc_rss_mb": 944,
+          "ffmpeg_rss_mb": 31,
+          "disk_free_mb": 82629,
+          "stage": "figures",
+          "minute": 27.0
+        },
+        {
+          "mem_free_mb": 14223,
+          "mem_used_mb": 1760,
+          "swap_used_mb": 0,
+          "proc_rss_mb": 944,
+          "ffmpeg_rss_mb": 31,
+          "disk_free_mb": 82629,
+          "stage": "figures",
+          "minute": 27.4
+        },
+        {
+          "mem_free_mb": 14209,
+          "mem_used_mb": 1774,
+          "swap_used_mb": 0,
+          "proc_rss_mb": 944,
+          "ffmpeg_rss_mb": 31,
+          "disk_free_mb": 82629,
+          "stage": "figures",
+          "minute": 27.7
+        },
+        {
+          "mem_free_mb": 14152,
+          "mem_used_mb": 1831,
+          "swap_used_mb": 0,
+          "proc_rss_mb": 944,
+          "disk_free_mb": 82629,
+          "stage": "figures",
+          "minute": 28.0
+        },
+        {
+          "mem_free_mb": 14216,
+          "mem_used_mb": 1767,
+          "swap_used_mb": 0,
+          "proc_rss_mb": 944,
+          "ffmpeg_rss_mb": 37,
+          "disk_free_mb": 82629,
+          "stage": "figures",
+          "minute": 28.4
+        },
+        {
+          "mem_free_mb": 13625,
+          "mem_used_mb": 2358,
+          "swap_used_mb": 0,
+          "proc_rss_mb": 944,
+          "ffmpeg_rss_mb": 668,
+          "disk_free_mb": 82623,
+          "stage": "figures",
+          "minute": 28.7
+        },
+        {
+          "mem_free_mb": 13796,
+          "mem_used_mb": 2187,
+          "swap_used_mb": 0,
+          "proc_rss_mb": 944,
+          "ffmpeg_rss_mb": 495,
+          "disk_free_mb": 82612,
+          "stage": "figures",
+          "minute": 29.0
+        },
+        {
+          "mem_free_mb": 13721,
+          "mem_used_mb": 2262,
+          "swap_used_mb": 0,
+          "proc_rss_mb": 944,
+          "ffmpeg_rss_mb": 537,
+          "disk_free_mb": 82600,
+          "stage": "figures",
+          "minute": 29.4
+        },
+        {
+          "mem_free_mb": 13684,
+          "mem_used_mb": 2299,
+          "swap_used_mb": 0,
+          "proc_rss_mb": 944,
+          "ffmpeg_rss_mb": 568,
+          "disk_free_mb": 82588,
+          "stage": "figures",
+          "minute": 29.7
+        },
+        {
+          "mem_free_mb": 14231,
+          "mem_used_mb": 1752,
+          "swap_used_mb": 0,
+          "proc_rss_mb": 944,
+          "disk_free_mb": 82580,
+          "stage": "scene 0 title_card",
+          "minute": 29.9
+        },
+        {
+          "mem_free_mb": 14232,
+          "mem_used_mb": 1751,
+          "swap_used_mb": 0,
+          "proc_rss_mb": 944,
+          "disk_free_mb": 82580,
+          "stage": "scene",
+          "minute": 30.0
+        },
+        {
+          "mem_free_mb": 14057,
+          "mem_used_mb": 1926,
+          "swap_used_mb": 0,
+          "proc_rss_mb": 952,
+          "disk_free_mb": 82567,
+          "stage": "scene 1 narration",
+          "minute": 30.2
+        },
+        {
+          "mem_free_mb": 13540,
+          "mem_used_mb": 2443,
+          "swap_used_mb": 0,
+          "proc_rss_mb": 952,
+          "ffmpeg_rss_mb": 680,
+          "disk_free_mb": 82554,
+          "stage": "scene",
+          "minute": 30.4
+        },
+        {
+          "mem_free_mb": 14078,
+          "mem_used_mb": 1905,
+          "swap_used_mb": 0,
+          "proc_rss_mb": 952,
+          "disk_free_mb": 82554,
+          "stage": "scene 2 clip",
+          "minute": 30.4
+        },
+        {
+          "mem_free_mb": 10317,
+          "mem_used_mb": 5666,
+          "swap_used_mb": 0,
+          "proc_rss_mb": 1148,
+          "ffmpeg_rss_mb": 3734,
+          "disk_free_mb": 82510,
+          "stage": "scene",
+          "minute": 30.7
+        },
+        {
+          "mem_free_mb": 13730,
+          "mem_used_mb": 2253,
+          "swap_used_mb": 0,
+          "proc_rss_mb": 1148,
+          "disk_free_mb": 82508,
+          "stage": "scene 3 narration",
+          "minute": 30.9
+        },
+        {
+          "mem_free_mb": 13396,
+          "mem_used_mb": 2588,
+          "swap_used_mb": 0,
+          "proc_rss_mb": 1148,
+          "ffmpeg_rss_mb": 648,
+          "disk_free_mb": 82501,
+          "stage": "scene",
+          "minute": 31.0
+        },
+        {
+          "mem_free_mb": 13883,
+          "mem_used_mb": 2100,
+          "swap_used_mb": 0,
+          "proc_rss_mb": 1148,
+          "disk_free_mb": 82501,
+          "stage": "scene 4 clip",
+          "minute": 31.0
+        },
+        {
+          "mem_free_mb": 10879,
+          "mem_used_mb": 5104,
+          "swap_used_mb": 0,
+          "proc_rss_mb": 1325,
+          "ffmpeg_rss_mb": 3003,
+          "disk_free_mb": 82497,
+          "stage": "scene",
+          "minute": 31.4
+        },
+        {
+          "mem_free_mb": 8406,
+          "mem_used_mb": 7577,
+          "swap_used_mb": 0,
+          "proc_rss_mb": 1325,
+          "ffmpeg_rss_mb": 5463,
+          "disk_free_mb": 82495,
+          "stage": "scene",
+          "minute": 31.7
+        },
+        {
+          "mem_free_mb": 13669,
+          "mem_used_mb": 2314,
+          "swap_used_mb": 0,
+          "proc_rss_mb": 1325,
+          "disk_free_mb": 82493,
+          "stage": "scene 5 narration",
+          "minute": 31.8
+        },
+        {
+          "mem_free_mb": 13621,
+          "mem_used_mb": 2362,
+          "swap_used_mb": 0,
+          "proc_rss_mb": 1325,
+          "disk_free_mb": 82486,
+          "stage": "scene 6 narration",
+          "minute": 31.9
+        },
+        {
+          "mem_free_mb": 13554,
+          "mem_used_mb": 2429,
+          "swap_used_mb": 0,
+          "proc_rss_mb": 1325,
+          "disk_free_mb": 82481,
+          "stage": "scene 7 clip",
+          "minute": 32.0
+        },
+        {
+          "mem_free_mb": 13566,
+          "mem_used_mb": 2417,
+          "swap_used_mb": 0,
+          "proc_rss_mb": 1325,
+          "ffmpeg_rss_mb": 141,
+          "disk_free_mb": 82481,
+          "stage": "scene",
+          "minute": 32.0
+        },
+        {
+          "mem_free_mb": 11150,
+          "mem_used_mb": 4833,
+          "swap_used_mb": 0,
+          "proc_rss_mb": 1380,
+          "ffmpeg_rss_mb": 2683,
+          "disk_free_mb": 82478,
+          "stage": "scene",
+          "minute": 32.4
+        },
+        {
+          "mem_free_mb": 11111,
+          "mem_used_mb": 4872,
+          "swap_used_mb": 0,
+          "proc_rss_mb": 1380,
+          "ffmpeg_rss_mb": 2711,
+          "disk_free_mb": 82476,
+          "stage": "scene",
+          "minute": 32.7
+        },
+        {
+          "mem_free_mb": 13803,
+          "mem_used_mb": 2180,
+          "swap_used_mb": 0,
+          "proc_rss_mb": 1380,
+          "disk_free_mb": 82475,
+          "stage": "scene",
+          "minute": 33.0
+        },
+        {
+          "mem_free_mb": 9315,
+          "mem_used_mb": 6668,
+          "swap_used_mb": 0,
+          "proc_rss_mb": 1383,
+          "ffmpeg_rss_mb": 4512,
+          "disk_free_mb": 82470,
+          "stage": "scene",
+          "minute": 33.4
+        },
+        {
+          "mem_free_mb": 9265,
+          "mem_used_mb": 6718,
+          "swap_used_mb": 0,
+          "proc_rss_mb": 1383,
+          "ffmpeg_rss_mb": 4547,
+          "disk_free_mb": 82465,
+          "stage": "scene",
+          "minute": 33.7
+        },
+        {
+          "mem_free_mb": 11384,
+          "mem_used_mb": 4599,
+          "swap_used_mb": 0,
+          "proc_rss_mb": 1387,
+          "ffmpeg_rss_mb": 2423,
+          "disk_free_mb": 82465,
+          "stage": "scene",
+          "minute": 34.0
+        },
+        {
+          "mem_free_mb": 11131,
+          "mem_used_mb": 4852,
+          "swap_used_mb": 0,
+          "proc_rss_mb": 1387,
+          "ffmpeg_rss_mb": 2690,
+          "disk_free_mb": 82463,
+          "stage": "scene",
+          "minute": 34.4
+        },
+        {
+          "mem_free_mb": 13736,
+          "mem_used_mb": 2248,
+          "swap_used_mb": 0,
+          "proc_rss_mb": 1387,
+          "ffmpeg_rss_mb": 105,
+          "disk_free_mb": 82462,
+          "stage": "scene",
+          "minute": 34.7
+        },
+        {
+          "mem_free_mb": 12333,
+          "mem_used_mb": 3650,
+          "swap_used_mb": 0,
+          "proc_rss_mb": 1387,
+          "ffmpeg_rss_mb": 1499,
+          "disk_free_mb": 82462,
+          "stage": "scene",
+          "minute": 35.0
+        },
+        {
+          "mem_free_mb": 9301,
+          "mem_used_mb": 6682,
+          "swap_used_mb": 0,
+          "proc_rss_mb": 1387,
+          "ffmpeg_rss_mb": 4524,
+          "disk_free_mb": 82458,
+          "stage": "scene",
+          "minute": 35.4
+        },
+        {
+          "mem_free_mb": 13763,
+          "mem_used_mb": 2220,
+          "swap_used_mb": 0,
+          "proc_rss_mb": 1387,
+          "disk_free_mb": 82465,
+          "stage": "scene 8 clip",
+          "minute": 35.5
+        },
+        {
+          "mem_free_mb": 13763,
+          "mem_used_mb": 2220,
+          "swap_used_mb": 0,
+          "proc_rss_mb": 1387,
+          "disk_free_mb": 82465,
+          "stage": "scene 9 narration",
+          "minute": 35.5
+        },
+        {
+          "mem_free_mb": 13682,
+          "mem_used_mb": 2301,
+          "swap_used_mb": 0,
+          "proc_rss_mb": 1387,
+          "disk_free_mb": 82460,
+          "stage": "scene 10 clip",
+          "minute": 35.6
+        },
+        {
+          "mem_free_mb": 13676,
+          "mem_used_mb": 2307,
+          "swap_used_mb": 0,
+          "proc_rss_mb": 1387,
+          "disk_free_mb": 82460,
+          "stage": "scene",
+          "minute": 35.7
+        },
+        {
+          "mem_free_mb": 12009,
+          "mem_used_mb": 3974,
+          "swap_used_mb": 0,
+          "proc_rss_mb": 1388,
+          "ffmpeg_rss_mb": 1811,
+          "disk_free_mb": 82455,
+          "stage": "scene",
+          "minute": 36.0
+        },
+        {
+          "mem_free_mb": 9170,
+          "mem_used_mb": 6813,
+          "swap_used_mb": 0,
+          "proc_rss_mb": 1388,
+          "ffmpeg_rss_mb": 4658,
+          "disk_free_mb": 82453,
+          "stage": "scene",
+          "minute": 36.4
+        },
+        {
+          "mem_free_mb": 13789,
+          "mem_used_mb": 2194,
+          "swap_used_mb": 0,
+          "proc_rss_mb": 1388,
+          "disk_free_mb": 82452,
+          "stage": "scene",
+          "minute": 36.7
+        },
+        {
+          "mem_free_mb": 8124,
+          "mem_used_mb": 7859,
+          "swap_used_mb": 0,
+          "proc_rss_mb": 1388,
+          "ffmpeg_rss_mb": 5687,
+          "disk_free_mb": 82447,
+          "stage": "scene",
+          "minute": 37.0
+        },
+        {
+          "mem_free_mb": 7576,
+          "mem_used_mb": 8407,
+          "swap_used_mb": 0,
+          "proc_rss_mb": 1388,
+          "ffmpeg_rss_mb": 6271,
+          "disk_free_mb": 82443,
+          "stage": "scene",
+          "minute": 37.4
+        },
+        {
+          "mem_free_mb": 13228,
+          "mem_used_mb": 2755,
+          "swap_used_mb": 0,
+          "proc_rss_mb": 1388,
+          "disk_free_mb": 82441,
+          "stage": "scene 11 clip",
+          "minute": 37.6
+        },
+        {
+          "mem_free_mb": 13228,
+          "mem_used_mb": 2755,
+          "swap_used_mb": 0,
+          "proc_rss_mb": 1388,
+          "disk_free_mb": 82441,
+          "stage": "scene 12 question",
+          "minute": 37.6
+        },
+        {
+          "mem_free_mb": 12807,
+          "mem_used_mb": 3176,
+          "swap_used_mb": 0,
+          "proc_rss_mb": 1389,
+          "ffmpeg_rss_mb": 980,
+          "disk_free_mb": 82431,
+          "stage": "scene",
+          "minute": 37.7
+        },
+        {
+          "mem_free_mb": 13482,
+          "mem_used_mb": 2501,
+          "swap_used_mb": 0,
+          "proc_rss_mb": 1389,
+          "disk_free_mb": 82430,
+          "stage": "join",
+          "minute": 37.8
+        },
+        {
+          "mem_free_mb": 12870,
+          "mem_used_mb": 3113,
+          "swap_used_mb": 0,
+          "proc_rss_mb": 1389,
+          "ffmpeg_rss_mb": 950,
+          "disk_free_mb": 82425,
+          "stage": "join",
+          "minute": 38.0
+        },
+        {
+          "mem_free_mb": 12654,
+          "mem_used_mb": 3329,
+          "swap_used_mb": 0,
+          "proc_rss_mb": 1389,
+          "ffmpeg_rss_mb": 1174,
+          "disk_free_mb": 82416,
+          "stage": "join",
           "minute": 38.4
         },
         {
-          "mem_free_mb": 13784,
-          "mem_used_mb": 2199,
+          "mem_free_mb": 12553,
+          "mem_used_mb": 3430,
           "swap_used_mb": 0,
-          "proc_rss_mb": 1391,
-          "ffmpeg_rss_mb": 31,
-          "disk_free_mb": 82571,
-          "stage": "figures",
+          "proc_rss_mb": 1389,
+          "ffmpeg_rss_mb": 1266,
+          "disk_free_mb": 82404,
+          "stage": "join",
           "minute": 38.7
         },
         {
-          "mem_free_mb": 13784,
-          "mem_used_mb": 2199,
+          "mem_free_mb": 13797,
+          "mem_used_mb": 2186,
+          "swap_used_mb": 0,
+          "proc_rss_mb": 1389,
+          "disk_free_mb": 82888,
+          "stage": "final",
+          "minute": 38.8
+        },
+        {
+          "mem_free_mb": 13003,
+          "mem_used_mb": 2980,
           "swap_used_mb": 0,
           "proc_rss_mb": 1391,
-          "ffmpeg_rss_mb": 31,
-          "disk_free_mb": 82571,
-          "stage": "figures",
+          "ffmpeg_rss_mb": 819,
+          "disk_free_mb": 82881,
+          "stage": "final",
           "minute": 39.0
         },
         {
-          "mem_free_mb": 13784,
-          "mem_used_mb": 2199,
+          "mem_free_mb": 13012,
+          "mem_used_mb": 2971,
           "swap_used_mb": 0,
           "proc_rss_mb": 1391,
-          "ffmpeg_rss_mb": 31,
-          "disk_free_mb": 82571,
-          "stage": "figures",
+          "ffmpeg_rss_mb": 821,
+          "disk_free_mb": 82869,
+          "stage": "final",
           "minute": 39.4
         },
         {
-          "mem_free_mb": 13733,
-          "mem_used_mb": 2250,
+          "mem_free_mb": 13789,
+          "mem_used_mb": 2194,
           "swap_used_mb": 0,
           "proc_rss_mb": 1391,
-          "ffmpeg_rss_mb": 30,
-          "disk_free_mb": 82571,
-          "stage": "figures",
+          "disk_free_mb": 82857,
+          "stage": "quality",
           "minute": 39.7
-        },
-        {
-          "mem_free_mb": 13778,
-          "mem_used_mb": 2205,
-          "swap_used_mb": 0,
-          "proc_rss_mb": 1391,
-          "ffmpeg_rss_mb": 37,
-          "disk_free_mb": 82571,
-          "stage": "figures",
-          "minute": 40.0
-        },
-        {
-          "mem_free_mb": 13712,
-          "mem_used_mb": 2271,
-          "swap_used_mb": 0,
-          "proc_rss_mb": 1391,
-          "disk_free_mb": 82570,
-          "stage": "figures",
-          "minute": 40.4
-        },
-        {
-          "mem_free_mb": 13761,
-          "mem_used_mb": 2222,
-          "swap_used_mb": 0,
-          "proc_rss_mb": 1391,
-          "disk_free_mb": 82570,
-          "stage": "scene 0 title_card",
-          "minute": 40.7
         },
         {
           "mem_free_mb": 13768,
           "mem_used_mb": 2215,
           "swap_used_mb": 0,
           "proc_rss_mb": 1391,
-          "disk_free_mb": 82570,
-          "stage": "scene",
-          "minute": 40.7
-        },
-        {
-          "mem_free_mb": 13493,
-          "mem_used_mb": 2490,
-          "swap_used_mb": 0,
-          "proc_rss_mb": 1412,
-          "disk_free_mb": 82559,
-          "stage": "scene 1 narration",
-          "minute": 40.9
-        },
-        {
-          "mem_free_mb": 13135,
-          "mem_used_mb": 2848,
-          "swap_used_mb": 0,
-          "proc_rss_mb": 1412,
-          "ffmpeg_rss_mb": 666,
-          "disk_free_mb": 82547,
-          "stage": "scene",
-          "minute": 41.0
-        },
-        {
-          "mem_free_mb": 13706,
-          "mem_used_mb": 2277,
-          "swap_used_mb": 0,
-          "proc_rss_mb": 1412,
-          "disk_free_mb": 82546,
-          "stage": "scene 2 clip",
-          "minute": 41.2
-        },
-        {
-          "mem_free_mb": 13641,
-          "mem_used_mb": 2342,
-          "swap_used_mb": 0,
-          "proc_rss_mb": 1511,
-          "ffmpeg_rss_mb": 49,
-          "disk_free_mb": 82546,
-          "stage": "scene",
-          "minute": 41.4
-        },
-        {
-          "mem_free_mb": 11286,
-          "mem_used_mb": 4697,
-          "swap_used_mb": 0,
-          "proc_rss_mb": 1528,
-          "ffmpeg_rss_mb": 2403,
-          "disk_free_mb": 82538,
-          "stage": "scene",
-          "minute": 41.7
-        },
-        {
-          "mem_free_mb": 13542,
-          "mem_used_mb": 2442,
-          "swap_used_mb": 0,
-          "proc_rss_mb": 1528,
-          "disk_free_mb": 82537,
-          "stage": "scene 3 narration",
-          "minute": 41.8
-        },
-        {
-          "mem_free_mb": 13532,
-          "mem_used_mb": 2451,
-          "swap_used_mb": 0,
-          "proc_rss_mb": 1528,
-          "disk_free_mb": 82530,
-          "stage": "scene 4 clip",
-          "minute": 42.0
-        },
-        {
-          "mem_free_mb": 13501,
-          "mem_used_mb": 2482,
-          "swap_used_mb": 0,
-          "proc_rss_mb": 1528,
-          "ffmpeg_rss_mb": 106,
-          "disk_free_mb": 82530,
-          "stage": "scene",
-          "minute": 42.0
-        },
-        {
-          "mem_free_mb": 11484,
-          "mem_used_mb": 4499,
-          "swap_used_mb": 0,
-          "proc_rss_mb": 1776,
-          "ffmpeg_rss_mb": 1965,
-          "disk_free_mb": 82526,
-          "stage": "scene",
-          "minute": 42.4
-        },
-        {
-          "mem_free_mb": 10377,
-          "mem_used_mb": 5606,
-          "swap_used_mb": 0,
-          "proc_rss_mb": 1776,
-          "ffmpeg_rss_mb": 3046,
-          "disk_free_mb": 82525,
-          "stage": "scene",
-          "minute": 42.7
-        },
-        {
-          "mem_free_mb": 13383,
-          "mem_used_mb": 2600,
-          "swap_used_mb": 0,
-          "proc_rss_mb": 1776,
-          "disk_free_mb": 82524,
-          "stage": "scene 5 narration",
-          "minute": 42.9
-        },
-        {
-          "mem_free_mb": 12747,
-          "mem_used_mb": 3237,
-          "swap_used_mb": 0,
-          "proc_rss_mb": 1776,
-          "ffmpeg_rss_mb": 700,
-          "disk_free_mb": 82517,
-          "stage": "scene",
-          "minute": 43.0
-        },
-        {
-          "mem_free_mb": 13351,
-          "mem_used_mb": 2632,
-          "swap_used_mb": 0,
-          "proc_rss_mb": 1776,
-          "disk_free_mb": 82516,
-          "stage": "scene 6 narration",
-          "minute": 43.1
-        },
-        {
-          "mem_free_mb": 13276,
-          "mem_used_mb": 2707,
-          "swap_used_mb": 0,
-          "proc_rss_mb": 1776,
-          "disk_free_mb": 82512,
-          "stage": "scene 7 clip",
-          "minute": 43.2
-        },
-        {
-          "mem_free_mb": 13149,
-          "mem_used_mb": 2835,
-          "swap_used_mb": 0,
-          "proc_rss_mb": 1776,
-          "ffmpeg_rss_mb": 90,
-          "disk_free_mb": 82512,
-          "stage": "scene",
-          "minute": 43.4
-        },
-        {
-          "mem_free_mb": 6416,
-          "mem_used_mb": 9567,
-          "swap_used_mb": 0,
-          "proc_rss_mb": 1777,
-          "ffmpeg_rss_mb": 7007,
-          "disk_free_mb": 82508,
-          "stage": "scene",
-          "minute": 43.7
-        },
-        {
-          "mem_free_mb": 6378,
-          "mem_used_mb": 9605,
-          "swap_used_mb": 0,
-          "proc_rss_mb": 1777,
-          "ffmpeg_rss_mb": 7046,
-          "disk_free_mb": 82507,
-          "stage": "scene",
-          "minute": 44.0
-        },
-        {
-          "mem_free_mb": 13197,
-          "mem_used_mb": 2786,
-          "swap_used_mb": 0,
-          "proc_rss_mb": 1777,
-          "ffmpeg_rss_mb": 99,
-          "disk_free_mb": 82506,
-          "stage": "scene",
-          "minute": 44.4
-        },
-        {
-          "mem_free_mb": 13346,
-          "mem_used_mb": 2637,
-          "swap_used_mb": 0,
-          "proc_rss_mb": 1777,
-          "ffmpeg_rss_mb": 65,
-          "disk_free_mb": 82506,
-          "stage": "scene",
-          "minute": 44.7
-        },
-        {
-          "mem_free_mb": 9026,
-          "mem_used_mb": 6957,
-          "swap_used_mb": 0,
-          "proc_rss_mb": 1780,
-          "ffmpeg_rss_mb": 4423,
-          "disk_free_mb": 82500,
-          "stage": "scene",
-          "minute": 45.0
-        },
-        {
-          "mem_free_mb": 9037,
-          "mem_used_mb": 6946,
-          "swap_used_mb": 0,
-          "proc_rss_mb": 1780,
-          "ffmpeg_rss_mb": 4396,
-          "disk_free_mb": 82497,
-          "stage": "scene",
-          "minute": 45.4
-        },
-        {
-          "mem_free_mb": 13290,
-          "mem_used_mb": 2693,
-          "swap_used_mb": 0,
-          "proc_rss_mb": 1780,
-          "disk_free_mb": 82496,
-          "stage": "scene",
-          "minute": 45.7
-        },
-        {
-          "mem_free_mb": 10815,
-          "mem_used_mb": 5168,
-          "swap_used_mb": 0,
-          "proc_rss_mb": 1780,
-          "ffmpeg_rss_mb": 2615,
-          "disk_free_mb": 82496,
-          "stage": "scene",
-          "minute": 46.0
-        },
-        {
-          "mem_free_mb": 10784,
-          "mem_used_mb": 5199,
-          "swap_used_mb": 0,
-          "proc_rss_mb": 1780,
-          "ffmpeg_rss_mb": 2645,
-          "disk_free_mb": 82495,
-          "stage": "scene",
-          "minute": 46.4
-        },
-        {
-          "mem_free_mb": 13399,
-          "mem_used_mb": 2584,
-          "swap_used_mb": 0,
-          "proc_rss_mb": 1780,
-          "disk_free_mb": 82494,
-          "stage": "scene",
-          "minute": 46.7
-        },
-        {
-          "mem_free_mb": 11014,
-          "mem_used_mb": 4969,
-          "swap_used_mb": 0,
-          "proc_rss_mb": 1780,
-          "ffmpeg_rss_mb": 2430,
-          "disk_free_mb": 82494,
-          "stage": "scene",
-          "minute": 47.0
-        },
-        {
-          "mem_free_mb": 9003,
-          "mem_used_mb": 6980,
-          "swap_used_mb": 0,
-          "proc_rss_mb": 1780,
-          "ffmpeg_rss_mb": 4434,
-          "disk_free_mb": 82491,
-          "stage": "scene",
-          "minute": 47.4
-        },
-        {
-          "mem_free_mb": 13366,
-          "mem_used_mb": 2617,
-          "swap_used_mb": 0,
-          "proc_rss_mb": 1780,
-          "disk_free_mb": 82496,
-          "stage": "scene 8 clip",
-          "minute": 47.6
-        },
-        {
-          "mem_free_mb": 13366,
-          "mem_used_mb": 2617,
-          "swap_used_mb": 0,
-          "proc_rss_mb": 1780,
-          "disk_free_mb": 82496,
-          "stage": "scene 9 narration",
-          "minute": 47.6
-        },
-        {
-          "mem_free_mb": 12810,
-          "mem_used_mb": 3173,
-          "swap_used_mb": 0,
-          "proc_rss_mb": 1780,
-          "ffmpeg_rss_mb": 640,
-          "disk_free_mb": 82492,
-          "stage": "scene",
-          "minute": 47.7
-        },
-        {
-          "mem_free_mb": 13152,
-          "mem_used_mb": 2831,
-          "swap_used_mb": 0,
-          "proc_rss_mb": 1780,
-          "disk_free_mb": 82492,
-          "stage": "scene 10 clip",
-          "minute": 47.7
-        },
-        {
-          "mem_free_mb": 13340,
-          "mem_used_mb": 2643,
-          "swap_used_mb": 0,
-          "proc_rss_mb": 1780,
-          "ffmpeg_rss_mb": 71,
-          "disk_free_mb": 82492,
-          "stage": "scene",
-          "minute": 48.0
-        },
-        {
-          "mem_free_mb": 9128,
-          "mem_used_mb": 6855,
-          "swap_used_mb": 0,
-          "proc_rss_mb": 1782,
-          "ffmpeg_rss_mb": 4315,
-          "disk_free_mb": 82487,
-          "stage": "scene",
-          "minute": 48.4
-        },
-        {
-          "mem_free_mb": 8972,
-          "mem_used_mb": 7011,
-          "swap_used_mb": 0,
-          "proc_rss_mb": 1785,
-          "ffmpeg_rss_mb": 4457,
-          "disk_free_mb": 82485,
-          "stage": "scene",
-          "minute": 48.7
-        },
-        {
-          "mem_free_mb": 13394,
-          "mem_used_mb": 2589,
-          "swap_used_mb": 0,
-          "proc_rss_mb": 1785,
-          "disk_free_mb": 82485,
-          "stage": "scene",
-          "minute": 49.0
-        },
-        {
-          "mem_free_mb": 7870,
-          "mem_used_mb": 8113,
-          "swap_used_mb": 0,
-          "proc_rss_mb": 1785,
-          "ffmpeg_rss_mb": 5552,
-          "disk_free_mb": 82481,
-          "stage": "scene",
-          "minute": 49.4
-        },
-        {
-          "mem_free_mb": 7295,
-          "mem_used_mb": 8688,
-          "swap_used_mb": 0,
-          "proc_rss_mb": 1785,
-          "ffmpeg_rss_mb": 6141,
-          "disk_free_mb": 82478,
-          "stage": "scene",
-          "minute": 49.7
-        },
-        {
-          "mem_free_mb": 13371,
-          "mem_used_mb": 2612,
-          "swap_used_mb": 0,
-          "proc_rss_mb": 1785,
-          "disk_free_mb": 82476,
-          "stage": "scene",
-          "minute": 50.0
-        },
-        {
-          "mem_free_mb": 13378,
-          "mem_used_mb": 2605,
-          "swap_used_mb": 0,
-          "proc_rss_mb": 1785,
-          "disk_free_mb": 82476,
-          "stage": "scene 11 clip",
-          "minute": 50.1
-        },
-        {
-          "mem_free_mb": 13378,
-          "mem_used_mb": 2605,
-          "swap_used_mb": 0,
-          "proc_rss_mb": 1785,
-          "disk_free_mb": 82476,
-          "stage": "scene 12 question",
-          "minute": 50.1
-        },
-        {
-          "mem_free_mb": 12521,
-          "mem_used_mb": 3462,
-          "swap_used_mb": 0,
-          "proc_rss_mb": 1786,
-          "ffmpeg_rss_mb": 908,
-          "disk_free_mb": 82465,
-          "stage": "scene",
-          "minute": 50.4
-        },
-        {
-          "mem_free_mb": 13011,
-          "mem_used_mb": 2972,
-          "swap_used_mb": 0,
-          "proc_rss_mb": 1786,
-          "disk_free_mb": 82464,
-          "stage": "join",
-          "minute": 50.4
-        },
-        {
-          "mem_free_mb": 12346,
-          "mem_used_mb": 3637,
-          "swap_used_mb": 0,
-          "proc_rss_mb": 1786,
-          "ffmpeg_rss_mb": 1091,
-          "disk_free_mb": 82459,
-          "stage": "join",
-          "minute": 50.7
-        },
-        {
-          "mem_free_mb": 12150,
-          "mem_used_mb": 3833,
-          "swap_used_mb": 0,
-          "proc_rss_mb": 1786,
-          "ffmpeg_rss_mb": 1284,
-          "disk_free_mb": 82453,
-          "stage": "join",
-          "minute": 51.0
-        },
-        {
-          "mem_free_mb": 12792,
-          "mem_used_mb": 3191,
-          "swap_used_mb": 0,
-          "proc_rss_mb": 1786,
-          "ffmpeg_rss_mb": 650,
-          "disk_free_mb": 82464,
-          "stage": "join",
-          "minute": 51.4
-        },
-        {
-          "mem_free_mb": 12700,
-          "mem_used_mb": 3283,
-          "swap_used_mb": 0,
-          "proc_rss_mb": 1786,
-          "ffmpeg_rss_mb": 750,
-          "disk_free_mb": 82457,
-          "stage": "join",
-          "minute": 51.7
-        },
-        {
-          "mem_free_mb": 12666,
-          "mem_used_mb": 3317,
-          "swap_used_mb": 0,
-          "proc_rss_mb": 1786,
-          "ffmpeg_rss_mb": 785,
-          "disk_free_mb": 82453,
-          "stage": "join",
-          "minute": 52.0
-        },
-        {
-          "mem_free_mb": 13372,
-          "mem_used_mb": 2611,
-          "swap_used_mb": 0,
-          "proc_rss_mb": 1786,
-          "disk_free_mb": 82916,
-          "stage": "final",
-          "minute": 52.1
-        },
-        {
-          "mem_free_mb": 12577,
-          "mem_used_mb": 3406,
-          "swap_used_mb": 0,
-          "proc_rss_mb": 1788,
-          "ffmpeg_rss_mb": 822,
-          "disk_free_mb": 82910,
-          "stage": "final",
-          "minute": 52.4
-        },
-        {
-          "mem_free_mb": 12552,
-          "mem_used_mb": 3431,
-          "swap_used_mb": 0,
-          "proc_rss_mb": 1788,
-          "ffmpeg_rss_mb": 857,
-          "disk_free_mb": 82903,
-          "stage": "final",
-          "minute": 52.7
-        },
-        {
-          "mem_free_mb": 13385,
-          "mem_used_mb": 2598,
-          "swap_used_mb": 0,
-          "proc_rss_mb": 1788,
-          "disk_free_mb": 82900,
+          "disk_free_mb": 82857,
           "stage": "quality",
-          "minute": 52.9
+          "minute": 39.7
+        },
+        {
+          "mem_free_mb": 13808,
+          "mem_used_mb": 2175,
+          "swap_used_mb": 0,
+          "proc_rss_mb": 1391,
+          "disk_free_mb": 82827,
+          "stage": "gif",
+          "minute": 39.9
         }
       ]
     }
@@ -1574,7 +1576,7 @@
       "aligned": true
     }
   ],
-  "rendered_at": "2026-12-11T12:42:39.117706+00:00",
+  "rendered_at": "2026-12-11T14:33:12.667549+00:00",
   "cost_renders": [
     {
       "claude": {
@@ -1597,8 +1599,1876 @@
       "tts": 0.05929,
       "proxy_bytes": 92962231,
       "at": "2026-12-11T12:42:39.117747+00:00"
+    },
+    {
+      "claude": {
+        "claude-haiku-5-5": 0.02798,
+        "claude-sonnet-5": 0.12825,
+        "claude-opus-5-5": 0.03526
+      },
+      "gemini": 0.1366,
+      "tts": 0.05859,
+      "proxy_bytes": 66744246,
+      "at": "2026-12-11T14:33:12.667591+00:00"
     }
   ],
   "render_attempts": 0,
-  "render_error": "الريل أقصر من المتوقع: 119.7 ث بدل 196.6 ث — الضمّ: صورة 119.666667 صوت 119.663667 إطارات 119.6 · أُعيد الضمّ بلا انتقالات: {'short': 105.58, 'expected': 193.11, 'scene': 7, 'kind': 'panel'}"
+  "reel_file": "reels/2026-12-11/9e30a3fd8dd0.mp4",
+  "reel_gif": "reels/2026-12-11/9e30a3fd8dd0.gif",
+  "duration_seconds": 194.4,
+  "render_version": 106,
+  "reel_music": "nastelbom-news-news-2-473288.mp3",
+  "render_sources": "القناة 14، فرانس 24 عربي، إيران إنترناشيونال، AlArabiya العربية، الجزيرة",
+  "render_crops": {
+    "2": {
+      "x": 309,
+      "source": "speaker_vision",
+      "speaker_score": 0.48,
+      "tracks": 4,
+      "vision": {
+        "pick": 3,
+        "agree": 3,
+        "archive": [
+          1,
+          2,
+          4
+        ]
+      },
+      "gate": {
+        "start": 1.0,
+        "end": 10.92,
+        "source": "edges",
+        "edges": [
+          "neighbor",
+          "valley"
+        ],
+        "fade": 0.03
+      },
+      "exact": {
+        "t0": 6724.74,
+        "t1": 6734.04,
+        "ratio": 0.882,
+        "source": "words",
+        "saved": true
+      },
+      "faces": {
+        "samples": [
+          [
+            1.21,
+            461
+          ],
+          [
+            1.56,
+            459
+          ],
+          [
+            1.91,
+            457
+          ],
+          [
+            2.26,
+            406
+          ],
+          [
+            2.61,
+            407
+          ],
+          [
+            2.96,
+            407
+          ],
+          [
+            3.31,
+            407
+          ],
+          [
+            3.66,
+            402
+          ],
+          [
+            4.01,
+            406
+          ],
+          [
+            4.36,
+            407
+          ],
+          [
+            4.71,
+            404
+          ],
+          [
+            5.06,
+            405
+          ],
+          [
+            5.41,
+            402
+          ],
+          [
+            5.76,
+            404
+          ],
+          [
+            6.11,
+            406
+          ],
+          [
+            6.46,
+            409
+          ],
+          [
+            6.81,
+            450
+          ],
+          [
+            7.16,
+            443
+          ],
+          [
+            7.51,
+            431
+          ],
+          [
+            7.86,
+            412
+          ],
+          [
+            8.21,
+            400
+          ],
+          [
+            8.56,
+            400
+          ],
+          [
+            8.91,
+            404
+          ],
+          [
+            9.26,
+            407
+          ],
+          [
+            9.61,
+            430
+          ],
+          [
+            9.96,
+            444
+          ],
+          [
+            10.31,
+            444
+          ]
+        ],
+        "cuts": [],
+        "identity": {
+          "ref": 44,
+          "matched": 44,
+          "path": 0,
+          "single": 0
+        }
+      },
+      "panel_q": "c0",
+      "tile_crop": null,
+      "frame_crop": {
+        "x": 332,
+        "y": 0,
+        "w": 256,
+        "h": 298,
+        "mode": "full_height"
+      },
+      "bars": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "ticker": false,
+      "lower_graphics": {
+        "top": 0.62,
+        "source": "model",
+        "clamped": false,
+        "frames": [
+          0.64,
+          0.64,
+          0.79
+        ]
+      },
+      "follow": {
+        "keys": [
+          [
+            0.0,
+            332
+          ],
+          [
+            2.26,
+            332
+          ],
+          [
+            3.06,
+            280
+          ]
+        ],
+        "moves": 1
+      },
+      "quote_sync": "words",
+      "quote_mode": "line",
+      "frame_check": {
+        "samples": 23,
+        "lost": []
+      }
+    },
+    "4": {
+      "x": 399,
+      "source": "speaker",
+      "speaker_score": 0.71,
+      "tracks": 1,
+      "gate": {
+        "start": 2.45,
+        "end": 21.64,
+        "source": "edges",
+        "edges": [
+          "valley",
+          "valley",
+          "language"
+        ],
+        "fade": 0.03
+      },
+      "exact": {
+        "t0": 4950.82,
+        "t1": 4971.36,
+        "ratio": 0.931,
+        "source": "words",
+        "saved": true
+      },
+      "faces": {
+        "samples": [
+          [
+            2.647,
+            606
+          ],
+          [
+            3.18,
+            598
+          ],
+          [
+            3.713,
+            598
+          ],
+          [
+            4.247,
+            597
+          ],
+          [
+            4.78,
+            596
+          ],
+          [
+            5.313,
+            600
+          ],
+          [
+            5.847,
+            599
+          ],
+          [
+            6.38,
+            598
+          ],
+          [
+            6.913,
+            603
+          ],
+          [
+            7.447,
+            596
+          ],
+          [
+            7.98,
+            591
+          ],
+          [
+            8.513,
+            601
+          ],
+          [
+            9.047,
+            601
+          ],
+          [
+            9.58,
+            602
+          ],
+          [
+            10.113,
+            602
+          ],
+          [
+            10.647,
+            601
+          ],
+          [
+            11.18,
+            599
+          ],
+          [
+            11.713,
+            598
+          ],
+          [
+            12.247,
+            604
+          ],
+          [
+            12.78,
+            603
+          ],
+          [
+            13.313,
+            604
+          ],
+          [
+            13.847,
+            603
+          ],
+          [
+            14.38,
+            605
+          ],
+          [
+            14.913,
+            606
+          ],
+          [
+            15.447,
+            604
+          ],
+          [
+            15.98,
+            605
+          ],
+          [
+            16.513,
+            604
+          ],
+          [
+            17.047,
+            603
+          ],
+          [
+            17.58,
+            602
+          ],
+          [
+            18.113,
+            606
+          ],
+          [
+            18.647,
+            605
+          ],
+          [
+            19.18,
+            603
+          ],
+          [
+            19.713,
+            602
+          ],
+          [
+            20.247,
+            600
+          ],
+          [
+            20.78,
+            599
+          ],
+          [
+            21.313,
+            605
+          ]
+        ],
+        "cuts": [],
+        "identity": {
+          "ref": 48,
+          "matched": 47,
+          "path": 8,
+          "single": 0
+        }
+      },
+      "panel_q": "c1",
+      "tile_crop": null,
+      "frame_crop": {
+        "x": 410,
+        "y": 0,
+        "w": 384,
+        "h": 446,
+        "mode": "full_height"
+      },
+      "bars": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "ticker": false,
+      "lower_graphics": {
+        "top": 0.62,
+        "source": "model",
+        "clamped": false,
+        "frames": [
+          0.64,
+          0.64,
+          0.79
+        ]
+      },
+      "quote_sync": "words",
+      "quote_mode": "line",
+      "frame_check": {
+        "samples": 45,
+        "lost": [
+          [
+            1.0,
+            2.0
+          ]
+        ]
+      }
+    },
+    "7": {
+      "x": 0,
+      "source": "center",
+      "quote_sync": "transcript",
+      "quote_mode": "line",
+      "gate": {
+        "start": 1.0,
+        "end": 32.0,
+        "source": "transcript"
+      },
+      "exact": {
+        "source": "line",
+        "error": "النسبة 0.419 أقل من 0.7",
+        "reason": "low_ratio",
+        "best_ratio": 0.419,
+        "heard_words": 112,
+        "heard_head": [
+          "יש",
+          "שם",
+          "פרוצי",
+          "דורות",
+          "תעזירים",
+          "ריקן",
+          "וקשה",
+          "טוב"
+        ]
+      },
+      "panel_q": 0,
+      "tile_crop": null,
+      "frame_crop": null,
+      "bars": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "ticker": false,
+      "wide": {
+        "x": 0,
+        "y": 0,
+        "w": 1080,
+        "h": 1190
+      },
+      "lower_graphics": {
+        "top": 0.62,
+        "source": "model",
+        "clamped": false,
+        "frames": [
+          0.64,
+          0.64,
+          0.79
+        ]
+      },
+      "frame_check": {
+        "samples": 64,
+        "lost": [
+          [
+            0.0,
+            31.5
+          ]
+        ]
+      },
+      "wide_after_lost": 0.98
+    },
+    "8": {
+      "x": 428,
+      "source": "speaker_vision",
+      "speaker_score": 1.0,
+      "tracks": 2,
+      "vision": {
+        "pick": 1,
+        "agree": 3,
+        "archive": [
+          2
+        ]
+      },
+      "quote_sync": "words",
+      "quote_mode": "word",
+      "gate": {
+        "start": 1.02,
+        "end": 21.51,
+        "source": "edges",
+        "edges": [
+          "valley",
+          "valley"
+        ],
+        "fade": 0.03
+      },
+      "exact": {
+        "t0": 1022.94,
+        "t1": 1043.42,
+        "ratio": 0.811,
+        "source": "words"
+      },
+      "faces": {
+        "samples": [
+          [
+            1.393,
+            564
+          ],
+          [
+            2.51,
+            581
+          ],
+          [
+            3.627,
+            270
+          ],
+          [
+            4.743,
+            260
+          ],
+          [
+            5.86,
+            590
+          ],
+          [
+            6.977,
+            257
+          ],
+          [
+            8.093,
+            261
+          ],
+          [
+            9.21,
+            593
+          ],
+          [
+            10.327,
+            616
+          ],
+          [
+            11.443,
+            604
+          ],
+          [
+            12.56,
+            639
+          ],
+          [
+            13.677,
+            628
+          ],
+          [
+            14.793,
+            641
+          ],
+          [
+            15.91,
+            635
+          ],
+          [
+            17.027,
+            624
+          ],
+          [
+            18.143,
+            635
+          ],
+          [
+            19.26,
+            626
+          ],
+          [
+            20.377,
+            257
+          ],
+          [
+            21.493,
+            264
+          ]
+        ],
+        "cuts": [
+          1.18,
+          9.94,
+          20.7
+        ],
+        "identity": {
+          "ref": 35,
+          "matched": 51,
+          "path": 4,
+          "single": 0
+        }
+      },
+      "panel_q": 0,
+      "tile_crop": null,
+      "frame_crop": {
+        "x": 356,
+        "y": 0,
+        "w": 452,
+        "h": 526,
+        "mode": "full_height"
+      },
+      "bars": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "ticker": true,
+      "lower_graphics": {
+        "top": 0.73,
+        "source": "model",
+        "clamped": false,
+        "frames": [
+          0.75,
+          0.75,
+          0.75
+        ]
+      },
+      "follow": {
+        "keys": [
+          [
+            0.0,
+            356
+          ],
+          [
+            3.627,
+            356
+          ],
+          [
+            4.427,
+            44
+          ],
+          [
+            9.21,
+            44
+          ],
+          [
+            10.01,
+            378
+          ],
+          [
+            20.377,
+            378
+          ],
+          [
+            21.177,
+            38
+          ]
+        ],
+        "moves": 3
+      },
+      "frame_check": {
+        "samples": 45,
+        "lost": [
+          [
+            0.0,
+            1.5
+          ]
+        ]
+      }
+    },
+    "10": {
+      "x": 135,
+      "source": "speaker_motion_override",
+      "speaker_score": 0.71,
+      "tracks": 2,
+      "vision": {
+        "pick": 1,
+        "agree": 2,
+        "archive": [
+          1,
+          2
+        ],
+        "overridden_by": 2
+      },
+      "gate": {
+        "start": 1.91,
+        "end": 23.01,
+        "source": "edges",
+        "edges": [
+          "valley",
+          "valley",
+          "language"
+        ],
+        "fade": 0.03
+      },
+      "exact": {
+        "t0": 772.88,
+        "t1": 794.82,
+        "ratio": 0.75,
+        "source": "words",
+        "tail_extended": 2
+      },
+      "faces": {
+        "samples": [
+          [
+            1.97,
+            322
+          ],
+          [
+            2.52,
+            338
+          ],
+          [
+            3.07,
+            337
+          ],
+          [
+            3.62,
+            336
+          ],
+          [
+            4.17,
+            338
+          ],
+          [
+            4.72,
+            337
+          ],
+          [
+            5.27,
+            332
+          ],
+          [
+            5.82,
+            332
+          ],
+          [
+            6.37,
+            335
+          ],
+          [
+            6.92,
+            334
+          ],
+          [
+            7.47,
+            334
+          ],
+          [
+            8.02,
+            333
+          ],
+          [
+            8.57,
+            333
+          ],
+          [
+            9.12,
+            336
+          ],
+          [
+            9.67,
+            332
+          ],
+          [
+            10.22,
+            336
+          ],
+          [
+            10.77,
+            338
+          ],
+          [
+            11.32,
+            324
+          ],
+          [
+            11.87,
+            644
+          ],
+          [
+            12.42,
+            664
+          ],
+          [
+            12.97,
+            661
+          ],
+          [
+            13.52,
+            661
+          ],
+          [
+            14.07,
+            659
+          ],
+          [
+            14.62,
+            660
+          ],
+          [
+            15.17,
+            658
+          ],
+          [
+            15.72,
+            657
+          ],
+          [
+            16.27,
+            663
+          ],
+          [
+            16.82,
+            658
+          ],
+          [
+            17.37,
+            662
+          ],
+          [
+            17.92,
+            660
+          ],
+          [
+            18.47,
+            660
+          ],
+          [
+            19.02,
+            661
+          ],
+          [
+            19.57,
+            660
+          ],
+          [
+            20.12,
+            663
+          ],
+          [
+            20.67,
+            658
+          ],
+          [
+            21.22,
+            663
+          ],
+          [
+            21.77,
+            668
+          ],
+          [
+            22.32,
+            1110
+          ],
+          [
+            22.87,
+            1096
+          ]
+        ],
+        "cuts": [
+          11.64
+        ],
+        "identity": {
+          "ref": 41,
+          "matched": 60,
+          "path": 0,
+          "single": 0
+        }
+      },
+      "panel_q": 1,
+      "tile_crop": null,
+      "frame_crop": {
+        "x": 104,
+        "y": 0,
+        "w": 470,
+        "h": 546,
+        "mode": "full_height"
+      },
+      "bars": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "ticker": false,
+      "lower_graphics": {
+        "top": 0.76,
+        "source": "model",
+        "clamped": false,
+        "frames": [
+          0.78,
+          0.8,
+          0.78
+        ]
+      },
+      "follow": {
+        "keys": [
+          [
+            0.0,
+            104
+          ],
+          [
+            11.639,
+            104
+          ],
+          [
+            11.64,
+            426
+          ],
+          [
+            22.32,
+            426
+          ],
+          [
+            23.12,
+            810
+          ]
+        ],
+        "moves": 2
+      },
+      "quote_sync": "words",
+      "quote_mode": "word",
+      "frame_check": {
+        "samples": 48,
+        "lost": [
+          [
+            0.0,
+            1.5
+          ],
+          [
+            22.0,
+            23.5
+          ]
+        ]
+      }
+    },
+    "11": {
+      "x": 486,
+      "source": "speaker_vision",
+      "speaker_score": 1.01,
+      "tracks": 3,
+      "vision": {
+        "pick": 1,
+        "agree": 2,
+        "archive": [
+          1,
+          2,
+          3
+        ]
+      },
+      "gate": {
+        "start": 0.91,
+        "end": 26.46,
+        "source": "edges",
+        "edges": [
+          "valley",
+          "neighbor"
+        ],
+        "fade": 0.03
+      },
+      "exact": {
+        "t0": 1010.92,
+        "t1": 1036.34,
+        "ratio": 0.855,
+        "source": "words"
+      },
+      "faces": {
+        "samples": [
+          [
+            1.313,
+            620
+          ],
+          [
+            1.88,
+            607
+          ],
+          [
+            2.447,
+            552
+          ],
+          [
+            3.013,
+            550
+          ],
+          [
+            3.58,
+            578
+          ],
+          [
+            4.147,
+            576
+          ],
+          [
+            4.713,
+            621
+          ],
+          [
+            5.28,
+            625
+          ],
+          [
+            5.847,
+            577
+          ],
+          [
+            6.413,
+            541
+          ],
+          [
+            6.98,
+            511
+          ],
+          [
+            7.547,
+            510
+          ],
+          [
+            8.113,
+            470
+          ],
+          [
+            8.68,
+            456
+          ],
+          [
+            9.247,
+            461
+          ],
+          [
+            9.813,
+            485
+          ],
+          [
+            10.38,
+            480
+          ],
+          [
+            10.947,
+            502
+          ],
+          [
+            11.513,
+            511
+          ],
+          [
+            12.08,
+            516
+          ],
+          [
+            12.647,
+            512
+          ],
+          [
+            13.213,
+            517
+          ],
+          [
+            13.78,
+            525
+          ],
+          [
+            14.347,
+            564
+          ],
+          [
+            14.913,
+            592
+          ],
+          [
+            15.48,
+            614
+          ],
+          [
+            16.047,
+            670
+          ],
+          [
+            16.613,
+            702
+          ],
+          [
+            17.18,
+            705
+          ],
+          [
+            17.747,
+            711
+          ],
+          [
+            18.313,
+            713
+          ],
+          [
+            18.88,
+            698
+          ],
+          [
+            19.447,
+            702
+          ],
+          [
+            20.013,
+            706
+          ],
+          [
+            20.58,
+            709
+          ],
+          [
+            21.147,
+            711
+          ],
+          [
+            21.713,
+            704
+          ],
+          [
+            22.28,
+            710
+          ],
+          [
+            22.847,
+            708
+          ],
+          [
+            23.413,
+            692
+          ],
+          [
+            23.98,
+            684
+          ],
+          [
+            24.547,
+            693
+          ],
+          [
+            25.113,
+            696
+          ],
+          [
+            25.68,
+            630
+          ],
+          [
+            26.247,
+            565
+          ]
+        ],
+        "cuts": [],
+        "identity": {
+          "ref": 28,
+          "matched": 46,
+          "path": 0,
+          "single": 0
+        }
+      },
+      "panel_q": 1,
+      "tile_crop": null,
+      "frame_crop": {
+        "x": 428,
+        "y": 0,
+        "w": 384,
+        "h": 446,
+        "mode": "full_height"
+      },
+      "bars": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "ticker": false,
+      "lower_graphics": {
+        "top": 0.62,
+        "source": "model",
+        "clamped": false,
+        "frames": [
+          0.64,
+          0.64,
+          0.79
+        ]
+      },
+      "follow": {
+        "keys": [
+          [
+            0.0,
+            428
+          ],
+          [
+            2.447,
+            428
+          ],
+          [
+            3.247,
+            360
+          ],
+          [
+            4.713,
+            360
+          ],
+          [
+            5.513,
+            428
+          ],
+          [
+            6.98,
+            428
+          ],
+          [
+            7.78,
+            320
+          ],
+          [
+            14.913,
+            320
+          ],
+          [
+            15.713,
+            422
+          ]
+        ],
+        "moves": 4
+      },
+      "quote_sync": "words",
+      "quote_mode": "line",
+      "frame_check": {
+        "samples": 55,
+        "lost": [
+          [
+            17.5,
+            18.5
+          ],
+          [
+            19.5,
+            23.0
+          ]
+        ]
+      }
+    },
+    "closing": {
+      "source": "continuous"
+    }
+  },
+  "render_speakers": {
+    "2": {
+      "accepted": false,
+      "source": "library"
+    },
+    "4": {
+      "accepted": false,
+      "source": "library"
+    },
+    "7": {
+      "accepted": false,
+      "source": "gemini"
+    },
+    "8": {
+      "name_original": "",
+      "name_arabic": "",
+      "role_arabic": "",
+      "is_presenter": false,
+      "frames_agreeing": 0,
+      "rejected": "",
+      "accepted": false
+    },
+    "10": {
+      "accepted": false,
+      "source": "gemini"
+    },
+    "11": {
+      "accepted": false,
+      "source": "gemini"
+    }
+  },
+  "render_roster_errors": {
+    "sAzyR5UsmjM": "no_transcript"
+  },
+  "render_map_errors": {
+    "sAzyR5UsmjM": "تجاوز التنزيل 480 ثانية"
+  },
+  "render_maps": [
+    {
+      "scene": 1,
+      "sentence": 0,
+      "map": "القدس",
+      "skipped": [
+        "not_in_sentence:إسرائيل"
+      ]
+    },
+    {
+      "scene": 3,
+      "sentence": 0,
+      "auto": true,
+      "map": "إسرائيل"
+    }
+  ],
+  "render_figures": [
+    {
+      "scene": 1,
+      "sentence": 1,
+      "name": "أحمد الطيبي",
+      "how": "plan",
+      "rejected": "small",
+      "tried": 6
+    },
+    {
+      "scene": 5,
+      "sentence": 0,
+      "name": "غادي آيزنكوت",
+      "how": "auto",
+      "source": "event",
+      "channel": "القناة 14",
+      "video_id": "QVABG_FHqRU"
+    }
+  ],
+  "render_gemini_speakers": [
+    {
+      "point_id": "11e7ec58444c",
+      "video_id": "QVABG_FHqRU",
+      "start": 2711.0,
+      "end": 2742.0,
+      "name": "يوتام زيمري",
+      "source": "introduced",
+      "is_host": false,
+      "applied": true
+    },
+    {
+      "point_id": "00e75c33c24f",
+      "video_id": "QVABG_FHqRU",
+      "start": 1010.9,
+      "end": 1036.3,
+      "name": "موشيه كوهين إليا",
+      "source": "chyron",
+      "is_host": false,
+      "applied": true
+    },
+    {
+      "point_id": "55e3d3107be9",
+      "video_id": "sAzyR5UsmjM",
+      "start": 1022.9,
+      "end": 1043.4,
+      "name": "",
+      "applied": false
+    },
+    {
+      "point_id": "c91fd2f0f007",
+      "video_id": "ZTGKsRbVeHc",
+      "start": 772.9,
+      "end": 794.8,
+      "name": "مئیر جاودانفر",
+      "source": "chyron",
+      "is_host": false,
+      "applied": true
+    }
+  ],
+  "render_gemini_cost": 0.1366,
+  "render_bg_track": {
+    "continuous": true,
+    "pieces": [
+      {
+        "t0": 0.0,
+        "t1": 6.0,
+        "src": "footage",
+        "video_id": "1tkYgy46Sxk",
+        "start": 333.0,
+        "channel": "AlArabiya العربية",
+        "how": "hook"
+      },
+      {
+        "t0": 6.0,
+        "t1": 15.36,
+        "src": "footage",
+        "video_id": "1tkYgy46Sxk",
+        "start": 106,
+        "channel": "AlArabiya العربية",
+        "how": "spare",
+        "joined": false
+      },
+      {
+        "t0": 15.36,
+        "t1": 20.24,
+        "src": "footage",
+        "video_id": "1tkYgy46Sxk",
+        "start": 57.61,
+        "channel": "AlArabiya العربية",
+        "how": "assigned",
+        "joined": false
+      },
+      {
+        "t0": 20.24,
+        "t1": 31.19,
+        "src": "footage",
+        "video_id": "1tkYgy46Sxk",
+        "start": 70,
+        "channel": "AlArabiya العربية",
+        "how": "spare",
+        "joined": false
+      },
+      {
+        "t0": 31.19,
+        "t1": 40.84,
+        "src": "footage",
+        "video_id": "1tkYgy46Sxk",
+        "start": 302,
+        "channel": "AlArabiya العربية",
+        "how": "spare",
+        "joined": false
+      },
+      {
+        "t0": 40.84,
+        "t1": 49.2,
+        "src": "footage",
+        "video_id": "1tkYgy46Sxk",
+        "start": 86,
+        "channel": "AlArabiya العربية",
+        "how": "spare",
+        "joined": false
+      },
+      {
+        "t0": 49.2,
+        "t1": 53.4,
+        "src": "footage",
+        "video_id": "1tkYgy46Sxk",
+        "start": 265.02,
+        "channel": "AlArabiya العربية",
+        "how": "assigned",
+        "joined": false
+      },
+      {
+        "t0": 53.4,
+        "t1": 58.8,
+        "src": "footage",
+        "video_id": "EIn6MnLqTG4",
+        "start": 86.6,
+        "channel": "الجزيرة",
+        "how": "assigned"
+      }
+    ],
+    "base": 58.8,
+    "need": 200.0
+  },
+  "render_library_trusted": {
+    "ca4ce71c3d4a": "chyron",
+    "146a0a9a1f1b": "chyron"
+  },
+  "render_screen_check": [
+    {
+      "point_id": "ca4ce71c3d4a",
+      "verdict": "shown",
+      "yes": 5,
+      "no": 0,
+      "n": 5,
+      "what": ""
+    },
+    {
+      "point_id": "146a0a9a1f1b",
+      "verdict": "shown",
+      "yes": 5,
+      "no": 0,
+      "n": 5,
+      "what": ""
+    },
+    {
+      "point_id": "11e7ec58444c",
+      "verdict": "absent",
+      "yes": 2,
+      "no": 3,
+      "n": 5,
+      "what": "عرض عام لقاعة الكنيست أثناء الجلسة"
+    },
+    {
+      "point_id": "55e3d3107be9",
+      "verdict": "shown",
+      "yes": 3,
+      "no": 2,
+      "n": 5,
+      "what": "استوديو مع ضيفين ولقطة لسياسي إسرائيلي يتكلم على منصة في مربع خلفي"
+    },
+    {
+      "point_id": "c91fd2f0f007",
+      "verdict": "shown",
+      "yes": 5,
+      "no": 0,
+      "n": 5,
+      "what": ""
+    },
+    {
+      "point_id": "00e75c33c24f",
+      "verdict": "shown",
+      "yes": 5,
+      "no": 0,
+      "n": 5,
+      "what": ""
+    }
+  ],
+  "render_exact_selfcheck": {
+    "ok": true,
+    "reason": ""
+  },
+  "render_sfx": [
+    {
+      "t": 20.227,
+      "effect": "enter"
+    },
+    {
+      "t": 20.967,
+      "effect": "shine"
+    },
+    {
+      "t": 30.087,
+      "effect": "exit"
+    },
+    {
+      "t": 42.31,
+      "effect": "enter"
+    },
+    {
+      "t": 43.05,
+      "effect": "shine"
+    },
+    {
+      "t": 61.44,
+      "effect": "exit"
+    },
+    {
+      "t": 70.124,
+      "effect": "riser"
+    },
+    {
+      "t": 75.65,
+      "effect": "enter"
+    },
+    {
+      "t": 76.39,
+      "effect": "shine"
+    },
+    {
+      "t": 106.47,
+      "effect": "exit"
+    },
+    {
+      "t": 107.67,
+      "effect": "enter"
+    },
+    {
+      "t": 108.41,
+      "effect": "shine"
+    },
+    {
+      "t": 128.1,
+      "effect": "exit"
+    },
+    {
+      "t": 128.492,
+      "effect": "riser"
+    },
+    {
+      "t": 135.762,
+      "effect": "enter"
+    },
+    {
+      "t": 136.502,
+      "effect": "shine"
+    },
+    {
+      "t": 156.802,
+      "effect": "exit"
+    },
+    {
+      "t": 158.702,
+      "effect": "enter"
+    },
+    {
+      "t": 159.442,
+      "effect": "shine"
+    },
+    {
+      "t": 184.192,
+      "effect": "exit"
+    }
+  ],
+  "render_broll": [
+    {
+      "scene": 1,
+      "sentence": 0,
+      "map": true
+    },
+    {
+      "scene": 1,
+      "sentence": 1,
+      "video_id": "1tkYgy46Sxk",
+      "start": 57.61,
+      "end": 62.39,
+      "channel": "AlArabiya العربية",
+      "desc": "نواب في قاعة الكنيست يجلسون في مقاعدهم · نتنياهو وآخرون في مقاعدهم داخل الكنيست · نتنياهو ونواب في مقاعدهم داخل الكنيست"
+    },
+    {
+      "scene": 3,
+      "sentence": 0,
+      "map": true
+    },
+    {
+      "scene": 5,
+      "sentence": 0,
+      "figure": true
+    },
+    {
+      "scene": 6,
+      "sentence": 0,
+      "video_id": "1tkYgy46Sxk",
+      "start": 265.025,
+      "end": 268.975,
+      "channel": "AlArabiya العربية",
+      "desc": "نواب في قاعة الكنيست يتدافعون ويتجمعون · حركة وتجمع نواب في القاعة وسط الفوضى · نواب يتزاحمون في قاعة الكنيست",
+      "fallback": true
+    },
+    {
+      "scene": 9,
+      "sentence": 0,
+      "video_id": "EIn6MnLqTG4",
+      "start": 86.6,
+      "end": 91.4,
+      "channel": "الجزيرة",
+      "desc": "أعلام إسرائيل ولافتة الكنيست أمام المبنى · أعلام إسرائيل ولافتة تحمل عنوان الجلسة أمام مبنى الكنيست · قاعة الكنيست من الأعلى والنواب في مقاعدهم",
+      "fallback": true
+    }
+  ],
+  "broll_scan": {
+    "videos": {
+      "1tkYgy46Sxk": {
+        "downloaded": 573,
+        "classified": 360,
+        "sheets": 15,
+        "kinds": {
+          "anchor": 124,
+          "studio": 70,
+          "text_heavy": 22,
+          "event_footage": 144
+        },
+        "footage_relevant": 144,
+        "footage_other": 0,
+        "chains": 12,
+        "longest": 30
+      },
+      "EIn6MnLqTG4": {
+        "downloaded": 600,
+        "classified": 360,
+        "sheets": 15,
+        "kinds": {
+          "anchor": 154,
+          "event_footage": 44,
+          "text_heavy": 24,
+          "studio": 44,
+          "other": 2,
+          "graphic": 92
+        },
+        "footage_relevant": 34,
+        "footage_other": 10,
+        "chains": 3,
+        "longest": 26
+      }
+    },
+    "sheets_used": 30,
+    "chains": [
+      {
+        "video_id": "1tkYgy46Sxk",
+        "start": 54,
+        "end": 66,
+        "desc": "نواب في قاعة الكنيست يجلسون في مقاعدهم · نتنياهو وآخرون في مقاعدهم داخل الكنيست · نتنياهو ونواب في مقاعدهم داخل الكنيست",
+        "channel": "AlArabiya العربية",
+        "relevant": true
+      },
+      {
+        "video_id": "1tkYgy46Sxk",
+        "start": 70,
+        "end": 84,
+        "desc": "نواب يجلسون ويتحركون في القاعة، ومنهم حاخامات بلباس تقليدي · نواب في قاعة الكنيست يتجمعون ويتحدثون · نواب يتحدثون في مقاعد الكنيست",
+        "channel": "AlArabiya العربية",
+        "relevant": true
+      },
+      {
+        "video_id": "1tkYgy46Sxk",
+        "start": 86,
+        "end": 98,
+        "desc": "نائب يتحدث من المنصة أمام العلم · نائب يتحدث من المنصة والعلم خلفه · نائب يقف قرب المنصة أمام العلم",
+        "channel": "AlArabiya العربية",
+        "relevant": true
+      },
+      {
+        "video_id": "1tkYgy46Sxk",
+        "start": 106,
+        "end": 128,
+        "desc": "نواب في قاعة الكنيست أثناء التصويت، لقطة واسعة للقاعة · قاعة الكنيست والنواب جالسون ومتحركون في التصويت · قاعة الكنيست مع نواب يتابعون التصويت",
+        "channel": "AlArabiya العربية",
+        "relevant": true
+      },
+      {
+        "video_id": "1tkYgy46Sxk",
+        "start": 134,
+        "end": 138,
+        "desc": "حركة واضحة في قاعة الكنيست وتجمع نواب · نواب يتحركون في القاعة وحشد أمام المنصة",
+        "channel": "AlArabiya العربية",
+        "relevant": true
+      },
+      {
+        "video_id": "1tkYgy46Sxk",
+        "start": 160,
+        "end": 164,
+        "desc": "قاعة الكنيست تمتلئ بالنواب أثناء التصويت · قاعة الكنيست بالنواب في حركة أثناء التصويت",
+        "channel": "AlArabiya العربية",
+        "relevant": true
+      },
+      {
+        "video_id": "1tkYgy46Sxk",
+        "start": 172,
+        "end": 184,
+        "desc": "قاعة الكنيست وتجمع النواب أثناء التصويت · نواب في قاعة الكنيست يتحركون · قاعة الكنيست والنواب في مقاعدهم",
+        "channel": "AlArabiya العربية",
+        "relevant": true
+      },
+      {
+        "video_id": "1tkYgy46Sxk",
+        "start": 252,
+        "end": 282,
+        "desc": "نواب في قاعة الكنيست يتدافعون ويتجمعون · حركة وتجمع نواب في القاعة وسط الفوضى · نواب يتزاحمون في قاعة الكنيست",
+        "channel": "AlArabiya العربية",
+        "relevant": true
+      },
+      {
+        "video_id": "1tkYgy46Sxk",
+        "start": 302,
+        "end": 316,
+        "desc": "نواب في القاعة يتحركون ويتزاحمون أثناء التصويت · نواب يتجمعون ويتحركون في قاعة الكنيست · حركة نواب وتجمّع في القاعة أثناء التصويت",
+        "channel": "AlArabiya العربية",
+        "relevant": true
+      },
+      {
+        "video_id": "1tkYgy46Sxk",
+        "start": 330,
+        "end": 333,
+        "desc": "حشد من النواب يتحرك ويتجمع في القاعة · نواب يتجمعون ويتحركون في القاعة أثناء التصويت",
+        "channel": "AlArabiya العربية",
+        "relevant": true
+      },
+      {
+        "video_id": "1tkYgy46Sxk",
+        "start": 346,
+        "end": 352,
+        "desc": "نواب يتزاحمون ويتجادلون في مقاعد القاعة · تدافع وفوضى بين النواب قرب المنصة · نواب متجمهرون ومتدافعون داخل القاعة",
+        "channel": "AlArabiya العربية",
+        "relevant": true
+      },
+      {
+        "video_id": "1tkYgy46Sxk",
+        "start": 356,
+        "end": 360,
+        "desc": "قاعة الكنيست واسعة مع حركة نواب وتصويت · قاعة الكنيست من بعيد مع نواب في حركة هادئة",
+        "channel": "AlArabiya العربية",
+        "relevant": true
+      },
+      {
+        "video_id": "EIn6MnLqTG4",
+        "start": 24,
+        "end": 28,
+        "desc": "نواب يصفقون داخل قاعة الكنيست، لكن شريط الترجمة المكتوب يغطي جزءًا من الإطار · نواب يصفقون ويهللون في القاعة مع شريط نصي سفلي",
+        "channel": "الجزيرة",
+        "relevant": true
+      },
+      {
+        "video_id": "EIn6MnLqTG4",
+        "start": 64,
+        "end": 74,
+        "desc": "مبنى الكنيست من بعيد بين الأشجار، مشهد هادئ · بوابة حاجز أمني عند مدخل المبنى، مشهد هادئ · مدخل مبنى حكومي بجانب لوحات إرشادية، أشخاص يمشون",
+        "channel": "الجزيرة",
+        "relevant": false
+      },
+      {
+        "video_id": "EIn6MnLqTG4",
+        "start": 76,
+        "end": 102,
+        "desc": "أعلام إسرائيل ولافتة الكنيست أمام المبنى · أعلام إسرائيل ولافتة تحمل عنوان الجلسة أمام مبنى الكنيست · قاعة الكنيست من الأعلى والنواب في مقاعدهم",
+        "channel": "الجزيرة",
+        "relevant": true
+      }
+    ],
+    "assign": [
+      {
+        "n": 2,
+        "chain": 1
+      }
+    ]
+  },
+  "render_notes": [
+    "### 🎬 تركيب الريل",
+    "- ⏱️ المدة: 194.4 ث",
+    "- 🎞️ [الملف](https://github.com/gilandeya/trendnews-data/blob/main/reels/2026-12-11/9e30a3fd8dd0.mp4) · [المعاينة](https://github.com/gilandeya/trendnews-data/blob/main/reels/2026-12-11/9e30a3fd8dd0.gif)",
+    "- ⏱️ نافذة مقطع القناة 14 مُدّت إلى مدته المعروفة (31 ث) — موضع الاقتباس في النص تقديري",
+    "- ⏱️ نافذة مقطع إيران إنترناشيونال مُدّت إلى مدته المعروفة (25 ث) — موضع الاقتباس في النص تقديري",
+    "- 📏 آخر اقتباس مقطع إيران إنترناشيونال لم يطابق التفريغ فمُدّ المقطع 2 كلمات مسموعة بعده كي لا يُقطع الكلام",
+    "- ⏱️ نافذة مقطع القناة 14 مُدّت إلى مدته المعروفة (26 ث) — موضع الاقتباس في النص تقديري",
+    "- 🗣️ مقطع غادي آيزنكوت (القناة 14): قُصّ من أوله 1.5 ث ومن آخره 0.0 ث صوتٌ بلغة أخرى (en)",
+    "- 🗣️ مقطع مائير جافدانفر (إيران إنترناشيونال): قُصّ من أوله 1.0 ث ومن آخره 0.0 ث صوتٌ بلغة أخرى (en)",
+    "- ⚠️ لم يُضبط مقطع القناة 14 كلمة بكلمة: النسبة 0.419 أقل من 0.7 — قد يُسمع ما قبله أو بعده",
+    "- 🎞️ لقطة الهوك: AlArabiya العربية — [حكومة آيزنكوت تنال ثقة الكنيست من دون أغلبية](https://www.youtube.com/watch?v=1tkYgy46Sxk&t=333) (333–339 ث) · 10,007 مشاهدة",
+    "- 🛡️ 2 مقاطع قائلها موثَّق في المكتبة وصوتها مطابق قبل الاختيار: لم يُعَد الحكم على قائليها في التركيب",
+    "- ⚠️ لم تُبنَ قائمة ضيوف فرانس 24 عربي: لا نص مجلوب لمقاطع هذا الفيديو",
+    "- ⚠️ تعذّر بناء خريطة متكلمي فرانس 24 عربي: تجاوز التنزيل 480 ثانية",
+    "- ✅ Gemini يؤكد المتكلم: يوتام زمري (القناة 14)",
+    "- ✅ Gemini يؤكد المتكلم: مائير جافدانفر (إيران إنترناشيونال)",
+    "- ✅ Gemini يؤكد المتكلم: موشيه كوهين إليا (القناة 14)",
+    "- 👁️ مقطع يوتام زمري (القناة 14): لا يظهر المتكلم في الصورة (عرض عام لقاعة الكنيست أثناء الجلسة) فيُعرض صوته بصورته أو ببطاقة صوت",
+    "- 🎙️ مقطع يوتام زمري (القناة 14) بصوته وحده: الكاميرا على غيره ولم توجد له صورة فعُرض ببطاقة صوت باسمه",
+    "- 🗺️ خرائط السياق: 2 — القدس، إسرائيل",
+    "- 🧑 صور الأشخاص خلف جملهم: غادي آيزنكوت (من الحدث: القناة 14)",
+    "- ⚠️ لم تُعرض صورة: أحمد الطيبي (صورة صغيرة) — بقيت الخلفية",
+    "- ✂️ أُخفي شريط القناة في AlArabiya العربية: قُصّ أسفل 40%",
+    "- ✂️ أُخفي شريط القناة في الجزيرة: قُصّ أسفل 23%",
+    "- 🎞️ لقطات الحدث: 3 من 6 جمل (منها 2 احتياطية) (AlArabiya العربية ×2، الجزيرة ×1) — 0 بالصورة",
+    "- 🎞️ خلفية واحدة متصلة: فيديو 59 ث (AlArabiya العربية، الجزيرة) يتكرر بتلاشٍ بين نهايته وبدايته",
+    "- 🎨 قطع الكاريكاتير المعتمد تتجمّع في الهوك (3)",
+    "- 🎯 مقطع القناة 14: 4 وجوه — المتكلم بالرؤية",
+    "- ✂️ أُخفي شريط القناة في القناة 14: قُصّ أسفل 38%",
+    "- 🎥 نافذة مقطع القناة 14 تتبع المتحدث: 1 حركة",
+    "- ⚠️ نافذة مقطع القناة 14 بلا وجه كامل للمتحدث في الثواني 1–2 من مقطعه — راجعها",
+    "- ⚠️ نافذة مقطع القناة 14 بلا وجه كامل للمتحدث في الثواني 0–32 من مقطعه — راجعها",
+    "- 🎯 مقطع فرانس 24 عربي: 2 وجوه — المتكلم بالرؤية",
+    "- ✂️ أُخفي شريط القناة في فرانس 24 عربي: قُصّ أسفل 27%",
+    "- 🎥 نافذة مقطع فرانس 24 عربي تتبع المتحدث: 3 حركة",
+    "- ⚠️ نافذة مقطع فرانس 24 عربي بلا وجه كامل للمتحدث في الثواني 0–2 من مقطعه — راجعها",
+    "- 🖼️ غاب وجه متحدث القناة 14 عن نافذته 98% من مقطعه حتى بعد إعادة القصّ، فعُرضت صورة المقطع كاملة في النافذة",
+    "- 🎯 مقطع إيران إنترناشيونال: 2 وجوه — المتكلم بالرؤية مع تغليب الحركة الجسدية",
+    "- ✂️ أُخفي شريط القناة في إيران إنترناشيونال: قُصّ أسفل 24%",
+    "- 🎥 نافذة مقطع إيران إنترناشيونال تتبع المتحدث: 2 حركة",
+    "- ⚠️ نافذة مقطع إيران إنترناشيونال بلا وجه كامل للمتحدث في الثواني 0–2، 22–24 من مقطعه — راجعها",
+    "- 🎯 مقطع القناة 14: 3 وجوه — المتكلم بالرؤية",
+    "- 🎥 نافذة مقطع القناة 14 تتبع المتحدث: 4 حركة",
+    "- ⚠️ نافذة مقطع القناة 14 بلا وجه كامل للمتحدث في الثواني 18–18، 20–23 من مقطعه — راجعها",
+    "- 🎙️ الصوت: ElevenLabs (837 حرف في هذا الريل؛ الرصيد غير معروف: مفتاح ElevenLabs بلا صلاحية قراءة الاشتراك — فعّل User → Read في إعدادات المفتاح)",
+    "- 🔤 نُطقت أسماء أجنبية برسمها الأصلي: غادي آيزنكوت ← Gadi Eisenkot، بنيامين نتنياهو ← Benjamin Netanyahu، نتنياهو ← Netanyahu، آيزنكوت ← Eisenkot",
+    "- 💵 كلفة الريل: 3.50$ — المقاطع والأسئلة 1.38$ · السيناريو 0.97$ · التركيب (3 محاولات) 1.15$ (Sonnet 0.68$ · Opus 0.56$ · Haiku 0.11$ · Gemini 1.98$ · صوت 0.18$ · بروكسي 301 MB) · البروكسي خارج المجموع"
+  ],
+  "published_at": "2026-12-11T14:33:28.267302+00:00",
+  "facebook": {
+    "post_id": "1159902246625273",
+    "kind": "reel",
+    "url": "https://www.facebook.com/reel/1159902246625273"
+  },
+  "reel_seconds": 194
 }
