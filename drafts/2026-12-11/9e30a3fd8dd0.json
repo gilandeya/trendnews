@@ -1,0 +1,830 @@
+{
+  "id": "9e30a3fd8dd0",
+  "created_at": "2026-12-11T06:12:46.220676+00:00",
+  "status": "pending",
+  "origin": "analysis",
+  "format": "reel",
+  "script_status": "ready",
+  "title": "تصويت الكنيست على حكومة آيزنكوت وإنهاء حكم نتنياهو",
+  "event": "تصويت الكنيست على حكومة آيزنكوت وإنهاء حكم نتنياهو",
+  "tier": 8,
+  "blocs": [
+    "arabic",
+    "chinese",
+    "english",
+    "french",
+    "israeli",
+    "persian",
+    "russian",
+    "turkish"
+  ],
+  "channels": [
+    "BBC News",
+    "BBC Persian",
+    "BFMTV",
+    "CNN",
+    "CNN Türk",
+    "FRANCE 24",
+    "Habertürk",
+    "ILTV",
+    "Iran International",
+    "RTVI",
+    "SÖZCÜ",
+    "TVBS新聞",
+    "כאן חדשות",
+    "ערוץ 14",
+    "الجزيرة",
+    "العربية",
+    "الميادين",
+    "سكاي نيوز عربية",
+    "فرانس 24 عربي",
+    "凤凰卫视"
+  ],
+  "agreement": "",
+  "score": 0,
+  "warnings": [
+    "⚠️ جملة في السياق تعيد كلام المقطع 2: «ومن على منبر الكنيست تحدث غادي آيزنكوت أول مرة رئيسًا للوزراء.» — راجعها",
+    "✏️ صيغ سؤال الهوك: كان «كيف أسقط الكنيست حكم نتنياهو؟» صار «كيف أسقط الكنيست الإسرائيلي حكم بنيامين نتنياهو؟»"
+  ],
+  "run_date": "2026-12-11",
+  "topic_date": "2026-12-11",
+  "arabic": {
+    "post_title": "كيف أسقط الكنيست حكم نتنياهو؟",
+    "urgent": false,
+    "category": "تحليل"
+  },
+  "source": {
+    "link": "",
+    "publishers": [
+      "BBC News",
+      "BBC Persian",
+      "BFMTV",
+      "CNN",
+      "CNN Türk",
+      "FRANCE 24",
+      "Habertürk",
+      "ILTV",
+      "Iran International",
+      "RTVI",
+      "SÖZCÜ",
+      "TVBS新聞",
+      "כאן חדשות",
+      "ערוץ 14",
+      "الجزيرة",
+      "العربية",
+      "الميادين",
+      "سكاي نيوز عربية",
+      "فرانس 24 عربي",
+      "凤凰卫视"
+    ]
+  },
+  "source_videos": [],
+  "meta_topic_id": "b36db18959f7",
+  "meta_issue": 2168,
+  "hook_pick": 3,
+  "cost_qa": {
+    "claude": {
+      "claude-haiku-5-5": 0.01431,
+      "claude-sonnet-5": 0.07005,
+      "claude-opus-5-5": 0.02396
+    },
+    "gemini": 1.2745,
+    "proxy_bytes": 33166072
+  },
+  "cartoon_brief": {
+    "source": "option",
+    "text": "الفكرة عن العنوان «كيف أسقط الكنيست حكم نتنياهو؟»: نتنياهو يسقط عن كرسي الحكم بعدما سُحب من تحته، وعلى وجهه دهشة (يمين الشاشة) وآيزنكوت يمسك الكرسي نفسه بيديه ويستعد للجلوس عليه (يسار الشاشة) (يقوم على: إجابة ليز دوسيت (1) بأن ما جمع نواب الكنيست الإسرائيلي هو الرغبة في إزاحة نتنياهو، وإجابتا رامي الخليفة العلي (4) ومقبولة نصار (5) عن دور الأصوات في إبعاده عن السلطة)"
+  },
+  "clip_audit": {
+    "error": "",
+    "rows": [],
+    "library": 6
+  },
+  "names_audit": [
+    {
+      "arabic": "يوتام زمري",
+      "latin": "Yotam Zamri"
+    },
+    {
+      "arabic": "رامي الخليفة العلي",
+      "latin": ""
+    },
+    {
+      "arabic": "مائير جافدانفر",
+      "latin": ""
+    },
+    {
+      "arabic": "موشيه كوهين إليا",
+      "latin": "Moshe Cohen Elia"
+    },
+    {
+      "arabic": "أحمد الطيبي",
+      "latin": ""
+    },
+    {
+      "arabic": "غادي آيزنكوت",
+      "latin": "Gadi Eisenkot"
+    },
+    {
+      "arabic": "آيزنكوت",
+      "latin": "Eisenkot"
+    },
+    {
+      "arabic": "بنيامين نتنياهو",
+      "latin": "Netanyahu"
+    }
+  ],
+  "script_attempts": [
+    {
+      "attempt": 1,
+      "reasons": [
+        "السياق أطول من 49 كلمة (51)",
+        "جملة تعيد كلام المقطع 2: «وفي قاعة الكنيست أدى غادي آيزنكوت اليمين الدستورية رئيسًا لوزراء إسرائيل.» — قدّم ما لا يقوله المقطع (من قائله، ولماذا يُسمع الآن، وما الذي تغيّر) ولا تُعد كلامه"
+      ]
+    },
+    {
+      "attempt": 2,
+      "reasons": [
+        "جملة تعيد كلام المقطع 2: «ومن على منبر الكنيست تحدث غادي آيزنكوت أول مرة رئيسًا للوزراء.» — قدّم ما لا يقوله المقطع (من قائله، ولماذا يُسمع الآن، وما الذي تغيّر) ولا تُعد كلامه"
+      ]
+    }
+  ],
+  "headlines": [
+    "كيف أسقط الكنيست الإسرائيلي حكم بنيامين نتنياهو؟",
+    "كيف منح الكنيست حكومة آيزنكوت الثقة؟",
+    "من أوصل آيزنكوت إلى الحكم في إسرائيل؟"
+  ],
+  "headline_selected": 0,
+  "script": {
+    "version": 2,
+    "narrator": "female",
+    "title": "كيف منح الكنيست الإسرائيلي الثقة لحكومة آيزنكوت؟",
+    "question": "هل تصمد حكومة آيزنكوت حتى نهاية ولايتها؟",
+    "event": "",
+    "scenes": [
+      {
+        "kind": "title_card",
+        "text": "كيف منح الكنيست الإسرائيلي الثقة لحكومة آيزنكوت؟"
+      },
+      {
+        "kind": "narration",
+        "role": "context",
+        "text": "منح الكنيست الإسرائيلي في القدس الثقة لحكومة جديدة برئاسة غادي آيزنكوت، منهيًا حكم بنيامين نتنياهو. ومن أشد منتقدي نتنياهو داخل الكنيست النائب أحمد الطيبي."
+      },
+      {
+        "kind": "clip",
+        "role": "context",
+        "point_id": "ca4ce71c3d4a",
+        "q": "c0",
+        "stance": "",
+        "angle": "",
+        "repeats": false,
+        "video_url": "https://www.youtube.com/watch?v=QVABG_FHqRU",
+        "start": 6723.7,
+        "end": 6734.0,
+        "speaker_name": "أحمد الطيبي",
+        "speaker_role": "عضو الكنيست الإسرائيلي",
+        "speaker_verified": true,
+        "speaker_verified_from": "gemini",
+        "speaker_name_latin": "אחמד טיבי",
+        "channel_display": "القناة 14",
+        "channel_original": "ערוץ 14",
+        "quote_arabic": "رئيس الوزراء الإسرائيلي بنيامين نتنياهو هو العدو الأول لإسرائيل، وهو عدو عائلات المحتجزين، وعدو كل ما يمت للديمقراطية بصلة في دولة إسرائيل.",
+        "quote_original": "נתניהו הוא אויב ישראל מספר אחת. הוא אויב משפחות החטופים, הוא אויב כל מה שדמוקרטי במדינת ישראל.",
+        "language": "he",
+        "video_published": "2026-12-10T23:07:49Z",
+        "relay": "external",
+        "relay_source": "Channel 13",
+        "exclusive": false,
+        "hide_channel": true
+      },
+      {
+        "kind": "narration",
+        "role": "context",
+        "text": "أدى غادي آيزنكوت اليمين الدستورية رئيسًا لوزراء إسرائيل متعهدًا بالحفاظ على قوانينها وتنفيذ قرارات الكنيست."
+      },
+      {
+        "kind": "clip",
+        "role": "context",
+        "point_id": "146a0a9a1f1b",
+        "q": "c1",
+        "stance": "",
+        "angle": "",
+        "repeats": false,
+        "video_url": "https://www.youtube.com/watch?v=QVABG_FHqRU",
+        "start": 4949.8,
+        "end": 4971.4,
+        "speaker_name": "غادي آيزنكوت",
+        "speaker_role": "رئيس الوزراء الإسرائيلي المكلف",
+        "speaker_verified": true,
+        "speaker_verified_from": "gemini",
+        "speaker_name_latin": "גדי איזנקוט",
+        "channel_display": "القناة 14",
+        "channel_original": "ערוץ 14",
+        "quote_arabic": "أنا غادي آيزنكوت، ابن مئير رحمه الله وإستير أطال الله عمرها، أتعهد بصفتي رئيسًا للوزراء بالولاء لدولة إسرائيل وقوانينها، وبأن أؤدي مهامي بإخلاص كرئيس للوزراء وأن أنفذ قرارات الكنيست الإسرائيلي.",
+        "quote_original": "אני, גדי איזנקוט, בן מאיר זכרו לברכה ואסתר תיבדל לחיים ארוכים, מתחייב כראש הממשלה לשמור אמונים למדינת ישראל ולחוקיה, למלא באמונה את תפקידי כראש הממשלה ולקיים את החלטות הכנסת.",
+        "language": "he",
+        "video_published": "2026-12-10T23:07:49Z",
+        "relay": "external",
+        "relay_source": "",
+        "exclusive": false,
+        "hide_channel": true
+      },
+      {
+        "kind": "narration",
+        "role": "context",
+        "text": "وتولى آيزنكوت المنصب بعد تنازلات وزارية قدّمها لحزب يهودوت هتوراه الإسرائيلي لضمان أصواته."
+      },
+      {
+        "kind": "narration",
+        "role": "question",
+        "qrole": "",
+        "q": 0,
+        "text": "من المسؤول عن تمكين حكومة آيزنكوت من نيل الثقة؟"
+      },
+      {
+        "kind": "clip",
+        "point_id": "11e7ec58444c",
+        "q": 0,
+        "stance": "",
+        "angle": "",
+        "repeats": false,
+        "video_url": "https://www.youtube.com/watch?v=QVABG_FHqRU",
+        "start": 2738.0,
+        "end": 2769.0,
+        "speaker_name": "يوتام زمري",
+        "speaker_role": "عضو فريق برنامج הפטריוטים",
+        "speaker_verified": true,
+        "speaker_verified_from": "description",
+        "speaker_name_latin": "יותם זמרי",
+        "channel_display": "القناة 14",
+        "channel_original": "ערוץ 14",
+        "quote_arabic": "كل شر سيصدر عن هذه الحكومة يقع وزره بالكامل منذ البداية على عاتق حزب يهودوت هتوراه الإسرائيلي. يجب قول ذلك بوضوح: هم الذين أتاحوا تشكيلها. ولست متأكدًا حتى مما إذا كان التصويت سيتم اليوم لو لم يكونوا جزءًا منها. إنهم المسؤولون الأوائل عن هذه القصة بأكملها.",
+        "quote_original": "כל מעשה רע של הממשלה הזאת, כולו מלכתחילה הוא על יהדות התורה. צריך להגיד את זה: הם אלה שמאפשרים את ההקמה. אני אומר, אני אפילו לא בטוח אם היום הייתה הצבעה אם יהדות התורה לא הייתה בפנים... הם האחראים הראשונים לכל הסיפור הזה.",
+        "language": "he",
+        "video_published": "2026-12-10T23:07:49Z",
+        "relay": "",
+        "relay_source": "",
+        "exclusive": true
+      },
+      {
+        "kind": "clip",
+        "point_id": "55e3d3107be9",
+        "q": 0,
+        "stance": "",
+        "angle": "",
+        "repeats": false,
+        "video_url": "https://www.youtube.com/watch?v=sAzyR5UsmjM",
+        "start": 1021.0,
+        "end": 1048.0,
+        "speaker_name": "رامي الخليفة العلي",
+        "speaker_role": "كاتب سياسي من الناصرة",
+        "speaker_verified": true,
+        "speaker_verified_from": "description",
+        "speaker_name_latin": "رامي الخليفة العلي",
+        "channel_display": "فرانس 24 عربي",
+        "channel_original": "فرانس 24 عربي",
+        "quote_arabic": "لولا المشاركة الانتخابية الواسعة للمواطنين العرب التي أفرزت تسعة عشر نائبا في الكنيست لما أزيح نتنياهو عن المشهد، حيث أدرك الصوت العربي مدى ثقله وقدرته على صنع الفارق السياسي.",
+        "quote_original": "الحقيقة تسعة عشر نائب موجودين في الكنيست من أصل مئة وعشرين نائب لم يكن ليبتعد نتنياهو لولا ذلك التصويت الضخم والمهم للغاية من قبل العرب. العرب بالمناسبة في هذه الانتخابات توفيق اكتشفوا أهمية دورهم، واكتشفوا قوة وإمكانية تأثيرهم، بالرغم من أن آيزنكوت طبعا حاول الابتعاد لأنه لا يريد أن يكرر ما فعله رابين.",
+        "language": "ar",
+        "video_published": "2026-12-10T20:12:50Z",
+        "relay": "",
+        "relay_source": "",
+        "exclusive": true
+      },
+      {
+        "kind": "narration",
+        "role": "question",
+        "qrole": "",
+        "q": 1,
+        "text": "هل تختلف حكومة آيزنكوت فعليًا عن حكومة نتنياهو؟"
+      },
+      {
+        "kind": "clip",
+        "point_id": "c91fd2f0f007",
+        "q": 1,
+        "stance": "",
+        "angle": "",
+        "repeats": false,
+        "video_url": "https://www.youtube.com/watch?v=ZTGKsRbVeHc",
+        "start": 772.0,
+        "end": 797.0,
+        "speaker_name": "مائير جافدانفر",
+        "speaker_role": "محلل الشؤون الإسرائيلية",
+        "speaker_verified": true,
+        "speaker_verified_from": "gemini",
+        "speaker_name_latin": "Meir Javedanfar",
+        "channel_display": "إيران إنترناشيونال",
+        "channel_original": "Iran International",
+        "quote_arabic": "في رأيي، إن آيزنكوت من أفضل المرشحين لتحقيق الوحدة وبناء التماسك في المجتمع الإسرائيلي. فهو لا يملك كاريزما نتنياهو، لكنه على الأقل لا يزرع الخلاف بين المواطنين، بين المواطنين العرب الإسرائيليين وغير العرب واليهود.",
+        "quote_original": "به نظر من یکی از بهترین کاندیدها برای اتحاد و ایجاد انسجام در جامعه اسرائیل خود آقای آیزنکوت هستش. کاریزمای آقای نتانیاهو رو نداره ولی حداقل مثل آقای نتانیاهو نمیاد اختلاف بندازه بین شهروندان اسرائیل، بین شهروندان عرب اسرائیلی و شهروندان غیرعرب، شهروندان کلیمی.",
+        "language": "ar",
+        "video_published": "2026-12-10T19:32:26Z",
+        "relay": "",
+        "relay_source": "",
+        "exclusive": true
+      },
+      {
+        "kind": "clip",
+        "point_id": "00e75c33c24f",
+        "q": 1,
+        "stance": "",
+        "angle": "",
+        "repeats": false,
+        "video_url": "https://www.youtube.com/watch?v=QVABG_FHqRU",
+        "start": 1010.0,
+        "end": 1036.0,
+        "speaker_name": "موشيه كوهين إليا",
+        "speaker_role": "أستاذ القانون الدستوري الإسرائيلي",
+        "speaker_verified": true,
+        "speaker_verified_from": "gemini",
+        "speaker_name_latin": "משה כהן-אליה",
+        "channel_display": "القناة 14",
+        "channel_original": "ערוץ 14",
+        "quote_arabic": "أرى شخصًا يتحدث بسلسلة من الشعارات والكليشيهات الأكثر جوفاء، وكأنها مأخوذة من دورة قيادة لقادة الفصائل في الجيش. هكذا يتحدث: الرسمية، القيادة. تسمع، كان ذلك مروعًا ببساطة. ما يقلقني أنه في يوم الحساب، حين يجب اتخاذ قرارات لصالح شعب إسرائيل، لا أثق بهذا الرجل، ولا أثق بحكمه.",
+        "quote_original": "אני רואה בן אדם שמדבר ברצף של סיסמאות, הקלישאות הכי נבובות שיש, כאילו נלקחו מקורס מנהיגות בקורס מ\"כים בצבא. ככה הוא מדבר: ממלכתיות, מנהיגות. תשמע, זה היה פשוט מזעזע. מה שמטריד אותי שביום הדין, ברגע שצריך לקבל החלטות שהם לטובת עם ישראל, אני לא סומך על הבן אדם הזה, אני לא סומך על שיקול הדעת.",
+        "language": "he",
+        "video_published": "2026-12-10T23:07:49Z",
+        "relay": "",
+        "relay_source": "",
+        "exclusive": true
+      },
+      {
+        "kind": "question",
+        "text": "هل تصمد حكومة آيزنكوت حتى نهاية ولايتها؟"
+      },
+      {
+        "kind": "outro"
+      }
+    ],
+    "trimmed": [],
+    "narrator_voices": [
+      {
+        "id": "s7VusoUfleDWGRQNqsF6",
+        "name": "Woman2",
+        "gender": "female"
+      },
+      {
+        "id": "imSStoespHEDicyPMZ3i",
+        "name": "Man2",
+        "gender": "male"
+      }
+    ]
+  },
+  "editor_revision": {
+    "at": "2026-12-11T06:13:27.498127+00:00",
+    "applied": true,
+    "error": null,
+    "before": [
+      {
+        "category": "other",
+        "severity": "high",
+        "location": "body",
+        "original": "ومن على منبر الكنيست تحدث غادي آيزنكوت أول مرة رئيسًا للوزراء.",
+        "fix": "أدى غادي آيزنكوت اليمين الدستورية رئيسًا لوزراء إسرائيل متعهدًا بالحفاظ على قوانينها وتنفيذ قرارات الكنيست.",
+        "note": "جملة السياق [4] تصف تحدث آيزنكوت من المنبر دون ذكر فعل الحدث الفعلي (أداء اليمين الدستورية)، وهي لا تضيف واقعة جديدة بل تكرر الإشارة لتوليه المنصب الواردة في [2]. يجب أن تصف ما حدث فعليًا استنادًا لوقائع الحدث المرفقة.",
+        "sources": []
+      },
+      {
+        "category": "other",
+        "severity": "low",
+        "location": "body",
+        "original": "من المسؤول الحقيقي عن تمكين حكومة آيزنكوت من نيل الثقة؟",
+        "fix": "",
+        "note": "سؤال الهوك [7] يفترض مسبقًا وجود 'مسؤول' واحد محدد، بينما المقاطع التالية تطرح أكثر من مرشح (حزب يهودوت هتوراه في [8]، والناخبون العرب في [9])؛ صياغة أقرب للحياد كانت تجنبت توجيه القارئ نحو إجابة بعينها قبل عرضها.",
+        "sources": []
+      }
+    ],
+    "unresolved": []
+  },
+  "editor_review": {
+    "at": "2026-12-11T06:13:27.498127+00:00",
+    "applied": [
+      {
+        "category": "headline_judgmental",
+        "severity": "high",
+        "location": "h1",
+        "original": "كيف أسقط الكنيست الإسرائيلي حكم بنيامين نتنياهو؟",
+        "fix": "كيف منح الكنيست الإسرائيلي الثقة لحكومة آيزنكوت؟",
+        "note": "صياغة 'أسقط' تحمل حكمًا دراميًا؛ الواقعة في المتن هي منح الثقة لحكومة جديدة وليس 'إسقاطًا' بالمعنى الحرفي (استقالة أو إقالة أو تصويت حجب ثقة)، وهذا عنوان مكرر أيضًا في headline_1.",
+        "sources": []
+      },
+      {
+        "category": "headline_judgmental",
+        "severity": "high",
+        "location": "headline_2",
+        "original": "كيف أسقط الكنيست حكم نتنياهو؟",
+        "fix": "كيف منح الكنيست حكومة آيزنكوت الثقة؟",
+        "note": "نفس ملاحظة h1 بشأن مصطلح 'أسقط' غير الدقيق.",
+        "sources": []
+      }
+    ],
+    "notes": [],
+    "error": null,
+    "searches": 0,
+    "search_skipped": null,
+    "speaker_unresolved": []
+  },
+  "reel_quote": {
+    "status": "none",
+    "tried": [
+      {
+        "name": "ابن خلدون",
+        "lang": "en",
+        "reason": "لم يجد النموذج جملة تناسب"
+      },
+      {
+        "name": "نيكولو مكيافيلli",
+        "lang": "ar",
+        "reason": "لا صفحة"
+      },
+      {
+        "name": "نيكولو مكيافيلli",
+        "lang": "en",
+        "reason": "طول الاقتباس 31 كلمة خارج الحد"
+      },
+      {
+        "name": "وليام رايكر",
+        "lang": "ar",
+        "reason": "لا صفحة"
+      },
+      {
+        "name": "وليام رايكر",
+        "lang": "en",
+        "reason": "لم يجد النموذج جملة تناسب"
+      },
+      {
+        "name": "ماوريس دوفيرجيه",
+        "lang": "ar",
+        "reason": "لا صفحة"
+      },
+      {
+        "name": "ماوريس دوفيرجيه",
+        "lang": "en",
+        "reason": "لا صفحة"
+      },
+      {
+        "name": "ماكس فيبر",
+        "lang": "ar",
+        "reason": "لا صفحة"
+      },
+      {
+        "name": "ماكس فيبر",
+        "lang": "en",
+        "reason": "لم يجد النموذج جملة تناسب"
+      },
+      {
+        "name": "—",
+        "lang": "",
+        "reason": "أقوى صلة 1 دون 2"
+      }
+    ],
+    "candidates": 1
+  },
+  "hook_cartoon": {
+    "status": "ready",
+    "brief": {
+      "source": "option",
+      "text": "الفكرة عن العنوان «كيف أسقط الكنيست حكم نتنياهو؟»: نتنياهو يسقط عن كرسي الحكم بعدما سُحب من تحته، وعلى وجهه دهشة (يمين الشاشة) وآيزنكوت يمسك الكرسي نفسه بيديه ويستعد للجلوس عليه (يسار الشاشة) (يقوم على: إجابة ليز دوسيت (1) بأن ما جمع نواب الكنيست الإسرائيلي هو الرغبة في إزاحة نتنياهو، وإجابتا رامي الخليفة العلي (4) ومقبولة نصار (5) عن دور الأصوات في إبعاده عن السلطة)"
+    },
+    "idea_ar": "رئيس الوزراء الإسرائيلي السابق بنيامين نتنياهو يسقط مندهشًا (يمين الشاشة) بعدما سُحب كرسي الحكم من تحته، بينما يمسك رئيس الوزراء الإسرائيلي غادي آيزنكوت الكرسي نفسه بيديه ويستعد للجلوس عليه (يسار الشاشة).",
+    "basis_ar": "الأرقام التي ذكرتها التعليمات (1 ليز دوسيت، 4 و5) لا تطابق إجابات هذا الريل، فلا توجد فيه إجابة لليز دوسيت ولا لمقبولة نصار. لذلك يقوم المشهد على الإجابة [2] لرامي الخليفة العلي (فرانس 24 عربي): «لما أزيح نتنياهو عن المشهد»، وعلى السياق: منح الكنيست الإسرائيلي الثقة لحكومة آيزنكوت فانتهى حكم نتنياهو. وتؤيده الإجابة [1] ليوتام زمري (القناة 14) بأن حزب يهودوت هتوراه الإسرائيلي هو من أتاح تشكيل الحكومة.",
+    "prompt_en": "Political caricature, exaggerated cartoon style, no text or letters anywhere. Center: an ornate, high-backed seat of power with blue-and-white upholstery in the colors of the Israeli flag, with a small Star of David emblem on the backrest. On the left side of the frame stands Gadi Eisenkot (bald head, short grey-white stubble beard, glasses, calm serious face, dark suit and tie). He grips the chair firmly with both hands, having just pulled it toward himself, and bends his knees slightly as he gets ready to sit down on it, looking determined. On the right side of the frame, Benjamin Netanyahu (swept-back grey-white hair, heavy jowls, dark suit, white shirt, blue tie) is caught in mid-fall backward where the chair used to be. His arms flail upward, his legs kick in the air, and his face shows wide-eyed, open-mouthed astonishment. Motion lines show the chair was just slid out from under him toward Eisenkot. Characters are drawn full-body and clearly separated so each can be isolated: Eisenkot on the left, the chair in the middle overlapping his hands, Netanyahu falling on the right.",
+    "relations": [
+      {
+        "a_ar": "نتنياهو",
+        "verb_ar": "يسقط بعد سحب الكرسي من تحته",
+        "b_ar": "كرسي الحكم",
+        "basis": [
+          2
+        ],
+        "accusatory": false
+      },
+      {
+        "a_ar": "آيزنكوت",
+        "verb_ar": "يمسك ويستعد للجلوس على",
+        "b_ar": "كرسي الحكم",
+        "basis": [
+          1,
+          2
+        ],
+        "accusatory": true
+      }
+    ],
+    "model": "gemini-3.1-flash-image",
+    "scene_pieces": [
+      {
+        "name_ar": "نتنياهو",
+        "element_en": "Benjamin Netanyahu falling backward in astonishment",
+        "trigger_ar": "الكنيست",
+        "enter": "right",
+        "z": 1
+      },
+      {
+        "name_ar": "آيزنكوت",
+        "element_en": "Gadi Eisenkot preparing to sit",
+        "trigger_ar": "آيزنكوت",
+        "enter": "left",
+        "z": 2
+      },
+      {
+        "name_ar": "كرسي الحكم",
+        "element_en": "blue-and-white seat of power with Star of David emblem",
+        "trigger_ar": "الثقة",
+        "enter": "bottom",
+        "z": 3
+      }
+    ],
+    "review": {
+      "reviews": [
+        {
+          "approve": true,
+          "seen": "آيزنكوت على يسار الصورة يمسك بيديه كرسي حكم أزرق وأبيض عليه نجمة داود وركبتاه منثنيتان قليلًا، ونتنياهو على اليمين يسقط إلى الخلف وذراعاه مرفوعتان وقدماه في الهواء ووجهه مندهش، وخطوط الحركة تبيّن أن الكرسي سُحب من تحته.",
+          "issues": "",
+          "prompt_en": ""
+        }
+      ],
+      "draws": 1,
+      "prompts": [
+        "Political caricature, exaggerated cartoon style, no text or letters anywhere. Center: an ornate, high-backed seat of power with blue-and-white upholstery in the colors of the Israeli flag, with a small Star of David emblem on the backrest. On the left side of the frame stands Gadi Eisenkot (bald head, short grey-white stubble beard, glasses, calm serious face, dark suit and tie). He grips the chair firmly with both hands, having just pulled it toward himself, and bends his knees slightly as he gets ready to sit down on it, looking determined. On the right side of the frame, Benjamin Netanyahu (swept-back grey-white hair, heavy jowls, dark suit, white shirt, blue tie) is caught in mid-fall backward where the chair used to be. His arms flail upward, his legs kick in the air, and his face shows wide-eyed, open-mouthed astonishment. Motion lines show the chair was just slid out from under him toward Eisenkot. Characters are drawn full-body and clearly separated so each can be isolated: Eisenkot on the left, the chair in the middle overlapping his hands, Netanyahu falling on the right."
+      ]
+    },
+    "layers": [
+      {
+        "name_ar": "نتنياهو",
+        "ok": true,
+        "retried": false,
+        "reasons": [],
+        "exclusive": {
+          "kept": 0.611,
+          "dup": 0.382,
+          "invented": 0.011
+        }
+      },
+      {
+        "name_ar": "آيزنكوت",
+        "ok": true,
+        "retried": false,
+        "reasons": [],
+        "exclusive": {
+          "kept": 0.454,
+          "dup": 0.533,
+          "invented": 0.029
+        }
+      },
+      {
+        "name_ar": "كرسي الحكم",
+        "ok": true,
+        "retried": true,
+        "reasons": [],
+        "exclusive": {
+          "kept": 0.972,
+          "dup": 0.002,
+          "invented": 0.026
+        }
+      }
+    ],
+    "cost_usd": 0.2136,
+    "scene_path": "drafts/2026-12-11/9e30a3fd8dd0-cartoon-scene.png",
+    "scene_check": {
+      "reasons": [],
+      "inside": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "share": [
+        0.396,
+        0.353,
+        0.246
+      ],
+      "iou": 0.994,
+      "diff": 0.0
+    },
+    "mode": "scene",
+    "pieces": [
+      {
+        "name_ar": "نتنياهو",
+        "person_ar": "بنيامين نتنياهو",
+        "element_en": "Benjamin Netanyahu falling backward in astonishment",
+        "trigger_ar": "الكنيست",
+        "enter": "right",
+        "z": 1,
+        "path": "drafts/2026-12-11/9e30a3fd8dd0-cartoon-0.png",
+        "canvas": true
+      },
+      {
+        "name_ar": "آيزنكوت",
+        "person_ar": "غادي آيزنكوت",
+        "element_en": "Gadi Eisenkot preparing to sit",
+        "trigger_ar": "آيزنكوت",
+        "enter": "left",
+        "z": 2,
+        "path": "drafts/2026-12-11/9e30a3fd8dd0-cartoon-1.png",
+        "canvas": true
+      },
+      {
+        "name_ar": "كرسي الحكم",
+        "person_ar": "",
+        "element_en": "blue-and-white seat of power with Star of David emblem",
+        "trigger_ar": "الثقة",
+        "enter": "bottom",
+        "z": 3,
+        "path": "drafts/2026-12-11/9e30a3fd8dd0-cartoon-2.png",
+        "canvas": true
+      }
+    ],
+    "path": "drafts/2026-12-11/9e30a3fd8dd0-cartoon.png"
+  },
+  "reel_bg": {
+    "url": "https://aawsat.com/s3/files/styles/1037xauto/public/2026-12/1907960.jpeg.webp",
+    "kind": "web_search",
+    "publisher": "aawsat.com",
+    "shows": "قاعة الكنيست؛ رجل بسترة زرقاء واقف بين المقاعد الجلدية والمنصات الخشبية، وخلفه نائبان يجلسان",
+    "text_checked": true,
+    "judged": true
+  },
+  "hook_candidates": [
+    {
+      "video_id": "1tkYgy46Sxk",
+      "title": "حكومة آيزنكوت تنال ثقة الكنيست من دون أغلبية",
+      "channel": "AlArabiya العربية",
+      "views": 10007,
+      "duration": 574,
+      "published": "2026-12-10T20:23:44Z",
+      "views_per_hour": 1011.9,
+      "gemini": {
+        "start": 333,
+        "end": 339,
+        "impact": 2,
+        "desc": "مشادة وتدافع بين أعضاء الكنيست داخل القاعة خلال جلسة التصويت"
+      }
+    },
+    {
+      "video_id": "EIn6MnLqTG4",
+      "title": "الكنيست يصوت اليوم على منح الثقة للحكومة الإسرائيلية الجديدة برئاسة آيزنكوت",
+      "channel": "الجزيرة",
+      "views": 16968,
+      "duration": 610,
+      "published": "2026-12-10T13:56:33Z",
+      "source": "topic",
+      "gemini": {
+        "start": 51,
+        "end": 56,
+        "impact": 2,
+        "desc": "احتشاد وتظاهر لأنصار حزب الليكود رافعين الأعلام في محيط مقر الكنيست احتجاجا على تشكيل الحكومة الجديدة"
+      }
+    },
+    {
+      "video_id": "s_U_FTCj5Q0",
+      "title": "بعد سقوط نتنياهو.. هل تجبر أميركا آيزنكوت على تغيير سياسة إسرائيل؟",
+      "channel": "العربية",
+      "views": 9210,
+      "duration": 626,
+      "published": "2026-12-10T21:55:56Z",
+      "source": "topic",
+      "gemini": {
+        "start": 120,
+        "end": 126,
+        "impact": 2,
+        "desc": "نواب في الكنيست يرفعون أقمشة سوداء احتجاجا وسط تصفيق وأجواء احتشاد داخل القاعة"
+      }
+    },
+    {
+      "video_id": "HD6qowdASD8",
+      "title": "نتنياهو يواجه أسوأ كوابيسه داخل الكنيست الإسرائيلي",
+      "channel": "العربية",
+      "views": 4279,
+      "duration": 603,
+      "published": "2026-12-10T10:30:29Z",
+      "source": "topic"
+    }
+  ],
+  "hook_search": {
+    "attempts": [
+      {
+        "broad": false,
+        "window": [
+          "2026-12-09T00:00:00Z",
+          "2026-12-13T00:00:00Z"
+        ],
+        "queries": [
+          {
+            "query": "تصويت أعضاء الكنيست داخل القاعة",
+            "raw": 3,
+            "channel_ok": 1
+          },
+          {
+            "query": "مواطنون إسرائيليون يحتجون أمام الكنيست في القدس",
+            "raw": 0,
+            "channel_ok": 0
+          },
+          {
+            "query": "Israeli Knesset vote crowd Jerusalem parliament session",
+            "raw": 4,
+            "channel_ok": 0
+          }
+        ],
+        "duration_ok": 1,
+        "judged_ok": 1,
+        "rejected_channels": [
+          "قناة الكوفية - Alkofiya Tv",
+          "زوايا 24 | Zawaya24",
+          "Global News 77",
+          "Cluebit",
+          "TimeLineX",
+          "인사이트 뷰 TV 정치시사경제"
+        ]
+      }
+    ],
+    "topic_fallback": [
+      "HD6qowdASD8",
+      "EIn6MnLqTG4",
+      "s_U_FTCj5Q0",
+      "8dzI1GxOLj4"
+    ],
+    "gemini_vet": {
+      "checked": 4,
+      "ok": 3,
+      "rejected": [
+        {
+          "video_id": "HD6qowdASD8",
+          "reason": "لا توجد لقطة ميدانية ملء الشاشة لمدة 3 ثوانٍ متصلة؛ الفيديو يعتمد على الاستوديو والتقارير المقسمة بشاشة جانبية ومراسلين ومؤتمرات."
+        }
+      ],
+      "errors": 0,
+      "cost": 0.0742
+    },
+    "picked": [
+      "1tkYgy46Sxk",
+      "EIn6MnLqTG4",
+      "s_U_FTCj5Q0",
+      "HD6qowdASD8"
+    ]
+  },
+  "broll_plan": [
+    {
+      "scene": 1,
+      "sentence": 0,
+      "text": "منح الكنيست الإسرائيلي في القدس الثقة لحكومة جديدة برئاسة غادي آيزنكوت، منهيًا حكم بنيامين نتنياهو.",
+      "visual": "قاعة الكنيست أثناء التصويت على الثقة",
+      "map": {
+        "places": [
+          "القدس"
+        ],
+        "countries": [
+          "إسرائيل"
+        ]
+      }
+    },
+    {
+      "scene": 1,
+      "sentence": 1,
+      "text": "ومن أشد منتقدي نتنياهو داخل الكنيست النائب أحمد الطيبي.",
+      "visual": "نواب يتحدثون داخل قاعة الكنيست",
+      "person": {
+        "name_ar": "أحمد الطيبي",
+        "name_en": "Ahmad Tibi"
+      }
+    },
+    {
+      "scene": 3,
+      "sentence": 0,
+      "text": "أدى غادي آيزنكوت اليمين الدستورية رئيسًا لوزراء إسرائيل متعهدًا بالحفاظ على قوانينها وتنفيذ قرارات الكنيست.",
+      "visual": "أداء اليمين الدستورية أمام الكنيست",
+      "person": {
+        "name_ar": "غادي آيزنكوت",
+        "name_en": "Gadi Eisenkot"
+      }
+    },
+    {
+      "scene": 5,
+      "sentence": 0,
+      "text": "وتولى آيزنكوت المنصب بعد تنازلات وزارية قدّمها لحزب يهودوت هتوراه الإسرائيلي لضمان أصواته.",
+      "visual": ""
+    },
+    {
+      "scene": 6,
+      "sentence": 0,
+      "text": "من المسؤول عن تمكين حكومة آيزنكوت من نيل الثقة؟",
+      "visual": ""
+    },
+    {
+      "scene": 9,
+      "sentence": 0,
+      "text": "هل تختلف حكومة آيزنكوت فعليًا عن حكومة نتنياهو؟",
+      "visual": ""
+    }
+  ],
+  "cost_script": {
+    "claude": {
+      "claude-sonnet-5": 0.24735,
+      "claude-haiku-5-5": 0.00261,
+      "claude-opus-5": 0.38649,
+      "claude-opus-5-5": 0.04281
+    },
+    "gemini": 0.2878
+  },
+  "review_issue": 2169,
+  "stage2_issue": 2169
+}
