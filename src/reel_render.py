@@ -69,12 +69,58 @@ def deadline_from(uptime: float, now: float, job_minutes: float, reserve_minutes
     return now - float(uptime) + (float(job_minutes) - float(reserve_minutes)) * 60.0
 
 
+def worker_start(entries: list[tuple[str, int]], btime: float, clk_tck: float) -> float | None:
+    """وقت بدء الوظيفة (وقت الحائط) من عملية Runner.Worker (دالة خالصة): entries = [(سطر أمر العملية، حقل starttime من stat)].
+    خادم Actions يطلق عاملًا جديدًا لكل وظيفة، فبدء عمليته بدء الوظيفة؛ وأحدثها إن تعدّدت. لا عامل ← None."""
+    ticks = [int(t) for cmd, t in entries if "Runner.Worker" in str(cmd)]
+    if not ticks or not clk_tck:
+        return None
+    return float(btime) + max(ticks) / float(clk_tck)
+
+
+def _proc_worker_start() -> float | None:
+    """يقرأ /proc لوقت بدء Runner.Worker. أي عطل ← None (يرجع الحساب إلى ما بعده)."""
+    try:
+        btime = 0.0
+        with open("/proc/stat", encoding="ascii") as fh:
+            for line in fh:
+                if line.startswith("btime "):
+                    btime = float(line.split()[1])
+        if not btime:
+            return None
+        entries = []
+        for d in os.listdir("/proc"):
+            if not d.isdigit():
+                continue
+            try:
+                with open(f"/proc/{d}/cmdline", "rb") as fh:
+                    cmd = fh.read().replace(b"\0", b" ").decode("utf-8", "replace")
+                if "Runner.Worker" not in cmd:
+                    continue
+                with open(f"/proc/{d}/stat", encoding="utf-8", errors="replace") as fh:
+                    stat = fh.read()
+                # الحقل 22 بعد قوس اسم العملية (قد يحوي مسافات)
+                entries.append((cmd, int(stat.rsplit(")", 1)[1].split()[19])))
+            except Exception:  # noqa: BLE001 -- عملية انتهت أثناء القراءة
+                continue
+        return worker_start(entries, btime, float(os.sysconf("SC_CLK_TCK")))
+    except Exception:  # noqa: BLE001
+        return None
+
+
 def job_deadline(cfg) -> float | None:
     """موعد توقف التركيب قبل أن تقتل Actions الوظيفة (reel.render.deadline). السبب (19/11): خطوة الأسئلة قبل التركيب أكلت 17
-    دقيقة من الستين فقُتل التركيب وميزانيته (#1922) تحسب من بدايته هو. لا موعد خارج Actions (آلة التطوير عمرها أيام)."""
+    دقيقة من الستين فقُتل التركيب وميزانيته (#1922) تحسب من بدايته هو. لا موعد خارج Actions (آلة التطوير عمرها أيام).
+    بدء الوظيفة من عملية Runner.Worker أولًا (تشغيلة 177، 11/12): عمر الآلة لم يعد عمر الوظيفة — آلة جاهزة مسبقًا عمرها 43 دقيقة
+    في الدقيقة الثانية من الوظيفة، فقيل «بقي 18 دقيقة» ولم يبدأ الريل. عمر الآلة احتياط حين لا عامل (deadline.job_start)."""
     dc = cfg.path("reel.render.deadline") or {}
     if not dc.get("enabled") or os.environ.get("GITHUB_ACTIONS") != "true":
         return None
+    jm, rm = float(dc.get("job_minutes", 60)), float(dc.get("reserve_minutes", 4))
+    if dc.get("job_start", "worker") == "worker":
+        start = _proc_worker_start()
+        if start is not None and 0 <= time.time() - start <= jm * 60:
+            return start + (jm - rm) * 60.0
     try:
         with open("/proc/uptime", encoding="ascii") as fh:
             uptime = float(fh.read().split()[0])
@@ -11116,7 +11162,8 @@ def continue_pending(cfg, dispatch=None) -> list[str]:
     limit = int(cfg.path("reel.render.max_attempts", 3))
     ids = [p.stem for p, d in queued_reels(cfg)
            if d.get("render_status") == "queued" and d.get("status") == "approved_script"
-           and 0 < int(d.get("render_attempts") or 0) < limit]
+           and (0 < int(d.get("render_attempts") or 0) < limit
+                or (not d.get("render_attempts") and 0 < int(d.get("render_deferrals") or 0) < limit))]
     if not ids:
         return []
     try:
@@ -11176,6 +11223,13 @@ def main(argv: list[str] | None = None) -> int:
             need = float(cfg.path("reel.render.deadline.min_start_minutes", 0) or 0) * 60.0
             if deadline is not None and deadline - time.time() < need:
                 print(f"{path.stem}: لم يبدأ التركيب — بقي {max(deadline - time.time(), 0) / 60:.0f} دقيقة فقط من التشغيلة")
+                # تشغيلة 177 (11/12): ريل لم يبدأ لا محاولة محسوبة له، فلم يُطلق `--continue` تشغيلة تالية وبقي queued بلا أحد
+                # يركّبه. يُعدّ التأجيل فتلتقطه التشغيلة التالية حتى max_attempts تأجيلًا (لا حلقة بلا نهاية إن كان الموعد كاذبًا)
+                try:
+                    store.update_draft(path, render_deferrals=int(draft.get("render_deferrals") or 0) + 1,
+                                       render_deferred_at=datetime.now(timezone.utc).isoformat(timespec="seconds"))
+                except Exception as exc:  # noqa: BLE001 -- العدّ تحسين؛ لا يُسقط التشغيلة
+                    log.warning("تعذّر تسجيل تأجيل %s: %s", path.stem, str(exc)[:120])
                 break
             res = render_draft(path, draft, cfg)
             print(f"{path.stem}: {res['render_status']} {res.get('render_error', '')}")
