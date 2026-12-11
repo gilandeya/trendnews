@@ -15681,3 +15681,85 @@ def test_reel_job_start_177() -> None:
     import yaml
     real = yaml.safe_load(open("config.yaml", encoding="utf-8"))["reel"]["render"]["deadline"]
     check("177: config.yaml يأخذ بدء الوظيفة من العامل", real.get("job_start") == "worker")
+
+
+def test_reel_join_frames_178() -> None:
+    """تشغيلة 178 (11/12): خرج الريل 107 ث بدل 192 — مدة صورة مشهد في بيانات الملف أطول من إطاراته فوقف xfade. الآن تُعدّ الإطارات
+    قبل الضمّ، والضمّ الأقصر من مشاهده يُعاد بلا انتقالات، وخطأ المدة يقول أين قصر."""
+    import copy
+    import shutil
+    import subprocess as sp
+    from src import reel_render
+    from src.config import load_config as real_load
+    u = real_load().path("reel.render.unify")
+    check("178: الإعداد", u.get("real_frames") is True and u.get("check_join") is True and float(u["real_frames_tol"]) > 0, u)
+    check("178: الاختبارات القديمة بلا قياس", load_config().path("reel.render.unify.real_frames") is False)
+    check("178: scene_at", reel_render.scene_at(0, [0, 10, 20]) == 0 and reel_render.scene_at(15, [0, 10, 20]) == 1
+          and reel_render.scene_at(25, [0, 10, 20]) == 2)
+    cfg = copy.deepcopy(load_config())
+    cfg["reel"]["render"]["unify"] = {"real_frames": True, "real_frames_tol": 0.3, "check_join": True}
+    work = Path(tempfile.mkdtemp())
+    # (1) صورة بلا إطار وبياناتها تقول 10 ث ← لون العلامة بطول الصوت
+    cmds = []
+
+    def run(cmd):
+        cmds.append([str(x) for x in cmd])
+        Path(cmd[-1]).write_bytes(b"x")
+    deps = reel_render.Deps(download_clip=lambda *a, **k: {}, run=run, probe=lambda p: 10.0,
+                            stream_durations=lambda p: (10.0, 10.0), video_seconds=lambda p: 0.0).resolved(cfg)
+    f0 = work / "s0.mp4"
+    f0.write_bytes(b"x")
+    rep = []
+    files, real = reel_render._unify_scenes([f0], [10.0], cfg, deps, work, rep)
+    check("178: صورة بلا إطار ← لون العلامة", any("lavfi" in c and any(x.startswith("color=c=0x") for x in c) for c in cmds)
+          and rep[0].get("fixed") == "no_frames" and abs(real[0] - 10.0) < 1e-6, (cmds, rep))
+    # (2) الضمّ بالانتقالات خرج أقصر ← يُعاد بمرشح concat، والمتوقع بلا انتقالات
+    cmds.clear()
+
+    def sd(p):
+        return (60.0, 100.0) if Path(p).name == "joined.mp4" else (40.0, 40.0)
+    deps2 = reel_render.Deps(download_clip=lambda *a, **k: {}, run=run, probe=lambda p: 40.0, stream_durations=sd,
+                             video_seconds=lambda p: 60.0 if Path(p).name == "joined.mp4" else 40.0).resolved(cfg)
+    scenes = []
+    for k in range(3):
+        f = work / f"j{k}.mp4"
+        f.write_bytes(b"x")
+        scenes.append(f)
+    info = {}
+    reel_render._join(scenes, ["narration", "panel", "closing"], [40.0] * 3, cfg, deps2, work, info)
+    fc = [c[c.index("-filter_complex") + 1] for c in cmds if "-filter_complex" in c]
+    secs = reel_render.transition_seconds(cfg)
+    check("178: الضمّ القصير يُعاد بلا انتقالات", len(fc) == 2 and "xfade" in fc[0] and "concat=n=3:v=1:a=1" in fc[1]
+          and abs(info["expected"] - 120.0) < 1e-6 and info["starts"] == [0.0, 40.0, 80.0]
+          and info["join_fallback"]["scene"] == 1 and info["join_fallback"]["kind"] == "panel", (fc, info))
+    detail = reel_render._short_detail(work / "joined.mp4", info, deps2)
+    check("178: تشخيص الخطأ", "الضمّ: صورة 60.0 صوت 100.0" in detail and "بلا انتقالات" in detail, detail)
+    # (3) ضمّ كامل لا يُعاد
+    cmds.clear()
+    deps3 = reel_render.Deps(download_clip=lambda *a, **k: {}, run=run, probe=lambda p: 40.0,
+                             stream_durations=lambda p: (40.0 * 3 - 2 * secs, 40.0 * 3 - 2 * secs) if Path(p).name == "joined.mp4"
+                             else (40.0, 40.0), video_seconds=lambda p: 40.0 * 3 - 2 * secs if Path(p).name == "joined.mp4"
+                             else 40.0).resolved(cfg)
+    info3 = {}
+    reel_render._join(scenes, ["narration", "panel", "closing"], [40.0] * 3, cfg, deps3, work, info3)
+    check("178: الضمّ الكامل كما هو", sum("-filter_complex" in c for c in cmds) == 1 and "join_fallback" not in info3, cmds)
+    check("178: render_join محفوظ", "render_join" in reel_render.RENDER_KEYS)
+    # (4) ffmpeg حقيقي: ملف مضموم بلا ترميز فيه فجوة صورة — العدّ يكشفها والإصلاح يملؤها
+    if shutil.which("ffmpeg") and shutil.which("ffprobe"):
+        enc = ["-c:v", "libx264", "-preset", "ultrafast", "-pix_fmt", "yuv420p", "-c:a", "aac", "-ar", "48000", "-ac", "2"]
+        sp.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "lavfi", "-i", "color=c=green:s=320x568:r=30:d=4", "-f", "lavfi", "-i",
+                "sine=f=440:d=6", *enc, str(work / "g1.mp4")], check=True)
+        sp.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "lavfi", "-i", "color=c=blue:s=320x568:r=30:d=4", "-f", "lavfi", "-i",
+                "sine=f=440:d=4", *enc, str(work / "g2.mp4")], check=True)
+        (work / "gl.txt").write_text(f"file '{work / 'g1.mp4'}'\nfile '{work / 'g2.mp4'}'\n", encoding="utf-8")
+        sp.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", str(work / "gl.txt"), "-c", "copy",
+                str(work / "gap.mp4")], check=True)
+        real_deps = reel_render.Deps(download_clip=lambda *a, **k: {}).resolved(cfg)
+        frames = reel_render.probe_video_seconds(work / "gap.mp4", 30)
+        v, _a = reel_render.probe_stream_durations(work / "gap.mp4")
+        check("178: العدّ أقصر من البيانات", frames is not None and v - frames > 1.5, (v, frames))
+        rep = []
+        files, real = reel_render._unify_scenes([work / "gap.mp4"], [10.0], cfg, real_deps, work, rep)
+        fixed = reel_render.probe_video_seconds(files[0], 30)
+        check("178: الإصلاح يملأ الفجوة", rep[0].get("fixed") == "frames" and fixed is not None and abs(fixed - real[0]) < 0.2,
+              (rep, fixed, real))
