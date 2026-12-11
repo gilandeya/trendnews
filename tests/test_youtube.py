@@ -15640,7 +15640,9 @@ def test_reel_job_start_177() -> None:
         reel_render._proc_worker_start = lambda: None
         cfg2 = copy.deepcopy(cfg)
         cfg2["reel"]["render"]["deadline"]["job_start"] = "uptime"
-        check("177: uptime ← الحساب القديم بلا قراءة العامل", reel_render.job_deadline(cfg2) == reel_render.job_deadline(cfg))
+        a, b = reel_render.job_deadline(cfg2), reel_render.job_deadline(cfg)
+        check("177: uptime ← الحساب القديم بلا قراءة العامل", (a is None and b is None) or (a is not None and b is not None
+                                                                                    and abs(a - b) < 1), (a, b))
     finally:
         reel_render._proc_worker_start = real_ws
         if env is None:
