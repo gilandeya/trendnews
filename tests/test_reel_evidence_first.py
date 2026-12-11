@@ -1,0 +1,120 @@
+"""Regression coverage for the evidence-first script and continuous answer window."""
+import shutil
+import subprocess
+import tempfile
+import unittest
+from pathlib import Path
+from unittest.mock import patch
+
+from PIL import Image
+
+from src import meta_script, reel_render, reel_script
+from src.config import load_config
+
+
+class EvidenceFirstTests(unittest.TestCase):
+    def setUp(self):
+        self.cfg = load_config()
+        self.scenes = [
+            {"kind": "title_card", "text": "أين يتجه التصعيد؟"},
+            {"kind": "narration", "role": "context", "text": "شهدت المنطقة تصعيدًا."},
+            {"kind": "clip", "role": "context", "q": "c0", "point_id": "context", "start": 0, "end": 45},
+            {"kind": "narration", "role": "question", "q": 0, "text": "ما خيارات التهدئة؟"},
+            {"kind": "clip", "q": 0, "point_id": "first", "start": 5, "end": 22},
+            {"kind": "clip", "q": 0, "point_id": "second", "start": 8, "end": 33},
+            {"kind": "narration", "role": "question", "q": 1, "text": "ما فرص نجاحها؟"},
+            {"kind": "clip", "q": 1, "point_id": "last", "start": 11, "end": 28},
+        ]
+        self.script = {"version": 2, "scenes": self.scenes}
+
+    def test_moves_whole_group_and_keeps_original_scene_metadata(self):
+        revised = reel_script.put_evidence_first(self.script, "تصاعدت التوترات في المنطقة.", [], self.cfg)
+        self.assertEqual(revised["scenes"][1]["role"], "opening")
+        expected = [self.scenes[i] for i in (0, 3, 4, 5, 1, 2, 6, 7)]
+        self.assertEqual(revised["scenes"][:1] + revised["scenes"][2:], expected)
+        self.assertEqual(self.script["scenes"][1]["role"], "context")
+
+    def test_falls_back_without_a_short_factual_opening_or_answer(self):
+        for opening in (None, "أين يتجه التصعيد؟", "خبر أول. وخبر ثان.", "كلمة " * 13):
+            with self.subTest(opening=opening):
+                self.assertIs(reel_script.put_evidence_first(self.script, opening, [], self.cfg), self.script)
+        missing = {"version": 2, "scenes": self.scenes[:4] + self.scenes[6:]}
+        self.assertIs(reel_script.put_evidence_first(missing, "تصاعدت التوترات.", [], self.cfg), missing)
+
+    def test_meta_builder_uses_writer_opening_with_selected_material(self):
+        questions = [
+            {"text": "ما خيارات التهدئة؟", "bite_ids": ["a", "b"]},
+            {"text": "ما فرص نجاحها؟", "bite_ids": ["c"]},
+        ]
+        ids = {"a": "first", "b": "second", "c": "last", "d": "context"}
+        valid = [{"point_id": value} for value in ids.values()]
+        frame = {
+            "opening": "تصاعدت التوترات في المنطقة.",
+            "beats": [{"text": "شهدت المنطقة تصعيدًا.", "clip": 1}],
+            "closing_question": "أي المسارات أرجح؟",
+        }
+        builder = meta_script.make_builder(
+            self.scenes[0]["text"], [], {}, questions, {}, ids, [], self.cfg, context_ids=["d"])
+        with patch.object(meta_script, "write_frame", return_value=(frame, "")):
+            script, reason = builder(valid, "female", {})
+        self.assertEqual(reason, "")
+        self.assertEqual(script["scenes"][1]["role"], "opening")
+        self.assertEqual([s["point_id"] for s in script["scenes"] if s["kind"] == "clip"],
+                         ["first", "second", "context", "last"])
+
+    def test_pacing_warning_skips_context_clips(self):
+        revised = reel_script.put_evidence_first(self.script, "تصاعدت التوترات في المنطقة.", [], self.cfg)
+        self.assertTrue(any("أول إجابة" in note for note in reel_script.pacing_notes(self.script, self.cfg)))
+        self.assertFalse(any("أول إجابة" in note for note in reel_script.pacing_notes(revised, self.cfg)))
+
+
+@unittest.skipUnless(shutil.which("ffmpeg") and shutil.which("ffprobe"), "FFmpeg tools are required")
+class SteadyWindowTests(unittest.TestCase):
+    def test_segmented_answers_keep_the_window_visible_at_the_cut(self):
+        from tests.helpers import continuous_bg_cfg, load_config as test_config
+
+        cfg = continuous_bg_cfg(test_config())
+        rcfg = cfg["reel"]["render"]
+        rcfg["panel"]["lux"] = load_config().path("reel.render.panel.lux")
+        rcfg["panel"]["border"] = load_config().path("reel.render.panel.border")
+        rcfg["panel"]["segment_members"] = True
+        rcfg["continuous_bg"]["panel_tiles"] = False
+        deps = reel_render.Deps(
+            download_clip=lambda *args, **kwargs: {},
+            faces=lambda file, times: (320, 568, []),
+            read_chyron=lambda file, config: None,
+            streams=lambda file: {"video", "audio"},
+        ).resolved(cfg)
+        with tempfile.TemporaryDirectory() as temp:
+            work = Path(temp)
+            bg = work / "background.png"
+            Image.new("RGB", (4000, 1920), (10, 20, 30)).save(bg)
+            plan = reel_render.pingpong_plan(cfg, 4000, 1920, 2000)
+            clips = {}
+            members = []
+            for i, color, tone in ((0, "red", 440), (1, "lime", 660)):
+                source = work / f"{color}.mp4"
+                subprocess.run(
+                    ["ffmpeg", "-v", "error", "-f", "lavfi", "-i", f"color={color}:s=320x568:r=30:d=3",
+                     "-f", "lavfi", "-i", f"sine=f={tone}:d=3", "-c:v", "libx264", "-threads", "2",
+                     "-c:a", "aac", "-shortest", str(source)],
+                    check=True, capture_output=True,
+                )
+                clips[i] = {"file": source, "seconds": 3.0}
+                members.append((i, {"kind": "clip", "q": 0, "channel_display": f"قناة {i}"}))
+            output = work / "panel.mp4"
+            self.assertAlmostEqual(6.0, reel_render._panel_scene(
+                members, clips, output, cfg, deps, work, {}, [], nar_bg=bg, nar_plan=plan, progress=(1, 2)))
+            fx, fy, fw, fh = reel_render.panel_layout(1, cfg)["frame"]
+
+            def color_at(seconds):
+                return subprocess.check_output(
+                    ["ffmpeg", "-v", "error", "-ss", str(seconds), "-i", str(output), "-frames:v", "1",
+                     "-vf", f"crop=2:2:{fx + fw // 2}:{fy + fh // 2}", "-f", "rawvideo", "-pix_fmt", "rgb24", "-"]
+                )[:3]
+
+            red, green = color_at(2.93), color_at(3.07)
+            self.assertGreater(red[0], 200)
+            self.assertGreater(green[1], 200)
+            for duration in reel_render.probe_stream_durations(output):
+                self.assertAlmostEqual(duration, 6.0, delta=0.2)

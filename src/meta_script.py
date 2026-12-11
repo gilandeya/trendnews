@@ -38,6 +38,7 @@ CONTEXT_TOOL = {
                           "text": {"type": "string", "description": "كلام الراوي في هذا الجزء"},
                           "clip": {"type": "integer", "description": "رقم مقطع السياق الذي يلي هذا الكلام، أو 0"}},
                           "required": ["text", "clip"]}},
+            "opening": {"type": "string", "description": "جملة واقعية قصيرة من المادة المعتمدة قبل السؤال الأول، إذا طُلبت"},
             "closing_question": {"type": "string", "description": "سؤال الختام للمشاهد، بلا «برأيك» وبلا واو عطف في أوله"},
             # 13/11 (صاحب المشروع): الأسئلة كُتبت قبل السياق فتأتي نكرةً عمّا عرّفه السياق («بجاسوسة صينية مزعومة» بعد أن قدّمها)
             "questions": {"type": "array", "items": {"type": "string"},
@@ -369,6 +370,11 @@ def frame_problems(data: dict, cfg, limit: int | None = None, n_clips: int = 0,
             + repeat_problems(data, clip_texts or [], cfg))
 
 
+def _evidence_opening_enabled(cfg, questions: list, context_ids: list | None) -> bool:
+    pacing = _scfg(cfg).get("evidence_opening") or {}
+    return bool(pacing.get("enabled") and context_ids and len(questions) >= 2)
+
+
 def write_frame(title: str, topic: dict, questions: list[dict], by_bite: dict, facts: list[str], cfg, client=None,
                 info: dict | None = None, context_ids: list[str] | None = None) -> tuple[dict | None, str]:
     """(بيانات السياق والختام، السبب). الرد المقطوع لا يُقبل، والمخالفة تُعاد مرة واحدة في المحادثة نفسها بسببها."""
@@ -380,6 +386,16 @@ def write_frame(title: str, topic: dict, questions: list[dict], by_bite: dict, f
     system = llm.with_notes(str(s.get("system", "")).replace("{context_max_words}", str(limit)).replace(
         "{question_max_words}", str(int(cfg.path("reel.script.v2.question_max_words", 10)))).replace(
         "{main_question_max_words}", str(int(cfg.path("reel.script.v2.main_question_max_words", 12)))), cfg)
+    if _evidence_opening_enabled(cfg, questions, context_ids):
+        limit_opening = int(s["evidence_opening"]["max_words"])
+        system += (
+            "\nإذا كفت المادة لافتتاح مستقل، سيأتي أول سؤال وإجاباته قبل قسم السياق الطويل. "
+            f"اكتب في opening جملة واحدة مستقلة حتى {limit_opening} كلمة "
+            "تعرّف بالحدث من المادة المعتمدة وتكفي لفهم السؤال الأول. بلا رأي ولا إعادة للعنوان أو لكلام أول مقتطف. "
+            "اجعل السؤال الأول مفهومًا بلا إحالة إلى شخص أو واقعة لا يعرّفها إلا السياق اللاحق. "
+            "قسم context وbeats سيأتي بعد أول مجموعة إجابات، فاحفظ التعريفات اللازمة لمقاطع السياق واجعل الانتقال منها لما يليها طبيعيًا. "
+            "إن لم تكفِ المادة لجملة مستقلة، اترك opening فارغًا واكتب السياق بالترتيب الأصلي قبل السؤال الأول."
+        )
     messages: list[dict] = [{"role": "user", "content": frame_message(title, topic, questions, by_bite, facts, context_ids)}]
     clip_texts = [str((by_bite.get(b) or {}).get("text_ar") or "") for b in context_ids or []]
     reasons: list[str] = []
@@ -573,6 +589,8 @@ def make_builder(title: str, titles: list[str], topic: dict, questions: list[dic
         script = reel_script._build_v2({"main_question": hook, "context": data.get("context"), "questions": qs,
                                         "context_clips": [pid_of[bid] for bid in ctx_ids], "context_beats": beats,
                                         "closing_question": data.get("closing_question")}, valid, narrator, topic, cfg)
+        if _evidence_opening_enabled(cfg, qs, ctx_ids):
+            script = reel_script.put_evidence_first(script, data.get("opening"), valid, cfg)
         # الهوك المصوغ أول العناوين (المعلَّم افتراضيًا في المرحلة 2)، والعنوان المختار بعده كي يبقى خيارًا للمراجع
         heads = [hook] + [t for t in [title] + list(titles) if t != hook]
         info["headlines"] = list(dict.fromkeys(heads))[:max(len(titles), 1)]

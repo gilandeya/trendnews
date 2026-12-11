@@ -12078,6 +12078,7 @@ def test_reel_lux_window_0912() -> None:
     cfg["reel"]["render"]["panel"]["lux"] = copy.deepcopy(real.path("reel.render.panel.lux"))
     # هذا الاختبار للحركة الفاخرة نفسها؛ الانبثاق من نقطة الضوء في test_reel_spark_0912
     cfg["reel"]["render"]["panel"]["lux"]["spark"]["enabled"] = False
+    cfg["reel"]["render"]["panel"]["lux"]["steady_handoff"] = False
     frame = reel_render.panel_layout(1, cfg)["frame"]
     fx, fy, fw, fh = frame
     a, b = 1.0, 6.0
@@ -14603,6 +14604,7 @@ def test_reel_spark_0912() -> None:
     cfg = load_config()
     for key in ("lux", "border"):
         cfg["reel"]["render"]["panel"][key] = copy.deepcopy(real.path(f"reel.render.panel.{key}"))
+    cfg["reel"]["render"]["panel"]["lux"]["steady_handoff"] = False
     cfg["reel"]["render"]["band"] = copy.deepcopy(real.path("reel.render.band"))
     sc = cfg.path("reel.render.panel.lux.spark")
     reveal = float(sc["beam"]) + float(sc["open"])

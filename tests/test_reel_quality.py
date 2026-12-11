@@ -117,7 +117,7 @@ class ReelDraftQualityTests(unittest.TestCase):
             args[-1]["expected"] = 4.0
             return root / "joined.mp4"
 
-        def final_pass(joined, final, *args):
+        def final_pass(joined, final, *args, sfx=None):
             final.write_bytes(b"new mp4")
 
         with ExitStack() as stack:
