@@ -2606,7 +2606,811 @@
     }
    ],
    "qa_requested_at": "2026-12-11T21:18:10.050099+00:00",
-   "selected_from": 2174
+   "selected_from": 2174,
+   "topic_issue": 2180,
+   "qa": {
+    "attempts": 1,
+    "at": "2026-12-11T21:19:47.054187+00:00",
+    "videos": [
+     {
+      "video_id": "WUXT9OCejvw",
+      "channel": "Дождь",
+      "bloc": "russian",
+      "minutes": 69.1,
+      "bites": 9,
+      "rejected": 0
+     },
+     {
+      "video_id": "P_DxbID5wl4",
+      "channel": "FRANCE 24",
+      "bloc": "french",
+      "minutes": 10.6,
+      "bites": 6,
+      "rejected": 0
+     },
+     {
+      "video_id": "F0TTrmqArpw",
+      "channel": "DW News",
+      "bloc": "english",
+      "minutes": 9.5,
+      "bites": 3,
+      "rejected": 0
+     },
+     {
+      "video_id": "wXrbxplD4TA",
+      "channel": "RTVI",
+      "bloc": "russian",
+      "minutes": 8.5,
+      "bites": 6,
+      "rejected": 0
+     },
+     {
+      "video_id": "WNT-8t0QorM",
+      "channel": "BFMTV",
+      "bloc": "french",
+      "minutes": 6.7,
+      "bites": 7,
+      "rejected": 0
+     },
+     {
+      "video_id": "6euC19RWUQM",
+      "channel": "Настоящее Время",
+      "bloc": "russian",
+      "minutes": 6.0,
+      "bites": 5,
+      "rejected": 2,
+      "rejected_why": {
+       "المدة N ث خارج [N، N]": 2
+      }
+     },
+     {
+      "video_id": "ziob-XMpVY4",
+      "channel": "Дождь",
+      "bloc": "russian",
+      "minutes": 11.7,
+      "bites": 16,
+      "rejected": 0
+     }
+    ],
+    "video_scores": {
+     "WNT-8t0QorM": 2,
+     "F0TTrmqArpw": 2,
+     "P_DxbID5wl4": 3,
+     "bKC24fc_3Q8": 2,
+     "wXrbxplD4TA": 2,
+     "WUXT9OCejvw": 3,
+     "ziob-XMpVY4": 2,
+     "6euC19RWUQM": 2,
+     "T1axSEOKKfk": 0
+    },
+    "gemini_cost": 0.7299,
+    "gemini_rejected": 2,
+    "channels": 6,
+    "answer_channels": 5,
+    "originals": [
+     {
+      "bite_id": "F0TTrmqArpw:g28",
+      "source_channel": "",
+      "found": false,
+      "queries": [
+       "Путин пресс-конференция русские украинцы белорусы один народ генетически",
+       "Путин большая пресс-конференция выступление русские украинцы один народ",
+       "Vladimir Putin"
+      ],
+      "candidate": "hhFrvbBEjyE",
+      "candidates": [
+       "b7FjMjI8LhM",
+       "FAnqAPsOD9w",
+       "hhFrvbBEjyE"
+      ],
+      "reason": "لا ناتج مقبول (MAX_TOKENS)"
+     },
+     {
+      "bite_id": "WUXT9OCejvw:g4193",
+      "source_channel": "",
+      "found": false,
+      "queries": [
+       "Песков Путин прямая линия пресс-конференция 2,7 миллиона обращений",
+       "Песков прямая линия Путина пресс-конференция обращения граждан",
+       "Дмитрий Песков"
+      ],
+      "candidate": "dEuIwIlxDCE",
+      "candidates": [
+       "7xgwxwpzKP4",
+       "9Zez32nd7sk",
+       "dEuIwIlxDCE"
+      ],
+      "reason": "لم يُعثر على الكلام"
+     }
+    ],
+    "originals_found": 0,
+    "read_dropped": 1,
+    "read_dropped_speakers": [
+     "فلاديمير بوتين"
+    ],
+    "source": "gemini",
+    "failures": [],
+    "unproven": 0,
+    "audit": {
+     "checked": 51,
+     "errors": 0,
+     "dropped": [
+      {
+       "bite_id": "6euC19RWUQM:g501",
+       "channel": "Настоящее Время",
+       "reason": "ملخّص النقطة ينسبها إلى شخص آخر: الصحفيون الأمريكيون"
+      }
+     ]
+    },
+    "plan": {
+     "attempts": [
+      {
+       "model": "claude-sonnet-5",
+       "stop_reason": "tool_use",
+       "bites": 30,
+       "rows": 5,
+       "raw_type": "list",
+       "answers": 19,
+       "bad_n": 0,
+       "error": ""
+      }
+     ]
+    },
+    "verify": {
+     "checked": 30,
+     "ok": 21,
+     "no_match": 0,
+     "failed": 9,
+     "no_text": 0,
+     "left": 9,
+     "audio_seconds": 1302,
+     "skipped": "",
+     "unit_log": [
+      {
+       "unit": "6euC19RWUQM@1088",
+       "seconds": 58,
+       "cut": false,
+       "kb": 2122,
+       "sections": 1
+      },
+      {
+       "unit": "ziob-XMpVY4@1465",
+       "seconds": 90,
+       "cut": false,
+       "kb": 1792,
+       "sections": 1
+      },
+      {
+       "unit": "6euC19RWUQM@979",
+       "seconds": 120,
+       "cut": false,
+       "kb": 1536,
+       "sections": 1
+      },
+      {
+       "unit": "WUXT9OCejvw@1645",
+       "seconds": 140,
+       "cut": false,
+       "kb": 2816,
+       "sections": 1
+      },
+      {
+       "unit": "WUXT9OCejvw@4173",
+       "seconds": 185,
+       "cut": true,
+       "kb": 0,
+       "sections": 0
+      },
+      {
+       "unit": "wXrbxplD4TA@1540",
+       "seconds": 126,
+       "cut": false,
+       "kb": 3840,
+       "sections": 1
+      },
+      {
+       "unit": "WNT-8t0QorM@136",
+       "seconds": 81,
+       "cut": false,
+       "kb": 0,
+       "sections": 1
+      },
+      {
+       "unit": "wXrbxplD4TA@1200",
+       "seconds": 203,
+       "cut": false,
+       "kb": 6656,
+       "sections": 1
+      },
+      {
+       "unit": "WNT-8t0QorM@640",
+       "seconds": 84,
+       "cut": false,
+       "kb": 0,
+       "sections": 1
+      },
+      {
+       "unit": "6euC19RWUQM@1177",
+       "seconds": 67,
+       "cut": false,
+       "kb": 1024,
+       "sections": 1
+      },
+      {
+       "unit": "ziob-XMpVY4@1583",
+       "seconds": 108,
+       "cut": false,
+       "kb": 1280,
+       "sections": 1
+      },
+      {
+       "unit": "ziob-XMpVY4@1782",
+       "seconds": 150,
+       "cut": false,
+       "kb": 1536,
+       "sections": 1
+      },
+      {
+       "unit": "WNT-8t0QorM@382",
+       "seconds": 222,
+       "cut": false,
+       "kb": 9984,
+       "sections": 1
+      },
+      {
+       "unit": "ziob-XMpVY4@16",
+       "seconds": 224,
+       "cut": true,
+       "kb": 256,
+       "sections": 0
+      },
+      {
+       "unit": "ziob-XMpVY4@1199",
+       "seconds": 116,
+       "cut": false,
+       "kb": 0,
+       "sections": 0
+      },
+      {
+       "unit": "WUXT9OCejvw@2530",
+       "seconds": 164,
+       "cut": true,
+       "kb": 0,
+       "sections": 0
+      }
+     ],
+     "cut_off": 3,
+     "units": 16,
+     "download_error": "ClipDownloadError: فشلت كل الدرجات: ERROR: [youtube] ziob-XMpVY4: Sign in to confirm you’re not a bot. This helps protect our community. Us",
+     "seconds": 419
+    },
+    "capped": 7,
+    "selected_seconds": 77.4,
+    "cartoon_options": [
+     {
+      "idea_ar": "الرئيس الروسي فلاديمير بوتين على منصة أمام الميكروفون يقرأ الإجابات بثقة من مجلد سميك مفتوح أمامه كأنه نص مسرحية (يمين الشاشة) وصحفي بي بي سي ستيف روزنبرغ يرفع يده ليسأل، وبطاقة سؤاله مختومة بختم موافقة كبير (يسار الشاشة)",
+      "basis_ar": "(1) غليكين: الأسئلة والأجوبة مكتوبة ومُتدرَّب عليها مسبقًا؛ (2) بارمنتييه: الأسئلة تخضع للتنقيح والرقابة؛ (3) روغوف: بوتين ممثل بارع",
+      "title_n": 1,
+      "title": "هل الخط المباشر حوار حر أم عرض معدّ سلفًا؟",
+      "parts": [
+       {
+        "desc_ar": "الرئيس الروسي فلاديمير بوتين على منصة أمام الميكروفون يقرأ الإجابات بثقة من مجلد سميك مفتوح أمامه كأنه نص مسرحية",
+        "side": "right"
+       },
+       {
+        "desc_ar": "صحفي بي بي سي ستيف روزنبرغ يرفع يده ليسأل، وبطاقة سؤاله مختومة بختم موافقة كبير",
+        "side": "left"
+       }
+      ]
+     },
+     {
+      "idea_ar": "بوتين واقف بجوار مضخة وقود فارغة يتدلى خرطومها، يشير مبتسمًا إلى لوحة رسم بياني عليها سهم كبير صاعد (يمين الشاشة) والمحلل السياسي الروسي كيريل روغوف ينحني نحو اللوحة بعدسة مكبرة فيكتشف أن السهم الصاعد مرسوم فوق خط مستوٍ (يسار الشاشة)",
+      "basis_ar": "(6) ليبسيتس: أزمة الوقود ستُبرَّر بأنها صعوبات مؤقتة؛ (7) روغوف: أرقام نمو مضللة تغطي على الركود الحقيقي",
+      "title_n": 2,
+      "title": "كيف يبرر بوتين أزمتي الوقود والاقتصاد؟",
+      "parts": [
+       {
+        "desc_ar": "بوتين واقف بجوار مضخة وقود فارغة يتدلى خرطومها، يشير مبتسمًا إلى لوحة رسم بياني عليها سهم كبير صاعد",
+        "side": "right"
+       },
+       {
+        "desc_ar": "المحلل السياسي الروسي كيريل روغوف ينحني نحو اللوحة بعدسة مكبرة فيكتشف أن السهم الصاعد مرسوم فوق خط مستوٍ",
+        "side": "left"
+       }
+      ]
+     },
+     {
+      "idea_ar": "بوتين يشكّل بيديه أمام مصباح ظل ذئب كبير يقع على خريطة أوروبا المعلقة على الجدار (يمين الشاشة) وخريطة أوروبا على الجدار يغطيها ظل الذئب المكشّر (وسط الشاشة) وكيريل روغوف عاقدًا ذراعيه ورافعًا حاجبه، ينظر إلى يدي بوتين لا إلى الظل (يسار الشاشة)",
+      "basis_ar": "(8) روغوف: بوتين يروّج لسردية سوفيتية تقول إن أوروبا تنوي مهاجمة روسيا ليهيّئ الروس لاحتمال الصدام معها؛ (9) بارمنتييه: بوتين يسعى لإظهار صموده وشق صف الغرب",
+      "title_n": 3,
+      "title": "لماذا يصوّر بوتين أوروبا عدوًا محتملًا؟",
+      "parts": [
+       {
+        "desc_ar": "بوتين يشكّل بيديه أمام مصباح ظل ذئب كبير يقع على خريطة أوروبا المعلقة على الجدار",
+        "side": "right"
+       },
+       {
+        "desc_ar": "خريطة أوروبا على الجدار يغطيها ظل الذئب المكشّر",
+        "side": "center"
+       },
+       {
+        "desc_ar": "كيريل روغوف عاقدًا ذراعيه ورافعًا حاجبه، ينظر إلى يدي بوتين لا إلى الظل",
+        "side": "left"
+       }
+      ]
+     }
+    ],
+    "status": "ready",
+    "titles": [
+     "هل الخط المباشر حوار حر أم عرض معدّ سلفًا؟",
+     "كيف يبرر بوتين أزمتي الوقود والاقتصاد؟",
+     "لماذا يصوّر بوتين أوروبا عدوًا محتملًا؟"
+    ],
+    "questions": [
+     {
+      "text": "هل أسئلة الخط المباشر حرة أم مكتوبة مسبقًا؟",
+      "answers": [
+       {
+        "n": 9,
+        "fit": "direct",
+        "view": "سيناريو مسرحي معد مسبقًا بالكامل",
+        "side": "المعارضة الروسية والغربيون",
+        "view_count": 1,
+        "selected": true,
+        "bite_id": "6euC19RWUQM:g1108"
+       },
+       {
+        "n": 5,
+        "fit": "direct",
+        "view": "الصحفيون يمارسون رقابة ذاتية على أسئلتهم",
+        "view_count": 1,
+        "selected": true,
+        "bite_id": "P_DxbID5wl4:g138"
+       },
+       {
+        "n": 10,
+        "fit": "weak",
+        "view": "بوتين ممثل بارع يناور ويضلل",
+        "side": "المعارضة الروسية والغربيون",
+        "view_count": 1,
+        "selected": true,
+        "bite_id": "ziob-XMpVY4:g1246"
+       }
+      ]
+     },
+     {
+      "text": "ما الهدف السياسي الذي يخدمه بوتين من برنامج الخط المباشر؟",
+      "answers": [
+       {
+        "n": 8,
+        "fit": "direct",
+        "view": "طمأنة الروس بوعود سنوية لا تتكرر",
+        "side": "بوتين",
+        "view_count": 1,
+        "selected": false,
+        "bite_id": "6euC19RWUQM:g999"
+       },
+       {
+        "n": 3,
+        "fit": "direct",
+        "view": "طقس يثبت استقرار بنيان السلطة",
+        "side": "بوتين",
+        "view_count": 1,
+        "selected": false,
+        "bite_id": "WUXT9OCejvw:g2550"
+       }
+      ]
+     },
+     {
+      "text": "كيف سيبرر بوتين أزمة الوقود وارتفاع أسعار المرافق العامة؟",
+      "answers": [
+       {
+        "n": 1,
+        "fit": "direct",
+        "view": "صعوبات مؤقتة تعالجها الحكومة ليلًا ونهارًا",
+        "side": "بوتين",
+        "view_count": 1,
+        "selected": false,
+        "bite_id": "WUXT9OCejvw:g1665"
+       },
+       {
+        "n": 12,
+        "fit": "weak",
+        "view": "أرقام مضللة تخفي ركود الاقتصاد الحقيقي",
+        "side": "المعارضة الروسية والغربيون",
+        "view_count": 1,
+        "selected": false,
+        "bite_id": "ziob-XMpVY4:g1745"
+       }
+      ]
+     },
+     {
+      "text": "لماذا يصوّر بوتين أوروبا معتديًا محتملًا على روسيا؟",
+      "answers": [
+       {
+        "n": 11,
+        "fit": "direct",
+        "view": "تهيئة الروس لتقبل فكرة الحرب مع أوروبا",
+        "side": "المعارضة الروسية والغربيون",
+        "view_count": 1,
+        "selected": false,
+        "bite_id": "ziob-XMpVY4:g1485"
+       },
+       {
+        "n": 4,
+        "fit": "weak",
+        "view": "محاولة شق صف الغرب وإظهار الصمود",
+        "side": "بوتين",
+        "view_count": 1,
+        "selected": false,
+        "bite_id": "P_DxbID5wl4:g46"
+       }
+      ]
+     },
+     {
+      "text": "ما أبرز القضايا الدولية التي تستقطب اهتمام متابعي المؤتمر؟",
+      "answers": [
+       {
+        "n": 7,
+        "fit": "direct",
+        "view": "موعد انتهاء الحرب والتوتر مع الغرب",
+        "view_count": 1,
+        "selected": false,
+        "bite_id": "wXrbxplD4TA:g1247"
+       },
+       {
+        "n": 6,
+        "fit": "direct",
+        "view": "القضية الفلسطينية ودور روسيا فيها",
+        "view_count": 1,
+        "selected": false,
+        "bite_id": "wXrbxplD4TA:g1220"
+       },
+       {
+        "n": 2,
+        "fit": "weak",
+        "view": "تصريحات تهم مستقبل التعاون مع إفريقيا",
+        "view_count": 1,
+        "selected": false,
+        "bite_id": "WUXT9OCejvw:g2490"
+       }
+      ]
+     }
+    ],
+    "context": [
+     {
+      "n": 13,
+      "selected": true,
+      "bite_id": "wXrbxplD4TA:g1309"
+     },
+     {
+      "n": 14,
+      "selected": true,
+      "bite_id": "WUXT9OCejvw:g4231"
+     }
+    ],
+    "bites": [
+     {
+      "bite_id": "WUXT9OCejvw:g1665",
+      "video_id": "WUXT9OCejvw",
+      "channel": "Дождь",
+      "bloc": "russian",
+      "orientation": "معارض في المنفى",
+      "speaker": "إيغور ليبسيتس",
+      "speaker_original": "Игорь Липсиц",
+      "speaker_role": "خبير اقتصادي روسي",
+      "is_host": false,
+      "type": "forecast",
+      "start": 1664.0,
+      "end": 1687.18,
+      "summary_ar": "يرى ليبسيتس أن السلطات ستبرر أزمة الوقود في الخط المباشر بأنها صعوبات مؤقتة يجري حلها.",
+      "setting": "studio",
+      "source_channel": "",
+      "voice": "analyst",
+      "original_of": null,
+      "heard": true,
+      "speaker_proof": "chyron",
+      "audited": true
+     },
+     {
+      "bite_id": "WUXT9OCejvw:g2490",
+      "video_id": "WUXT9OCejvw",
+      "channel": "Дождь",
+      "bloc": "russian",
+      "orientation": "معارض في المنفى",
+      "speaker": "محمد طاهر بخيت أحمد",
+      "speaker_original": "Махамат Тахер Бахит Ахмат",
+      "speaker_role": "إعلامي وممثل عن دولة تشاد",
+      "is_host": false,
+      "type": "opinion",
+      "start": 2490.0,
+      "end": 2512.0,
+      "summary_ar": "يعتبر الإعلامي التشادي أن المؤتمر الصحفي لبوتين بالغ الأهمية لكل دول إفريقيا.",
+      "setting": "external",
+      "source_channel": "",
+      "voice": "analyst",
+      "original_of": null,
+      "heard": null,
+      "speaker_proof": "introduced",
+      "audited": true
+     },
+     {
+      "bite_id": "WUXT9OCejvw:g2550",
+      "video_id": "WUXT9OCejvw",
+      "channel": "Дождь",
+      "bloc": "russian",
+      "orientation": "معارض في المنفى",
+      "speaker": "ستانيسلاف بيلكوفسكي",
+      "speaker_original": "Станислав Белковский",
+      "speaker_role": "كاتب ومحلل سياسي روسي",
+      "is_host": false,
+      "type": "opinion",
+      "start": 2550.0,
+      "end": 2571.0,
+      "summary_ar": "يفسر بيلكوفسكي الخط المباشر بأنه جزء من طقس السلطة الدال على الاستقرار.",
+      "setting": "studio",
+      "source_channel": "",
+      "voice": "analyst",
+      "original_of": null,
+      "heard": null,
+      "speaker_proof": "chyron",
+      "audited": true
+     },
+     {
+      "bite_id": "P_DxbID5wl4:g46",
+      "video_id": "P_DxbID5wl4",
+      "channel": "FRANCE 24",
+      "bloc": "french",
+      "orientation": "فرنسي حكومي",
+      "speaker": "فلوران بارمنتييه",
+      "speaker_original": "Florent Parmentier",
+      "speaker_role": "أمين عام مركز البحوث السياسية في معهد العلوم السياسية بباريس",
+      "is_host": false,
+      "type": "forecast",
+      "start": 46.0,
+      "end": 65.0,
+      "summary_ar": "الرئيس الروسي فلاديمير بوتين سيسعى لإظهار صموده عسكريًا في أوكرانيا وإدارته للوقت لمحاولة شق صف الغرب.",
+      "setting": "studio",
+      "source_channel": "",
+      "voice": "analyst",
+      "original_of": null,
+      "heard": null,
+      "speaker_proof": "chyron",
+      "audited": true
+     },
+     {
+      "bite_id": "P_DxbID5wl4:g138",
+      "video_id": "P_DxbID5wl4",
+      "channel": "FRANCE 24",
+      "bloc": "french",
+      "orientation": "فرنسي حكومي",
+      "speaker": "فلوران بارمنتييه",
+      "speaker_original": "Florent Parmentier",
+      "speaker_role": "أمين عام مركز البحوث السياسية في معهد العلوم السياسية بباريس",
+      "is_host": false,
+      "type": "opinion",
+      "start": 138.0,
+      "end": 160.0,
+      "summary_ar": "أسئلة المؤتمر الصحفي للرئيس الروسي فلاديمير بوتين تخضع للتنقيح ولرقابة ذاتية يمارسها الصحفيون أنفسهم.",
+      "setting": "studio",
+      "source_channel": "",
+      "voice": "analyst",
+      "original_of": null,
+      "heard": null,
+      "speaker_proof": "chyron",
+      "audited": true
+     },
+     {
+      "bite_id": "wXrbxplD4TA:g1220",
+      "video_id": "wXrbxplD4TA",
+      "channel": "RTVI",
+      "bloc": "russian",
+      "orientation": "قريب من السلطة",
+      "speaker": "شعيطو مسلم",
+      "speaker_original": "Шейто Муссаллам",
+      "speaker_role": "مدير مكتب شبكة الميادين في موسكو",
+      "is_host": false,
+      "type": "opinion",
+      "start": 1221.52,
+      "end": 1247.14,
+      "summary_ar": "مدير مكتب شبكة الميادين في موسكو شعيطو مسلم يؤكد أن حل القضية الفلسطينية هو المدخل لاستقرار الشرق الأوسط وأن روسيا تؤدي دورًا محوريًا فيه.",
+      "setting": "external",
+      "source_channel": "",
+      "voice": "analyst",
+      "original_of": null,
+      "heard": true,
+      "speaker_proof": "chyron",
+      "audited": true
+     },
+     {
+      "bite_id": "wXrbxplD4TA:g1247",
+      "video_id": "wXrbxplD4TA",
+      "channel": "RTVI",
+      "bloc": "russian",
+      "orientation": "قريب من السلطة",
+      "speaker": "ستيف روزنبرغ",
+      "speaker_original": "Стив Розенберг",
+      "speaker_role": "صحفي في هيئة الإذاعة البريطانية بي بي سي",
+      "is_host": false,
+      "type": "opinion",
+      "start": 1247.28,
+      "end": 1263.2,
+      "summary_ar": "الصحفي في بي بي سي ستيف روزنبرغ يعتبر أن موعد انتهاء الحرب وحالة التوتر بين روسيا والغرب يمثلان أبرز اهتمامات المتابعين في المؤتمر.",
+      "setting": "external",
+      "source_channel": "",
+      "voice": "analyst",
+      "original_of": null,
+      "heard": true,
+      "speaker_proof": "chyron",
+      "audited": true
+     },
+     {
+      "bite_id": "6euC19RWUQM:g999",
+      "video_id": "6euC19RWUQM",
+      "channel": "Настоящее Время",
+      "bloc": "russian",
+      "orientation": "أمريكي حكومي",
+      "speaker": "مكسيم غليكين",
+      "speaker_original": "Максим Гликин",
+      "speaker_role": "رئيس تحرير مشروع يمكننا التوضيح",
+      "is_host": false,
+      "type": "opinion",
+      "start": 999.46,
+      "end": 1027.2,
+      "summary_ar": "غليكين يرى أن الخط المباشر أصبح الصيغة السنوية الوحيدة المتبقية لبوتين لبث رسائل طمأنة وتوزيع الوعود على الروس.",
+      "setting": "studio",
+      "source_channel": "",
+      "voice": "analyst",
+      "original_of": null,
+      "heard": true,
+      "speaker_proof": "chyron",
+      "audited": true
+     },
+     {
+      "bite_id": "6euC19RWUQM:g1108",
+      "video_id": "6euC19RWUQM",
+      "channel": "Настоящее Время",
+      "bloc": "russian",
+      "orientation": "أمريكي حكومي",
+      "speaker": "مكسيم غليكين",
+      "speaker_original": "Максим Гликин",
+      "speaker_role": "رئيس تحرير مشروع يمكننا التوضيح",
+      "is_host": false,
+      "type": "fact",
+      "start": 1107.9,
+      "end": 1136.32,
+      "summary_ar": "غليكين يوضح أن الخط المباشر لبوتين مسرحية مسبقة الإعداد تُكتب كل تفاصيل أسئلتها وأجوبتها وتُدرَّب لأسابيع.",
+      "setting": "studio",
+      "source_channel": "",
+      "voice": "analyst",
+      "original_of": null,
+      "heard": true,
+      "speaker_proof": "chyron",
+      "audited": true
+     },
+     {
+      "bite_id": "ziob-XMpVY4:g1246",
+      "video_id": "ziob-XMpVY4",
+      "channel": "Дождь",
+      "bloc": "russian",
+      "orientation": "معارض في المنفى",
+      "speaker": "كيريل روغوف",
+      "speaker_original": "Кирилл Рогов",
+      "speaker_role": "محلل سياسي ومؤسس مشروع ري راشا",
+      "is_host": false,
+      "type": "opinion",
+      "start": 1246.0,
+      "end": 1273.0,
+      "summary_ar": "المحلل السياسي الروسي كيريل روغوف يصف بوتين بأنه ممثل بارع يخرج في المؤتمر السنوي ليناور ويكذب ويقنع الجمهور.",
+      "setting": "studio",
+      "source_channel": "",
+      "voice": "analyst",
+      "original_of": null,
+      "heard": null,
+      "speaker_proof": "chyron",
+      "audited": true
+     },
+     {
+      "bite_id": "ziob-XMpVY4:g1485",
+      "video_id": "ziob-XMpVY4",
+      "channel": "Дождь",
+      "bloc": "russian",
+      "orientation": "معارض في المنفى",
+      "speaker": "كيريل روغوف",
+      "speaker_original": "Кирилл Рогов",
+      "speaker_role": "محلل سياسي ومؤسس مشروع ري راشا",
+      "is_host": false,
+      "type": "opinion",
+      "start": 1485.36,
+      "end": 1512.82,
+      "summary_ar": "المحلل السياسي الروسي كيريل روغوف يرى أن بوتين يروّج لسردية سوفيتية لتهيئة الرأي العام الروسي لاحتمال الصدام مع أوروبا بزعم أنها تنوي مهاجمة روسيا.",
+      "setting": "studio",
+      "source_channel": "",
+      "voice": "analyst",
+      "original_of": null,
+      "heard": true,
+      "speaker_proof": "chyron",
+      "audited": true
+     },
+     {
+      "bite_id": "ziob-XMpVY4:g1745",
+      "video_id": "ziob-XMpVY4",
+      "channel": "Дождь",
+      "bloc": "russian",
+      "orientation": "معارض في المنفى",
+      "speaker": "كيريل روغوف",
+      "speaker_original": "Кирилл Рогов",
+      "speaker_role": "محلل سياسي ومؤسس مشروع ري راشا",
+      "is_host": false,
+      "type": "opinion",
+      "start": 1745.0,
+      "end": 1774.0,
+      "summary_ar": "المحلل السياسي الروسي كيريل روغوف يرى أن بوتين قدّم أرقامًا مضللة عن نمو الاقتصاد الروسي خلال الخط المباشر للتغطية على الركود الحقيقي.",
+      "setting": "studio",
+      "source_channel": "",
+      "voice": "analyst",
+      "original_of": null,
+      "heard": null,
+      "speaker_proof": "chyron",
+      "audited": true
+     },
+     {
+      "bite_id": "wXrbxplD4TA:g1309",
+      "video_id": "wXrbxplD4TA",
+      "channel": "RTVI",
+      "bloc": "russian",
+      "orientation": "قريب من السلطة",
+      "speaker": "فلاديمير بوتين",
+      "speaker_original": "Владимир Путин",
+      "speaker_role": "الرئيس الروسي",
+      "is_host": false,
+      "type": "opinion",
+      "start": 1308.7,
+      "end": 1328.98,
+      "summary_ar": "الرئيس الروسي فلاديمير بوتين يؤكد استعداده لتوقيع وثائق الضمانات الأمنية محذرًا الخصوم من استفزاز بلاده أو خرق تلك التعهدات.",
+      "setting": "external",
+      "source_channel": "",
+      "voice": "actor",
+      "original_of": null,
+      "heard": true,
+      "speaker_proof": "chyron",
+      "audited": true
+     },
+     {
+      "bite_id": "WUXT9OCejvw:g4231",
+      "video_id": "WUXT9OCejvw",
+      "channel": "Дождь",
+      "bloc": "russian",
+      "orientation": "معارض في المنفى",
+      "speaker": "دميتري بيسكوف",
+      "speaker_original": "Дмитрий Песков",
+      "speaker_role": "السكرتير الصحفي للرئيس الروسي",
+      "is_host": false,
+      "type": "fact",
+      "start": 4231.0,
+      "end": 4252.0,
+      "summary_ar": "يوضح بيسكوف استخدام الذكاء الاصطناعي لتحليل أسئلة المواطنين ورفعها للرئيس الروسي.",
+      "setting": "external",
+      "source_channel": "",
+      "voice": "actor",
+      "original_of": null,
+      "heard": null,
+      "speaker_proof": "introduced",
+      "audited": true
+     }
+    ],
+    "error": "",
+    "extracted": 30,
+    "cost": {
+     "claude": {
+      "claude-haiku-5-5": 0.00654,
+      "claude-sonnet-5": 0.04264,
+      "claude-opus-5-5": 0.02311
+     },
+     "gemini": 0.7299,
+     "proxy_bytes": 47315507
+    }
+   }
   },
   {
    "id": "d5fb3d8f786c",
