@@ -1,0 +1,1505 @@
+{
+ "date": "2026-12-11",
+ "generated_at": "2026-12-11T02:04:30.186308+00:00",
+ "topics": [
+  {
+   "id": "b36db18959f7",
+   "title": "تصويت الكنيست على حكومة آيزنكوت وإنهاء حكم نتنياهو",
+   "blocs": [
+    "arabic",
+    "chinese",
+    "english",
+    "french",
+    "israeli",
+    "persian",
+    "russian",
+    "turkish"
+   ],
+   "orientations": 18,
+   "minutes": 1767,
+   "channels": [
+    "BBC News",
+    "BBC Persian",
+    "BFMTV",
+    "CNN",
+    "CNN Türk",
+    "FRANCE 24",
+    "Habertürk",
+    "ILTV",
+    "Iran International",
+    "RTVI",
+    "SÖZCÜ",
+    "TVBS新聞",
+    "כאן חדשות",
+    "ערוץ 14",
+    "الجزيرة",
+    "العربية",
+    "الميادين",
+    "سكاي نيوز عربية",
+    "فرانس 24 عربي",
+    "凤凰卫视"
+   ],
+   "videos": [
+    {
+     "video_id": "Q294dnZMrT4",
+     "channel": "BBC News",
+     "bloc": "english",
+     "orientation": "بريطاني عام",
+     "minutes": 11.338888888888889
+    },
+    {
+     "video_id": "jUXCYs8nORw",
+     "channel": "BBC News",
+     "bloc": "english",
+     "orientation": "بريطاني عام",
+     "minutes": 16.441666666666666
+    },
+    {
+     "video_id": "K8OIQ3Ukh_k",
+     "channel": "BBC Persian",
+     "bloc": "persian",
+     "orientation": "بريطاني عام",
+     "minutes": 9.411111111111111
+    },
+    {
+     "video_id": "Yrsbp9iQs7E",
+     "channel": "BFMTV",
+     "bloc": "french",
+     "orientation": "خاص (وسط)",
+     "minutes": 5.408333333333333
+    },
+    {
+     "video_id": "ffG3i3QSzOU",
+     "channel": "CNN",
+     "bloc": "english",
+     "orientation": "أمريكي ليبرالي",
+     "minutes": 10.983333333333333
+    },
+    {
+     "video_id": "HnSgIvpaxtQ",
+     "channel": "CNN Türk",
+     "bloc": "turkish",
+     "orientation": "قريب من الحكومة",
+     "minutes": 16.733333333333334
+    },
+    {
+     "video_id": "etRZRz19U88",
+     "channel": "CNN Türk",
+     "bloc": "turkish",
+     "orientation": "قريب من الحكومة",
+     "minutes": 43.5
+    },
+    {
+     "video_id": "J1DWnF4Co9A",
+     "channel": "CNN Türk",
+     "bloc": "turkish",
+     "orientation": "قريب من الحكومة",
+     "minutes": 28.769444444444446
+    },
+    {
+     "video_id": "1VJxOXtY4rw",
+     "channel": "CNN Türk",
+     "bloc": "turkish",
+     "orientation": "قريب من الحكومة",
+     "minutes": 33.15
+    },
+    {
+     "video_id": "_lAA4Ft0xyk",
+     "channel": "CNN Türk",
+     "bloc": "turkish",
+     "orientation": "قريب من الحكومة",
+     "minutes": 79.18333333333334
+    },
+    {
+     "video_id": "E5F4wCF2xGk",
+     "channel": "FRANCE 24",
+     "bloc": "french",
+     "orientation": "فرنسي حكومي",
+     "minutes": 12.933333333333334
+    },
+    {
+     "video_id": "FYFbUcxqRvI",
+     "channel": "FRANCE 24",
+     "bloc": "french",
+     "orientation": "فرنسي حكومي",
+     "minutes": 25.25
+    },
+    {
+     "video_id": "rcuen7I8ZrQ",
+     "channel": "FRANCE 24",
+     "bloc": "french",
+     "orientation": "فرنسي حكومي",
+     "minutes": 32.46666666666667
+    },
+    {
+     "video_id": "Juvfh2m4PtQ",
+     "channel": "FRANCE 24",
+     "bloc": "french",
+     "orientation": "فرنسي حكومي",
+     "minutes": 54.31666666666667
+    },
+    {
+     "video_id": "nqT-GW2PlLY",
+     "channel": "Habertürk",
+     "bloc": "turkish",
+     "orientation": "قريب من الحكومة",
+     "minutes": 6.725
+    },
+    {
+     "video_id": "RU6w8kU72hE",
+     "channel": "Habertürk",
+     "bloc": "turkish",
+     "orientation": "قريب من الحكومة",
+     "minutes": 25.091666666666665
+    },
+    {
+     "video_id": "uhWnZ4CEyGo",
+     "channel": "Habertürk",
+     "bloc": "turkish",
+     "orientation": "قريب من الحكومة",
+     "minutes": 119.58333333333333
+    },
+    {
+     "video_id": "a-w9JdeQbcQ",
+     "channel": "Habertürk",
+     "bloc": "turkish",
+     "orientation": "قريب من الحكومة",
+     "minutes": 12.133333333333333
+    },
+    {
+     "video_id": "g2-2RSkxOLU",
+     "channel": "ILTV",
+     "bloc": "israeli",
+     "orientation": "يمين",
+     "minutes": 7.366666666666666
+    },
+    {
+     "video_id": "nHTbD1sNE50",
+     "channel": "ILTV",
+     "bloc": "israeli",
+     "orientation": "يمين",
+     "minutes": 16.766666666666666
+    },
+    {
+     "video_id": "sl4mJivlvR0",
+     "channel": "ILTV",
+     "bloc": "israeli",
+     "orientation": "يمين",
+     "minutes": 8.1
+    },
+    {
+     "video_id": "n7j5jb3EwPE",
+     "channel": "ILTV",
+     "bloc": "israeli",
+     "orientation": "يمين",
+     "minutes": 12.508333333333333
+    },
+    {
+     "video_id": "fZ9I7fB0jEg",
+     "channel": "ILTV",
+     "bloc": "israeli",
+     "orientation": "يمين",
+     "minutes": 31.883333333333333
+    },
+    {
+     "video_id": "vndVs73wGE4",
+     "channel": "ILTV",
+     "bloc": "israeli",
+     "orientation": "يمين",
+     "minutes": 9.911111111111111
+    },
+    {
+     "video_id": "lIQIxivzqC8",
+     "channel": "ILTV",
+     "bloc": "israeli",
+     "orientation": "يمين",
+     "minutes": 6.25
+    },
+    {
+     "video_id": "ZTGKsRbVeHc",
+     "channel": "Iran International",
+     "bloc": "persian",
+     "orientation": "معارض للنظام",
+     "minutes": 14.672222222222222
+    },
+    {
+     "video_id": "wXrbxplD4TA",
+     "channel": "RTVI",
+     "bloc": "russian",
+     "orientation": "قريب من السلطة",
+     "minutes": 8.525
+    },
+    {
+     "video_id": "qXIt7-bZ-Zc",
+     "channel": "SÖZCÜ",
+     "bloc": "turkish",
+     "orientation": "معارض",
+     "minutes": 9.016666666666667
+    },
+    {
+     "video_id": "r4iJL-i6-nc",
+     "channel": "SÖZCÜ",
+     "bloc": "turkish",
+     "orientation": "معارض",
+     "minutes": 4.241666666666666
+    },
+    {
+     "video_id": "9DjetITHxRc",
+     "channel": "TVBS新聞",
+     "bloc": "chinese",
+     "orientation": "تايواني",
+     "minutes": 30.25
+    },
+    {
+     "video_id": "SVIIKCPUltc",
+     "channel": "כאן חדשות",
+     "bloc": "israeli",
+     "orientation": "عام (وسط)",
+     "minutes": 12.825
+    },
+    {
+     "video_id": "lTfdEq_UMUU",
+     "channel": "ערוץ 14",
+     "bloc": "israeli",
+     "orientation": "يمين",
+     "minutes": 5.916666666666667
+    },
+    {
+     "video_id": "KCqo2KnMW0g",
+     "channel": "ערוץ 14",
+     "bloc": "israeli",
+     "orientation": "يمين",
+     "minutes": 16.433333333333334
+    },
+    {
+     "video_id": "L4x3snIufVY",
+     "channel": "ערוץ 14",
+     "bloc": "israeli",
+     "orientation": "يمين",
+     "minutes": 25.266666666666666
+    },
+    {
+     "video_id": "xWxw3_oDaJQ",
+     "channel": "ערוץ 14",
+     "bloc": "israeli",
+     "orientation": "يمين",
+     "minutes": 31.55
+    },
+    {
+     "video_id": "T1tlUtz8084",
+     "channel": "ערוץ 14",
+     "bloc": "israeli",
+     "orientation": "يمين",
+     "minutes": 17.883333333333333
+    },
+    {
+     "video_id": "kyFhKHw5hu0",
+     "channel": "ערוץ 14",
+     "bloc": "israeli",
+     "orientation": "يمين",
+     "minutes": 62.71666666666667
+    },
+    {
+     "video_id": "QVABG_FHqRU",
+     "channel": "ערוץ 14",
+     "bloc": "israeli",
+     "orientation": "يمين",
+     "minutes": 179.81666666666666
+    },
+    {
+     "video_id": "EIn6MnLqTG4",
+     "channel": "الجزيرة",
+     "bloc": "arabic",
+     "orientation": "قطري",
+     "minutes": 5.083333333333333
+    },
+    {
+     "video_id": "qxpF_JsNVXo",
+     "channel": "الجزيرة",
+     "bloc": "arabic",
+     "orientation": "قطري",
+     "minutes": 9.866666666666667
+    },
+    {
+     "video_id": "WRDm4XDlRZE",
+     "channel": "الجزيرة",
+     "bloc": "arabic",
+     "orientation": "قطري",
+     "minutes": 30.008333333333333
+    },
+    {
+     "video_id": "YYMcClU0_y0",
+     "channel": "الجزيرة",
+     "bloc": "arabic",
+     "orientation": "قطري",
+     "minutes": 6.775
+    },
+    {
+     "video_id": "jg71DYkDyrY",
+     "channel": "العربية",
+     "bloc": "arabic",
+     "orientation": "سعودي",
+     "minutes": 46.43333333333333
+    },
+    {
+     "video_id": "HD6qowdASD8",
+     "channel": "العربية",
+     "bloc": "arabic",
+     "orientation": "سعودي",
+     "minutes": 10.05
+    },
+    {
+     "video_id": "YITUAH9oNJY",
+     "channel": "العربية",
+     "bloc": "arabic",
+     "orientation": "سعودي",
+     "minutes": 26.766666666666666
+    },
+    {
+     "video_id": "xoM2d3Uo2xk",
+     "channel": "العربية",
+     "bloc": "arabic",
+     "orientation": "سعودي",
+     "minutes": 9.875
+    },
+    {
+     "video_id": "Stg4fZc_Z1Y",
+     "channel": "العربية",
+     "bloc": "arabic",
+     "orientation": "سعودي",
+     "minutes": 6.858333333333333
+    },
+    {
+     "video_id": "CloYPbf-dWs",
+     "channel": "العربية",
+     "bloc": "arabic",
+     "orientation": "سعودي",
+     "minutes": 21.966666666666665
+    },
+    {
+     "video_id": "s3LRpSFsN_s",
+     "channel": "العربية",
+     "bloc": "arabic",
+     "orientation": "سعودي",
+     "minutes": 6.233333333333333
+    },
+    {
+     "video_id": "otxAMYw85s8",
+     "channel": "العربية",
+     "bloc": "arabic",
+     "orientation": "سعودي",
+     "minutes": 11.183333333333334
+    },
+    {
+     "video_id": "2knDZtpD37A",
+     "channel": "العربية",
+     "bloc": "arabic",
+     "orientation": "سعودي",
+     "minutes": 5.5
+    },
+    {
+     "video_id": "8dzI1GxOLj4",
+     "channel": "العربية",
+     "bloc": "arabic",
+     "orientation": "سعودي",
+     "minutes": 10.7
+    },
+    {
+     "video_id": "m86_XQkXLHg",
+     "channel": "العربية",
+     "bloc": "arabic",
+     "orientation": "سعودي",
+     "minutes": 9.266666666666667
+    },
+    {
+     "video_id": "eFqyygPcKzw",
+     "channel": "العربية",
+     "bloc": "arabic",
+     "orientation": "سعودي",
+     "minutes": 26.525
+    },
+    {
+     "video_id": "VF9ETkkpROg",
+     "channel": "العربية",
+     "bloc": "arabic",
+     "orientation": "سعودي",
+     "minutes": 28.891666666666666
+    },
+    {
+     "video_id": "s_U_FTCj5Q0",
+     "channel": "العربية",
+     "bloc": "arabic",
+     "orientation": "سعودي",
+     "minutes": 10.433333333333334
+    },
+    {
+     "video_id": "P9dmiMYidwM",
+     "channel": "العربية",
+     "bloc": "arabic",
+     "orientation": "سعودي",
+     "minutes": 14.466666666666667
+    },
+    {
+     "video_id": "dZUK1DKvQOk",
+     "channel": "العربية",
+     "bloc": "arabic",
+     "orientation": "سعودي",
+     "minutes": 23.366666666666667
+    },
+    {
+     "video_id": "T1axSEOKKfk",
+     "channel": "الميادين",
+     "bloc": "arabic",
+     "orientation": "مقربة من النظام الإيراني",
+     "minutes": 17.47222222222222
+    },
+    {
+     "video_id": "e4hVOPf7XJk",
+     "channel": "سكاي نيوز عربية",
+     "bloc": "arabic",
+     "orientation": "إماراتي",
+     "minutes": 7.175
+    },
+    {
+     "video_id": "OISGHCzgk28",
+     "channel": "سكاي نيوز عربية",
+     "bloc": "arabic",
+     "orientation": "إماراتي",
+     "minutes": 6.694444444444444
+    },
+    {
+     "video_id": "hF1rAeZHCOg",
+     "channel": "سكاي نيوز عربية",
+     "bloc": "arabic",
+     "orientation": "إماراتي",
+     "minutes": 10.416666666666666
+    },
+    {
+     "video_id": "00yix-VZscE",
+     "channel": "سكاي نيوز عربية",
+     "bloc": "arabic",
+     "orientation": "إماراتي",
+     "minutes": 201.21666666666667
+    },
+    {
+     "video_id": "6v-p-dyp6dk",
+     "channel": "سكاي نيوز عربية",
+     "bloc": "arabic",
+     "orientation": "إماراتي",
+     "minutes": 13.533333333333333
+    },
+    {
+     "video_id": "JdeepyNOLew",
+     "channel": "سكاي نيوز عربية",
+     "bloc": "arabic",
+     "orientation": "إماراتي",
+     "minutes": 28.316666666666666
+    },
+    {
+     "video_id": "gfHlhP3PmoE",
+     "channel": "فرانس 24 عربي",
+     "bloc": "arabic",
+     "orientation": "فرنسي حكومي",
+     "minutes": 25.333333333333332
+    },
+    {
+     "video_id": "Ph4IGbHYg_E",
+     "channel": "فرانس 24 عربي",
+     "bloc": "arabic",
+     "orientation": "فرنسي حكومي",
+     "minutes": 31.716666666666665
+    },
+    {
+     "video_id": "sAzyR5UsmjM",
+     "channel": "فرانس 24 عربي",
+     "bloc": "arabic",
+     "orientation": "فرنسي حكومي",
+     "minutes": 43.0
+    },
+    {
+     "video_id": "CzWLYxgDXJ0",
+     "channel": "凤凰卫视",
+     "bloc": "chinese",
+     "orientation": "هونغ كونغ قريب من بكين",
+     "minutes": 6.379166666666666
+    }
+   ]
+  },
+  {
+   "id": "c5f8a0ead77d",
+   "title": "الاتفاق الائتلافي بين آيزنكوت وحزب يهدوت هتوراه",
+   "blocs": [
+    "arabic",
+    "chinese",
+    "french",
+    "israeli",
+    "persian"
+   ],
+   "orientations": 8,
+   "minutes": 259,
+   "channels": [
+    "BBC Persian",
+    "FRANCE 24",
+    "TVBS新聞",
+    "ערוץ 14",
+    "الجزيرة",
+    "العربية",
+    "الميادين",
+    "سكاي نيوز عربية"
+   ],
+   "videos": [
+    {
+     "video_id": "VMhMu2g7zRY",
+     "channel": "BBC Persian",
+     "bloc": "persian",
+     "orientation": "بريطاني عام",
+     "minutes": 28.2
+    },
+    {
+     "video_id": "1nicwqUlpCY",
+     "channel": "FRANCE 24",
+     "bloc": "french",
+     "orientation": "فرنسي حكومي",
+     "minutes": 15.183333333333334
+    },
+    {
+     "video_id": "9DjetITHxRc",
+     "channel": "TVBS新聞",
+     "bloc": "chinese",
+     "orientation": "تايواني",
+     "minutes": 30.25
+    },
+    {
+     "video_id": "UqxJW2u2eKc",
+     "channel": "ערוץ 14",
+     "bloc": "israeli",
+     "orientation": "يمين",
+     "minutes": 14.966666666666667
+    },
+    {
+     "video_id": "nBpdUYocIoU",
+     "channel": "ערוץ 14",
+     "bloc": "israeli",
+     "orientation": "يمين",
+     "minutes": 78.45
+    },
+    {
+     "video_id": "HIP9xrhU-EI",
+     "channel": "ערוץ 14",
+     "bloc": "israeli",
+     "orientation": "يمين",
+     "minutes": 23.133333333333333
+    },
+    {
+     "video_id": "lTfdEq_UMUU",
+     "channel": "ערוץ 14",
+     "bloc": "israeli",
+     "orientation": "يمين",
+     "minutes": 5.916666666666667
+    },
+    {
+     "video_id": "YYMcClU0_y0",
+     "channel": "الجزيرة",
+     "bloc": "arabic",
+     "orientation": "قطري",
+     "minutes": 6.775
+    },
+    {
+     "video_id": "CK9wBhu6xQM",
+     "channel": "العربية",
+     "bloc": "arabic",
+     "orientation": "سعودي",
+     "minutes": 7.033333333333333
+    },
+    {
+     "video_id": "s3LRpSFsN_s",
+     "channel": "العربية",
+     "bloc": "arabic",
+     "orientation": "سعودي",
+     "minutes": 6.233333333333333
+    },
+    {
+     "video_id": "pkDN8OCp0Kg",
+     "channel": "العربية",
+     "bloc": "arabic",
+     "orientation": "سعودي",
+     "minutes": 24.058333333333334
+    },
+    {
+     "video_id": "2eNw80bxYf8",
+     "channel": "الميادين",
+     "bloc": "arabic",
+     "orientation": "مقربة من النظام الإيراني",
+     "minutes": 12.566666666666666
+    },
+    {
+     "video_id": "OISGHCzgk28",
+     "channel": "سكاي نيوز عربية",
+     "bloc": "arabic",
+     "orientation": "إماراتي",
+     "minutes": 6.694444444444444
+    }
+   ]
+  },
+  {
+   "id": "1b9c108e1d45",
+   "title": "المؤتمر الصحفي السنوي 'الخط المباشر' للرئيس الروسي بوتين",
+   "blocs": [
+    "arabic",
+    "english",
+    "french",
+    "russian"
+   ],
+   "orientations": 7,
+   "minutes": 181,
+   "channels": [
+    "BFMTV",
+    "DW News",
+    "FRANCE 24",
+    "RTVI",
+    "Дождь",
+    "Настоящее Время",
+    "الميادين"
+   ],
+   "videos": [
+    {
+     "video_id": "WNT-8t0QorM",
+     "channel": "BFMTV",
+     "bloc": "french",
+     "orientation": "خاص (وسط)",
+     "minutes": 6.675
+    },
+    {
+     "video_id": "F0TTrmqArpw",
+     "channel": "DW News",
+     "bloc": "english",
+     "orientation": "ألماني حكومي",
+     "minutes": 9.541666666666666
+    },
+    {
+     "video_id": "P_DxbID5wl4",
+     "channel": "FRANCE 24",
+     "bloc": "french",
+     "orientation": "فرنسي حكومي",
+     "minutes": 10.55
+    },
+    {
+     "video_id": "bKC24fc_3Q8",
+     "channel": "FRANCE 24",
+     "bloc": "french",
+     "orientation": "فرنسي حكومي",
+     "minutes": 41.18333333333333
+    },
+    {
+     "video_id": "wXrbxplD4TA",
+     "channel": "RTVI",
+     "bloc": "russian",
+     "orientation": "قريب من السلطة",
+     "minutes": 8.525
+    },
+    {
+     "video_id": "WUXT9OCejvw",
+     "channel": "Дождь",
+     "bloc": "russian",
+     "orientation": "معارض في المنفى",
+     "minutes": 69.14
+    },
+    {
+     "video_id": "ziob-XMpVY4",
+     "channel": "Дождь",
+     "bloc": "russian",
+     "orientation": "معارض في المنفى",
+     "minutes": 11.694444444444445
+    },
+    {
+     "video_id": "6euC19RWUQM",
+     "channel": "Настоящее Время",
+     "bloc": "russian",
+     "orientation": "أمريكي حكومي",
+     "minutes": 5.953333333333333
+    },
+    {
+     "video_id": "T1axSEOKKfk",
+     "channel": "الميادين",
+     "bloc": "arabic",
+     "orientation": "مقربة من النظام الإيراني",
+     "minutes": 17.47222222222222
+    }
+   ]
+  },
+  {
+   "id": "d5fb3d8f786c",
+   "title": "تهديد ترامب بقطع المساعدات عن أوكرانيا خلال الإغلاق الحكومي الأمريكي",
+   "blocs": [
+    "chinese",
+    "english",
+    "french",
+    "russian"
+   ],
+   "orientations": 5,
+   "minutes": 44,
+   "channels": [
+    "BFMTV",
+    "CCTV中文",
+    "CNN",
+    "DW News",
+    "RTVI"
+   ],
+   "videos": [
+    {
+     "video_id": "nTtOHIjoNk0",
+     "channel": "BFMTV",
+     "bloc": "french",
+     "orientation": "خاص (وسط)",
+     "minutes": 14.558333333333334
+    },
+    {
+     "video_id": "ZzwC0g5KzdI",
+     "channel": "CCTV中文",
+     "bloc": "chinese",
+     "orientation": "صيني حكومي",
+     "minutes": 8.116666666666667
+    },
+    {
+     "video_id": "bH58gdtVJKc",
+     "channel": "CNN",
+     "bloc": "english",
+     "orientation": "أمريكي ليبرالي",
+     "minutes": 3.6666666666666665
+    },
+    {
+     "video_id": "F0TTrmqArpw",
+     "channel": "DW News",
+     "bloc": "english",
+     "orientation": "ألماني حكومي",
+     "minutes": 9.541666666666666
+    },
+    {
+     "video_id": "wXrbxplD4TA",
+     "channel": "RTVI",
+     "bloc": "russian",
+     "orientation": "قريب من السلطة",
+     "minutes": 8.525
+    }
+   ]
+  },
+  {
+   "id": "a3b88d7cd05f",
+   "title": "احتجاجات مناصري حزب الله وقطع الطرق في بيروت بعد إحالة ملف متفجرات ضهر البيدر",
+   "blocs": [
+    "arabic",
+    "french",
+    "israeli"
+   ],
+   "orientations": 7,
+   "minutes": 1044,
+   "channels": [
+    "FRANCE 24",
+    "ILTV",
+    "الجزيرة",
+    "العربية",
+    "الميادين",
+    "سكاي نيوز عربية",
+    "فرانس 24 عربي"
+   ],
+   "videos": [
+    {
+     "video_id": "ac8a_FtLXqY",
+     "channel": "FRANCE 24",
+     "bloc": "french",
+     "orientation": "فرنسي حكومي",
+     "minutes": 21.816666666666666
+    },
+    {
+     "video_id": "vndVs73wGE4",
+     "channel": "ILTV",
+     "bloc": "israeli",
+     "orientation": "يمين",
+     "minutes": 9.911111111111111
+    },
+    {
+     "video_id": "pt9epDC-GBs",
+     "channel": "الجزيرة",
+     "bloc": "arabic",
+     "orientation": "قطري",
+     "minutes": 14.55
+    },
+    {
+     "video_id": "bH1oslSwowA",
+     "channel": "الجزيرة",
+     "bloc": "arabic",
+     "orientation": "قطري",
+     "minutes": 19.966666666666665
+    },
+    {
+     "video_id": "FC7BhVxXN00",
+     "channel": "الجزيرة",
+     "bloc": "arabic",
+     "orientation": "قطري",
+     "minutes": 13.5
+    },
+    {
+     "video_id": "d1T62jxiLVk",
+     "channel": "الجزيرة",
+     "bloc": "arabic",
+     "orientation": "قطري",
+     "minutes": 20.5
+    },
+    {
+     "video_id": "WRDm4XDlRZE",
+     "channel": "الجزيرة",
+     "bloc": "arabic",
+     "orientation": "قطري",
+     "minutes": 30.008333333333333
+    },
+    {
+     "video_id": "pqDLNudf-Y0",
+     "channel": "العربية",
+     "bloc": "arabic",
+     "orientation": "سعودي",
+     "minutes": 7.683333333333334
+    },
+    {
+     "video_id": "Obk66u3aV3k",
+     "channel": "العربية",
+     "bloc": "arabic",
+     "orientation": "سعودي",
+     "minutes": 5.008333333333334
+    },
+    {
+     "video_id": "sXYYUFXG6NI",
+     "channel": "العربية",
+     "bloc": "arabic",
+     "orientation": "سعودي",
+     "minutes": 23.266666666666666
+    },
+    {
+     "video_id": "zhTB8f00EgY",
+     "channel": "العربية",
+     "bloc": "arabic",
+     "orientation": "سعودي",
+     "minutes": 7.408333333333333
+    },
+    {
+     "video_id": "hE81gTYoSDw",
+     "channel": "العربية",
+     "bloc": "arabic",
+     "orientation": "سعودي",
+     "minutes": 12.066666666666666
+    },
+    {
+     "video_id": "YITUAH9oNJY",
+     "channel": "العربية",
+     "bloc": "arabic",
+     "orientation": "سعودي",
+     "minutes": 26.766666666666666
+    },
+    {
+     "video_id": "raaMnTITBA4",
+     "channel": "العربية",
+     "bloc": "arabic",
+     "orientation": "سعودي",
+     "minutes": 6.838888888888889
+    },
+    {
+     "video_id": "pkDN8OCp0Kg",
+     "channel": "العربية",
+     "bloc": "arabic",
+     "orientation": "سعودي",
+     "minutes": 24.058333333333334
+    },
+    {
+     "video_id": "PdmMzu8Wv5E",
+     "channel": "العربية",
+     "bloc": "arabic",
+     "orientation": "سعودي",
+     "minutes": 9.583333333333334
+    },
+    {
+     "video_id": "susQZKUpv8k",
+     "channel": "الميادين",
+     "bloc": "arabic",
+     "orientation": "مقربة من النظام الإيراني",
+     "minutes": 50.733333333333334
+    },
+    {
+     "video_id": "o6PHSKYpfdc",
+     "channel": "الميادين",
+     "bloc": "arabic",
+     "orientation": "مقربة من النظام الإيراني",
+     "minutes": 51.28333333333333
+    },
+    {
+     "video_id": "qUZz1fBBym8",
+     "channel": "الميادين",
+     "bloc": "arabic",
+     "orientation": "مقربة من النظام الإيراني",
+     "minutes": 26.183333333333334
+    },
+    {
+     "video_id": "f9LXaL7kTcg",
+     "channel": "الميادين",
+     "bloc": "arabic",
+     "orientation": "مقربة من النظام الإيراني",
+     "minutes": 12.508333333333333
+    },
+    {
+     "video_id": "GQj4YIKhyao",
+     "channel": "الميادين",
+     "bloc": "arabic",
+     "orientation": "مقربة من النظام الإيراني",
+     "minutes": 13.1
+    },
+    {
+     "video_id": "mMNzl-SZ1Fg",
+     "channel": "الميادين",
+     "bloc": "arabic",
+     "orientation": "مقربة من النظام الإيراني",
+     "minutes": 24.341666666666665
+    },
+    {
+     "video_id": "2eNw80bxYf8",
+     "channel": "الميادين",
+     "bloc": "arabic",
+     "orientation": "مقربة من النظام الإيراني",
+     "minutes": 12.566666666666666
+    },
+    {
+     "video_id": "mc65bANVKPg",
+     "channel": "الميادين",
+     "bloc": "arabic",
+     "orientation": "مقربة من النظام الإيراني",
+     "minutes": 50.483333333333334
+    },
+    {
+     "video_id": "ozNkjraiEPc",
+     "channel": "الميادين",
+     "bloc": "arabic",
+     "orientation": "مقربة من النظام الإيراني",
+     "minutes": 30.133333333333333
+    },
+    {
+     "video_id": "1WTK8-vGrTc",
+     "channel": "الميادين",
+     "bloc": "arabic",
+     "orientation": "مقربة من النظام الإيراني",
+     "minutes": 53.9
+    },
+    {
+     "video_id": "tS2ic3Sv-UE",
+     "channel": "الميادين",
+     "bloc": "arabic",
+     "orientation": "مقربة من النظام الإيراني",
+     "minutes": 21.772222222222222
+    },
+    {
+     "video_id": "fZunR4LDrhk",
+     "channel": "الميادين",
+     "bloc": "arabic",
+     "orientation": "مقربة من النظام الإيراني",
+     "minutes": 25.291666666666668
+    },
+    {
+     "video_id": "5Q9L6CYfjzA",
+     "channel": "الميادين",
+     "bloc": "arabic",
+     "orientation": "مقربة من النظام الإيراني",
+     "minutes": 17.072222222222223
+    },
+    {
+     "video_id": "T1axSEOKKfk",
+     "channel": "الميادين",
+     "bloc": "arabic",
+     "orientation": "مقربة من النظام الإيراني",
+     "minutes": 17.47222222222222
+    },
+    {
+     "video_id": "Uo_QKfy2IWE",
+     "channel": "الميادين",
+     "bloc": "arabic",
+     "orientation": "مقربة من النظام الإيراني",
+     "minutes": 27.383333333333333
+    },
+    {
+     "video_id": "BTapjMrPTvs",
+     "channel": "سكاي نيوز عربية",
+     "bloc": "arabic",
+     "orientation": "إماراتي",
+     "minutes": 10.483333333333333
+    },
+    {
+     "video_id": "ab2vxdqMN9A",
+     "channel": "سكاي نيوز عربية",
+     "bloc": "arabic",
+     "orientation": "إماراتي",
+     "minutes": 89.0
+    },
+    {
+     "video_id": "9iEXTrQpMzo",
+     "channel": "سكاي نيوز عربية",
+     "bloc": "arabic",
+     "orientation": "إماراتي",
+     "minutes": 179.83333333333334
+    },
+    {
+     "video_id": "bIg3CBvZQuQ",
+     "channel": "سكاي نيوز عربية",
+     "bloc": "arabic",
+     "orientation": "إماراتي",
+     "minutes": 7.2
+    },
+    {
+     "video_id": "EO8dgFjRjso",
+     "channel": "سكاي نيوز عربية",
+     "bloc": "arabic",
+     "orientation": "إماراتي",
+     "minutes": 18.266666666666666
+    },
+    {
+     "video_id": "a8hJirtumsM",
+     "channel": "سكاي نيوز عربية",
+     "bloc": "arabic",
+     "orientation": "إماراتي",
+     "minutes": 8.575
+    },
+    {
+     "video_id": "cO2gao0UZe0",
+     "channel": "فرانس 24 عربي",
+     "bloc": "arabic",
+     "orientation": "فرنسي حكومي",
+     "minutes": 43.7
+    }
+   ]
+  },
+  {
+   "id": "1a8b858f28da",
+   "title": "رفع الاحتياطي الفيدرالي الأمريكي سعر الفائدة 25 نقطة أساس",
+   "blocs": [
+    "chinese",
+    "english",
+    "turkish"
+   ],
+   "orientations": 5,
+   "minutes": 232,
+   "channels": [
+    "CNN",
+    "Habertürk",
+    "SÖZCÜ",
+    "TVBS新聞",
+    "凤凰卫视"
+   ],
+   "videos": [
+    {
+     "video_id": "VYsv2PTsrQk",
+     "channel": "CNN",
+     "bloc": "english",
+     "orientation": "أمريكي ليبرالي",
+     "minutes": 39.020833333333336
+    },
+    {
+     "video_id": "UsWoXJTcpSs",
+     "channel": "CNN",
+     "bloc": "english",
+     "orientation": "أمريكي ليبرالي",
+     "minutes": 8.766666666666667
+    },
+    {
+     "video_id": "Bb11XMrYl2k",
+     "channel": "CNN",
+     "bloc": "english",
+     "orientation": "أمريكي ليبرالي",
+     "minutes": 15.316666666666666
+    },
+    {
+     "video_id": "sGTwMlKQyHE",
+     "channel": "CNN",
+     "bloc": "english",
+     "orientation": "أمريكي ليبرالي",
+     "minutes": 13.716666666666667
+    },
+    {
+     "video_id": "TT0j3oY_CB0",
+     "channel": "Habertürk",
+     "bloc": "turkish",
+     "orientation": "قريب من الحكومة",
+     "minutes": 109.11666666666666
+    },
+    {
+     "video_id": "KgV3ghsMkbk",
+     "channel": "Habertürk",
+     "bloc": "turkish",
+     "orientation": "قريب من الحكومة",
+     "minutes": 11.316666666666666
+    },
+    {
+     "video_id": "CobjYCQK-RQ",
+     "channel": "Habertürk",
+     "bloc": "turkish",
+     "orientation": "قريب من الحكومة",
+     "minutes": 3.8666666666666667
+    },
+    {
+     "video_id": "Scjs7cWCHj8",
+     "channel": "SÖZCÜ",
+     "bloc": "turkish",
+     "orientation": "معارض",
+     "minutes": 5.05
+    },
+    {
+     "video_id": "G4uyPFoxNZs",
+     "channel": "TVBS新聞",
+     "bloc": "chinese",
+     "orientation": "تايواني",
+     "minutes": 19.108333333333334
+    },
+    {
+     "video_id": "CzWLYxgDXJ0",
+     "channel": "凤凰卫视",
+     "bloc": "chinese",
+     "orientation": "هونغ كونغ قريب من بكين",
+     "minutes": 6.379166666666666
+    }
+   ]
+  },
+  {
+   "id": "c42135b42386",
+   "title": "زيارة وزير الخارجية الإيراني عراقجي إلى بغداد",
+   "blocs": [
+    "arabic",
+    "persian",
+    "turkish"
+   ],
+   "orientations": 5,
+   "minutes": 187,
+   "channels": [
+    "BBC Persian",
+    "SÖZCÜ",
+    "العربية",
+    "الميادين",
+    "سكاي نيوز عربية"
+   ],
+   "videos": [
+    {
+     "video_id": "K8OIQ3Ukh_k",
+     "channel": "BBC Persian",
+     "bloc": "persian",
+     "orientation": "بريطاني عام",
+     "minutes": 9.411111111111111
+    },
+    {
+     "video_id": "qXIt7-bZ-Zc",
+     "channel": "SÖZCÜ",
+     "bloc": "turkish",
+     "orientation": "معارض",
+     "minutes": 9.016666666666667
+    },
+    {
+     "video_id": "GVcbejzCn5I",
+     "channel": "العربية",
+     "bloc": "arabic",
+     "orientation": "سعودي",
+     "minutes": 23.358333333333334
+    },
+    {
+     "video_id": "bsjXcZYYQHI",
+     "channel": "العربية",
+     "bloc": "arabic",
+     "orientation": "سعودي",
+     "minutes": 13.116666666666667
+    },
+    {
+     "video_id": "4_CssZD3JMM",
+     "channel": "العربية",
+     "bloc": "arabic",
+     "orientation": "سعودي",
+     "minutes": 10.883333333333333
+    },
+    {
+     "video_id": "0RzLtNSXEug",
+     "channel": "العربية",
+     "bloc": "arabic",
+     "orientation": "سعودي",
+     "minutes": 23.608333333333334
+    },
+    {
+     "video_id": "GQj4YIKhyao",
+     "channel": "الميادين",
+     "bloc": "arabic",
+     "orientation": "مقربة من النظام الإيراني",
+     "minutes": 13.1
+    },
+    {
+     "video_id": "FKC3bnSV2fY",
+     "channel": "الميادين",
+     "bloc": "arabic",
+     "orientation": "مقربة من النظام الإيراني",
+     "minutes": 16.005555555555556
+    },
+    {
+     "video_id": "oLARtVfCSlw",
+     "channel": "الميادين",
+     "bloc": "arabic",
+     "orientation": "مقربة من النظام الإيراني",
+     "minutes": 25.4
+    },
+    {
+     "video_id": "2eNw80bxYf8",
+     "channel": "الميادين",
+     "bloc": "arabic",
+     "orientation": "مقربة من النظام الإيراني",
+     "minutes": 12.566666666666666
+    },
+    {
+     "video_id": "5Q9L6CYfjzA",
+     "channel": "الميادين",
+     "bloc": "arabic",
+     "orientation": "مقربة من النظام الإيراني",
+     "minutes": 17.072222222222223
+    },
+    {
+     "video_id": "5YaBlpAy3xI",
+     "channel": "سكاي نيوز عربية",
+     "bloc": "arabic",
+     "orientation": "إماراتي",
+     "minutes": 13.091666666666667
+    }
+   ]
+  },
+  {
+   "id": "1964966985d0",
+   "title": "عملية إعلامية لحوثيين استهدفت ناقلة في مضيق هرمز",
+   "blocs": [
+    "arabic",
+    "english",
+    "russian"
+   ],
+   "orientations": 5,
+   "minutes": 175,
+   "channels": [
+    "DW News",
+    "RTVI",
+    "الجزيرة",
+    "العربية",
+    "الميادين"
+   ],
+   "videos": [
+    {
+     "video_id": "SZEJl56FRfY",
+     "channel": "DW News",
+     "bloc": "english",
+     "orientation": "ألماني حكومي",
+     "minutes": 9.758333333333333
+    },
+    {
+     "video_id": "wXrbxplD4TA",
+     "channel": "RTVI",
+     "bloc": "russian",
+     "orientation": "قريب من السلطة",
+     "minutes": 8.525
+    },
+    {
+     "video_id": "1a-ZsDwjBOk",
+     "channel": "الجزيرة",
+     "bloc": "arabic",
+     "orientation": "قطري",
+     "minutes": 10.233333333333333
+    },
+    {
+     "video_id": "MUnda0b1B18",
+     "channel": "الجزيرة",
+     "bloc": "arabic",
+     "orientation": "قطري",
+     "minutes": 12.116666666666667
+    },
+    {
+     "video_id": "u0Sgm2DoZsE",
+     "channel": "العربية",
+     "bloc": "arabic",
+     "orientation": "سعودي",
+     "minutes": 8.2
+    },
+    {
+     "video_id": "GQj4YIKhyao",
+     "channel": "الميادين",
+     "bloc": "arabic",
+     "orientation": "مقربة من النظام الإيراني",
+     "minutes": 13.1
+    },
+    {
+     "video_id": "FKC3bnSV2fY",
+     "channel": "الميادين",
+     "bloc": "arabic",
+     "orientation": "مقربة من النظام الإيراني",
+     "minutes": 16.005555555555556
+    },
+    {
+     "video_id": "oLARtVfCSlw",
+     "channel": "الميادين",
+     "bloc": "arabic",
+     "orientation": "مقربة من النظام الإيراني",
+     "minutes": 25.4
+    },
+    {
+     "video_id": "5Q9L6CYfjzA",
+     "channel": "الميادين",
+     "bloc": "arabic",
+     "orientation": "مقربة من النظام الإيراني",
+     "minutes": 17.072222222222223
+    },
+    {
+     "video_id": "E1I5x6XZl_U",
+     "channel": "الميادين",
+     "bloc": "arabic",
+     "orientation": "مقربة من النظام الإيراني",
+     "minutes": 54.233333333333334
+    }
+   ]
+  },
+  {
+   "id": "bc6003a4508d",
+   "title": "عطلة رسمية سراسرية في إيران بسبب نقص الوقود والغاز",
+   "blocs": [
+    "arabic",
+    "english",
+    "persian"
+   ],
+   "orientations": 5,
+   "minutes": 142,
+   "channels": [
+    "BBC News",
+    "BBC Persian",
+    "DW News",
+    "الجزيرة",
+    "سكاي نيوز عربية"
+   ],
+   "videos": [
+    {
+     "video_id": "Q294dnZMrT4",
+     "channel": "BBC News",
+     "bloc": "english",
+     "orientation": "بريطاني عام",
+     "minutes": 11.338888888888889
+    },
+    {
+     "video_id": "PgF_E9_5tak",
+     "channel": "BBC News",
+     "bloc": "english",
+     "orientation": "بريطاني عام",
+     "minutes": 4.877777777777777
+    },
+    {
+     "video_id": "K8OIQ3Ukh_k",
+     "channel": "BBC Persian",
+     "bloc": "persian",
+     "orientation": "بريطاني عام",
+     "minutes": 9.411111111111111
+    },
+    {
+     "video_id": "jFzmPVyc_jE",
+     "channel": "BBC Persian",
+     "bloc": "persian",
+     "orientation": "بريطاني عام",
+     "minutes": 30.35
+    },
+    {
+     "video_id": "NRUEjHO7kFY",
+     "channel": "BBC Persian",
+     "bloc": "persian",
+     "orientation": "بريطاني عام",
+     "minutes": 29.1
+    },
+    {
+     "video_id": "aHqTmh8b0ZY",
+     "channel": "BBC Persian",
+     "bloc": "persian",
+     "orientation": "بريطاني عام",
+     "minutes": 8.733333333333333
+    },
+    {
+     "video_id": "SZEJl56FRfY",
+     "channel": "DW News",
+     "bloc": "english",
+     "orientation": "ألماني حكومي",
+     "minutes": 9.758333333333333
+    },
+    {
+     "video_id": "F_ED9zXh2LE",
+     "channel": "الجزيرة",
+     "bloc": "arabic",
+     "orientation": "قطري",
+     "minutes": 14.55
+    },
+    {
+     "video_id": "bH1oslSwowA",
+     "channel": "الجزيرة",
+     "bloc": "arabic",
+     "orientation": "قطري",
+     "minutes": 19.966666666666665
+    },
+    {
+     "video_id": "AanvGoZSaUU",
+     "channel": "سكاي نيوز عربية",
+     "bloc": "arabic",
+     "orientation": "إماراتي",
+     "minutes": 4.333333333333333
+    }
+   ]
+  },
+  {
+   "id": "8a78535feaa9",
+   "title": "مؤتمر صحفي سنوي لوزير الخارجية الأمريكي ماركو روبيو",
+   "blocs": [
+    "arabic",
+    "english",
+    "persian"
+   ],
+   "orientations": 5,
+   "minutes": 95,
+   "channels": [
+    "BBC Persian",
+    "CNN",
+    "Fox News",
+    "العربية",
+    "سكاي نيوز عربية"
+   ],
+   "videos": [
+    {
+     "video_id": "Lv2In4kpd4E",
+     "channel": "BBC Persian",
+     "bloc": "persian",
+     "orientation": "بريطاني عام",
+     "minutes": 27.733333333333334
+    },
+    {
+     "video_id": "VYsv2PTsrQk",
+     "channel": "CNN",
+     "bloc": "english",
+     "orientation": "أمريكي ليبرالي",
+     "minutes": 39.020833333333336
+    },
+    {
+     "video_id": "oocaKLsl7Yk",
+     "channel": "Fox News",
+     "bloc": "english",
+     "orientation": "أمريكي محافظ",
+     "minutes": 10.75
+    },
+    {
+     "video_id": "bb_YHTXm3V0",
+     "channel": "العربية",
+     "bloc": "arabic",
+     "orientation": "سعودي",
+     "minutes": 12.816666666666666
+    },
+    {
+     "video_id": "AanvGoZSaUU",
+     "channel": "سكاي نيوز عربية",
+     "bloc": "arabic",
+     "orientation": "إماراتي",
+     "minutes": 4.333333333333333
+    }
+   ]
+  }
+ ],
+ "selection_issue": 2166
+}
