@@ -1198,9 +1198,9 @@ def lux_state(t: float, a: float, b: float, cfg, frame: tuple, target: tuple | N
     return {"scale": scale, "cx": cx, "cy": cy, "w": w, "h": h, "x": cx - w / 2, "y": cy - h / 2}
 
 
-def _lux_exprs(cfg, a: float, b: float, frame: tuple, target: tuple | None = None, var: str = "t") -> dict:
+def _lux_exprs(cfg, a: float, b: float, frame: tuple, target: tuple | None = None, var: str = "t", *, hold: bool = False, motion: dict | None = None) -> dict:
     """تعابير ffmpeg لـlux_state بالمعادلات نفسها حرفًا بحرف (بلا if/lt): scale والمركز cx/cy بالمتغير var."""
-    lc = lux_cfg(cfg)
+    lc = motion if motion is not None else lux_cfg(cfg)
     grow, shrink = _fmt(float(lc.get("grow", 0.5))), _fmt(float(lc.get("shrink", 0.45)))
     s, s0, se, rise = (_fmt(float(lc.get("overshoot", 1.4))), _fmt(float(lc.get("enter_scale", 0.62))),
                        _fmt(float(lc.get("exit_scale", 0.04))), _fmt(float(lc.get("rise", 60))))
@@ -1210,7 +1210,7 @@ def _lux_exprs(cfg, a: float, b: float, frame: tuple, target: tuple | None = Non
     p = f"min(max(({var}-{_fmt(a)})/{grow},0),1)"
     q = f"min(max(({var}-({_fmt(b)}-{shrink}))/{shrink},0),1)"
     ein = f"(1+({s}+1)*pow({p}-1,3)+{s}*pow({p}-1,2))"
-    eout = f"pow({q},3)"
+    eout = "0" if hold else f"pow({q},3)"
     scale = f"(({s0}+(1-{s0})*{ein})*(1-(1-{se})*{eout}))"
     cx = f"({_fmt(fcx)}+({_fmt(dx)}-{_fmt(fcx)})*{eout})"
     cy = f"({_fmt(fcy)}+{rise}*(1-{ein})+({_fmt(dy)}-{_fmt(fcy)})*{eout})"
@@ -3525,6 +3525,10 @@ def closing_text_frames(cfg, question: str, times: list[float], seconds: float, 
 
 def _drop(dropped: list, scene: dict, reason: str, exact: dict | None = None) -> None:
     entry = {"point_id": scene.get("point_id", ""), "kind": scene.get("kind", ""), "reason": reason}
+    if scene.get("channel_display"):
+        entry["channel"] = scene["channel_display"]
+    if scene.get("video_url"):
+        entry["source"] = reel_script.video_link(scene)
     if exact:
         # قضية 1881: تركيب فاشل لا يحفظ render_crops، فبلا هذه الأرقام لا يُعرف لماذا فشل الضبط (توقيت خاطئ أم نص لا يطابق المسموع)
         entry["exact"] = exact
@@ -7120,23 +7124,24 @@ def question_progress(script: dict, groups: dict, q) -> tuple | None:
 
 
 def _lux_window(vg: list, add, cur: str, k: int, fi: int, frame_expr: str, clip: dict, rnd: str, a: float, b: float,
-                frame: tuple, scene: dict, progress: tuple | None, cfg, tmp: Path) -> str:
+                frame: tuple, scene: dict, progress: tuple | None, cfg, tmp: Path, *, hold: bool = False, motion: dict | None = None) -> str:
     """نافذة الكلام بالحركة الفاخرة في سلسلة اللوحة (يضيف إلى vg ويعيد اسم الناتج): المقطع يكبر من enter_scale بتجاوز وارتداد ثم
     ينكمش إلى نقطة سؤاله، والإطار الذهبي يرسم نفسه حوله ويتبعه بالمقياس نفسه، وعليه شريط قصير بلون كتلة القناة بعد الاستقرار."""
     fps = cfg.path("reel.render.fps")
-    lc = lux_cfg(cfg)
+    lc = motion if motion is not None else lux_cfg(cfg)
     fx, fy, fw, fh = frame
     target = None
     if progress and (lc.get("progress") or {}).get("enabled"):
         dots = progress_dots(cfg, *progress)
         if 1 <= progress[0] <= len(dots):
             target = dots[progress[0] - 1]
-    ex = _lux_exprs(cfg, a, b, frame, target)
+    ex = _lux_exprs(cfg, a, b, frame, target, hold=hold, motion=lc)
     sc, cx, cy = ex["scale"], ex["cx"], ex["cy"]
     fin, fout = float(lc.get("fade_in", 0.15)), float(lc.get("fade_out", 0.2))
     aa, bb = _fmt(a), _fmt(b)
+    fade_out = "" if hold else f"fade=t=out:st={_fmt(b - fout)}:d={_fmt(fout)}:alpha=1,"
     vg.append(f"[{fi}:v]{_video_prefix(clip)}{frame_expr},scale={fw}:{fh},fps={fps},setpts=PTS-STARTPTS+{aa}/TB{rnd},format=rgba,"
-              f"fade=t=in:st={aa}:d={_fmt(fin)}:alpha=1,fade=t=out:st={_fmt(b - fout)}:d={_fmt(fout)}:alpha=1,"
+              f"fade=t=in:st={aa}:d={_fmt(fin)}:alpha=1,{fade_out}"
               f"scale=w='max(trunc({fw}*{sc}/2)*2,2)':h='max(trunc({fh}*{sc}/2)*2,2)':eval=frame[f{k}];"
               f"[{cur}][f{k}]overlay=x='{cx}-overlay_w/2':y='{cy}-overlay_h/2':enable='between(t,{aa},{bb})'[o{k}]")
     cur = f"o{k}"
@@ -7144,9 +7149,9 @@ def _lux_window(vg: list, add, cur: str, k: int, fi: int, frame_expr: str, clip:
     if border:
         bw = border["width"]
         ri = add("-framerate", str(border["fps"]), "-i", border["pattern"])
-        hold = max(b - a - border["seconds"], 0.0) + 1.0
-        vg.append(f"[{ri}:v]fps={fps},format=rgba,tpad=stop_mode=clone:stop_duration={_fmt(hold)},setpts=PTS-STARTPTS+{aa}/TB,"
-                  f"fade=t=out:st={_fmt(b - fout)}:d={_fmt(fout)}:alpha=1,"
+        border_tail = max(b - a - border["seconds"], 0.0) + 1.0
+        vg.append(f"[{ri}:v]fps={fps},format=rgba,tpad=stop_mode=clone:stop_duration={_fmt(border_tail)},setpts=PTS-STARTPTS+{aa}/TB,"
+                  f"{fade_out}"
                   f"scale=w='max(trunc({fw + 2 * bw}*{sc}/2)*2,2)':h='max(trunc({fh + 2 * bw}*{sc}/2)*2,2)':eval=frame[r{k}];"
                   f"[{cur}][r{k}]overlay=x='{cx}-overlay_w/2':y='{cy}-overlay_h/2':enable='between(t,{aa},{bb})'[ob{k}]")
         cur = f"ob{k}"
@@ -7155,7 +7160,7 @@ def _lux_window(vg: list, add, cur: str, k: int, fi: int, frame_expr: str, clip:
         if color:
             r, g, bl = imaging.hex_rgb(color)
             bwid = int(bar.get("width", 160))
-            en = f"enable='between(t,{_fmt(a + float(lc.get('grow', 0.5)))},{_fmt(b - float(lc.get('shrink', 0.45)))})'"
+            en = f"enable='between(t,{_fmt(a + float(lc.get('grow', 0.5)))},{_fmt(b if hold else b - float(lc.get('shrink', 0.45)))})'"
             vg.append(f"[{cur}]drawbox=x={fx + fw // 2 - bwid // 2}:y={fy + fh}:w={bwid}:h={bw}:color=0x{r:02X}{g:02X}{bl:02X}:t=fill:{en}"
                       f"[bc{k}]")
             cur = f"bc{k}"
@@ -7216,17 +7221,19 @@ def _spark_sfx(out: Path, a: float, times: dict, cfg) -> None:
     sfx_note(out, a + times["close0"] + float(off.get("exit", 0.0)), "exit", cfg)
 
 
-def _lux_sfx(out: Path, a: float, b: float, progress: tuple | None, cfg) -> None:
+def _lux_sfx(out: Path, a: float, b: float, progress: tuple | None, cfg, *, hold: bool = False, motion: dict | None = None) -> None:
     """لحظات مؤثرات نافذة الكلام الفاخرة [a، b] بثواني المشهد، بالأزمنة نفسها التي ترسم بها: الدخول مع بدء الكبر، ولمعة الإطار
     حين يعبره الشريط بعد رسمه (border.draw)، والخروج مع بدء الانكماش، والنقرة حين تحطّ النافذة على نقطة سؤالها."""
     mc = sfx_mix_cfg(cfg)
     if not mc:
         return
-    lc = lux_cfg(cfg)
+    lc = motion if motion is not None else lux_cfg(cfg)
     off = mc.get("offset") or {}
     sfx_note(out, a + float(off.get("enter", 0.0)), "enter", cfg)
     if (cfg.path("reel.render.panel.border") or {}).get("enabled") and lc.get("border"):
         sfx_note(out, a + float((lc.get("border") or {}).get("draw", 0.45)) + float(off.get("shine", 0.0)), "shine", cfg)
+    if hold:
+        return
     sfx_note(out, b - float(lc.get("shrink", 0.45)) + float(off.get("exit", 0.0)), "exit", cfg)
     if progress and (lc.get("progress") or {}).get("enabled") and 1 <= progress[0] <= progress[1]:
         sfx_note(out, b + float(off.get("tick", -0.08)), "tick", cfg)
@@ -7247,7 +7254,7 @@ def _audio_input(add, path, cfg, same: int) -> int:
 def _panel_scene_once(members: list[tuple[int, dict]], clips: dict, out: Path, cfg, deps: Deps, tmp: Path, speakers: dict,
                       notes: list, nar_bg: Path | None = None, nar_plan: dict | None = None, bg_start: float = 0.0,
                       progress: tuple | None = None, prev: tuple | None = None, sfx_out: Path | None = None,
-                      sfx_offset: float = 0.0) -> float:
+                      sfx_offset: float = 0.0, has_next: bool = False) -> float:
     """لوحة إجابات السؤال (Issue #1615، P2c-1): مقاطع السؤال الواحد في سيناريو v2 مشهد واحد بأمر ffmpeg واحد. البلاطات (n ≥ 2) تتحرك
     كلها صامتة طوال اللوحة (-stream_loop) تحت تظليل كحلي panel.grid_dim، والإجابة النشطة وحدها في الإطار البارز الثابت بصوتها: مدخل
     ثانٍ لمقطعها بلا تكرار يبدأ عند a_k ويُركَّب بـbetween(t,a_k,b_k). n = 1 بلا بلاطات: خلفية الراوي المتحركة من حيث انتهت بطاقة
@@ -7287,11 +7294,17 @@ def _panel_scene_once(members: list[tuple[int, dict]], clips: dict, out: Path, c
     r, g, b = imaging.hex_rgb(cfg.path("brand.primary_color"))
     navy = f"0x{r:02X}{g:02X}{b:02X}"
     # الحركة الفاخرة (9/12) للإطار البارز بلا بلاطات (الإنتاج: الخلفية المتصلة)؛ مقطع لا يتسع لها يُعرض كما كان
-    lux = {k: (not pop) and lux_fits(clips[i]["seconds"], cfg) for k, (i, _) in enumerate(members)}
     lc = lux_cfg(cfg)
+    steady = bool(lc.get("steady_handoff")) and not pop
+    if steady:
+        lc = {**lc, **(lc.get("steady_motion") or {})}
+    follow = {k for k in range(n) if steady and (k > 0 or prev is not None)}
+    hold = {k for k in range(n) if steady and (k + 1 < n or has_next)}
+    lux = {k: (not pop) and k not in follow and lux_fits(clips[i]["seconds"], cfg)
+           for k, (i, _) in enumerate(members)}
     lgrow, lshrink = float(lc.get("grow", 0.5)), float(lc.get("shrink", 0.45))
     # انبثاق النافذة والشريط من نقطة ضوء (طلب صاحب المشروع 9/12، reel_spark): أزمنته من بوابة صوت المقطع، وما لا يتسع له ← الحركة الفاخرة
-    spark = {k: (reel_spark.spark_times(clips[i]["seconds"], clips[i].get("gate"), cfg) if lux[k] else None)
+    spark = {k: (reel_spark.spark_times(clips[i]["seconds"], clips[i].get("gate"), cfg) if lux[k] and not steady else None)
              for k, (i, _) in enumerate(members)}
     prepared = []
     for k, (i, scene) in enumerate(members):
@@ -7300,7 +7313,7 @@ def _panel_scene_once(members: list[tuple[int, dict]], clips: dict, out: Path, c
         tile_expr, frame_expr = _panel_crops(clip, crop, scene, scene.get("q"), lay["tiles"][k] if pop else None, lay["frame"],
                                              cfg, deps, notes)
         # آخر كلمة من الترجمة قبل أن تبدأ النافذة بالخروج
-        vend = float(clip["seconds"]) - shrink if pop else (float(clip["seconds"]) - lshrink if lux[k] else None)
+        vend = float(clip["seconds"]) - shrink if pop else (float(clip["seconds"]) - lshrink if lux[k] and k not in hold else None)
         if spark[k]:
             vend = spark[k]["close0"]
         overlays, qframes = _clip_layers(i, scene, clip, cfg, deps, tmp, speakers, notes, cover=False, visible_end=vend)
@@ -7352,16 +7365,21 @@ def _panel_scene_once(members: list[tuple[int, dict]], clips: dict, out: Path, c
         if not pop and lux[k]:
             end_k = starts[k] + float(clips[i]["seconds"])
             cur = _lux_window(vg, add, cur, k, fi, prepared[k][1], clips[i], rnd, starts[k], end_k,
-                              lay["frame"], members[k][1], progress, cfg, tmp)
-            _lux_sfx(sfx_out or out, sfx_offset + starts[k], sfx_offset + end_k, progress, cfg)
+                              lay["frame"], members[k][1], progress, cfg, tmp, hold=k in hold, motion=lc)
+            _lux_sfx(sfx_out or out, sfx_offset + starts[k], sfx_offset + end_k, progress, cfg, hold=k in hold, motion=lc)
             continue
         if not pop:
             vg.append(f"[{fi}:v]{_video_prefix(clips[i])}{prepared[k][1]},scale={fw}:{fh},fps={fps},setpts=PTS-STARTPTS+{a}/TB{rnd}[f{k}];"
                       f"[{cur}][f{k}]overlay={fx}:{fy}:enable='between(t,{a},{bb})'[o{k}]")
             cur = f"o{k}"
-            if border:
-                ri = add("-loop", "1", "-framerate", str(border["fps"]), "-i", border["pattern"])
-                bw = border["width"]
+            still_border = border_draw_frames(cfg, fw, fh, tmp) if k in follow else None
+            selected_border = still_border or border
+            if selected_border:
+                pattern = selected_border["pattern"]
+                if still_border:
+                    pattern = pattern.replace("%03d", f"{still_border['count'] - 1:03d}")
+                ri = add("-loop", "1", "-framerate", str(selected_border["fps"]), "-i", pattern)
+                bw = selected_border["width"]
                 vg.append(f"[{ri}:v]fps={fps},format=rgba,setpts=PTS-STARTPTS+{a}/TB[r{k}];"
                           f"[{cur}][r{k}]overlay={fx - bw}:{fy - bw}:enable='between(t,{a},{bb})'[ob{k}]")
                 cur = f"ob{k}"
@@ -7401,7 +7419,7 @@ def _panel_scene_once(members: list[tuple[int, dict]], clips: dict, out: Path, c
             en = f"enable='between(t,{_fmt(starts[k] + spark[k]['full'])},{_fmt(starts[k] + spark[k]['close0'])})'"
         elif lux[k]:
             # الشريط والترجمة بعد استقرار النافذة وحتى يبدأ خروجها: لا حركة كبيرة والعين تقرأ
-            en = f"enable='between(t,{_fmt(starts[k] + lgrow)},{_fmt(starts[k] + float(clips[i]['seconds']) - lshrink)})'"
+            en = f"enable='between(t,{_fmt(starts[k] + lgrow)},{_fmt(starts[k] + float(clips[i]['seconds']) - (0 if k in hold else lshrink))})'"
         else:
             en = f"enable='between(t,{a},{bb})'"
         static_png, band_png = prepared[k][2]
@@ -7418,7 +7436,7 @@ def _panel_scene_once(members: list[tuple[int, dict]], clips: dict, out: Path, c
             cur = f"q{k}o"
         bi = add("-loop", "1", "-framerate", str(fps), "-i", str(band_png))
         t0 = starts[k] + grow if pop else (starts[k] + lgrow if lux[k] else (lead if k == 0 else starts[k]))
-        pos = (f"x='W*pow(1-min(max((t-{_fmt(t0)})/{_fmt(slide)},0),1),3)':y=0" if slide > 0 and not spark[k] else "0:0")
+        pos = (f"x='W*pow(1-min(max((t-{_fmt(t0)})/{_fmt(slide)},0),1),3)':y=0" if slide > 0 and not spark[k] and k not in follow else "0:0")
         vg.append(f"[{bi}:v]fps={fps},format=rgba,setpts=PTS-STARTPTS+{a}/TB[bd{k}];[{cur}][bd{k}]overlay={pos}:{en}[bd{k}o]")
         cur = f"bd{k}o"
     for j, (st0, lst) in enumerate(spark_fx):
@@ -7426,7 +7444,7 @@ def _panel_scene_once(members: list[tuple[int, dict]], clips: dict, out: Path, c
         vg.append(f"[{xi}:v]fps={fps},format=rgba,setpts=PTS-STARTPTS+{_fmt(st0)}/TB[sx{j}];[{cur}][sx{j}]overlay=0:0:eof_action=pass[sxo{j}]")
         cur = f"sxo{j}"
     pcfg = lc.get("progress") or {}
-    if progress and any(lux.values()) and pcfg.get("enabled"):
+    if progress and (any(lux.values()) or follow) and pcfg.get("enabled"):
         dots = _save(frame_progress(cfg, *progress), tmp / f"panel_progress_{members[0][0]}.png")
         di = add("-loop", "1", "-framerate", str(fps), "-i", str(dots))
         vg.append(f"[{di}:v]fps={fps},format=rgba[pg];[{cur}][pg]overlay=0:0[pgo]")
@@ -7450,18 +7468,86 @@ def _panel_scene_once(members: list[tuple[int, dict]], clips: dict, out: Path, c
     return total
 
 
+def _panel_blink(previous: Path, current: Path, previous_seconds: float, out: Path, cfg, deps: Deps,
+                 tmp: Path, nar_bg: Path, nar_plan: dict, bg_at: float, frames: int, progress: tuple | None) -> None:
+    """Insert a silent bridge using frame and band layers from both rendered answers."""
+    from . import reel_blink
+
+    rcfg = cfg.path("reel.render")
+    fps = float(rcfg["fps"])
+    track = nar_plan.get("track")
+    fx, fy, fw, fh = panel_layout(1, cfg)["frame"]
+    border = rcfg["panel"].get("border") or {}
+    bw = int(border.get("width", 0)) if border.get("enabled") else 0
+    window = (max(0, fx - bw), max(0, fy - bw), min(int(rcfg["width"]), fx + fw + bw),
+              min(int(rcfg["height"]), fy + fh + bw))
+    _, band = reel_spark.band_boxes(cfg)
+    color = str(border.get("color") or cfg.path("brand.accent_color"))
+    with tempfile.TemporaryDirectory(dir=tmp) as directory:
+        work = Path(directory)
+        left, right, still = (work / name for name in ("left.png", "right.png", "background.png"))
+        deps.run(_base("-ss", _fmt(max(0.0, previous_seconds - 2 / fps)), "-i", str(previous),
+                       "-frames:v", "1", "-threads", "1", str(left)))
+        deps.run(_base("-i", str(current), "-frames:v", "1", "-threads", "1", str(right)))
+        fog = _save(fog_layer(cfg), work / "fog.png")
+        graph = f"{_bg_crop(cfg, _pan_of(nar_plan), bg_at, track)}[bg];[bg][1:v]overlay"
+        deps.run(_base(*_bg_input(nar_bg, track, bg_at), "-i", str(fog), "-filter_complex", graph,
+                       "-frames:v", "1", "-threads", "1", str(still)))
+        with Image.open(left) as first, Image.open(right) as second, Image.open(still) as clean:
+            first, second, clean = first.convert("RGB"), second.convert("RGB"), clean.convert("RGB")
+            if progress and (lux_cfg(cfg).get("progress") or {}).get("enabled"):
+                dots = frame_progress(cfg, *progress)
+                clean.paste(dots, (0, 0), dots)
+            line = max(4, round(int(rcfg["width"]) * 0.01))
+            for i in range(frames):
+                phase = i / (frames - 1)
+                image = reel_blink.frame(phase, clean, first, second, window, band, line, color)
+                image.save(work / f"frame_{i:03}.png", compress_level=1)
+        rate = rcfg.get("audio_rate", 48000)
+        deps.run(_base("-framerate", str(rcfg["fps"]), "-i", str(work / "frame_%03d.png"),
+                       "-f", "lavfi", "-i", f"anullsrc=r={rate}:cl=stereo",
+                       "-t", _fmt(frames / fps), *_enc(rcfg), str(out)))
+
+
+def _panel_blink_frames(cfg) -> int:
+    lc = lux_cfg(cfg)
+    seconds = float(lc.get("blink_seconds", 0) or 0) if lc.get("steady_handoff") else 0.0
+    return max(5, round(seconds * float(cfg.path("reel.render.fps")))) if seconds > 0 else 0
+
+
 def _panel_segments(members: list[tuple[int, dict]], clips: dict, out: Path, cfg, deps: Deps, tmp: Path, speakers: dict,
                     notes: list, nar_bg: Path, nar_plan: dict, bg_start: float, progress: tuple | None) -> float:
     """لوحة إجابات السؤال فوق الخلفية المتصلة مشهدًا لكل إجابة ثم ضمّها (تشغيلة 173): أمر ffmpeg واحد لكل الإجابات بلغت ذاكرته 9 GB
     لريل بثلاث إجابات، لأن طبقات الإجابة الثانية والثالثة (مقطعها وقناعها وطبقة الضوء والترجمة) تُفتح من أول المشهد مزاحةً بـa_k فتتكدس
     إطاراتها في طوابير المرشحات حتى يحين زمنها. الإجابات هنا تتتابع بلا تداخل ولا بلاطات، فكل إجابة مشهد وحده بمدخلاته وحدها، والخلفية من
     زمنها (bg_start + بدايتها) فتتصل، ونقطة الضوء تنطلق من ترجمة السابقة (prev)، والمؤثرات تُسجَّل على المشهد كله بزمنها فيه."""
-    parts, acc = [], 0.0
+    parts, acc, source_elapsed = [], 0.0, 0.0
+    fps = float(cfg.path("reel.render.fps"))
+    frames = _panel_blink_frames(cfg)
+    previous, previous_seconds = None, 0.0
     for k, member in enumerate(members):
         seg = out.with_name(f"{out.stem}_m{k}{out.suffix}")
-        acc += _panel_scene_once([member], clips, seg, cfg, deps, tmp, speakers, notes, nar_bg, nar_plan, bg_start + acc, progress,
-                                 prev=members[k - 1] if k else None, sfx_out=out, sfx_offset=acc)
+        bridge_before = frames / fps if frames and previous else 0.0
+        duration = _panel_scene_once([member], clips, seg, cfg, deps, tmp, speakers, notes,
+                                     nar_bg, nar_plan, bg_start + source_elapsed, progress,
+                                     prev=members[k - 1] if k else None, sfx_out=out, sfx_offset=acc + bridge_before,
+                                     has_next=k + 1 < len(members))
+        if bridge_before:
+            bridge = out.with_name(f"{out.stem}_blink{k}{out.suffix}")
+            try:
+                _panel_blink(previous, seg, previous_seconds, bridge, cfg, deps, tmp, nar_bg, nar_plan,
+                             bg_start + source_elapsed, frames, progress)
+            except (OSError, RuntimeError, subprocess.SubprocessError) as exc:
+                log.warning("تعذّر تركيب انتقال نافذة الريل: %s", str(exc)[:160])
+                notes.append("⚠️ تعذّر تركيب انتقال النافذة بين إجابتين.")
+                bridge.unlink(missing_ok=True)
+                bridge_before = 0.0
+            else:
+                parts.append(bridge)
         parts.append(seg)
+        previous, previous_seconds = seg, duration
+        acc += bridge_before + duration
+        source_elapsed += duration
     lst = out.with_name(f"{out.stem}_parts.txt")
     lst.write_text("".join(f"file '{p.resolve()}'\n" for p in parts), encoding="utf-8")
     deps.run(_base("-f", "concat", "-safe", "0", "-i", str(lst), "-c", "copy", str(out)))
@@ -10090,7 +10176,11 @@ def _assemble(script: dict, clips: dict, cfg, deps: Deps, tmp: Path, voice: str,
                                    notes if notes is not None else [], nar_bg if on_bg else None, nar_plan if on_bg else None, nar_t,
                                    **_progress_kw(question_progress(script, groups, members[0][1].get("q"))))
                 if on_bg:
-                    nar_t += dur - lead
+                    background_duration = dur
+                    if (len(members) > 1 and cfg.path("reel.render.panel.segment_members")
+                            and _panel_blink_frames(cfg)):
+                        background_duration = sum(float(clips[i]["seconds"]) for i, _ in members)
+                    nar_t += background_duration - lead
         elif kind in reel_script.CLIP_KINDS:
             if i not in clips:
                 continue
@@ -10967,7 +11057,13 @@ def _comment_text(cfg, draft: dict, result: dict, dropped: list, approx: list | 
         text = comment.format(seconds=result["duration_seconds"], video=base + result["reel_file"],
                               gif=base + gif if gif else "")
     if dropped:
-        details = "؛ ".join(f"{d['kind']} ({d['reason']})" for d in dropped)
+        entries = []
+        for item in dropped:
+            label = item.get("channel") or item["kind"]
+            if item.get("source"):
+                label = f"[{label}]({item['source']})"
+            entries.append(f"{label} ({item['reason']})")
+        details = "؛ ".join(entries)
         text += "\n" + t["comment_dropped"].format(n=len(dropped), details=details)
     for a in approx or []:
         if a.get("aligned"):

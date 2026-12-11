@@ -1012,6 +1012,54 @@ def _build_v2(data: dict, valid: list[dict], narrator: str, topic: dict | None =
             "event": (topic or {}).get("event", ""), "scenes": scenes, "trimmed": []}
 
 
+def put_evidence_first(script: dict, opening: Any, valid: list[dict], cfg) -> dict:
+    """يقدّم مجموعة السؤال الأول كاملة قبل السياق التكميلي، دون تبديل المقاطع المرجعية."""
+    scenes = script["scenes"]
+    first = next((i for i, s in enumerate(scenes) if s.get("role") == "question"), None)
+    if first is None or first < 2 or not isinstance(opening, str):
+        return script
+    if scenes[0].get("kind") != "title_card" or any(s.get("role") != "context" for s in scenes[1:first]):
+        return script
+    opening = " ".join(opening.split())
+    if opening.rstrip(".!?؟…") == str(scenes[0].get("text") or "").rstrip(".!?؟…"):
+        return script
+    limit = int(cfg.path("youtube.meta_topics.script.evidence_opening.max_words", 12))
+    sentences = [part for part in _SENT_END_RE.split(opening) if part.strip()]
+    if not 1 <= _words(opening) <= limit or len(sentences) != 1 or _ends_q(opening):
+        return script
+    q = scenes[first].get("q")
+    end = first + 1
+    while end < len(scenes) and scenes[end].get("kind") == "clip" and scenes[end].get("q") == q:
+        end += 1
+    if end == first + 1:
+        return script
+    intro = {"kind": "narration", "role": "opening", "text": opening.rstrip(".!…") + "."}
+    if _unverified_name_violations({"scenes": [intro]}, valid, cfg):
+        return script
+    return {**script, "scenes": [scenes[0], intro, *scenes[first:end], *scenes[1:first], *scenes[end:]]}
+
+
+def pacing_notes(script: dict, cfg) -> list[str]:
+    """يفصل تقدير طول الريل وموعد أول إجابة عن صلاحية مادته للتحرير."""
+    pacing = cfg.path("reel.script.pacing") or {}
+    if not pacing.get("enabled"):
+        return []
+    elapsed = 0.0
+    first_answer = None
+    for scene, duration in zip(script.get("scenes") or [], scene_durations(script, cfg)):
+        if scene.get("kind") == "clip" and scene.get("role") != "context":
+            first_answer = elapsed
+            break
+        elapsed += duration
+    total = round(estimate_seconds(script, cfg))
+    notes = []
+    if first_answer is not None and first_answer > float(pacing.get("first_answer_seconds", 15)):
+        notes.append(f"⏱️ أول إجابة تحليلية بعد نحو {round(first_answer)} ث. راجع التمهيد قبل اعتماد السيناريو.")
+    if total > int(pacing.get("target_seconds", 95)):
+        notes.append(f"✂️ مدة السيناريو المقدّرة {total} ث. راجع ما يضيفه كل مقطع والسؤال الثانوي قبل الاعتماد.")
+    return notes
+
+
 def trim_v2(script: dict, cfg: Any) -> tuple[dict, list[str]]:
     """قصّ ما يتجاوز max_seconds بالترتيب (Issue #1608): السؤال الثالث بإجاباته، ثم من السؤال الأكثر إجابات (4) إجابة وسطى
     هي الأطول نافذة؛ الأولى والأخيرة طرفا الطيف فلا تُحذفان. لا قصّ آخر: الباقي يرفضه التحقق بسبب المدة."""
@@ -2056,7 +2104,7 @@ SCRIPT_KEYS = ("script", "script_status", "script_error", "headlines", "headline
                "name_corrections", "name_unresolved", "names_audit", "reel_bg", "hook_candidates", "hook_search",
                "broll_plan", "broll_plan_error", "quote_retranslated", "clip_dropped", "clip_audit",
                "editor_revision", "script_attempts", "script_fit", "script_raw", "script_repairs", "clip_rechecked", "script_picks",
-               "cost_script", "hook_clash", "script_pauses", "reel_quote", "hook_cartoon")
+               "cost_script", "cost_script_previous", "advisory_review", "hook_clash", "script_pauses", "reel_quote", "hook_cartoon")
 
 
 def write_for_draft(draft: dict, topic: dict, member_points: list[dict], article_text: str, unresolved: list,
@@ -2064,7 +2112,9 @@ def write_for_draft(draft: dict, topic: dict, member_points: list[dict], article
     """كلفة السيناريو (costs): كل ما صُرف في الكتابة وفحوصها والمحرر والخلفية والهوك وخطة اللقطات يُحفظ في cost_script، نجحت أو فشلت؛
     إعادة الكتابة تستبدله لأنها مرحلة جديدة."""
     from . import costs
-    draft.pop("cost_script", None)
+    previous = costs.merge(draft.get("cost_script_previous"), draft.pop("cost_script", None))
+    if previous:
+        draft["cost_script_previous"] = previous
     with costs.stage(draft, "cost_script"):
         return _write_for_draft(draft, topic, member_points, article_text, unresolved, cfg, client, hook_deps, builder)
 
@@ -2184,10 +2234,15 @@ def _write_for_draft(draft: dict, topic: dict, member_points: list[dict], articl
            "points": used,
            "facts": event_facts(member_points, cfg)}
     reel_editor.run(draft, ctx, cfg, client)
+    from . import reel_advisory
+    reel_advisory.run(draft, cfg)
     # وقفات التنفّس بعد المحرر (قد يعيد كتابة نص) وقبل الهوك وخطة اللقطات (تقرآن الجمل بنصها النهائي)
     draft["script"], pauses = add_pauses(draft["script"], cfg, client)
     if pauses:
         draft["script_pauses"] = pauses
+    for note in pacing_notes(draft["script"], cfg):
+        if note not in draft.setdefault("warnings", []):
+            draft["warnings"].append(note)
     # هوك المواجهة (8/11): جملتان من إجابتين معتمدتين بعد المحرر؛ لا يُسقط سيناريو صالحًا أبدًا
     from . import reel_clash
     reel_clash.plan(draft, cfg, client)
