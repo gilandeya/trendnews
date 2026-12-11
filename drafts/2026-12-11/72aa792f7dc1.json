@@ -1,0 +1,779 @@
+{
+  "id": "72aa792f7dc1",
+  "created_at": "2026-12-11T19:08:36.610117+00:00",
+  "status": "pending",
+  "origin": "analysis",
+  "format": "reel",
+  "script_status": "ready",
+  "title": "الاتفاق الائتلافي بين آيزنكوت وحزب يهدوت هتوراه",
+  "event": "الاتفاق الائتلافي بين آيزنكوت وحزب يهدوت هتوراه",
+  "tier": 5,
+  "blocs": [
+    "arabic",
+    "chinese",
+    "french",
+    "israeli",
+    "persian"
+  ],
+  "channels": [
+    "BBC Persian",
+    "FRANCE 24",
+    "TVBS新聞",
+    "ערוץ 14",
+    "الجزيرة",
+    "العربية",
+    "الميادين",
+    "سكاي نيوز عربية"
+  ],
+  "agreement": "",
+  "score": 0,
+  "warnings": [
+    "⏱️ السياق 51 كلمة (الحد 37) فقُبل كما هو لأن المادة من اختيارك — راجعه",
+    "✏️ صيغ السؤال 1 ليتصل بالسياق: كان «ما دلالة انضمام حزب يهدوت هتوراه إلى معسكر آيزنكوت؟» صار «ما دلالة انضمام يهدوت هتوراه إلى معسكر آيزنكوت؟»",
+    "✏️ صيغ سؤال الهوك: كان «لماذا انضم حزب يهدوت هتوراه إلى معسكر آيزنكوت؟» صار «لماذا انضم حزب يهدوت هتوراه الإسرائيلي إلى معسكر آيزنكوت؟»",
+    "⏱️ أول إجابة تحليلية بعد نحو 51 ث. راجع التمهيد قبل اعتماد السيناريو.",
+    "✂️ مدة السيناريو المقدّرة 116 ث. راجع ما يضيفه كل مقطع والسؤال الثانوي قبل الاعتماد."
+  ],
+  "run_date": "2026-12-11",
+  "topic_date": "2026-12-11",
+  "arabic": {
+    "post_title": "لماذا انضم حزب يهدوت هتوراه إلى معسكر آيزنكوت؟",
+    "urgent": false,
+    "category": "تحليل"
+  },
+  "source": {
+    "link": "",
+    "publishers": [
+      "BBC Persian",
+      "FRANCE 24",
+      "TVBS新聞",
+      "ערוץ 14",
+      "الجزيرة",
+      "العربية",
+      "الميادين",
+      "سكاي نيوز عربية"
+    ]
+  },
+  "source_videos": [],
+  "meta_topic_id": "c5f8a0ead77d",
+  "meta_issue": 2175,
+  "hook_pick": 3,
+  "cost_qa": {
+    "claude": {
+      "claude-haiku-5-5": 0.00206,
+      "claude-sonnet-5": 0.02141,
+      "claude-opus-5-5": 0.02366
+    },
+    "gemini": 0.4683,
+    "proxy_bytes": 22209196
+  },
+  "cartoon_brief": {
+    "source": "option",
+    "text": "الفكرة عن العنوان «هل ستصمد حكومة آيزنكوت الائتلافية مع الحريديم؟»: غادي آيزنكوت يمشي على حبل مشدود حاملًا عصا توازن، على أحد طرفيها قبعة حريدية سوداء وعلى الطرف الآخر ملف ميزانية ثقيل (وسط الشاشة) ورئيس الوزراء الإسرائيلي بنيامين نتنياهو واقف تحت الحبل عاقدًا ذراعيه يراقب (يمين الشاشة) (يقوم على: إجابة موسى عاصي (5) عن الاختبار المصيري عند إقرار الميزانية، وإجابة هبة مصالحة (6) عن تردد بعض نواب يهدوت هتوراه، وإجابة حنان المصري (7) عن التحدي أمام وزيرة المالية)"
+  },
+  "clip_audit": {
+    "error": "",
+    "rows": [],
+    "library": 3
+  },
+  "names_audit": [
+    {
+      "arabic": "شارل إندرلان",
+      "latin": "Charles Enderlin"
+    },
+    {
+      "arabic": "موسى عاصي",
+      "latin": ""
+    },
+    {
+      "arabic": "بنيامين نتنياهو",
+      "latin": "Benjamin Netanyahu"
+    },
+    {
+      "arabic": "غادي آيزنكوت",
+      "latin": "Gadi Eisenkot"
+    }
+  ],
+  "script_attempts": [
+    {
+      "attempt": 1,
+      "reasons": [
+        "السياق أطول من 37 كلمة (51)"
+      ]
+    }
+  ],
+  "headlines": [
+    "لماذا انضم حزب يهدوت هتوراه الإسرائيلي إلى معسكر آيزنكوت؟",
+    "لماذا انضم حزب يهدوت هتوراه إلى معسكر آيزنكوت؟",
+    "هل ستصمد حكومة آيزنكوت الائتلافية مع الحريديم؟"
+  ],
+  "headline_selected": 0,
+  "script": {
+    "version": 2,
+    "narrator": "female",
+    "title": "لماذا انضم حزب يهدوت هتوراه الإسرائيلي إلى معسكر آيزنكوت؟",
+    "question": "هل تصمد حكومة آيزنكوت أمام اختبار الميزانية العامة؟",
+    "event": "",
+    "scenes": [
+      {
+        "kind": "title_card",
+        "text": "لماذا انضم حزب يهدوت هتوراه الإسرائيلي إلى معسكر آيزنكوت؟"
+      },
+      {
+        "kind": "narration",
+        "role": "context",
+        "text": "في إسرائيل، انضم حزب يهدوت هتوراه إلى معسكر غادي آيزنكوت، بعد سنوات قضاها في كتلة بنيامين نتنياهو منذ عام 2015."
+      },
+      {
+        "kind": "narration",
+        "role": "context",
+        "text": "رئيس الوزراء الإسرائيلي السابق بنيامين نتنياهو خرج مهاجمًا الحكومة الجديدة قبل تشكّلها."
+      },
+      {
+        "kind": "clip",
+        "role": "context",
+        "point_id": "0a072cc0396c",
+        "q": "c0",
+        "stance": "",
+        "angle": "",
+        "repeats": false,
+        "video_url": "https://www.youtube.com/watch?v=2eNw80bxYf8",
+        "start": 2692.0,
+        "end": 2714.0,
+        "speaker_name": "بنيامين نتنياهو",
+        "speaker_role": "رئيس الوزراء الإسرائيلي المنتهية ولايته",
+        "speaker_verified": true,
+        "speaker_verified_from": "gemini",
+        "speaker_name_latin": "בנימין נתניהו",
+        "channel_display": "الميادين",
+        "channel_original": "الميادين",
+        "quote_arabic": "لن نقف مكتوفي الأيدي أمام حكومة الخضوع والتراجع، حكومة اليسار وأنصار الإرهاب وأعداء إسرائيل، هذه الحكومة التي تمثل الخضوع والكارثة، وإذا تشكلت بالفعل فستكون خاضعة بالكامل لسيطرة أحمد الطيبي ومنصور عباس ويوسف جبارين ورفاقهم.",
+        "quote_original": "لن نقف مكتوفي الأيدي أمام حكومة الخضوع والتراجع، حكومة اليسار وأنصار الإرهاب وأعداء إسرائيل. هذه الحكومة التي تمثل الخضوع والكارثة. إذا تشكلت بالفعل، ستكون خاضعة بالكامل وأكرر بالكامل لسيطرة أحمد الطيبي ومنصور عباس، يوسف جبارين ورفاقهم.",
+        "language": "ar",
+        "video_published": "2026-12-10T09:44:02Z",
+        "relay": "external",
+        "relay_source": "",
+        "exclusive": false,
+        "hide_channel": true
+      },
+      {
+        "kind": "narration",
+        "role": "context",
+        "text": "وهذا الانضمام يُعد سابقة بعد سنوات من دعم الحزب المتواصل لنتنياهو."
+      },
+      {
+        "kind": "narration",
+        "role": "question",
+        "qrole": "",
+        "q": 0,
+        "text": "ما دلالة انضمام يهدوت هتوراه إلى معسكر آيزنكوت؟"
+      },
+      {
+        "kind": "clip",
+        "point_id": "f8eabfdb83e2",
+        "q": 0,
+        "stance": "",
+        "angle": "",
+        "repeats": false,
+        "video_url": "https://www.youtube.com/watch?v=1nicwqUlpCY",
+        "start": 195.2,
+        "end": 219.2,
+        "speaker_name": "شارل إندرلان",
+        "speaker_role": "صحفي وكاتب",
+        "speaker_verified": true,
+        "speaker_verified_from": "description",
+        "speaker_name_latin": "Charles Enderlin",
+        "channel_display": "فرانس 24 الفرنسية",
+        "channel_original": "FRANCE 24",
+        "quote_arabic": "في جانب المتدينين المتشددين الأشكناز، انضم حزب يهدوت هتوراه إلى آيزنكوت، وهذه سابقة كبرى لأنهم غادروا بذلك كتلة نتنياهو التي كانوا فيها منذ عام 2015، فمنذ ذلك الحين كان الحزب يدعم نتنياهو بلا تردد، والآن تم الأمر.",
+        "quote_original": "Du côté des ultra-orthodoxes ashkénazes, le parti du Judaïsme de la Torah qui a rejoint Eisenkot, et c'est une grande première parce qu'ainsi ils ont quitté le bloc Netanyahou où ils étaient depuis 2015. Depuis 2015, le Judaïsme de la Torah soutenait sans faille Netanyahou. Ça y est, c'est fait.",
+        "language": "fr",
+        "video_published": "2026-12-10T15:21:58Z",
+        "relay": "",
+        "relay_source": "",
+        "exclusive": true
+      },
+      {
+        "kind": "clip",
+        "point_id": "49d997945b1f",
+        "q": 0,
+        "stance": "",
+        "angle": "",
+        "repeats": false,
+        "video_url": "https://www.youtube.com/watch?v=2eNw80bxYf8",
+        "start": 2922.2,
+        "end": 2953.8,
+        "speaker_name": "موسى عاصي",
+        "speaker_role": "محلل في الشؤون الأوروبية والدولية",
+        "speaker_verified": true,
+        "speaker_verified_from": "gemini",
+        "speaker_name_latin": "موسى عاصي",
+        "channel_display": "الميادين",
+        "channel_original": "الميادين",
+        "quote_arabic": "انضمام يهدوت هتوراه إلى الحكومة يعني الكثير لآيزنكوت؛ إذ منحها شرعية أكبر على المستوى اليهودي قبل انضمام هذا الحزب الأشكنازي، غير أن الحكومة ستكون هشة، ويتوقع البعض ألا تدوم أكثر من تسعة أشهر، إذ ستواجه امتحانًا خطيرًا عند مناقشة الميزانية العامة قد يؤدي لسقوطها.",
+        "quote_original": "واليوم انضمام يهودوت هاتورات إلى هذه الحكومة يعني الكثير بالنسبة لآيزنكوت، يعني أن هذه الحكومة على المستوى اليهودي باتت أكثر يعني شرعية بين مزدوجين بالنسبة لليهود من يعني قبل قبل الدخول في هذه الحكومة لهذا الحزب الأشكنازي. إذاً هذه الحكومة ستكون هشة، البعض يتوقع بأنها لن تدوم سوى تسعة أشهر عندما يحين موعد مناقشة الميزانية العامة ستكون أمام امتحان كبير وخطير وقد تسقط في تلك المرحلة.",
+        "language": "ar",
+        "video_published": "2026-12-10T09:44:02Z",
+        "relay": "",
+        "relay_source": "",
+        "exclusive": true
+      },
+      {
+        "kind": "question",
+        "text": "هل تصمد حكومة آيزنكوت أمام اختبار الميزانية العامة؟"
+      },
+      {
+        "kind": "outro"
+      }
+    ],
+    "trimmed": [],
+    "narrator_voices": [
+      {
+        "id": "s7VusoUfleDWGRQNqsF6",
+        "name": "Woman2",
+        "gender": "female"
+      },
+      {
+        "id": "imSStoespHEDicyPMZ3i",
+        "name": "Man2",
+        "gender": "male"
+      }
+    ]
+  },
+  "editor_revision": {
+    "at": "2026-12-11T19:08:50.755014+00:00",
+    "applied": true,
+    "error": null,
+    "before": [
+      {
+        "category": "name_doubtful",
+        "severity": "high",
+        "location": "body",
+        "original": "رئيس الوزراء الإسرائيلي المنتهية ولايته بنيامين نتنياهو خرج مهاجمًا الحكومة الجديدة قبل تشكّلها.",
+        "fix": "رئيس الوزراء الإسرائيلي السابق بنيامين نتنياهو خرج مهاجمًا الحكومة الجديدة قبل تشكّلها.",
+        "note": "نتنياهو هو رئيس الوزراء الحالي بحسب السياق المعروف (ما زال رئيس الحكومة وقت مهاجمته للحكومة الجديدة التي لم تتشكل بعد)؛ وصفه بأنه 'المنتهية ولايته' قبل أن تتشكل الحكومة الجديدة فعليًا يثير شكًا بدقة الصفة المنسوبة إليه هنا وفي الشريط [4]، إذ لا يصح وصفه بمنتهي الولاية وهو يهاجم حكومة لم تتشكل بعد كأنه لا يزال في السلطة أو خارجها بشكل غير واضح من المصادر المتاحة.",
+        "sources": [],
+        "video": ""
+      },
+      {
+        "category": "other",
+        "severity": "high",
+        "location": "body",
+        "original": "في إسرائيل، انضم حزب يهدوت هتوراه إلى معسكر غادي آيزنكوت، بعد سنوات قضاها في كتلة بنيامين نتنياهو منذ عام 2015.\n[3] رئيس الوزراء الإسرائيلي المنتهية ولايته بنيامين نتنياهو خرج مهاجمًا الحكومة الجديدة قبل تشكّلها.\n[5] وأمام الكنيست في القدس، تظاهر جنود احتياط في الجيش الإسرائيلي واتهموا آيزنكوت بالخيانة لتراجعه عن تعهده بتجنيد المتدينين.",
+        "fix": "",
+        "note": "مشاهد السياق [3] و[5] تصفان ردود فعل ونقاشات (هجوم نتنياهو، اتهام الجنود) بدل أن تكتفي بوصف وقائع الحدث نفسه (انضمام الحزب)، وهذا يخالف ما يجب أن يقوله مشهد السياق من 'من فعل ماذا ومتى' بالاستناد إلى وقائع الحدث المرفقة فقط؛ كما أن مجموع السياق 51 كلمة يتجاوز الحد الأقصى (25 كلمة وحتى 3 جمل).",
+        "sources": []
+      },
+      {
+        "category": "stale_time",
+        "severity": "low",
+        "location": "body",
+        "original": "وأمام الكنيست في القدس، تظاهر جنود احتياط في الجيش الإسرائيلي واتهموا آيزنكوت بالخيانة لتراجعه عن تعهده بتجنيد المتدينين.",
+        "fix": "",
+        "note": "لا يوجد تاريخ محدد لهذه التظاهرة في وقائع الحدث المرفقة، وإدراجها كجزء من سياق اليوم قد يوهم القارئ بأنها وقعت في نفس توقيت الانضمام دون دليل زمني واضح.",
+        "sources": []
+      }
+    ],
+    "unresolved": []
+  },
+  "editor_review": {
+    "at": "2026-12-11T19:08:50.755014+00:00",
+    "applied": [],
+    "notes": [],
+    "error": null,
+    "searches": 0,
+    "search_skipped": null,
+    "speaker_unresolved": []
+  },
+  "reel_quote": {
+    "status": "none",
+    "tried": [
+      {
+        "name": "ابن خلدون",
+        "lang": "ar",
+        "reason": "لم يجد النموذج جملة تناسب"
+      },
+      {
+        "name": "ابن خلدون",
+        "lang": "en",
+        "reason": "لم يجد النموذج جملة تناسب"
+      },
+      {
+        "name": "نيكولو مكيافيلli",
+        "lang": "ar",
+        "reason": "لا صفحة"
+      },
+      {
+        "name": "نيكولو مكيافيلli",
+        "lang": "en",
+        "reason": "طول الاقتباس 88 كلمة خارج الحد"
+      },
+      {
+        "name": "رايكر ويليام",
+        "lang": "ar",
+        "reason": "لا صفحة"
+      },
+      {
+        "name": "رايكر ويليام",
+        "lang": "en",
+        "reason": "لم يجد النموذج جملة تناسب"
+      },
+      {
+        "name": "جورج سيميل",
+        "lang": "ar",
+        "reason": "لا صفحة"
+      },
+      {
+        "name": "جورج سيميل",
+        "lang": "en",
+        "reason": "لم يجد النموذج جملة تناسب"
+      },
+      {
+        "name": "هانز مورغنثاو",
+        "lang": "ar",
+        "reason": "لا صفحة"
+      },
+      {
+        "name": "هانز مورغنثاو",
+        "lang": "en",
+        "reason": "لم يجد النموذج جملة تناسب"
+      },
+      {
+        "name": "—",
+        "lang": "",
+        "reason": "لا اقتباس حرفي صالح"
+      }
+    ],
+    "candidates": 0
+  },
+  "hook_cartoon": {
+    "status": "ready",
+    "brief": {
+      "source": "option",
+      "text": "الفكرة عن العنوان «هل ستصمد حكومة آيزنكوت الائتلافية مع الحريديم؟»: غادي آيزنكوت يمشي على حبل مشدود حاملًا عصا توازن، على أحد طرفيها قبعة حريدية سوداء وعلى الطرف الآخر ملف ميزانية ثقيل (وسط الشاشة) ورئيس الوزراء الإسرائيلي بنيامين نتنياهو واقف تحت الحبل عاقدًا ذراعيه يراقب (يمين الشاشة) (يقوم على: إجابة موسى عاصي (5) عن الاختبار المصيري عند إقرار الميزانية، وإجابة هبة مصالحة (6) عن تردد بعض نواب يهدوت هتوراه، وإجابة حنان المصري (7) عن التحدي أمام وزيرة المالية)"
+    },
+    "idea_ar": "غادي آيزنكوت يمشي على حبل مشدود وسط المشهد، وفي يديه عصا توازن تتدلى من أحد طرفيها قبعة حريدية سوداء ومن الطرف الآخر ملف ميزانية ثقيل، ورئيس الوزراء الإسرائيلي السابق بنيامين نتنياهو واقف تحت الحبل في اليمين عاقدًا ذراعيه يراقب.",
+    "basis_ar": "الإجابة 1 (شارل إندرلان): انضمام يهدوت هتوراه إلى آيزنكوت سابقة كبرى، لأن الحزب غادر كتلة نتنياهو التي بقي فيها منذ 2015، وهذا ما تمثّله القبعة الحريدية على عصا آيزنكوت ونتنياهو الذي يراقب من تحت الحبل. الإجابة 2 (موسى عاصي): الحكومة هشة، وقد لا تدوم أكثر من تسعة أشهر، وستواجه امتحانًا خطيرًا عند مناقشة الميزانية العامة قد يُسقطها، وهذا ما يمثّله الحبل المشدود وملف الميزانية الثقيل. الإجابتان 6 و7 اللتان ذكرتهما التعليمات غير موجودتين في المادة.",
+    "prompt_en": "Political cartoon, bold caricature style, no text or lettering anywhere. Center: a long taut tightrope stretched horizontally across the scene between two small posts. Walking carefully on the tightrope in the middle is Gadi Eisenkot, Israeli politician caricature: bald head, rounded face, glasses, short grey stubble, dark suit with an open-collar white shirt, small Israeli flag pin (white with blue star). He wobbles slightly, sweating, arms outstretched gripping a long horizontal balancing pole. Hanging from the left end of the pole: a large black Haredi wide-brimmed hat (ultra-Orthodox fedora). Hanging from the right end of the pole: a thick, heavy, overstuffed budget folder bulging with papers, weighing that side down so the pole tilts. Right side, standing on the ground beneath the rope: Benjamin Netanyahu caricature, swept grey hair, heavy jowls, dark suit, blue tie, arms crossed, smug skeptical expression, looking up at Eisenkot as if waiting for him to fall. Isolated elements, clear outlines, no scenery.",
+    "relations": [
+      {
+        "a_ar": "آيزنكوت",
+        "verb_ar": "يمشي متوازنًا على حبل مشدود (حكومة هشة)",
+        "b_ar": "الحبل",
+        "basis": [
+          2
+        ],
+        "accusatory": false
+      },
+      {
+        "a_ar": "آيزنكوت",
+        "verb_ar": "يحمل على طرف عصاه",
+        "b_ar": "القبعة الحريدية (انضمام يهدوت هتوراه)",
+        "basis": [
+          1,
+          2
+        ],
+        "accusatory": false
+      },
+      {
+        "a_ar": "آيزنكوت",
+        "verb_ar": "يثقل الطرف الآخر من عصاه",
+        "b_ar": "ملف الميزانية (الامتحان الخطير)",
+        "basis": [
+          2
+        ],
+        "accusatory": false
+      },
+      {
+        "a_ar": "نتنياهو",
+        "verb_ar": "يراقب من تحت الحبل بعد مغادرة الحزب كتلته",
+        "b_ar": "آيزنكوت",
+        "basis": [
+          1
+        ],
+        "accusatory": false
+      }
+    ],
+    "model": "gemini-3.1-flash-image",
+    "scene_pieces": [
+      {
+        "name_ar": "الحبل المشدود",
+        "element_en": "taut tightrope between two small posts",
+        "trigger_ar": "لماذا",
+        "enter": "bottom",
+        "z": 1
+      },
+      {
+        "name_ar": "آيزنكوت",
+        "element_en": "Gadi Eisenkot walking on the rope holding the balancing pole",
+        "trigger_ar": "انضم",
+        "enter": "left",
+        "z": 3
+      },
+      {
+        "name_ar": "القبعة الحريدية",
+        "element_en": "black Haredi wide-brimmed hat hanging from the left end of the pole",
+        "trigger_ar": "يهدوت",
+        "enter": "left",
+        "z": 4
+      },
+      {
+        "name_ar": "ملف الميزانية",
+        "element_en": "heavy bulging budget folder hanging from the right end of the pole",
+        "trigger_ar": "الإسرائيلي",
+        "enter": "right",
+        "z": 4
+      },
+      {
+        "name_ar": "نتنياهو",
+        "element_en": "Benjamin Netanyahu standing below the rope with arms crossed",
+        "trigger_ar": "معسكر",
+        "enter": "right",
+        "z": 2
+      }
+    ],
+    "review": {
+      "reviews": [
+        {
+          "approve": true,
+          "seen": "آيزنكوت يتعرّق وهو يمشي على حبل مشدود ممسكًا عصا توازن، تتدلى من طرفها الأيسر قبعة حريدية سوداء بسوالف، ومن طرفها الأيمن ملف ميزانية منتفخ بالأوراق، ونتنياهو في اليمين عاقد ذراعيه يراقب بنظرة متشككة.",
+          "issues": "",
+          "prompt_en": ""
+        }
+      ],
+      "draws": 1,
+      "prompts": [
+        "Political cartoon, bold caricature style, no text or lettering anywhere. Center: a long taut tightrope stretched horizontally across the scene between two small posts. Walking carefully on the tightrope in the middle is Gadi Eisenkot, Israeli politician caricature: bald head, rounded face, glasses, short grey stubble, dark suit with an open-collar white shirt, small Israeli flag pin (white with blue star). He wobbles slightly, sweating, arms outstretched gripping a long horizontal balancing pole. Hanging from the left end of the pole: a large black Haredi wide-brimmed hat (ultra-Orthodox fedora). Hanging from the right end of the pole: a thick, heavy, overstuffed budget folder bulging with papers, weighing that side down so the pole tilts. Right side, standing on the ground beneath the rope: Benjamin Netanyahu caricature, swept grey hair, heavy jowls, dark suit, blue tie, arms crossed, smug skeptical expression, looking up at Eisenkot as if waiting for him to fall. Isolated elements, clear outlines, no scenery."
+      ]
+    },
+    "layers": [
+      {
+        "name_ar": "الحبل المشدود",
+        "ok": false,
+        "retried": true,
+        "reasons": [
+          "الطبقة 1 تكاد تكون المشهد كله (0.806)"
+        ],
+        "merged_into": "آيزنكوت"
+      },
+      {
+        "name_ar": "نتنياهو",
+        "ok": true,
+        "retried": false,
+        "reasons": [],
+        "exclusive": {
+          "kept": 0.384,
+          "dup": 0.576,
+          "invented": 0.096
+        }
+      },
+      {
+        "name_ar": "آيزنكوت",
+        "ok": true,
+        "retried": false,
+        "reasons": [],
+        "exclusive": {
+          "kept": 0.963,
+          "dup": 0.005,
+          "invented": 0.032
+        }
+      },
+      {
+        "name_ar": "القبعة الحريدية",
+        "ok": true,
+        "retried": false,
+        "reasons": [],
+        "exclusive": {
+          "kept": 0.194,
+          "dup": 0.8,
+          "invented": 0.033
+        }
+      },
+      {
+        "name_ar": "ملف الميزانية",
+        "ok": true,
+        "retried": true,
+        "reasons": [],
+        "exclusive": {
+          "kept": 0.18,
+          "dup": 0.819,
+          "invented": 0.005
+        }
+      }
+    ],
+    "cost_usd": 0.3483,
+    "scene_path": "drafts/2026-12-11/72aa792f7dc1-cartoon-scene.png",
+    "scene_check": {
+      "reasons": [],
+      "inside": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "share": [
+        0.266,
+        0.525,
+        0.11,
+        0.097
+      ],
+      "iou": 0.999,
+      "diff": 0.1
+    },
+    "mode": "scene",
+    "pieces": [
+      {
+        "name_ar": "نتنياهو",
+        "person_ar": "بنيامين نتنياهو",
+        "element_en": "Benjamin Netanyahu standing below the rope with arms crossed",
+        "trigger_ar": "معسكر",
+        "enter": "right",
+        "z": 2,
+        "path": "drafts/2026-12-11/72aa792f7dc1-cartoon-0.png",
+        "canvas": true
+      },
+      {
+        "name_ar": "آيزنكوت",
+        "person_ar": "غادي آيزنكوت",
+        "element_en": "Gadi Eisenkot walking on the rope holding the balancing pole",
+        "trigger_ar": "لماذا",
+        "enter": "left",
+        "z": 3,
+        "merged": [
+          "الحبل المشدود"
+        ],
+        "path": "drafts/2026-12-11/72aa792f7dc1-cartoon-1.png",
+        "canvas": true
+      },
+      {
+        "name_ar": "القبعة الحريدية",
+        "person_ar": "",
+        "element_en": "black Haredi wide-brimmed hat hanging from the left end of the pole",
+        "trigger_ar": "يهدوت",
+        "enter": "left",
+        "z": 4,
+        "path": "drafts/2026-12-11/72aa792f7dc1-cartoon-2.png",
+        "canvas": true
+      },
+      {
+        "name_ar": "ملف الميزانية",
+        "person_ar": "",
+        "element_en": "heavy bulging budget folder hanging from the right end of the pole",
+        "trigger_ar": "الإسرائيلي",
+        "enter": "right",
+        "z": 4,
+        "path": "drafts/2026-12-11/72aa792f7dc1-cartoon-3.png",
+        "canvas": true
+      }
+    ],
+    "path": "drafts/2026-12-11/72aa792f7dc1-cartoon.png"
+  },
+  "reel_bg": {
+    "url": "https://imgs.search.brave.com/0xdaL3bmy12kyj6YMQm9kN_iGNyJJbq704pxF_XnphM/rs:fit:500:0:1:0/g:ce/aHR0cHM6Ly93d3cu/d2F0YW5zZXJiLmNv/bS93cC1jb250ZW50/L3VwbG9hZHMvMjAy/Ni8xMi82Ni0yLTc2/N3g0MzAuanBn",
+    "kind": "web_search",
+    "publisher": "watanserb.com",
+    "shows": "مسؤولون ومرافقون يخرجون من باب بين ستائر زرقاء عليها شعار الكنيست الإسرائيلي",
+    "text_checked": true,
+    "judged": true,
+    "rejected": [
+      {
+        "url": "https://aws-web-images.akhbarak.net/2026/12/11/49600541/49600541-original.jpg",
+        "shows": "رجال يهود متدينون بالقبعات السوداء والبدلات، مغطّون برغوة بيضاء يرشّها عليهم شخص من شاحنة، في مشهد احتفالي في الشارع",
+        "reason": "المشهد لاحتفال ديني غير سياسي ولا يمثل الأحزاب أو السياسيين المعنيين بالسؤال، ولا يرتبط بمعسكر آيزنكوت أو نتنياهو."
+      },
+      {
+        "url": "https://almamlakatv.com/storage/media/2026/12/10/6f4e85f0-ebb6-402b-91e8-9020f35ea3ca.webp?w=1200&h=630&fit=crop&fm=jpg&q=85&s=07fcd416589a426d4a21d3680018de9f",
+        "shows": "مجموعة من رجال يهود متدينين بالقبعات السوداء في مكتب فيه رفوف كتب وطاولة اجتماعات",
+        "reason": "الصورة تُظهر اجتماعًا لرجال متدينين في مكتب، لكنها لا تُظهر الحزب ولا آيزنكوت ولا نتنياهو ولا حدثًا سياسيًا محددًا مرتبطًا بسؤال الانضمام، فهي عامة جدًا وقد تُربك المشاهد بالإيحاء بمشهد لا يخص السؤال."
+      },
+      {
+        "url": "https://www.watanserb.com/wp-content/uploads/2026/12/66-2-767x430.jpg",
+        "shows": "مدخل بخلفية زرقاء عليها شعار الكنيست الإسرائيلي، ويظهر رجال بدلات وحراس يعبرون من الباب",
+        "reason": "الصورة تُظهر مشهدًا داخل الكنيست لشخصيات غير محددة، لا تتعلق بانضمام حزب يهدوت هتوراه إلى معسكر آيزنكوت أو بنيامين نتنياهو، ولا تُظهر موضوع الريل بوضوح."
+      }
+    ]
+  },
+  "hook_candidates": [
+    {
+      "video_id": "v2O7-7Ftey8",
+      "title": "غادي آيزنكوت يوقّع اتفاقا ائتلافيا مع حزب \"يهدوت هتوراه\" الحريدي لتوسيع حكومته المرتقبة في إسرائيل",
+      "channel": "AlArabiya العربية",
+      "views": 69469,
+      "duration": 18,
+      "published": "2026-12-09T17:04:21Z",
+      "views_per_hour": 1385.4,
+      "gemini": {
+        "start": 15,
+        "end": 18,
+        "impact": 1,
+        "desc": "جندي إسرائيلي يحمل سلاحه ويتجول في ساحة حائط البراق بالقدس"
+      }
+    },
+    {
+      "video_id": "WutMTHa43Ys",
+      "title": "نتنياهو يذيع الأذان وسورة الفاتحة عبر مكبرات الصوت في إسرائيل.. ماذا يحدث قبل جلسة الكنيست المرتقبة",
+      "channel": "Alghad TV - قناة الغد",
+      "views": 184870,
+      "duration": 272,
+      "published": "2026-12-10T15:41:13Z",
+      "views_per_hour": 6715.6
+    },
+    {
+      "video_id": "Q4Wt_FZlrww",
+      "title": "عاجل │ حزب يهدوت هتوراه يتخلى عن معسكر نتنياهو وينضم إلى معسكر آيزنكوت",
+      "channel": "العربي - أخبار ",
+      "views": 184279,
+      "duration": 417,
+      "published": "2026-12-09T13:00:13Z",
+      "views_per_hour": 3399.3
+    },
+    {
+      "video_id": "wn2X5qES5jM",
+      "title": "Israeli ultra-Orthodox party backs Eisenkot, giving key votes for new government",
+      "channel": "euronews",
+      "views": 14655,
+      "duration": 60,
+      "published": "2026-12-09T19:11:36Z",
+      "views_per_hour": 305.2
+    }
+  ],
+  "hook_search": {
+    "attempts": [
+      {
+        "broad": false,
+        "window": [
+          "2026-12-09T00:00:00Z",
+          "2026-12-13T00:00:00Z"
+        ],
+        "queries": [
+          {
+            "query": "مشرعون حريديم يصلون في الكنيست",
+            "raw": 0,
+            "channel_ok": 0
+          },
+          {
+            "query": "متظاهرون حريديم يحتجون في القدس",
+            "raw": 0,
+            "channel_ok": 0
+          },
+          {
+            "query": "Haredi protesters Jerusalem streets rally",
+            "raw": 9,
+            "channel_ok": 0
+          }
+        ],
+        "duration_ok": 0,
+        "judged_ok": 0,
+        "rejected_channels": [
+          "Market Hour",
+          "VERTEX",
+          "24wordbreif",
+          "BorderLines",
+          "AlQahera News -  القاهرة الإخبارية",
+          "OVANarrative",
+          "Eagle9 Originals",
+          "Compass Rose"
+        ]
+      },
+      {
+        "broad": true,
+        "window": [
+          "2026-12-07T00:00:00Z",
+          "2026-12-14T00:00:00Z"
+        ],
+        "queries": [
+          {
+            "query": "يهدوت هتوراه إسرائيل",
+            "raw": 30,
+            "channel_ok": 23
+          },
+          {
+            "query": "Israel Haredi party coalition",
+            "raw": 30,
+            "channel_ok": 12
+          },
+          {
+            "query": "Yahadut HaTorah Knesset",
+            "raw": 30,
+            "channel_ok": 7
+          }
+        ],
+        "duration_ok": 36,
+        "judged_ok": 35,
+        "rejected_channels": [
+          "AlQahera News -  القاهرة الإخبارية",
+          "Roya Palestine",
+          "Shams TV",
+          "Live Hindustan",
+          "Al Mashhad المشهد",
+          "Hindustan Times",
+          "HolyLandSpeaks",
+          "Israel Daily News"
+        ]
+      }
+    ],
+    "gemini_vet": {
+      "checked": 4,
+      "ok": 1,
+      "rejected": [
+        {
+          "video_id": "WutMTHa43Ys",
+          "reason": "لا توجد لقطات ميدانية تملأ الشاشة؛ الفيديو مقتصر على الأستوديو وظهور المراسلة على الشاشة طوال التقرير مع نافذة منقسمة."
+        },
+        {
+          "video_id": "Q4Wt_FZlrww",
+          "reason": "الفيديو عبارة عن مذيعة ومراسلة في بث مباشر، ولقطات الكنيست معروضة في نافذة منقسمة بجوار المراسلة وليست بملء الإطار."
+        },
+        {
+          "video_id": "wn2X5qES5jM",
+          "reason": "الفيديو يقتصر على جلسات برلمانية داخل الكنيست وتصريحات سياسية، ومعظمها مغطى بنصوص إخبارية كبيرة ولا توجد لقطات ميدانية ملائمة."
+        }
+      ],
+      "errors": 0,
+      "cost": 0.0292
+    },
+    "picked": [
+      "v2O7-7Ftey8",
+      "WutMTHa43Ys",
+      "Q4Wt_FZlrww",
+      "wn2X5qES5jM"
+    ]
+  },
+  "broll_plan": [
+    {
+      "scene": 1,
+      "sentence": 0,
+      "text": "في إسرائيل، انضم حزب يهدوت هتوراه إلى معسكر غادي آيزنكوت، بعد سنوات قضاها في كتلة بنيامين نتنياهو منذ عام 2015.",
+      "visual": ""
+    },
+    {
+      "scene": 2,
+      "sentence": 0,
+      "text": "رئيس الوزراء الإسرائيلي السابق بنيامين نتنياهو خرج مهاجمًا الحكومة الجديدة قبل تشكّلها.",
+      "visual": ""
+    },
+    {
+      "scene": 4,
+      "sentence": 0,
+      "text": "وهذا الانضمام يُعد سابقة بعد سنوات من دعم الحزب المتواصل لنتنياهو.",
+      "visual": ""
+    },
+    {
+      "scene": 5,
+      "sentence": 0,
+      "text": "ما دلالة انضمام يهدوت هتوراه إلى معسكر آيزنكوت؟",
+      "visual": ""
+    }
+  ],
+  "cost_script": {
+    "claude": {
+      "claude-sonnet-5": 0.23007,
+      "claude-haiku-5-5": 0.00396,
+      "claude-opus-5": 0.12477,
+      "claude-opus-5-5": 0.04616
+    },
+    "gemini": 0.3775
+  },
+  "review_issue": 2176,
+  "stage2_issue": 2176
+}
