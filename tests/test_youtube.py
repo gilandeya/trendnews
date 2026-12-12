@@ -15574,7 +15574,7 @@ def test_reel_voice_card_1012() -> None:
     cfg = copy.deepcopy(load_config())
     cfg["reel"]["render"]["gemini_speaker"] = copy.deepcopy(real.path("reel.render.gemini_speaker"))
     cfg["reel"]["render"]["texts"]["comment_audio_only_card"] = real.path("reel.render.texts.comment_audio_only_card")
-    W, H = int(cfg.path("reel.render.width")), int(cfg.path("reel.render.height"))
+    _, _, W, H = reel_render.panel_layout(1, cfg)["frame"]
     work = Path(tempfile.mkdtemp())
     scene = {"kind": "clip", "q": 0, "point_id": "p1", "speaker_name": "ظافر شاهين", "speaker_role": "محلل",
              "speaker_verified": True, "channel_display": "سي إن إن ترك", "audio_only": True}
@@ -15583,8 +15583,8 @@ def test_reel_voice_card_1012() -> None:
     accent = cfg.path("brand.accent_color").lstrip("#")
     gold = tuple(int(accent[k:k + 2], 16) for k in (0, 2, 4))
     px = img.getpixel((card["fx"], card["fy"]))
-    check("1012: البطاقة بمقاس الشاشة وموجتها الذهبية في وسط النافذة",
-          img.size == (W, H) and card["source"] == "card" and abs(card["fy"] - int(H * 0.4)) <= 2
+    check("1012: البطاقة بمقاس النافذة وموجتها الذهبية في وسط النافذة",
+          img.size == (W, H) and card["source"] == "card" and (card["fx"], card["fy"]) == (W // 2, H // 2)
           and max(abs(a - b) for a, b in zip(px, gold)) < 30, (img.size, card, px))
     clipf = work / "clip_0.mp4"
     clipf.write_bytes(b"clip")

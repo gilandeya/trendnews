@@ -106,11 +106,57 @@ class EvidenceFirstTests(unittest.TestCase):
                 self.assertEqual("opening" in roles, not needs_context)
                 self.assertEqual([s["point_id"] for s in script["scenes"] if s["kind"] == "clip"], ["first"])
 
-    def test_caption_sits_below_identification_band(self):
+    def test_caption_sits_inside_speaker_frame(self):
         layout = reel_render.quote_layout(self.cfg, "نص قصير")
-        overlay = reel_render.frame_quote_state(self.cfg, layout, 0, 1, below_band=True)
-        band_end = reel_render.band_top(self.cfg) + self.cfg.path("reel.render.band.height")
-        self.assertGreater(overlay.getbbox()[1], band_end)
+        overlay = reel_render.frame_quote_state(self.cfg, layout, 0, 1)
+        x, y, w, h = reel_render.panel_layout(1, self.cfg)["frame"]
+        left, top, right, bottom = overlay.getbbox()
+        self.assertTrue(x <= left < right <= x + w and y <= top < bottom <= y + h)
+
+    def test_speaker_reframing_switches_at_studio_cut(self):
+        cfg = self.cfg
+        clip = {"file": "source", "seconds": 18, "trim": (3, 21), "crop": {"source": "face"}}
+        rows = [{"speaker_visible": "yes", "center_x": x, "center_y": .32, "face_height": h}
+                for x, h in [(.49, .36), (.50, .36), (.51, .37), (.72, .15), (.72, .14)]]
+        script = {"scenes": [{"speaker_name": "ضيفة"}]}
+        reel_render._screen_check(script, {0: clip}, cfg, reel_render.Deps(speaker_shown=lambda *args: rows), [], {})
+        content = (0, 0, 1280, 576)
+        frame = reel_render.panel_layout(1, cfg)["frame"]
+        crop = reel_render.fit_crop(1280, 720, content, *frame[2:], 640, cfg)
+        keys = reel_render._screen_camera(clip, 1280, 720, content, crop, [], [9.5], cfg)
+        self.assertAlmostEqual(reel_render.camera_x(9.45, keys) + crop["w"]/2, 1280*.49, delta=2)
+        self.assertAlmostEqual(reel_render.camera_x(9.51, keys) + crop["w"]/2, 1280*.72, delta=2)
+        self.assertEqual(clip["crop"]["shot_zoom"]["zoom"], cfg.path("reel.render.crop.follow.max_shot_zoom"))
+        self.assertAlmostEqual(clip["crop"]["screen_anchors"][2][0], 9)
+        clip["crop"]["frame_check"] = {"lost": [[9, 18]]}
+        with patch.object(reel_render, "_panel_scene_once", return_value=18) as render:
+            reel_render._panel_scene([(0, {})], {0: clip}, Path("out.mp4"), cfg, None, None, {}, [])
+            render.assert_called_once()
+        if shutil.which("ffmpeg"):
+            vf = reel_render.follow_crop_expr(crop, keys) + reel_render._shot_filter(clip["crop"], frame, cfg)
+            subprocess.run(["ffmpeg", "-v", "error", "-f", "lavfi", "-i", "color=s=1280x720:d=0.2",
+                            "-vf", vf, "-f", "null", "-"], check=True, capture_output=True)
+
+    def test_incomplete_or_unstable_positions_keep_local_tracking(self):
+        crop = {"mode": "full_height", "w": 480, "x": 400}
+        for xs in ([.5, None, .5, .5, .5], [.5, .5, .9, .5, .5], [.5, .5, .5, 70, .5]):
+            clip = {"crop": {}, "screen_positions": list(enumerate(xs))}
+            keys = [(0, 390), (1, 420)]
+            self.assertEqual(reel_render._screen_camera(clip, 1280, 720, (0, 0, 1280, 720),
+                                                        crop, keys, [], self.cfg), keys)
+            self.assertFalse(clip["crop"])
+
+    def test_audio_card_keeps_only_foreign_translation(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            for lang in ("ar", "en"):
+                scene = {"speaker_name": "ضيفة", "quote_arabic": "هذا اختبار", "language": lang}
+                clip = {"audio_only": {"source": "card"}, "seconds": 3}
+                with patch.object(reel_render, "_apply_chyron"):
+                    (static, _), frames = reel_render._clip_layers(
+                        0, scene, clip, self.cfg, reel_render.Deps(), Path(tmp), {}, [], cover=False)
+                self.assertEqual(bool(frames), lang == "en")
+                with Image.open(static) as layer:
+                    self.assertIsNone(layer.getbbox())
 
     def test_blink_masks_source_at_native_coordinates(self):
         source = Image.new("RGB", (200, 300), "red")
