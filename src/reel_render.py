@@ -11341,6 +11341,9 @@ def render_draft(path: Path, draft: dict, cfg, deps: Deps | None = None, *, reel
     ok = result["render_status"] == "rendered"
     if ok:
         changes["render_notes"] = text.split("\n")
+        # The review body already provides its own copy block. Keep it out of bulleted notes.
+        from . import reel_preview
+        text += "\n\n" + reel_preview.browser_link(result["reel_file"], cfg)
     updated = store.update_draft(path, remove=remove, **changes)
     issue = _render_comment_issue(updated or draft)
     if not ok:

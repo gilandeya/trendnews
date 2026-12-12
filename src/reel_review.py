@@ -44,6 +44,8 @@ def build_body(draft: dict, cfg) -> str:
     if gif := draft.get("reel_gif"):
         lines.append(t["preview"].format(url=base + gif))
     lines.append("")
+    if block := reel_preview.browser_link(path, cfg):
+        lines.extend([block, ""])
     # فشل نشر ريل «انشر فورًا» (Issue #1538، W4): السبب يظهر في القضية وإعادة approved تعيد المحاولة
     if draft.get("status") == "failed" and draft.get("failed_stage") == "facebook_reel":
         lines += [t["publish_failed"].format(title=script.get("title", ""), url="", reason=draft.get("error", "")), ""]

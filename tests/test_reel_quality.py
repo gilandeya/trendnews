@@ -88,7 +88,7 @@ class ReelDraftQualityTests(unittest.TestCase):
         cfg["reel"]["render"]["background"]["navy_canvas"] = False
         path = root / "drafts" / "2026-12-03" / "sample.json"
         path.parent.mkdir(parents=True)
-        draft = {"id": "sample", "script": {"scenes": [{"kind": "narration"}]},
+        draft = {"id": "sample", "review_issue": 123, "script": {"scenes": [{"kind": "narration"}]},
                  "reel_gif": "reels/2026-12-03/sample.gif", "publish_on_render": bad_video}
         path.write_text("{}", encoding="utf-8")
         store.update_draft(path, **draft)
@@ -138,9 +138,22 @@ class ReelDraftQualityTests(unittest.TestCase):
             stack.enter_context(patch.object(reel_render, "_join", side_effect=join))
             stack.enter_context(patch.object(reel_render, "_final_pass", side_effect=final_pass))
             publish = stack.enter_context(patch.object(reel_render, "_publish_on_render"))
-            deps = reel_render.Deps(run=run, synthesize=lambda *args: None, inspect_final=lambda _: info)
+            stack.enter_context(patch.object(reel_render, "_after_failure", return_value=(123, "")))
+            comments = []
+            deps = reel_render.Deps(run=run, comment=lambda issue, text: comments.append(text),
+                                    synthesize=lambda *args: None, inspect_final=lambda _: info)
             result = reel_render.render_draft(path, draft, cfg, deps, reels_dir=reels, workdir=root / "work")
             publish.assert_not_called()
+            self.assertEqual(len(comments), 1)
+            if bad_video:
+                self.assertNotIn("رابط الفيديو للمتصفح", comments[0])
+            else:
+                url = cfg.path("reel.render.data_link_base") + result["reel_file"]
+                block = f"```text\n{url}\n```"
+                self.assertIn(block, comments[0])
+                saved = json.loads(path.read_text(encoding="utf-8"))
+                self.assertEqual(reel_review.build_body(saved, cfg).count(block), 1)
+                self.assertNotIn("رابط الفيديو للمتصفح", "\n".join(saved["render_notes"]))
         return result, json.loads(path.read_text(encoding="utf-8")), cfg, dest, gif, commands
 
     def test_invalid_mp4_preserves_previous_version(self):
