@@ -1,0 +1,643 @@
+{
+  "id": "2c4f21c4e557",
+  "created_at": "2026-12-12T06:42:36.356314+00:00",
+  "status": "pending",
+  "origin": "analysis",
+  "format": "reel",
+  "script_status": "ready",
+  "title": "المؤتمر الصحفي السنوي 'الخط المباشر' للرئيس الروسي بوتين",
+  "event": "المؤتمر الصحفي السنوي 'الخط المباشر' للرئيس الروسي بوتين",
+  "tier": 4,
+  "blocs": [
+    "arabic",
+    "english",
+    "french",
+    "russian"
+  ],
+  "channels": [
+    "BFMTV",
+    "DW News",
+    "FRANCE 24",
+    "RTVI",
+    "Дождь",
+    "Настоящее Время",
+    "الميادين"
+  ],
+  "agreement": "",
+  "score": 0,
+  "warnings": [
+    "اسم لم يُحسم: مكسيم غليكين (Максим Глейкин) — لا رسم مرشّح من الكاشف",
+    "✏️ صيغ السؤال 1 ليتصل بالسياق: كان «هل أسئلة الخط المباشر حرة أم مكتوبة مسبقًا؟» صار «هل أسئلة «الخط المباشر» حرة أم مكتوبة مسبقًا؟»",
+    "✏️ صيغ سؤال الهوك: كان «هل الخط المباشر حوار حر أم عرض معدّ سلفًا؟» صار «هل «الخط المباشر» عند بوتين حوار حر أم عرض معدّ سلفًا؟»",
+    "راجع الافتتاحية: بقي السياق قبل أول جواب لعدم توفر تمهيد قصير مقبول.",
+    "⏱️ أول إجابة تحليلية بعد نحو 73 ث. راجع التمهيد قبل اعتماد السيناريو.",
+    "✂️ مدة السيناريو المقدّرة 164 ث. راجع ما يضيفه كل مقطع والسؤال الثانوي قبل الاعتماد."
+  ],
+  "run_date": "2026-12-11",
+  "topic_date": "2026-12-11",
+  "arabic": {
+    "post_title": "هل الخط المباشر حوار حر أم عرض معدّ سلفًا؟",
+    "urgent": false,
+    "category": "تحليل"
+  },
+  "source": {
+    "link": "",
+    "publishers": [
+      "BFMTV",
+      "DW News",
+      "FRANCE 24",
+      "RTVI",
+      "Дождь",
+      "Настоящее Время",
+      "الميادين"
+    ]
+  },
+  "source_videos": [],
+  "meta_topic_id": "1b9c108e1d45",
+  "meta_issue": 2180,
+  "hook_pick": 3,
+  "cost_qa": {
+    "claude": {
+      "claude-haiku-5-5": 0.00654,
+      "claude-sonnet-5": 0.04264,
+      "claude-opus-5-5": 0.02311
+    },
+    "gemini": 0.7299,
+    "proxy_bytes": 47315507
+  },
+  "clip_audit": {
+    "error": "",
+    "rows": [],
+    "library": 5
+  },
+  "name_unresolved": [
+    {
+      "arabic": "مكسيم غليكين",
+      "latin": "Максим Глейкин",
+      "reason": "لا رسم مرشّح من الكاشف"
+    }
+  ],
+  "names_audit": [
+    {
+      "arabic": "مكسيم غليكين",
+      "latin": "Максим Глейкин"
+    },
+    {
+      "arabic": "فلاديمير بوتين",
+      "latin": "Владимир Путин"
+    },
+    {
+      "arabic": "دميتري بيسكوف",
+      "latin": "Дмитрий Песков"
+    }
+  ],
+  "headlines": [
+    "هل «الخط المباشر» عند بوتين حوار حر أم عرض معدّ سلفًا؟",
+    "هل الخط المباشر حوار حر أم عرض معدّ سلفًا؟",
+    "هل الخط المباشر عند بوتين حوار حر أم عرض معدّ سلفًا؟"
+  ],
+  "headline_selected": 0,
+  "script": {
+    "version": 2,
+    "narrator": "female",
+    "title": "هل «الخط المباشر» عند بوتين حوار حر أم عرض معدّ سلفًا؟",
+    "question": "هل يبقى لمثل هذه المؤتمرات معنى إذا عُرفت أسئلتها سلفًا؟",
+    "event": "",
+    "scenes": [
+      {
+        "kind": "title_card",
+        "text": "هل «الخط المباشر» عند بوتين حوار حر أم عرض معدّ سلفًا؟"
+      },
+      {
+        "kind": "narration",
+        "role": "context",
+        "text": "في موسكو، عقد الرئيس الروسي فلاديمير بوتين مؤتمره الصحفي السنوي «الخط المباشر» الذي استمر نحو أربع ساعات. وتناول بوتين ملف الضمانات الأمنية."
+      },
+      {
+        "kind": "clip",
+        "role": "context",
+        "point_id": "966bdc4167b1",
+        "q": "c0",
+        "stance": "",
+        "angle": "",
+        "repeats": false,
+        "video_url": "https://www.youtube.com/watch?v=wXrbxplD4TA",
+        "start": 1307.7,
+        "end": 1329.0,
+        "speaker_name": "فلاديمير بوتين",
+        "speaker_role": "الرئيس الروسي",
+        "speaker_verified": true,
+        "speaker_verified_from": "description",
+        "speaker_name_latin": "Владимир Путин",
+        "channel_display": "آر تي في آي",
+        "channel_original": "RTVI",
+        "quote_arabic": "نحن من جانبنا سنكون مستعدين لتوقيع الوثائق المناسبة، لكن ينبغي للخصم المحتمل أن يدرك ويعلم أن الأفضل له ألا ينتهك هذه الضمانات التي نحن مستعدون لتوقيعها، وألا يستفز روسيا أو يدخل معها في أي نزاع.",
+        "quote_original": "Мы со своей стороны готовы будем подписывать соответствующие документы. Но нужно, чтобы потенциальный противник понимал и знал, что лучше этих гарантий, которые мы готовы подписать, им не нарушать и Россию не дразнить, не вступать с ней ни в какие конфликты.",
+        "language": "ru",
+        "video_published": "2026-12-10T21:40:37Z",
+        "relay": "external",
+        "relay_source": "",
+        "exclusive": false,
+        "hide_channel": true
+      },
+      {
+        "kind": "narration",
+        "role": "context",
+        "text": "وقبل البث، قال السكرتير الصحفي للرئيس الروسي دميتري بيسكوف إن ملايين الأسئلة وصلت من المواطنين."
+      },
+      {
+        "kind": "clip",
+        "role": "context",
+        "point_id": "37083bb6c308",
+        "q": "c1",
+        "stance": "",
+        "angle": "",
+        "repeats": false,
+        "video_url": "https://www.youtube.com/watch?v=WUXT9OCejvw",
+        "start": 4230.0,
+        "end": 4252.0,
+        "speaker_name": "دميتري بيسكوف",
+        "speaker_role": "السكرتير الصحفي للرئيس الروسي",
+        "speaker_verified": true,
+        "speaker_verified_from": "gemini",
+        "speaker_name_latin": "Дмитрий Песков",
+        "channel_display": "تلفزيون دوشد",
+        "channel_original": "Дождь",
+        "quote_arabic": "بفضل الإمكانات التكنولوجية واستخدام الذكاء الاصطناعي غيغاتشات، تمكنا من تحليل هذا الحجم الهائل من الطلبات وتقديم تصور للمشكلات التي طرحها المواطنون، ورفع خلاصة ذلك إلى رئيس الدولة.",
+        "quote_original": "Все благодаря технологическим возможностям, благодаря нашему искусственному интеллекту GigaChat нам удалось проанализировать весь этот объем и уже дать свое видение тех проблем, которые излагают граждане, и доложить главное об этом главе государства.",
+        "language": "ru",
+        "video_published": "2026-12-10T13:59:13Z",
+        "relay": "external",
+        "relay_source": "",
+        "exclusive": false,
+        "hide_channel": true
+      },
+      {
+        "kind": "narration",
+        "role": "context",
+        "text": "هكذا تصل الأسئلة إلى بوتين بعد فرزها وتلخيصها."
+      },
+      {
+        "kind": "narration",
+        "role": "question",
+        "qrole": "",
+        "q": 0,
+        "text": "هل أسئلة «الخط المباشر» حرة أم مكتوبة مسبقًا؟"
+      },
+      {
+        "kind": "clip",
+        "point_id": "8e97604d3278",
+        "q": 0,
+        "stance": "",
+        "angle": "",
+        "repeats": false,
+        "video_url": "https://www.youtube.com/watch?v=6euC19RWUQM",
+        "start": 1106.9,
+        "end": 1136.3,
+        "speaker_name": "مكسيم غليكين",
+        "speaker_role": "رئيس تحرير مشروع يمكننا التوضيح",
+        "speaker_verified": true,
+        "speaker_verified_from": "gemini",
+        "speaker_name_latin": "Максим Гликин",
+        "channel_display": "ناستوياشيه فريميا",
+        "channel_original": "Настоящее Время",
+        "quote_arabic": "لذلك هو عرض يُعدّ كعرض مسرحي ضخم حقيقي على مدى أسابيع طويلة كثيرة. ولهذا تُكتب كل الأسئلة مسبقًا، ويُكتب السيناريو كاملًا، كل الأسئلة وكل الأجوبة. هو يحاول حفظها كي لا يقرأ كل شيء من ورقة. هذا العرض كله أُعدّ وأُخرج منذ زمن، ولم يبقَ إلا أن يُمثَّل الآن على المسرح الكبير.",
+        "quote_original": "Поэтому это спектакль, который готовится как такой настоящий большой спектакль много-много недель. Поэтому и пишутся все вопросы заранее, весь сценарий прописывается, все вопросы, все ответы. Он пытается их заучить, чтобы как бы не все по бумажке отвечать. Весь этот спектакль давно поставлен, срежиссирован, осталось только его сыграть сейчас на большой сцене.",
+        "language": "ru",
+        "video_published": "2026-12-10T08:32:44Z",
+        "relay": "",
+        "relay_source": "",
+        "exclusive": true
+      },
+      {
+        "kind": "clip",
+        "point_id": "831b4a9429d2",
+        "q": 0,
+        "stance": "",
+        "angle": "",
+        "repeats": false,
+        "video_url": "https://www.youtube.com/watch?v=P_DxbID5wl4",
+        "start": 137.0,
+        "end": 160.0,
+        "speaker_name": "فلوران بارمنتييه",
+        "speaker_role": "جيوسياسي، الأمين العام لمركز سيفيبوف بمعهد العلوم السياسية",
+        "speaker_verified": true,
+        "speaker_verified_from": "description",
+        "speaker_name_latin": "Florent Parmentier",
+        "channel_display": "فرانس 24 الفرنسية",
+        "channel_original": "FRANCE 24",
+        "quote_arabic": "تخضع الأسئلة للتنقيح حتمًا كما يفعل كثير من قادة الدول، فالمرء لا يطرح سؤاله مباشرة على رئيس الدولة. والفكرة عند حشد عدد كبير من الصحفيين المحليين والدوليين أنهم أنفسهم يمارسون نوعًا من الرقابة الذاتية ويعرفون تقريبًا الحدود التي لا يمكنهم تجاوزها.",
+        "quote_original": "Elles sont nécessairement éditées, mais comme font beaucoup de chefs d'État. En réalité, on ne pose pas directement une question à un chef d'État. L'idée, quand on mobilise un grand nombre de journalistes nationaux mais aussi internationaux, c'est précisément déjà qu'eux-mêmes ont une forme d'autocensure, ils savent à peu près jusqu'où ils peuvent aller trop loin.",
+        "language": "en",
+        "video_published": "2026-12-10T08:13:49Z",
+        "relay": "",
+        "relay_source": "",
+        "exclusive": true
+      },
+      {
+        "kind": "clip",
+        "point_id": "802a35aa61d2",
+        "q": 0,
+        "stance": "",
+        "angle": "",
+        "repeats": false,
+        "video_url": "https://www.youtube.com/watch?v=ziob-XMpVY4",
+        "start": 1245.0,
+        "end": 1273.0,
+        "speaker_name": "كيريل روغوف",
+        "speaker_role": "محلل سياسي",
+        "speaker_verified": true,
+        "speaker_verified_from": "description",
+        "speaker_name_latin": "Кирилл Рогов",
+        "channel_display": "تلفزيون دوشد",
+        "channel_original": "Дождь",
+        "quote_arabic": "في الواقع، رغم أن علامات التقدم في السن باتت واضحة على بوتين حتى إنه ينسى كلمات النشيد، فإنه ممثل حقيقي. هذه الساعات الأربع تمثل له حالة استثنائية يدخلها وكأنه يعتلي خشبة المسرح، حيث يتعين عليه المناورة والتضليل وقلب الحقائق والإقناع، باختصار هو يقوم بمهمته.",
+        "quote_original": "На самом деле Путин, хотя он и стареет явно, и вон слова гимна забывает, но он, конечно, актёр. И для него эти четыре часа — это как бы такое специфическое состояние. Вот он как на концерт выходит, ему надо соврать, обмануть, переставить местами, убедить. В общем, у него есть работа.",
+        "language": "ru",
+        "video_published": "2026-12-10T16:14:27Z",
+        "relay": "",
+        "relay_source": "",
+        "exclusive": true
+      },
+      {
+        "kind": "question",
+        "text": "هل يبقى لمثل هذه المؤتمرات معنى إذا عُرفت أسئلتها سلفًا؟"
+      },
+      {
+        "kind": "outro"
+      }
+    ],
+    "trimmed": [],
+    "narrator_voices": [
+      {
+        "id": "s7VusoUfleDWGRQNqsF6",
+        "name": "Woman2",
+        "gender": "female"
+      },
+      {
+        "id": "imSStoespHEDicyPMZ3i",
+        "name": "Man2",
+        "gender": "male"
+      }
+    ]
+  },
+  "editor_revision": {
+    "at": "2026-12-12T06:42:52.647109+00:00",
+    "applied": false,
+    "error": "ValueError: التصحيح يُحدث مخالفة جديدة: المدة المقدَّرة # ثانية خارج المجال [#، #]",
+    "before": [
+      {
+        "category": "name_doubtful",
+        "severity": "high",
+        "location": "body",
+        "original": "مكسيم غليكين",
+        "fix": "",
+        "note": "رسم الاسم (Максим Глейкин) غير محسوم ولا يوجد مصدر يؤكد الكتابة العربية الصحيحة؛ يلزم التحقق قبل النشر.",
+        "sources": [],
+        "video": ""
+      },
+      {
+        "category": "other",
+        "severity": "high",
+        "location": "body",
+        "original": "هكذا تصل الأسئلة إلى بوتين بعد فرزها وتلخيصها.",
+        "fix": "استخدم بيسكوف الذكاء الاصطناعي لتحليل ملايين أسئلة المواطنين ورفع خلاصتها إلى بوتين.",
+        "note": "سطر السياق [6] يصف الآلية بعمومية دون ذكر الواقعة المحددة (استخدام الذكاء الاصطناعي 'غيغاتشات' لتحليل الأسئلة ورفعها، كما أوضح بيسكوف) المطلوبة من وقائع الحدث المرفقة.",
+        "sources": []
+      }
+    ],
+    "unresolved": [],
+    "attempts": [
+      {
+        "attempt": 1,
+        "error": "المدة المقدَّرة # ثانية خارج المجال [#، #]"
+      },
+      {
+        "attempt": 2,
+        "error": "المدة المقدَّرة # ثانية خارج المجال [#، #]"
+      }
+    ]
+  },
+  "editor_review": {
+    "at": "2026-12-12T06:42:52.647109+00:00",
+    "applied": [
+      {
+        "category": "headline_contradicts",
+        "severity": "high",
+        "location": "headline_3",
+        "original": "كيف يبرر بوتين أزمتي الوقود والاقتصاد؟",
+        "fix": "هل الخط المباشر عند بوتين حوار حر أم عرض معدّ سلفًا؟",
+        "note": "هذا العنوان لا علاقة له بموضوع المقال (مسرحية الخط المباشر وإعداد الأسئلة مسبقًا)؛ لا ذكر لأزمتي الوقود والاقتصاد في المتن أو المقاطع المرفقة.",
+        "sources": []
+      }
+    ],
+    "notes": [
+      {
+        "category": "name_doubtful",
+        "severity": "high",
+        "location": "body",
+        "original": "مكسيم غليكين",
+        "fix": "",
+        "note": "رسم الاسم (Максим Глейкин) غير محسوم ولا يوجد مصدر يؤكد الكتابة العربية الصحيحة؛ يلزم التحقق قبل النشر.",
+        "sources": [],
+        "video": ""
+      },
+      {
+        "category": "other",
+        "severity": "high",
+        "location": "body",
+        "original": "هكذا تصل الأسئلة إلى بوتين بعد فرزها وتلخيصها.",
+        "fix": "استخدم بيسكوف الذكاء الاصطناعي لتحليل ملايين أسئلة المواطنين ورفع خلاصتها إلى بوتين.",
+        "note": "سطر السياق [6] يصف الآلية بعمومية دون ذكر الواقعة المحددة (استخدام الذكاء الاصطناعي 'غيغاتشات' لتحليل الأسئلة ورفعها، كما أوضح بيسكوف) المطلوبة من وقائع الحدث المرفقة.",
+        "sources": []
+      }
+    ],
+    "error": null,
+    "searches": 0,
+    "search_skipped": null,
+    "speaker_unresolved": [
+      "مكسيم غليكين"
+    ]
+  },
+  "reel_quote": {
+    "status": "ready",
+    "tried": [
+      {
+        "name": "دانيال بورستين",
+        "lang": "ar",
+        "reason": "لا صفحة"
+      },
+      {
+        "name": "دانيال بورستين",
+        "lang": "en",
+        "reason": "طول الاقتباس 57 كلمة خارج الحد"
+      },
+      {
+        "name": "غي ديبور",
+        "lang": "ar",
+        "reason": "لا صفحة"
+      },
+      {
+        "name": "نعوم تشومسكي",
+        "lang": "ar",
+        "reason": "لا صفحة"
+      },
+      {
+        "name": "نعوم تشومسكي",
+        "lang": "en",
+        "reason": "لم يجد النموذج جملة تناسب"
+      },
+      {
+        "name": "نيكولو مكيافيلي",
+        "lang": "ar",
+        "reason": "لم يجد النموذج جملة تناسب"
+      },
+      {
+        "name": "نيكولو مكيافيلي",
+        "lang": "en",
+        "reason": "طول الاقتباس 38 كلمة خارج الحد"
+      },
+      {
+        "name": "حنة أرندت",
+        "lang": "ar",
+        "reason": "لا صفحة"
+      },
+      {
+        "name": "حنة أرندت",
+        "lang": "en",
+        "reason": "طول الاقتباس 65 كلمة خارج الحد"
+      }
+    ],
+    "candidates": 1,
+    "speaker_ar": "غي ديبور",
+    "speaker_en": "Guy Debord",
+    "url": "https://en.wikiquote.org/wiki/Guy_Debord",
+    "why": "يرى ديبور أن العرض علاقة بين الناس تمر عبر الصور، وفي «الخط المباشر» لا يلتقي المواطن بالرئيس الروسي مباشرة، بل يلتقيه عبر بث مُعدّ تُختار أسئلته وتُلخَّص سلفًا.",
+    "quote": "The spectacle is not a collection of images; rather, it is a social relationship between people that is mediated by images.",
+    "text_ar": "العرض ليس مجموعة من الصور، بل هو علاقة اجتماعية بين الناس تتوسطها الصور.",
+    "lang": "en",
+    "fit": 2,
+    "cartoon": {
+      "path": "drafts/2026-12-12/2c4f21c4e557-thinker.png",
+      "cost_usd": 0.0864
+    }
+  },
+  "hook_cartoon": {
+    "status": "ready",
+    "scene_error": "الكاريكاتير مطلوب دائمًا. اقترح مشهدًا الآن: أطراف سؤال الهوك متقابلون بتوتر لا يحسم، كلٌّ بملامحه أو بألوان علمه، ولا ترسم علاقة لا تقولها إجابة. سبب رفضك السابق: بوتين يقف في المنتصف ممسكًا بطرفي ميزان: في كفة ورقة سؤال مكتوب (العرض المعدّ سلفًا) وفي الكفة الأخرى ميكروفون مفتوح (الحوار الحر)، والم",
+    "idea_ar": "بوتين يقف على خشبة مسرح كممثل يؤدي دوره من نص محفوظ مسبقًا، بينما بيسكوف خلف الكواليس يمرر له الأسئلة والأجوبة المكتوبة سلفًا كمخرج يدير عرضًا مسرحيًا لا حوارًا حرًا",
+    "basis_ar": "[1] غليكين: العرض مُعدّ ومُخرج كمسرحية مكتوبة سلفًا بالكامل أسئلة وأجوبة، وبوتين يمثل دوره على خشبة المسرح؛ [3] روغوف: بوتين يدخل الحدث وكأنه يعتلي خشبة المسرح ممثلًا دوره؛ السياق: بيسكوف هو من يفرز ويلخص الأسئلة قبل وصولها لبوتين",
+    "prompt_en": "Editorial political cartoon style, exaggerated caricature, bold ink outlines with watercolor shading, theatrical stage lighting, no text, no numbers, no flags, no background elements, isolated figures only",
+    "cost_usd": 0.0852,
+    "path": "drafts/2026-12-12/2c4f21c4e557-cartoon.png",
+    "model": "gemini-3.1-flash-image",
+    "pieces": [
+      {
+        "name_ar": "بيسكوف المخرج",
+        "prompt_en": "Caricature of Dmitry Peskov as a theater director backstage, exaggerated features, glasses, formal suit, holding a tall stack of papers and a director's megaphone, pointing forward instructively, full body from head to toe, no background",
+        "person_ar": "دميتري بيسكوف",
+        "person_en": "Dmitry Peskov",
+        "cue_ar": "بيسكوف",
+        "x": 0.15,
+        "y": 0.55,
+        "width": 0.35,
+        "enter": "left",
+        "path": "drafts/2026-12-12/2c4f21c4e557-cartoon-0.png"
+      },
+      {
+        "name_ar": "بوتين الممثل",
+        "prompt_en": "Caricature of Vladimir Putin as a stage actor, exaggerated stern facial features, slicked hair, wearing a formal dark suit over a theatrical cape, standing full body on a spotlighted stage mark, one hand raised dramatically as if reciting a memorized line, holding a small prompt card, full body from head to toe, no background",
+        "person_ar": "بوتين",
+        "person_en": "Putin",
+        "cue_ar": "بوتين",
+        "x": 0.5,
+        "y": 0.5,
+        "width": 0.45,
+        "enter": "bottom",
+        "path": "drafts/2026-12-12/2c4f21c4e557-cartoon-1.png"
+      }
+    ]
+  },
+  "reel_bg": {
+    "url": "https://imgs.search.brave.com/v47YpyZxHMjneUaYsKYn6zuWWJT8HTv69xt33hFntmA/rs:fit:500:0:1:0/g:ce/aHR0cHM6Ly9zeXJp/YS5uZXdzLXByYXZk/YS5jb20vaW1nLzIw/MjYxMjEwLzRhNmNi/YjRhMDhiYmJhN2Ni/OTIyNDlmNGNmNDNh/NjI1LmpwZw",
+    "kind": "web_search",
+    "publisher": "syria.news-pravda.com",
+    "text_overlay": true,
+    "shows": "قاعة المؤتمر الصحفي السنوي لبوتين في موسكو، مع شاشة كبيرة عليها خريطة روسيا، وصحفيون يرفعون أيديهم ولافتات، وبوتين على ا",
+    "text_checked": true,
+    "judged": true,
+    "rejected": [
+      {
+        "url": "https://imgs.search.brave.com/v47YpyZxHMjneUaYsKYn6zuWWJT8HTv69xt33hFntmA/rs:fit:500:0:1:0/g:ce/aHR0cHM6Ly9zeXJp/YS5uZXdzLXByYXZk/YS5jb20vaW1nLzIw/MjYxMjEwLzRhNmNi/YjRhMDhiYmJhN2Ni/OTIyNDlmNGNmNDNh/NjI1LmpwZw",
+        "shows": "قاعة المؤتمر الصحفي السنوي لبوتين في موسكو، مع شاشة كبيرة عليها خريطة روسيا، وصحفيون يرفعون أيديهم ولافتات، وبوتين على ا",
+        "reason": "عليها نص مركَّب والجزء الخالي منه صغير (500×150 بكسل)"
+      },
+      {
+        "url": "https://imgs.search.brave.com/Uwiy0Fer4Z2_dmvRXFYz7SUgid37OSJ6evqjNzJeIfo/rs:fit:500:0:1:0/g:ce/aHR0cHM6Ly9zeXJp/YS5uZXdzLXByYXZk/YS5jb20vaW1nLzIw/MjYxMjEwLzc5MGIx/NmExNWMwZGFmZWFh/ZTUwZmMxZGZmYTJm/ZjkzLmpwZw",
+        "shows": "بوتين جالسًا على طاولة في استوديو الحوار المباشر، مع مقدّمتين إحداهما على اليسار والأخرى على اليمين، وخلفهم خريطة روسيا ",
+        "reason": "عليها نص مركَّب والجزء الخالي منه صغير (500×154 بكسل)"
+      }
+    ]
+  },
+  "hook_candidates": [
+    {
+      "video_id": "Ta4bX0bupTo",
+      "title": "Russian President Putin touts progress in Ukraine at annual news conference",
+      "channel": "NBC News",
+      "views": 118077,
+      "duration": 138,
+      "published": "2026-12-10T16:36:28Z",
+      "views_per_hour": 3092.7,
+      "gemini": {
+        "start": 5,
+        "end": 11,
+        "impact": 2,
+        "desc": "مشهد عام واسع لقاعة المؤتمر الصحفي السنوي للرئيس الروسي فلاديمير بوتين بحضور حشود كبيرة من الصحفيين في موسكو."
+      }
+    },
+    {
+      "video_id": "GrD0dPXGp9k",
+      "title": "Putin addresses Russia's position on Ukraine war",
+      "channel": "SABC News",
+      "views": 1178,
+      "duration": 124,
+      "published": "2026-12-11T16:24:05Z",
+      "views_per_hour": 81.9,
+      "gemini": {
+        "start": 4,
+        "end": 8,
+        "impact": 2,
+        "desc": "مشهد علوي واسع لقاعة المؤتمر الصحفي السنوي ممتلئة بالحشود والصحفيين بحضور بوتين"
+      }
+    },
+    {
+      "video_id": "Ion4T8uxzeQ",
+      "title": "Putin Opens Annual Press Conference with Remarks on Russian Gains in Ukraine | WION Shorts",
+      "channel": "WION",
+      "views": 6896,
+      "duration": 20,
+      "published": "2026-12-10T10:52:48Z",
+      "views_per_hour": 157.1
+    }
+  ],
+  "hook_search": {
+    "attempts": [
+      {
+        "broad": false,
+        "window": [
+          "2026-12-09T00:00:00Z",
+          "2026-12-13T00:00:00Z"
+        ],
+        "queries": [
+          {
+            "query": "بوتين يجيب على أسئلة الصحفيين في موسكو",
+            "raw": 15,
+            "channel_ok": 0
+          },
+          {
+            "query": "Putin annual press conference Moscow journalists questions",
+            "raw": 30,
+            "channel_ok": 3
+          },
+          {
+            "query": "Russian journalists queue Kremlin press conference Putin hall",
+            "raw": 0,
+            "channel_ok": 0
+          }
+        ],
+        "duration_ok": 3,
+        "judged_ok": 3,
+        "rejected_channels": [
+          "News Central",
+          "DWS News",
+          "VERTEX",
+          "AnewZ",
+          "Face the Nation",
+          "Cross World News",
+          "franceinfo",
+          "Market Hour"
+        ]
+      }
+    ],
+    "gemini_vet": {
+      "checked": 3,
+      "ok": 2,
+      "rejected": [
+        {
+          "video_id": "Ion4T8uxzeQ",
+          "reason": "الفيديو يقتصر بالكامل على لقطات للرئيس الروسي فلاديمير بوتين وقاعة المؤتمر الصحفي أثناء حديثه دون وجود أي لقطات ميدانية."
+        }
+      ],
+      "errors": 0,
+      "cost": 0.0155
+    },
+    "picked": [
+      "Ta4bX0bupTo",
+      "GrD0dPXGp9k",
+      "Ion4T8uxzeQ"
+    ]
+  },
+  "broll_plan": [
+    {
+      "scene": 1,
+      "sentence": 0,
+      "text": "في موسكو، عقد الرئيس الروسي فلاديمير بوتين مؤتمره الصحفي السنوي «الخط المباشر» الذي استمر نحو أربع ساعات.",
+      "visual": "بوتين يتحدث أمام قاعة مؤتمر صحفي كبيرة",
+      "map": {
+        "places": [
+          "موسكو"
+        ],
+        "countries": [
+          "روسيا"
+        ]
+      },
+      "person": {
+        "name_ar": "فلاديمير بوتين",
+        "name_en": "Vladimir Putin"
+      }
+    },
+    {
+      "scene": 1,
+      "sentence": 1,
+      "text": "وتناول بوتين ملف الضمانات الأمنية.",
+      "visual": "بوتين يتحدث عن أوكرانيا أمام الصحفيين",
+      "person": {
+        "name_ar": "بوتين",
+        "name_en": "Vladimir Putin"
+      }
+    },
+    {
+      "scene": 3,
+      "sentence": 0,
+      "text": "وقبل البث، قال السكرتير الصحفي للرئيس الروسي دميتري بيسكوف إن ملايين الأسئلة وصلت من المواطنين.",
+      "visual": "",
+      "person": {
+        "name_ar": "دميتري بيسكوف",
+        "name_en": "Dmitry Peskov"
+      }
+    },
+    {
+      "scene": 5,
+      "sentence": 0,
+      "text": "هكذا تصل الأسئلة إلى بوتين بعد فرزها وتلخيصها.",
+      "visual": ""
+    },
+    {
+      "scene": 6,
+      "sentence": 0,
+      "text": "هل أسئلة «الخط المباشر» حرة أم مكتوبة مسبقًا؟",
+      "visual": ""
+    }
+  ],
+  "cost_script": {
+    "claude": {
+      "claude-sonnet-5": 0.3852,
+      "claude-haiku-5-5": 0.00254,
+      "claude-opus-5": 0.1362,
+      "claude-opus-5-5": 0.00688
+    },
+    "gemini": 0.1871
+  },
+  "review_issue": 2182,
+  "stage2_issue": 2182
+}
