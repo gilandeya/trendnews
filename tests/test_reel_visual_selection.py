@@ -50,3 +50,29 @@ class VisualSelectionTests(unittest.TestCase):
             with self.assertRaisesRegex(RuntimeError, "صوت فقط"):
                 reel_render._assemble(script, clips, cfg, reel_render.Deps(), Path("."), "",
                                       draft={"meta_topic_id": "sample"})
+
+
+class StoryboardTests(unittest.TestCase):
+    def test_storyboard_distinguishes_context_evidence_from_analysis(self):
+        cfg = load_config()
+        scenes = [
+            {"kind": "title_card", "text": "ما الذي حدث؟"},
+            {"kind": "narration", "role": "context", "text": "شرح | التعريف"},
+            {"kind": "clip", "role": "context", "video_url": "https://youtu.be/source", "start": 30, "end": 44},
+            {"kind": "clip", "video_url": "https://youtu.be/answer", "start": 2, "end": 16,
+             "audio_only": True, "quote_arabic": "الأثر الاقتصادي"},
+            {"kind": "question", "text": "ماذا بعد؟"},
+        ]
+        script = {"version": 2, "scenes": scenes}
+        durations = reel_script.scene_durations(script, cfg)
+        page = "\n".join(reel_script.storyboard_lines({
+            "script": script, "broll_plan": [{"scene": 1, "visual": "خريطة المنطقة"}],
+            "hook_cartoon": {"pending": True},
+        }, cfg))
+        self.assertIn(f"أول مقتطف مصدر **{reel_script._mmss(sum(durations[:2]))}**", page)
+        self.assertIn(f"أول إجابة تحليلية **{reel_script._mmss(sum(durations[:3]))}**", page)
+        self.assertIn("شرح &#124; التعريف", page)
+        self.assertIn("مقترح: خريطة المنطقة", page)
+        self.assertIn("https://youtu.be/source?t=30", page)
+        self.assertIn("صورة أو بطاقة صوت", page)
+        self.assertIn("وكاريكاتير إن اعتُمد", page)

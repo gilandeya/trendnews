@@ -940,8 +940,9 @@ def _reel_item_lines(idx: int, d: dict, cfg) -> list[str]:
                 *([f"  {long_note}"] if (long_note := _reel_long_note(seconds, cfg)) else []),
                 # ما صُرف حتى الآن على هذا الريل (costs)، قبل قرار التركيب الذي يضيف إليه
                 *([f"  {cost}"] if (cost := _reel_cost_line(d, cfg)) else []),
-                "", f"  {texts.get('timeline_header', '')}", "",
-                *reel_script.timeline_lines(script, cfg, d.get("hook_clash")), "",
+                "", *reel_script.storyboard_lines(d, cfg),
+                "<details>", f"<summary>{texts.get('timeline_header', '')}</summary>", "",
+                *reel_script.timeline_lines(script, cfg, d.get("hook_clash")), "", "</details>", "",
                 *_reel_clip_note_lines(d, script, texts),
                 *reel_advisory.review_lines(d),
                 *_reel_clash_lines(d, cfg),
