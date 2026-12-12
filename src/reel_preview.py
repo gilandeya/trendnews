@@ -27,6 +27,15 @@ def watch_url(path: str) -> str | None:
     return f"{base}/watch/{path}"
 
 
+def browser_link(path: str, cfg) -> str:
+    """Keep the URL selectable on phones that route GitHub links back to the app."""
+    if not path:
+        return ""
+    url = watch_url(path) or cfg.path("reel.render.data_link_base") + path
+    return ("📋 **رابط الفيديو للمتصفح** — انسخه والصقه في شريط العنوان في Safari أو Chrome.\n\n"
+            f"```text\n{url}\n```")
+
+
 def byte_bounds(header: str | None, size: int) -> tuple[int, int] | None:
     """Return the inclusive byte range. None means send the full response."""
     if not header:

@@ -99,6 +99,7 @@ class ReelPreviewTests(unittest.TestCase):
                  "render_status": "rendered", "script": {"title": "عنوان تجريبي"}}
         with patch.dict(os.environ, {"TRENDNEWS_REEL_PREVIEW_URL": "https://preview.example.org"}):
             mobile = f"https://preview.example.org/watch/{self.key}"
+            self.assertIn(f"```text\n{mobile}\n```", reel_review.build_body(draft, cfg))
             for text in (reel_review.build_body(draft, cfg), reel_render._comment_text(cfg, draft, draft, [])):
                 self.assertIn(mobile, text)
                 self.assertIn("github.com/gilandeya/trendnews-data/blob/main/" + self.key, text)
