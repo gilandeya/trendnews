@@ -1,7 +1,7 @@
 {
   "id": "28c5641d6876",
   "created_at": "2026-12-12T08:50:05.612237+00:00",
-  "status": "pending",
+  "status": "approved_script",
   "origin": "analysis",
   "format": "reel",
   "script_status": "ready",
@@ -375,6 +375,13 @@
         "exclusive": true
       },
       {
+        "kind": "narration",
+        "role": "quote",
+        "text": "يذكّر هذا بقول ماكيافيلي: «في كل الشؤون الإنسانية يلاحظ المرء، إذا تفحصها عن كثب، أنه يستحيل إزالة مأزق واحد دون أن ينشأ مأزق آخر.»",
+        "quote_source": "https://en.wikiquote.org/wiki/Niccolò_Machiavelli",
+        "quote_speaker": "ماكيافيلي"
+      },
+      {
         "kind": "question",
         "text": "هل تصمد حكومة آيزنكوت أمام نصاب الإسقاط الذي يحتاجه نتنياهو؟"
       },
@@ -545,7 +552,8 @@
     "cartoon": {
       "path": "drafts/2026-12-12/28c5641d6876-thinker.png",
       "cost_usd": 0.0851
-    }
+    },
+    "approved": true
   },
   "hook_cartoon": {
     "status": "ready",
@@ -699,7 +707,8 @@
         "canvas": true
       }
     ],
-    "path": "drafts/2026-12-12/28c5641d6876-cartoon.png"
+    "path": "drafts/2026-12-12/28c5641d6876-cartoon.png",
+    "approved": true
   },
   "reel_bg": {
     "url": "https://msdrnews.com/storage/1909178jpeg.webp",
@@ -730,7 +739,8 @@
         "end": 405,
         "impact": 2,
         "desc": "حشود في شوارع تل أبيب تحتفل وترفع الأعلام بعد تصويت الكنيست وتشكيل الحكومة الجديدة"
-      }
+      },
+      "picked": true
     },
     {
       "video_id": "w9xIs4-ZchE",
@@ -860,6 +870,16 @@
       "sentence": 0,
       "text": "كيف حشد آيزنكوت الأصوات اللازمة لنيل ثقة الكنيست؟",
       "visual": ""
+    },
+    {
+      "scene": 12,
+      "sentence": 0,
+      "text": "يذكّر هذا بقول ماكيافيلي: «في كل الشؤون الإنسانية يلاحظ المرء، إذا تفحصها عن كثب، أنه يستحيل إزالة مأزق واحد دون أن ينشأ مأزق آخر.»",
+      "visual": "",
+      "person": {
+        "name_ar": "ماكيافيلي",
+        "name_en": "Niccolò Machiavelli"
+      }
     }
   ],
   "cost_script": {
@@ -872,5 +892,15 @@
     "gemini": 0.5314
   },
   "review_issue": 2188,
-  "stage2_issue": 2188
+  "stage2_issue": 2188,
+  "render_status": "queued",
+  "approved_script_at": "2026-12-12T09:41:51.345849+00:00",
+  "editor_override": {
+    "at": "2026-12-12T09:41:51.336238+00:00",
+    "reasons": [
+      "اسم المتحدثة (تامار سيبوك) غير محسوم ولا يوجد أصل لاتيني مؤكد له في بيانات المقطع، ما يستوجب التحقق قبل النشر.",
+      "اسم متحدث لم يُحسم: تامار سيبوك"
+    ]
+  },
+  "hook_picked": 0
 }
