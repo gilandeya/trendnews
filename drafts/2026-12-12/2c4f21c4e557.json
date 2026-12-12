@@ -478,7 +478,8 @@
         "shows": "بوتين جالسًا على طاولة في استوديو الحوار المباشر، مع مقدّمتين إحداهما على اليسار والأخرى على اليمين، وخلفهم خريطة روسيا ",
         "reason": "عليها نص مركَّب والجزء الخالي منه صغير (500×154 بكسل)"
       }
-    ]
+    ],
+    "layout": "A"
   },
   "hook_candidates": [
     {
@@ -574,9 +575,7 @@
       "cost": 0.0155
     },
     "picked": [
-      "Ta4bX0bupTo",
-      "GrD0dPXGp9k",
-      "Ion4T8uxzeQ"
+      "Ta4bX0bupTo"
     ]
   },
   "broll_plan": [
@@ -642,7 +641,7 @@
   },
   "review_issue": 2182,
   "stage2_issue": 2182,
-  "render_status": "queued",
+  "render_status": "rendered",
   "approved_script_at": "2026-12-12T06:52:28.153617+00:00",
   "editor_override": {
     "at": "2026-12-12T06:52:28.153595+00:00",
@@ -652,5 +651,1412 @@
       "اسم متحدث لم يُحسم: مكسيم غليكين"
     ]
   },
-  "hook_picked": 0
+  "hook_picked": 0,
+  "hook_video": {
+    "video_id": "Ta4bX0bupTo",
+    "start": 5,
+    "end": 11,
+    "channel": "NBC News",
+    "title": "Russian President Putin touts progress in Ukraine at annual news conference",
+    "source": "auto",
+    "views": 118077,
+    "impact": 2,
+    "pre_ok": false,
+    "strong_start": 5,
+    "reason": "لقطة وجدها Gemini: مشهد عام واسع لقاعة المؤتمر الصحفي السنوي للرئيس الروسي فلاديمير بوتين بحضور حشود كبيرة من الصحفيين في موسكو.",
+    "gemini": true,
+    "render_version": 106
+  },
+  "reel_file": "reels/2026-12-12/2c4f21c4e557.mp4",
+  "reel_gif": "reels/2026-12-12/2c4f21c4e557.gif",
+  "duration_seconds": 172.9,
+  "render_version": 106,
+  "render_attempts": 0,
+  "reel_music": "kulakovka-financial-news-614884.mp3",
+  "render_sources": "آر تي في آي، تلفزيون دوشد، ناستوياشيه فريميا، فرانس 24 الفرنسية، NBC News، SABC News",
+  "render_crops": {
+    "2": {
+      "source": "contained_portrait",
+      "quote_sync": "words",
+      "quote_mode": "line"
+    },
+    "4": {
+      "x": 282,
+      "source": "speaker",
+      "speaker_score": 1.17,
+      "tracks": 1,
+      "gate": {
+        "start": 0.87,
+        "end": 21.19,
+        "source": "edges",
+        "edges": [
+          "valley",
+          "valley"
+        ],
+        "fade": 0.03
+      },
+      "exact": {
+        "t0": 4231.56,
+        "t1": 4251.54,
+        "ratio": 0.969,
+        "source": "words"
+      },
+      "faces": {
+        "samples": [
+          [
+            0.94,
+            407
+          ],
+          [
+            1.44,
+            410
+          ],
+          [
+            1.94,
+            416
+          ],
+          [
+            2.44,
+            431
+          ],
+          [
+            2.94,
+            435
+          ],
+          [
+            3.44,
+            425
+          ],
+          [
+            3.94,
+            417
+          ],
+          [
+            4.44,
+            412
+          ],
+          [
+            4.94,
+            408
+          ],
+          [
+            5.44,
+            409
+          ],
+          [
+            5.94,
+            411
+          ],
+          [
+            6.44,
+            413
+          ],
+          [
+            6.94,
+            414
+          ],
+          [
+            7.44,
+            410
+          ],
+          [
+            7.94,
+            411
+          ],
+          [
+            8.44,
+            414
+          ],
+          [
+            8.94,
+            413
+          ],
+          [
+            9.44,
+            418
+          ],
+          [
+            9.94,
+            433
+          ],
+          [
+            10.44,
+            432
+          ],
+          [
+            10.94,
+            432
+          ],
+          [
+            11.44,
+            426
+          ],
+          [
+            11.94,
+            411
+          ],
+          [
+            12.44,
+            407
+          ],
+          [
+            12.94,
+            408
+          ],
+          [
+            13.44,
+            409
+          ],
+          [
+            13.94,
+            410
+          ],
+          [
+            14.44,
+            429
+          ],
+          [
+            14.94,
+            426
+          ],
+          [
+            15.44,
+            422
+          ],
+          [
+            15.94,
+            414
+          ],
+          [
+            16.44,
+            411
+          ],
+          [
+            16.94,
+            413
+          ],
+          [
+            17.44,
+            414
+          ],
+          [
+            17.94,
+            413
+          ],
+          [
+            18.44,
+            420
+          ],
+          [
+            18.94,
+            417
+          ],
+          [
+            19.44,
+            406
+          ],
+          [
+            19.94,
+            416
+          ],
+          [
+            20.44,
+            496
+          ],
+          [
+            20.94,
+            545
+          ]
+        ],
+        "cuts": [],
+        "identity": {
+          "ref": 60,
+          "matched": 60,
+          "path": 0,
+          "single": 0
+        }
+      },
+      "panel_q": "c1",
+      "tile_crop": null,
+      "frame_crop": {
+        "x": 248,
+        "y": 0,
+        "w": 326,
+        "h": 378,
+        "mode": "full_height"
+      },
+      "bars": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "ticker": true,
+      "lower_graphics": {
+        "top": 0.79,
+        "source": "model",
+        "clamped": false,
+        "frames": [
+          0.81,
+          0.81,
+          0.81
+        ]
+      },
+      "follow": {
+        "keys": [
+          [
+            0.0,
+            248
+          ],
+          [
+            20.44,
+            248
+          ],
+          [
+            21.24,
+            382
+          ]
+        ],
+        "moves": 1
+      },
+      "quote_sync": "words",
+      "quote_mode": "line",
+      "frame_check": {
+        "samples": 44,
+        "lost": []
+      }
+    },
+    "7": {
+      "source": "contained_portrait",
+      "quote_sync": "words",
+      "quote_mode": "line"
+    },
+    "8": {
+      "source": "contained_portrait",
+      "quote_sync": "words",
+      "quote_mode": "line"
+    },
+    "9": {
+      "source": "contained_portrait",
+      "quote_sync": "words",
+      "quote_mode": "line"
+    },
+    "closing": {
+      "source": "continuous"
+    }
+  },
+  "render_speakers": {
+    "2": {
+      "accepted": false,
+      "source": "library"
+    },
+    "7": {
+      "accepted": false,
+      "source": "library"
+    },
+    "4": {
+      "accepted": false,
+      "source": "gemini"
+    },
+    "8": {
+      "accepted": false,
+      "source": "gemini"
+    },
+    "9": {
+      "name_original": "",
+      "name_arabic": "",
+      "role_arabic": "",
+      "is_presenter": false,
+      "frames_agreeing": 0,
+      "rejected": "",
+      "accepted": false,
+      "headline_frames": 3
+    }
+  },
+  "render_maps": [
+    {
+      "scene": 1,
+      "sentence": 0,
+      "map": "موسكو",
+      "skipped": [
+        "not_in_sentence:روسيا"
+      ]
+    }
+  ],
+  "render_figures": [
+    {
+      "scene": 3,
+      "sentence": 0,
+      "name": "دميتري بيسكوف",
+      "how": "plan",
+      "source": "event",
+      "channel": "تلفزيون دوشد",
+      "video_id": "WUXT9OCejvw"
+    },
+    {
+      "scene": 5,
+      "sentence": 0,
+      "name": "فلاديمير بوتين",
+      "how": "auto",
+      "source": "event",
+      "channel": "آر تي في آي",
+      "video_id": "wXrbxplD4TA"
+    }
+  ],
+  "render_gemini_speakers": [
+    {
+      "point_id": "37083bb6c308",
+      "video_id": "WUXT9OCejvw",
+      "start": 4231.6,
+      "end": 4251.5,
+      "name": "ديمتري بيسكوف",
+      "source": "introduced",
+      "is_host": false,
+      "applied": true
+    },
+    {
+      "point_id": "831b4a9429d2",
+      "video_id": "P_DxbID5wl4",
+      "start": 138.0,
+      "end": 158.2,
+      "name": "فلوران بارمانتييه",
+      "source": "chyron",
+      "is_host": false,
+      "applied": true
+    },
+    {
+      "point_id": "802a35aa61d2",
+      "video_id": "ziob-XMpVY4",
+      "start": 1246.1,
+      "end": 1272.6,
+      "name": "كيريل روغوف",
+      "source": "",
+      "is_host": false,
+      "applied": false,
+      "off_screen": true,
+      "evidence": "يواصل حديثه وتحليله لخطاب بوتين بصوته، بينما تعرض الشاشة لقطات أرشيفية من المؤتمر الصحفي",
+      "off_screen_overruled": "extract"
+    }
+  ],
+  "render_gemini_cost": 0.1665,
+  "render_bg_track": {
+    "continuous": true,
+    "pieces": [
+      {
+        "t0": 0.0,
+        "t1": 6.0,
+        "src": "footage",
+        "video_id": "Ta4bX0bupTo",
+        "start": 5.0,
+        "channel": "NBC News",
+        "how": "hook"
+      },
+      {
+        "t0": 6.0,
+        "t1": 9.0,
+        "src": "footage",
+        "video_id": "Ta4bX0bupTo",
+        "start": 71.55,
+        "channel": "NBC News",
+        "how": "assigned",
+        "joined": false
+      },
+      {
+        "t0": 9.0,
+        "t1": 13.45,
+        "src": "footage",
+        "video_id": "GrD0dPXGp9k",
+        "start": 78,
+        "channel": "SABC News",
+        "how": "spare"
+      },
+      {
+        "t0": 13.45,
+        "t1": 18.87,
+        "src": "footage",
+        "video_id": "Ta4bX0bupTo",
+        "start": 55.59,
+        "channel": "NBC News",
+        "how": "assigned"
+      }
+    ],
+    "base": 18.87,
+    "need": 194.25
+  },
+  "render_library_trusted": {
+    "966bdc4167b1": "chyron",
+    "8e97604d3278": "chyron"
+  },
+  "render_screen_check": [
+    {
+      "point_id": "966bdc4167b1",
+      "verdict": "absent",
+      "yes": 0,
+      "no": 5,
+      "n": 5,
+      "what": "جمهور جالس في القاعة، امرأتان ورجل في الصف الأمامي"
+    },
+    {
+      "point_id": "37083bb6c308",
+      "verdict": "shown",
+      "yes": 5,
+      "no": 0,
+      "n": 5,
+      "what": ""
+    },
+    {
+      "point_id": "8e97604d3278",
+      "verdict": "absent",
+      "yes": 0,
+      "no": 5,
+      "n": 5,
+      "what": "صحفية تقابل رجلاً آسيوياً يتحدث في مؤتمر مع ميكروفونات، والمحلل في الإطار الجانبي الأيمن"
+    },
+    {
+      "point_id": "831b4a9429d2",
+      "verdict": "absent",
+      "yes": 1,
+      "no": 4,
+      "n": 5,
+      "what": "بوتين يتكلم على منصة بينما بارمنتييه يظهر في مربع صغير جانبي"
+    },
+    {
+      "point_id": "802a35aa61d2",
+      "verdict": "absent",
+      "yes": 0,
+      "no": 5,
+      "n": 5,
+      "what": "لقطة لحدث الخط المباشر مع بوتين في الاستوديو مع الحضور، ومربع صغير للمحلل في الزاوية"
+    }
+  ],
+  "render_exact_selfcheck": {
+    "ok": true,
+    "reason": ""
+  },
+  "render_sfx": [
+    {
+      "t": 18.103,
+      "effect": "enter"
+    },
+    {
+      "t": 18.553,
+      "effect": "shine"
+    },
+    {
+      "t": 40.163,
+      "effect": "exit"
+    },
+    {
+      "t": 49.683,
+      "effect": "enter"
+    },
+    {
+      "t": 50.133,
+      "effect": "shine"
+    },
+    {
+      "t": 71.443,
+      "effect": "exit"
+    },
+    {
+      "t": 75.113,
+      "effect": "riser"
+    },
+    {
+      "t": 80.847,
+      "effect": "enter"
+    },
+    {
+      "t": 81.297,
+      "effect": "shine"
+    }
+  ],
+  "render_broll": [
+    {
+      "scene": 1,
+      "sentence": 0,
+      "map": true
+    },
+    {
+      "scene": 1,
+      "sentence": 1,
+      "video_id": "Ta4bX0bupTo",
+      "start": 71.55,
+      "end": 74.45,
+      "channel": "NBC News",
+      "desc": "حشد من الصحفيين وتصافح بين أشخاص في القاعة · بوتين جالس خلف المنصة يتحدث أمام خلفية زرقاء · بوتين جالس يستمع ويتحدث أمام الخلفية الزرقاء"
+    },
+    {
+      "scene": 3,
+      "sentence": 0,
+      "figure": true
+    },
+    {
+      "scene": 5,
+      "sentence": 0,
+      "figure": true
+    },
+    {
+      "scene": 6,
+      "sentence": 0,
+      "video_id": "Ta4bX0bupTo",
+      "start": 55.59,
+      "end": 60.41,
+      "channel": "NBC News",
+      "desc": "قاعة المؤتمر الصحفي المزدحمة بالصحفيين والمنصة من بعيد · قاعة المؤتمر والحضور جالسون أمام المنصة · قاعة المؤتمر الصحفي والمنصة الزرقاء من الخلف",
+      "fallback": true
+    }
+  ],
+  "broll_scan": {
+    "videos": {
+      "Ta4bX0bupTo": {
+        "downloaded": 137,
+        "classified": 138,
+        "sheets": 6,
+        "kinds": {
+          "graphic": 4,
+          "anchor": 72,
+          "event_footage": 28,
+          "text_heavy": 34
+        },
+        "footage_relevant": 28,
+        "footage_other": 0,
+        "chains": 2,
+        "longest": 18
+      },
+      "GrD0dPXGp9k": {
+        "downloaded": 124,
+        "classified": 124,
+        "sheets": 6,
+        "kinds": {
+          "anchor": 84,
+          "studio": 10,
+          "event_footage": 14,
+          "graphic": 16
+        },
+        "footage_relevant": 14,
+        "footage_other": 0,
+        "chains": 2,
+        "longest": 6
+      },
+      "Ion4T8uxzeQ": {
+        "downloaded": 20,
+        "classified": 20,
+        "sheets": 1,
+        "kinds": {
+          "anchor": 18,
+          "event_footage": 2
+        },
+        "footage_relevant": 2,
+        "footage_other": 0,
+        "chains": 0,
+        "longest": 0
+      }
+    },
+    "sheets_used": 13,
+    "chains": [
+      {
+        "video_id": "Ta4bX0bupTo",
+        "start": 54,
+        "end": 62,
+        "desc": "قاعة المؤتمر الصحفي المزدحمة بالصحفيين والمنصة من بعيد · قاعة المؤتمر والحضور جالسون أمام المنصة · قاعة المؤتمر الصحفي والمنصة الزرقاء من الخلف",
+        "channel": "NBC News",
+        "relevant": true
+      },
+      {
+        "video_id": "Ta4bX0bupTo",
+        "start": 64,
+        "end": 82,
+        "desc": "حشد من الصحفيين وتصافح بين أشخاص في القاعة · بوتين جالس خلف المنصة يتحدث أمام خلفية زرقاء · بوتين جالس يستمع ويتحدث أمام الخلفية الزرقاء",
+        "channel": "NBC News",
+        "relevant": true
+      },
+      {
+        "video_id": "GrD0dPXGp9k",
+        "start": 78,
+        "end": 84,
+        "desc": "قاعة المؤتمر والحشود الجالسة وخريطة روسيا على الشاشة الخلفية · حشد كبير من الصحفيين والمشاركين في القاعة أمام منصة بوتين · قاعة المؤتمر والحضور أمام المنصة مع خريطة روسيا",
+        "channel": "SABC News",
+        "relevant": true
+      },
+      {
+        "video_id": "GrD0dPXGp9k",
+        "start": 88,
+        "end": 92,
+        "desc": "بوتين ومحاوره جالسان على المنصة في القاعة، والخريطة خلفهما · بوتين ومحاوره على المنصة بين الحضور، الشريط السفلي في الإطار",
+        "channel": "SABC News",
+        "relevant": true
+      }
+    ],
+    "assign": [
+      {
+        "n": 2,
+        "chain": 2
+      }
+    ]
+  },
+  "render_timing": {
+    "minutes": 27.8,
+    "stages": [
+      [
+        "clips",
+        0.0
+      ],
+      [
+        "clip 2 آر تي في آي",
+        0.3
+      ],
+      [
+        "clip 4 تلفزيون دوشد",
+        1.7
+      ],
+      [
+        "clip 7 ناستوياشيه فريميا",
+        5.9
+      ],
+      [
+        "clip 8 فرانس 24 الفرنسية",
+        7.8
+      ],
+      [
+        "clip 9 تلفزيون دوشد",
+        8.9
+      ],
+      [
+        "background",
+        10.6
+      ],
+      [
+        "hook_scan",
+        10.6
+      ],
+      [
+        "broll",
+        10.6
+      ],
+      [
+        "assemble",
+        12.9
+      ],
+      [
+        "speakers",
+        12.9
+      ],
+      [
+        "maps",
+        15.8
+      ],
+      [
+        "figures",
+        16.1
+      ],
+      [
+        "scene 0 title_card",
+        22.2
+      ],
+      [
+        "scene 1 narration",
+        22.4
+      ],
+      [
+        "scene 2 clip",
+        22.6
+      ],
+      [
+        "scene 3 narration",
+        23.1
+      ],
+      [
+        "scene 4 clip",
+        23.3
+      ],
+      [
+        "scene 5 narration",
+        23.9
+      ],
+      [
+        "scene 6 narration",
+        23.9
+      ],
+      [
+        "scene 7 clip",
+        24.0
+      ],
+      [
+        "scene 8 clip",
+        25.7
+      ],
+      [
+        "scene 9 clip",
+        25.7
+      ],
+      [
+        "scene 10 question",
+        25.7
+      ],
+      [
+        "join",
+        26.0
+      ],
+      [
+        "final",
+        26.9
+      ],
+      [
+        "quality",
+        27.6
+      ],
+      [
+        "gif",
+        27.7
+      ]
+    ],
+    "left_minutes": 26.6,
+    "resources": {
+      "min_mem_free_mb": 11199,
+      "min_disk_free_mb": 82457,
+      "last": {
+        "mem_free_mb": 13950,
+        "mem_used_mb": 2033,
+        "swap_used_mb": 0,
+        "proc_rss_mb": 1241,
+        "disk_free_mb": 82768,
+        "stage": "gif",
+        "minute": 27.7
+      },
+      "samples": [
+        {
+          "mem_free_mb": 14172,
+          "mem_used_mb": 1811,
+          "swap_used_mb": 0,
+          "proc_rss_mb": 1032,
+          "disk_free_mb": 82807,
+          "stage": "speakers",
+          "minute": 13.7
+        },
+        {
+          "mem_free_mb": 14172,
+          "mem_used_mb": 1811,
+          "swap_used_mb": 0,
+          "proc_rss_mb": 1032,
+          "disk_free_mb": 82807,
+          "stage": "speakers",
+          "minute": 14.0
+        },
+        {
+          "mem_free_mb": 14127,
+          "mem_used_mb": 1856,
+          "swap_used_mb": 0,
+          "proc_rss_mb": 1032,
+          "disk_free_mb": 82807,
+          "stage": "speakers",
+          "minute": 14.3
+        },
+        {
+          "mem_free_mb": 14127,
+          "mem_used_mb": 1856,
+          "swap_used_mb": 0,
+          "proc_rss_mb": 1032,
+          "disk_free_mb": 82807,
+          "stage": "speakers",
+          "minute": 14.7
+        },
+        {
+          "mem_free_mb": 13915,
+          "mem_used_mb": 2068,
+          "swap_used_mb": 0,
+          "proc_rss_mb": 1025,
+          "ffmpeg_rss_mb": 199,
+          "disk_free_mb": 82803,
+          "stage": "speakers",
+          "minute": 15.0
+        },
+        {
+          "mem_free_mb": 14164,
+          "mem_used_mb": 1819,
+          "swap_used_mb": 0,
+          "proc_rss_mb": 1025,
+          "disk_free_mb": 82801,
+          "stage": "speakers",
+          "minute": 15.3
+        },
+        {
+          "mem_free_mb": 14146,
+          "mem_used_mb": 1837,
+          "swap_used_mb": 0,
+          "proc_rss_mb": 1030,
+          "disk_free_mb": 82764,
+          "stage": "speakers",
+          "minute": 15.7
+        },
+        {
+          "mem_free_mb": 14130,
+          "mem_used_mb": 1853,
+          "swap_used_mb": 0,
+          "proc_rss_mb": 1030,
+          "disk_free_mb": 82752,
+          "stage": "maps",
+          "minute": 15.8
+        },
+        {
+          "mem_free_mb": 13931,
+          "mem_used_mb": 2052,
+          "swap_used_mb": 0,
+          "proc_rss_mb": 1251,
+          "disk_free_mb": 82706,
+          "stage": "maps",
+          "minute": 16.0
+        },
+        {
+          "mem_free_mb": 14110,
+          "mem_used_mb": 1873,
+          "swap_used_mb": 0,
+          "proc_rss_mb": 1044,
+          "disk_free_mb": 82703,
+          "stage": "figures",
+          "minute": 16.1
+        },
+        {
+          "mem_free_mb": 14139,
+          "mem_used_mb": 1844,
+          "swap_used_mb": 0,
+          "proc_rss_mb": 1047,
+          "disk_free_mb": 82701,
+          "stage": "figures",
+          "minute": 16.3
+        },
+        {
+          "mem_free_mb": 14119,
+          "mem_used_mb": 1864,
+          "swap_used_mb": 0,
+          "proc_rss_mb": 1047,
+          "disk_free_mb": 82701,
+          "stage": "figures",
+          "minute": 16.7
+        },
+        {
+          "mem_free_mb": 14124,
+          "mem_used_mb": 1859,
+          "swap_used_mb": 0,
+          "proc_rss_mb": 1047,
+          "ffmpeg_rss_mb": 37,
+          "disk_free_mb": 82701,
+          "stage": "figures",
+          "minute": 17.0
+        },
+        {
+          "mem_free_mb": 14137,
+          "mem_used_mb": 1846,
+          "swap_used_mb": 0,
+          "proc_rss_mb": 1047,
+          "disk_free_mb": 82701,
+          "stage": "figures",
+          "minute": 17.3
+        },
+        {
+          "mem_free_mb": 14122,
+          "mem_used_mb": 1861,
+          "swap_used_mb": 0,
+          "proc_rss_mb": 1047,
+          "ffmpeg_rss_mb": 31,
+          "disk_free_mb": 82701,
+          "stage": "figures",
+          "minute": 17.7
+        },
+        {
+          "mem_free_mb": 14122,
+          "mem_used_mb": 1861,
+          "swap_used_mb": 0,
+          "proc_rss_mb": 1047,
+          "ffmpeg_rss_mb": 31,
+          "disk_free_mb": 82701,
+          "stage": "figures",
+          "minute": 18.0
+        },
+        {
+          "mem_free_mb": 14122,
+          "mem_used_mb": 1861,
+          "swap_used_mb": 0,
+          "proc_rss_mb": 1047,
+          "ffmpeg_rss_mb": 31,
+          "disk_free_mb": 82701,
+          "stage": "figures",
+          "minute": 18.3
+        },
+        {
+          "mem_free_mb": 14047,
+          "mem_used_mb": 1936,
+          "swap_used_mb": 0,
+          "proc_rss_mb": 1047,
+          "disk_free_mb": 82701,
+          "stage": "figures",
+          "minute": 18.7
+        },
+        {
+          "mem_free_mb": 14140,
+          "mem_used_mb": 1843,
+          "swap_used_mb": 0,
+          "proc_rss_mb": 1047,
+          "disk_free_mb": 82701,
+          "stage": "figures",
+          "minute": 19.0
+        },
+        {
+          "mem_free_mb": 14139,
+          "mem_used_mb": 1844,
+          "swap_used_mb": 0,
+          "proc_rss_mb": 1047,
+          "ffmpeg_rss_mb": 37,
+          "disk_free_mb": 82701,
+          "stage": "figures",
+          "minute": 19.3
+        },
+        {
+          "mem_free_mb": 14153,
+          "mem_used_mb": 1830,
+          "swap_used_mb": 0,
+          "proc_rss_mb": 1047,
+          "disk_free_mb": 82698,
+          "stage": "figures",
+          "minute": 19.7
+        },
+        {
+          "mem_free_mb": 14124,
+          "mem_used_mb": 1859,
+          "swap_used_mb": 0,
+          "proc_rss_mb": 1047,
+          "ffmpeg_rss_mb": 37,
+          "disk_free_mb": 82698,
+          "stage": "figures",
+          "minute": 20.0
+        },
+        {
+          "mem_free_mb": 14063,
+          "mem_used_mb": 1920,
+          "swap_used_mb": 0,
+          "proc_rss_mb": 1047,
+          "ffmpeg_rss_mb": 31,
+          "disk_free_mb": 82695,
+          "stage": "figures",
+          "minute": 20.3
+        },
+        {
+          "mem_free_mb": 14124,
+          "mem_used_mb": 1859,
+          "swap_used_mb": 0,
+          "proc_rss_mb": 1047,
+          "ffmpeg_rss_mb": 38,
+          "disk_free_mb": 82695,
+          "stage": "figures",
+          "minute": 20.7
+        },
+        {
+          "mem_free_mb": 13531,
+          "mem_used_mb": 2452,
+          "swap_used_mb": 0,
+          "proc_rss_mb": 1047,
+          "ffmpeg_rss_mb": 646,
+          "disk_free_mb": 82687,
+          "stage": "figures",
+          "minute": 21.0
+        },
+        {
+          "mem_free_mb": 13327,
+          "mem_used_mb": 2656,
+          "swap_used_mb": 0,
+          "proc_rss_mb": 1051,
+          "ffmpeg_rss_mb": 809,
+          "disk_free_mb": 82672,
+          "stage": "figures",
+          "minute": 21.3
+        },
+        {
+          "mem_free_mb": 13266,
+          "mem_used_mb": 2717,
+          "swap_used_mb": 0,
+          "proc_rss_mb": 1051,
+          "ffmpeg_rss_mb": 892,
+          "disk_free_mb": 82657,
+          "stage": "figures",
+          "minute": 21.7
+        },
+        {
+          "mem_free_mb": 13176,
+          "mem_used_mb": 2807,
+          "swap_used_mb": 0,
+          "proc_rss_mb": 1051,
+          "ffmpeg_rss_mb": 954,
+          "disk_free_mb": 82641,
+          "stage": "figures",
+          "minute": 22.0
+        },
+        {
+          "mem_free_mb": 14117,
+          "mem_used_mb": 1866,
+          "swap_used_mb": 0,
+          "proc_rss_mb": 1051,
+          "disk_free_mb": 82633,
+          "stage": "scene 0 title_card",
+          "minute": 22.2
+        },
+        {
+          "mem_free_mb": 13381,
+          "mem_used_mb": 2602,
+          "swap_used_mb": 0,
+          "proc_rss_mb": 1051,
+          "ffmpeg_rss_mb": 792,
+          "disk_free_mb": 82619,
+          "stage": "scene",
+          "minute": 22.3
+        },
+        {
+          "mem_free_mb": 13945,
+          "mem_used_mb": 2038,
+          "swap_used_mb": 0,
+          "proc_rss_mb": 1051,
+          "disk_free_mb": 82618,
+          "stage": "scene 1 narration",
+          "minute": 22.4
+        },
+        {
+          "mem_free_mb": 14094,
+          "mem_used_mb": 1889,
+          "swap_used_mb": 0,
+          "proc_rss_mb": 1051,
+          "disk_free_mb": 82571,
+          "stage": "scene 2 clip",
+          "minute": 22.6
+        },
+        {
+          "mem_free_mb": 14049,
+          "mem_used_mb": 1935,
+          "swap_used_mb": 0,
+          "proc_rss_mb": 1108,
+          "disk_free_mb": 82568,
+          "stage": "scene",
+          "minute": 22.7
+        },
+        {
+          "mem_free_mb": 11837,
+          "mem_used_mb": 4146,
+          "swap_used_mb": 0,
+          "proc_rss_mb": 1060,
+          "ffmpeg_rss_mb": 2285,
+          "disk_free_mb": 82564,
+          "stage": "scene",
+          "minute": 23.0
+        },
+        {
+          "mem_free_mb": 14072,
+          "mem_used_mb": 1911,
+          "swap_used_mb": 0,
+          "proc_rss_mb": 1060,
+          "disk_free_mb": 82564,
+          "stage": "scene 3 narration",
+          "minute": 23.1
+        },
+        {
+          "mem_free_mb": 13987,
+          "mem_used_mb": 1996,
+          "swap_used_mb": 0,
+          "proc_rss_mb": 1060,
+          "disk_free_mb": 82556,
+          "stage": "scene 4 clip",
+          "minute": 23.3
+        },
+        {
+          "mem_free_mb": 14008,
+          "mem_used_mb": 1975,
+          "swap_used_mb": 0,
+          "proc_rss_mb": 1180,
+          "disk_free_mb": 82519,
+          "stage": "scene",
+          "minute": 23.3
+        },
+        {
+          "mem_free_mb": 11220,
+          "mem_used_mb": 4763,
+          "swap_used_mb": 0,
+          "proc_rss_mb": 1232,
+          "ffmpeg_rss_mb": 2769,
+          "disk_free_mb": 82515,
+          "stage": "scene",
+          "minute": 23.7
+        },
+        {
+          "mem_free_mb": 13856,
+          "mem_used_mb": 2127,
+          "swap_used_mb": 0,
+          "proc_rss_mb": 1233,
+          "disk_free_mb": 82513,
+          "stage": "scene 5 narration",
+          "minute": 23.9
+        },
+        {
+          "mem_free_mb": 13741,
+          "mem_used_mb": 2242,
+          "swap_used_mb": 0,
+          "proc_rss_mb": 1233,
+          "disk_free_mb": 82509,
+          "stage": "scene 6 narration",
+          "minute": 23.9
+        },
+        {
+          "mem_free_mb": 13258,
+          "mem_used_mb": 2725,
+          "swap_used_mb": 0,
+          "proc_rss_mb": 1233,
+          "ffmpeg_rss_mb": 646,
+          "disk_free_mb": 82505,
+          "stage": "scene",
+          "minute": 24.0
+        },
+        {
+          "mem_free_mb": 13750,
+          "mem_used_mb": 2233,
+          "swap_used_mb": 0,
+          "proc_rss_mb": 1233,
+          "disk_free_mb": 82504,
+          "stage": "scene 7 clip",
+          "minute": 24.0
+        },
+        {
+          "mem_free_mb": 11893,
+          "mem_used_mb": 4090,
+          "swap_used_mb": 0,
+          "proc_rss_mb": 1236,
+          "ffmpeg_rss_mb": 2067,
+          "disk_free_mb": 82501,
+          "stage": "scene",
+          "minute": 24.3
+        },
+        {
+          "mem_free_mb": 12109,
+          "mem_used_mb": 3874,
+          "swap_used_mb": 0,
+          "proc_rss_mb": 1238,
+          "ffmpeg_rss_mb": 1887,
+          "disk_free_mb": 82498,
+          "stage": "scene",
+          "minute": 24.7
+        },
+        {
+          "mem_free_mb": 11199,
+          "mem_used_mb": 4784,
+          "swap_used_mb": 0,
+          "proc_rss_mb": 1238,
+          "ffmpeg_rss_mb": 2780,
+          "disk_free_mb": 82496,
+          "stage": "scene",
+          "minute": 25.0
+        },
+        {
+          "mem_free_mb": 11992,
+          "mem_used_mb": 3991,
+          "swap_used_mb": 0,
+          "proc_rss_mb": 1238,
+          "ffmpeg_rss_mb": 1949,
+          "disk_free_mb": 82493,
+          "stage": "scene",
+          "minute": 25.3
+        },
+        {
+          "mem_free_mb": 13917,
+          "mem_used_mb": 2066,
+          "swap_used_mb": 0,
+          "proc_rss_mb": 1238,
+          "disk_free_mb": 82491,
+          "stage": "scene",
+          "minute": 25.7
+        },
+        {
+          "mem_free_mb": 13831,
+          "mem_used_mb": 2152,
+          "swap_used_mb": 0,
+          "proc_rss_mb": 1238,
+          "disk_free_mb": 82491,
+          "stage": "scene 8 clip",
+          "minute": 25.7
+        },
+        {
+          "mem_free_mb": 13831,
+          "mem_used_mb": 2152,
+          "swap_used_mb": 0,
+          "proc_rss_mb": 1238,
+          "disk_free_mb": 82491,
+          "stage": "scene 9 clip",
+          "minute": 25.7
+        },
+        {
+          "mem_free_mb": 13831,
+          "mem_used_mb": 2152,
+          "swap_used_mb": 0,
+          "proc_rss_mb": 1238,
+          "disk_free_mb": 82491,
+          "stage": "scene 10 question",
+          "minute": 25.7
+        },
+        {
+          "mem_free_mb": 12980,
+          "mem_used_mb": 3003,
+          "swap_used_mb": 0,
+          "proc_rss_mb": 1239,
+          "ffmpeg_rss_mb": 973,
+          "disk_free_mb": 82476,
+          "stage": "scene",
+          "minute": 26.0
+        },
+        {
+          "mem_free_mb": 13394,
+          "mem_used_mb": 2589,
+          "swap_used_mb": 0,
+          "proc_rss_mb": 1239,
+          "disk_free_mb": 82475,
+          "stage": "join",
+          "minute": 26.0
+        },
+        {
+          "mem_free_mb": 13031,
+          "mem_used_mb": 2952,
+          "swap_used_mb": 0,
+          "proc_rss_mb": 1239,
+          "ffmpeg_rss_mb": 962,
+          "disk_free_mb": 82467,
+          "stage": "join",
+          "minute": 26.3
+        },
+        {
+          "mem_free_mb": 12895,
+          "mem_used_mb": 3088,
+          "swap_used_mb": 0,
+          "proc_rss_mb": 1239,
+          "ffmpeg_rss_mb": 1105,
+          "disk_free_mb": 82457,
+          "stage": "join",
+          "minute": 26.7
+        },
+        {
+          "mem_free_mb": 13930,
+          "mem_used_mb": 2053,
+          "swap_used_mb": 0,
+          "proc_rss_mb": 1239,
+          "disk_free_mb": 82817,
+          "stage": "final",
+          "minute": 26.9
+        },
+        {
+          "mem_free_mb": 13157,
+          "mem_used_mb": 2826,
+          "swap_used_mb": 0,
+          "proc_rss_mb": 1241,
+          "ffmpeg_rss_mb": 826,
+          "disk_free_mb": 82813,
+          "stage": "final",
+          "minute": 27.0
+        },
+        {
+          "mem_free_mb": 13161,
+          "mem_used_mb": 2822,
+          "swap_used_mb": 0,
+          "proc_rss_mb": 1241,
+          "ffmpeg_rss_mb": 832,
+          "disk_free_mb": 82800,
+          "stage": "final",
+          "minute": 27.4
+        },
+        {
+          "mem_free_mb": 13897,
+          "mem_used_mb": 2086,
+          "swap_used_mb": 0,
+          "proc_rss_mb": 1241,
+          "disk_free_mb": 82792,
+          "stage": "quality",
+          "minute": 27.6
+        },
+        {
+          "mem_free_mb": 13909,
+          "mem_used_mb": 2074,
+          "swap_used_mb": 0,
+          "proc_rss_mb": 1241,
+          "disk_free_mb": 82792,
+          "stage": "quality",
+          "minute": 27.7
+        },
+        {
+          "mem_free_mb": 13950,
+          "mem_used_mb": 2033,
+          "swap_used_mb": 0,
+          "proc_rss_mb": 1241,
+          "disk_free_mb": 82768,
+          "stage": "gif",
+          "minute": 27.7
+        }
+      ]
+    }
+  },
+  "render_dropped": [],
+  "render_approx": [
+    {
+      "point_id": "802a35aa61d2",
+      "kind": "clip",
+      "start": 1245,
+      "end": 1273,
+      "reason": "الاقتباس غير موجود في النص المجلوب — نافذة تقريبية من طابع النقطة",
+      "aligned": true
+    }
+  ],
+  "rendered_at": "2026-12-12T07:21:58.801373+00:00",
+  "cost_renders": [
+    {
+      "claude": {
+        "claude-haiku-5-5": 0.01154,
+        "claude-sonnet-5": 0.09689,
+        "claude-opus-5-5": 0.02884
+      },
+      "gemini": 0.1665,
+      "tts": 0.04977,
+      "proxy_bytes": 38685666,
+      "at": "2026-12-12T07:21:58.801416+00:00"
+    }
+  ],
+  "render_notes": [
+    "### 🎬 تركيب الريل",
+    "- ⏱️ المدة: 172.9 ث",
+    "- 🎞️ [الملف](https://github.com/gilandeya/trendnews-data/blob/main/reels/2026-12-12/2c4f21c4e557.mp4) · [المعاينة](https://github.com/gilandeya/trendnews-data/blob/main/reels/2026-12-12/2c4f21c4e557.gif)",
+    "- ⏱️ نافذة مقطع تلفزيون دوشد مُدّت إلى مدته المعروفة (22 ث) — موضع الاقتباس في النص تقديري",
+    "- 📏 آخر اقتباس مقطع فرانس 24 الفرنسية لم يطابق التفريغ فمُدّ المقطع 10 كلمات مسموعة بعده كي لا يُقطع الكلام",
+    "- 🗣️ مقطع فلاديمير بوتين (آر تي في آي): قُصّ من أوله 1.0 ث ومن آخره 0.0 ث صوتٌ بلغة أخرى (es)",
+    "- 🎞️ لقطة الهوك: NBC News — [Russian President Putin touts progress in Ukraine at annual news conference](https://www.youtube.com/watch?v=Ta4bX0bupTo&t=5) (5–11 ث) · 118,077 مشاهدة",
+    "- 🛡️ 2 مقاطع قائلها موثَّق في المكتبة وصوتها مطابق قبل الاختيار: لم يُعَد الحكم على قائليها في التركيب",
+    "- ✅ Gemini يؤكد المتكلم: دميتري بيسكوف (تلفزيون دوشد)",
+    "- ✅ Gemini يؤكد المتكلم: فلوران بارمنتييه (فرانس 24 الفرنسية)",
+    "- 🎥 قال Gemini إن كيريل روغوف لا يظهر وهو يتكلم في مقطع تلفزيون دوشد، وخالفه حكم الاستخراج (يظهر) — بقي المقطع",
+    "- 📰 أسفل الشاشة في تلفزيون دوشد عنوان خبر لا اسم المتكلم — لم يُعتمد اسمًا له",
+    "- 👁️ مقطع فلاديمير بوتين (آر تي في آي): لا يظهر المتكلم في الصورة (جمهور جالس في القاعة، امرأتان ورجل في الصف الأمامي) فيُعرض صوته بصورته أو ببطاقة صوت",
+    "- 👁️ مقطع مكسيم غليكين (ناستوياشيه فريميا): لا يظهر المتكلم في الصورة (صحفية تقابل رجلاً آسيوياً يتحدث في مؤتمر مع ميكروفونات، والمحلل في الإطار الجانبي الأيمن) فيُعرض صوته بصورته أو ببطاقة صوت",
+    "- 👁️ مقطع فلوران بارمنتييه (فرانس 24 الفرنسية): لا يظهر المتكلم في الصورة (بوتين يتكلم على منصة بينما بارمنتييه يظهر في مربع صغير جانبي) فيُعرض صوته بصورته أو ببطاقة صوت",
+    "- 👁️ مقطع كيريل روغوف (تلفزيون دوشد): لا يظهر المتكلم في الصورة (لقطة لحدث الخط المباشر مع بوتين في الاستوديو مع الحضور، ومربع صغير للمحلل في الزاوية) فيُعرض صوته بصورته أو ببطاقة صوت",
+    "- ✂️ مقطع فلاديمير بوتين بصوت فقط ومدته 22 ث. راجع المصدر لاختيار فكرة مكتملة أقصر.",
+    "- 🎙️ مقطع فلاديمير بوتين (آر تي في آي) بصوته وحده: الكاميرا على غيره فعُرضت صورته (من الويب)",
+    "- ✂️ مقطع مكسيم غليكين بصوت فقط ومدته 30 ث. راجع المصدر لاختيار فكرة مكتملة أقصر.",
+    "- 🎙️ مقطع مكسيم غليكين (ناستوياشيه فريميا) بصوته وحده: الكاميرا على غيره فعُرضت صورته (من الويب)",
+    "- ✂️ مقطع فلوران بارمنتييه بصوت فقط ومدته 22 ث. راجع المصدر لاختيار فكرة مكتملة أقصر.",
+    "- 🎙️ مقطع فلوران بارمنتييه (فرانس 24 الفرنسية) بصوته وحده: الكاميرا على غيره فعُرضت صورته (من الويب)",
+    "- ✂️ مقطع كيريل روغوف بصوت فقط ومدته 28 ث. راجع المصدر لاختيار فكرة مكتملة أقصر.",
+    "- 🎙️ مقطع كيريل روغوف (تلفزيون دوشد) بصوته وحده: الكاميرا على غيره فعُرضت صورته (من الويب)",
+    "- 🗺️ خرائط السياق: 1 — موسكو",
+    "- 🎨 أشخاص الكاريكاتير يتبعون الراوي في 2 جمل: بوتين",
+    "- 🧑 صور الأشخاص خلف جملهم: دميتري بيسكوف (من الحدث: تلفزيون دوشد) · فلاديمير بوتين (من الحدث: آر تي في آي)",
+    "- ✂️ أُخفي شريط القناة في NBC News: قُصّ أسفل 19%",
+    "- 🎞️ لقطات الحدث: 2 من 5 جمل (منها 1 احتياطية) (NBC News ×2) — 0 بالصورة",
+    "- ✂️ أُخفي شريط القناة في SABC News: قُصّ أسفل 17%",
+    "- 🎞️ خلفية واحدة متصلة: فيديو 19 ث (NBC News، SABC News) يتكرر بتلاشٍ بين نهايته وبدايته",
+    "- 🎨 قطع الكاريكاتير المعتمد تتجمّع في الهوك (2)",
+    "- ✂️ أُخفي شريط القناة في تلفزيون دوشد: قُصّ أسفل 21%",
+    "- 🎥 نافذة مقطع تلفزيون دوشد تتبع المتحدث: 1 حركة",
+    "- 🎙️ الصوت: ElevenLabs (711 حرف في هذا الريل؛ الرصيد غير معروف: مفتاح ElevenLabs بلا صلاحية قراءة الاشتراك — فعّل User → Read في إعدادات المفتاح)",
+    "- 🔤 نُطقت أسماء أجنبية برسمها الأصلي: فلاديمير بوتين ← Vladimir Putin، دميتري بيسكوف ← Dmitry Peskov، بوتين ← Putin",
+    "- 💵 كلفة الريل: 1.87$ — المقاطع والأسئلة 0.80$ · السيناريو 0.72$ · التركيب 0.35$ (Sonnet 0.52$ · Opus 0.20$ · Haiku 0.02$ · Gemini 1.08$ · صوت 0.05$ · بروكسي 86 MB) · البروكسي خارج المجموع"
+  ],
+  "reel_review_issue": 2183
 }
