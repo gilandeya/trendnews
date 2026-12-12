@@ -2375,7 +2375,428 @@
     }
    ],
    "qa_requested_at": "2026-12-12T11:30:49.089386+00:00",
-   "selected_from": 2186
+   "selected_from": 2186,
+   "topic_issue": 2194,
+   "qa": {
+    "attempts": 1,
+    "at": "2026-12-12T11:32:37.821210+00:00",
+    "videos": [
+     {
+      "video_id": "4nd2UYPGD_8",
+      "channel": "العربية",
+      "bloc": "arabic",
+      "minutes": 14.9,
+      "bites": 5,
+      "rejected": 0
+     },
+     {
+      "video_id": "qHuASDjZfSw",
+      "channel": "CCTV中文",
+      "bloc": "chinese",
+      "minutes": 12.6,
+      "bites": 2,
+      "rejected": 0
+     },
+     {
+      "video_id": "Z1Jy2pqVLsw",
+      "channel": "العربية",
+      "bloc": "arabic",
+      "minutes": 18.0,
+      "bites": 4,
+      "rejected": 0
+     },
+     {
+      "video_id": "WofHN7X80tQ",
+      "channel": "العربية",
+      "bloc": "arabic",
+      "minutes": 17.6,
+      "bites": 5,
+      "rejected": 0
+     },
+     {
+      "video_id": "e6Gs0fvcl8M",
+      "channel": "العربية",
+      "bloc": "arabic",
+      "minutes": 5.3,
+      "bites": 6,
+      "rejected": 0
+     },
+     {
+      "video_id": "aMDZUjc05FA",
+      "channel": "BBC News",
+      "bloc": "english",
+      "minutes": 4.3,
+      "bites": 0,
+      "rejected": 0
+     }
+    ],
+    "video_scores": {
+     "aMDZUjc05FA": 0,
+     "qHuASDjZfSw": 2,
+     "Z1Jy2pqVLsw": 1,
+     "WofHN7X80tQ": 1,
+     "4nd2UYPGD_8": 3,
+     "e6Gs0fvcl8M": 1
+    },
+    "gemini_cost": 0.2367,
+    "gemini_rejected": 0,
+    "channels": 2,
+    "answer_channels": 2,
+    "originals": [
+     {
+      "bite_id": "4nd2UYPGD_8:g190",
+      "source_channel": "",
+      "found": false,
+      "queries": [
+       "طه صالح مراسل العربية تعز",
+       "Taha Saleh Al Arabiya Taiz Houthi attack repelled",
+       "طه صالح"
+      ],
+      "candidate": "T9ooaa1t6q8",
+      "candidates": [
+       "Pok6rwZPW_4",
+       "64fciZjN-94",
+       "T9ooaa1t6q8"
+      ],
+      "reason": "لم يُعثر على الكلام"
+     },
+     {
+      "bite_id": "WofHN7X80tQ:g0",
+      "source_channel": "",
+      "found": false,
+      "queries": [
+       "المتحدث باسم القوات المسلحة اليمنية"
+      ],
+      "candidate": "31prgb1I-w4",
+      "candidates": [
+       "NBsRB6W6MW4",
+       "s_5u51DyN0I",
+       "31prgb1I-w4"
+      ],
+      "reason": "لم يُعثر على الكلام"
+     }
+    ],
+    "originals_found": 0,
+    "read_dropped": 9,
+    "read_dropped_speakers": [
+     "المتحدث باسم القوات المسلحة اليمنية",
+     "طه صالح"
+    ],
+    "source": "gemini",
+    "failures": [],
+    "unproven": 0,
+    "audit": {
+     "checked": 13,
+     "errors": 0,
+     "dropped": []
+    },
+    "plan": {
+     "attempts": [
+      {
+       "model": "claude-sonnet-5",
+       "stop_reason": "tool_use",
+       "bites": 13,
+       "rows": 5,
+       "raw_type": "list",
+       "answers": 14,
+       "bad_n": 0,
+       "error": ""
+      }
+     ]
+    },
+    "verify": {
+     "checked": 13,
+     "ok": 10,
+     "no_match": 2,
+     "failed": 1,
+     "no_text": 0,
+     "left": 0,
+     "audio_seconds": 533,
+     "skipped": "",
+     "unit_log": [
+      {
+       "unit": "e6Gs0fvcl8M@129",
+       "seconds": 71,
+       "cut": false,
+       "kb": 3328,
+       "sections": 1
+      },
+      {
+       "unit": "4nd2UYPGD_8@148",
+       "seconds": 71,
+       "cut": false,
+       "kb": 1570,
+       "sections": 1
+      },
+      {
+       "unit": "Z1Jy2pqVLsw@196",
+       "seconds": 217,
+       "cut": false,
+       "kb": 0,
+       "sections": 0
+      },
+      {
+       "unit": "qHuASDjZfSw@1256",
+       "seconds": 228,
+       "cut": false,
+       "kb": 10752,
+       "sections": 1
+      },
+      {
+       "unit": "Z1Jy2pqVLsw@305",
+       "seconds": 280,
+       "cut": false,
+       "kb": 0,
+       "sections": 1
+      },
+      {
+       "unit": "WofHN7X80tQ@171",
+       "seconds": 304,
+       "cut": false,
+       "kb": 9129,
+       "sections": 1
+      }
+     ],
+     "cut_off": 0,
+     "units": 6,
+     "download_error": "ClipDownloadError: فشلت كل الدرجات: ERROR: ffmpeg exited with code 187",
+     "seconds": 368
+    },
+    "capped": 8,
+    "selected_seconds": 0.0,
+    "source_trial": {
+     "limit": 5,
+     "later_sources": 1,
+     "selected_answers": 0,
+     "selected_context": 0
+    },
+    "cartoon_options": [
+     {
+      "idea_ar": "قلعة القاهرة رمز تعز شامخة وسليمة وبوابتها مغلقة بإحكام (يمين الشاشة) وكبش اقتحام خشبي ضخم مكسور إلى نصفين وملقى أمام بوابة القلعة (يسار الشاشة)",
+      "basis_ar": "إجابة طه صالح (1) عن تشييع نحو 20 قتيلًا سقطوا في الهجوم على الجبهة الغربية، وإجابته (2) عن صد الجيش اليمني للهجوم",
+      "title_n": 1,
+      "title": "لماذا فشل هجوم الحوثيين الواسع على تعز؟",
+      "parts": [
+       {
+        "desc_ar": "قلعة القاهرة رمز تعز شامخة وسليمة وبوابتها مغلقة بإحكام",
+        "side": "right"
+       },
+       {
+        "desc_ar": "كبش اقتحام خشبي ضخم مكسور إلى نصفين وملقى أمام بوابة القلعة",
+        "side": "left"
+       }
+      ]
+     },
+     {
+      "idea_ar": "رقعة شطرنج عليها مجسم قلعة القاهرة وأمامه قطعة شطرنج مقلوبة بعد فشل هجومها (يمين الشاشة) وصف من قطع الشطرنج يستدير بعيدًا عن القلعة ويتجه نحو بيوت سكنية صغيرة في طرف الرقعة الآخر (يسار الشاشة)",
+      "basis_ar": "إجابتا طه صالح (2) و(3): الحوثيون يقصفون الأحياء الغربية لتعز بعد صد هجومهم، ويسعون إلى إلحاق أكبر ضرر بالمدنيين لإجبارهم على النزوح",
+      "title_n": 2,
+      "title": "ماذا يخطط الحوثيون بعد فشل هجومهم على تعز؟",
+      "parts": [
+       {
+        "desc_ar": "رقعة شطرنج عليها مجسم قلعة القاهرة وأمامه قطعة شطرنج مقلوبة بعد فشل هجومها",
+        "side": "right"
+       },
+       {
+        "desc_ar": "صف من قطع الشطرنج يستدير بعيدًا عن القلعة ويتجه نحو بيوت سكنية صغيرة في طرف الرقعة الآخر",
+        "side": "left"
+       }
+      ]
+     },
+     {
+      "idea_ar": "مدينة تعز تلتف حولها سلسلة حديدية غليظة مقفلة بقفل كبير (وسط الشاشة) وقدر طبخ فارغ وجرة ماء فارغة مقلوبة على عتبة بيت (يسار الشاشة) وحقائب سفر وفراش مربوط بحبل أمام باب بيت موصد يوحي بالنزوح (يمين الشاشة)",
+      "basis_ar": "إجابة طه صالح (4) في تحذيره من كارثة إنسانية مرتقبة بسبب تشديد الحصار، وإجابته (3) عن إجبار المدنيين على النزوح وترك منازلهم",
+      "title_n": 3,
+      "title": "كيف يدفع المدنيون في تعز ثمن حصار الحوثيين؟",
+      "parts": [
+       {
+        "desc_ar": "مدينة تعز تلتف حولها سلسلة حديدية غليظة مقفلة بقفل كبير",
+        "side": "center"
+       },
+       {
+        "desc_ar": "قدر طبخ فارغ وجرة ماء فارغة مقلوبة على عتبة بيت",
+        "side": "left"
+       },
+       {
+        "desc_ar": "حقائب سفر وفراش مربوط بحبل أمام باب بيت موصد يوحي بالنزوح",
+        "side": "right"
+       }
+      ]
+     }
+    ],
+    "status": "ready",
+    "titles": [
+     "لماذا فشل هجوم الحوثيين الواسع على تعز؟",
+     "ماذا يخطط الحوثيون بعد فشل هجومهم على تعز؟",
+     "كيف يدفع المدنيون في تعز ثمن حصار الحوثيين؟"
+    ],
+    "questions": [
+     {
+      "text": "ما حصيلة الخسائر الميدانية لهجوم الحوثيين على الجبهة الغربية لتعز؟",
+      "answers": [
+       {
+        "n": 1,
+        "fit": "direct",
+        "view": "تشييع نحو 20 قتيلاً من الهجوم",
+        "view_count": 1,
+        "selected": false,
+        "bite_id": "4nd2UYPGD_8:g168"
+       }
+      ]
+     },
+     {
+      "text": "كيف ردت ميليشيا الحوثي بعد صد هجومها على تعز؟",
+      "answers": [
+       {
+        "n": 3,
+        "fit": "direct",
+        "view": "عادت لقصف الأحياء الغربية بالمسيرات والصواريخ",
+        "side": "الحوثيون",
+        "view_count": 1,
+        "selected": false,
+        "bite_id": "e6Gs0fvcl8M:g170"
+       }
+      ]
+     },
+     {
+      "text": "لماذا تستهدف ميليشيا الحوثي المدنيين وتجبرهم على النزوح في تعز؟",
+      "answers": [
+       {
+        "n": 4,
+        "fit": "direct",
+        "view": "إلحاق الضرر لإجبار الأهالي على النزوح",
+        "side": "الحوثيون",
+        "view_count": 1,
+        "selected": false,
+        "bite_id": "e6Gs0fvcl8M:g214"
+       }
+      ]
+     },
+     {
+      "text": "كيف يؤثر الحصار الحوثي على الوضع الإنساني والمعيشي في تعز؟",
+      "answers": [
+       {
+        "n": 2,
+        "fit": "direct",
+        "view": "أزمة غذاء خانقة تنذر بكارثة إنسانية",
+        "view_count": 1,
+        "selected": false,
+        "bite_id": "Z1Jy2pqVLsw:g325"
+       }
+      ]
+     }
+    ],
+    "context": [],
+    "bites": [
+     {
+      "bite_id": "4nd2UYPGD_8:g168",
+      "video_id": "4nd2UYPGD_8",
+      "channel": "العربية",
+      "bloc": "arabic",
+      "orientation": "سعودي",
+      "speaker": "طه صالح",
+      "speaker_original": "طه صالح",
+      "speaker_role": "مراسل العربية في تعز",
+      "is_host": false,
+      "type": "fact",
+      "start": 167.92,
+      "end": 189.54,
+      "summary_ar": "تشييع نحو 20 قتيلاً سقطوا جراء هجوم الحوثيين وقصفهم الجبهة الغربية لمدينة تعز.",
+      "setting": "studio",
+      "source_channel": "",
+      "voice": "analyst",
+      "original_of": null,
+      "heard": true,
+      "speaker_proof": "chyron",
+      "audited": true,
+      "on_screen": "most",
+      "delivery": "own"
+     },
+     {
+      "bite_id": "Z1Jy2pqVLsw:g325",
+      "video_id": "Z1Jy2pqVLsw",
+      "channel": "العربية",
+      "bloc": "arabic",
+      "orientation": "سعودي",
+      "speaker": "طه صالح",
+      "speaker_original": "طه صالح",
+      "speaker_role": "مراسل قناة العربية في تعز",
+      "is_host": false,
+      "type": "opinion",
+      "start": 324.64,
+      "end": 352.12,
+      "summary_ar": "طه صالح يحذر من كارثة إنسانية مرتقبة بتعز جراء تشديد الحوثيين للحصار المستمر.",
+      "setting": "studio",
+      "source_channel": "",
+      "voice": "analyst",
+      "original_of": null,
+      "heard": true,
+      "speaker_proof": "chyron",
+      "audited": true,
+      "on_screen": "partly",
+      "delivery": "own"
+     },
+     {
+      "bite_id": "e6Gs0fvcl8M:g170",
+      "video_id": "e6Gs0fvcl8M",
+      "channel": "العربية",
+      "bloc": "arabic",
+      "orientation": "سعودي",
+      "speaker": "طه صالح",
+      "speaker_original": "طه صالح",
+      "speaker_role": "مراسل قناة العربية في تعز",
+      "is_host": false,
+      "type": "fact",
+      "start": 170.34,
+      "end": 189.0,
+      "summary_ar": "الحوثيون يقصفون الأحياء الغربية لمدينة تعز اليمنية بالقذائف والصواريخ عقب صد الجيش اليمني لهجومهم.",
+      "setting": "studio",
+      "source_channel": "",
+      "voice": "analyst",
+      "original_of": null,
+      "heard": true,
+      "speaker_proof": "chyron",
+      "audited": true,
+      "on_screen": "most",
+      "delivery": "own"
+     },
+     {
+      "bite_id": "e6Gs0fvcl8M:g214",
+      "video_id": "e6Gs0fvcl8M",
+      "channel": "العربية",
+      "bloc": "arabic",
+      "orientation": "سعودي",
+      "speaker": "طه صالح",
+      "speaker_original": "طه صالح",
+      "speaker_role": "مراسل قناة العربية في تعز",
+      "is_host": false,
+      "type": "opinion",
+      "start": 213.7,
+      "end": 225.66,
+      "summary_ar": "ميليشيا الحوثي تسعى لإلحاق أكبر ضرر بالمدنيين لإجبارهم على النزوح وترك منازلهم.",
+      "setting": "studio",
+      "source_channel": "",
+      "voice": "analyst",
+      "original_of": null,
+      "heard": true,
+      "speaker_proof": "chyron",
+      "audited": true,
+      "on_screen": "most",
+      "delivery": "own"
+     }
+    ],
+    "error": "",
+    "extracted": 13,
+    "cost": {
+     "claude": {
+      "claude-haiku-5-5": 0.00248,
+      "claude-sonnet-5": 0.02571,
+      "claude-opus-5-5": 0.02011
+     },
+     "gemini": 0.2367,
+     "proxy_bytes": 26965357
+    }
+   }
   },
   {
    "id": "f8419da16de6",
