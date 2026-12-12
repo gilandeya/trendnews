@@ -38,6 +38,7 @@ CONTEXT_TOOL = {
                           "text": {"type": "string", "description": "كلام الراوي في هذا الجزء"},
                           "clip": {"type": "integer", "description": "رقم مقطع السياق الذي يلي هذا الكلام، أو 0"}},
                           "required": ["text", "clip"]}},
+            "context_first": {"type": "boolean", "description": "عند طلب opening: هل يحتاج المشاهد السياق كاملًا قبل التحليل؟"},
             "opening": {"type": "string", "description": "جملة واقعية قصيرة من المادة المعتمدة قبل السؤال الأول، إذا طُلبت"},
             "closing_question": {"type": "string", "description": "سؤال الختام للمشاهد، بلا «برأيك» وبلا واو عطف في أوله"},
             # 13/11 (صاحب المشروع): الأسئلة كُتبت قبل السياق فتأتي نكرةً عمّا عرّفه السياق («بجاسوسة صينية مزعومة» بعد أن قدّمها)
@@ -168,7 +169,7 @@ def frame_message(title: str, topic: dict, questions: list[dict], by_bite: dict,
             lines.append(f"   {k}. {b.get('speaker') or b.get('speaker_original') or 'متحدث'}"
                          f"{' — ' + b['speaker_role'] if b.get('speaker_role') else ''}: {b.get('summary_ar', '')} — «{b.get('text_ar', '')}»")
         lines.append("")
-    lines.append("الأسئلة والإجابات التي اخترتُها للتحليل بعد السياق (السياق يقود إليها؛ آخر جزء منه يمهّد للسؤال الأول):")
+    lines.append("الأسئلة والإجابات التي اخترتُها للتحليل بترتيب عرضها:")
     for k, q in enumerate(questions, 1):
         lines.append(f"{k}. {q['text']}")
         for bid in q["bite_ids"]:
@@ -389,14 +390,14 @@ def write_frame(title: str, topic: dict, questions: list[dict], by_bite: dict, f
     if _evidence_opening_enabled(cfg, questions):
         limit_opening = int(s["evidence_opening"]["max_words"])
         system += (
-            "\nإذا كفت المادة لافتتاح مستقل، سيأتي أول سؤال وإجاباته قبل قسم السياق الطويل. "
-            f"اكتب في opening جملة واحدة مستقلة حتى {limit_opening} كلمة "
-            "تعرّف بالحدث من المادة المعتمدة وتكفي لفهم السؤال الأول. بلا رأي ولا إعادة للعنوان أو لكلام أول مقتطف. "
-            "اجعل السؤال الأول مفهومًا بلا إحالة إلى شخص أو واقعة لا يعرّفها إلا السياق اللاحق. "
-            "صُغ hook_question على ما يجيب عنه أول مقتطف مختار فعلًا: سؤال الأثر إذا كان المقتطف يشرح الأثر، "
-            "وسؤال الدافع فقط إذا كان المقتطف يستند إلى دليل عليه. حافظ على نسبة الآراء والتوقعات إلى أصحابها. "
-            "قسم context وbeats سيأتي بعد أول مجموعة إجابات، فاحفظ التعريفات اللازمة لمقاطع السياق واجعل الانتقال منها لما يليها طبيعيًا. "
-            "إن لم تكفِ المادة لجملة مستقلة، اترك opening فارغًا واكتب السياق بالترتيب الأصلي قبل السؤال الأول."
+            "\nاختر ترتيب المشاهد وفق ما يحتاجه مشاهد يسمع بالحدث لأول مرة. "
+            f"هل تكفي جملة واحدة حتى {limit_opening} كلمة من المادة لتوضيح ما حدث ومعنى المصطلح المحوري إن وجد؟ "
+            "إن لم تكفِ، أو توقّف فهم أول إجابة على تصريح سيُعرض في السياق، أعد context_first=true وopening فارغًا. "
+            "عندها يأتي السياق كاملًا قبل التحليل ويمهّد للسؤال الأول. "
+            "وإلا أعد context_first=false واكتب هذه الجملة في opening بلا رأي أو تكرار للهوك أو المقتطف. "
+            "الترتيب هنا: الهوك ثم opening ثم السؤال الأول وإجاباته ثم context وbeats كتفاصيل جديدة تقود "
+            "إلى السؤال التالي أو الختام إن كان السؤال وحيدًا. لا تُحِل في السؤال الأول إلى معلومة ستأتي لاحقًا. "
+            "اربط الهوك بما تجيب عنه أول إجابة بالفعل، ولا تسأل عن الدافع إذا لم تتجاوز الإجابة وصف الأثر."
         )
     messages: list[dict] = [{"role": "user", "content": frame_message(title, topic, questions, by_bite, facts, context_ids)}]
     clip_texts = [str((by_bite.get(b) or {}).get("text_ar") or "") for b in context_ids or []]
@@ -591,7 +592,9 @@ def make_builder(title: str, titles: list[str], topic: dict, questions: list[dic
         script = reel_script._build_v2({"main_question": hook, "context": data.get("context"), "questions": qs,
                                         "context_clips": [pid_of[bid] for bid in ctx_ids], "context_beats": beats,
                                         "closing_question": data.get("closing_question")}, valid, narrator, topic, cfg)
-        if _evidence_opening_enabled(cfg, qs):
+        if data.get("context_first") is True and _evidence_opening_enabled(cfg, qs):
+            info["warnings"].append("تقدّم السياق لشرح الحدث قبل أول إجابة. راجع وضوح المصطلحات ووقت بدء التحليل.")
+        elif _evidence_opening_enabled(cfg, qs):
             revised = reel_script.put_evidence_first(script, data.get("opening"), valid, cfg)
             if revised is script:
                 info["warnings"].append("راجع الافتتاحية: بقي السياق قبل أول جواب لعدم توفر تمهيد قصير مقبول.")
