@@ -1,7 +1,7 @@
 {
   "id": "2c4f21c4e557",
   "created_at": "2026-12-12T06:42:36.356314+00:00",
-  "status": "approved_script",
+  "status": "published",
   "origin": "analysis",
   "format": "reel",
   "script_status": "ready",
@@ -2058,5 +2058,12 @@
     "- 🔤 نُطقت أسماء أجنبية برسمها الأصلي: فلاديمير بوتين ← Vladimir Putin، دميتري بيسكوف ← Dmitry Peskov، بوتين ← Putin",
     "- 💵 كلفة الريل: 1.87$ — المقاطع والأسئلة 0.80$ · السيناريو 0.72$ · التركيب 0.35$ (Sonnet 0.52$ · Opus 0.20$ · Haiku 0.02$ · Gemini 1.08$ · صوت 0.05$ · بروكسي 86 MB) · البروكسي خارج المجموع"
   ],
-  "reel_review_issue": 2183
+  "reel_review_issue": 2183,
+  "published_at": "2026-12-12T07:37:09.546098+00:00",
+  "facebook": {
+    "post_id": "1205854088534937",
+    "kind": "reel",
+    "url": "https://www.facebook.com/reel/1205854088534937"
+  },
+  "reel_seconds": 173
 }
