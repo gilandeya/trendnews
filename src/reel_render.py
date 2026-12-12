@@ -11100,6 +11100,9 @@ def _comment_text(cfg, draft: dict, result: dict, dropped: list, approx: list | 
             comment = re.sub(r"(?:[ \t]*·[ \t]*)?\[[^\]\n]*\]\(\{gif\}\)", "", comment)
         text = comment.format(seconds=result["duration_seconds"], video=base + result["reel_file"],
                               gif=base + gif if gif else "")
+        from . import reel_preview
+        if mobile := reel_preview.watch_url(result["reel_file"]):
+            text += f"\n- ▶️ [شاهد الفيديو على الهاتف]({mobile})"
     if dropped:
         entries = []
         for item in dropped:
