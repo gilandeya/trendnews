@@ -1,0 +1,876 @@
+{
+  "id": "28c5641d6876",
+  "created_at": "2026-12-12T08:50:05.612237+00:00",
+  "status": "pending",
+  "origin": "analysis",
+  "format": "reel",
+  "script_status": "ready",
+  "title": "تولي آيزنكوت رئاسة الحكومة الإسرائيلية وإنهاء حقبة نتنياهو",
+  "event": "تولي آيزنكوت رئاسة الحكومة الإسرائيلية وإنهاء حقبة نتنياهو",
+  "tier": 8,
+  "blocs": [
+    "arabic",
+    "chinese",
+    "english",
+    "french",
+    "israeli",
+    "persian",
+    "russian",
+    "turkish"
+  ],
+  "channels": [
+    "BBC News",
+    "BBC Persian",
+    "BFMTV",
+    "CCTV中文",
+    "CNN",
+    "CNN Türk",
+    "DW News",
+    "FRANCE 24",
+    "Fox News",
+    "Habertürk",
+    "RTVI",
+    "SÖZCÜ",
+    "TVBS新聞",
+    "Дождь",
+    "Настоящее Время",
+    "כאן חדשות",
+    "ערוץ 14",
+    "الجزيرة",
+    "العربية",
+    "الميادين",
+    "سكاي نيوز عربية",
+    "فرانس 24 عربي",
+    "凤凰卫视"
+  ],
+  "agreement": "",
+  "score": 0,
+  "warnings": [
+    "اسم لم يُحسم: تامار سيبوك (بلا أصل لاتيني) — المرشّح ليس رسمًا آخر للاسم نفسه",
+    "⏱️ السياق 57 كلمة (الحد 49) فقُبل كما هو لأن المادة من اختيارك — راجعه",
+    "✏️ صيغ السؤال 2 ليتصل بالسياق: كان «كيف تمكن آيزنكوت من حشد الأصوات اللازمة لنيل ثقة الكنيست؟» صار «كيف حشد آيزنكوت الأصوات اللازمة لنيل ثقة الكنيست؟»",
+    "✏️ صيغ سؤال الهوك: كان «لماذا يستميت نتنياهو للبقاء في السلطة؟» صار «هل تنهي حكومة آيزنكوت حقبة نتنياهو فعلاً في إسرائيل؟»",
+    "تقدّم السياق لشرح الحدث قبل أول إجابة. راجع وضوح المصطلحات ووقت بدء التحليل.",
+    "⏱️ أول إجابة تحليلية بعد نحو 76 ث. راجع التمهيد قبل اعتماد السيناريو.",
+    "✂️ مدة السيناريو المقدّرة 196 ث. راجع ما يضيفه كل مقطع والسؤال الثانوي قبل الاعتماد."
+  ],
+  "run_date": "2026-12-12",
+  "topic_date": "2026-12-12",
+  "arabic": {
+    "post_title": "لماذا يستميت نتنياهو للبقاء في السلطة؟",
+    "urgent": false,
+    "category": "تحليل"
+  },
+  "source": {
+    "link": "",
+    "publishers": [
+      "BBC News",
+      "BBC Persian",
+      "BFMTV",
+      "CCTV中文",
+      "CNN",
+      "CNN Türk",
+      "DW News",
+      "FRANCE 24",
+      "Fox News",
+      "Habertürk",
+      "RTVI",
+      "SÖZCÜ",
+      "TVBS新聞",
+      "Дождь",
+      "Настоящее Время",
+      "כאן חדשות",
+      "ערוץ 14",
+      "الجزيرة",
+      "العربية",
+      "الميادين",
+      "سكاي نيوز عربية",
+      "فرانس 24 عربي",
+      "凤凰卫视"
+    ]
+  },
+  "source_videos": [],
+  "meta_topic_id": "5a386d17d13c",
+  "meta_issue": 2187,
+  "hook_pick": 3,
+  "cost_qa": {
+    "claude": {
+      "claude-haiku-5-5": 0.00942,
+      "claude-sonnet-5": 0.04553,
+      "claude-opus-5-5": 0.016
+    },
+    "gemini": 1.0423,
+    "proxy_bytes": 11715905
+  },
+  "cartoon_brief": {
+    "source": "option",
+    "text": "الفكرة عن العنوان «لماذا يستميت نتنياهو للبقاء في السلطة؟»: نتنياهو متشبث بكلتا يديه بساق كرسي رئاسة الحكومة الإسرائيلية وهو يُسحب منه (يمين الشاشة) وملف ضخم مختوم يحمل شعار لجنة التحقيق في 7 أكتوبر يقترب منه، ونتنياهو يرمقه بقلق (يسار الشاشة) (يقوم على: إجابة جين كوربين (8) أن تعهد آيزنكوت بلجنة تحقيق رسمية في 7 أكتوبر من أسباب استماتة نتنياهو، وإجابة تامار سيبوك (7) عن خشيته من كشف اتصالاته بقطر)"
+  },
+  "clip_audit": {
+    "error": "",
+    "rows": [],
+    "library": 6
+  },
+  "name_corrections": [
+    {
+      "from": "ليز دوسيت",
+      "to": "ليز دوسيه",
+      "latin": "Liz Dossit",
+      "sources": [
+        "rorypecktrust.org",
+        "al-bayader.com",
+        "youm7.com",
+        "almanassa.com",
+        "nag.best",
+        "oilnewsagency.com",
+        "alquds.com",
+        "arabi21.com",
+        "bbc.com"
+      ],
+      "kind": "بحث"
+    }
+  ],
+  "name_unresolved": [
+    {
+      "arabic": "تامار سيبوك",
+      "latin": "",
+      "reason": "المرشّح ليس رسمًا آخر للاسم نفسه"
+    }
+  ],
+  "names_audit": [
+    {
+      "arabic": "ظافر شاهين",
+      "latin": ""
+    },
+    {
+      "arabic": "ليز دوسيه",
+      "latin": "Liz Dossit"
+    },
+    {
+      "arabic": "تامار سيبوك",
+      "latin": ""
+    },
+    {
+      "arabic": "زياد حلبي",
+      "latin": ""
+    },
+    {
+      "arabic": "بنيامين نتنياهو",
+      "latin": ""
+    },
+    {
+      "arabic": "غادي آيزنكوت",
+      "latin": "Gadi Eisenkot"
+    },
+    {
+      "arabic": "بنيامين نتنياهو",
+      "latin": "Benjamin Netanyahu"
+    }
+  ],
+  "script_attempts": [
+    {
+      "attempt": 1,
+      "reasons": [
+        "السياق أطول من 49 كلمة (57)"
+      ]
+    }
+  ],
+  "headlines": [
+    "هل تنهي حكومة آيزنكوت حقبة نتنياهو فعلاً في إسرائيل؟",
+    "لماذا يستميت نتنياهو للبقاء في السلطة؟",
+    "هل تنهي حكومة آيزنكوت فعلا حقبة نتنياهو؟"
+  ],
+  "headline_selected": 0,
+  "script": {
+    "version": 2,
+    "narrator": "female",
+    "title": "هل تنهي حكومة آيزنكوت حقبة نتنياهو فعلاً في إسرائيل؟",
+    "question": "هل تصمد حكومة آيزنكوت أمام نصاب الإسقاط الذي يحتاجه نتنياهو؟",
+    "event": "",
+    "scenes": [
+      {
+        "kind": "title_card",
+        "text": "هل تنهي حكومة آيزنكوت حقبة نتنياهو فعلاً في إسرائيل؟"
+      },
+      {
+        "kind": "narration",
+        "role": "context",
+        "text": "في إسرائيل، نال غادي آيزنكوت ثقة الكنيست وشكّل حكومة جديدة بـ54 نائباً مقابل 46 لبنيامين نتنياهو."
+      },
+      {
+        "kind": "clip",
+        "role": "context",
+        "point_id": "f7d61bb799d2",
+        "q": "c0",
+        "stance": "",
+        "angle": "",
+        "repeats": false,
+        "video_url": "https://www.youtube.com/watch?v=zRdzH2_PJyk",
+        "start": 66.0,
+        "end": 83.0,
+        "speaker_name": "غادي آيزنكوت",
+        "speaker_role": "رئيس الوزراء الإسرائيلي الجديد",
+        "speaker_verified": true,
+        "speaker_verified_from": "title",
+        "speaker_name_latin": "Gadi Eisenkot",
+        "channel_display": "فرانس 24 الفرنسية",
+        "channel_original": "FRANCE 24",
+        "quote_arabic": "إسرائيل بحاجة إلى قيادة جديدة تطوي صفحة السابع من أكتوبر والتصدعات والانقسامات، وتفتح فصلا جديدا في تاريخ إسرائيل عنوانه الإصلاح والتعافي وتعزيز الوحدة داخل الدولة.",
+        "quote_original": "Israël a besoin d'une nouvelle direction qui tournera la page du 7 octobre, des fractures et des divisions, et qui ouvrira un nouveau chapitre dans l'histoire d'Israël, un chapitre placé sous le signe de la réparation, de la guérison et du renforcement de l'unité au sein de l'État d'Israël.",
+        "language": "fr",
+        "video_published": "2026-12-11T17:33:20Z",
+        "relay": "external",
+        "relay_source": "Knesset Channel",
+        "exclusive": false,
+        "hide_channel": true
+      },
+      {
+        "kind": "narration",
+        "role": "context",
+        "text": "أما بنيامين نتنياهو، رئيس الوزراء المنتهية ولايته وزعيم المعارضة الآن، فقد هاجم الحكومة الجديدة من منبر الكنيست."
+      },
+      {
+        "kind": "clip",
+        "role": "context",
+        "point_id": "180364dca51a",
+        "q": "c1",
+        "stance": "",
+        "angle": "",
+        "repeats": false,
+        "video_url": "https://www.youtube.com/watch?v=kyFhKHw5hu0",
+        "start": 2564.2,
+        "end": 2589.8,
+        "speaker_name": "بنيامين نتنياهو",
+        "speaker_role": "رئيس الوزراء المنتهية ولايته",
+        "speaker_verified": true,
+        "speaker_verified_from": "title",
+        "speaker_name_latin": "בנימין נתניהו",
+        "channel_display": "القناة 14",
+        "channel_original": "ערוץ 14",
+        "quote_arabic": "جميع أعداء إسرائيل يبتهجون اليوم. ولماذا يبتهجون؟ هل يريدون مصلحة إسرائيل؟ بل يريدون خرابها. وهم يعتقدون، وعن حق، أن حكومة كهذه، مع تسعة عشر مسلحاً يسعون لتدمير دولة إسرائيل ويصوبون سلاحهم نحو صدغ آيزنكوت، ستحقق لهم ما يريدون.",
+        "quote_original": "כל אויבי ישראל צהלים היום. ואני שואל אתכם, למה הם צהלים? למה? הם רוצים את טובת ישראל? הם רוצים, אמרתי את זה בכנסת, הם רוצים את חורבן ישראל. והם חושבים, ולא בלי היגיון, שממשלה כזאת, עם 19 אקדוחנים שרוצים להשמיד את מדינת ישראל על הרקה של איזנקוט, עם מה שיש אצלו...",
+        "language": "he",
+        "video_published": "2026-12-10T22:36:05Z",
+        "relay": "",
+        "relay_source": "",
+        "exclusive": true
+      },
+      {
+        "kind": "narration",
+        "role": "context",
+        "text": "وفي أول خطوة عملية، ألغى الكنيست جزءاً أساسياً من التعديلات القضائية التي أقرها نتنياهو وأشعلت الاحتجاجات."
+      },
+      {
+        "kind": "narration",
+        "role": "question",
+        "qrole": "",
+        "q": 0,
+        "text": "ما مدى اختلاف حكومة آيزنكوت عن حكومة نتنياهو السابقة؟"
+      },
+      {
+        "kind": "clip",
+        "point_id": "2c75567f36e0",
+        "q": 0,
+        "stance": "",
+        "angle": "",
+        "repeats": false,
+        "video_url": "https://www.youtube.com/watch?v=_lAA4Ft0xyk",
+        "start": 2749.0,
+        "end": 2771.0,
+        "speaker_name": "ظافر شاهين",
+        "speaker_role": "صحفي وكاتب تركي",
+        "speaker_verified": true,
+        "speaker_verified_from": "gemini",
+        "speaker_name_latin": "Zafer Şahin",
+        "channel_display": "سي إن إن ترك",
+        "channel_original": "CNN Türk",
+        "quote_arabic": "على الأقل ستة وزراء في هذه الحكومة سبق أن عملوا في حكومات نتنياهو، بل إن آيزنكوت نفسه عمل معه. لا يوجد فرق نوعي حقيقي، فلا فرق جوهريًا عن حكومة نتنياهو.",
+        "quote_original": "Şöyle bir şey var Hande. Görev verdiği sanıyorum sekiz bakan daha önce, pardon altı bakan Netanyahu kabinelerinde de görev yapmış. E kendisi de yapmış zaten. Yani çok öyle nitelik açısından bir fark yok yani, Netanyahu hükümetinden bir fark yok.",
+        "language": "tr",
+        "video_published": "2026-12-10T21:44:24Z",
+        "relay": "",
+        "relay_source": "",
+        "exclusive": true
+      },
+      {
+        "kind": "clip",
+        "point_id": "a3d230eb9a11",
+        "q": 0,
+        "stance": "",
+        "angle": "",
+        "repeats": false,
+        "video_url": "https://www.youtube.com/watch?v=jUXCYs8nORw",
+        "start": 775.5,
+        "end": 801.8,
+        "speaker_name": "ليز دوسيه",
+        "speaker_role": "كبيرة المراسلين الدوليين",
+        "speaker_verified": true,
+        "speaker_verified_from": "description",
+        "speaker_name_latin": "Lyse Doucet",
+        "channel_display": "بي بي سي نيوز",
+        "channel_original": "BBC News",
+        "quote_arabic": "ألغى الكنيست الإسرائيلي بالفعل جزءاً أساسياً مما أسماه رئيس الوزراء بنيامين نتنياهو وحلفاؤه إصلاحاً قضائياً وسماه معارضوه انقلاباً قضائياً وأشعل سنوات من الاحتجاجات العارمة في إسرائيل، وهو سعي نتنياهو لمنح السياسيين حق النقض في التعيينات القضائية؛ إذ تم التراجع عن ذلك.",
+        "quote_original": "The parliament has already repealed a key part of the what Prime Minister Netanyahu and his allies called judicial reform, and what his opponents called judicial coup, and which sparked off years of massive protests in Israel, and that is the Prime Minister Netanyahu had wanted to give politicians veto power over judicial appointments. That has been rolled back.",
+        "language": "en",
+        "video_published": "2026-12-10T20:03:21Z",
+        "relay": "",
+        "relay_source": "",
+        "exclusive": true
+      },
+      {
+        "kind": "narration",
+        "role": "question",
+        "qrole": "",
+        "q": 1,
+        "text": "كيف حشد آيزنكوت الأصوات اللازمة لنيل ثقة الكنيست؟"
+      },
+      {
+        "kind": "clip",
+        "point_id": "2945933d9cac",
+        "q": 1,
+        "stance": "",
+        "angle": "",
+        "repeats": false,
+        "video_url": "https://www.youtube.com/watch?v=zRdzH2_PJyk",
+        "start": 157.0,
+        "end": 176.0,
+        "speaker_name": "تامار سيبوك",
+        "speaker_role": "مراسلة صحيفة يديعوت أحرونوت في فرنسا",
+        "speaker_verified": true,
+        "speaker_verified_from": "description",
+        "speaker_name_latin": "Tamar Sebok",
+        "channel_display": "فرانس 24 الفرنسية",
+        "channel_original": "FRANCE 24",
+        "quote_arabic": "ربما تكون هذه المرة الثانية في تاريخ إسرائيل. يجب معرفة أن التصويت على الحكومة تصويت نسبي، أي لا حاجة للحصول على 61 نائبا من أصل 120، بل يكفي فقط تجاوز عدد المعارضين.",
+        "quote_original": "C'est peut-être la deuxième fois dans l'histoire d'Israël. Il faut savoir que pour le vote pour le gouvernement, c'est une vote relatif. Ça veut dire on n'a pas besoin de de avoir 61 députés sur 120, on a besoin juste d'avoir plus que ceux qui sont contre.",
+        "language": "fr",
+        "video_published": "2026-12-11T17:33:20Z",
+        "relay": "",
+        "relay_source": "",
+        "exclusive": true
+      },
+      {
+        "kind": "clip",
+        "point_id": "cf6e86e6ac3e",
+        "q": 1,
+        "stance": "",
+        "angle": "",
+        "repeats": false,
+        "video_url": "https://www.youtube.com/watch?v=VF9ETkkpROg",
+        "start": 871.0,
+        "end": 910.0,
+        "speaker_name": "زياد حلبي",
+        "speaker_role": "كبير مراسلي قناة العربية في القدس",
+        "speaker_verified": true,
+        "speaker_verified_from": "gemini",
+        "speaker_name_latin": "",
+        "channel_display": "العربية",
+        "channel_original": "العربية",
+        "quote_arabic": "حسب القانون بالنسبة للقانون الإسرائيلي تحتاج الحكومة كي تصبح حكومة أغلبية بفارق واحد من الأصوات، بمعنى حتى لو كان ائتلاف آيزنكوت من اثنين في مقابل واحد لصالح نتنياهو يستطيع أن يشكل هذه الحكومة، قضية أن تسقط الحكومة في تصويت الثقة هذا أمر آخر، عندها تحتاج إلى 61، إذا لم تفلح في أن يكون 61 يمكن أن تسقط، بمعنى التشكيل لا يحتاج إلى 61، الإسقاط يحتاج إلى 61.",
+        "quote_original": "حسب القانون بالنسبة للقانون الإسرائيلي تحتاج الحكومة كي تصبح حكومة أغلبية بفارق واحد من الأصوات، بمعنى حتى لو كان ائتلاف آيزنكوت من اثنين في مقابل واحد لصالح نتنياهو يستطيع أن يشكل هذه الحكومة، قضية أن تسقط الحكومة في تصويت الثقة هذا أمر آخر، عندها تحتاج إلى 61، إذا لم تفلح في أن يكون 61 يمكن أن تسقط، بمعنى التشكيل لا يحتاج إلى 61، الإسقاط يحتاج إلى 61.",
+        "language": "ar",
+        "video_published": "2026-12-10T21:26:55Z",
+        "relay": "",
+        "relay_source": "",
+        "exclusive": true
+      },
+      {
+        "kind": "question",
+        "text": "هل تصمد حكومة آيزنكوت أمام نصاب الإسقاط الذي يحتاجه نتنياهو؟"
+      },
+      {
+        "kind": "outro"
+      }
+    ],
+    "trimmed": [],
+    "narrator_voices": [
+      {
+        "id": "s7VusoUfleDWGRQNqsF6",
+        "name": "Woman2",
+        "gender": "female"
+      },
+      {
+        "id": "imSStoespHEDicyPMZ3i",
+        "name": "Man2",
+        "gender": "male"
+      }
+    ]
+  },
+  "editor_revision": {
+    "at": "2026-12-12T08:50:26.580790+00:00",
+    "applied": true,
+    "error": null,
+    "before": [
+      {
+        "category": "other",
+        "severity": "high",
+        "location": "body",
+        "original": "في إسرائيل، نال غادي آيزنكوت ثقة الكنيست وشكّل حكومة جديدة بـ54 نائباً مقابل 46 لبنيامين نتنياهو، لتنتهي بذلك سنوات حكم نتنياهو المتواصلة.",
+        "fix": "في إسرائيل، نال غادي آيزنكوت ثقة الكنيست وشكّل حكومة جديدة بـ54 نائباً مقابل 46 لبنيامين نتنياهو.",
+        "note": "هذا السطر السياقي [2] يصف وقعة التصويت وهذا مقبول، لكنه يضيف حكمًا ختاميًا غير مسند («لتنتهي بذلك سنوات حكم نتنياهو المتواصلة») يتجاوز وقائع الحدث المرفقة، ويتناقض مع كون نتنياهو زعيم المعارضة وما زال نشطًا سياسيًا كما يظهر في [4] و[5]؛ الوقائع المرفقة تتحدث فقط عن نيل الثقة وتشكيل الحكومة.",
+        "sources": []
+      },
+      {
+        "category": "other",
+        "severity": "low",
+        "location": "body",
+        "original": "وفي أول خطوة عملية، ألغى الكنيست جزءاً أساسياً من التعديلات القضائية التي أقرها نتنياهو وأشعلت سنوات من الاحتجاجات.",
+        "fix": "",
+        "note": "السياق 57 كلمة يتجاوز الحد الأقصى (49 كلمة) كما تنبه المسودة؛ يفضَّل اختصاره.",
+        "sources": []
+      },
+      {
+        "category": "name_doubtful",
+        "severity": "high",
+        "location": "body",
+        "original": "تامار سيبوك · مراسلة صحيفة يديعوت أحرونوت في فرنسا · فرانس 24 الفرنسية",
+        "fix": "",
+        "note": "اسم المتحدثة (تامار سيبوك) غير محسوم ولا يوجد أصل لاتيني مؤكد له في بيانات المقطع، ما يستوجب التحقق قبل النشر.",
+        "sources": [],
+        "video": ""
+      },
+      {
+        "category": "other",
+        "severity": "low",
+        "location": "headline_2",
+        "original": "لماذا يستميت نتنياهو للبقاء في السلطة؟",
+        "fix": "",
+        "note": "هذا العنوان يحمل وصفًا قيميًا («يستميت») غير مسند صراحة في المادة، ويتناقض مع كون نتنياهو زعيم معارضة وليس في السلطة؛ العنوان لا ينسجم مع مضمون المقال الذي يتناول حكومة آيزنكوت الجديدة لا استماتة نتنياهو للبقاء.",
+        "sources": []
+      }
+    ],
+    "unresolved": [
+      {
+        "n": 2,
+        "reason": "السياق البديل المختصر يتجاوز صياغته الحالية 25 كلمة/3 جمل أو يفقد المعنى؛ تعذر اختصار الجملة أكثر دون حذف واقعة من الوقائع المرفقة (إلغاء التعديلات القضائية وإشعالها الاحتجاجات) ضمن حد الكلمات المطلوب دون الإخلال بالبنية المطلوبة لسطر واحد."
+      },
+      {
+        "n": 3,
+        "reason": "لا يوجد في المصادر المرفقة أصل لاتيني أو توثيق إضافي لاسم تامار سيبوك يحسم الشك؛ يتطلب تحقق خارج نطاق المصادر المرفقة فعاد الريل إلى المرحلة 2 كما تقتضي القاعدة."
+      },
+      {
+        "n": 4,
+        "reason": "لا يوجد في المصادر المرفقة ما يسند وصف «يستميت» أو بديلاً محايداً يفي بحد 12 كلمة لعنوان يصف موقف نتنياهو من الحكومة الجديدة دون افتراض حكم قيمي؛ أُبقي العنوان كما ورد في القائمة لتعذر إصلاحه ضمن حدود الصياغة المطلوبة."
+      }
+    ]
+  },
+  "editor_review": {
+    "at": "2026-12-12T08:50:26.580790+00:00",
+    "applied": [],
+    "notes": [
+      {
+        "category": "other",
+        "severity": "low",
+        "location": "body",
+        "original": "وفي أول خطوة عملية، ألغى الكنيست جزءاً أساسياً من التعديلات القضائية التي أقرها نتنياهو وأشعلت سنوات من الاحتجاجات.",
+        "fix": "",
+        "note": "السياق 57 كلمة يتجاوز الحد الأقصى (49 كلمة) كما تنبه المسودة؛ يفضَّل اختصاره.",
+        "sources": []
+      },
+      {
+        "category": "name_doubtful",
+        "severity": "high",
+        "location": "body",
+        "original": "تامار سيبوك · مراسلة صحيفة يديعوت أحرونوت في فرنسا · فرانس 24 الفرنسية",
+        "fix": "",
+        "note": "اسم المتحدثة (تامار سيبوك) غير محسوم ولا يوجد أصل لاتيني مؤكد له في بيانات المقطع، ما يستوجب التحقق قبل النشر.",
+        "sources": [],
+        "video": ""
+      },
+      {
+        "category": "other",
+        "severity": "low",
+        "location": "headline_2",
+        "original": "لماذا يستميت نتنياهو للبقاء في السلطة؟",
+        "fix": "",
+        "note": "هذا العنوان يحمل وصفًا قيميًا («يستميت») غير مسند صراحة في المادة، ويتناقض مع كون نتنياهو زعيم معارضة وليس في السلطة؛ العنوان لا ينسجم مع مضمون المقال الذي يتناول حكومة آيزنكوت الجديدة لا استماتة نتنياهو للبقاء.",
+        "sources": []
+      }
+    ],
+    "error": null,
+    "searches": 0,
+    "search_skipped": null,
+    "speaker_unresolved": [
+      "تامار سيبوك"
+    ]
+  },
+  "reel_quote": {
+    "status": "ready",
+    "tried": [
+      {
+        "name": "ماكيافيلي",
+        "lang": "ar",
+        "reason": "لا صفحة"
+      },
+      {
+        "name": "ألكسيس دو توكفيل",
+        "lang": "ar",
+        "reason": "لا صفحة"
+      },
+      {
+        "name": "ألكسيس دو توكفيل",
+        "lang": "en",
+        "reason": "طول الاقتباس 58 كلمة خارج الحد"
+      },
+      {
+        "name": "ابن خلدون",
+        "lang": "en",
+        "reason": "طول الاقتباس 65 كلمة خارج الحد"
+      },
+      {
+        "name": "جيوفاني ساتوري",
+        "lang": "ar",
+        "reason": "لا صفحة"
+      },
+      {
+        "name": "جيوفاني ساتوري",
+        "lang": "en",
+        "reason": "لم يجد النموذج جملة تناسب"
+      },
+      {
+        "name": "هانا أرندت",
+        "lang": "ar",
+        "reason": "لا صفحة"
+      }
+    ],
+    "candidates": 3,
+    "speaker_ar": "ماكيافيلي",
+    "speaker_en": "Niccolò Machiavelli",
+    "url": "https://en.wikiquote.org/wiki/Niccolò_Machiavelli",
+    "why": "إزاحة نتنياهو عن رئاسة الوزراء الإسرائيلية لا تنهي المأزق، بل تفتح مأزقاً جديداً: حكومة آيزنكوت بأغلبية ضيقة (54 مقابل 46) يتربص بها زعيم المعارضة الإسرائيلية نتنياهو.",
+    "quote": "So in all human affairs one notices, if one examines them closely, that it is impossible to remove one inconvenience without another emerging.",
+    "text_ar": "في كل الشؤون الإنسانية يلاحظ المرء، إذا تفحصها عن كثب، أنه يستحيل إزالة مأزق واحد دون أن ينشأ مأزق آخر.",
+    "lang": "en",
+    "fit": 2,
+    "cartoon": {
+      "path": "drafts/2026-12-12/28c5641d6876-thinker.png",
+      "cost_usd": 0.0851
+    }
+  },
+  "hook_cartoon": {
+    "status": "ready",
+    "brief": {
+      "source": "option",
+      "text": "الفكرة عن العنوان «لماذا يستميت نتنياهو للبقاء في السلطة؟»: نتنياهو متشبث بكلتا يديه بساق كرسي رئاسة الحكومة الإسرائيلية وهو يُسحب منه (يمين الشاشة) وملف ضخم مختوم يحمل شعار لجنة التحقيق في 7 أكتوبر يقترب منه، ونتنياهو يرمقه بقلق (يسار الشاشة) (يقوم على: إجابة جين كوربين (8) أن تعهد آيزنكوت بلجنة تحقيق رسمية في 7 أكتوبر من أسباب استماتة نتنياهو، وإجابة تامار سيبوك (7) عن خشيته من كشف اتصالاته بقطر)"
+    },
+    "idea_ar": "رئيس الوزراء الإسرائيلي السابق بنيامين نتنياهو متشبث بكلتا يديه بساق كرسي رئاسة الحكومة الإسرائيلية وحبل يسحبه بعيدًا عنه (يمين الشاشة)، بينما يقترب منه من اليسار ملف ضخم مختوم يحمل شعار لجنة التحقيق في 7 أكتوبر، ونتنياهو يرمقه بقلق.",
+    "basis_ar": "أُخذت الفكرة كما هي من تعليمات صاحب المشروع. المشهد يقوم على إجابة جين كوربين (8): تعهد غادي آيزنكوت بتشكيل لجنة تحقيق رسمية في هجوم 7 أكتوبر من أسباب استماتة نتنياهو، ومنها جاء الملف. ويقوم على إجابة تامار سيبوك (7): خشيته من كشف اتصالاته بقطر، ومنها جاء قلقه. هاتان الإجابتان غير موجودتين في المادة المعروضة هنا. خروج الكرسي من يده تسنده الإجابتان الموجودتان: (4) أن حكومة آيزنكوت تشكلت بأغلبية نسبية مقابل كتلة نتنياهو، و(2) أن الكنيست ألغى جزءًا أساسيًا من تعديلاته القضائية.",
+    "prompt_en": "Political caricature, flat bold cartoon style, no text, letters or numbers anywhere. RIGHT side of the frame: a tall, grand prime minister's throne-like high-backed chair upholstered in white with two horizontal blue stripes and a large blue Star of David on the backrest, with sturdy wooden legs. Benjamin Netanyahu, recognizable caricature (heavy-set, combed-back silver-white hair, broad face, dark navy suit, white shirt, dark tie), is stretched almost horizontally in the air, and BOTH of his hands are wrapped tightly around the SAME front wooden leg of the chair, one hand above the other, his knuckles white and his arms fully extended, desperately clinging on. Both hands are clearly drawn, each with five fingers, wrapped around the chair leg. A thick rope is tied around his waist and stretches taut toward the left, pulling him away from the chair; his legs float toward the left, and his tie flies backward. His head is turned back over his shoulder toward the left, his eyes wide with worry, and a drop of sweat is on his brow. LEFT side of the frame: a huge, thick, oversized dossier folder, bulging with papers, bound with cord and sealed with a large red wax seal, its cover bearing a solemn official inquiry commission crest (a stylized balance scale and magnifying glass inside a laurel shield, no words). The rope runs from Netanyahu's waist toward the dossier, which slides toward him and looms ominously. Clear separation between the dossier on the left, the rope in the middle, and Netanyahu clinging to the chair on the right.",
+    "relations": [
+      {
+        "a_ar": "نتنياهو",
+        "verb_ar": "يتشبث بكلتا يديه بساق",
+        "b_ar": "كرسي رئاسة الحكومة الإسرائيلية",
+        "basis": [
+          4,
+          2
+        ],
+        "accusatory": false
+      },
+      {
+        "a_ar": "الحبل",
+        "verb_ar": "يسحب بعيدًا عن الكرسي",
+        "b_ar": "نتنياهو",
+        "basis": [
+          4,
+          2
+        ],
+        "accusatory": false
+      },
+      {
+        "a_ar": "ملف لجنة التحقيق في 7 أكتوبر",
+        "verb_ar": "يقترب من",
+        "b_ar": "نتنياهو",
+        "basis": [
+          8
+        ],
+        "accusatory": false
+      },
+      {
+        "a_ar": "نتنياهو",
+        "verb_ar": "يرمق بقلق",
+        "b_ar": "ملف لجنة التحقيق في 7 أكتوبر",
+        "basis": [
+          8,
+          7
+        ],
+        "accusatory": false
+      }
+    ],
+    "model": "gemini-3.1-flash-image",
+    "scene_pieces": [
+      {
+        "name_ar": "كرسي رئاسة الحكومة الإسرائيلية",
+        "element_en": "high-backed prime minister's chair in white and blue with Star of David on backrest",
+        "trigger_ar": "حكومة",
+        "enter": "right",
+        "z": 1
+      },
+      {
+        "name_ar": "ملف لجنة التحقيق في 7 أكتوبر",
+        "element_en": "huge sealed dossier folder with red wax seal and inquiry commission emblem",
+        "trigger_ar": "آيزنكوت",
+        "enter": "left",
+        "z": 2
+      },
+      {
+        "name_ar": "نتنياهو",
+        "element_en": "Benjamin Netanyahu clinging with both hands to the chair leg, looking back anxiously",
+        "trigger_ar": "نتنياهو",
+        "enter": "bottom",
+        "z": 3
+      },
+      {
+        "name_ar": "الحبل",
+        "element_en": "taut thick rope tied around Netanyahu's waist stretching toward the left edge",
+        "trigger_ar": "فعلاً",
+        "enter": "left",
+        "z": 4
+      }
+    ],
+    "warnings": [
+      "⚠️ في فكرة الرسم ما يخالف القواعد: علاقة «ملف لجنة التحقيق في 7 أكتوبر يقترب من نتنياهو» بلا إجابة تسندها",
+      "⚠️ في فكرة الرسم ما يخالف القواعد: علاقة «نتنياهو يرمق بقلق ملف لجنة التحقيق في 7 أكتوبر» بلا إجابة تسندها"
+    ],
+    "review": {
+      "reviews": [
+        {
+          "approve": false,
+          "seen": "نتنياهو معلّق في الهواء أفقيًا، وحبل مربوط حول خصره يسحبه نحو ملف ضخم مختوم بشعار ميزان وعدسة على اليسار، وهو يلتفت إليه بقلق، بينما يمسك بيد واحدة طرف مقعد كرسي أبيض وأزرق عليه نجمة داود على اليمين.",
+          "issues": "التعليمات تطلب أن يتشبث بكلتا يديه بساق الكرسي، لكنه في الرسم يمسك بيد واحدة طرف المقعد لا الساق، ويده الأخرى مفتوحة ومتدلية في الهواء، فيضعف معنى الاستماتة في البقاء. كما يبدو الكرسي أقل فخامة من كرسي رئاسة الحكومة.",
+          "prompt_en": "Political caricature, flat bold cartoon style, no text, letters or numbers anywhere. RIGHT side of the frame: a tall, grand prime minister's throne-like high-backed chair upholstered in white with two horizontal blue stripes and a large blue Star of David on the backrest, with sturdy wooden legs. Benjamin Netanyahu, recognizable caricature (heavy-set, combed-back silver-white hair, broad face, dark navy suit, white shirt, dark tie), is stretched almost horizontally in the air, and BOTH of his hands are wrapped tightly around the SAME front wooden leg of the chair, one hand above the other, his knuckles white and his arms fully extended, desperately clinging on. Both hands are clearly drawn, each with five fingers, wrapped around the chair leg. A thick rope is tied around his waist and stretches taut toward the left, pulling him away from the chair; his legs float toward the left, and his tie flies backward. His head is turned back over his shoulder toward the left, his eyes wide with worry, and a drop of sweat is on his brow. LEFT side of the frame: a huge, thick, oversized dossier folder, bulging with papers, bound with cord and sealed with a large red wax seal, its cover bearing a solemn official inquiry commission crest (a stylized balance scale and magnifying glass inside a laurel shield, no words). The rope runs from Netanyahu's waist toward the dossier, which slides toward him and looms ominously. Clear separation between the dossier on the left, the rope in the middle, and Netanyahu clinging to the chair on the right."
+        }
+      ],
+      "draws": 2,
+      "prompts": [
+        "Political caricature, flat bold cartoon style, no text or letters anywhere. RIGHT side of the frame: a tall, stately prime minister's high-backed chair upholstered in white and blue in the colors of the Israeli flag, with a blue Star of David on the backrest. Benjamin Netanyahu, recognizable caricature (heavy-set, combed-back silver-white hair, broad face, dark navy suit, white shirt, tie), is stretched almost horizontally in the air and clings with both hands tightly to one of the chair's front legs. A thick rope is tied around his waist and stretches taut toward the left edge of the frame, pulling him away from the chair; his legs float toward the left, his fingers strain and slip, and his tie flies. His head is turned back over his shoulder toward the left, his eyes wide with worry, and a drop of sweat is on his brow. LEFT side of the frame: a huge, thick, oversized dossier folder, bulging with papers, bound with cord and sealed with a large red wax seal. On its cover is a solemn official emblem of an inquiry commission (a stylized balance-scale and magnifying-glass crest, no words). It slides toward Netanyahu and looms over him. The composition keeps clear separation between the dossier on the left, the rope in the middle and Netanyahu plus the chair on the right.",
+        "Political caricature, flat bold cartoon style, no text, letters or numbers anywhere. RIGHT side of the frame: a tall, grand prime minister's throne-like high-backed chair upholstered in white with two horizontal blue stripes and a large blue Star of David on the backrest, with sturdy wooden legs. Benjamin Netanyahu, recognizable caricature (heavy-set, combed-back silver-white hair, broad face, dark navy suit, white shirt, dark tie), is stretched almost horizontally in the air, and BOTH of his hands are wrapped tightly around the SAME front wooden leg of the chair, one hand above the other, his knuckles white and his arms fully extended, desperately clinging on. Both hands are clearly drawn, each with five fingers, wrapped around the chair leg. A thick rope is tied around his waist and stretches taut toward the left, pulling him away from the chair; his legs float toward the left, and his tie flies backward. His head is turned back over his shoulder toward the left, his eyes wide with worry, and a drop of sweat is on his brow. LEFT side of the frame: a huge, thick, oversized dossier folder, bulging with papers, bound with cord and sealed with a large red wax seal, its cover bearing a solemn official inquiry commission crest (a stylized balance scale and magnifying glass inside a laurel shield, no words). The rope runs from Netanyahu's waist toward the dossier, which slides toward him and looms ominously. Clear separation between the dossier on the left, the rope in the middle, and Netanyahu clinging to the chair on the right."
+      ]
+    },
+    "layers": [
+      {
+        "name_ar": "كرسي رئاسة الحكومة الإسرائيلية",
+        "ok": false,
+        "retried": true,
+        "reasons": [
+          "الطبقة 1 تكاد تكون المشهد كله (0.999)"
+        ]
+      },
+      {
+        "name_ar": "ملف لجنة التحقيق في 7 أكتوبر",
+        "ok": false,
+        "retried": true,
+        "reasons": [
+          "الطبقة 1 تكاد تكون المشهد كله (0.991)"
+        ]
+      },
+      {
+        "name_ar": "نتنياهو",
+        "ok": true,
+        "retried": false,
+        "reasons": [],
+        "exclusive": {
+          "kept": 0.988,
+          "dup": 0.0,
+          "invented": 0.012
+        }
+      },
+      {
+        "name_ar": "الحبل",
+        "ok": false,
+        "retried": true,
+        "reasons": [
+          "لم تُفصل عن خلفيتها"
+        ]
+      }
+    ],
+    "cost_usd": 0.3892,
+    "scene_path": "drafts/2026-12-12/28c5641d6876-cartoon-scene.png",
+    "scene_fallback": "كرسي رئاسة الحكومة الإسرائيلية: الطبقة 1 تكاد تكون المشهد كله (0.999)؛ ملف لجنة التحقيق في 7 أكتوبر: الطبقة 1 تكاد تكون المشهد كله (0.991)؛ الحبل: لم تُفصل عن خلفيتها",
+    "mode": "whole",
+    "pieces": [
+      {
+        "name_ar": "المشهد",
+        "person_ar": "",
+        "trigger_ar": "حكومة",
+        "enter": "bottom",
+        "z": 0,
+        "path": "drafts/2026-12-12/28c5641d6876-cartoon-scene.png",
+        "canvas": true
+      }
+    ],
+    "path": "drafts/2026-12-12/28c5641d6876-cartoon.png"
+  },
+  "reel_bg": {
+    "url": "https://msdrnews.com/storage/1909178jpeg.webp",
+    "kind": "news_photo",
+    "publisher": "شبكة مصدر الاخبارية",
+    "shows": "بنيامين نتنياهو يحمل أوراقاً داخل قاعة الكنيست مع علم إسرائيل في الخلفية",
+    "text_checked": true,
+    "judged": true,
+    "rejected": [
+      {
+        "url": "https://i0.wp.com/sawaleif.com/wp-content/uploads/2026/12/%D8%A7%D9%84%D8%B3%D9%88%D9%8A%D8%AF%D8%A7%D8%A1.webp?fit=1500%2C951&ssl=1",
+        "shows": "لافتة زرقاء كبيرة لمدينة السويداء السورية، وعناصر مسلحون على شاحنة في شارع بمدينة سورية",
+        "reason": "الصورة لمدينة السويداء في سوريا، لا علاقة لها بالسياسة الإسرائيلية أو حكومة آيزنكوت ونتنياهو."
+      }
+    ]
+  },
+  "hook_candidates": [
+    {
+      "video_id": "aaeJf1QxY7M",
+      "title": "Gadi Eisenkot wins confidence vote, Netanyahu out as PM",
+      "channel": "Al Jazeera English",
+      "views": 376720,
+      "duration": 451,
+      "published": "2026-12-10T20:27:59Z",
+      "views_per_hour": 10331.7,
+      "gemini": {
+        "start": 398,
+        "end": 405,
+        "impact": 2,
+        "desc": "حشود في شوارع تل أبيب تحتفل وترفع الأعلام بعد تصويت الكنيست وتشكيل الحكومة الجديدة"
+      }
+    },
+    {
+      "video_id": "w9xIs4-ZchE",
+      "title": "Israel's New Chapter: Eisenkot Government Takes Oath After Confidence Vote | APT",
+      "channel": "APT",
+      "views": 28066,
+      "duration": 484,
+      "published": "2026-12-11T01:28:47Z",
+      "views_per_hour": 892.4,
+      "gemini": {
+        "start": 31,
+        "end": 36,
+        "impact": 1,
+        "desc": "لقطة عامة لقاعة الكنيست الإسرائيلي والنواب يصفقون وقوفاً بعد جلسة التصويت على الحكومة"
+      }
+    },
+    {
+      "video_id": "IbVH-cromdc",
+      "title": "\"NETANYAHU IS OUT!\" Eisenkot WINS Confidence Vote to Become Israel’s Prime Minister | APT",
+      "channel": "APT",
+      "views": 2827,
+      "duration": 370,
+      "published": "2026-12-10T22:03:06Z",
+      "views_per_hour": 81.1,
+      "gemini": {
+        "start": 50,
+        "end": 54,
+        "impact": 1,
+        "desc": "لقطة عامة واسعة لنواب الكنيست الإسرائيلي وهم يصفقون وقوفاً داخل القاعة العامة."
+      }
+    },
+    {
+      "video_id": "QsAyJstCZvI",
+      "title": "Israeli parliament set to vote on Eisenkot coalition government • FRANCE 24 English",
+      "channel": "FRANCE 24 English",
+      "views": 40959,
+      "duration": 393,
+      "published": "2026-12-10T12:16:11Z",
+      "views_per_hour": 917.1
+    }
+  ],
+  "hook_search": {
+    "attempts": [
+      {
+        "broad": false,
+        "window": [
+          "2026-12-10T00:00:00Z",
+          "2026-12-14T00:00:00Z"
+        ],
+        "queries": [
+          {
+            "query": "احتجاجات أنصار نتنياهو أمام الكنيست",
+            "raw": 8,
+            "channel_ok": 0
+          },
+          {
+            "query": "Israel Knesset vote Eisenkot government confidence",
+            "raw": 30,
+            "channel_ok": 8
+          },
+          {
+            "query": "مؤيدو المعارضة الإسرائيلية يحتفلون في تل أبيب",
+            "raw": 1,
+            "channel_ok": 0
+          }
+        ],
+        "duration_ok": 8,
+        "judged_ok": 8,
+        "rejected_channels": [
+          "Arabi21 - عربي 21",
+          "AL Jadeed KSA",
+          "EL PAÍS",
+          "The New Indian Express",
+          "NDTV",
+          "Workplace Secret",
+          "India Global Review",
+          "SOLI NEWS"
+        ]
+      }
+    ],
+    "gemini_vet": {
+      "checked": 4,
+      "ok": 3,
+      "rejected": [
+        {
+          "video_id": "QsAyJstCZvI",
+          "reason": "الفيديو عبارة عن حوار تحليلي داخل الأستوديو بين المذيع والضيفة، ولا توجد لقطات ميدانية كاملة الإطار لمدة 3 ثوان متصلة خالية من الأستوديو ومقدمي البرنامج."
+        }
+      ],
+      "errors": 0,
+      "cost": 0.0571
+    },
+    "picked": [
+      "aaeJf1QxY7M",
+      "w9xIs4-ZchE",
+      "IbVH-cromdc",
+      "QsAyJstCZvI"
+    ]
+  },
+  "broll_plan": [
+    {
+      "scene": 1,
+      "sentence": 0,
+      "text": "في إسرائيل، نال غادي آيزنكوت ثقة الكنيست وشكّل حكومة جديدة بـ54 نائباً مقابل 46 لبنيامين نتنياهو.",
+      "visual": ""
+    },
+    {
+      "scene": 3,
+      "sentence": 0,
+      "text": "أما بنيامين نتنياهو، رئيس الوزراء المنتهية ولايته وزعيم المعارضة الآن، فقد هاجم الحكومة الجديدة من منبر الكنيست.",
+      "visual": ""
+    },
+    {
+      "scene": 5,
+      "sentence": 0,
+      "text": "وفي أول خطوة عملية، ألغى الكنيست جزءاً أساسياً من التعديلات القضائية التي أقرها نتنياهو وأشعلت الاحتجاجات.",
+      "visual": ""
+    },
+    {
+      "scene": 6,
+      "sentence": 0,
+      "text": "ما مدى اختلاف حكومة آيزنكوت عن حكومة نتنياهو السابقة؟",
+      "visual": ""
+    },
+    {
+      "scene": 9,
+      "sentence": 0,
+      "text": "كيف حشد آيزنكوت الأصوات اللازمة لنيل ثقة الكنيست؟",
+      "visual": ""
+    }
+  ],
+  "cost_script": {
+    "claude": {
+      "claude-sonnet-5": 0.28885,
+      "claude-haiku-5-5": 0.00283,
+      "claude-opus-5": 0.16289,
+      "claude-opus-5-5": 0.10046
+    },
+    "gemini": 0.5314
+  },
+  "review_issue": 2188,
+  "stage2_issue": 2188
+}
