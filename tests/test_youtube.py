@@ -5109,7 +5109,11 @@ def test_meta_video_coverage_1916() -> None:
         posted2, post2 = gemini_post_for({v["video_id"] for v in vids})
         meta_qa.process_topic(t2, {**data, "topics": [t2]}, cfg, client=object(), fetch=None, gemini_post=post2)
         check("1916: القنوات كافية في الدورة الأولى ← لا نداء إضافي (الكلفة)",
-              len(posted2) == 7 and not any(r.get("extra") for r in t2["qa"]["videos"]), posted2)
+              posted2 == [v["video_id"] for v in first if v["video_id"] != "a1"]
+              and len(t2["qa"]["videos"]) == 7 and not any(r.get("extra") for r in t2["qa"]["videos"]), posted2)
+        check("1916: التحليل الناجح الوحيد من السبعة يُسترجع دون كلفة ويظهر في القضية",
+              [r["video_id"] for r in t2["qa"]["videos"] if r.get("cached")] == ["a1"]
+              and "تحليل محفوظ" in meta_qa.issue_body(t2, data, t2["qa"], cfg))
     finally:
         for k, v in saved.items():
             setattr(review, k, v)

@@ -22,7 +22,7 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from types import SimpleNamespace
 
-from . import llm, meta_echo, meta_verify
+from . import llm, meta_echo, meta_verify, reel_source_cache
 
 log = logging.getLogger(__name__)
 
@@ -69,9 +69,13 @@ def _texts(cfg) -> dict:
     return _qcfg(cfg).get("texts") or {}
 
 
-def private_path(tid: str) -> Path:
+def _private_dir() -> Path:
     from . import youtube_transcripts
-    return youtube_transcripts.bites_dir() / "meta_topics" / "qa" / f"{tid}.json"
+    return youtube_transcripts.bites_dir() / "meta_topics" / "qa"
+
+
+def private_path(tid: str) -> Path:
+    return _private_dir() / f"{tid}.json"
 
 
 # ───────────── اختيار الفيديوهات ونصوصها ─────────────
@@ -96,9 +100,11 @@ def topic_videos(topic: dict, cfg, cap: int | None = None, skip=(), last_blocs=(
     def _key(v):
         return (-(scores.get(v.get("video_id"), 0) if scores else 0), -(v.get("minutes") or 0))
     by: dict[tuple, list[dict]] = {}
+    seen = set(skip)
     for v in sorted(topic.get("videos") or [], key=_key):
-        if v.get("video_id") in set(skip):
+        if v.get("video_id") in seen:
             continue
+        seen.add(v.get("video_id"))
         if scores and v.get("video_id") in scores and scores[v["video_id"]] < floor:
             low.append(v)
             continue
@@ -297,7 +303,12 @@ def gemini_topic_bites(topic: dict, data: dict, cfg, key: str, post=None,
                               scores=scores):
             if len(_covered(_answering(bites, cfg), "channel")) >= floor:
                 break
+            if gemini.exhausted():
+                break
             bites += _extract_video(v, topic, data, cfg, key, post, stats, failures, rows, extra=True)
+    if gemini.exhausted():
+        stats["gemini_quota"] = gemini.quota_reason()[:120]
+        return bites, failures, "gemini"
     stats["channels"] = len(_covered(bites, "channel"))
     stats["answer_channels"] = len(_covered(_answering(bites, cfg), "channel"))
     mark_actors(bites, cfg)
@@ -315,7 +326,7 @@ def retry_failed_bites(topic: dict, data: dict, cfg, key: str, qa: dict, post, c
     + استخراج كل فيديو في `retry_videos` من جديد. أثر الفيديوهات (qa.videos) والفشل يُحدَّثان لتلك الفيديوهات وحدها، فلا يُدفع
     Gemini ثانيةً لما نجح. المقاطع الجديدة تمرّ بالأصل والمقروء كما في الاستخراج الكامل؛ المحفوظ مرّ بها من قبل."""
     from . import gemini, meta_original
-    cached = load_bites_cache(topic, cfg, now)
+    cached = load_bites_cache(topic, cfg, now, date=data["date"])
     if cached:
         base = list(cached["bites"])
     else:
@@ -335,7 +346,7 @@ def retry_failed_bites(topic: dict, data: dict, cfg, key: str, qa: dict, post, c
         if gemini.exhausted():
             break
         v = by_id.get(vid) or {k: old_rows.get(vid, {}).get(k) for k in ("channel", "bloc", "minutes")} | {"video_id": vid}
-        new += _extract_video(v, topic, data, cfg, key, post, stats, failures, rows)
+        new += _extract_video(v, topic, data, cfg, key, post, stats, failures, rows, refresh=True)
     if gemini.exhausted():
         stats["gemini_quota"] = gemini.quota_reason()[:120]
     if new:
@@ -344,9 +355,10 @@ def retry_failed_bites(topic: dict, data: dict, cfg, key: str, qa: dict, post, c
         new = drop_read(new, cfg, stats)
     done = {r["video_id"] for r in rows}
     qa["videos"] = [r for r in qa.get("videos") or [] if r.get("video_id") not in done] + rows
-    qa["failures"] = [f for f in qa.get("failures") or [] if f.get("video_id") not in ids] + failures
+    qa["failures"] = [f for f in qa.get("failures") or [] if f.get("video_id") not in done] + failures
     qa["gemini_cost"] = stats["gemini_cost"]
-    qa["retried_videos"] = ids
+    qa["retried_videos"] = [r["video_id"] for r in rows]
+    qa.pop("bites_cached", None)
     qa.pop("retry_videos", None)
     bites = base + new
     qa["channels"] = len(_covered(bites, "channel"))
@@ -370,11 +382,11 @@ def _covered(bites: list[dict], field: str) -> set:
 
 
 def _extract_video(v: dict, topic: dict, data: dict, cfg, key: str, post, stats: dict,
-                   failures: list, rows: list, extra: bool = False) -> list[dict]:
+                   failures: list, rows: list, extra: bool = False, *, refresh: bool = False) -> list[dict]:
     """مقاطع فيديو واحد، ويُسجَّل في rows أثره (قناته وعدد مقاطعه وما رُفض وعطله) — فيديو بلا مقاطع كان بلا أثر إطلاقًا."""
-    from . import gemini_bites
     meta = video_meta(v["video_id"], data["date"])
-    res = gemini_bites.extract(v["video_id"], topic["title"], meta, cfg, key, post=post)
+    res, reused = reel_source_cache.extract(_private_dir(), v["video_id"], topic["title"],
+                                            meta, cfg, key, post, refresh=refresh)
     stats["gemini_cost"] = round(stats.get("gemini_cost", 0.0) + res.get("cost", 0.0), 4)
     stats["gemini_rejected"] = stats.get("gemini_rejected", 0) + len(res.get("rejected") or [])
     out = [{"video_id": v["video_id"], "channel": v.get("channel", ""), "bloc": v.get("bloc"),
@@ -396,6 +408,10 @@ def _extract_video(v: dict, topic: dict, data: dict, cfg, key: str, post, stats:
         # حلقة حجبها Gemini فقُسمت (القضية 2121): كم نافذة أُرسلت وكم بقيت محجوبة، أرقام وحدها
         row["split"] = {"windows": sum(1 for r in res["split"] if r["result"] != "split"),
                         "blocked": sum(1 for r in res["split"] if r["result"] == "blocked")}
+    if reused:
+        row["cached"] = True
+    if res.get("split") and not reel_source_cache.complete(res):
+        row["partial"] = True
     if extra:
         row["extra"] = True
     rows.append(row)
@@ -562,7 +578,17 @@ def _bites_cache_path(tid: str) -> Path:
     return private_path(tid).with_suffix(".bites.json")
 
 
-def load_bites_cache(topic: dict, cfg, now: datetime) -> dict | None:
+def _topic_signature(topic, cfg, rows, date):
+    inputs = []
+    if date:
+        for row in rows:
+            meta = video_meta(row["video_id"], date)
+            inputs.append([row["video_id"], meta.get("title"), str(meta.get("description") or "")[:1500],
+                           meta.get("duration_seconds"), meta.get("language")])
+    return reel_source_cache.topic_signature(topic, cfg, inputs)
+
+
+def load_bites_cache(topic: dict, cfg, now: datetime, *, date=None) -> dict | None:
     """مقاطع استُخرجت في محاولة سابقة فشل ما بعدها (قضية 1900): استخراجها نداء Gemini مدفوع لكل فيديو (~0.5$ للموضوع)، وإعادة
     الطلب كانت تدفعه ثانيةً لتعيد خطوة الأسئلة وحدها. تُقبل ما دامت أحدث من `bites_cache_hours`؛ 0 ← لا ذاكرة."""
     hours = float(_qcfg(cfg).get("bites_cache_hours", 0) or 0)
@@ -571,21 +597,27 @@ def load_bites_cache(topic: dict, cfg, now: datetime) -> dict | None:
     try:
         got = json.loads(_bites_cache_path(topic["id"]).read_text(encoding="utf-8"))
         at = datetime.fromisoformat(got["at"])
-        if (now - at).total_seconds() > hours * 3600 or not got.get("bites"):
+        if not 0 <= (now - at).total_seconds() < hours * 3600 or not got.get("bites"):
+            return None
+        if got.get("signature") != _topic_signature(topic, cfg, got["stats"].get("videos", []), date):
             return None
         return got
-    except (OSError, ValueError, KeyError, TypeError):
+    except (OSError, ValueError, KeyError, TypeError, AttributeError):
         return None
 
 
-def save_bites_cache(topic: dict, bites: list, failures: list, cfg, now: datetime, stats: dict | None = None) -> None:
+def save_bites_cache(topic: dict, bites: list, failures: list, cfg, now: datetime, stats: dict | None = None, *, date=None) -> None:
     if float(_qcfg(cfg).get("bites_cache_hours", 0) or 0) <= 0 or not bites:
+        return
+    if failures or any(row.get("partial") for row in (stats or {}).get("videos", [])):
         return
     try:
         path = _bites_cache_path(topic["id"])
         path.parent.mkdir(parents=True, exist_ok=True)
         # أثر الفيديوهات (قضية 1916) يُحفظ مع المقاطع، فلا تفقده محاولة تقرأ الذاكرة بلا نداء
-        path.write_text(json.dumps({"at": now.isoformat(), "bites": bites, "failures": failures,
+        signature = _topic_signature(topic, cfg, (stats or {}).get("videos", []), date)
+        path.write_text(json.dumps({"at": now.isoformat(), "signature": signature,
+                                    "bites": bites, "failures": failures,
                                     "stats": {k: v for k, v in (stats or {}).items() if k in ("videos", "channels")}},
                                    ensure_ascii=False),
                         encoding="utf-8")
@@ -1161,6 +1193,9 @@ def issue_body(topic: dict, data: dict, qa: dict, cfg, full_bites: list | None =
         if any(r.get("extra") for r in rows):
             line += t.get("videos_extra", " · جُرّبت {n} إضافية لقلة القنوات").format(
                 n=sum(1 for r in rows if r.get("extra")))
+        hits = len(rows) if qa.get("bites_cached") else sum(bool(r.get("cached")) for r in rows)
+        if hits:
+            line += f" · استُخدم تحليل محفوظ لـ {hits} فيديو"
         lines += ["", line]
     if qa.get("failures"):
         lines += ["", t.get("failures_header", "⚠️ فيديوهات لم تدخل:")]
@@ -1284,6 +1319,20 @@ def read_marks(body: str) -> dict:
 
 # ───────────── التنسيق ─────────────
 
+def source_trial(rows, questions, context, kept, limit):
+    """Measure the impact of a smaller first pass without changing the editor's choices."""
+    if limit <= 0 or len(rows) <= limit:
+        return {}
+    later = {r["video_id"] for r in rows[limit:]}
+    def affected(item):
+        b = kept[item["n"] - 1]
+        return item.get("selected") and ((b.get("original_of") or {}).get("video_id") or b.get("video_id")) in later
+
+    return {"limit": limit, "later_sources": len(later),
+            "selected_answers": sum(1 for q in questions for a in q["answers"] if affected(a)),
+            "selected_context": sum(1 for c in context if affected(c))}
+
+
 def public_bite(b: dict) -> dict:
     """ما يُحفظ في ملف الحالة العام: بلا ترجمة ولا كلام بلغته؛ الترجمة تُعرض في جسم القضية وحده (issue_body)."""
     return {k: b.get(k) for k in ("bite_id", "video_id", "channel", "bloc", "orientation", "speaker", "speaker_original",
@@ -1339,7 +1388,7 @@ def _process_topic(topic: dict, data: dict, cfg, client=None, fetch=None, now: d
             bites, failures, exhausted = retry_failed_bites(topic, data, cfg, key, qa, gemini_post, client, now)
             qa["source"] = "gemini"
         elif key:
-            cached = load_bites_cache(topic, cfg, now)
+            cached = load_bites_cache(topic, cfg, now, date=data["date"])
             if cached:
                 bites, failures, exhausted = cached["bites"], cached.get("failures") or [], False
                 qa.update(cached.get("stats") or {})
@@ -1351,7 +1400,7 @@ def _process_topic(topic: dict, data: dict, cfg, client=None, fetch=None, now: d
                 qa.update(stats)
                 qa.pop("bites_cached", None)
                 if not exhausted:
-                    save_bites_cache(topic, bites, failures, cfg, now, stats)
+                    save_bites_cache(topic, bites, failures, cfg, now, stats, date=data["date"])
             qa["source"] = "gemini"
         else:
             fetch = fetch or _real_fetch(cfg)
@@ -1456,6 +1505,11 @@ def _process_topic(topic: dict, data: dict, cfg, client=None, fetch=None, now: d
             b = actors[e["n"] - 1]
             kept.append(b)
             e.update(n=len(kept), bite_id=b["bite_id"])
+        qa.pop("source_trial", None)
+        if qa.get("source") == "gemini" and not retry and not qa.get("retried_videos"):
+            trial = source_trial(qa.get("videos") or [], questions, context, kept, int(q.get("observe_video_limit", 0)))
+            if trial:
+                qa["source_trial"] = trial
         # أفكار الكاريكاتير (9/12): من الأسئلة والإجابات المختارة نفسها؛ ملخصات عربية بلا كلام المتحدثين فتُحفظ في العام
         from . import reel_cartoon
         options = reel_cartoon.topic_options(topic["title"], titles, questions, kept, cfg, client)
