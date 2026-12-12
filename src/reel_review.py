@@ -8,7 +8,7 @@ from __future__ import annotations
 import logging
 from pathlib import Path
 
-from . import notify, review, stages, store
+from . import notify, reel_preview, review, stages, store
 
 log = logging.getLogger("trendnews.reel_review")
 
@@ -36,7 +36,11 @@ def build_body(draft: dict, cfg) -> str:
     # ريل أطول من حدّ Reels API الموثَّق (L1، Issue #1627): المراجع يعرف مسبقًا أن النشر قد يعود فيديو عاديًا
     if float(draft.get("duration_seconds") or 0) > int(t.get("reel_api_max_seconds", 90)):
         lines += [t["long_note"].format(max=int(t.get("reel_api_max_seconds", 90)))]
-    lines += ["", t["video"].format(url=base + draft.get("reel_file", ""))]
+    path = draft.get("reel_file") or ""
+    lines.append("")
+    if mobile := reel_preview.watch_url(path):
+        lines.append(f"▶️ [شاهد الفيديو على الهاتف]({mobile})")
+    lines.append(t["video"].format(url=base + path))
     if gif := draft.get("reel_gif"):
         lines.append(t["preview"].format(url=base + gif))
     lines.append("")
