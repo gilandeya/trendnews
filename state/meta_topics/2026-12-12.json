@@ -689,7 +689,1039 @@
     }
    ],
    "qa_requested_at": "2026-12-12T08:15:41.762993+00:00",
-   "selected_from": 2181
+   "selected_from": 2181,
+   "topic_issue": 2187,
+   "qa": {
+    "attempts": 1,
+    "at": "2026-12-12T08:17:35.156809+00:00",
+    "videos": [
+     {
+      "video_id": "_lAA4Ft0xyk",
+      "channel": "CNN Türk",
+      "bloc": "turkish",
+      "minutes": 79.2,
+      "bites": 10,
+      "rejected": 0
+     },
+     {
+      "video_id": "VF9ETkkpROg",
+      "channel": "العربية",
+      "bloc": "arabic",
+      "minutes": 28.9,
+      "bites": 10,
+      "rejected": 0
+     },
+     {
+      "video_id": "zRdzH2_PJyk",
+      "channel": "FRANCE 24",
+      "bloc": "french",
+      "minutes": 27.6,
+      "bites": 22,
+      "rejected": 0
+     },
+     {
+      "video_id": "jUXCYs8nORw",
+      "channel": "BBC News",
+      "bloc": "english",
+      "minutes": 11.0,
+      "bites": 9,
+      "rejected": 0
+     },
+     {
+      "video_id": "kyFhKHw5hu0",
+      "channel": "ערוץ 14",
+      "bloc": "israeli",
+      "minutes": 62.7,
+      "bites": 7,
+      "rejected": 0
+     },
+     {
+      "video_id": "9DjetITHxRc",
+      "channel": "TVBS新聞",
+      "bloc": "chinese",
+      "minutes": 30.2,
+      "bites": 1,
+      "rejected": 1,
+      "rejected_why": {
+       "المدة N ث خارج [N، N]": 1
+      }
+     },
+     {
+      "video_id": "S5vNsx5yfu8",
+      "channel": "BBC Persian",
+      "bloc": "persian",
+      "minutes": 30.2,
+      "bites": 0,
+      "rejected": 18,
+      "rejected_why": {
+       "ترجمة صوتية بلغة غير العربية فوق المتحدث": 18
+      }
+     }
+    ],
+    "video_scores": {
+     "jUXCYs8nORw": 3,
+     "VMhMu2g7zRY": 1,
+     "S5vNsx5yfu8": 2,
+     "psUVCdbDWGY": 1,
+     "Yrsbp9iQs7E": 3,
+     "aEdNxOsBwm0": 1,
+     "qHuASDjZfSw": 2,
+     "ffG3i3QSzOU": 3,
+     "JdEOhhsjaNA": 1,
+     "ZoKlhCRysyQ": 2,
+     "QN2sNGuN2XQ": 3,
+     "jD2U2YHXC2g": 3,
+     "c3VkXkZDCfk": 2,
+     "1VJxOXtY4rw": 3,
+     "_lAA4Ft0xyk": 3,
+     "1g0qbiUYHNE": 3,
+     "m_7-VHWLvBw": 2,
+     "34mJr4UQBew": 2,
+     "2lfPNw3CErI": 3,
+     "8VAX131M5r4": 3,
+     "qO1ojLC3Chc": 3,
+     "E5F4wCF2xGk": 3,
+     "FYFbUcxqRvI": 1,
+     "rcuen7I8ZrQ": 1,
+     "Juvfh2m4PtQ": 2,
+     "6AyMMaXsfo4": 2,
+     "hf3S7n0isD0": 2,
+     "zRdzH2_PJyk": 3,
+     "rCydvQxTl-Y": 2,
+     "1feRdWUlRwk": 2,
+     "nqT-GW2PlLY": 3,
+     "eQP9m12eop4": 2,
+     "RU6w8kU72hE": 3,
+     "uhWnZ4CEyGo": 2,
+     "a-w9JdeQbcQ": 3,
+     "i0g0hnmwG74": 2,
+     "ooa1QbckM9k": 2,
+     "wXrbxplD4TA": 2,
+     "DnT2SvygX8A": 3,
+     "sVXooKPGnVo": 3,
+     "9DjetITHxRc": 2,
+     "8CSz-2LZRQA": 2,
+     "rz-t2l9xuzM": 1,
+     "bXLGSKcij8M": 2,
+     "oR76REgF16M": 1,
+     "orpt80NCrUg": 0,
+     "RqRG0a-QgdM": 1,
+     "SVIIKCPUltc": 1,
+     "L4x3snIufVY": 1,
+     "xWxw3_oDaJQ": 1,
+     "T1tlUtz8084": 1,
+     "kyFhKHw5hu0": 2,
+     "qxpF_JsNVXo": 2,
+     "WRDm4XDlRZE": 2,
+     "YYMcClU0_y0": 2,
+     "-tWwmruVVYI": 3,
+     "xoM2d3Uo2xk": 2,
+     "Stg4fZc_Z1Y": 2,
+     "CloYPbf-dWs": 3,
+     "s3LRpSFsN_s": 2,
+     "pkDN8OCp0Kg": 2,
+     "otxAMYw85s8": 3,
+     "2knDZtpD37A": 1,
+     "8dzI1GxOLj4": 1,
+     "m86_XQkXLHg": 3,
+     "eFqyygPcKzw": 2,
+     "VF9ETkkpROg": 3,
+     "P9dmiMYidwM": 2,
+     "dZUK1DKvQOk": 1,
+     "JqURXUTW4CA": 2,
+     "pxaWGsd7PBk": 2,
+     "qBO-JVYSFk8": 2,
+     "mbANm7SlaVk": 1,
+     "nW5Oxb8dac4": 2,
+     "eqbajGsUgwc": 2,
+     "bhVCcC8J_ig": 2,
+     "QDSn-LNDuPA": 1,
+     "T1axSEOKKfk": 2,
+     "R5U2ACM3UVM": 2,
+     "5t-jtqkvp0k": 2,
+     "hF1rAeZHCOg": 3,
+     "6v-p-dyp6dk": 3,
+     "JdeepyNOLew": 3,
+     "00yix-VZscE": 2,
+     "EVaYXA1sB7k": 3,
+     "ZcwPAvhSq8g": 2,
+     "UbZbrBMJh7M": 1,
+     "gfHlhP3PmoE": 2,
+     "Ph4IGbHYg_E": 2,
+     "WMOdklJcf1M": 3,
+     "uqvlzx0V-lM": 2,
+     "qwZzc5l9cJ8": 1
+    },
+    "gemini_cost": 1.0423,
+    "gemini_rejected": 19,
+    "channels": 6,
+    "answer_channels": 4,
+    "originals": [
+     {
+      "bite_id": "_lAA4Ft0xyk:g2",
+      "source_channel": "",
+      "found": false,
+      "queries": [
+       "Kadriye Güçlü Sakarya İsrail Eisenkot",
+       "Kadriye Güçlü Sakarya Israel Eisenkot Netanyahu",
+       "Kadriye Güçlü Sakarya açıklama İsrail Eisenkot",
+       "Kadriye Güçlü Sakarya"
+      ],
+      "candidate": "pAYtLRUKUhk",
+      "candidates": [
+       "zCaNJiSdavk",
+       "1VJxOXtY4rw",
+       "pAYtLRUKUhk"
+      ],
+      "reason": "لم يُعثر على الكلام"
+     },
+     {
+      "bite_id": "VF9ETkkpROg:g179",
+      "source_channel": "",
+      "found": false,
+      "queries": [
+       "بيني غانتس يؤدي اليمين رئيسا للوزراء",
+       "בני גנץ נשבע כראש ממשלה",
+       "زياد حلبي"
+      ],
+      "candidate": "ag0Tiwug9e0",
+      "candidates": [
+       "7l8zHzCizN0",
+       "HwCJqMBzbCU",
+       "ag0Tiwug9e0"
+      ],
+      "reason": "لم يُعثر على الكلام"
+     },
+     {
+      "bite_id": "VF9ETkkpROg:g1222",
+      "source_channel": "",
+      "found": false,
+      "queries": [
+       "בני גנץ אייזנקוט הצבעה ממשלה נתניהו",
+       "Gantz Eisenkot Israeli government vote Netanyahu ends",
+       "عصمت منصور آيزنكوت الحكومة الإسرائيلية خطاب",
+       "عصمت منصور"
+      ],
+      "candidate": "Yf28h4Tunyg",
+      "candidates": [
+       "bHgOZUHB3NA",
+       "z9xwScQGMxg",
+       "Yf28h4Tunyg"
+      ],
+      "reason": "لم يُعثر على الكلام"
+     },
+     {
+      "bite_id": "VF9ETkkpROg:g1817",
+      "source_channel": "",
+      "found": false,
+      "queries": [
+       "يوسف جبارين الكنيست نتنياهو الانتخابات 50 مقعدا",
+       "يوسف جبارين خطاب الكنيست لا لحكومة نتنياهو",
+       "יוסף ג'ברין כנסת נתניהו בחירות 68 מנדטים",
+       "يوسف جبارين"
+      ],
+      "candidate": "A1VeR-7oLOQ",
+      "candidates": [
+       "Q9jx-ZV1NPw",
+       "dFi2ExHZrFk",
+       "A1VeR-7oLOQ"
+      ],
+      "reason": "لم يُعثر على الكلام"
+     }
+    ],
+    "originals_found": 0,
+    "read_dropped": 9,
+    "read_dropped_speakers": [
+     "زياد حلبي",
+     "عصمت منصور",
+     "كادرييه غوتشلو ساكاريا",
+     "يوسف جبارين"
+    ],
+    "source": "gemini",
+    "failures": [],
+    "not_analysts": {
+     "kind": 6
+    },
+    "unproven": 0,
+    "audit": {
+     "checked": 44,
+     "errors": 0,
+     "dropped": [
+      {
+       "bite_id": "zRdzH2_PJyk:g343",
+       "channel": "FRANCE 24",
+       "reason": "ملخّص النقطة ينسبها إلى شخص آخر: آيزنكوت"
+      }
+     ]
+    },
+    "plan": {
+     "attempts": [
+      {
+       "model": "claude-sonnet-5",
+       "stop_reason": "tool_use",
+       "bites": 33,
+       "rows": 5,
+       "raw_type": "list",
+       "answers": 22,
+       "bad_n": 0,
+       "error": ""
+      }
+     ]
+    },
+    "verify": {
+     "checked": 25,
+     "ok": 6,
+     "no_match": 1,
+     "failed": 18,
+     "no_text": 0,
+     "left": 6,
+     "audio_seconds": 428,
+     "skipped": "",
+     "unit_log": [
+      {
+       "unit": "_lAA4Ft0xyk@2730",
+       "seconds": 150,
+       "cut": true,
+       "kb": 0,
+       "sections": 0
+      },
+      {
+       "unit": "VF9ETkkpROg@852",
+       "seconds": 150,
+       "cut": true,
+       "kb": 0,
+       "sections": 0
+      },
+      {
+       "unit": "zRdzH2_PJyk@1008",
+       "seconds": 150,
+       "cut": true,
+       "kb": 0,
+       "sections": 0
+      },
+      {
+       "unit": "jUXCYs8nORw@846",
+       "seconds": 150,
+       "cut": true,
+       "kb": 0,
+       "sections": 0
+      },
+      {
+       "unit": "zRdzH2_PJyk@47",
+       "seconds": 150,
+       "cut": true,
+       "kb": 0,
+       "sections": 0
+      },
+      {
+       "unit": "zRdzH2_PJyk@711",
+       "seconds": 183,
+       "cut": false,
+       "kb": 5023,
+       "sections": 1
+      },
+      {
+       "unit": "kyFhKHw5hu0@2545",
+       "seconds": 104,
+       "cut": false,
+       "kb": 1536,
+       "sections": 1
+      },
+      {
+       "unit": "kyFhKHw5hu0@301",
+       "seconds": 162,
+       "cut": true,
+       "kb": 0,
+       "sections": 0
+      },
+      {
+       "unit": "kyFhKHw5hu0@1282",
+       "seconds": 162,
+       "cut": true,
+       "kb": 0,
+       "sections": 0
+      },
+      {
+       "unit": "kyFhKHw5hu0@2240",
+       "seconds": 162,
+       "cut": true,
+       "kb": 0,
+       "sections": 0
+      },
+      {
+       "unit": "kyFhKHw5hu0@499",
+       "seconds": 164,
+       "cut": true,
+       "kb": 0,
+       "sections": 0
+      },
+      {
+       "unit": "kyFhKHw5hu0@845",
+       "seconds": 186,
+       "cut": true,
+       "kb": 0,
+       "sections": 0
+      },
+      {
+       "unit": "jUXCYs8nORw@703",
+       "seconds": 117,
+       "cut": false,
+       "kb": 1536,
+       "sections": 1
+      },
+      {
+       "unit": "_lAA4Ft0xyk@2035",
+       "seconds": 117,
+       "cut": false,
+       "kb": 1781,
+       "sections": 1
+      },
+      {
+       "unit": "_lAA4Ft0xyk@2886",
+       "seconds": 94,
+       "cut": false,
+       "kb": 0,
+       "sections": 0
+      },
+      {
+       "unit": "zRdzH2_PJyk@344",
+       "seconds": 151,
+       "cut": true,
+       "kb": 0,
+       "sections": 0
+      },
+      {
+       "unit": "9DjetITHxRc@680",
+       "seconds": 168,
+       "cut": true,
+       "deadline": true,
+       "kb": 1024,
+       "sections": 0
+      },
+      {
+       "unit": "jUXCYs8nORw@137",
+       "seconds": 167,
+       "cut": true,
+       "deadline": true,
+       "kb": 1024,
+       "sections": 0
+      },
+      {
+       "unit": "zRdzH2_PJyk@468",
+       "seconds": 38,
+       "cut": true,
+       "deadline": true,
+       "kb": 0,
+       "sections": 0
+      },
+      {
+       "unit": "jUXCYs8nORw@393",
+       "seconds": 38,
+       "cut": true,
+       "deadline": true,
+       "kb": 0,
+       "sections": 0
+      }
+     ],
+     "cut_off": 15,
+     "units": 20,
+     "download_error": "ClipDownloadError: فشلت كل الدرجات: ERROR: ffmpeg exited with code 187",
+     "seconds": 480
+    },
+    "capped": 8,
+    "selected_seconds": 102.3,
+    "cartoon_options": [
+     {
+      "idea_ar": "آيزنكوت جالس على كرسي رئاسة الحكومة الإسرائيلية مبتسمًا (وسط الشاشة) ونتنياهو واقف خلف الكرسي يطل من فوق كتف آيزنكوت ويده على ظهر الكرسي (يمين الشاشة) وستة وزراء واقفون في صف يلتفتون نحو نتنياهو لا نحو آيزنكوت (يسار الشاشة)",
+      "basis_ar": "إجابة ظافر شاهين (1) أن الحكومة لا تختلف نوعيًا لوجود ستة وزراء من كابينت نتنياهو، مع إجابة ليز دوسيت (3) عن إلغاء جزء من التعديلات القضائية؛ المشهد يطرح السؤال ولا يحسمه",
+      "title_n": 1,
+      "title": "هل تنهي حكومة آيزنكوت فعلا حقبة نتنياهو؟",
+      "parts": [
+       {
+        "desc_ar": "آيزنكوت جالس على كرسي رئاسة الحكومة الإسرائيلية مبتسمًا",
+        "side": "center"
+       },
+       {
+        "desc_ar": "نتنياهو واقف خلف الكرسي يطل من فوق كتف آيزنكوت ويده على ظهر الكرسي",
+        "side": "right"
+       },
+       {
+        "desc_ar": "ستة وزراء واقفون في صف يلتفتون نحو نتنياهو لا نحو آيزنكوت",
+        "side": "left"
+       }
+      ]
+     },
+     {
+      "idea_ar": "نتنياهو متشبث بكلتا يديه بساق كرسي رئاسة الحكومة الإسرائيلية وهو يُسحب منه (يمين الشاشة) وملف ضخم مختوم يحمل شعار لجنة التحقيق في 7 أكتوبر يقترب منه، ونتنياهو يرمقه بقلق (يسار الشاشة)",
+      "basis_ar": "إجابة جين كوربين (8) أن تعهد آيزنكوت بلجنة تحقيق رسمية في 7 أكتوبر من أسباب استماتة نتنياهو، وإجابة تامار سيبوك (7) عن خشيته من كشف اتصالاته بقطر",
+      "title_n": 2,
+      "title": "لماذا يستميت نتنياهو للبقاء في السلطة؟",
+      "parts": [
+       {
+        "desc_ar": "نتنياهو متشبث بكلتا يديه بساق كرسي رئاسة الحكومة الإسرائيلية وهو يُسحب منه",
+        "side": "right"
+       },
+       {
+        "desc_ar": "ملف ضخم مختوم يحمل شعار لجنة التحقيق في 7 أكتوبر يقترب منه، ونتنياهو يرمقه بقلق",
+        "side": "left"
+       }
+      ]
+     },
+     {
+      "idea_ar": "آيزنكوت واقف على كفة ميزان راجحة فوقها مجموعة أكبر من النواب (يمين الشاشة) ونتنياهو على الكفة المرتفعة مع مجموعة أصغر من النواب، ينظر مندهشًا (يسار الشاشة) ونواب حريديم يقفون قرب كفة آيزنكوت ويتسلمون منه حزمة أوراق (وسط الشاشة)",
+      "basis_ar": "إجابة تامار سيبوك (4) وزياد حلبي (5) أن الثقة تتطلب أكثر من المعارضين لا 61 صوتًا، وإجابة جين كوربين (6) عن 54 مقابل 46، وإجابة ليز دوسيت (13) عن تنازلات للحريديم",
+      "title_n": 3,
+      "title": "كيف نال آيزنكوت ثقة الكنيست دون أغلبية 61؟",
+      "parts": [
+       {
+        "desc_ar": "آيزنكوت واقف على كفة ميزان راجحة فوقها مجموعة أكبر من النواب",
+        "side": "right"
+       },
+       {
+        "desc_ar": "نتنياهو على الكفة المرتفعة مع مجموعة أصغر من النواب، ينظر مندهشًا",
+        "side": "left"
+       },
+       {
+        "desc_ar": "نواب حريديم يقفون قرب كفة آيزنكوت ويتسلمون منه حزمة أوراق",
+        "side": "center"
+       }
+      ]
+     }
+    ],
+    "status": "ready",
+    "titles": [
+     "هل تنهي حكومة آيزنكوت فعلا حقبة نتنياهو؟",
+     "لماذا يستميت نتنياهو للبقاء في السلطة؟",
+     "كيف نال آيزنكوت ثقة الكنيست دون أغلبية 61؟"
+    ],
+    "questions": [
+     {
+      "text": "ما مدى اختلاف حكومة آيزنكوت عن حكومة نتنياهو السابقة؟",
+      "answers": [
+       {
+        "n": 1,
+        "fit": "direct",
+        "view": "لا فرق جوهري بين الحكومتين",
+        "side": "نتنياهو",
+        "view_count": 1,
+        "selected": true,
+        "bite_id": "_lAA4Ft0xyk:g2750"
+       },
+       {
+        "n": 8,
+        "fit": "weak",
+        "view": "يضع مصلحة الدولة فوق مصالحه",
+        "side": "آيزنكوت",
+        "view_count": 1,
+        "selected": false,
+        "bite_id": "zRdzH2_PJyk:g1048"
+       },
+       {
+        "n": 12,
+        "fit": "direct",
+        "view": "ألغى إصلاحات نتنياهو القضائية",
+        "side": "آيزنكوت",
+        "view_count": 1,
+        "selected": true,
+        "bite_id": "jUXCYs8nORw:g778"
+       }
+      ]
+     },
+     {
+      "text": "كيف تمكن آيزنكوت من حشد الأصوات اللازمة لنيل ثقة الكنيست؟",
+      "answers": [
+       {
+        "n": 4,
+        "fit": "direct",
+        "view": "التشكيل لا يحتاج 61 صوتا",
+        "view_count": 2,
+        "selected": true,
+        "bite_id": "zRdzH2_PJyk:g158"
+       },
+       {
+        "n": 3,
+        "fit": "direct",
+        "view": "التشكيل لا يحتاج 61 صوتا",
+        "view_count": 2,
+        "selected": true,
+        "bite_id": "VF9ETkkpROg:g872"
+       },
+       {
+        "n": 9,
+        "fit": "direct",
+        "view": "حشد 54 نائبا مقابل 46 لنتنياهو",
+        "side": "آيزنكوت",
+        "view_count": 1,
+        "selected": false,
+        "bite_id": "jUXCYs8nORw:g157"
+       }
+      ]
+     },
+     {
+      "text": "لماذا يقاوم نتنياهو تشكيل لجنة تحقيق مستقلة في أحداث 7 أكتوبر؟",
+      "answers": [
+       {
+        "n": 7,
+        "fit": "direct",
+        "view": "يخشى كشف اتصالاته بقطر",
+        "side": "نتنياهو",
+        "view_count": 1,
+        "selected": false,
+        "bite_id": "zRdzH2_PJyk:g846"
+       },
+       {
+        "n": 11,
+        "fit": "direct",
+        "view": "يقاومها ليبقى في السلطة",
+        "side": "نتنياهو",
+        "view_count": 1,
+        "selected": false,
+        "bite_id": "jUXCYs8nORw:g723"
+       },
+       {
+        "n": 2,
+        "fit": "weak",
+        "view": "انتقال من قاتل إلى أشد قسوة",
+        "side": "آيزنكوت",
+        "view_count": 1,
+        "selected": false,
+        "bite_id": "_lAA4Ft0xyk:g2906"
+       }
+      ]
+     },
+     {
+      "text": "ما العوامل التي رجحت كفة آيزنكوت على نتنياهو في نظر الإسرائيليين؟",
+      "answers": [
+       {
+        "n": 6,
+        "fit": "direct",
+        "view": "خطابه المعتدل يوحد الصفوف",
+        "side": "آيزنكوت",
+        "view_count": 1,
+        "selected": false,
+        "bite_id": "zRdzH2_PJyk:g814"
+       }
+      ]
+     },
+     {
+      "text": "ما التحديات التي تهدد تماسك حكومة آيزنكوت الهشة مستقبلا؟",
+      "answers": [
+       {
+        "n": 13,
+        "fit": "direct",
+        "view": "الضغط الخارجي المفرط قد يكسرها",
+        "side": "آيزنكوت",
+        "view_count": 1,
+        "selected": false,
+        "bite_id": "jUXCYs8nORw:g866"
+       },
+       {
+        "n": 5,
+        "fit": "direct",
+        "view": "تهديدات متكررة بالانسحاب داخليا",
+        "side": "آيزنكوت",
+        "view_count": 1,
+        "selected": false,
+        "bite_id": "zRdzH2_PJyk:g364"
+       },
+       {
+        "n": 10,
+        "fit": "direct",
+        "view": "تنازلات كبرى للأحزاب المتشددة",
+        "side": "آيزنكوت",
+        "view_count": 1,
+        "selected": false,
+        "bite_id": "jUXCYs8nORw:g413"
+       }
+      ]
+     }
+    ],
+    "context": [
+     {
+      "n": 14,
+      "selected": true,
+      "bite_id": "kyFhKHw5hu0:g2565"
+     },
+     {
+      "n": 15,
+      "selected": true,
+      "bite_id": "zRdzH2_PJyk:g67"
+     }
+    ],
+    "bites": [
+     {
+      "bite_id": "_lAA4Ft0xyk:g2750",
+      "video_id": "_lAA4Ft0xyk",
+      "channel": "CNN Türk",
+      "bloc": "turkish",
+      "orientation": "قريب من الحكومة",
+      "speaker": "ظافر شاهين",
+      "speaker_original": "Zafer Şahin",
+      "speaker_role": "صحفي وكاتب تركي",
+      "is_host": false,
+      "type": "opinion",
+      "start": 2750.0,
+      "end": 2771.0,
+      "summary_ar": "يؤكد الصحفي التركي ظافر شاهين أن حكومة آيزنكوت لا تختلف نوعيًا عن حكومة نتنياهو لوجود ستة وزراء عملوا سابقًا في كابينت نتنياهو.",
+      "setting": "studio",
+      "source_channel": "",
+      "voice": "analyst",
+      "original_of": null,
+      "heard": null,
+      "speaker_proof": "chyron",
+      "audited": true,
+      "on_screen": "partly",
+      "delivery": "own"
+     },
+     {
+      "bite_id": "_lAA4Ft0xyk:g2906",
+      "video_id": "_lAA4Ft0xyk",
+      "channel": "CNN Türk",
+      "bloc": "turkish",
+      "orientation": "قريب من الحكومة",
+      "speaker": "كادرييه غوتشلو ساكاريا",
+      "speaker_original": "Kadriye Güçlü Sakarya",
+      "speaker_role": "حقوقية تركية",
+      "is_host": false,
+      "type": "opinion",
+      "start": 2906.0,
+      "end": 2927.0,
+      "summary_ar": "ترى الحقوقية كادرييه غوتشلو ساكاريا أن لجنة التحقيق التي يعتزم آيزنكوت تشكيلها لا تهدف لحماية حقوق الإنسان بل لانتقاد عدم استخدام قسوة أشد.",
+      "setting": "studio",
+      "source_channel": "",
+      "voice": "analyst",
+      "original_of": null,
+      "heard": null,
+      "speaker_proof": "chyron",
+      "audited": true,
+      "on_screen": "partly",
+      "delivery": "own"
+     },
+     {
+      "bite_id": "VF9ETkkpROg:g872",
+      "video_id": "VF9ETkkpROg",
+      "channel": "العربية",
+      "bloc": "arabic",
+      "orientation": "سعودي",
+      "speaker": "زياد حلبي",
+      "speaker_original": "",
+      "speaker_role": "كبير مراسلي قناة العربية في القدس",
+      "is_host": false,
+      "type": "fact",
+      "start": 872.0,
+      "end": 910.0,
+      "summary_ar": "يوضح مراسل العربية الفارق القانوني في الكنيست الإسرائيلي بين النصاب المطلوب لتشكيل الحكومة والنصاب اللازم لإسقاطها.",
+      "setting": "studio",
+      "source_channel": "",
+      "voice": "analyst",
+      "original_of": null,
+      "heard": null,
+      "speaker_proof": "chyron",
+      "audited": true,
+      "on_screen": "partly",
+      "delivery": "own"
+     },
+     {
+      "bite_id": "zRdzH2_PJyk:g158",
+      "video_id": "zRdzH2_PJyk",
+      "channel": "FRANCE 24",
+      "bloc": "french",
+      "orientation": "فرنسي حكومي",
+      "speaker": "تامار سيبوك",
+      "speaker_original": "Tamar Sebok",
+      "speaker_role": "مراسلة صحيفة يديعوت أحرونوت الإسرائيلية في فرنسا",
+      "is_host": false,
+      "type": "fact",
+      "start": 158.0,
+      "end": 176.0,
+      "summary_ar": "تامار سيبوك توضح أن نيل الثقة للحكومة الإسرائيلية لا يتطلب 61 صوتا بل أكثر من عدد المعارضين.",
+      "setting": "studio",
+      "source_channel": "",
+      "voice": "analyst",
+      "original_of": null,
+      "heard": null,
+      "speaker_proof": "chyron",
+      "audited": true,
+      "on_screen": "most",
+      "delivery": "own"
+     },
+     {
+      "bite_id": "zRdzH2_PJyk:g364",
+      "video_id": "zRdzH2_PJyk",
+      "channel": "FRANCE 24",
+      "bloc": "french",
+      "orientation": "فرنسي حكومي",
+      "speaker": "تامار سيبوك",
+      "speaker_original": "Tamar Sebok",
+      "speaker_role": "مراسلة صحيفة يديعوت أحرونوت الإسرائيلية في فرنسا",
+      "is_host": false,
+      "type": "forecast",
+      "start": 364.0,
+      "end": 381.0,
+      "summary_ar": "تامار سيبوك تتوقع ضغوطا وتهديدات متكررة بالانسحاب داخل ائتلاف آيزنكوت للحصول على تنازلات.",
+      "setting": "studio",
+      "source_channel": "",
+      "voice": "analyst",
+      "original_of": null,
+      "heard": null,
+      "speaker_proof": "chyron",
+      "audited": true,
+      "on_screen": "most",
+      "delivery": "own"
+     },
+     {
+      "bite_id": "zRdzH2_PJyk:g814",
+      "video_id": "zRdzH2_PJyk",
+      "channel": "FRANCE 24",
+      "bloc": "french",
+      "orientation": "فرنسي حكومي",
+      "speaker": "تامار سيبوك",
+      "speaker_original": "Tamar Sebok",
+      "speaker_role": "مراسلة صحيفة يديعوت أحرونوت الإسرائيلية في فرنسا",
+      "is_host": false,
+      "type": "opinion",
+      "start": 815.28,
+      "end": 837.94,
+      "summary_ar": "تامار سيبوك تؤكد رغبة الإسرائيليين في إنهاء الصراعات الداخلية والتفافهم حول اعتدال آيزنكوت.",
+      "setting": "studio",
+      "source_channel": "",
+      "voice": "analyst",
+      "original_of": null,
+      "heard": true,
+      "speaker_proof": "chyron",
+      "audited": true,
+      "on_screen": "most",
+      "delivery": "own"
+     },
+     {
+      "bite_id": "zRdzH2_PJyk:g846",
+      "video_id": "zRdzH2_PJyk",
+      "channel": "FRANCE 24",
+      "bloc": "french",
+      "orientation": "فرنسي حكومي",
+      "speaker": "تامار سيبوك",
+      "speaker_original": "Tamar Sebok",
+      "speaker_role": "مراسلة صحيفة يديعوت أحرونوت الإسرائيلية في فرنسا",
+      "is_host": false,
+      "type": "opinion",
+      "start": 847.18,
+      "end": 869.6,
+      "summary_ar": "تامار سيبوك توضح خشية نتنياهو من لجنة تحقيق مستقلة تكشف تفاصيل اتصالاته بقطر.",
+      "setting": "studio",
+      "source_channel": "",
+      "voice": "analyst",
+      "original_of": null,
+      "heard": true,
+      "speaker_proof": "chyron",
+      "audited": true,
+      "on_screen": "most",
+      "delivery": "own"
+     },
+     {
+      "bite_id": "zRdzH2_PJyk:g1048",
+      "video_id": "zRdzH2_PJyk",
+      "channel": "FRANCE 24",
+      "bloc": "french",
+      "orientation": "فرنسي حكومي",
+      "speaker": "تامار سيبوك",
+      "speaker_original": "Tamar Sebok",
+      "speaker_role": "مراسلة صحيفة يديعوت أحرونوت الإسرائيلية في فرنسا",
+      "is_host": false,
+      "type": "opinion",
+      "start": 1048.0,
+      "end": 1075.0,
+      "summary_ar": "تامار سيبوك توضح أن ثقة الإسرائيليين بآيزنكوت نابعة من إعلاء مصلحة الدولة على مصالحه الشخصية.",
+      "setting": "studio",
+      "source_channel": "",
+      "voice": "analyst",
+      "original_of": null,
+      "heard": null,
+      "speaker_proof": "chyron",
+      "audited": true,
+      "on_screen": "most",
+      "delivery": "own"
+     },
+     {
+      "bite_id": "jUXCYs8nORw:g157",
+      "video_id": "jUXCYs8nORw",
+      "channel": "BBC News",
+      "bloc": "english",
+      "orientation": "بريطاني عام",
+      "speaker": "جين كوربين",
+      "speaker_original": "Jane Corbin",
+      "speaker_role": "صانعة أفلام وثائقية",
+      "is_host": false,
+      "type": "fact",
+      "start": 157.0,
+      "end": 179.0,
+      "summary_ar": "توضح جين كوربين أن غادي آيزنكوت أثبت قدرته على حشد 54 نائباً يهودياً مقابل 46 لبنيامين نتنياهو لنيل الثقة.",
+      "setting": "studio",
+      "source_channel": "",
+      "voice": "analyst",
+      "original_of": null,
+      "heard": null,
+      "speaker_proof": "chyron",
+      "audited": true,
+      "on_screen": "most",
+      "delivery": "own"
+     },
+     {
+      "bite_id": "jUXCYs8nORw:g413",
+      "video_id": "jUXCYs8nORw",
+      "channel": "BBC News",
+      "bloc": "english",
+      "orientation": "بريطاني عام",
+      "speaker": "ليز دوسيت",
+      "speaker_original": "Lyse Doucet",
+      "speaker_role": "كبيرة المراسلين الدوليين في بي بي سي",
+      "is_host": false,
+      "type": "opinion",
+      "start": 413.0,
+      "end": 440.0,
+      "summary_ar": "تبين ليز دوسيت أن غادي آيزنكوت اضطر لتقديم تنازلات كبرى للحريديم لكسب مقاعدهم وتأمين حكومته.",
+      "setting": "studio",
+      "source_channel": "",
+      "voice": "analyst",
+      "original_of": null,
+      "heard": null,
+      "speaker_proof": "chyron",
+      "audited": true,
+      "on_screen": "most",
+      "delivery": "own"
+     },
+     {
+      "bite_id": "jUXCYs8nORw:g723",
+      "video_id": "jUXCYs8nORw",
+      "channel": "BBC News",
+      "bloc": "english",
+      "orientation": "بريطاني عام",
+      "speaker": "جين كوربين",
+      "speaker_original": "Jane Corbin",
+      "speaker_role": "صانعة أفلام وثائقية",
+      "is_host": false,
+      "type": "opinion",
+      "start": 724.04,
+      "end": 749.18,
+      "summary_ar": "تفيد جين كوربين بأن تعهد غادي آيزنكوت بتشكيل لجنة تحقيق رسمية في أحداث 7 أكتوبر هو أحد أسباب استماتة بنيامين نتنياهو للبقاء في منصبه.",
+      "setting": "studio",
+      "source_channel": "",
+      "voice": "analyst",
+      "original_of": null,
+      "heard": true,
+      "speaker_proof": "chyron",
+      "audited": true,
+      "on_screen": "most",
+      "delivery": "own"
+     },
+     {
+      "bite_id": "jUXCYs8nORw:g778",
+      "video_id": "jUXCYs8nORw",
+      "channel": "BBC News",
+      "bloc": "english",
+      "orientation": "بريطاني عام",
+      "speaker": "ليز دوسيت",
+      "speaker_original": "Lyse Doucet",
+      "speaker_role": "كبيرة المراسلين الدوليين في بي بي سي",
+      "is_host": false,
+      "type": "fact",
+      "start": 776.5,
+      "end": 801.82,
+      "summary_ar": "تذكر ليز دوسيت أن الكنيست الإسرائيلي ألغى جزءاً أساسياً من التعديلات القضائية التي أقرها بنيامين نتنياهو وأشعلت الاحتجاجات.",
+      "setting": "studio",
+      "source_channel": "",
+      "voice": "analyst",
+      "original_of": null,
+      "heard": true,
+      "speaker_proof": "chyron",
+      "audited": true,
+      "on_screen": "most",
+      "delivery": "own"
+     },
+     {
+      "bite_id": "jUXCYs8nORw:g866",
+      "video_id": "jUXCYs8nORw",
+      "channel": "BBC News",
+      "bloc": "english",
+      "orientation": "بريطاني عام",
+      "speaker": "جين كوربين",
+      "speaker_original": "Jane Corbin",
+      "speaker_role": "صانعة أفلام وثائقية",
+      "is_host": false,
+      "type": "forecast",
+      "start": 866.0,
+      "end": 896.0,
+      "summary_ar": "تحذر جين كوربين من أن ممارسة ضغوط خارجية مفرطة على ائتلاف غادي آيزنكوت قد تفجره وتفرض انتخابات مبكرة.",
+      "setting": "studio",
+      "source_channel": "",
+      "voice": "analyst",
+      "original_of": null,
+      "heard": null,
+      "speaker_proof": "chyron",
+      "audited": true,
+      "on_screen": "most",
+      "delivery": "own"
+     },
+     {
+      "bite_id": "kyFhKHw5hu0:g2565",
+      "video_id": "kyFhKHw5hu0",
+      "channel": "ערוץ 14",
+      "bloc": "israeli",
+      "orientation": "يمين",
+      "speaker": "بنيامين نتنياهو",
+      "speaker_original": "בנימין נתניהו",
+      "speaker_role": "رئيس الوزراء الإسرائيلي المنتهية ولايته وزعيم المعارضة",
+      "is_host": false,
+      "type": "opinion",
+      "start": 2565.2,
+      "end": 2589.78,
+      "summary_ar": "نتنياهو يعتبر ابتهاج خصوم إسرائيل بتشكيل الحكومة دليلاً على إدراكهم لضعف آيزنكوت أمام حلفائه.",
+      "setting": "studio",
+      "source_channel": "",
+      "voice": "actor",
+      "original_of": null,
+      "heard": true,
+      "speaker_proof": "chyron",
+      "audited": true,
+      "on_screen": "most",
+      "delivery": "own"
+     },
+     {
+      "bite_id": "zRdzH2_PJyk:g67",
+      "video_id": "zRdzH2_PJyk",
+      "channel": "FRANCE 24",
+      "bloc": "french",
+      "orientation": "فرنسي حكومي",
+      "speaker": "غادي آيزنكوت",
+      "speaker_original": "Gadi Eisenkot",
+      "speaker_role": "رئيس الوزراء الإسرائيلي",
+      "is_host": false,
+      "type": "opinion",
+      "start": 67.0,
+      "end": 83.0,
+      "summary_ar": "آيزنكوت يشدد على حاجة إسرائيل لقيادة جديدة تطوي صفحة السابع من أكتوبر والانقسامات.",
+      "setting": "external",
+      "source_channel": "Knesset Channel",
+      "voice": "actor",
+      "original_of": null,
+      "heard": null,
+      "speaker_proof": "chyron",
+      "audited": true,
+      "on_screen": "most",
+      "delivery": "own"
+     }
+    ],
+    "error": "",
+    "extracted": 33,
+    "cost": {
+     "claude": {
+      "claude-haiku-5-5": 0.00942,
+      "claude-sonnet-5": 0.04553,
+      "claude-opus-5-5": 0.016
+     },
+     "gemini": 1.0423,
+     "proxy_bytes": 11715905
+    }
+   }
   },
   {
    "id": "74a8e89500d8",
