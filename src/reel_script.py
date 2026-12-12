@@ -1687,16 +1687,17 @@ def _clash_hook_line(hook_clash: dict | None, t: dict) -> str:
         cards=" ثم ".join(cards), text=hc.get("hook_text") or "")
 
 
-def storyboard_lines(draft: dict, cfg: Any) -> list[str]:
+def storyboard_lines(draft: dict, cfg: Any, *, visuals: dict[int, list[str]] | None = None) -> list[str]:
     """Compact review of the saved scene order, before the actual render."""
     script = draft["script"]
-    visuals: dict[int, list[str]] = {}
-    for entry in draft.get("broll_plan") or []:
-        if not isinstance(entry, dict) or not isinstance(entry.get("scene"), int):
-            continue
-        visual = str(entry.get("visual") or "").strip()
-        if visual:
-            visuals.setdefault(entry["scene"], []).append(visual)
+    if visuals is None:
+        visuals = {}
+        for entry in draft.get("broll_plan") or []:
+            if not isinstance(entry, dict) or not isinstance(entry.get("scene"), int):
+                continue
+            visual = str(entry.get("visual") or "").strip()
+            if visual:
+                visuals.setdefault(entry["scene"], []).append(visual)
     rows, elapsed, evidence, analysis = [], 0.0, None, None
 
     def cell(value: str, limit: int = 110) -> str:
