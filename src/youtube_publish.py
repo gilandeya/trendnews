@@ -836,7 +836,7 @@ def _reel_hook_lines(d: dict, texts: dict) -> list[str]:
     return out
 
 
-def _reel_broll_lines(d: dict, texts: dict, cfg=None) -> list[str]:
+def _reel_broll_lines(d: dict, texts: dict, cfg=None, *, visuals: dict | None = None) -> list[str]:
     """سطر لكل جملة راوٍ بما سيُرى خلفها (Issue #1452، R5d2): الوصف أو «صورة» للفارغ. مسودة بلا خطة لا تعرض شيئًا.
     جملة لها خريطة (المرحلة 4) تُعرض بما سيُرسم بعد التحقق نفسه الذي يجريه التركيب، أو بسبب تركها، فيعرف المراجع قبل الاعتماد."""
     plan = [p for p in d.get("broll_plan") or [] if isinstance(p, dict)]
@@ -873,6 +873,8 @@ def _reel_broll_lines(d: dict, texts: dict, cfg=None) -> list[str]:
             # صورة الشخص (22/11): الاسم الذي سمّته الخطة ويرد في الجملة يُعرض للمراجع، كما سيعرضه التركيب خلفها
             if person and reel_figures.name_in_sentence(person["name_ar"], str(p.get("text", "")), cfg):
                 tail = texts.get("broll_figure", "🧑 صورة {name}").format(name=person["name_ar"])
+        if visuals is not None and isinstance(p.get("scene"), int):
+            visuals.setdefault(p["scene"], []).append(tail)
         out.append(f"  {texts.get('broll_line', '').format(n=n, text=cut, tail=tail)}")
     return [*out, ""]
 
@@ -936,12 +938,15 @@ def _reel_item_lines(idx: int, d: dict, cfg) -> list[str]:
         only, labels = ("go1", "go3", "publish"), {"go3": texts.get("go3", ""), "publish": texts.get("publish", "")}
         narrator = reel_script.narrator_label(script, cfg)
         seconds = round(reel_script.estimate_seconds(script, cfg))
+        visuals: dict[int, list[str]] = {}
+        broll_lines = _reel_broll_lines(d, texts, cfg, visuals=visuals)
         out += [f"  {texts.get('script_meta', '').format(narrator=narrator, seconds=seconds)}",
                 *([f"  {long_note}"] if (long_note := _reel_long_note(seconds, cfg)) else []),
                 # ما صُرف حتى الآن على هذا الريل (costs)، قبل قرار التركيب الذي يضيف إليه
                 *([f"  {cost}"] if (cost := _reel_cost_line(d, cfg)) else []),
-                "", f"  {texts.get('timeline_header', '')}", "",
-                *reel_script.timeline_lines(script, cfg, d.get("hook_clash")), "",
+                "", *reel_script.storyboard_lines(d, cfg, visuals=visuals),
+                "<details>", f"<summary>{texts.get('timeline_header', '')}</summary>", "",
+                *reel_script.timeline_lines(script, cfg, d.get("hook_clash")), "", "</details>", "",
                 *_reel_clip_note_lines(d, script, texts),
                 *reel_advisory.review_lines(d),
                 *_reel_clash_lines(d, cfg),
@@ -950,7 +955,7 @@ def _reel_item_lines(idx: int, d: dict, cfg) -> list[str]:
                 *reel_quote.review_lines(d, cfg),
                 # كاريكاتير الهوك (23/11): الصورة ومربع غير معلَّم؛ لا يدخل الريل إلا بتعليمه
                 *_reel_cartoon_lines(d, cfg),
-                *_reel_broll_lines(d, texts, cfg),
+                *broll_lines,
                 *_reel_bg_lines(d, cfg, texts),
                 f"  {texts.get('edit_header', '')}", "",
                 *reel_script.edit_block(d["id"], script), "",

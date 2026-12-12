@@ -4499,10 +4499,23 @@ def _speech(text: str, voice: str, cfg, deps: Deps, tmp: Path, tag: str) -> tupl
         mp3 = tmp / f"{tag}_{k}.mp3"
         mp3.write_bytes(res["audio"])
         wav = tmp / f"{tag}_{k}.wav"
-        deps.run(_base("-i", str(mp3), "-af",
-                       f"{_tempo(cfg)}aresample={rcfg.get('audio_rate', 48000)},aformat=channel_layouts=stereo,{_loudnorm(cfg)},"
-                       f"apad=pad_dur={silence}",
-                       str(wav)))
+        filters = (f"{_tempo(cfg)}aresample={rcfg.get('audio_rate', 48000)},"
+                   f"aformat=channel_layouts=stereo,{_loudnorm(cfg)}")
+        natural_pause = (getattr(session, "provider", None) == "elevenlabs" and
+                         cfg.path("reel.tts.elevenlabs.balance_sentence_silence", False) and
+                         getattr(deps, "speech_pauses", None) is not None)
+        if natural_pause:
+            measured = tmp / f"{tag}_{k}_unpadded.wav"
+            deps.run(_base("-i", str(mp3), "-af", filters, str(measured)))
+            duration = float(deps.probe(measured) or 0)
+            tail = _narration_silence_tail(measured, duration, cfg, deps)
+            if tail > silence + 0.01:
+                duration_filter = f"atrim=end={_fmt(duration - tail + silence)}"
+            else:
+                duration_filter = f"apad=pad_dur={_fmt(max(silence - tail, 0))}"
+            deps.run(_base("-i", str(measured), "-af", duration_filter, str(wav)))
+        else:
+            deps.run(_base("-i", str(mp3), "-af", filters + f",apad=pad_dur={silence}", str(wav)))
         dur = deps.probe(wav)
         parts.append((tts.strip_tashkeel(sentence), float(dur or 0)))
         _record_pauses(parts[-1], wav, silence, cfg, deps)
@@ -4512,6 +4525,18 @@ def _speech(text: str, voice: str, cfg, deps: Deps, tmp: Path, tag: str) -> tupl
     audio = tmp / f"{tag}_audio.wav"
     deps.run(_base("-f", "concat", "-safe", "0", "-i", str(lst), "-c", "copy", str(audio)))
     return audio, parts
+
+
+def _narration_silence_tail(wav: Path, duration: float, cfg, deps: Deps) -> float:
+    """Only use silence measured at EOF, leaving all spoken samples intact."""
+    try:
+        pauses = deps.speech_pauses(wav, cfg) or []
+        for start, end in reversed(pauses):
+            if 0.08 <= start < end and abs(end - duration) <= 0.03 and start < duration:
+                return duration - start
+    except (OSError, ValueError, TypeError, subprocess.SubprocessError):
+        pass
+    return 0.0
 
 
 # وقفات كل جملة راوٍ بثواني ملفها {(نص الجملة المعروض، مدتها مقرّبة): [(بداية، نهاية)]} (قضية 2044). حالة عامة لا معامل لأن parts
@@ -4950,19 +4975,29 @@ def _prepare_crop(clip: dict, cfg, deps: Deps, scene: dict | None, notes: list |
     return crop
 
 
+def _split_screen_filter(w: int, h: int, cfg) -> str:
+    """احتفظ بحواف البث كاملة حتى لا يخرج المتحدث الجانبي من النافذة."""
+    color = cfg.path("brand.primary_color").lstrip("#")
+    return (f"scale={w}:{h}:force_original_aspect_ratio=decrease:force_divisible_by=2,"
+            f"pad={w}:{h}:(ow-iw)/2:(oh-ih)/2:color=0x{color},setsar=1")
+
+
 def _clip_scene(clip: dict, overlays: tuple[Path, Path], out: Path, cfg, deps: Deps, scene: dict | None = None,
                 notes: list | None = None, qframes: list | None = None) -> float:
     """المقطع يملأ الشاشة الرأسية باقتطاع ثابت (يتبع الوجه)، ثم الطبقة الثابتة، ثم طبقة الشريط تدخل من اليمين
     بتباطؤ في آخر الحركة: x = W×(1−p)^3 مع p من 0 إلى 1 خلال slide_seconds بعد انتهاء الانتقال (قبلها خارج الشاشة)."""
     rcfg = cfg.path("reel.render")
     w, h = rcfg["width"], rcfg["height"]
-    crop = _prepare_crop(clip, cfg, deps, scene, notes)
-    if crop["x"] is None:      # أبعاد المصدر مجهولة: المنتصف بتعبير يحسبه ffmpeg
+    crop = None if clip.get("split_screen") else _prepare_crop(clip, cfg, deps, scene, notes)
+    if crop is None:
+        clip["crop"] = {"source": "split_screen"}
+        cexpr = _split_screen_filter(w, h, cfg)
+    elif crop["x"] is None:      # أبعاد المصدر مجهولة: المنتصف بتعبير يحسبه ffmpeg
         cexpr = "crop=ih*9/16:ih:(iw-ih*9/16)/2:0"
         clip["crop"]["x"] = "center"
     else:
         cexpr = f"crop={crop['w']}:{crop['h']}:{crop['x']}:0"
-    if scene is not None and cfg.path("reel.render.band.cover") not in (True, False):
+    if crop is not None and scene is not None and cfg.path("reel.render.band.cover") not in (True, False):
         # الغطاء والشريط المعتم فقط حين في أسفل المقطع شريط أخبار أو لافتة (Issue #1408)؛ القرار يُحفظ للمراجعة
         cover = detect_cover(clip["file"], crop["x"], crop["w"], cfg, deps.frames)
         # Q3: حكم النموذج على بداية الرسوم يجعل الغطاء المعتم القائم يخفي الشريط ولو فاته الكاشف (v1 بلا قصّ جديد)
@@ -6798,6 +6833,10 @@ def _panel_crops(clip: dict, crop: dict, scene: dict, q, tile: tuple | None, fra
     ويضيف سطري التعليق (أشرطة أُزيلت، مصدر ضيق). يعيد (تعبير قصّ البلاطة أو None، تعبير قصّ الإطار)."""
     if clip.get("contained_portrait"):
         return ("null" if tile else None), "null"
+    if clip.get("split_screen"):
+        clip["crop"] = {"source": "split_screen", "panel_q": q, "tile_crop": None, "frame_crop": None}
+        tile_expr = _split_screen_filter(tile[2], tile[3], cfg) if tile else None
+        return tile_expr, _split_screen_filter(frame[2], frame[3], cfg)
     pc = cfg.path("reel.render.panel")
     channel = scene.get("channel_display", "")
     t = cfg.path("reel.render.texts")
@@ -7316,8 +7355,8 @@ def _panel_scene_once(members: list[tuple[int, dict]], clips: dict, out: Path, c
     prepared = []
     for k, (i, scene) in enumerate(members):
         clip = clips[i]
-        if clip.get("contained_portrait"):
-            crop = clip["crop"] = {"source": "contained_portrait"}
+        if clip.get("contained_portrait") or clip.get("split_screen"):
+            crop = clip["crop"] = {"source": "split_screen" if clip.get("split_screen") else "contained_portrait"}
         else:
             crop = _prepare_crop(clip, cfg, deps, scene, notes)
         tile_expr, frame_expr = _panel_crops(clip, crop, scene, scene.get("q"), lay["tiles"][k] if pop else None, lay["frame"],
@@ -7327,7 +7366,7 @@ def _panel_scene_once(members: list[tuple[int, dict]], clips: dict, out: Path, c
         if spark[k]:
             vend = spark[k]["close0"]
         graphics = (clip.get("crop") or {}).get("lower_graphics") or {}
-        separate_quote = bool((blink_active and (k in follow or k in hold))
+        separate_quote = bool(clip.get("split_screen") or (blink_active and (k in follow or k in hold))
                               or (graphics.get("source") not in (None, "none") and float(graphics.get("top", 1)) < 1))
         quote_options = {"quote_below_band": True} if separate_quote else {}
         overlays, qframes = _clip_layers(i, scene, clip, cfg, deps, tmp, speakers, notes, cover=False,
@@ -7848,7 +7887,7 @@ def _echo_scene(seq: list[dict], members: list[tuple[int, dict]], clips: dict, o
     layers: dict[int, tuple] = {}
     for i in dict.fromkeys(x["i"] for x in seq):
         clip, scene = clips[i], by_i[i]
-        crop = _prepare_crop(clip, cfg, deps, scene, notes)
+        crop = {} if clip.get("split_screen") else _prepare_crop(clip, cfg, deps, scene, notes)
         _, frame_expr = _panel_crops(clip, crop, scene, scene.get("q"), None, lay["frame"], cfg, deps, notes)
         fc = (clip.get("crop") or {}).get("frame_crop")
         # قصّ ثابت: القطع تُقتطع من الملف بأزمنتها فلا يصلح تعبير التتبّع المحسوب بأزمنة المقطع كاملًا
@@ -7988,7 +8027,7 @@ def _check_frame_faces(out: Path, spans: list, frame: tuple, members: list, clip
     times = [k / fps for k in range(len(boxes_list or []))]
     t = cfg.path("reel.render.texts")
     for i, a, b in spans:
-        if clips[i].get("audio_only"):
+        if clips[i].get("audio_only") or clips[i].get("split_screen"):
             continue
         idx = [k for k, tk in enumerate(times) if a <= tk <= b]
         lost = lost_spans([times[k] - a for k in idx], [boxes_list[k] for k in idx], int(frame[2]), int(frame[3]), cfg)
@@ -9246,7 +9285,7 @@ SCREEN_TOOL = {
     "description": "لكل لقطة: هل صاحب الكلام المسموع هو الشخص الظاهر يتكلم في الصورة؟",
     "input_schema": {"type": "object", "properties": {"frames": {"type": "array", "items": {
         "type": "object",
-        "properties": {"speaker_visible": {"type": "string", "enum": ["yes", "no", "unsure"]},
+        "properties": {"speaker_visible": {"type": "string", "enum": ["yes", "split", "no", "unsure"]},
                        "what": {"type": "string", "description": "ما تُظهره اللقطة في جملة قصيرة"}},
         "required": ["speaker_visible", "what"]}}},
         "required": ["frames"]},
@@ -9255,11 +9294,12 @@ SCREEN_TOOL = {
 
 def screen_verdict(frames: list, cfg) -> dict:
     """(دالة خالصة) حكم الصورة من أحكام اللقطات: shown إن ظهر المتكلم في min_shown منها فأكثر، absent إن غاب عن absent_share منها
-    فأكثر ولم يبلغ ظهوره min_shown، وإلا unsure (لا تغيير). يعيد {verdict، yes، no، n، what}."""
+    فأكثر ولم يبلغ ظهوره min_shown، وإلا unsure (لا تغيير). يشمل yes الظهور المؤكد في نافذة جانبية (split)."""
     sc = cfg.path("reel.render.screen_check") or {}
     rows = [f for f in frames or [] if isinstance(f, dict)]
     n = len(rows)
-    yes = sum(1 for f in rows if f.get("speaker_visible") == "yes")
+    split = sum(1 for f in rows if f.get("speaker_visible") == "split")
+    yes = split + sum(1 for f in rows if f.get("speaker_visible") == "yes")
     no = sum(1 for f in rows if f.get("speaker_visible") == "no")
     what = next((str(f.get("what") or "") for f in rows if f.get("speaker_visible") == "no"), "")
     verdict = "unsure"
@@ -9267,7 +9307,7 @@ def screen_verdict(frames: list, cfg) -> dict:
         verdict = "shown"
     elif n and no / n >= float(sc.get("absent_share", 0.5)):
         verdict = "absent"
-    return {"verdict": verdict, "yes": yes, "no": no, "n": n, "what": " ".join(what.split())[:120]}
+    return {"verdict": verdict, "yes": yes, "split": split, "no": no, "n": n, "what": " ".join(what.split())[:120]}
 
 
 def _screen_times(clip: dict, cfg) -> list[float]:
@@ -9285,7 +9325,7 @@ def _screen_check(script: dict, live: dict, cfg, deps: Deps, notes: list, meta: 
     """هل المتكلم في الصورة؟ (ريل a69df7faf228، 9/12): غفار ياقينجا (سي إن إن ترك) يتكلم والصورة لآيزنكوت على المنصة في لقطات الحدث؛
     فحص الوجه لا يعرف من الوجه، فأعاد قصّ النافذة على «أكبر وجه» (آيزنكوت) وعدّ الغياب 0%. وحكم Gemini في الاستخراج قال «most»، ومكتبة
     المقاطع الموثَّقة توثّق القائل بالصوت لا بالصورة. قبل بناء اللوحة يرى نموذج لقطات من داخل البوابة نفسها ويحكم لكل لقطة: هل الشخص
-    الظاهر يتكلم هو صاحب الكلام (بصفته وقناته)، أم لقطات حدث أو شخص آخر أو المتكلم في مربع صغير؟ غيابه ← صوته وصورته (audio_only في
+    الظاهر يتكلم هو صاحب الكلام (بصفته وقناته)، ولو في نافذة جانبية، أم لقطات حدث أو شخص آخر؟ غيابه ← صوته وصورته (audio_only في
     _audio_only_photos، وبلا صورة الحذف). لكل المقاطع المسمّاة بلا استثناء (الموثَّق في المكتبة أيضًا). عطل ← لا تغيير وسطر في السجل."""
     sc = cfg.path("reel.render.screen_check") or {}
     if not sc.get("enabled", False) or getattr(deps, "speaker_shown", None) is None:
@@ -9299,12 +9339,21 @@ def _screen_check(script: dict, live: dict, cfg, deps: Deps, notes: list, meta: 
         info = {"speaker": speaker, "role": scene.get("speaker_role", ""), "channel": scene.get("channel_display", ""),
                 "quote": scene.get("quote_arabic", "")}
         try:
-            v = screen_verdict(deps.speaker_shown(c["file"], _screen_times(c, cfg), info, cfg) or [], cfg)
+            times = _screen_times(c, cfg)
+            frames = deps.speaker_shown(c["file"], times, info, cfg) or []
+            if len(frames) != len(times) or not all(
+                    isinstance(f, dict) and f.get("speaker_visible") in ("yes", "split", "no", "unsure") for f in frames):
+                raise ValueError("أحكام اللقطات ناقصة أو غير صالحة")
+            v = screen_verdict(frames, cfg)
         except Exception as exc:  # noqa: BLE001 -- الفحص تحسين: عطله لا يغيّر شيئًا
             log.warning("تعذّر فحص ظهور المتكلم في مقطع %s: %s", scene.get("channel_display", ""), str(exc)[:120])
             continue
         rows.append({"point_id": scene.get("point_id", ""), **v})
-        if v["verdict"] == "absent":
+        if v["verdict"] == "shown" and v["split"]:
+            c["split_screen"] = True
+            notes.append(cfg.path("reel.render.texts.comment_screen_split").format(
+                speaker=speaker, channel=scene.get("channel_display", "")))
+        elif v["verdict"] == "absent":
             scene["audio_only"] = True
             notes.append(cfg.path("reel.render.texts.comment_screen_check").format(
                 speaker=speaker, channel=scene.get("channel_display", ""), what=v["what"] or "لقطات أخرى"))
@@ -10015,6 +10064,12 @@ def _assemble(script: dict, clips: dict, cfg, deps: Deps, tmp: Path, voice: str,
     stage_mark("speakers")
     clips, dead_scenes = _prune_mismatched(script, clips, cfg, deps, speakers if speakers is not None else {},
                                            notes if notes is not None else [], dropped if dropped is not None else [], meta)
+    if (draft and draft.get("meta_topic_id") and not draft.get("allow_audio_only_analysis")
+            and cfg.path("youtube.meta_topics.qa.visual_selection", False)):
+        analysis = [i for i, scene in enumerate(script["scenes"]) if i in clips
+                    and scene.get("kind") == "clip" and scene.get("role") != "context"]
+        if analysis and all(clips[i].get("audio_only") for i in analysis):
+            raise RuntimeError("كل الإجابات التحليلية الباقية صوت فقط. ارجع لاختيار الإجابات أو اعتمد الاستثناء هناك.")
     # ريل 1647a40f7337 (28/11): مقطع سياق سقط فبقي تمهيده يُقرأ بلا مقطع بعده؛ كلام السياق يُعاد على المقاطع الباقية قبل أي صوت
     from . import reel_context
     dead_scenes = set(dead_scenes) | reel_context.rebuild(script, clips, cfg, notes if notes is not None else [], meta)

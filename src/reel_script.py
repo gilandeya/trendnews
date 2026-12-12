@@ -1687,6 +1687,66 @@ def _clash_hook_line(hook_clash: dict | None, t: dict) -> str:
         cards=" ثم ".join(cards), text=hc.get("hook_text") or "")
 
 
+def storyboard_lines(draft: dict, cfg: Any, *, visuals: dict[int, list[str]] | None = None) -> list[str]:
+    """Compact review of the saved scene order, before the actual render."""
+    script = draft["script"]
+    if visuals is None:
+        visuals = {}
+        for entry in draft.get("broll_plan") or []:
+            if not isinstance(entry, dict) or not isinstance(entry.get("scene"), int):
+                continue
+            visual = str(entry.get("visual") or "").strip()
+            if visual:
+                visuals.setdefault(entry["scene"], []).append(visual)
+    rows, elapsed, evidence, analysis = [], 0.0, None, None
+
+    def cell(value: str, limit: int = 110) -> str:
+        value = " ".join(str(value).split())
+        if len(value) > limit:
+            value = value[:limit].rsplit(" ", 1)[0] + "…"
+        return value.replace("|", "&#124;").replace("<", "&lt;")
+
+    for i, (scene, duration) in enumerate(zip(script.get("scenes") or [], scene_durations(script, cfg))):
+        kind, role = scene.get("kind"), scene.get("role")
+        text = scene.get("text") or ""
+        source = ""
+        if kind in CLIP_KINDS:
+            if evidence is None:
+                evidence = elapsed
+            if analysis is None and kind == "clip" and role != "context":
+                analysis = elapsed
+            label = "مقتطف سياق" if role == "context" else ("مقتطف افتتاحي" if kind == "cold_open_clip" else "إجابة تحليلية")
+            heard = scene.get("quote_arabic") or "صوت المقتطف"
+            seen = "صورة أو بطاقة صوت" if scene.get("audio_only") else "فيديو المصدر مع شريط التعريف"
+            if url := video_link(scene):
+                source = f" · [المصدر]({url})"
+        elif kind == "narration":
+            label = {"opening": "تمهيد", "context": "سياق", "question": "سؤال التحليل", "quote": "اقتباس"}.get(role, "راوٍ")
+            heard = text
+            planned = list(dict.fromkeys(visuals.get(i, [])))
+            seen = "بطاقة السؤال" if role == "question" else ("مقترح: " + "، ".join(planned[:2]) if planned else "الخلفية المعتمدة")
+        elif kind == "title_card":
+            label, heard, seen = "الهوك", text, "عنوان الريل"
+            if draft.get("hook_cartoon"):
+                seen += " وكاريكاتير إن اعتُمد"
+        elif kind == "question":
+            label, heard, seen = "الختام", text, "بطاقة سؤال الختام"
+        elif kind == "outro":
+            label, heard, seen = "النهاية", "—", "بطاقة النهاية"
+        else:
+            elapsed += duration
+            continue
+        rows.append(f"| {_mmss(elapsed)} | {label} | {cell(heard) or '—'}{source} | {cell(seen)} |")
+        elapsed += duration
+    if not rows:
+        return []
+    first_evidence = _mmss(evidence) if evidence is not None else "لا يوجد مقتطف"
+    first_analysis = _mmss(analysis) if analysis is not None else "لا توجد إجابة"
+    return ["**معاينة ترتيب الريل**", "",
+            f"أول مقتطف مصدر **{first_evidence}** · أول إجابة تحليلية **{first_analysis}** · التوقيت تقديري قبل التركيب.", "",
+            "| من | المشهد | ما يُسمع أو يُكتب | ما يُرى |", "|---|---|---|---|", *rows, ""]
+
+
 def timeline_lines(script: dict, cfg: Any, hook_clash: dict | None = None) -> list[str]:
     t = cfg.path("reel.texts", {}) or {}
     clash_line = _clash_hook_line(hook_clash, t)

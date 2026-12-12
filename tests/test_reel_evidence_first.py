@@ -5,6 +5,7 @@ import subprocess
 import tempfile
 import unittest
 from pathlib import Path
+from types import SimpleNamespace
 from unittest.mock import patch
 
 from PIL import Image
@@ -78,6 +79,32 @@ class EvidenceFirstTests(unittest.TestCase):
                 self.assertEqual(reason, "")
                 self.assertEqual(script["scenes"][1]["role"], "opening")
                 self.assertEqual(script["scenes"][3]["point_id"], "first")
+
+    def test_writer_can_keep_essential_context_before_analysis_in_one_call(self):
+        questions = [{"text": "ما أثر إغلاق المعبر؟", "bite_ids": ["a"]}]
+        for needs_context in (True, False):
+            with self.subTest(needs_context=needs_context):
+                # An explicit request for context takes precedence even with a stray opening.
+                frame = {"context_first": needs_context, "opening": "أُغلق المعبر صباحًا.",
+                         "context": ["يمر عبر المعبر معظم غذاء المدينة."],
+                         "closing_question": "ما البدائل المتاحة؟"}
+                block = SimpleNamespace(type="tool_use", name=meta_script.CONTEXT_TOOL["name"], input=frame)
+                builder = meta_script.make_builder(
+                    "كيف يصل الغذاء؟", [], {}, questions, {"a": {"text_ar": "تأخرت الشاحنات."}},
+                    {"a": "first"}, ["أغلق المعبر صباحًا."], self.cfg)
+                info = {}
+                with patch.object(meta_script, "_create", return_value=SimpleNamespace(content=[block])) as create:
+                    script, reason = builder([{"point_id": "first"}], "female", info)
+                create.assert_called_once()
+                args = create.call_args.kwargs
+                self.assertIn("context_first", args["tools"][0]["input_schema"]["properties"])
+                self.assertIn("المصطلح المحوري", args["system"])
+                self.assertIn("تأخرت الشاحنات", args["messages"][0]["content"])
+                self.assertEqual(reason, "")
+                roles = [s.get("role") for s in script["scenes"]]
+                self.assertEqual(roles.index("context") < roles.index("question"), needs_context)
+                self.assertEqual("opening" in roles, not needs_context)
+                self.assertEqual([s["point_id"] for s in script["scenes"] if s["kind"] == "clip"], ["first"])
 
     def test_caption_sits_below_identification_band(self):
         layout = reel_render.quote_layout(self.cfg, "نص قصير")
