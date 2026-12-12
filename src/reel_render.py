@@ -4499,10 +4499,23 @@ def _speech(text: str, voice: str, cfg, deps: Deps, tmp: Path, tag: str) -> tupl
         mp3 = tmp / f"{tag}_{k}.mp3"
         mp3.write_bytes(res["audio"])
         wav = tmp / f"{tag}_{k}.wav"
-        deps.run(_base("-i", str(mp3), "-af",
-                       f"{_tempo(cfg)}aresample={rcfg.get('audio_rate', 48000)},aformat=channel_layouts=stereo,{_loudnorm(cfg)},"
-                       f"apad=pad_dur={silence}",
-                       str(wav)))
+        filters = (f"{_tempo(cfg)}aresample={rcfg.get('audio_rate', 48000)},"
+                   f"aformat=channel_layouts=stereo,{_loudnorm(cfg)}")
+        natural_pause = (getattr(session, "provider", None) == "elevenlabs" and
+                         cfg.path("reel.tts.elevenlabs.balance_sentence_silence", False) and
+                         getattr(deps, "speech_pauses", None) is not None)
+        if natural_pause:
+            measured = tmp / f"{tag}_{k}_unpadded.wav"
+            deps.run(_base("-i", str(mp3), "-af", filters, str(measured)))
+            duration = float(deps.probe(measured) or 0)
+            tail = _narration_silence_tail(measured, duration, cfg, deps)
+            if tail > silence + 0.01:
+                duration_filter = f"atrim=end={_fmt(duration - tail + silence)}"
+            else:
+                duration_filter = f"apad=pad_dur={_fmt(max(silence - tail, 0))}"
+            deps.run(_base("-i", str(measured), "-af", duration_filter, str(wav)))
+        else:
+            deps.run(_base("-i", str(mp3), "-af", filters + f",apad=pad_dur={silence}", str(wav)))
         dur = deps.probe(wav)
         parts.append((tts.strip_tashkeel(sentence), float(dur or 0)))
         _record_pauses(parts[-1], wav, silence, cfg, deps)
@@ -4512,6 +4525,18 @@ def _speech(text: str, voice: str, cfg, deps: Deps, tmp: Path, tag: str) -> tupl
     audio = tmp / f"{tag}_audio.wav"
     deps.run(_base("-f", "concat", "-safe", "0", "-i", str(lst), "-c", "copy", str(audio)))
     return audio, parts
+
+
+def _narration_silence_tail(wav: Path, duration: float, cfg, deps: Deps) -> float:
+    """Only use silence measured at EOF, leaving all spoken samples intact."""
+    try:
+        pauses = deps.speech_pauses(wav, cfg) or []
+        for start, end in reversed(pauses):
+            if 0.08 <= start < end and abs(end - duration) <= 0.03 and start < duration:
+                return duration - start
+    except (OSError, ValueError, TypeError, subprocess.SubprocessError):
+        pass
+    return 0.0
 
 
 # وقفات كل جملة راوٍ بثواني ملفها {(نص الجملة المعروض، مدتها مقرّبة): [(بداية، نهاية)]} (قضية 2044). حالة عامة لا معامل لأن parts

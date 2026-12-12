@@ -3103,6 +3103,7 @@ reel:
       # التقرير). previous_text/next_text يعطيان النموذج الجملتين المجاورتين في المشهد فتتصل النبرة.
       # false ← كما كان
       sentence_context: true
+      balance_sentence_silence: true
       # Creator (اشتراك صاحب المشروع 19/11) يسمح بـ192 kbps؛ الخطة المجانية وStarter بـ128 وحدها (رفضٌ ← Google وسطر السبب)
       output_format: mp3_44100_192
       # أصوات افتراضية متعددة اللغات (Sarah وGeorge) تعمل في الخطة المجانية. لصوت عربي من المكتبة: انسخ Voice ID من صفحة الصوت
