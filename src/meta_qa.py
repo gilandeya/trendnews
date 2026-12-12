@@ -996,6 +996,16 @@ def _cell(text: str) -> str:
     return " ".join(str(text or "").split()).replace("|", "\\|")
 
 
+AUDIO_ONLY_OVERRIDE = "- [ ] أوافق استثنائيًا على ريل كل إجاباته التحليلية صوت فقط <!-- maudio-only -->"
+
+
+def visual_status(bite: dict) -> str:
+    """Visibility evidence already gathered for this exact excerpt."""
+    if bite.get("delivery") == "read" or bite.get("on_screen") == "none":
+        return "audio_only"
+    return {"most": "visible", "partly": "partial"}.get(bite.get("on_screen"), "unknown")
+
+
 def issue_body(topic: dict, data: dict, qa: dict, cfg, full_bites: list | None = None,
                private_questions: list | None = None) -> str:
     """full_bites: المقاطع من الملف الخاص بترجمتها، بترتيب qa["bites"]؛ يُعرض منها سطر الترجمة تحت كل إجابة
@@ -1052,6 +1062,9 @@ def issue_body(topic: dict, data: dict, qa: dict, cfg, full_bites: list | None =
                          + f" <!-- mc:{b['bite_id']} -->")
         lines += [""] + boxes + [""]
     lines += [t.get("questions_header", "### ❓ الأسئلة والإجابات"), "", t.get("questions_explainer", ""), ""]
+    if _qcfg(cfg).get("visual_selection", False):
+        lines += ["حالة الصورة تقدير من فحص المقتطف عند الاستخراج. افتح المصدر عند التوقيت لمراجعتها.",
+                  AUDIO_ONLY_OVERRIDE, ""]
     # الصدى أُلغي (طلب صاحب المشروع 3/12): مطفأً لا يُعرض شيء منه ولو حمله موضوع استُخرج قبل الإلغاء
     use_echo = meta_echo.enabled(cfg)
     if use_echo and any(qu.get("echo") for qu in qa.get("questions") or []):
@@ -1103,6 +1116,11 @@ def issue_body(topic: dict, data: dict, qa: dict, cfg, full_bites: list | None =
                 seg_of = next((m.get("segments") for m in echo.get("masters") or [] if m.get("bite_id") == bid), None)
                 marked = master_marked((full_bites[a["n"] - 1].get("text_ar") or "").strip(), seg_of or [],
                                        mine.get(bid, []), t)
+            if _qcfg(cfg).get("visual_selection", False):
+                visual = full_bites[a["n"] - 1] if full_bites and a["n"] <= len(full_bites) else b
+                visual_label = {"visible": "🎥 يظهر غالبًا", "partial": "◐ يظهر جزئيًا؛ راجع صلاحية القصّ",
+                                "audio_only": "🎙️ صوت فقط", "unknown": "❔ ظهور المتحدث غير محسوم"}
+                extra.insert(0, visual_label[visual_status(visual)])
             row, who = _bite_row(k, b, dict(a, echo_role=role or None), t, full_bites, a["n"], extra, quote_text=marked)
             lines.append(row)
             boxes.append(_answer_box(k, qi, b, a, who, role, t, qa))
@@ -1260,7 +1278,8 @@ def read_marks(body: str) -> dict:
     context = [bid for m, bid in C_RE.findall(body or "") if m.lower() == "x"]
     cart = [int(k) for m, k in CART_RE.findall(body or "") if m.lower() == "x"]
     return {"title": hl[0] if hl else 0, "questions": sorted(qs), "answers": answers, "context": context,
-            "cartoon": cart[0] if cart else None}
+            "cartoon": cart[0] if cart else None,
+            "allow_audio_only_analysis": bool(re.search(r"(?im)^- \[x\] [^\n]*<!-- maudio-only -->[ \t]*$", body or ""))}
 
 
 # ───────────── التنسيق ─────────────
@@ -1269,7 +1288,7 @@ def public_bite(b: dict) -> dict:
     """ما يُحفظ في ملف الحالة العام: بلا ترجمة ولا كلام بلغته؛ الترجمة تُعرض في جسم القضية وحده (issue_body)."""
     return {k: b.get(k) for k in ("bite_id", "video_id", "channel", "bloc", "orientation", "speaker", "speaker_original",
                                   "speaker_role", "is_host", "type", "start", "end", "summary_ar", "setting", "source_channel",
-                                  "voice", "original_of", "heard", "speaker_proof", "audited")}
+                                  "voice", "original_of", "heard", "speaker_proof", "audited", "on_screen", "delivery")}
 
 
 def process_topic(topic: dict, data: dict, cfg, client=None, fetch=None, now: datetime | None = None,

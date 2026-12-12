@@ -10015,6 +10015,12 @@ def _assemble(script: dict, clips: dict, cfg, deps: Deps, tmp: Path, voice: str,
     stage_mark("speakers")
     clips, dead_scenes = _prune_mismatched(script, clips, cfg, deps, speakers if speakers is not None else {},
                                            notes if notes is not None else [], dropped if dropped is not None else [], meta)
+    if (draft and draft.get("meta_topic_id") and not draft.get("allow_audio_only_analysis")
+            and cfg.path("youtube.meta_topics.qa.visual_selection", False)):
+        analysis = [i for i, scene in enumerate(script["scenes"]) if i in clips
+                    and scene.get("kind") == "clip" and scene.get("role") != "context"]
+        if analysis and all(clips[i].get("audio_only") for i in analysis):
+            raise RuntimeError("كل الإجابات التحليلية الباقية صوت فقط. ارجع لاختيار الإجابات أو اعتمد الاستثناء هناك.")
     # ريل 1647a40f7337 (28/11): مقطع سياق سقط فبقي تمهيده يُقرأ بلا مقطع بعده؛ كلام السياق يُعاد على المقاطع الباقية قبل أي صوت
     from . import reel_context
     dead_scenes = set(dead_scenes) | reel_context.rebuild(script, clips, cfg, notes if notes is not None else [], meta)

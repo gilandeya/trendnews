@@ -4820,6 +4820,7 @@ youtube:
     # قضية الترشيح. false ← قضية الموضوع تبقى بلا أسئلة
     qa:
       enabled: true
+      visual_selection: true
       # مصدر المقاطع (موافقة صاحب المشروع 6/11): gemini يشاهد الفيديو من رابطه بلا بروكسي ويميّز المتحدثين بالشريط والوجه والصوت
       # (قياس gemini_probe: 29 من 31 قائلًا، انزياح ≤ 1 ث)؛ transcript = نص يوتيوب بالبروكسي ثم استخراج Claude. gemini بلا
       # GEMINI_API_KEY يرجع إلى transcript

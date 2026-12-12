@@ -794,6 +794,15 @@ def finalize(issue_number: int, body: str, cfg, client=None) -> int:
         review.comment(issue_number, t.get("nothing_marked", "⚠️ لم يُعلَّم سؤال بإجابة — علّم ثم أعد وسم `approved`."))
         review.remove_label(issue_number, "approved")
         return 0
+    visual_selection = cfg.path("youtube.meta_topics.qa.visual_selection", False)
+    allow_audio_only = visual_selection and marks.get("allow_audio_only_analysis", False)
+    if visual_selection and not allow_audio_only and all(meta_qa.visual_status(b) == "audio_only" for b in bites):
+        if "<!-- maudio-only -->" not in body:
+            review.update_issue_body(issue_number, body.rstrip() + "\n\n" + meta_qa.AUDIO_ONLY_OVERRIDE + "\n")
+        review.comment(issue_number, "⚠️ كل الإجابات التحليلية المختارة صوت فقط. "
+                       "اختر إجابة يظهر فيها المتحدث، أو علّم الاستثناء الصريح في القضية ثم أعد وسم `approved`.")
+        review.remove_label(issue_number, "approved")
+        return 0
     titles = list(priv.get("titles") or []) or [topic["title"]]
     title = titles[marks["title"]] if 0 <= marks["title"] < len(titles) else titles[0]
     ctx_bites = selected_context(marks, priv, bites)
@@ -804,6 +813,8 @@ def finalize(issue_number: int, body: str, cfg, client=None) -> int:
     facts = [b.get("summary_ar", "") for b in priv.get("bites") or [] if b.get("type") == "fact" and b.get("summary_ar")]
     facts = facts[: int(cfg.path("reel.script.v2.facts_max", 6))]
     draft = build_draft(topic, data, title, int(_scfg(cfg).get("hook_options", 3)))
+    if allow_audio_only:
+        draft["allow_audio_only_analysis"] = True
     brief = cartoon_brief(issue_number, marks, topic, cfg)
     if brief:
         draft["cartoon_brief"] = brief
