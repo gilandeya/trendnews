@@ -41,15 +41,37 @@ def coverage_lines(qa, excluded):
     return [*lines, ""]
 
 
+def repeated_closing(script):
+    """تجنّب تكرار سؤال التحليل ولو أضيفت كلمة مثل «مدينة» في الختام."""
+    import re
+
+    def key(scene):
+        text = _fold(scene.get("text") or "")
+        # «لمدينة تعز» و«لتعز» مع الحفاظ على حرف الجر والنفي والأرقام.
+        if len(text.split()) >= 5:
+            text = re.sub(r"(?<!\S)([لب]?)(?:مدينه|دوله|محافظه|منطقه) ", r"\1", text)
+        return text
+
+    scenes = script.get("scenes") or []
+    closing = next((key(s) for s in reversed(scenes) if s.get("kind") == "question"), "")
+    return bool(closing) and any(key(s) == closing for s in scenes
+                                 if s.get("kind") == "narration" and s.get("role") == "question")
+
+
 def writer_brief(bites, cfg):
     pace = cfg.path("reel.script.pacing") or {}
     n = len(speakers(bites))
     mode = ("تقرير منسوب لمصدر واحد. لا تصطنع مواجهة أو إجماعًا. انسب الادعاء لصاحبه."
             if n < 2 else "قارن ما يضيفه المتحدثون. ميّز التفسير من الشهادة ولا تصطنع خلافًا.")
     duration = sum(max(0, float(b.get("end") or 0) - float(b.get("start") or 0)) for b in bites)
+    timing = (f"استهدف بدء أول إجابة خلال {pace.get('first_answer_seconds', 15)} ثانية تشمل الهوك والتمهيد والسؤال، "
+              "إلا إذا استلزم فهمها سياقًا أطول. " if pace.get("enabled") else "")
     return (f"\nمجلس تحرير الريل. عدد الأسماء في الإجابات {n}. {mode} "
             f"زمن المقتطفات التحليلية نحو {duration:.0f} ثانية من هدف {pace.get('target_seconds', 95)} ثانية. "
             "محرر الأدلة يطابق وعد الهوك بأول جواب. لا تضف رقمًا أو دافعًا أو علاقة سببية لا يسندها المصدر. "
+            f"{timing}إن وصفت المقاطع أثرًا ولم تثبت الدافع، اسأل عن الأثر. ابحث عن مفارقة بين تفصيلين موثّقين "
+            "من الشهادات من دون اختراع علاقة سببية. اذكر المكان باسمه الصريح في السياق إذا احتاجه المشاهد للخريطة. "
+            "لا تكرر في الختام سؤال تحليل سبق أن أجاب عنه ضيف. "
             "كاتب السرد يفتح بتفصيل ملموس يثير سؤالًا، يشرح المصطلح والحدث، ثم ينتقل من المعلومة إلى أثرها على الناس. "
             "اجعل كل انتقال يضيف معلومة ولا تلخص المقطع مرتين. اربط الختام بتبعة محددة بقيت مفتوحة. "
             "المخرج يربط الكلام بما في المقاطع، ومحرر الصوت يختار جملًا قصيرة طبيعية للقراءة بنفس واحد. "
@@ -65,6 +87,8 @@ def review_lines(script, durations, cfg):
     n = len(speakers(s for _, s in answers))
     lines = ["**مجلس مراجعة السيناريو**",
              f"الأدلة · {len(answers)} مقطع إجابة من {n} اسم معروف. راجع وعد الهوك أمام المشهد {first + 1}."]
+    if repeated_closing(script):
+        lines.append("⚠️ سؤال الختام يكرر سؤال تحليل. افتح للمشاهد زاوية بقيت بلا جواب.")
     if n < 2:
         lines.append("الإسناد · قدّم المادة كتقرير منسوب، ولا توحِ بتعدد الشهادات.")
     if not any(s.get("role") in ("context", "opening") for s in scenes[:first]):
