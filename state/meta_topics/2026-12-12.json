@@ -2378,8 +2378,8 @@
    "selected_from": 2186,
    "topic_issue": 2194,
    "qa": {
-    "attempts": 0,
-    "at": "2026-12-13T15:31:28.373491+00:00",
+    "attempts": 1,
+    "at": "2026-12-13T16:38:32.472509+00:00",
     "videos": [
      {
       "video_id": "4nd2UYPGD_8",
@@ -2390,27 +2390,11 @@
       "rejected": 0
      },
      {
-      "video_id": "qHuASDjZfSw",
-      "channel": "CCTV中文",
-      "bloc": "chinese",
-      "minutes": 12.6,
-      "bites": 2,
-      "rejected": 0
-     },
-     {
       "video_id": "Z1Jy2pqVLsw",
       "channel": "العربية",
       "bloc": "arabic",
       "minutes": 18.0,
       "bites": 4,
-      "rejected": 0
-     },
-     {
-      "video_id": "WofHN7X80tQ",
-      "channel": "العربية",
-      "bloc": "arabic",
-      "minutes": 17.6,
-      "bites": 5,
       "rejected": 0
      },
      {
@@ -2428,6 +2412,24 @@
       "minutes": 4.3,
       "bites": 0,
       "rejected": 0
+     },
+     {
+      "video_id": "qHuASDjZfSw",
+      "channel": "CCTV中文",
+      "bloc": "chinese",
+      "minutes": 12.6,
+      "bites": 2,
+      "rejected": 0,
+      "cached": true
+     },
+     {
+      "video_id": "WofHN7X80tQ",
+      "channel": "العربية",
+      "bloc": "arabic",
+      "minutes": 17.6,
+      "bites": 5,
+      "rejected": 0,
+      "cached": true
      }
     ],
     "video_scores": {
@@ -2438,7 +2440,7 @@
      "4nd2UYPGD_8": 3,
      "e6Gs0fvcl8M": 1
     },
-    "gemini_cost": 0.2367,
+    "gemini_cost": 0.3058,
     "gemini_rejected": 0,
     "channels": 2,
     "answer_channels": 2,
@@ -2486,186 +2488,166 @@
     "failures": [],
     "unproven": 0,
     "audit": {
-     "checked": 13,
+     "checked": 8,
      "errors": 0,
-     "dropped": []
+     "dropped": [
+      {
+       "bite_id": "4nd2UYPGD_8:g168",
+       "channel": "العربية",
+       "reason": "ملخّص النقطة ينسبها إلى شخص آخر: مقدّم البرنامج"
+      },
+      {
+       "bite_id": "e6Gs0fvcl8M:g170",
+       "channel": "العربية",
+       "reason": "ملخّص النقطة ينسبها إلى شخص آخر: مقدّم البرنامج"
+      },
+      {
+       "bite_id": "WofHN7X80tQ:g191",
+       "channel": "العربية",
+       "reason": "ملخّص النقطة ينسبها إلى شخص آخر: مقدّم البرنامج"
+      },
+      {
+       "bite_id": "WofHN7X80tQ:g232",
+       "channel": "العربية",
+       "reason": "ملخّص النقطة ينسبها إلى شخص آخر: مقدّم البرنامج"
+      }
+     ]
     },
     "plan": {
      "attempts": [
       {
        "model": "claude-sonnet-5",
        "stop_reason": "tool_use",
-       "bites": 13,
-       "rows": 5,
+       "bites": 3,
+       "rows": 3,
        "raw_type": "list",
-       "answers": 14,
+       "answers": 3,
        "bad_n": 0,
        "error": ""
       }
      ]
     },
     "verify": {
-     "checked": 13,
-     "ok": 10,
-     "no_match": 2,
-     "failed": 1,
+     "checked": 2,
+     "ok": 1,
+     "no_match": 1,
+     "failed": 0,
      "no_text": 0,
      "left": 0,
-     "audio_seconds": 533,
+     "audio_seconds": 142,
      "skipped": "",
+     "audio_fallbacks": 1,
      "unit_log": [
       {
-       "unit": "e6Gs0fvcl8M@129",
-       "seconds": 71,
-       "cut": false,
-       "kb": 3328,
-       "sections": 1
-      },
-      {
-       "unit": "4nd2UYPGD_8@148",
-       "seconds": 71,
-       "cut": false,
-       "kb": 1570,
-       "sections": 1
-      },
-      {
-       "unit": "Z1Jy2pqVLsw@196",
-       "seconds": 217,
-       "cut": false,
-       "kb": 0,
-       "sections": 0
-      },
-      {
        "unit": "qHuASDjZfSw@1256",
-       "seconds": 228,
+       "seconds": 103,
        "cut": false,
-       "kb": 10752,
+       "kb": 5364,
        "sections": 1
       },
       {
-       "unit": "Z1Jy2pqVLsw@305",
-       "seconds": 280,
+       "unit": "qHuASDjZfSw@1305",
+       "seconds": 340,
        "cut": false,
-       "kb": 0,
-       "sections": 1
-      },
-      {
-       "unit": "WofHN7X80tQ@171",
-       "seconds": 304,
-       "cut": false,
-       "kb": 9129,
-       "sections": 1
+       "kb": 256,
+       "sections": 1,
+       "audio_fallback": true
       }
      ],
      "cut_off": 0,
-     "units": 6,
-     "download_error": "ClipDownloadError: فشلت كل الدرجات: ERROR: ffmpeg exited with code 187",
-     "seconds": 368
+     "units": 2,
+     "seconds": 448
     },
-    "capped": 8,
     "selected_seconds": 0.0,
-    "source_trial": {
-     "limit": 5,
-     "later_sources": 1,
-     "selected_answers": 0,
-     "selected_context": 0
-    },
     "cartoon_options": [
      {
-      "idea_ar": "قلعة القاهرة رمز تعز شامخة وسليمة وبوابتها مغلقة بإحكام (يمين الشاشة) وكبش اقتحام خشبي ضخم مكسور إلى نصفين وملقى أمام بوابة القلعة (يسار الشاشة)",
-      "basis_ar": "إجابة طه صالح (1) عن تشييع نحو 20 قتيلًا سقطوا في الهجوم على الجبهة الغربية، وإجابته (2) عن صد الجيش اليمني للهجوم",
+      "idea_ar": "مدينة تعز اليمنية مجسَّمة كقلعة صغيرة تلتف حولها سلسلة حديدية ضخمة تضيق عليها (وسط الشاشة) وحقائب سفر وأمتعة مكدّسة أمام أبواب البيوت المغلقة كأن أصحابها أُجبروا على الرحيل (يمين الشاشة) وطريق خارج من المدينة تمتد عليه آثار أقدام متجهة إلى البعيد (يسار الشاشة)",
+      "basis_ar": "إجابة طه صالح أن ميليشيا الحوثي تسعى لإلحاق أكبر ضرر بالمدنيين لإجبارهم على النزوح وترك منازلهم، وتحذيره من تشديد الحصار المستمر",
       "title_n": 1,
-      "title": "لماذا فشل هجوم الحوثيين الواسع على تعز؟",
+      "title": "لماذا تحاصر ميليشيا الحوثي مدينة تعز اليمنية؟",
       "parts": [
        {
-        "desc_ar": "قلعة القاهرة رمز تعز شامخة وسليمة وبوابتها مغلقة بإحكام",
-        "side": "right"
-       },
-       {
-        "desc_ar": "كبش اقتحام خشبي ضخم مكسور إلى نصفين وملقى أمام بوابة القلعة",
-        "side": "left"
-       }
-      ]
-     },
-     {
-      "idea_ar": "رقعة شطرنج عليها مجسم قلعة القاهرة وأمامه قطعة شطرنج مقلوبة بعد فشل هجومها (يمين الشاشة) وصف من قطع الشطرنج يستدير بعيدًا عن القلعة ويتجه نحو بيوت سكنية صغيرة في طرف الرقعة الآخر (يسار الشاشة)",
-      "basis_ar": "إجابتا طه صالح (2) و(3): الحوثيون يقصفون الأحياء الغربية لتعز بعد صد هجومهم، ويسعون إلى إلحاق أكبر ضرر بالمدنيين لإجبارهم على النزوح",
-      "title_n": 2,
-      "title": "ماذا يخطط الحوثيون بعد فشل هجومهم على تعز؟",
-      "parts": [
-       {
-        "desc_ar": "رقعة شطرنج عليها مجسم قلعة القاهرة وأمامه قطعة شطرنج مقلوبة بعد فشل هجومها",
-        "side": "right"
-       },
-       {
-        "desc_ar": "صف من قطع الشطرنج يستدير بعيدًا عن القلعة ويتجه نحو بيوت سكنية صغيرة في طرف الرقعة الآخر",
-        "side": "left"
-       }
-      ]
-     },
-     {
-      "idea_ar": "مدينة تعز تلتف حولها سلسلة حديدية غليظة مقفلة بقفل كبير (وسط الشاشة) وقدر طبخ فارغ وجرة ماء فارغة مقلوبة على عتبة بيت (يسار الشاشة) وحقائب سفر وفراش مربوط بحبل أمام باب بيت موصد يوحي بالنزوح (يمين الشاشة)",
-      "basis_ar": "إجابة طه صالح (4) في تحذيره من كارثة إنسانية مرتقبة بسبب تشديد الحصار، وإجابته (3) عن إجبار المدنيين على النزوح وترك منازلهم",
-      "title_n": 3,
-      "title": "كيف يدفع المدنيون في تعز ثمن حصار الحوثيين؟",
-      "parts": [
-       {
-        "desc_ar": "مدينة تعز تلتف حولها سلسلة حديدية غليظة مقفلة بقفل كبير",
+        "desc_ar": "مدينة تعز اليمنية مجسَّمة كقلعة صغيرة تلتف حولها سلسلة حديدية ضخمة تضيق عليها",
         "side": "center"
        },
        {
-        "desc_ar": "قدر طبخ فارغ وجرة ماء فارغة مقلوبة على عتبة بيت",
-        "side": "left"
+        "desc_ar": "حقائب سفر وأمتعة مكدّسة أمام أبواب البيوت المغلقة كأن أصحابها أُجبروا على الرحيل",
+        "side": "right"
        },
        {
-        "desc_ar": "حقائب سفر وفراش مربوط بحبل أمام باب بيت موصد يوحي بالنزوح",
+        "desc_ar": "طريق خارج من المدينة تمتد عليه آثار أقدام متجهة إلى البعيد",
+        "side": "left"
+       }
+      ]
+     },
+     {
+      "idea_ar": "مدينة تعز اليمنية على شكل مفتاح ضخم في نقطة التقاء ثلاثة طرق (وسط الشاشة) وطريق صاعد إلى سلسلة جبال المرتفعات الشمالية (يمين الشاشة) وطريق نازل إلى مضيق باب المندب تعبره سفن، وطريق متفرع إلى الساحل الجنوبي (يسار الشاشة)",
+      "basis_ar": "إجابة نيو شين تشون أن تعز ثالث كبرى مدن اليمن ومفترق طرق يربط المرتفعات الشمالية بباب المندب والساحل الجنوبي",
+      "title_n": 2,
+      "title": "ما سر الأهمية الإستراتيجية لمدينة تعز اليمنية؟",
+      "parts": [
+       {
+        "desc_ar": "مدينة تعز اليمنية على شكل مفتاح ضخم في نقطة التقاء ثلاثة طرق",
+        "side": "center"
+       },
+       {
+        "desc_ar": "طريق صاعد إلى سلسلة جبال المرتفعات الشمالية",
         "side": "right"
+       },
+       {
+        "desc_ar": "طريق نازل إلى مضيق باب المندب تعبره سفن، وطريق متفرع إلى الساحل الجنوبي",
+        "side": "left"
+       }
+      ]
+     },
+     {
+      "idea_ar": "ساعة رملية كبيرة في داخلها مدينة تعز اليمنية والرمل يتسرب منها (وسط الشاشة) وجالون ماء فارغ مقلوب وسلة خبز شبه خالية (يمين الشاشة) وصندوق إسعاف مغلق بقفل وسلسلة (يسار الشاشة)",
+      "basis_ar": "تحذير طه صالح من كارثة إنسانية مرتقبة في تعز بسبب تشديد الحوثيين للحصار المستمر، والساعة الرملية تعبّر عن خطر قادم لم يحدث بعد",
+      "title_n": 3,
+      "title": "هل تتجه تعز اليمنية نحو كارثة إنسانية؟",
+      "parts": [
+       {
+        "desc_ar": "ساعة رملية كبيرة في داخلها مدينة تعز اليمنية والرمل يتسرب منها",
+        "side": "center"
+       },
+       {
+        "desc_ar": "جالون ماء فارغ مقلوب وسلة خبز شبه خالية",
+        "side": "right"
+       },
+       {
+        "desc_ar": "صندوق إسعاف مغلق بقفل وسلسلة",
+        "side": "left"
        }
       ]
      }
     ],
-    "status": "retry_failed",
+    "status": "ready",
     "titles": [
-     "لماذا فشل هجوم الحوثيين الواسع على تعز؟",
-     "ماذا يخطط الحوثيون بعد فشل هجومهم على تعز؟",
-     "كيف يدفع المدنيون في تعز ثمن حصار الحوثيين؟"
+     "لماذا تحاصر ميليشيا الحوثي مدينة تعز اليمنية؟",
+     "ما سر الأهمية الإستراتيجية لمدينة تعز اليمنية؟",
+     "هل تتجه تعز اليمنية نحو كارثة إنسانية؟"
     ],
     "questions": [
      {
-      "text": "ما حصيلة الخسائر الميدانية لهجوم الحوثيين على الجبهة الغربية لتعز؟",
+      "text": "كيف ينعكس حصار ميليشيا الحوثي على الوضع الإنساني في تعز؟",
       "answers": [
        {
         "n": 1,
         "fit": "direct",
-        "view": "تشييع نحو 20 قتيلاً من الهجوم",
+        "view": "تحذير من كارثة إنسانية وشيكة",
         "view_count": 1,
         "selected": false,
-        "bite_id": "4nd2UYPGD_8:g168"
+        "bite_id": "Z1Jy2pqVLsw:g325"
        }
       ]
      },
      {
-      "text": "كيف ردت ميليشيا الحوثي بعد صد هجومها على تعز؟",
+      "text": "ما هدف ميليشيا الحوثي من استهداف المدنيين في تعز؟",
       "answers": [
        {
-        "n": 3,
+        "n": 2,
         "fit": "direct",
-        "view": "عادت لقصف الأحياء الغربية بالمسيرات والصواريخ",
-        "side": "الحوثيون",
-        "view_count": 1,
-        "selected": false,
-        "bite_id": "e6Gs0fvcl8M:g170"
-       }
-      ]
-     },
-     {
-      "text": "لماذا تستهدف ميليشيا الحوثي المدنيين وتجبرهم على النزوح في تعز؟",
-      "answers": [
-       {
-        "n": 4,
-        "fit": "direct",
-        "view": "إلحاق الضرر لإجبار الأهالي على النزوح",
-        "side": "الحوثيون",
+        "view": "إجبار المدنيين على النزوح",
         "view_count": 1,
         "selected": false,
         "bite_id": "e6Gs0fvcl8M:g214"
@@ -2673,45 +2655,21 @@
       ]
      },
      {
-      "text": "كيف يؤثر الحصار الحوثي على الوضع الإنساني والمعيشي في تعز؟",
+      "text": "ما الأهمية الإستراتيجية لمدينة تعز في خريطة الصراع اليمني؟",
       "answers": [
        {
-        "n": 2,
+        "n": 3,
         "fit": "direct",
-        "view": "أزمة غذاء خانقة تنذر بكارثة إنسانية",
+        "view": "مفترق طرق استراتيجي يربط المناطق",
         "view_count": 1,
         "selected": false,
-        "bite_id": "Z1Jy2pqVLsw:g325"
+        "bite_id": "qHuASDjZfSw:g1276"
        }
       ]
      }
     ],
     "context": [],
     "bites": [
-     {
-      "bite_id": "4nd2UYPGD_8:g168",
-      "video_id": "4nd2UYPGD_8",
-      "channel": "العربية",
-      "bloc": "arabic",
-      "orientation": "سعودي",
-      "speaker": "طه صالح",
-      "speaker_original": "طه صالح",
-      "speaker_role": "مراسل العربية في تعز",
-      "is_host": false,
-      "type": "fact",
-      "start": 167.92,
-      "end": 189.54,
-      "summary_ar": "تشييع نحو 20 قتيلاً سقطوا جراء هجوم الحوثيين وقصفهم الجبهة الغربية لمدينة تعز.",
-      "setting": "studio",
-      "source_channel": "",
-      "voice": "analyst",
-      "original_of": null,
-      "heard": true,
-      "speaker_proof": "chyron",
-      "audited": true,
-      "on_screen": "most",
-      "delivery": "own"
-     },
      {
       "bite_id": "Z1Jy2pqVLsw:g325",
       "video_id": "Z1Jy2pqVLsw",
@@ -2737,30 +2695,6 @@
       "delivery": "own"
      },
      {
-      "bite_id": "e6Gs0fvcl8M:g170",
-      "video_id": "e6Gs0fvcl8M",
-      "channel": "العربية",
-      "bloc": "arabic",
-      "orientation": "سعودي",
-      "speaker": "طه صالح",
-      "speaker_original": "طه صالح",
-      "speaker_role": "مراسل قناة العربية في تعز",
-      "is_host": false,
-      "type": "fact",
-      "start": 170.34,
-      "end": 189.0,
-      "summary_ar": "الحوثيون يقصفون الأحياء الغربية لمدينة تعز اليمنية بالقذائف والصواريخ عقب صد الجيش اليمني لهجومهم.",
-      "setting": "studio",
-      "source_channel": "",
-      "voice": "analyst",
-      "original_of": null,
-      "heard": true,
-      "speaker_proof": "chyron",
-      "audited": true,
-      "on_screen": "most",
-      "delivery": "own"
-     },
-     {
       "bite_id": "e6Gs0fvcl8M:g214",
       "video_id": "e6Gs0fvcl8M",
       "channel": "العربية",
@@ -2783,35 +2717,49 @@
       "audited": true,
       "on_screen": "most",
       "delivery": "own"
+     },
+     {
+      "bite_id": "qHuASDjZfSw:g1276",
+      "video_id": "qHuASDjZfSw",
+      "channel": "CCTV中文",
+      "bloc": "chinese",
+      "orientation": "صيني حكومي",
+      "speaker": "نيو شين تشون",
+      "speaker_original": "牛新春",
+      "speaker_role": "عميد معهد بحوث الدول العربية بجامعة نينغشيا الصينية",
+      "is_host": false,
+      "type": "fact",
+      "start": 1276.3,
+      "end": 1305.88,
+      "summary_ar": "يوضح نيو شين تشون الأهمية الإستراتيجية لمدينة تعز بوصفها ثالث كبرى مدن اليمن ومفترق طرق يربط المرتفعات الشمالية بباب المندب والساحل الجنوبي.",
+      "setting": "studio",
+      "source_channel": "",
+      "voice": "analyst",
+      "original_of": null,
+      "heard": true,
+      "speaker_proof": "chyron",
+      "audited": true,
+      "on_screen": "most",
+      "delivery": "own"
      }
     ],
     "error": "",
-    "extracted": 13,
+    "extracted": 3,
     "cost": {
      "claude": {
-      "claude-haiku-5-5": 0.00532,
-      "claude-sonnet-5": 0.05962,
-      "claude-opus-5-5": 0.02011
+      "claude-haiku-5-5": 0.0069,
+      "claude-sonnet-5": 0.07131,
+      "claude-opus-5-5": 0.03791
      },
-     "gemini": 0.37539999999999996,
-     "proxy_bytes": 26965357
+     "gemini": 0.44449999999999995,
+     "proxy_bytes": 32910048
     },
-    "retry_error": "⚠️ لم تُضف إجابة لمتحدث جديد. بقيت الأسئلة واختياراتك السابقة محفوظة.\n- CCTV中文 — لم يكتمل الفحص (2)\n- العربية — لم يصل مقطع جديد إلى فحص الصوت\nللمتابعة بالاختيارات السابقة، احذف سطر `/إعادة-التحقق` أو أزل علامة إعادة الفحص، ثم ضع `approved`.",
-    "retry_report": {
-     "sources": {
-      "qHuASDjZfSw": {
-       "unchecked": 2
-      },
-      "WofHN7X80tQ": {}
-     },
-     "audio_fallbacks": 1
-    },
-    "retry_videos": [
+    "requeued_at": "2026-12-13T16:36:38.940525+00:00",
+    "retried_videos": [
      "qHuASDjZfSw",
      "WofHN7X80tQ"
     ],
-    "diversity_retry": true,
-    "requeued_at": "2026-12-13T16:36:38.940525+00:00"
+    "audio_misses": {}
    }
   },
   {
