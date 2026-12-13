@@ -8,7 +8,7 @@ from src.config import load_config
 
 
 class AudioRecoveryTests(unittest.TestCase):
-    def simulate(self, primary, fallback="ok", budget=480, after=105):
+    def simulate(self, primary, fallback="ok", budget=480, after=105, independent=False):
         cfg = load_config()
         cfg.path("youtube.meta_topics.qa.verify").update(budget_seconds=budget, audio_retry_after=after)
         now = [0]
@@ -49,7 +49,8 @@ class AudioRecoveryTests(unittest.TestCase):
 
         deps = bite_audio.Deps(selfcheck=lambda cfg: (True, ""))
         with patch.object(meta_verify, "check_bite", return_value={"status": "no_match"}) as check:
-            stats = meta_verify.verify(bites, cfg, deps, launch=Job, clock=lambda: now[0], sleep=sleep)
+            stats = meta_verify.verify(bites, cfg, deps, launch=Job, clock=lambda: now[0], sleep=sleep,
+                                       independent=independent)
         self.assertIn("unit_log", stats, stats)
         return stats, events, check.call_count, bites
 
@@ -103,3 +104,32 @@ class AudioRecoveryTests(unittest.TestCase):
             Path(folder, "vsec_vid_1.mp4.part").write_bytes(b"x")
             with self.assertRaises(RuntimeError):
                 meta_verify.download_sections("vid", Path(folder), [(1, 5)], load_config())
+
+    def test_recheck_reports_timeout_and_duplicate_separately(self):
+        stats, _, _, bites = self.simulate("stall", "stall", budget=110, independent=True)
+        report = meta_qa._retry_report(bites, ["vid", "other"], stats, ["other"])
+        self.assertEqual(report["sources"], {"vid": {"timeout": 2}, "other": {"repeated": 1}})
+        note = meta_qa._retry_note(report, [])
+        self.assertIn("انتهت المهلة", note)
+        self.assertIn("المتحدث موجود", note)
+
+    def test_overlapping_margins_do_not_lose_both_answers(self):
+        cfg = load_config()
+        ranges_seen = []
+
+        def download(vid, out, ranges):
+            ranges_seen.extend(ranges)
+            return [(a, z, out / "sample") for a, z in ranges if a == 1305]
+
+        deps = bite_audio.Deps(download_sections=download, selfcheck=lambda cfg: (True, ""))
+        for independent in (True, False):
+            ranges_seen.clear()
+            bites = [dict(video_id="vid", start=a, end=z) for a, z in ((1276, 1305), (1325, 1358))]
+            with patch.object(meta_verify, "check_bite", return_value={"status": "ok", "t0": 1325, "t1": 1358}):
+                stats = meta_verify.verify(bites, cfg, deps, independent=independent)
+            if independent:
+                self.assertEqual(ranges_seen, [(1256, 1325), (1305, 1378)])
+                self.assertEqual((stats["ok"], stats["failed"]), (1, 1))
+                self.assertTrue(bites[1]["heard"])
+            else:
+                self.assertEqual(ranges_seen, [(1256, 1378)])

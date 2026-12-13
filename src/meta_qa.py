@@ -1348,17 +1348,19 @@ def public_bite(b: dict) -> dict:
                                   "voice", "original_of", "heard", "speaker_proof", "audited", "on_screen", "delivery")}
 
 
-def _retry_report(targets, ids, stats):
+def _retry_report(targets, ids, stats, repeated=()):
     """أعداد فقط، بلا نصوص المقاطع ولا أخطاء أدوات التنزيل."""
     report = {vid: {} for vid in ids}
+    for vid in repeated:
+        report[vid]["repeated"] = report[vid].get("repeated", 0) + 1
     for b in targets:
         vid = reel_council.source_id(b)
         if vid not in report:
             continue
         audio = b.get("audio") or {}
         status = audio.get("status")
-        if status == "failed" and audio.get("stage") == "download":
-            status = "download"
+        if status == "failed" and audio.get("stage") in ("download", "timeout"):
+            status = audio["stage"]
         elif status not in ("ok", "no_match", "no_text", "failed"):
             status = "unchecked"
         report[vid][status] = report[vid].get(status, 0) + 1
@@ -1368,7 +1370,8 @@ def _retry_report(targets, ids, stats):
 def _retry_note(report, rows):
     names = {r.get("video_id"): r.get("channel") for r in rows}
     lines = ["⚠️ لم تُضف إجابة لمتحدث جديد. بقيت الأسئلة واختياراتك السابقة محفوظة."]
-    labels = {"download": "تعذّر تنزيل المقطع قبل فحص الصوت", "no_match": "لم يطابق الصوت النص",
+    labels = {"repeated": "المتحدث موجود في الإجابات السابقة", "timeout": "انتهت المهلة قبل اكتمال تنزيل الصوت",
+              "download": "تعذّر تنزيل المقطع قبل فحص الصوت", "no_match": "لم يطابق الصوت النص",
               "failed": "تعذّر تحليل الصوت", "unchecked": "لم يكتمل الفحص", "no_text": "لا نص للمطابقة",
               "ok": "طابق الصوت النص"}
     for vid, counts in report.get("sources", {}).items():
@@ -1499,6 +1502,21 @@ def _process_topic(topic: dict, data: dict, cfg, client=None, fetch=None, now: d
             qa["audit"] = audit_stats
         if len(bites) < int(q.get("min_bites", 4)):
             raise RuntimeError(t.get("few_bites", "مقاطع قليلة عن الموضوع: {n}").format(n=len(bites)))
+        # طلب التنويع وحده: لا ندفع لإعادة التخطيط قبل إثبات متحدث إضافي.
+        diversity = qa.get("diversity_retry")
+        if diversity:
+            ids = before["retry_videos"]
+            known = reel_council.speakers(before.get("bites") or [])
+            candidates = [b for b in bites if reel_council.source_id(b) in ids]
+            targets = [b for b in candidates if reel_council.speakers([b]) - known]
+            repeated = [reel_council.source_id(b) for b in candidates if reel_council.speakers([b]) & known]
+            vs = meta_verify.verify(targets, cfg, independent=True) if targets and meta_verify.enabled(cfg) else {}
+            retry_report = _retry_report(targets, ids, vs, repeated)
+            verified = [b for b in targets if b.get("heard") and (b.get("audio") or {}).get("status") == "ok"]
+            if not verified:
+                raise RuntimeError("لم يثبت صوت متحدث جديد قبل التخطيط")
+            bites = [b for b in bites if reel_council.source_id(b) not in ids] + verified
+            actors = [b for b in actors if reel_council.source_id(b) not in ids]
         plan_info: dict = {}
         titles, questions, err = plan_questions(topic, bites, cfg, client, plan_info)
         qa["plan"] = plan_info
@@ -1507,13 +1525,8 @@ def _process_topic(topic: dict, data: dict, cfg, client=None, fetch=None, now: d
         qa.pop("audio_misses", None)
         # الخطوة «ب» (15/11): صوت المقاطع يُطابَق بكلامها قبل أن تُعرض، فما لا يُسمع كما كُتب لا يُختار ولا يُكتب له سيناريو
         if meta_verify.enabled(cfg):
-            targets = meta_verify.priority(questions, bites, actors)
-            if qa.get("diversity_retry"):
-                targets = [b for b in targets if not (b.get("heard") and (b.get("audio") or {}).get("status") == "ok")]
-                targets.sort(key=lambda b: reel_council.source_id(b) not in before["retry_videos"])
-            vs = meta_verify.verify(targets, cfg)
-            if qa.get("diversity_retry"):
-                retry_report = _retry_report(targets, before["retry_videos"], vs)
+            if not diversity:
+                vs = meta_verify.verify(meta_verify.priority(questions, bites, actors), cfg)
             qa["audio_misses"] = dict(Counter(b.get("channel") or "—" for b in bites + actors if meta_verify.unheard(b)))
             if (q.get("verify") or {}).get("drop_no_match", True):
                 for qu in questions:
