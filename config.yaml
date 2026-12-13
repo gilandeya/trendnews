@@ -5068,6 +5068,8 @@ youtube:
         # فستة معًا. video ← السلوك القديم (parallel فيديوهات وvideo_seconds).
         unit: section
         section_seconds: 150
+        # محاولة صوت واحدة للقسم نفسه عند فشل تنزيل الفيديو أو عدم وصول أي بيانات خلال هذه المدة. صفر لتعطيلها
+        audio_retry_after: 105
         # بعد section_seconds لا يُقطع تنزيل كُتب له بايت جديد في آخر stall_seconds، حتى hard_seconds (القضية 2108: نصف الوحدات
         # قُطع عند 150 ث فضاعت خاناتها). القطع الآن للعالق، وunit_log في qa.verify يحفظ مدة كل وحدة وما كُتب لها. 0 ← القطع عند المهلة كما كان
         stall_seconds: 45

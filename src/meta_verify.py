@@ -177,15 +177,22 @@ class _Child:
     """تنزيل أقسام فيديو واحد في عملية فرعية لها مجموعة عملياتها: تُقتل هي وffmpeg الذي يشغّله yt-dlp معًا عند المهلة (قتل العملية
     وحدها يترك ffmpeg ينزّل عبر البروكسي حتى آخر التشغيلة). تكتب نتيجتها بعد كل قسم، فالقتل يُبقي ما اكتمل."""
 
-    def __init__(self, vid: str, ranges: list, out: Path, argv: list | None = None):
+    def __init__(self, vid: str, ranges: list, out: Path, argv: list | None = None, *, audio_only=False):
         # قسم لكل وحدة (unit: section): أقسام الفيديو الواحد تنزل معًا فلكل منها ملف نتيجته
         self.result = Path(out) / (f"fetch_{vid}_{int(ranges[0][0])}.json" if len(ranges) == 1 else f"fetch_{vid}.json")
         self.out, self.vid, self.ranges = Path(out), vid, [list(r) for r in ranges]
         # «=» لأن معرّف يوتيوب قد يبدأ بشرطة فيقرؤه argparse خيارًا
         argv = argv or [sys.executable, "-m", "src.meta_verify", f"--fetch={vid}", f"--out={out}",
                         f"--ranges={json.dumps([list(r) for r in ranges])}", f"--result={self.result}"]
+        self.audio_only = audio_only
+        if audio_only:
+            argv = [*argv, "--audio-only"]
         self.proc = subprocess.Popen(argv, cwd=str(Path(__file__).resolve().parent.parent), start_new_session=True)
         self.killed = False
+
+    def retry_audio(self):
+        # لا تتشارك الأقسام المتوازية ملفات النتيجة أو أجزاء التنزيل السابق
+        return _Child(self.vid, self.ranges, Path(tempfile.mkdtemp(dir=self.out)), audio_only=True)
 
     def done(self) -> bool:
         return self.proc.poll() is not None
@@ -212,6 +219,8 @@ class _Child:
     def progress(self) -> int:
         """ما كُتب على القرص لأقسام هذه الوحدة حتى الآن (الأجزاء المؤقتة معها): التنزيل بمدى لا يبلّغ تقدّمه إلا بالقرص."""
         from . import reel_clips
+        if self.audio_only:
+            return reel_clips.written_bytes(self.out / f"sec_{self.vid}.m4a")
         return sum(reel_clips.written_bytes(self.out / f"vsec_{self.vid}_{int(r[0])}.mp4") for r in self.ranges)
 
     def kill(self) -> None:
@@ -332,6 +341,10 @@ def verify(targets: list[dict], cfg: Any, deps: bite_audio.Deps | None = None, l
         stall = float(v.get("stall_seconds") or 0)
         hard = float(v.get("hard_seconds") or 0)
         unit_log: list[dict] = []
+        retry_after = float(v.get("audio_retry_after") or 0)
+        if v.get("unit") != "section" or v.get("download", "clip") != "clip":
+            retry_after = 0
+        retried: set[str] = set()
 
         def over_limit(u: str, h: Any, now: float) -> bool:
             age = now - started[u]
@@ -362,8 +375,26 @@ def verify(targets: list[dict], cfg: Any, deps: bite_audio.Deps | None = None, l
                             finished[u] = _Local.failed(exc)
                     for u in list(running):
                         h = running[u]
+                        now = clock()
+                        done = h.done()
+                        expired = not done and over_limit(u, h, now)
+                        # لا نعيد ضبط مهلة القسم، ولا نقطع تنزيلًا وصلت منه بيانات.
+                        empty = not grown.get(u, (0,))[0] and now - started[u] >= retry_after
+                        if (retry_after > 0 and u not in retried and (done or empty)
+                                and hasattr(h, "retry_audio") and not h.sections()
+                                and now < min(deadline, started[u] + per_unit)):
+                            if not done:
+                                h.kill()
+                            if h.done() and not h.sections() and clock() < min(deadline, started[u] + per_unit):
+                                retried.add(u)
+                                grown.pop(u, None)
+                                try:
+                                    running[u] = h.retry_audio()
+                                except Exception as exc:  # noqa: BLE001
+                                    running[u] = _Local.failed(exc)
+                                continue
                         if not h.done():
-                            if not over_limit(u, h, clock()):
+                            if not expired:
                                 continue
                             h.kill()
                             cut.add(u)
@@ -379,7 +410,7 @@ def verify(targets: list[dict], cfg: Any, deps: bite_audio.Deps | None = None, l
                         if bite_audio._section_for(source, *window(b, wide)) is not None:
                             rec = check_bite(b, source, deps, cfg, tmp)
                         elif u in finished:
-                            rec = {"source": "meta_verify", "status": "failed",
+                            rec = {"source": "meta_verify", "status": "failed", "stage": "download",
                                    "error": ("تجاوز تنزيل قسمه مهلته" if u in cut else h.error())
                                    or "لا قسم منزَّل يغطي نافذة المقطع"}
                         else:
@@ -394,13 +425,22 @@ def verify(targets: list[dict], cfg: Any, deps: bite_audio.Deps | None = None, l
                         sleep(poll)
             finally:
                 # ما لم ينتهِ عند المهلة يُقتل (ومعه ffmpeg): لا تنزيل يبقى خلف الخطوة يستهلك البروكسي
+                # قد يصل آخر قسم قبل خروج العملية. تنظيفها بعد فحص كل مقاطعها لا يُحسب انقضاء مهلة.
+                waiting = {unit_of[id(b)] for b in pending}
                 for u, h in running.items():
                     h.kill()
-                    unit_log.append({"unit": u, "seconds": int(round(clock() - started[u])), "cut": True, "deadline": True,
-                                     "kb": int((grown.get(u) or (0, 0))[0] // 1024), "sections": len(h.sections())})
+                    if u in waiting:
+                        cut.add(u)
+                    log_unit(u, h, clock())
+                    if u in waiting:
+                        unit_log[-1]["deadline"] = True
                 handles = list(running.values()) + list(finished.values())
+                for row in unit_log:
+                    if row["unit"] in retried:
+                        row["audio_fallback"] = True
+                stats["audio_fallbacks"] = len(retried)
                 stats["unit_log"] = unit_log
-                stats["cut_off"] = len(running) + len(cut)
+                stats["cut_off"] = len(cut)
                 stats["units"] = len(units)
                 stats["audio_seconds"] = int(sum(b1 - a1 for h in handles for a1, b1, _ in h.sections()))
                 costs.add("proxy_bytes", sum(h.bytes() for h in handles))
@@ -432,7 +472,10 @@ def download_sections(vid: str, out: Path, ranges: list, cfg: Any, stats: dict |
     fallback = False
     if str(v.get("download", "clip")) == "audio":
         try:
-            got = bite_audio._real_download(vid, out, cfg, ranges)
+            got = [(a, b, f) for a, b, f in bite_audio._real_download(vid, out, cfg, ranges)
+                   if Path(f).is_file() and Path(f).stat().st_size]
+            if not got:
+                raise RuntimeError("لم يُنتج التنزيل قسمًا صوتيًا")
             for a, b, f in got:
                 stats["bytes"] = stats.get("bytes", 0) + (Path(f).stat().st_size if Path(f).exists() else 0)
                 if progress:
@@ -454,7 +497,8 @@ def download_sections(vid: str, out: Path, ranges: list, cfg: Any, stats: dict |
             if not stats.get("download_error"):
                 stats["download_error"] = _safe(exc)
             continue
-        hit = path if path.exists() else next(iter(sorted(out.glob(path.stem + ".*"))), None)
+        hit = next((f for f in [path, *sorted(out.glob(path.stem + ".*"))]
+                    if f.suffix not in (".part", ".ytdl") and f.is_file() and f.stat().st_size), None)
         if hit is None:
             continue
         got.append((a, b, hit))
@@ -472,6 +516,8 @@ def _fetch_main(args) -> int:
     """العملية الفرعية: تنزّل أقسام فيديو واحد وتكتب {sections, bytes, error} بعد كل قسم (كتابة ذرّية: الأب يقرأ أثناء التنزيل)."""
     from .config import load_config
     cfg = load_config()
+    if args.audio_only:
+        _vcfg(cfg).update(download="audio", fallback_video=False)
     result = Path(args.result)
     state: dict = {"sections": [], "bytes": 0, "error": ""}
     stats: dict = {}
@@ -505,6 +551,7 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--out", required=True)
     ap.add_argument("--ranges", required=True, help="JSON: [[بداية، نهاية]، …]")
     ap.add_argument("--result", required=True)
+    ap.add_argument("--audio-only", action="store_true")
     logging.basicConfig(level=logging.WARNING, format="%(levelname)s %(message)s")
     return _fetch_main(ap.parse_args(argv))
 
