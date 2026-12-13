@@ -1596,6 +1596,7 @@ class Deps:
     spoken_names: list = field(default_factory=list)
     # تشكيل كل عَلَم كما عرفه الريل أول مرة (21/11: «الحديدة» شُكّلت مختلفة بين مشهدين): {العلم بلا تشكيل: كلماته مشكولة}
     word_forms: dict = field(default_factory=dict)
+    speaker_names: tuple = ()
     # (ملف المقطع، نِسب العيّنات) ← (عرض المصدر، ارتفاعه، مراكز أكبر وجه أفقيًا لكل لقطة فيها وجه)
     faces: Callable[[Any, list], tuple[int, int, list[float]]] | None = None
     # (ملف المقطع، cfg) ← (عرض المصدر، ارتفاعه، إطارات رمادية، صناديق كل وجه في كل إطار) لاختيار الوجه المتكلم (Issue #1427)؛
@@ -3381,7 +3382,14 @@ def quote_frames(cfg, text: str, times: list[float], clip_seconds: float, tmp: P
         times = [times[min(f, len(times) - 1)] for f in firsts]
     p = _Pen(cfg, [], transparent=True)
     frames = [(_save(p.img, tmp / f"{tag}_empty.png"), max(times[0], 0.04))]
+    # لا تومض أداة ربط منفردة في مطلع السطر. أبقِ السطر السابق حتى يصل الاسم أو الفعل التالي.
     for j, (ln, shown) in enumerate(states):
+        words = layout[ln]["words"]
+        if mode == "word" and shown == 1 and len(words) > 1 and tts.strip_tashkeel(words[0]) in (
+                "من", "في", "عن", "مع", "ومع", "على", "إلى", "و", "أو", "ثم", "أن", "إن"):
+            path, duration = frames[-1]
+            frames[-1] = (path, duration + times[j + 1] - times[j])
+            continue
         end = times[j + 1] if j + 1 < len(times) else clip_seconds + 1.0
         frames.append((_save(frame_quote_state(cfg, layout, ln, shown), tmp / f"{tag}_{j:03d}.png"), max(end - times[j], 0.04)))
     return frames
@@ -3680,7 +3688,8 @@ def speech_edges(words: list, heard: list, env: list | None, cfg) -> dict | None
     lo0 = (float(prev_w[0]) + float(prev_w[1])) / 2 if prev_w else t0 - pad
     hi0 = t0 + min(share * first_dur, cap)
     lo1 = t1 - min(share * last_dur, cap)
-    hi1 = (float(next_w[0]) + float(next_w[1])) / 2 if next_w else t1 + pad
+    # لا نختار هبوطًا داخل الكلمة التالية ولو كان أهدأ من المسافة الفاصلة.
+    hi1 = min(float(next_w[0]), t1 + pad) if next_w else t1 + pad
     # الدخول في الكلمة الأولى أو الأخيرة لا يصح إلا حين يلتصق بها جارها: المفرِّغ حين لا يسمع فاصلًا يجعل حدّ الكلمتين واحدًا
     # فقد يكون الحدّ الحقيقي داخل كلمتنا (القضية 2116). أما بلا جار أو بفاصل مسموع فحدّ المفرِّغ نفسه آخر الكلام لا أوله،
     # وهبوط داخل الكلمة («as | well») ليس صمتًا: قطع «well» من آخر مقطع ندى بشير (ريل 6c8749f1fa47)
@@ -3842,6 +3851,35 @@ def saved_words(point: dict, dstart: float, seconds: float) -> list | None:
     return out or None
 
 
+def _guard_quote_tail(res: dict, quote: str, cfg) -> dict:
+    """لا يكفي عدد كلمات التفريغ لمدّ الاقتباس. نشترط نهاية مؤيدة بالنص وتوقيتًا متصلًا بلا تراكب."""
+    heard = res["heard"]
+    proposed = reel_clips.extend_tail(res, heard, cfg)
+    added = int(proposed.get("tail_extended") or 0)
+    if not added:
+        return proposed
+    # extend_tail يبحث بالتوقيت، وقد يتخطّى بهذا كلمة متراكبة أو يعيد كلمة مدتها صفر.
+    end = next((i for i, w in enumerate(heard) if w == res["words"][-1]), -1)
+    extra = proposed["words"][-added:]
+    following = heard[end + 1:end + 1 + added]
+    contiguous = (end >= 0 and extra == following and all(
+        prev[1] <= word[0] < word[1] for prev, word in zip(heard[end:end + added], following)))
+    next_index = end + 1 + added
+    if next_index < len(heard) and heard[next_index][0] < proposed["t1"]:
+        contiguous = False
+    # الكلمة الأخيرة وحدها قد تكون حرف جر شائعًا. نشترط آخر وحدتين وفق تطبيع المطابقة نفسه.
+    han = bool(reel_clips._HAN.search(quote))
+    expected = reel_clips._alignment_tokens(quote, han)
+    actual = reel_clips._alignment_tokens(" ".join(w[2] for w in extra), han)
+    exact = cfg.path("reel.render.exact") or {}
+    sim, min_len = float(exact.get("word_similarity", 1)), int(exact.get("word_min_len", 3))
+    anchored = len(actual) >= 2 and len(expected) >= 2 and all(
+        reel_clips.word_close(a, b, sim, min_len) for a, b in zip(expected[-2:], actual[-2:]))
+    if not contiguous or proposed.get("tail_unheard") or not anchored:
+        return dict(res, tail_unheard=res["tail_missing"])
+    return proposed
+
+
 def _exact_align(file: Path, lang: str | None, point: dict, cfg, deps: Deps, diag: dict | None = None,
                  words: list | None = None) -> tuple[dict | None, str]:
     """تفريغ كلمات الملف ومطابقة الاقتباس الأصلي (Q13). يعيد (نتيجة align_quote بثواني الملف، "") أو (None، السبب)؛ لا يرفع أبدًا.
@@ -3873,7 +3911,7 @@ def _exact_align(file: Path, lang: str | None, point: dict, cfg, deps: Deps, dia
         return None, text
     # هوك المواجهة (8/11) يقتطع جملة من داخل الاقتباس فيحتاج كل الكلمات المسموعة بجوارها لا كلمات الاقتباس وحدها
     res["heard"] = [(float(w[0]), float(w[1]), str(w[2])) for w in words]
-    return reel_clips.extend_tail(res, res["heard"], cfg), ""
+    return _guard_quote_tail(res, point.get("quote_original") or "", cfg), ""
 
 
 def _exact_apply(clip: dict, scene: dict, point: dict, dstart: int, wstart: int, wend: int, is_approx: bool, cfg, deps: Deps,
@@ -4408,7 +4446,8 @@ def _fetch_clips(script: dict, draft: dict, cfg, deps: Deps, tmp: Path, notes: l
             ex = clips[i].get("exact") or {}
             if notes is not None and ex.get("tail_extended"):
                 notes.append(cfg.path("reel.render.texts.comment_tail_extended").format(
-                    channel=scene.get("channel_display", ""), n=ex["tail_extended"]))
+                    channel=scene.get("channel_display", ""), n=ex["tail_extended"])
+                    + " ⚠️ استمع إلى نهاية الاقتباس للتأكد من اكتمال الجملة وعدم تداخل صوت آخر.")
             if notes is not None and ex.get("tail_unheard"):
                 notes.append(cfg.path("reel.render.texts.comment_tail_unheard").format(
                     channel=scene.get("channel_display", ""), n=ex["tail_unheard"]))
@@ -4480,7 +4519,14 @@ def _speech(text: str, voice: str, cfg, deps: Deps, tmp: Path, tag: str) -> tupl
     latin_on = bool(cfg.path("reel.tts.latin_names.enabled")) and session is not None and session.multilingual()
     wavs, parts = [], []
     # ريل 1913: أسماء الأشخاص الأجنبية تُنطق برسمها الأصلي، و21/11: الأرقام بالكلمات؛ المعروض (parts أدناه) كما هو
-    lines = [tts.spoken_line(sentence, nouns, cfg, latin=latin_on) for sentence in sentences]
+    from .reel_pronunciation import spoken_names
+    lines = []
+    # لا يُستبدل طه بتهجئة لاتينية ولو أخطأ نموذج التشكيل في تصنيف الاسم.
+    speech_nouns = [n for n in nouns or [] if "طه" not in tts.strip_tashkeel(n.get("text") or "").split()]
+    names = list(nouns or []) + [{"text": name, "kind": "person"} for name in getattr(deps, "speaker_names", ())]
+    for sentence in sentences:
+        spoken, used = tts.spoken_line(sentence, speech_nouns, cfg, latin=latin_on)
+        lines.append((spoken_names(spoken, names, forms, cfg), used))
     for k, sentence in enumerate(sentences):
         spoken, used = lines[k]
         seen = getattr(deps, "spoken_names", None)
@@ -4989,7 +5035,7 @@ def _clip_scene(clip: dict, overlays: tuple[Path, Path], out: Path, cfg, deps: D
     crop = None if clip.get("split_screen") else _prepare_crop(clip, cfg, deps, scene, notes)
     if crop is None:
         clip["crop"] = {"source": "split_screen"}
-        cexpr = _split_screen_filter(w, h, cfg)
+        cexpr = _mixed_screen_filter(w, h, clip.get("speaker_shots") or [], cfg)
     elif crop["x"] is None:      # أبعاد المصدر مجهولة: المنتصف بتعبير يحسبه ffmpeg
         cexpr = "crop=ih*9/16:ih:(iw-ih*9/16)/2:0"
         clip["crop"]["x"] = "center"
@@ -6435,6 +6481,12 @@ def _scene_layers(pieces: list[dict], cfg, tmp: Path, i: int,
     w, h = int(cfg.path("reel.render.width")), int(cfg.path("reel.render.height"))
     side = int((reel_cartoon.ccfg(cfg).get("cast") or {}).get("side", 60))
     imgs = [Image.open(p["file"]).convert("RGBA") for p in pieces]
+    # أزل الهامش الشفاف المشترك دون تغيير مواضع الطبقات النسبية.
+    boxes = [box for im in imgs if (box := im.getbbox())]
+    if boxes and len({im.size for im in imgs}) == 1:
+        bounds = (min(b[0] for b in boxes), min(b[1] for b in boxes),
+                  max(b[2] for b in boxes), max(b[3] for b in boxes))
+        imgs = [im.crop(bounds) for im in imgs]
     cx, cy, cw, ch = reel_cartoon.canvas_box(imgs[0].size, (side, int(band[0]), w - side, int(band[1])))
     sc = cw / max(imgs[0].size[0], 1)
     out = []
@@ -6908,6 +6960,50 @@ def _screen_camera(clip, sw, sh, content, frame_crop, keys, cuts, cfg):
     return keys
 
 
+def _speaker_shots(clip, times, frames, cfg):
+    """Only crop shots bounded by local scene cuts and corroborated by the existing screen check."""
+    from statistics import median
+
+    follow = cfg.path("reel.render.crop.follow") or {}
+    need = max(2, int(follow.get("confirm_samples", 2)))
+    if not follow.get("enabled") or sum(f["speaker_visible"] == "yes" for f in frames) < need:
+        return []
+    end = float(clip.get("seconds") or 0)
+    cuts = [t for t in _follow_cuts(clip, _scene_cuts(clip["file"], cfg)) if 0 < t < end]
+    if not cuts:
+        return []
+    samples = [(_scene_time(clip, t), f) for t, f in zip(times, frames)]
+    if any(t is None for t, _ in samples):
+        return []
+    shots = []
+    for start, stop in zip([0.0, *cuts], [*cuts, end]):
+        group = [(t, f) for t, f in samples if start <= t < stop]
+        if len(group) < need or any(f["speaker_visible"] != "yes" for _, f in group):
+            continue
+        if group[-1][0] - group[0][0] < float(follow.get("confirm_seconds", 0.6)):
+            continue
+        xs = [f.get("center_x") for _, f in group]
+        if any(type(x) not in (int, float) or not 0 < x < 1 for x in xs):
+            continue
+        if max(xs) - min(xs) > float(follow.get("deadzone", 0.15)):
+            continue
+        shots.append((start, stop, round(median(xs), 4)))
+    return shots
+
+
+def _mixed_screen_filter(w, h, shots, cfg):
+    """Preserve both edges for graphics, split screens and inconclusive shots."""
+    full = _split_screen_filter(w, h, cfg)
+    if not shots:
+        return full
+    intervals = [(f"gte(t,{_fmt(a)})*lt(t,{_fmt(b)})", x) for a, b, x in shots]
+    enabled = "+".join(test for test, _ in intervals)
+    center = "+".join(f"({test})*{x}" for test, x in intervals)
+    return (f"split[whole][speaker];[whole]{full}[wide];"
+            f"[speaker]crop=w='min(iw,ih*{w}/{h})':h=ih:x='iw*({center})-ow/2':y=0,{full}[detail];"
+            f"[wide][detail]overlay=enable='{enabled}'")
+
+
 def _panel_crops(clip: dict, crop: dict, scene: dict, q, tile: tuple | None, frame: tuple, cfg, deps: Deps, notes: list) -> tuple:
     """قصّ المقطع لبلاطته وإطاره البارز (P2c-1): يكشف الأشرطة السوداء (content_box على لقطات deps.frames) وشريط الأخبار الأصلي
     (has_bottom_graphics على اللقطات مقصوصةً إلى المحتوى، فيُقصّ ارتفاع الصورة إلى panel.ticker_crop من أعلاها) ثم fit_crop لكل مقاس بمركز نافذة المتكلم
@@ -6918,7 +7014,10 @@ def _panel_crops(clip: dict, crop: dict, scene: dict, q, tile: tuple | None, fra
     if clip.get("split_screen"):
         clip["crop"] = {"source": "split_screen", "panel_q": q, "tile_crop": None, "frame_crop": None}
         tile_expr = _split_screen_filter(tile[2], tile[3], cfg) if tile else None
-        return tile_expr, _split_screen_filter(frame[2], frame[3], cfg)
+        shots = clip.get("speaker_shots") or []
+        if shots:
+            clip["crop"]["speaker_shots"] = shots
+        return tile_expr, _mixed_screen_filter(frame[2], frame[3], shots, cfg)
     pc = cfg.path("reel.render.panel")
     channel = scene.get("channel_display", "")
     t = cfg.path("reel.render.texts")
@@ -7980,6 +8079,9 @@ def _echo_scene(seq: list[dict], members: list[tuple[int, dict]], clips: dict, o
         _, frame_expr = _panel_crops(clip, crop, scene, scene.get("q"), None, lay["frame"], cfg, deps, notes)
         fc = (clip.get("crop") or {}).get("frame_crop")
         # قصّ ثابت: القطع تُقتطع من الملف بأزمنتها فلا يصلح تعبير التتبّع المحسوب بأزمنة المقطع كاملًا
+        if clip.get("speaker_shots"):
+            # Echo fragments restart at t=0, so whole-clip shot times are unsafe here.
+            frame_expr = _split_screen_filter(*lay["frame"][2:], cfg)
         crops[i] = f"crop={fc['w']}:{fc['h']}:{fc['x']}:{fc['y']}" if fc else frame_expr
         if isinstance(clip.get("crop"), dict):
             clip["crop"]["echo"] = [{k: x[k] for k in ("role", "src0", "src1", "depth") if k in x} for x in seq if x["i"] == i]
@@ -9445,10 +9547,15 @@ def _screen_check(script: dict, live: dict, cfg, deps: Deps, notes: list, meta: 
         if v["yes"] == len(times) and not v["split"] and all("center_x" in f for f in frames):
             c["screen_sizes"] = [(f.get("center_y"), f.get("face_height")) for f in frames]
             c["screen_positions"] = list(zip(times, (f.get("center_x") for f in frames)))
-        if v["verdict"] == "shown" and v["split"]:
+        if v["verdict"] == "shown" and (v["split"] or v["no"]):
             c["split_screen"] = True
-            notes.append(cfg.path("reel.render.texts.comment_screen_split").format(
-                speaker=speaker, channel=scene.get("channel_display", "")))
+            shots = _speaker_shots(c, times, frames, cfg)
+            if shots:
+                c["speaker_shots"] = shots
+                notes.append(f"👁️ {speaker} — قُرّبت لقطات المتحدث المؤكدة وبقيت بقية المشاهد كاملة العرض.")
+            elif v["split"]:
+                notes.append(cfg.path("reel.render.texts.comment_screen_split").format(
+                    speaker=speaker, channel=scene.get("channel_display", "")))
         elif v["verdict"] == "absent":
             scene["audio_only"] = True
             notes.append(cfg.path("reel.render.texts.comment_screen_check").format(
@@ -10673,7 +10780,13 @@ def _hook_searched(draft: dict) -> bool:
 def _ensure_broll_plan(path: Path, draft: dict, cfg) -> None:
     """مسودة سيناريوها جاهز بلا المفتاح broll_plan أصلًا (قديمة، أو ضاعت خطتها قبل #1458) تُكتب خطتها مرة واحدة وتُحفظ فلا
     تتكرر في التركيب التالي. مفتاح موجود، ولو فارغًا بعد عطل، لا يُعاد: الفشل المسجَّل لا يُكرَّر نداؤه في كل تركيب."""
-    if "broll_plan" in draft or not cfg.path("reel.broll.enabled", False) or not (draft.get("script") or {}).get("scenes"):
+    if not cfg.path("reel.broll.enabled", False) or not (draft.get("script") or {}).get("scenes"):
+        return
+    if "broll_plan" in draft:
+        plan = draft["broll_plan"]
+        if plan and (updated := reel_broll.sync_plan(draft["script"], plan, cfg)) != plan:
+            draft["broll_plan"] = updated
+            store.update_draft(path, broll_plan=updated)
         return
     reel_broll.write_plan(draft, cfg)
     store.update_draft(path, broll_plan=draft.get("broll_plan", []), **(
@@ -10861,6 +10974,7 @@ def _render(path: Path, draft: dict, cfg, deps: Deps, reels_dir: Path, tmp: Path
     if not script.get("scenes"):
         raise RuntimeError("لا سيناريو معتمد")
     notes = notes if notes is not None else []
+    deps.speaker_names = tuple(s["speaker_name"] for s in script["scenes"] if s.get("speaker_name"))
     stage_mark("clips")
     clips, drops, approx_found = _fetch_clips(script, draft, cfg, deps, tmp, notes)
     dropped.extend(drops)

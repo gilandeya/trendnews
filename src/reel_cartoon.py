@@ -1477,6 +1477,9 @@ def scene_cues(pieces: list[dict], title: str, times: list[float], fallback: flo
     for j in sorted({j for j in idx if j is not None}):
         t = times[j] if last is None else max(times[j], last + gap)
         at[j] = last = t
+    # إذا تغيّر السؤال بعد رسم المشهد ولم تبق أي كلمة إطلاق، ابدأ مع أول كلمة.
+    if idx and not at and times:
+        return [times[0]] * len(idx)
     return [at[j] if j is not None else fallback for j in idx]
 
 

@@ -57,6 +57,39 @@ def narration_sentences(script: dict) -> list[dict]:
     return out
 
 
+def sync_plan(script: dict, plan: list, cfg: Any) -> list[dict]:
+    """حدّث فهارس الخطة بعد تعديل النص وإدراج الاقتباس، دون إعادة نداء التخطيط.
+
+    تبقى لقطات الجملة إن انتقلت داخل مشهدها. الجملة الجديدة لا ترث وصفًا أو سهم حركة من
+    النص القديم، وتُراجع أسماء خريطة المشهد على النص الجديد قبل أن يعيد التركيب حلّها.
+    """
+    from . import reel_map
+
+    by_scene: dict[int, list[dict]] = {}
+    for entry in plan:
+        if isinstance(entry, dict) and isinstance(entry.get("scene"), int):
+            by_scene.setdefault(entry["scene"], []).append(entry)
+    out = []
+    for sentence in narration_sentences(script):
+        i, text = sentence["scene"], sentence["text"]
+        previous = by_scene.get(i, [])
+        exact = next((e for e in previous if e.get("text") == text), None)
+        if exact:
+            out.append({**exact, **sentence})
+            continue
+        updated = {**sentence, "visual": ""}
+        if script["scenes"][i].get("role") == "context" and cfg.path("reel.maps.enabled", False):
+            # حتى لو قُسمت الجملة أو اندمجت نحتفظ بالمدينة الصغيرة التي لا يلتقطها حد السكان.
+            maps = [e["map"] for e in previous if isinstance(e.get("map"), dict)]
+            spec = {k: list(dict.fromkeys(name for m in maps for name in m.get(k) or []
+                                         if isinstance(name, str) and name and reel_map.mentioned(name, text)))
+                    for k in ("places", "countries")}
+            if any(spec.values()) and reel_map.resolve(spec, text, cfg)[0]:
+                updated["map"] = spec
+        out.append(updated)
+    return out
+
+
 def available_block(candidates: list[dict] | None) -> str:
     """«اللقطات المتاحة» (Issue #1644، Q2): عنوان كل مرشّح وقناته. الخطة كانت تخترع مشاهد (مبنى الكونغرس، صناديق اقتراع) لا يشير
     إليها فيديو واحد فلم تُسند لقطة لأي جملة؛ العناوين تقيّد ما يصفه visual بما قد يظهر فعلًا."""
