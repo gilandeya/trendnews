@@ -2379,7 +2379,7 @@
    "topic_issue": 2194,
    "qa": {
     "attempts": 0,
-    "at": "2026-12-13T09:40:25.341601+00:00",
+    "at": "2026-12-13T15:31:28.373491+00:00",
     "videos": [
      {
       "video_id": "4nd2UYPGD_8",
@@ -2624,7 +2624,7 @@
       ]
      }
     ],
-    "status": "retry_failed",
+    "status": "ready",
     "titles": [
      "لماذا فشل هجوم الحوثيين الواسع على تعز؟",
      "ماذا يخطط الحوثيون بعد فشل هجومهم على تعز؟",
@@ -2789,20 +2789,23 @@
     "extracted": 13,
     "cost": {
      "claude": {
-      "claude-haiku-5-5": 0.00372,
-      "claude-sonnet-5": 0.0442,
+      "claude-haiku-5-5": 0.00532,
+      "claude-sonnet-5": 0.05962,
       "claude-opus-5-5": 0.02011
      },
-     "gemini": 0.3056,
+     "gemini": 0.37539999999999996,
      "proxy_bytes": 26965357
     },
-    "retry_error": "RuntimeError: لم يُثبت فحص الصوت إجابة إضافية. بقيت اختياراتك السابقة.",
-    "retry_videos": [
-     "qHuASDjZfSw",
-     "WofHN7X80tQ"
-    ],
-    "diversity_retry": true,
-    "requeued_at": "2026-12-13T15:29:42.199529+00:00"
+    "retry_error": "⚠️ لم تُضف إجابة لمتحدث جديد. بقيت الأسئلة واختياراتك السابقة محفوظة.\n- CCTV中文 — لم يكتمل الفحص (2)\n- العربية — لم يصل مقطع جديد إلى فحص الصوت\nللمتابعة بالاختيارات السابقة، احذف سطر `/إعادة-التحقق` أو أزل علامة إعادة الفحص، ثم ضع `approved`.",
+    "retry_report": {
+     "sources": {
+      "qHuASDjZfSw": {
+       "unchecked": 2
+      },
+      "WofHN7X80tQ": {}
+     },
+     "audio_fallbacks": 1
+    }
    }
   },
   {
