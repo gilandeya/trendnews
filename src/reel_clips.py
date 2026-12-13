@@ -193,34 +193,47 @@ def _fail(diag: dict | None, reason: str, best: float, toks: list, n_heard: int,
                 min_ratio=min_ratio)
 
 
+# Keep the original ASR word index even when one timed chunk contains many Han characters.
+_HAN = re.compile(r"[\u3400-\u4dbf\u4e00-\u9fff\uf900-\ufaff\U00020000-\U0002fa1f]")
+
+
+def _alignment_tokens(text, han):
+    from . import youtube_extract
+    normalized = youtube_extract._normalize_for_anchor(str(text or ""))
+    if han:
+        normalized = _HAN.sub(r" \g<0> ", normalized)
+    return normalized.split()
+
+
 def align_quote(quote_original: str, words: list, cfg=None, diag: dict | None = None,
                 min_ratio: float | None = None) -> dict | None:
     """يطابق الاقتباس الأصلي بكلمات مفرَّغة بتوقيتها [(بداية، نهاية، كلمة)] (Issue #1681، Q13). دالة خالصة. الطرفان يُطبَّعان بـ
     _normalize_for_anchor وتُبحث أفضل نافذة بأطول تتابع مشترك كما في youtube_extract._fuzzy_locate؛ تُقبل بنسبة exact.min_ratio وبتفرّد
     (لا نافذة بعيدة أكثر من طول الاقتباس بالدرجة نفسها) وإلا None. الحدّ يمتد إلى الكلمة المفرَّغة المجاورة إن لم تطابق
     أول كلمة في الاقتباس أو آخرها (تُفرَّغ كثيرًا برسم مختلف). يعيد {t0, t1, ratio, matched} أو None."""
-    from . import youtube_extract
     from .config import load_config
     cfg = cfg or load_config()
     # min_ratio صريح: إعادة الضبط بحد أرخى (exact.relaxed_ratio) من reel_render._exact_align
     min_ratio = float(cfg.path("reel.render.exact.min_ratio", 0.7) if min_ratio is None else min_ratio)
-    q = youtube_extract._normalize_for_anchor(str(quote_original or "")).split()
+    han = bool(_HAN.search(str(quote_original or "")))
+    q = _alignment_tokens(quote_original, han)
     toks: list[tuple[str, int]] = []
     for k, w in enumerate(words or []):
-        for t in youtube_extract._normalize_for_anchor(str(w[2])).split():
+        for t in _alignment_tokens(w[2], han):
             toks.append((t, k))
     xcfg = cfg.path("reel.render.exact") or {}
     sim, min_len = float(xcfg.get("word_similarity", 1.0)), int(xcfg.get("word_min_len", 3))
 
     def close(a: str, b: str) -> bool:
         return word_close(a, b, sim, min_len)
-    toks = _merge_split(q, toks, close)
+    if not han:
+        toks = _merge_split(q, toks, close)
     n = len(q)
     n_heard = len(words or [])
     if not toks:
         _fail(diag, "no_words", 0.0, toks, n_heard, min_ratio)
         return None
-    if n < 3:
+    if n < 3 or (han and (n < 8 or len(set(q)) < 4)):
         _fail(diag, "short_quote", 0.0, toks, n_heard, min_ratio)
         return None
     width = n + 2

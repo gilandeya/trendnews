@@ -29,6 +29,7 @@ CONTEXT_TOOL = {
     "input_schema": {
         "type": "object",
         "properties": {
+            "title_gap": {"type": "string", "description": "فارغ إذا أجابت المادة عن العنوان، وإلا اذكر بدقة الدليل الناقص"},
             "context": {"type": "array", "items": {"type": "string"},
                         "description": "جمل السياق: وقائع الحدث التي يحتاجها المشاهد ليفهم الأسئلة، بلا وصف للنقاش"},
             # 13/11 (صاحب المشروع): السياق يتناوب مع مقاطع أطراف الحدث كلامًا ← مقطعًا ← كلامًا، لا كل الكلام ثم المقاطع متتالية
@@ -399,6 +400,9 @@ def write_frame(title: str, topic: dict, questions: list[dict], by_bite: dict, f
             "إلى السؤال التالي أو الختام إن كان السؤال وحيدًا. لا تُحِل في السؤال الأول إلى معلومة ستأتي لاحقًا. "
             "اربط الهوك بما تجيب عنه أول إجابة بالفعل، ولا تسأل عن الدافع إذا لم تتجاوز الإجابة وصف الأثر."
         )
+    from . import reel_council
+    system += " افحص العنوان المختار مقابل الإجابات نفسها. أعد title_gap فارغًا إن كفت، وإلا صف النقص بلا اختلاق جواب."
+    system += reel_council.writer_brief([by_bite.get(bid, {}) for q in questions for bid in q["bite_ids"]], cfg)
     messages: list[dict] = [{"role": "user", "content": frame_message(title, topic, questions, by_bite, facts, context_ids)}]
     clip_texts = [str((by_bite.get(b) or {}).get("text_ar") or "") for b in context_ids or []]
     reasons: list[str] = []
@@ -426,6 +430,9 @@ def write_frame(title: str, topic: dict, questions: list[dict], by_bite: dict, f
         if block is None:
             return None, "لم يُرجع النموذج السياق"
         data = dict(block.input or {})
+        gap = " ".join(str(data.get("title_gap") or "").split())
+        if gap:
+            return None, "العنوان يحتاج دليلًا من الإجابات المختارة. غيّر العنوان أو الإجابات. " + gap[:180]
         reasons = frame_problems(data, cfg, limit, n_clips=len(context_ids or []),
                                  speakers=[_speaker_of(by_bite.get(b) or {}) for b in context_ids or []]
                                  if s.get("check_clip_speakers", True) else None, clip_texts=clip_texts)
@@ -571,7 +578,10 @@ def make_builder(title: str, titles: list[str], topic: dict, questions: list[dic
                 info.setdefault("warnings", []).append(_texts(cfg).get(
                     "context_dropped", "🔧 تُرك مقطع سياق بعد فحص قائلي المقاطع: {who}").format(
                     who=(by_bite.get(bid) or {}).get("speaker") or bid))
-        data, reason = write_frame(title, topic, live, by_bite, facts, cfg, client, info, context_ids=ctx_ids)
+        evidence = [by_bite.get(bid, {}) for bid in ctx_ids + [bid for q in live for bid in q["bite_ids"]]]
+        supported = {b.get("summary_ar") for b in evidence if b.get("type") == "fact"}
+        data, reason = write_frame(title, topic, live, by_bite, [f for f in facts if f in supported],
+                                   cfg, client, info, context_ids=ctx_ids)
         if data is None:
             return None, reason
         # الكاتب يرى الأسئلة الباقية وحدها بترتيبها، فصياغته تُطابقها واحدًا بواحد
@@ -763,6 +773,31 @@ def cartoon_brief(issue_number: int, marks: dict, topic: dict, cfg) -> dict | No
     return None
 
 
+def _request_source_review(issue_number, topic, data, cfg):
+    """Reopen only extracted, unrepresented sources on explicit editor request."""
+    from . import meta_topics, reel_council, review
+
+    qa = topic.get("qa") or {}
+    now = datetime.now(timezone.utc)
+    age = (now.date() - datetime.strptime(data["date"], "%Y-%m-%d").date()).days
+    limit = int(cfg.path("youtube.meta_topics.qa.recheck_limit", 2))
+    rows = reel_council.unused_sources(qa)[:max(0, limit)]
+    if not 0 <= age < int(cfg.path("youtube.meta_topics.qa.days", 3)):
+        message = "انتهت مهلة إعادة فحص الموضوع. اطلب موضوعًا حديثًا."
+    elif not rows or qa.get("status") != "ready" or qa.get("source") != "gemini":
+        message = "لا يوجد مصدر مستبعد متاح لإعادة الفحص الآن."
+    else:
+        topic["qa"] = dict(qa, status="retry_failed", retry_videos=[r["video_id"] for r in rows],
+                           attempts=0, diversity_retry=True, requeued_at=now.isoformat())
+        meta_topics._save_public(data)
+        meta_topics.request_qa_run(issue_number, cfg)
+        message = "طلبت إعادة فحص " + "، ".join(str(r.get("channel") or r["video_id"]) for r in rows)
+        message += ". راجع الاختيارات من جديد إذا ظهرت إجابات إضافية."
+    review.remove_label(issue_number, "approved")
+    review.comment(issue_number, message)
+    return 0
+
+
 def finalize(issue_number: int, body: str, cfg, client=None) -> int:
     """اعتماد قضية الموضوع: سيناريو من المعلَّم ← مسودة ← قضية سيناريو، ثم تعليق برابطها وإغلاق قضية الموضوع. لا علامة ← تعليق
     وتبقى القضية مفتوحة (تُزال approved) ليعلّم صاحب المشروع ويعيد الوسم."""
@@ -782,6 +817,8 @@ def finalize(issue_number: int, body: str, cfg, client=None) -> int:
         review.comment(issue_number, t.get("retry_pending", "⏳ تُعاد الفيديوهات التي فشلت — انتظر ثم أعد الوسم."))
         review.remove_label(issue_number, "approved")
         return 0
+    if re.search(r"(?im)^(?:/إعادة-التحقق|- \[x\] [^\n]*<!-- mrecheck -->)[ \t]*$", body):
+        return _request_source_review(issue_number, topic, data, cfg)
     try:
         priv = json.loads(meta_qa.private_path(topic["id"]).read_text(encoding="utf-8"))
     except (OSError, ValueError):
@@ -795,6 +832,13 @@ def finalize(issue_number: int, body: str, cfg, client=None) -> int:
     questions, bites = selected_material(marks, priv, cfg, notes)
     if not questions:
         review.comment(issue_number, t.get("nothing_marked", "⚠️ لم يُعلَّم سؤال بإجابة — علّم ثم أعد وسم `approved`."))
+        review.remove_label(issue_number, "approved")
+        return 0
+    if len(questions) < len(marks["questions"]):
+        missing = [str(qi) for qi in marks["questions"] if not marks["answers"].get(qi)]
+        detail = "الأسئلة بلا إجابة معلّمة " + "، ".join(missing) if missing else "سقطت إجابة مكررة أو مستبعدة."
+        review.comment(issue_number, "⚠️ " + detail + " اختر لكل سؤال إجابة صالحة لمتحدث مختلف أو أزل علامة السؤال. "
+                       + " ".join(notes))
         review.remove_label(issue_number, "approved")
         return 0
     visual_selection = cfg.path("youtube.meta_topics.qa.visual_selection", False)
@@ -813,7 +857,7 @@ def finalize(issue_number: int, body: str, cfg, client=None) -> int:
     points = bites_points(bites, data["date"])
     pid_of = {b["bite_id"]: reel_script.point_key_id(p) for b, p in zip(bites, points)}
     by_bite = {b["bite_id"]: b for b in bites}
-    facts = [b.get("summary_ar", "") for b in priv.get("bites") or [] if b.get("type") == "fact" and b.get("summary_ar")]
+    facts = [b.get("summary_ar", "") for b in bites if b.get("type") == "fact" and b.get("summary_ar")]
     facts = facts[: int(cfg.path("reel.script.v2.facts_max", 6))]
     draft = build_draft(topic, data, title, int(_scfg(cfg).get("hook_options", 3)))
     if allow_audio_only:

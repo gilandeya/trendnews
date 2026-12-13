@@ -1269,6 +1269,9 @@ def write_script(topic: dict, article_text: str, valid: list[dict], narrator: st
                else user_message(topic, article_text, valid, narrator, want, cfg))
     tool = v2_tool(cfg) if v2 else REEL_TOOL
     system = v2_system(cfg) if v2 else _rcfg(cfg, "system", "")
+    if v2:
+        from . import reel_council
+        system += reel_council.writer_brief(valid, cfg)
     max_tokens = int(_v2(cfg, "max_tokens", 3500)) if v2 else int(_rcfg(cfg, "max_tokens", 3000))
     reason = ""
     # الإعادة محادثة لا نداء أعمى (Q8، Issue #1665): النموذج يرى ما كتبه (tool_use) ورفضه (tool_result بخطأ) فيصحّح الأسباب وحدها
@@ -1742,7 +1745,9 @@ def storyboard_lines(draft: dict, cfg: Any, *, visuals: dict[int, list[str]] | N
         return []
     first_evidence = _mmss(evidence) if evidence is not None else "لا يوجد مقتطف"
     first_analysis = _mmss(analysis) if analysis is not None else "لا توجد إجابة"
-    return ["**معاينة ترتيب الريل**", "",
+    from . import reel_council
+    return [*reel_council.review_lines(script, scene_durations(script, cfg), cfg),
+            "**معاينة ترتيب الريل**", "",
             f"أول مقتطف مصدر **{first_evidence}** · أول إجابة تحليلية **{first_analysis}** · التوقيت تقديري قبل التركيب.", "",
             "| من | المشهد | ما يُسمع أو يُكتب | ما يُرى |", "|---|---|---|---|", *rows, ""]
 
