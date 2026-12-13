@@ -15,6 +15,20 @@ class CouncilTests(unittest.TestCase):
     def setUpClass(cls):
         cls.cfg = load_config()
 
+    def test_editor_cannot_turn_a_viewer_prompt_into_a_repeated_question(self):
+        from src import reel_editor
+        q = "ما الأهمية الإستراتيجية لتعز في خريطة الصراع اليمني؟"
+        script = {"scenes": [{"kind": "narration", "role": "question", "text": q},
+                             {"kind": "clip"}, {"kind": "question", "text": "كيف تصل الإمدادات؟"}]}
+        adapter = reel_editor.ReelAdapter()
+        ctx = {"script": script}
+        self.assertIn("[3] سؤال ختامي", " ".join(adapter.context_lines(ctx, {})))
+        with patch.object(reel_script, "validate", return_value=[]):
+            for ending, duplicate in [(q, True), (q.replace("لتعز", "لمدينة تعز"), True),
+                                      ("كيف تصل الإمدادات؟", False), (q.replace("ما ", "لماذا "), False)]:
+                problems = adapter.problems("", f"[1] {q}\n[3] {ending}", [], ctx, self.cfg)
+                self.assertEqual(bool(problems), duplicate, ending)
+
     def test_han_alignment_keeps_asr_times(self):
         quote = "这座城市，位于交通要道。当地居民每天去市场"
         chunks = ["昨天", "这座", "城市位于", "交通", "要道当地", "居民每天", "去市场。", "新闻"]
