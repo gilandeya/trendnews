@@ -302,6 +302,47 @@ def extend_tail(res: dict, heard: list, cfg) -> dict:
     return out
 
 
+def review_tail_boundary(quote: str, caption: str, words: list, cfg) -> float | None:
+    """ثانية مقترحة للمراجعة فقط. لا يثبت التوقيت وحده تداخل صوتين أو اكتمال المعنى.
+
+    نطلب نهاية جملة في النص المعروض تقابل حدّ عبارة في الأصل وأربع كلمات فريدة متطابقة
+    في النصّين والصوت المفرّغ. لا تُلحق الكلمات الممدّدة عند البحث عن الحد البديل.
+    """
+    if not words or not quote or not caption:
+        return None
+    lo = float(cfg.path("reel.script.clip_min_seconds", 6))
+    hi = float(cfg.path("reel.script.clip_max_seconds", 15))
+    start = float(words[0][0])
+    # لا نقرّب حدّ الترجمة الأجنبية بعدّ الكلمات.
+    def anchors(text, delimiters):
+        keys = []
+        for boundary in re.finditer(delimiters, text):
+            prefix = _alignment_tokens(text[:boundary.start()], False)
+            if len(prefix) >= 4:
+                keys.append(tuple(prefix[-4:]))
+        return {key for key in keys if keys.count(key) == 1}
+
+    keys = anchors(quote, r"[،,؛.!؟?](?=\s)") & anchors(caption, r"[.!؟?](?=\s)")
+    if not keys:
+        return None
+    matches = {key: [] for key in keys}
+    tokens = []
+    for i, (a, b, word) in enumerate(words):
+        tokens.extend(_alignment_tokens(word, False))
+        key = tuple(tokens[-4:])
+        if key in matches:
+            matches[key].append(i)
+    candidates = []
+    for hits in matches.values():
+        if len(hits) != 1:
+            continue
+        i = hits[0]
+        a, b, _ = words[i]
+        if i + 1 < len(words) and a < b <= words[i + 1][0] and lo <= b - start <= hi:
+            candidates.append(b)
+    return max(candidates, default=None)
+
+
 _WHISPER_MODELS: dict = {}
 
 

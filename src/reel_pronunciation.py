@@ -2,8 +2,19 @@
 from . import tts
 
 
-def spoken_names(text: str, nouns: list, memory: dict, cfg) -> str:
-    """سكّن نهاية العلم ولو غاب من تحليل هذه الجملة، مع إبقاء المدّ والشدة والوصل داخل الاسم."""
+def _name_end(word: str, provider: str | None) -> str:
+    """في #2201 سُمعت حركة رغم إرسال «تَعِزّْ». نجرّب السكون وحده على الحرف الأخير
+    للصوتين في ElevenLabs، دون تغيير شدة داخلية أو قلب نهاية مثل «عَلِيّ» إلى مدّ.
+    ننظّف العلامات المزدوجة قبل الوقف لأن _waqf_word يُبقي الكلمة إن وجد سكونًا.
+    """
+    word = tts._waqf_word(tts._bare_end(word))
+    if provider == "elevenlabs" and word.endswith("ّْ") and word[-3] not in "وي":
+        return word[:-2] + "ْ"
+    return word
+
+
+def spoken_names(text: str, nouns: list, memory: dict, cfg, *, provider: str | None = None) -> str:
+    """سكّن نهاية العلم ولو غاب من تحليل هذه الجملة، مع إبقاء المدّ والوصل داخل الاسم."""
     cc = cfg.path("reel.tts.consistent_forms") or {}
     names = set(memory or {})
     if cc.get("enabled"):
@@ -33,7 +44,7 @@ def spoken_names(text: str, nouns: list, memory: dict, cfg) -> str:
         if bare[i] in ("طه", "وطه", "فطه", "لطه", "بطه", "ولطه", "فبطه", "وبطه", "فلطه"):
             word = "".join(tts._GROUP_RE.findall(word)[:-2]) + "طَاهَا"
         elif i in ends:
-            word = tts._waqf_word(word)
+            word = _name_end(word, provider)
         elif i in internal:
             word = tts._bare_end(word)
         else:

@@ -574,14 +574,24 @@ def _draw_layers(resolved: dict, cfg, big: tuple, size: tuple, to_base, lon_lo: 
 
 
 def text_shade(cfg) -> Image.Image:
-    """تدرّج كحلي من أسفل منطقة الأماكن إلى ما تحتها: نص الراوي يُقرأ فوق الخريطة دون تظليل الأماكن نفسها."""
+    """تظليل كامل خلف النص ثم تخفيف تدريجي تحته لإظهار امتداد الخريطة."""
     r, s = cfg.path("reel.render"), cfg.path("reel.maps.text_shade")
     W, H = int(r["width"]), int(r["height"])
     navy = imaging.hex_rgb(cfg.path("brand.primary_color"))
     y0, y1, a = int(s["from_y"]), int(s["to_y"]), float(s["alpha"])
+    # تحت المساحة الآمنة تظهر السواحل والحدود الأصلية كخلفية فقط. نترك نصف
+    # التظليل وراء أدوات المنصة، ولا نضيف أي أسماء أو أسهم في تلك المساحة.
+    safe = r.get("safe") or {}
+    below = max(y1, H - int(safe.get("bottom", 0)))
+    fade_end = int(safe.get("caption_top", H))
+    if fade_end <= below:
+        fade_end = H
     col = Image.new("L", (1, H), 0)
     for y in range(H):
-        col.putpixel((0, y), int(255 * a * ease((y - y0) / max(y1 - y0, 1))))
+        alpha = a * ease((y - y0) / max(y1 - y0, 1))
+        if y > below:
+            alpha *= 1 - 0.5 * ease((y - below) / (fade_end - below))
+        col.putpixel((0, y), int(255 * alpha))
     layer = Image.new("RGBA", (W, H), navy + (0,))
     layer.putalpha(col.resize((W, H)))
     return layer
