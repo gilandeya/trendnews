@@ -28,8 +28,8 @@ class DeliveryTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as folder:
             _, parts = render._speech("تعزُ هنا. ماذا رأى طَهَ صَالِحٌ في تعزِ اليوم؟", "voice",
                                       self.cfg, deps, Path(folder), "sample")
-        self.assertIn("تَعِزّْ", calls[0][0])
-        self.assertIn("طَاهَا صَالِحْ في تَعِزّْ", calls[1][0])
+        self.assertIn("تَعِزْ", calls[0][0])
+        self.assertIn("طَاهَا صَالِحْ في تَعِزْ", calls[1][0])
         self.assertEqual(calls[0][1][1], calls[1][0])
         self.assertEqual(parts[1][0], "ماذا رأى طه صالح في تعز اليوم؟")
 

@@ -1466,6 +1466,9 @@ def scene_cues(pieces: list[dict], title: str, times: list[float], fallback: flo
     """زمن نزول كل طبقة (دالة خالصة): زمن كلمة نزولها في السؤال؛ قطعتان على كلمة واحدة تنزلان معًا، وكلمتان متلاصقتان تُفصلان بـ
     scene.min_gap بإزاحة اللاحقة للأمام لا للخلف (لا تظهر قطعة قبل كلمتها)؛ بلا كلمة ← fallback (بعد السؤال)."""
     from . import reel_figures
+    # لوحة كاملة تعذّر فصلها: تظهر مع بداية الهوك ولو تأخرت كلمة الإطلاق في النص المعدّل.
+    if len(pieces) == 1 and pieces[0].get("canvas") and times:
+        return [times[0]]
     gap = float(scfg(cfg).get("min_gap", 0.25))
     words = str(title or "").split()
     idx = []

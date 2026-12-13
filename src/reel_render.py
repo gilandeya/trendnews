@@ -4015,6 +4015,11 @@ def _exact_apply(clip: dict, scene: dict, point: dict, dstart: int, wstart: int,
     for key in ("tail_extended", "tail_unheard"):
         if res.get(key):
             clip["exact"][key] = int(res[key])
+    if res.get("tail_extended") or res.get("tail_unheard"):
+        stable = res["words"][:len(res["words"]) - int(res.get("tail_extended") or 0)]
+        boundary = reel_clips.review_tail_boundary(point.get("quote_original"), scene.get("quote_arabic"), stable, cfg)
+        if boundary is not None:
+            clip["exact"]["review_end"] = round(dstart + boundary, 2)
     # نسبة دون الحد قُبلت بالتفرّد (relaxed_ratio): يُحفظ للمراجعة في render_crops بلا سطر تعليق لكل مقطع
     if is_approx and approx:
         approx[-1]["aligned"] = True
@@ -4451,6 +4456,9 @@ def _fetch_clips(script: dict, draft: dict, cfg, deps: Deps, tmp: Path, notes: l
             if notes is not None and ex.get("tail_unheard"):
                 notes.append(cfg.path("reel.render.texts.comment_tail_unheard").format(
                     channel=scene.get("channel_display", ""), n=ex["tail_unheard"]))
+            if notes is not None and "review_end" in ex:
+                notes.append(f"🎧 {scene.get('channel_display', '')} — إن تداخل الصوت، راجع نهاية الجملة عند "
+                             f"{ex['review_end']} ث من المصدر. طابقت النص والصوت المفرّغ. لم يُقصّ المقطع تلقائيًا.")
             continue       # ضُبط كلمة بكلمة: النافذة والبوابة والنص والترجمة محسوبة كلها من الكلمات
         if transcripts[vid] and not is_approx_win:
             # نافذة محسوبة من النص نفسه: مقاطعه تعطي منحنى تقدّم الكلام لتوقيت الترجمة؛ التقريبية بلا مقاطع فتوزَّع بالتساوي
@@ -4526,7 +4534,7 @@ def _speech(text: str, voice: str, cfg, deps: Deps, tmp: Path, tag: str) -> tupl
     names = list(nouns or []) + [{"text": name, "kind": "person"} for name in getattr(deps, "speaker_names", ())]
     for sentence in sentences:
         spoken, used = tts.spoken_line(sentence, speech_nouns, cfg, latin=latin_on)
-        lines.append((spoken_names(spoken, names, forms, cfg), used))
+        lines.append((spoken_names(spoken, names, forms, cfg, provider=provider), used))
     for k, sentence in enumerate(sentences):
         spoken, used = lines[k]
         seen = getattr(deps, "spoken_names", None)
@@ -6960,13 +6968,49 @@ def _screen_camera(clip, sw, sh, content, frame_crop, keys, cuts, cfg):
     return keys
 
 
+def _local_shot_centers(clip, start, stop, anchor, cfg):
+    """ثبّت لقطة استوديو ذات شاهد واحد بعينات محلية داخل القطع نفسه. الشك يعيد العرض الكامل."""
+    import io
+
+    follow = cfg.path("reel.render.crop.follow") or {}
+    minimum = float(cfg.path("reel.render.crop.frame_check.min_face", 0.12))
+    n = max(3, int(follow.get("confirm_samples", 2)))
+    # تحويل زمن المشهد إلى زمن المصدر، مع استبعاد حافتي التجميد والقطع.
+    offset = float((clip.get("trim") or [0])[0])
+    freeze = clip.get("freeze") or {}
+    if freeze and freeze["src1"] - freeze["src0"] > 0.1:
+        offset = freeze["src0"] - freeze["pre"]
+        start, stop = max(start, freeze["pre"]), min(stop, freeze["src1"] - offset)
+    step = (stop - start) / n
+    if (n - 1) * step < float(follow.get("confirm_seconds", 0.6)):
+        return []
+    times = [offset + start + (k + 0.5) * step for k in range(n)]
+    centers = []
+    try:
+        for raw in _screen_jpegs(clip["file"], times, cfg):
+            with Image.open(io.BytesIO(raw)) as img:
+                boxes = imaging.face_boxes(img)
+                if len(boxes) != 1:
+                    return []
+                x, _, w, h = boxes[0]
+                cx = (x + w / 2) / img.width
+                # لا تستبدل خريطة أو شاشة مقسومة بوجه صغير على طرف الشاشة.
+                if h < minimum * img.height or abs(cx - anchor) > float(follow.get("deadzone", 0.15)):
+                    return []
+                centers.append(cx)
+    except Exception as exc:  # noqa: BLE001 -- التعذّر لا يسقط المقطع
+        log.warning("تعذّر تأكيد تأطير المتحدث محليًا: %s", str(exc)[:100])
+        return []
+    return centers if len(centers) == n else []
+
+
 def _speaker_shots(clip, times, frames, cfg):
     """Only crop shots bounded by local scene cuts and corroborated by the existing screen check."""
     from statistics import median
 
     follow = cfg.path("reel.render.crop.follow") or {}
     need = max(2, int(follow.get("confirm_samples", 2)))
-    if not follow.get("enabled") or sum(f["speaker_visible"] == "yes" for f in frames) < need:
+    if not follow.get("enabled") or not any(f["speaker_visible"] == "yes" for f in frames):
         return []
     end = float(clip.get("seconds") or 0)
     cuts = [t for t in _follow_cuts(clip, _scene_cuts(clip["file"], cfg)) if 0 < t < end]
@@ -6978,13 +7022,16 @@ def _speaker_shots(clip, times, frames, cfg):
     shots = []
     for start, stop in zip([0.0, *cuts], [*cuts, end]):
         group = [(t, f) for t, f in samples if start <= t < stop]
-        if len(group) < need or any(f["speaker_visible"] != "yes" for _, f in group):
-            continue
-        if group[-1][0] - group[0][0] < float(follow.get("confirm_seconds", 0.6)):
+        if not group or any(f["speaker_visible"] != "yes" for _, f in group):
             continue
         xs = [f.get("center_x") for _, f in group]
         if any(type(x) not in (int, float) or not 0 < x < 1 for x in xs):
             continue
+        if len(group) < need or group[-1][0] - group[0][0] < float(follow.get("confirm_seconds", 0.6)):
+            extra = _local_shot_centers(clip, start, stop, median(xs), cfg)
+            if not extra:
+                continue
+            xs.extend(extra)
         if max(xs) - min(xs) > float(follow.get("deadzone", 0.15)):
             continue
         shots.append((start, stop, round(median(xs), 4)))
