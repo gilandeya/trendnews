@@ -285,7 +285,7 @@ def unit_limit(units: int, cfg: Any) -> float:
 
 
 def verify(targets: list[dict], cfg: Any, deps: bite_audio.Deps | None = None, launch=None,
-           clock=time.monotonic, sleep=time.sleep) -> dict:
+           clock=time.monotonic, sleep=time.sleep, *, independent=False) -> dict:
     """يتحقق من المقاطع بترتيبها حتى max_bites أو budget_seconds ويكتب على كل مقطع فُحص سجله. يعيد أرقامًا وحدها
     (تُحفظ في ملف الحالة العام): {checked, ok, no_match, failed, no_text, left, audio_seconds, skipped, seconds, cut_off}. لا يرفع.
 
@@ -316,8 +316,17 @@ def verify(targets: list[dict], cfg: Any, deps: bite_audio.Deps | None = None, l
         by_video: dict[str, list[dict]] = {}
         for b in todo:
             by_video.setdefault(str(b.get("video_id")), []).append(b)
-        ranges = {vid: bite_audio.merge_windows([window(b, wide) for b in group], float(v.get("section_merge_gap", 20)))
-                  for vid, group in by_video.items()}
+        ranges = {}
+        for vid, group in by_video.items():
+            windows = [window(b, wide) for b in group]
+            if independent and v.get("unit") == "section":
+                # القسم يُسمّى ببدايته. لا ندمج إجابتين لمجرد تداخل هامشيهما (2194).
+                ends = {}
+                for a, z in windows:
+                    ends[a] = max(ends.get(a, z), z)
+                ranges[vid] = list(ends.items())
+            else:
+                ranges[vid] = bite_audio.merge_windows(windows, float(v.get("section_merge_gap", 20)))
         units = work_units(todo, ranges, wide, cfg)
         queue = [u for u, _, _ in units]   # بترتيب أول مقطع لكل وحدة في الأولوية
         spec = {u: (vid, rs) for u, vid, rs in units}
@@ -447,6 +456,10 @@ def verify(targets: list[dict], cfg: Any, deps: bite_audio.Deps | None = None, l
                 err = next((h.error() for h in handles if h.error()), "")
                 if err:
                     stats["download_error"] = err[:160]
+            if independent:
+                for b in pending:
+                    if unit_of[id(b)] in cut:
+                        b["audio"] = {"source": "meta_verify", "status": "failed", "stage": "timeout"}
             stats["left"] += len(pending)
             if pending and not stats["checked"]:
                 # لا مقطع فُحص: يُقال في القضية بدل الصمت (قضية 1904 عُرضت بلا 🎧 وبلا سطر يفسّره)

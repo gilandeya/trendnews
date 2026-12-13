@@ -102,7 +102,8 @@ class CouncilTests(unittest.TestCase):
         def plan(*args):
             return ["س؟"], [{"text": "س؟", "answers": [{"n": i, "fit": "direct"} for i in (1, 5)]}], ""
 
-        def verify(targets, cfg):
+        def verify(targets, cfg, *, independent):
+            self.assertTrue(independent)
             seen.append([b["video_id"] for b in targets])
             targets[0]["heard"] = passes
             targets[0]["audio"] = {"status": "ok" if passes else "no_match"}
@@ -116,7 +117,7 @@ class CouncilTests(unittest.TestCase):
             with (tempfile.TemporaryDirectory() as folder, patch.object(meta_qa, "_private_dir", return_value=Path(folder)),
                   patch.object(meta_qa, "retry_failed_bites", return_value=([bite(i) for i in range(5)], [], False)),
                   patch.object(meta_qa, "library_audit", side_effect=lambda b, *args: b),
-                  patch.object(meta_qa, "plan_questions", side_effect=plan),
+                  patch.object(meta_qa, "plan_questions", side_effect=plan) as planner,
                   patch.object(meta_qa, "gemini_key", return_value="stub"),
                   patch.object(meta_verify, "verify", side_effect=verify),
                   patch.object(notify, "say"), patch.object(review, "comment") as comment,
@@ -129,6 +130,7 @@ class CouncilTests(unittest.TestCase):
                 self.assertEqual(seen, [["v4"]])
                 self.assertEqual(topic["qa"]["status"], "ready")
                 self.assertEqual(update.called, passes)
+                self.assertEqual(planner.called, passes)
                 self.assertEqual(path.read_text() == "previous", not passes)
                 if passes:
                     self.assertEqual(len(reel_council.speakers(topic["qa"]["bites"])), 2)
