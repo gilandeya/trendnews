@@ -119,7 +119,7 @@ class CouncilTests(unittest.TestCase):
                   patch.object(meta_qa, "plan_questions", side_effect=plan),
                   patch.object(meta_qa, "gemini_key", return_value="stub"),
                   patch.object(meta_verify, "verify", side_effect=verify),
-                  patch.object(notify, "say"), patch.object(review, "comment"),
+                  patch.object(notify, "say"), patch.object(review, "comment") as comment,
                   patch.object(meta_qa, "issue_body", return_value="updated"),
                   patch.object(reel_cartoon, "topic_options", return_value=[]),
                   patch.object(review, "update_issue_body") as update):
@@ -132,6 +132,11 @@ class CouncilTests(unittest.TestCase):
                 self.assertEqual(path.read_text() == "previous", not passes)
                 if passes:
                     self.assertEqual(len(reel_council.speakers(topic["qa"]["bites"])), 2)
+                    self.assertNotIn("retry_report", topic["qa"])
+                else:
+                    self.assertEqual(topic["qa"]["retry_report"]["sources"], {"v4": {"no_match": 1}})
+                    self.assertIn("لم يطابق الصوت النص", comment.call_args.args[1])
+                    self.assertNotIn("RuntimeError", comment.call_args.args[1])
 
     def test_four_channels_repeating_one_voice_do_not_end_source_search(self):
         from src import meta_original

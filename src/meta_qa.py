@@ -1348,6 +1348,38 @@ def public_bite(b: dict) -> dict:
                                   "voice", "original_of", "heard", "speaker_proof", "audited", "on_screen", "delivery")}
 
 
+def _retry_report(targets, ids, stats):
+    """أعداد فقط، بلا نصوص المقاطع ولا أخطاء أدوات التنزيل."""
+    report = {vid: {} for vid in ids}
+    for b in targets:
+        vid = reel_council.source_id(b)
+        if vid not in report:
+            continue
+        audio = b.get("audio") or {}
+        status = audio.get("status")
+        if status == "failed" and audio.get("stage") == "download":
+            status = "download"
+        elif status not in ("ok", "no_match", "no_text", "failed"):
+            status = "unchecked"
+        report[vid][status] = report[vid].get(status, 0) + 1
+    return {"sources": report, "audio_fallbacks": stats.get("audio_fallbacks", 0)}
+
+
+def _retry_note(report, rows):
+    names = {r.get("video_id"): r.get("channel") for r in rows}
+    lines = ["⚠️ لم تُضف إجابة لمتحدث جديد. بقيت الأسئلة واختياراتك السابقة محفوظة."]
+    labels = {"download": "تعذّر تنزيل المقطع قبل فحص الصوت", "no_match": "لم يطابق الصوت النص",
+              "failed": "تعذّر تحليل الصوت", "unchecked": "لم يكتمل الفحص", "no_text": "لا نص للمطابقة",
+              "ok": "طابق الصوت النص"}
+    for vid, counts in report.get("sources", {}).items():
+        details = "، ".join(f"{labels[key]} ({n})" for key, n in counts.items())
+        lines.append(f"- {names.get(vid) or vid} — {details or 'لم يصل مقطع جديد إلى فحص الصوت'}")
+    if not report:
+        lines.append("تعذّر إكمال مراجعة المصادر الإضافية.")
+    lines.append("للمتابعة بالاختيارات السابقة، احذف سطر `/إعادة-التحقق` أو أزل علامة إعادة الفحص، ثم ضع `approved`.")
+    return "\n".join(lines)
+
+
 def process_topic(topic: dict, data: dict, cfg, client=None, fetch=None, now: datetime | None = None,
                   gemini_post=None) -> str:
     """كلفة استخراج المقاطع والأسئلة (costs) تتراكم في qa["cost"] عبر المحاولات، ومنها تنتقل إلى مسودة الريل (meta_script.build_draft)
@@ -1383,6 +1415,7 @@ def _process_topic(topic: dict, data: dict, cfg, client=None, fetch=None, now: d
     # إعادة الفيديوهات التي فشلت في موضوع جاهز (القضية 2121، meta_topics.retry_failed_videos): الأسئلة الجاهزة لا تُمحى إن فشلت
     retry = qa.get("status") == "retry_failed" and bool(qa.get("retry_videos"))
     before = dict(topic.get("qa") or {})
+    retry_report = {}
     qa["attempts"] = int(qa.get("attempts") or 0) + 1
     qa["at"] = now.isoformat()
     try:
@@ -1479,6 +1512,8 @@ def _process_topic(topic: dict, data: dict, cfg, client=None, fetch=None, now: d
                 targets = [b for b in targets if not (b.get("heard") and (b.get("audio") or {}).get("status") == "ok")]
                 targets.sort(key=lambda b: reel_council.source_id(b) not in before["retry_videos"])
             vs = meta_verify.verify(targets, cfg)
+            if qa.get("diversity_retry"):
+                retry_report = _retry_report(targets, before["retry_videos"], vs)
             qa["audio_misses"] = dict(Counter(b.get("channel") or "—" for b in bites + actors if meta_verify.unheard(b)))
             if (q.get("verify") or {}).get("drop_no_match", True):
                 for qu in questions:
@@ -1502,7 +1537,8 @@ def _process_topic(topic: dict, data: dict, cfg, client=None, fetch=None, now: d
         kept = [bites[n - 1] for n in keep]
         if qa.pop("diversity_retry", False):
             previous = {b.get("bite_id") for b in before.get("bites") or []}
-            fresh = [b for b in kept if reel_council.source_id(b) in before["retry_videos"] and b.get("heard")]
+            fresh = [b for b in kept if reel_council.source_id(b) in before["retry_videos"] and b.get("heard")
+                     and (b.get("audio") or {}).get("status") == "ok"]
             old = [b for b in kept if b.get("bite_id") in previous]
             if not (old and reel_council.speakers(fresh) - reel_council.speakers(before.get("bites") or [])):
                 raise RuntimeError("لم يُثبت فحص الصوت إجابة إضافية. بقيت اختياراتك السابقة.")
@@ -1553,6 +1589,7 @@ def _process_topic(topic: dict, data: dict, cfg, client=None, fetch=None, now: d
                   context=context, bites=[public_bite(b) for b in kept],
                   error="", extracted=len(bites))
         qa.pop("retry_error", None)
+        qa.pop("retry_report", None)
         try:
             # القضية تُفتح هنا والأسئلة فيها (طلب صاحب المشروع 16/11)؛ قضية مفتوحة من قبل (إعادة طلب) يُكتب جسمها. إشعار
             # «جاهزة للاختيار» في الصندوق لا تعليقًا في القضية (تعليقها يرسل بريدًا لكل مشترك فيها، ولا شيء فيه لا يقوله الجسم)
@@ -1569,11 +1606,18 @@ def _process_topic(topic: dict, data: dict, cfg, client=None, fetch=None, now: d
             err = f"{type(exc).__name__}: {str(exc)[:200]}"
             restored = {k: v for k, v in before.items() if k not in ("retry_videos", "requeued_at", "diversity_retry")}
             restored.update(status="ready", retry_error=err, at=now.isoformat(), cost=qa.get("cost", before.get("cost")))
+            if before.get("diversity_retry"):
+                restored["retry_report"] = retry_report
+                restored["retry_error"] = _retry_note(retry_report, before.get("videos") or [])
             topic["qa"] = restored
             log.warning("إعادة فيديوهات الموضوع %s: %s", topic.get("id"), err)
             try:
-                review.comment(topic["topic_issue"], (cfg.path("youtube.meta_topics.script.texts.retry_failed") or
-                                                      "⚠️ تعذّرت إعادة الفيديوهات: {error}").format(error=err))
+                if before.get("diversity_retry"):
+                    note = restored["retry_error"]
+                else:
+                    note = (cfg.path("youtube.meta_topics.script.texts.retry_failed") or
+                            "⚠️ تعذّرت إعادة الفيديوهات: {error}").format(error=err)
+                review.comment(topic["topic_issue"], note)
                 notify.say("questions_ready", cfg, topic["topic_issue"], title=topic["title"])
             except Exception:  # noqa: BLE001
                 pass
