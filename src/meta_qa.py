@@ -22,7 +22,7 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from types import SimpleNamespace
 
-from . import llm, meta_echo, meta_verify, reel_source_cache
+from . import llm, meta_echo, meta_verify, reel_council, reel_source_cache
 
 log = logging.getLogger(__name__)
 
@@ -301,7 +301,9 @@ def gemini_topic_bites(topic: dict, data: dict, cfg, key: str, post=None,
         done = {r["video_id"] for r in rows}
         for v in topic_videos(topic, cfg, cap=extra, skip=done, last_blocs=_covered(_answering(bites, cfg), "bloc"),
                               scores=scores):
-            if len(_covered(_answering(bites, cfg), "channel")) >= floor:
+            eligible = drop_read(_answering(bites, cfg), cfg, {})
+            if (len(_covered(eligible, "channel")) >= floor
+                    and len(reel_council.speakers(eligible)) >= int(q.get("min_answers", 2))):
                 break
             if gemini.exhausted():
                 break
@@ -334,6 +336,8 @@ def retry_failed_bites(topic: dict, data: dict, cfg, key: str, qa: dict, post, c
             base = list(json.loads(private_path(topic["id"]).read_text(encoding="utf-8")).get("bites") or [])
         except (OSError, ValueError):
             base = []
+    if qa.get("diversity_retry") and not base:
+        raise RuntimeError("تعذّر استرجاع الإجابات السابقة لإضافة مصدر إليها")
     ids = list(qa.get("retry_videos") or [])
     base = [b for b in base if b.get("video_id") not in ids]
     by_id = {v["video_id"]: v for v in topic.get("videos") or [] if v.get("video_id")}
@@ -346,7 +350,7 @@ def retry_failed_bites(topic: dict, data: dict, cfg, key: str, qa: dict, post, c
         if gemini.exhausted():
             break
         v = by_id.get(vid) or {k: old_rows.get(vid, {}).get(k) for k in ("channel", "bloc", "minutes")} | {"video_id": vid}
-        new += _extract_video(v, topic, data, cfg, key, post, stats, failures, rows, refresh=True)
+        new += _extract_video(v, topic, data, cfg, key, post, stats, failures, rows, refresh=not qa.get("diversity_retry"))
     if gemini.exhausted():
         stats["gemini_quota"] = gemini.quota_reason()[:120]
     if new:
@@ -532,7 +536,10 @@ def _plan_once(topic: dict, bites: list[dict], cfg, client, model: str, diag: di
     q = _qcfg(cfg)
     try:
         resp = _create(client, cfg=cfg, model=model, max_tokens=int(q.get("max_tokens", 6000)),
-                       system=llm.with_notes(q.get("system", ""), cfg), tools=[PLAN_TOOL],
+                       system=llm.with_notes(q.get("system", "") +
+                                          "\nمحرر المصادر يقدّم سؤالًا مشتركًا تجيبه شهادتان مختلفتان مباشرة إن توفر، "
+                                          "ولا يعد تكرار الشخص في فيديوهات متعددة تعددًا للآراء. اربط كل عنوان بدليل "
+                                          "متاح وتجنب أسئلة النوايا حين لا يصف الدليل إلا النتائج.", cfg), tools=[PLAN_TOOL],
                        tool_choice={"type": "tool", "name": PLAN_TOOL["name"]},
                        messages=[{"role": "user", "content": plan_message(topic, bites)}])
     except Exception as exc:  # noqa: BLE001
@@ -1053,6 +1060,7 @@ def issue_body(topic: dict, data: dict, qa: dict, cfg, full_bites: list | None =
     bites = qa.get("bites") or []
     # مقاطع سقطت في تركيب سابق (قضية 1881) لا تُعرض للاختيار ثانية؛ الترقيم (mq وn) يبقى كما هو لأن read_marks وfinalize يقرآنه
     gone = {e.get("bite_id") for e in qa.get("excluded") or [] if e.get("bite_id")}
+    lines.extend(reel_council.coverage_lines(qa, gone))
     if qa.get("titles"):
         lines += [t.get("titles_header", "### 📝 العنوان"), ""]
         for k, title in enumerate(qa["titles"]):
@@ -1384,6 +1392,8 @@ def _process_topic(topic: dict, data: dict, cfg, client=None, fetch=None, now: d
             from .config import env
             client = Anthropic(api_key=env("ANTHROPIC_API_KEY", required=True))
         key = gemini_key(cfg)
+        if retry and qa.get("diversity_retry") and not key:
+            raise RuntimeError("تعذّر فحص المصادر الإضافية لغياب مفتاح Gemini")
         if key and retry:
             bites, failures, exhausted = retry_failed_bites(topic, data, cfg, key, qa, gemini_post, client, now)
             qa["source"] = "gemini"
@@ -1461,9 +1471,15 @@ def _process_topic(topic: dict, data: dict, cfg, client=None, fetch=None, now: d
         qa["plan"] = plan_info
         if err:
             raise RuntimeError(err)
+        qa.pop("audio_misses", None)
         # الخطوة «ب» (15/11): صوت المقاطع يُطابَق بكلامها قبل أن تُعرض، فما لا يُسمع كما كُتب لا يُختار ولا يُكتب له سيناريو
         if meta_verify.enabled(cfg):
-            vs = meta_verify.verify(meta_verify.priority(questions, bites, actors), cfg)
+            targets = meta_verify.priority(questions, bites, actors)
+            if qa.get("diversity_retry"):
+                targets = [b for b in targets if not (b.get("heard") and (b.get("audio") or {}).get("status") == "ok")]
+                targets.sort(key=lambda b: reel_council.source_id(b) not in before["retry_videos"])
+            vs = meta_verify.verify(targets, cfg)
+            qa["audio_misses"] = dict(Counter(b.get("channel") or "—" for b in bites + actors if meta_verify.unheard(b)))
             if (q.get("verify") or {}).get("drop_no_match", True):
                 for qu in questions:
                     qu["answers"] = [a for a in qu["answers"] if not meta_verify.unheard(bites[a["n"] - 1])]
@@ -1484,6 +1500,12 @@ def _process_topic(topic: dict, data: dict, cfg, client=None, fetch=None, now: d
         keep = sorted({a["n"] for qu in questions for a in qu["answers"]})
         remap = {n: i for i, n in enumerate(keep, 1)}
         kept = [bites[n - 1] for n in keep]
+        if qa.pop("diversity_retry", False):
+            previous = {b.get("bite_id") for b in before.get("bites") or []}
+            fresh = [b for b in kept if reel_council.source_id(b) in before["retry_videos"] and b.get("heard")]
+            old = [b for b in kept if b.get("bite_id") in previous]
+            if not (old and reel_council.speakers(fresh) - reel_council.speakers(before.get("bites") or [])):
+                raise RuntimeError("لم يُثبت فحص الصوت إجابة إضافية. بقيت اختياراتك السابقة.")
         for qu in questions:
             for a in qu["answers"]:
                 a["n"] = remap[a["n"]]
@@ -1545,7 +1567,7 @@ def _process_topic(topic: dict, data: dict, cfg, client=None, fetch=None, now: d
         if retry:
             # الأسئلة السابقة والملف الخاص باقيان كما كانا (لا يُكتب الملف إلا عند النجاح): الحالة تعود ready بسبب الإعادة
             err = f"{type(exc).__name__}: {str(exc)[:200]}"
-            restored = {k: v for k, v in before.items() if k not in ("retry_videos", "requeued_at")}
+            restored = {k: v for k, v in before.items() if k not in ("retry_videos", "requeued_at", "diversity_retry")}
             restored.update(status="ready", retry_error=err, at=now.isoformat(), cost=qa.get("cost", before.get("cost")))
             topic["qa"] = restored
             log.warning("إعادة فيديوهات الموضوع %s: %s", topic.get("id"), err)
