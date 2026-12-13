@@ -2624,7 +2624,7 @@
       ]
      }
     ],
-    "status": "ready",
+    "status": "retry_failed",
     "titles": [
      "لماذا فشل هجوم الحوثيين الواسع على تعز؟",
      "ماذا يخطط الحوثيون بعد فشل هجومهم على تعز؟",
@@ -2805,7 +2805,13 @@
       "WofHN7X80tQ": {}
      },
      "audio_fallbacks": 1
-    }
+    },
+    "retry_videos": [
+     "qHuASDjZfSw",
+     "WofHN7X80tQ"
+    ],
+    "diversity_retry": true,
+    "requeued_at": "2026-12-13T16:36:38.940525+00:00"
    }
   },
   {
