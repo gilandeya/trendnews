@@ -58,6 +58,13 @@ class ReelAdapter(editor.Adapter):
 
     def context_lines(self, draft: dict, ctx: dict) -> list[str]:
         lines = ["المنشور سيناريو ريل: h1 هو العنوان على الشاشة، وسطور [n] هي كلام الراوي وسؤال الختام."]
+        script = draft.get("script") or {}
+        if reel_script.is_v2(script):
+            lines.append("افحص سؤال الافتتاح أمام كلام الضيوف المعروض قبل الختام فقط. إذا غاب الجواب فاقترح سؤالًا "
+                         "أضيق تجيب عنه عبارة محددة، واذكر رقم المقطع في تعليل التصحيح. لا تسدّ الفجوة بتخمين الراوي "
+                         "ولا تعامل أهمية الموقع أو أثر الحدث كدليل على نية صاحبه.")
+            if note := reel_council.hook_review(script):
+                lines.append(note)
         # سطر السياق يُميَّز ومعه وقائع الحدث ليحكم المحرر هل يصف الحدث أم النقاش ويقترح بديلًا منها (Issue #1644، Q2)
         ctx_idx = [i for i, s in enumerate((draft.get("script") or {}).get("scenes") or [], start=1)
                    if s.get("kind") == "narration" and s.get("role") == "context"]

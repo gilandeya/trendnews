@@ -1341,7 +1341,8 @@ def approve_reel_scripts(issue_number: int, reel_ids: list[str], body: str, cfg,
             extra.update(hook_candidates=[{**cands[k], "picked": True}, *rest], hook_picked=k)
         # «انشر فورًا» (Issue #1538، W4): نفس البوابات، ثم يُركَّب ويُنشر بلا قضية مراجعة الفيديو؛ العنوان من مربع المرحلة 2
         if (actions or {}).get(did) == "publish":
-            extra.update(publish_on_render=True, headline_selected=choice.get(did, 0))
+            extra.update(publish_on_render=True)
+        extra["headline_selected"] = choice.get(did, 0)
         store.update_draft(path, status="approved_script", render_status="queued", script=script,
                            approved_script_at=datetime.now(timezone.utc).isoformat(), **extra)
         lines.append(texts.get("script_approved", "").format(title=title))

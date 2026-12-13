@@ -1,6 +1,8 @@
 """Source and pacing checks shared by the question, writing and review stages."""
 from __future__ import annotations
 
+import re
+
 from .meta_original import _fold
 
 
@@ -43,8 +45,6 @@ def coverage_lines(qa, excluded):
 
 def repeated_closing(script):
     """تجنّب تكرار سؤال التحليل ولو أضيفت كلمة مثل «مدينة» في الختام."""
-    import re
-
     def key(scene):
         text = _fold(scene.get("text") or "")
         # «لمدينة تعز» و«لتعز» مع الحفاظ على حرف الجر والنفي والأرقام.
@@ -58,6 +58,33 @@ def repeated_closing(script):
                                  if s.get("kind") == "narration" and s.get("role") == "question")
 
 
+def answer_scenes(script):
+    """مقاطع التحليل الموجودة فعلاً في النسخة المعروضة حتى سؤال المشاهد."""
+    for i, scene in enumerate(script.get("scenes") or [], 1):
+        if scene.get("kind") in ("question", "outro"):
+            break
+        if scene.get("kind") == "clip" and scene.get("role") != "context":
+            yield i, scene
+
+
+def hook_review(script):
+    """قرائن للمراجع فقط. وجود كلمة سببية وحده لا يثبت أن المقطع يجيب عن سؤال بعينه."""
+    title = next((s.get("text") for s in script.get("scenes") or [] if s.get("kind") == "title_card"), "")
+    hook = _fold(title or script.get("title") or "")
+    if not hook:
+        return ""
+    answers = list(answer_scenes(script))
+    if not answers:
+        return "⚠️ لا يوجد مقطع إجابة قبل الختام. راجع ترتيب السيناريو."
+    refs = "، ".join(f"[{i}]" for i, _ in answers)
+    if re.match(r"(?:لماذا|ما (?:ال)?(?:سبب|دافع|هدف|غايه|اسباب|دوافع|اهداف))\b", hook):
+        cue = r"\b(?:[وف]?(?:لان(?:ه|ها|هم|نا)?|بسبب|نتيجه|كي|لكي|بهدف|من اجل|يسعي|تسعي|يهدف|تهدف|السبب|الدافع|الهدف))\b"
+        if not any(re.search(cue, _fold(s.get("quote_arabic") or "")) for _, s in answers):
+            return (f"⚠️ الهوك يسأل عن سبب. راجع المقاطع {refs} بحثًا عن تفسير صريح. "
+                    "إذا وصفت الأثر أو الأهمية فقط، فعدّل السؤال ولا تنسب دافعًا بلا دليل.")
+    return f"حدّد العبارة التي تجيب عن الهوك في المقاطع {refs} قبل سؤال الختام."
+
+
 def writer_brief(bites, cfg):
     pace = cfg.path("reel.script.pacing") or {}
     n = len(speakers(bites))
@@ -68,9 +95,9 @@ def writer_brief(bites, cfg):
               "إلا إذا استلزم فهمها سياقًا أطول. " if pace.get("enabled") else "")
     return (f"\nمجلس تحرير الريل. عدد الأسماء في الإجابات {n}. {mode} "
             f"زمن المقتطفات التحليلية نحو {duration:.0f} ثانية من هدف {pace.get('target_seconds', 95)} ثانية. "
-            "محرر الأدلة يطابق وعد الهوك بأول جواب. لا تضف رقمًا أو دافعًا أو علاقة سببية لا يسندها المصدر. "
+            "حدّد قبل الكتابة عبارة من إجابة مختارة تجيب عن الهوك. مهّد لها من أول مقطع وأوفِ بالوعد قبل الختام. "
             f"{timing}إن وصفت المقاطع أثرًا ولم تثبت الدافع، اسأل عن الأثر. ابحث عن مفارقة بين تفصيلين موثّقين "
-            "من الشهادات من دون اختراع علاقة سببية. اذكر المكان باسمه الصريح في السياق إذا احتاجه المشاهد للخريطة. "
+            "من الشهادات. لا تحوّل التعاقب الزمني إلى سببية أو الرأي إلى حقيقة ولا تخمّن رقمًا أو دافعًا. اذكر المكان باسمه الصريح في السياق إذا احتاجه المشاهد للخريطة. "
             "لا تكرر في الختام سؤال تحليل سبق أن أجاب عنه ضيف. "
             "كاتب السرد يفتح بتفصيل ملموس يثير سؤالًا، يشرح المصطلح والحدث، ثم ينتقل من المعلومة إلى أثرها على الناس. "
             "اجعل كل انتقال يضيف معلومة ولا تلخص المقطع مرتين. اربط الختام بتبعة محددة بقيت مفتوحة. "
@@ -80,18 +107,21 @@ def writer_brief(bites, cfg):
 
 def review_lines(script, durations, cfg):
     scenes = script.get("scenes") or []
-    answers = [(i, s) for i, s in enumerate(scenes) if s.get("kind") == "clip" and s.get("role") != "context"]
+    answers = list(answer_scenes(script))
+    hook = hook_review(script)
     if not answers:
-        return []
+        return [hook, ""] if hook else []
     first, clip = answers[0]
     n = len(speakers(s for _, s in answers))
     lines = ["**مجلس مراجعة السيناريو**",
-             f"الأدلة · {len(answers)} مقطع إجابة من {n} اسم معروف. راجع وعد الهوك أمام المشهد {first + 1}."]
+             f"الأدلة · {len(answers)} مقطع إجابة من {n} اسم معروف."]
+    if hook:
+        lines.append(hook)
     if repeated_closing(script):
         lines.append("⚠️ سؤال الختام يكرر سؤال تحليل. افتح للمشاهد زاوية بقيت بلا جواب.")
     if n < 2:
         lines.append("الإسناد · قدّم المادة كتقرير منسوب، ولا توحِ بتعدد الشهادات.")
-    if not any(s.get("role") in ("context", "opening") for s in scenes[:first]):
+    if not any(s.get("role") in ("context", "opening") for s in scenes[:first - 1]):
         lines.append("السياق · هل يفهم من يسمع الخبر لأول مرة ما حدث قبل الإجابة؟")
     if clip.get("audio_only") or clip.get("on_screen") == "none":
         lines.append("الصورة · أول إجابة صوتية. راجع صورة القائل أو اختر دليلًا مرئيًا أقوى.")
