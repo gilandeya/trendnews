@@ -437,6 +437,8 @@ def write_frame(title: str, topic: dict, questions: list[dict], by_bite: dict, f
         data = dict(block.input or {})
         gap = " ".join(str(data.get("title_gap") or "").split())
         if gap:
+            if info is not None:
+                info["title_gap"] = True
             return None, "العنوان يحتاج دليلًا من الإجابات المختارة. غيّر العنوان أو الإجابات. " + gap[:180]
         reasons = frame_problems(data, cfg, limit, n_clips=len(context_ids or []),
                                  speakers=[_speaker_of(by_bite.get(b) or {}) for b in context_ids or []]
@@ -545,7 +547,7 @@ def _ctx_words(data: dict) -> int:
 
 
 def make_builder(title: str, titles: list[str], topic: dict, questions: list[dict], by_bite: dict, pid_of: dict,
-                 facts: list[str], cfg, client=None, notes: list | None = None, context_ids: list[str] | None = None):
+                 facts: list[str], cfg, client=None, notes: list | None = None, context_ids: list[str] | None = None, draft=None):
     """الباني الذي يمرّره finalize إلى write_for_draft: يبني المشاهد من المعلَّم بعد فحص قائلي المقاطع (مقطع استبعده الفحص
     يسقط من سؤاله، وسؤال بلا إجابة باقية يُترك)، والعناوين الثلاثة من قضية الموضوع بترتيبها والمختار أولًا."""
     from . import reel_script
@@ -587,9 +589,31 @@ def make_builder(title: str, titles: list[str], topic: dict, questions: list[dic
                     who=(by_bite.get(bid) or {}).get("speaker") or bid))
         evidence = [by_bite.get(bid, {}) for bid in ctx_ids + [bid for q in live for bid in q["bite_ids"]]]
         supported = {b.get("summary_ar") for b in evidence if b.get("type") == "fact"}
-        data, reason = write_frame(title, topic, live, by_bite, [f for f in facts if f in supported],
-                                   cfg, client, info, context_ids=ctx_ids)
+        active_title = title
+        eligible_titles = list(titles)
+        live_facts = [f for f in facts if f in supported]
+        data, reason = write_frame(active_title, topic, live, by_bite, live_facts, cfg, client, info, context_ids=ctx_ids)
+        if data is None and topic.get("auto_editorial") and info.get("title_gap") and draft is not None:
+            # بديل واحد داخل الكتابة نفسها. لا إعادة لاستخراج الفيديوهات أو تدقيق المتحدثين.
+            from . import reel_board
+            eligible_titles = [t for t in titles if t.strip() and t.strip() != title.strip()]
+            if eligible_titles:
+                clips = [by_bite[bid] for q in live for bid in q["bite_ids"]]
+                active_title = eligible_titles[reel_board._title(eligible_titles, topic, clips, live)]
+                info.pop("title_gap")
+                data, reason = write_frame(active_title, topic, live, by_bite, live_facts,
+                                           cfg, client, info, context_ids=ctx_ids)
+                if data is not None:
+                    draft["arabic"]["post_title"] = active_title
+                    draft.pop("cartoon_brief", None)
+                    pick = reel_board.cartoon_for(topic, titles, titles.index(active_title))
+                    brief = cartoon_brief(None, {"cartoon": pick}, topic, cfg)
+                    if brief:
+                        draft["cartoon_brief"] = brief
+                    info["warnings"].append("استُبدل عنوان لم تدعمه الإجابات المختارة.")
         if data is None:
+            if info.get("title_gap") and draft is not None:
+                draft["title_gap"] = True
             return None, reason
         # الكاتب يرى الأسئلة الباقية وحدها بترتيبها، فصياغته تُطابقها واحدًا بواحد
         texts, reworded = reword_questions(data, [q["text"] for q in live], cfg)
@@ -604,7 +628,9 @@ def make_builder(title: str, titles: list[str], topic: dict, questions: list[dic
                     continue
                 k = int(b.get("clip") or 0) if str(b.get("clip") or "0").lstrip("-").isdigit() else 0
                 beats.append({"text": b.get("text", ""), "clip": pid_of[ctx_ids[k - 1]] if 1 <= k <= len(ctx_ids) else None})
-        hook, hook_notes = reword_hook(data, title, cfg)
+        hook, hook_notes = reword_hook(data, active_title, cfg)
+        if active_title != title and hook.strip() == title.strip():
+            hook, hook_notes = active_title, []
         info.setdefault("warnings", []).extend(hook_notes)
         script = reel_script._build_v2({"main_question": hook, "context": data.get("context"), "questions": qs,
                                         "context_clips": [pid_of[bid] for bid in ctx_ids], "context_beats": beats,
@@ -617,7 +643,9 @@ def make_builder(title: str, titles: list[str], topic: dict, questions: list[dic
                 info["warnings"].append("راجع الافتتاحية: بقي السياق قبل أول جواب لعدم توفر تمهيد قصير مقبول.")
             script = revised
         # الهوك المصوغ أول العناوين (المعلَّم افتراضيًا في المرحلة 2)، والعنوان المختار بعده كي يبقى خيارًا للمراجع
-        heads = [hook] + [t for t in [title] + list(titles) if t != hook]
+        heads = [hook, active_title]
+        if not topic.get("auto_editorial"):
+            heads.extend(eligible_titles)
         info["headlines"] = list(dict.fromkeys(heads))[:max(len(titles), 1)]
         return script, ""
 
@@ -826,7 +854,7 @@ def _compose(topic, data, priv, marks, questions, bites, notes, cfg, client, iss
     if brief:
         draft["cartoon_brief"] = brief
     builder = make_builder(title, titles, topic, questions, by_bite, pid_of, facts, cfg, client, notes,
-                           context_ids=[b["bite_id"] for b in ctx_bites])
+                           context_ids=[b["bite_id"] for b in ctx_bites], draft=draft)
     result = reel_script.write_for_draft(draft, topic, points, "", [], cfg, client, builder=builder)
     return draft, result
 

@@ -70,3 +70,13 @@ class BoardTests(unittest.TestCase):
         self.assertFalse(reason)
         self.assertEqual(marks["answers"], {1: ["c"], 2: ["b"]})
         self.assertEqual(marks["context"], [])
+
+    def test_names_alone_do_not_support_a_claim_about_collapsing_government(self):
+        self.topic["title"] = "تولي رئيس جديد رئاسة الحكومة"
+        self.priv["titles"] = ["هل يستطيع سليم إسقاط حكومة كريم؟", "كيف تعالج حكومة كريم العزلة الدولية؟"]
+        self.priv["questions"][0]["text"] = "كيف تنهي الحكومة العزلة الدولية؟"
+        self.priv["bites"][0]["text_ar"] = "حكومة كريم تحاول تحسين العلاقات مع أوروبا بعد سليم"
+        self.priv["bites"][1]["text_ar"] = "يغير كريم سياسة سليم تجاه الغرب"
+        marks, reason = reel_board.choose(self.topic, self.priv, self.cfg)
+        self.assertFalse(reason)
+        self.assertEqual(marks["title"], 1)

@@ -42,17 +42,26 @@ def _terms(text):
             and w not in {"لماذا", "كيف", "ماذا", "الذي", "هذه", "علي", "بعد", "بين", "هذا"}}
 
 
-def _title(titles, topic, chosen):
+def _title(titles, topic, chosen, questions=()):
     # الترجيح اللغوي يسبق حكم الكاتب على كفاية المادة في title_gap.
     subject = _terms(topic.get("title")) | _terms(topic.get("editorial_note"))
     quotes = [_fold(b.get("text_ar") or b.get("summary_ar") or "") for b in chosen]
     evidence = set().union(*map(_terms, quotes))
     causal = any(re.search(r"\b(?:لان|بسبب|السبب|بهدف|لكي|نتيجه|من اجل)\b", q) for q in quotes)
 
+    # اسم الشخص أو الحكومة لا يثبت الحدث. رجّح زاوية سؤال له إجابة مختارة،
+    # وأعطِ الكلمات المتكررة في عناوين متعددة وزنًا أقل.
+    vocab = [_terms(t) for t in titles]
+    distinctive = {w for words in vocab for w in words if sum(w in v for v in vocab) == 1} - subject
+    angles = [_terms(q["text"]) for q in questions]
+
     def score(i):
         words = _terms(titles[i])
         why = _fold(titles[i]).startswith(("لماذا ", "ما سبب ", "ما هدف "))
-        return (bool(words & evidence), not why or causal, len(words & subject & evidence),
+        supported = words & distinctive
+        match = max((len(supported & angle) / len(supported) for angle in angles if supported), default=0)
+        return (bool(words & evidence), not why or causal, bool(match), len(supported & evidence), match,
+                len(words & subject & evidence),
                 sum(bool(words & _terms(q)) for q in quotes), len(words & evidence) / max(len(words), 1))
 
     return max(range(len(titles)), key=score)
@@ -129,10 +138,8 @@ def choose(topic: dict, priv: dict, cfg) -> tuple[dict, str]:
     for i, b in chosen:
         answers.setdefault(i, []).append(b["bite_id"])
     clips = [b for _, b in chosen]
-    title = _title(titles, topic, clips)
-    opts = (topic.get("qa") or {}).get("cartoon_options") or []
-    cartoon = next((k for k, opt in enumerate(opts) if opt.get("title_n") == title + 1
-                    and opt.get("title", titles[title]) == titles[title] and opt.get("idea_ar")), None)
+    title = _title(titles, topic, clips, [priv["questions"][i - 1] for i in answers])
+    cartoon = cartoon_for(topic, titles, title)
     remaining = target - reserve - sum(meta_qa._sec(b) for b in clips)
     context = []
     for row in priv.get("context") or []:
@@ -144,3 +151,9 @@ def choose(topic: dict, priv: dict, cfg) -> tuple[dict, str]:
             break
     return {"title": title, "cartoon": cartoon, "questions": sorted(answers), "answers": answers,
             "context": context, "allow_audio_only_analysis": False}, ""
+
+
+def cartoon_for(topic, titles, title):
+    opts = (topic.get("qa") or {}).get("cartoon_options") or []
+    return next((k for k, opt in enumerate(opts) if opt.get("title_n") == title + 1
+                    and opt.get("title", titles[title]) == titles[title] and opt.get("idea_ar")), None)
