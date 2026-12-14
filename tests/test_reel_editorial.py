@@ -150,3 +150,35 @@ class EditorialFlow(unittest.TestCase):
             sent = []
             reel_render.continue_pending(self.cfg, dispatch=lambda: sent.append(1))
             self.assertEqual(sent, [1])
+
+    def test_one_alternative_reuses_audited_clips_and_switches_cartoon(self):
+        old, new = "كيف تأثرت تعز؟", "ماذا تغير في الطرق؟"
+        self.topic["qa"]["cartoon_options"] = [dict(title_n=2, title=new, idea_ar="طريق")]
+        draft = {"arabic": {"post_title": old}, "cartoon_brief": {"text": "قديم"}}
+        builder = meta_script.make_builder(old, [old, new], self.topic,
+            [{"text": new, "bite_ids": ["a", "b"]}], {b["bite_id"]: b for b in self.priv["bites"]},
+            {"a": "a", "b": "b"}, [], self.cfg, draft=draft)
+        valid = [{"point_id": bid} for bid in "ab"]
+        def gap(title, topic, live, by_bite, facts, cfg, client, info, **kwargs):
+            info["title_gap"] = True
+            return None, "لا دليل"
+        def second(title, *args, **kwargs):
+            if title == old:
+                return gap(title, *args, **kwargs)
+            return {"context": "حوصرت المدينة.", "closing_question": "هل تفتح الطرق؟"}, ""
+        info = {}
+        with patch.object(meta_script, "write_frame", side_effect=second) as write:
+            script, reason = builder(valid, "female", info)
+        self.assertFalse(reason)
+        self.assertEqual([c.args[0] for c in write.call_args_list], [old, new])
+        self.assertEqual(script["title"], new)
+        self.assertEqual(draft["arabic"]["post_title"], new)
+        self.assertIn("طريق", draft["cartoon_brief"]["text"])
+        self.assertNotIn(old, info["headlines"])
+        with patch.object(meta_script, "write_frame", side_effect=gap) as failed:
+            self.assertIsNone(builder(valid, "female", {})[0])
+        self.assertEqual(failed.call_count, 2)
+        self.assertTrue(draft["title_gap"])
+        with patch.object(meta_script, "write_frame", return_value=(None, "network")) as network:
+            self.assertIsNone(builder(valid, "female", {})[0])
+        network.assert_called_once()

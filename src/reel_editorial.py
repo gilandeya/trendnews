@@ -39,7 +39,10 @@ def _write(topic, data, cfg, client):
     draft, result = meta_script._compose(topic, data, priv, marks, questions, bites, notes, cfg, client)
     if result.get("status") != "ready":
         log.warning("السيناريو %s: %s", topic["id"], result.get("reason"))
-        pause(topic, "لم يجتز السيناريو فحوص الكتابة. راجع زاوية الموضوع أو اختر مادة أخرى.")
+        if draft.get("title_gap"):
+            pause(topic, "لم تدعم الإجابات زاوية الهوك بعد فحص العناوين المتاحة. حُفظت الإجابات. عدّل توجيه الموضوع قبل إعادة المحاولة.")
+        else:
+            pause(topic, "لم يجتز السيناريو فحوص الكتابة. راجع زاوية الموضوع أو اختر مادة أخرى.")
         return None
     return draft
 
