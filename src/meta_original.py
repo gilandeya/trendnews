@@ -15,7 +15,7 @@ import logging
 import os
 from datetime import datetime, timedelta
 
-from . import gemini
+from . import gemini, reel_window
 
 log = logging.getLogger(__name__)
 
@@ -106,7 +106,10 @@ def pick_candidates(results: list[dict], bite: dict, details: dict, cfg, relays:
         dur = (details.get(vid) or {}).get("duration")
         if dur and dur > cap:
             continue
-        out.append({**r, "duration": dur})
+        candidate = {**r, "duration": dur}
+        if published := reel_window.publication(details.get(vid)):
+            candidate["published"] = published
+        out.append(candidate)
     return out
 
 
@@ -264,6 +267,10 @@ def decide(data: dict, bite: dict, cand: dict, cfg) -> tuple[dict | None, str]:
         return None, "المرشّح نفسه نقل عن قناة أخرى"
     ch = known_channel(cand.get("channel", ""), cfg)
     new = dict(bite)
+    # لا يرث الأصل تاريخ رفع قناة أعادت بثّه.
+    for key in ("video_published", "published", "published_at", "publishedAt", "original_published"):
+        new.pop(key, None)
+    new["video_published"] = reel_window.publication(cand)
     new.update(video_id=cand["video_id"], bite_id=f"{cand['video_id']}:g{int(t0)}", start=round(t0, 1), end=round(t1, 1),
                seconds=round(t1 - t0, 1), text_original=heard, first_words="", last_words="",
                channel=ch.get("name") or cand.get("channel", ""), setting="studio", source_channel="", delivery="own",
@@ -325,7 +332,11 @@ def find_originals(bites: list[dict], date: str, cfg, key: str, post=None, searc
         from . import reel_hook_search
         search = search or reel_hook_search.real_yt_search
         details = details or reel_hook_search.real_yt_details
-    after, before = _window(date, cfg)
+    fixed = (topic or {}).get("auto_editorial")
+    if fixed:
+        after, before = (stamp.isoformat().replace("+00:00", "Z") for stamp in reel_window.bounds(date))
+    else:
+        after, before = _window(date, cfg)
     cap, tried = int(o.get("max_per_topic", 4)), 0
     tries = max(1, int(o.get("max_tries", 1)))
     taken = {(b.get("video_id"), b.get("bite_id")) for b in bites}
@@ -360,7 +371,10 @@ def find_originals(bites: list[dict], date: str, cfg, key: str, post=None, searc
                 if any(channel_matches(r.get("channel", ""), b.get("source_channel", "")) for r in results):
                     break
             ids = list(dict.fromkeys(r["video_id"] for r in results if r.get("video_id")))
-            cands = pick_candidates(results, b, details(ids) if ids else {}, cfg, relays.get(_who(b)))[:tries]
+            cands = pick_candidates(results, b, details(ids) if ids else {}, cfg, relays.get(_who(b)))
+            if fixed:
+                cands = [c for c in cands if reel_window.bite_eligible(c, date)]
+            cands = cands[:tries]
             if not cands:
                 row["reason"] = "لا مرشّح من قناة المصدر" if b.get("source_channel") else "لا مرشّح"
                 log_rows.append(row)

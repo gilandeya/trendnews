@@ -14,6 +14,7 @@ from __future__ import annotations
 import argparse
 import json
 import logging
+import os
 import random
 import re
 import time
@@ -266,7 +267,6 @@ def get_segments(video: dict, meta: dict, cfg, fetch, now: datetime) -> tuple[li
 
 def gemini_key(cfg) -> str:
     """مفتاح Gemini حين يكون مصدر المقاطع `gemini`؛ فارغ ← المسار القديم بالنص والبروكسي (لا يتوقف الاستخراج لغياب سرّ)."""
-    import os
     if _qcfg(cfg).get("source", "transcript") != "gemini":
         return ""
     key = os.environ.get("GEMINI_API_KEY", "")
@@ -534,14 +534,19 @@ def plan_questions(topic: dict, bites: list[dict], cfg, client, info: dict | Non
 def _plan_once(topic: dict, bites: list[dict], cfg, client, model: str, diag: dict) -> tuple[list[str], list[dict], str]:
     from .meta_topics import _int, _rows, _tool_input
     q = _qcfg(cfg)
+    from . import reel_board
+    guidance = reel_board.brief(topic) if topic.get("auto_editorial") else ""
+    message = plan_message(topic, bites)
+    if guidance:
+        message += reel_board.note(topic)
     try:
         resp = _create(client, cfg=cfg, model=model, max_tokens=int(q.get("max_tokens", 6000)),
-                       system=llm.with_notes(q.get("system", "") +
+                       system=llm.with_notes(q.get("system", "") + guidance +
                                           "\nمحرر المصادر يقدّم سؤالًا مشتركًا تجيبه شهادتان مختلفتان مباشرة إن توفر، "
                                           "ولا يعد تكرار الشخص في فيديوهات متعددة تعددًا للآراء. اربط كل عنوان بدليل "
                                           "متاح وتجنب أسئلة النوايا حين لا يصف الدليل إلا النتائج.", cfg), tools=[PLAN_TOOL],
                        tool_choice={"type": "tool", "name": PLAN_TOOL["name"]},
-                       messages=[{"role": "user", "content": plan_message(topic, bites)}])
+                       messages=[{"role": "user", "content": message}])
     except Exception as exc:  # noqa: BLE001
         return [], [], f"فشل النداء: {type(exc).__name__}: {str(exc)[:150]}"
     diag["stop_reason"] = str(getattr(resp, "stop_reason", "") or "")
@@ -1405,6 +1410,8 @@ def _process_topic(topic: dict, data: dict, cfg, client=None, fetch=None, now: d
     q = _qcfg(cfg)
     t = _texts(cfg)
     qa = dict(topic.get("qa") or {})
+    if topic.get("auto_editorial") and qa.get("status") == "ready":
+        return "ready"
     if qa.get("status") == "ready" and not topic.get("topic_issue"):
         # الأسئلة حُفظت وتعذّر فتح قضيتها (عطل GitHub): تُفتح من الملف المحفوظ بلا استخراج ثانٍ (نداءات Gemini مدفوعة)
         try:
@@ -1430,27 +1437,33 @@ def _process_topic(topic: dict, data: dict, cfg, client=None, fetch=None, now: d
         key = gemini_key(cfg)
         if retry and qa.get("diversity_retry") and not key:
             raise RuntimeError("تعذّر فحص المصادر الإضافية لغياب مفتاح Gemini")
+        source_topic = topic
+        if topic.get("auto_editorial"):
+            from . import reel_discovery
+            source_topic = dict(topic, videos=reel_discovery.expand(topic, data, cfg))
+            if not source_topic["videos"]:
+                raise RuntimeError("لا فيديو موثّق النشر في الساعات الـ24 المنتهية في الخامسة بتوقيت إسطنبول.")
         if key and retry:
-            bites, failures, exhausted = retry_failed_bites(topic, data, cfg, key, qa, gemini_post, client, now)
+            bites, failures, exhausted = retry_failed_bites(source_topic, data, cfg, key, qa, gemini_post, client, now)
             qa["source"] = "gemini"
         elif key:
-            cached = load_bites_cache(topic, cfg, now, date=data["date"])
+            cached = load_bites_cache(source_topic, cfg, now, date=data["date"])
             if cached:
                 bites, failures, exhausted = cached["bites"], cached.get("failures") or [], False
                 qa.update(cached.get("stats") or {})
                 qa["bites_cached"] = True
             else:
                 stats: dict = {}
-                bites, failures, exhausted = gemini_topic_bites(topic, data, cfg, key, post=gemini_post, stats=stats,
+                bites, failures, exhausted = gemini_topic_bites(source_topic, data, cfg, key, post=gemini_post, stats=stats,
                                                                 client=client)
                 qa.update(stats)
                 qa.pop("bites_cached", None)
                 if not exhausted:
-                    save_bites_cache(topic, bites, failures, cfg, now, stats, date=data["date"])
+                    save_bites_cache(source_topic, bites, failures, cfg, now, stats, date=data["date"])
             qa["source"] = "gemini"
         else:
             fetch = fetch or _real_fetch(cfg)
-            bites, failures, exhausted = topic_bites(topic, data, cfg, client, fetch, now)
+            bites, failures, exhausted = topic_bites(source_topic, data, cfg, client, fetch, now)
             qa["source"] = "transcript"
         qa["failures"] = failures
         if exhausted == "gemini" and len(bites) < int(q.get("min_bites", 4)):
@@ -1459,6 +1472,11 @@ def _process_topic(topic: dict, data: dict, cfg, client=None, fetch=None, now: d
             qa["status"] = "waiting_gemini"
             qa["attempts"] = int((topic.get("qa") or {}).get("attempts") or 0)
             qa.pop("error", None)
+            if topic.get("auto_editorial"):
+                from . import reel_editorial
+                topic["qa"] = qa
+                reel_editorial.pause(topic, "نفد رصيد فحص الفيديوهات.")
+                return qa["status"]
             if not qa.get("notified_gemini"):
                 note = t.get("waiting_gemini", "")
                 if not meta_topics.ensure_topic_issue(topic, data, cfg, meta_topics.topic_body(topic, data, cfg, note=note)):
@@ -1469,6 +1487,11 @@ def _process_topic(topic: dict, data: dict, cfg, client=None, fetch=None, now: d
             return qa["status"]
         if exhausted and len(bites) < int(q.get("min_bites", 4)):
             qa["status"] = "waiting_proxy"
+            if topic.get("auto_editorial"):
+                from . import reel_editorial
+                topic["qa"] = qa
+                reel_editorial.pause(topic, "تعذّر الوصول إلى الفيديوهات عبر البروكسي.")
+                return qa["status"]
             if not qa.get("notified_proxy"):
                 # قضية لم تُفتح بعد (16/11) تُفتح الآن بسبب الانتظار في جسمها: إعادة وسم approved عليها هي طريق إعادة الطلب
                 if not meta_topics.ensure_topic_issue(topic, data, cfg, meta_topics.topic_body(
@@ -1489,6 +1512,15 @@ def _process_topic(topic: dict, data: dict, cfg, client=None, fetch=None, now: d
         # اقتراح الأسئلة أصلًا؛ مقاطع السياق (actors) لا يمسّها هذا
         mark_staff(bites, cfg)
         bites = analysts_only(bites, cfg, qa)
+        if topic.get("auto_editorial"):
+            from . import reel_window
+            sources = {v["video_id"]: v for v in source_topic["videos"]}
+            for b in bites:
+                vid = b["video_id"]
+                if vid not in sources:
+                    sources[vid] = video_meta(vid, data["date"])
+                b["video_published"] = reel_window.publication(sources[vid]) or reel_window.publication(b)
+            bites = [b for b in bites if reel_window.bite_eligible(b, data["date"])]
         # 👤 (المكتبة الموثَّقة 7/12): شاهد القائل يُحسم هنا مرة، قبل أن تختار؛ وأطراف الحدث كذلك لأنهم مقاطع السياق
         qa["unproven"] = mark_proof(bites, cfg)
         mark_proof(actors, cfg)
@@ -1603,6 +1635,9 @@ def _process_topic(topic: dict, data: dict, cfg, client=None, fetch=None, now: d
                   error="", extracted=len(bites))
         qa.pop("retry_error", None)
         qa.pop("retry_report", None)
+        if topic.get("auto_editorial"):
+            topic["qa"] = qa
+            return "ready"
         try:
             # القضية تُفتح هنا والأسئلة فيها (طلب صاحب المشروع 16/11)؛ قضية مفتوحة من قبل (إعادة طلب) يُكتب جسمها. إشعار
             # «جاهزة للاختيار» في الصندوق لا تعليقًا في القضية (تعليقها يرسل بريدًا لكل مشترك فيها، ولا شيء فيه لا يقوله الجسم)
@@ -1638,6 +1673,11 @@ def _process_topic(topic: dict, data: dict, cfg, client=None, fetch=None, now: d
         qa["status"] = "failed"
         qa["error"] = f"{type(exc).__name__}: {str(exc)[:200]}"
         log.warning("أسئلة الموضوع %s: %s", topic.get("id"), qa["error"])
+        if topic.get("auto_editorial"):
+            from . import reel_editorial
+            topic["qa"] = qa
+            reel_editorial.pause(topic, "لم يكتمل استخراج ما يكفي من الإجابات الموثّقة ضمن نافذة الإصدار.")
+            return qa["status"]
         # التشغيلة لا تجري إلا بطلب، فانتظار المحاولة الثالثة قبل الإبلاغ يعني ألا يُبلَّغ أحد (قضية 1900: فشل صامت وقضية بقيت «⏳»)
         if qa["attempts"] >= int(q.get("notify_failed_after", q.get("max_attempts", 3))):
             try:
@@ -1665,9 +1705,9 @@ def pending_topics(cfg, now: datetime) -> list[tuple[dict, dict]]:
         for topic in (data or {}).get("topics") or []:
             qa = topic.get("qa") or {}
             # المختار = له قضية (المسار القديم) أو طُلب استخراجه (16/11: القضية تُفتح بعد الاستخراج)
-            if not (topic.get("topic_issue") or topic.get("qa_requested_at")):
+            if topic.get("editorial_error") or not (topic.get("topic_issue") or topic.get("qa_requested_at")):
                 continue
-            if qa.get("status") == "ready" and topic.get("topic_issue"):
+            if qa.get("status") == "ready" and (topic.get("topic_issue") or topic.get("auto_editorial")):
                 continue
             if qa.get("status") == "failed" and int(qa.get("attempts") or 0) >= int(q.get("max_attempts", 3)):
                 continue
@@ -1683,13 +1723,21 @@ def process_pending(cfg, client=None, fetch=None, now: datetime | None = None) -
         return 0
     now = now or datetime.now(timezone.utc)
     done = 0
-    for topic, data in pending_topics(cfg, now)[: int(q.get("max_topics_per_run", 2))]:
+    queue = pending_topics(cfg, now)
+    # لا يحجز طلب قديم بانتظار الرصيد مكان موضوع جديد.
+    queue.sort(key=lambda pair: not pair[0].get("auto_editorial"))
+    for topic, data in queue[: int(q.get("max_topics_per_run", 2))]:
         status = process_topic(topic, data, cfg, client, fetch, now)
         _save_public(data)
         print(f"أسئلة الموضوع «{topic['title']}»: {status} {(topic.get('qa') or {}).get('error', '')}")
         done += 1
         if status in ("waiting_proxy", "waiting_gemini"):
             break
+    # تستدعي خطوة --continue التشغيلة التالية بعد رفع الحالة فقط، مع تقدّم فعلي في الدفعة.
+    if (done and status in ("ready", "failed") and os.getenv("GITHUB_ENV")
+            and any(t.get("auto_editorial") for t, _ in queue[done:])):
+        with open(os.environ["GITHUB_ENV"], "a", encoding="utf-8") as env_file:
+            env_file.write("TRENDNEWS_MORE_EDITORIAL=1\n")
     return done
 
 

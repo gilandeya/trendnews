@@ -288,6 +288,9 @@ def publish_reel_draft(path, draft: dict, cfg) -> tuple[bool, str]:
                            failed_at=datetime.now(timezone.utc).isoformat())
         return False, reason
 
+    from . import reel_window
+    if reason := reel_window.draft_error(draft):
+        return fail(reason)
     if not draft.get("reel_file") or not video.is_file():
         return fail(texts.get("file_missing", "ملف الريل غير موجود: {path}").format(path=video))
     caption = reel_review.selected_headline(draft)
@@ -1298,6 +1301,12 @@ def approve_reel_scripts(issue_number: int, reel_ids: list[str], body: str, cfg,
                 title=title, reason=d.get("script_error") or "لا سيناريو جاهز"))
             blocked.append(did)
             continue
+        from . import reel_window
+        error = reel_window.draft_error(d)
+        if error:
+            lines.append("⚠️ " + error)
+            blocked.append(did)
+            continue
         # ملاحظة على عنوان بديل لم يُختر لا تمنع (Issue #1541)؛ غير المعلَّم = الأول
         reasons = editor_mod.blocking_reasons(d, cfg, choice.get(did, 0))
         override = bool(reasons) and did in ok_ids      # Issue #1478 (R4c): القرار للمراجع مع go3 ومربع ✍️ معًا
@@ -1340,7 +1349,9 @@ def approve_reel_scripts(issue_number: int, reel_ids: list[str], body: str, cfg,
             rest = [{x: v for x, v in c.items() if x != "picked"} for i, c in enumerate(cands) if i != k]
             extra.update(hook_candidates=[{**cands[k], "picked": True}, *rest], hook_picked=k)
         # «انشر فورًا» (Issue #1538، W4): نفس البوابات، ثم يُركَّب ويُنشر بلا قضية مراجعة الفيديو؛ العنوان من مربع المرحلة 2
-        if (actions or {}).get(did) == "publish":
+        if d.get("editorial_date"):
+            extra["publish_on_render"] = False
+        elif (actions or {}).get(did) == "publish":
             extra.update(publish_on_render=True)
         extra["headline_selected"] = choice.get(did, 0)
         store.update_draft(path, status="approved_script", render_status="queued", script=script,
@@ -1767,7 +1778,14 @@ def _back_from_reel_review(path, draft: dict, title: str, action: str, review_nu
         return return_to_selection([draft["id"]], 3)
     # ريل قديم بلا stage2_issue: review_issue هو رقم المرحلة 2 عنده (الريل لا يمرّ بقضية بطاقة)
     stage2 = draft.get("stage2_issue") or draft.get("review_issue")
-    store.update_draft(path, status="pending", remove=["render_status"])
+    changes = {}
+    if draft.get("editorial_date"):
+        from . import reel_quote
+        changes = reel_quote.reset_for_revision(draft)
+        cartoon = draft.get("hook_cartoon")
+        if isinstance(cartoon, dict) and cartoon.get("approved"):
+            changes["hook_cartoon"] = dict(cartoon, approved=False)
+    store.update_draft(path, status="pending", remove=["render_status"], **changes)
     opened = None
     if stage2:
         opened = _reopen_stage2_or_none(stage2, draft, texts.get("back_comment", "").format(

@@ -11502,6 +11502,9 @@ def render_draft(path: Path, draft: dict, cfg, deps: Deps | None = None, *, reel
         disarm_term()
         resources_stop()
     try:
+        from . import reel_window
+        if reason := reel_window.draft_error(draft):
+            raise ValueError(reason)
         result = {"render_status": "rendered", **_render(path, draft, cfg, deps, reels_dir, tmp, dropped, approx, notes)}
         if timing := timing_report():
             result["render_timing"] = timing
@@ -11588,7 +11591,7 @@ def render_draft(path: Path, draft: dict, cfg, deps: Deps | None = None, *, reel
     # «انشر فورًا» من المرحلة 2 (Issue #1538، W4): تركيب ناجح لمسودة publish_on_render ينشر في الحال بلا قضية مراجعة
     # الفيديو، ويُعلَّق بالنتيجة على قضية المرحلة 2. فشل النشر يفتح قضية المراجعة بسطر الفشل (إعادة approved عليها تعيد
     # المحاولة). فشل التركيب لا يصل هنا: publish_on_render يبقى فيُنشر إن نجح تركيب لاحق.
-    if ok and updated.get("publish_on_render"):
+    if ok and updated.get("publish_on_render") and "editorial_date" not in updated:
         published = _publish_on_render(path, updated, cfg, deps, text)
         if published:
             return result
@@ -11761,6 +11764,8 @@ def continue_pending(cfg, dispatch=None) -> list[str]:
            if d.get("render_status") == "queued" and d.get("status") == "approved_script"
            and (0 < int(d.get("render_attempts") or 0) < limit
                 or (not d.get("render_attempts") and 0 < int(d.get("render_deferrals") or 0) < limit))]
+    if os.getenv("TRENDNEWS_MORE_EDITORIAL") == "1":
+        ids.append("بقية المواضيع المختارة")
     if not ids:
         return []
     try:
@@ -11801,6 +11806,11 @@ def main(argv: list[str] | None = None) -> int:
         if not args.skip_qa:
             from . import meta_qa
             meta_qa.process_safe(cfg)
+        try:
+            from . import reel_editorial
+            reel_editorial.process_pending(cfg)
+        except Exception:
+            log.exception("تعذّرت معالجة السيناريوهات الموحّدة")
         # مؤثرات الريل تُولَّد مرة واحدة هنا (المرحلة 3): التشغيلة الوحيدة التي فيها مفتاح ElevenLabs وتودِع مجلد الريلات؛ لا ترفع
         from . import reel_sfx
         sfx = reel_sfx.ensure_safe(cfg)
