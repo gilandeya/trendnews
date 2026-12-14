@@ -1678,7 +1678,770 @@
    ],
    "qa_requested_at": "2026-12-14T11:46:32.541371+00:00",
    "selected_from": 2206,
-   "auto_editorial": true
+   "auto_editorial": true,
+   "qa": {
+    "attempts": 1,
+    "at": "2026-12-14T11:48:43.167516+00:00",
+    "videos": [
+     {
+      "video_id": "ZEymN7TdzGI",
+      "channel": "سكاي نيوز عربية",
+      "bloc": "arabic",
+      "minutes": 13.9,
+      "bites": 5,
+      "rejected": 0
+     },
+     {
+      "video_id": "fYy6QD65sl4",
+      "channel": "TVBS新聞",
+      "bloc": "chinese",
+      "minutes": 8.1,
+      "bites": 1,
+      "rejected": 0
+     },
+     {
+      "video_id": "7JeVs4rP6eM",
+      "channel": "Дождь",
+      "bloc": "russian",
+      "minutes": 7.8,
+      "bites": 6,
+      "rejected": 0
+     },
+     {
+      "video_id": "6RxA2h1CABU",
+      "channel": "Habertürk",
+      "bloc": "turkish",
+      "minutes": 48.0,
+      "bites": 5,
+      "rejected": 0
+     },
+     {
+      "video_id": "uu8kafIVOCk",
+      "channel": "DW News",
+      "bloc": "english",
+      "minutes": 5.0,
+      "bites": 1,
+      "rejected": 0
+     },
+     {
+      "video_id": "ADgCCE_haGA",
+      "channel": "الجزيرة",
+      "bloc": "arabic",
+      "minutes": 11.1,
+      "bites": 10,
+      "rejected": 0
+     },
+     {
+      "video_id": "wd0lmXf42-o",
+      "channel": "العربية",
+      "bloc": "arabic",
+      "minutes": 4.1,
+      "bites": 4,
+      "rejected": 0
+     }
+    ],
+    "video_scores": {
+     "6oHP4jzoW50": 1,
+     "uu8kafIVOCk": 1,
+     "6RxA2h1CABU": 1,
+     "fYy6QD65sl4": 2,
+     "7JeVs4rP6eM": 2,
+     "ADgCCE_haGA": 3,
+     "ZEymN7TdzGI": 3,
+     "wd0lmXf42-o": 2
+    },
+    "gemini_cost": 0.47,
+    "gemini_rejected": 0,
+    "channels": 7,
+    "answer_channels": 5,
+    "originals": [
+     {
+      "bite_id": "ZEymN7TdzGI:g32",
+      "source_channel": "",
+      "found": false,
+      "queries": [
+       "Зеленський саміт G20 Маямі",
+       "Zelenskyy G20 summit Miami not invited",
+       "Зеленський заява саміт G20 Маямі пресконференція",
+       "Volodymyr Zelenskyy"
+      ],
+      "candidate": "_Knc57qhtqA",
+      "candidates": [
+       "LynymgCBGbI",
+       "nzHgTfAdfdY",
+       "_Knc57qhtqA"
+      ],
+      "reason": "لم يُعثر على الكلام"
+     },
+     {
+      "bite_id": "7JeVs4rP6eM:g337",
+      "source_channel": "",
+      "found": false,
+      "queries": [
+       "ترامب زيلينسكي ليس عضوا في مجموعة العشرين روسيا",
+       "Trump G20 Miami Zelensky press conference remarks",
+       "Donald Trump"
+      ],
+      "candidate": "inmBBh5OlfQ",
+      "candidates": [
+       "VlWS6XgfV-8",
+       "O3xFVM3evIg",
+       "inmBBh5OlfQ"
+      ],
+      "reason": "زمن غير صالح"
+     },
+     {
+      "bite_id": "6RxA2h1CABU:g90",
+      "source_channel": "",
+      "found": false,
+      "queries": [
+       "Sena Alkan Miami G20 S-400 F-35 Erdoğan Trump",
+       "Sena Alkan Miami G20 S-400 F-35",
+       "Sena Alkan"
+      ],
+      "candidate": "sREXg-dvz-M",
+      "candidates": [
+       "FvMTzLXZONw",
+       "l1IJ-VQRjIA",
+       "sREXg-dvz-M"
+      ],
+      "reason": "لم يُعثر على الكلام"
+     },
+     {
+      "bite_id": "ADgCCE_haGA:g128",
+      "source_channel": "",
+      "found": false,
+      "queries": [
+       "Ronald Lamola G20 Miami",
+       "Lamola G20 summit Miami legitimacy founding member",
+       "Ronald Lamola G20 Miami press conference",
+       "Ronald Lamola"
+      ],
+      "candidate": "qbSTqtSjR_8",
+      "candidates": [
+       "SwPE4NyHhxw",
+       "4oK76vVmEhI",
+       "qbSTqtSjR_8"
+      ],
+      "reason": "لم يُعثر على الكلام"
+     }
+    ],
+    "originals_found": 0,
+    "read_dropped": 10,
+    "read_dropped_speakers": [
+     "?",
+     "دونالد ترامب",
+     "رونالد لامولا",
+     "سينا ألكان",
+     "فولوديمير زيلينسكي"
+    ],
+    "source": "gemini",
+    "failures": [],
+    "unproven": 0,
+    "audit": {
+     "checked": 22,
+     "errors": 0,
+     "dropped": []
+    },
+    "plan": {
+     "attempts": [
+      {
+       "model": "claude-sonnet-5",
+       "stop_reason": "tool_use",
+       "bites": 20,
+       "rows": 0,
+       "raw_type": "str",
+       "answers": 0,
+       "bad_n": 0,
+       "error": "لم يقترح النموذج سؤالًا له إجابات"
+      },
+      {
+       "model": "claude-opus-5",
+       "stop_reason": "tool_use",
+       "bites": 20,
+       "rows": 5,
+       "raw_type": "list",
+       "answers": 22,
+       "bad_n": 0,
+       "error": ""
+      }
+     ]
+    },
+    "audio_misses": {},
+    "verify": {
+     "checked": 20,
+     "ok": 14,
+     "no_match": 0,
+     "failed": 6,
+     "no_text": 0,
+     "left": 0,
+     "audio_seconds": 712,
+     "skipped": "",
+     "audio_fallbacks": 4,
+     "unit_log": [
+      {
+       "unit": "ADgCCE_haGA@188",
+       "seconds": 54,
+       "cut": false,
+       "kb": 2304,
+       "sections": 1
+      },
+      {
+       "unit": "fYy6QD65sl4@286",
+       "seconds": 90,
+       "cut": false,
+       "kb": 1024,
+       "sections": 1
+      },
+      {
+       "unit": "uu8kafIVOCk@107",
+       "seconds": 98,
+       "cut": false,
+       "kb": 3584,
+       "sections": 1
+      },
+      {
+       "unit": "ADgCCE_haGA@518",
+       "seconds": 47,
+       "cut": false,
+       "kb": 1280,
+       "sections": 1
+      },
+      {
+       "unit": "6RxA2h1CABU@1156",
+       "seconds": 113,
+       "cut": false,
+       "kb": 0,
+       "sections": 0,
+       "audio_fallback": true
+      },
+      {
+       "unit": "7JeVs4rP6eM@1086",
+       "seconds": 243,
+       "cut": false,
+       "kb": 22517,
+       "sections": 1
+      },
+      {
+       "unit": "ZEymN7TdzGI@175",
+       "seconds": 243,
+       "cut": true,
+       "kb": 0,
+       "sections": 0,
+       "audio_fallback": true
+      },
+      {
+       "unit": "7JeVs4rP6eM@317",
+       "seconds": 243,
+       "cut": false,
+       "kb": 0,
+       "sections": 1,
+       "audio_fallback": true
+      },
+      {
+       "unit": "ADgCCE_haGA@376",
+       "seconds": 82,
+       "cut": false,
+       "kb": 0,
+       "sections": 1
+      },
+      {
+       "unit": "6RxA2h1CABU@1266",
+       "seconds": 240,
+       "cut": true,
+       "kb": 0,
+       "sections": 0,
+       "audio_fallback": true
+      }
+     ],
+     "cut_off": 2,
+     "units": 10,
+     "download_error": "DownloadError: ERROR: [youtube] 6RxA2h1CABU: Sign in to confirm you’re not a bot. This helps protect our community. Use --cookies-from-",
+     "seconds": 347
+    },
+    "capped": 12,
+    "selected_seconds": 96.2,
+    "source_trial": {
+     "limit": 5,
+     "later_sources": 2,
+     "selected_answers": 0,
+     "selected_context": 0
+    },
+    "cartoon_options": [
+     {
+      "idea_ar": "شاشة ضخمة على رأس طاولة القمة، يملؤها وجه الرئيس الروسي فلاديمير بوتين مبتسمًا ويلوّح بيده (وسط الشاشة) والرئيس الأمريكي دونالد ترامب جالسًا إلى الطاولة، ملتفتًا نحو الشاشة ويرفع إبهامه لبوتين (يمين الشاشة) والرئيس الصيني شي جين بينغ جالسًا إلى الطاولة، رافعًا حاجبيه ويتابع الشاشة بدهشة (يسار الشاشة)",
+      "basis_ar": "الإجابة 2 (شوماكوف: ترامب هو من اقترح أن يشارك بوتين عبر الفيديو)، والإجابة 3 (فيشمان: زوم يتيح لبوتين أن يُظهر استمرار علاقته بترامب دون أن يخسر شيئًا)، والإجابة 4 (شوماكوف: حضور بوتين صفعة لكييف وللأوروبيين)",
+      "title_n": 1,
+      "title": "هل تحوّلت قمة العشرين في ميامي إلى منصة لبوتين؟",
+      "parts": [
+       {
+        "desc_ar": "شاشة ضخمة على رأس طاولة القمة، يملؤها وجه الرئيس الروسي فلاديمير بوتين مبتسمًا ويلوّح بيده",
+        "side": "center"
+       },
+       {
+        "desc_ar": "الرئيس الأمريكي دونالد ترامب جالسًا إلى الطاولة، ملتفتًا نحو الشاشة ويرفع إبهامه لبوتين",
+        "side": "right"
+       },
+       {
+        "desc_ar": "الرئيس الصيني شي جين بينغ جالسًا إلى الطاولة، رافعًا حاجبيه ويتابع الشاشة بدهشة",
+        "side": "left"
+       }
+      ]
+     },
+     {
+      "idea_ar": "الرئيس الأوكراني فولوديمير زيلينسكي واقفًا خارج باب قاعة القمة، ينظر إلى الداخل منزعجًا (يسار الشاشة) والرئيس الأمريكي دونالد ترامب في الباب المفتوح جزئيًا، يمدّ لزيلينسكي ورقة وقلمًا ليوقّع، ويده الأخرى تمسك الباب (وسط الشاشة) وشاشة داخل القاعة يظهر عليها الرئيس الروسي فلاديمير بوتين جالسًا مسترخيًا وينتظر (يمين الشاشة)",
+      "basis_ar": "الإجابة 5 (فيشمان: ترامب يضغط على زيلينسكي ليستسلم لبوتين حتى يُعلن اتفاقًا في قمة ميامي)، والإجابة 6 (شوماكوف: إبعاد زيلينسكي انتقام أمريكي من رفض كييف الاستسلام)، والإجابة 1 (فيشمان: بوتين تجنّب الحضور بنفسه خشية لقاء زيلينسكي)",
+      "title_n": 2,
+      "title": "لماذا استبعدت واشنطن زيلينسكي من قمة ميامي؟",
+      "parts": [
+       {
+        "desc_ar": "الرئيس الأوكراني فولوديمير زيلينسكي واقفًا خارج باب قاعة القمة، ينظر إلى الداخل منزعجًا",
+        "side": "left"
+       },
+       {
+        "desc_ar": "الرئيس الأمريكي دونالد ترامب في الباب المفتوح جزئيًا، يمدّ لزيلينسكي ورقة وقلمًا ليوقّع، ويده الأخرى تمسك الباب",
+        "side": "center"
+       },
+       {
+        "desc_ar": "شاشة داخل القاعة يظهر عليها الرئيس الروسي فلاديمير بوتين جالسًا مسترخيًا وينتظر",
+        "side": "right"
+       }
+      ]
+     },
+     {
+      "idea_ar": "الرئيس الأمريكي دونالد ترامب والرئيس الصيني شي جين بينغ يتعشّيان على طاولة واحدة ويتحدثان بهدوء، ولا أوراق أمامهما (وسط الشاشة) وجهاز لوحي قائم على طرف الطاولة، يظهر فيه الرئيس الروسي فلاديمير بوتين مبتسمًا ويرفع كأسه (يمين الشاشة) والرئيس الأوكراني فولوديمير زيلينسكي خارج نافذة المطعم، يراقب المائدة واجمًا (يسار الشاشة)",
+      "basis_ar": "الإجابة 7 (ني جيا هوي: عشاء ترامب وشي عفوي، وواشنطن لا تتوقع صفقة كبرى بل تسعى إلى علاقات مستقرة)، والإجابة 3 (فيشمان: بوتين لا يخسر شيئًا)، والإجابة 4 (شوماكوف: صفعة لكييف)، والإجابة 10 (حنا: القمة تعكس توازنات القوى العظمى)",
+      "title_n": 3,
+      "title": "من الرابح من قمة العشرين في ميامي؟",
+      "parts": [
+       {
+        "desc_ar": "الرئيس الأمريكي دونالد ترامب والرئيس الصيني شي جين بينغ يتعشّيان على طاولة واحدة ويتحدثان بهدوء، ولا أوراق أمامهما",
+        "side": "center"
+       },
+       {
+        "desc_ar": "جهاز لوحي قائم على طرف الطاولة، يظهر فيه الرئيس الروسي فلاديمير بوتين مبتسمًا ويرفع كأسه",
+        "side": "right"
+       },
+       {
+        "desc_ar": "الرئيس الأوكراني فولوديمير زيلينسكي خارج نافذة المطعم، يراقب المائدة واجمًا",
+        "side": "left"
+       }
+      ]
+     }
+    ],
+    "status": "ready",
+    "titles": [
+     "هل تحوّلت قمة العشرين في ميامي إلى منصة لبوتين؟",
+     "لماذا استبعدت واشنطن زيلينسكي من قمة ميامي؟",
+     "من الرابح من قمة العشرين في ميامي؟"
+    ],
+    "questions": [
+     {
+      "text": "لماذا يشارك الرئيس الروسي فلاديمير بوتين عبر الفيديو بدل حضوره قمة ميامي؟",
+      "answers": [
+       {
+        "n": 5,
+        "fit": "direct",
+        "view": "يخشى لقاء زيلينسكي ولا يثق بترامب",
+        "side": "روسيا",
+        "view_count": 1,
+        "selected": true,
+        "bite_id": "7JeVs4rP6eM:g1123"
+       },
+       {
+        "n": 1,
+        "fit": "direct",
+        "view": "رفض الحضور خوفًا من أسئلة القادة",
+        "side": "أوكرانيا",
+        "view_count": 1,
+        "selected": true,
+        "bite_id": "ZEymN7TdzGI:g195"
+       }
+      ]
+     },
+     {
+      "text": "من يربح ومن يخسر من ظهور بوتين عبر زوم في القمة؟",
+      "answers": [
+       {
+        "n": 6,
+        "fit": "direct",
+        "view": "بوتين رابح وترامب الخاسر",
+        "side": "روسيا",
+        "view_count": 1,
+        "selected": false,
+        "bite_id": "7JeVs4rP6eM:g1153"
+       },
+       {
+        "n": 3,
+        "fit": "direct",
+        "view": "صفعة لكييف وللأوروبيين",
+        "side": "أوكرانيا",
+        "view_count": 1,
+        "selected": false,
+        "bite_id": "ZEymN7TdzGI:g350"
+       }
+      ]
+     },
+     {
+      "text": "لماذا غاب الرئيس الأوكراني فولوديمير زيلينسكي عن قمة العشرين في ميامي؟",
+      "answers": [
+       {
+        "n": 7,
+        "fit": "direct",
+        "view": "ضغط لكسر إرادته والاستسلام لبوتين",
+        "side": "روسيا",
+        "view_count": 1,
+        "selected": false,
+        "bite_id": "7JeVs4rP6eM:g1236"
+       },
+       {
+        "n": 2,
+        "fit": "direct",
+        "view": "انتقام أمريكي من رفض الاستسلام",
+        "side": "أوكرانيا",
+        "view_count": 1,
+        "selected": false,
+        "bite_id": "ZEymN7TdzGI:g239"
+       }
+      ]
+     },
+     {
+      "text": "هل تنتج قمة ميامي صفقة كبرى أم مجرد تهدئة بين الكبار؟",
+      "answers": [
+       {
+        "n": 4,
+        "fit": "direct",
+        "view": "لا صفقة شاملة بل استقرار العلاقات",
+        "side": "الولايات المتحدة",
+        "view_count": 1,
+        "selected": true,
+        "bite_id": "fYy6QD65sl4:g306"
+       },
+       {
+        "n": 7,
+        "fit": "direct",
+        "view": "ترامب يريد اتفاقًا قبل رأس السنة",
+        "side": "الولايات المتحدة",
+        "view_count": 1,
+        "selected": false,
+        "bite_id": "7JeVs4rP6eM:g1236"
+       },
+       {
+        "n": 8,
+        "fit": "direct",
+        "view": "ملف إف-35 يحتاج الكونغرس ورفع كاتسا",
+        "side": "تركيا",
+        "view_count": 1,
+        "selected": true,
+        "bite_id": "6RxA2h1CABU:g1176"
+       }
+      ]
+     },
+     {
+      "text": "ماذا يكشف اختيار المدعوين وغياب جنوب إفريقيا عن حال النظام الدولي؟",
+      "answers": [
+       {
+        "n": 9,
+        "fit": "direct",
+        "view": "القمة تعكس توازنات القوى الكبرى",
+        "view_count": 1,
+        "selected": false,
+        "bite_id": "ADgCCE_haGA:g241"
+       }
+      ]
+     }
+    ],
+    "context": [
+     {
+      "n": 10,
+      "selected": true,
+      "bite_id": "uu8kafIVOCk:g127"
+     },
+     {
+      "n": 11,
+      "selected": true,
+      "bite_id": "7JeVs4rP6eM:g337"
+     }
+    ],
+    "bites": [
+     {
+      "bite_id": "ZEymN7TdzGI:g195",
+      "video_id": "ZEymN7TdzGI",
+      "channel": "سكاي نيوز عربية",
+      "bloc": "arabic",
+      "orientation": "إماراتي",
+      "speaker": "فولوديمير شوماكوف",
+      "speaker_original": "Volodymyr Shumakov",
+      "speaker_role": "دبلوماسي أوكراني سابق",
+      "is_host": false,
+      "type": "opinion",
+      "start": 195.0,
+      "end": 216.0,
+      "summary_ar": "شوماكوف يوضح أن ترامب اقترح مشاركة بوتين عبر الفيديو في قمة العشرين بعد رفض الأخير الحضور شخصياً.",
+      "setting": "studio",
+      "source_channel": "",
+      "voice": "analyst",
+      "original_of": null,
+      "heard": null,
+      "speaker_proof": "chyron",
+      "audited": true,
+      "on_screen": "most",
+      "delivery": "own"
+     },
+     {
+      "bite_id": "ZEymN7TdzGI:g239",
+      "video_id": "ZEymN7TdzGI",
+      "channel": "سكاي نيوز عربية",
+      "bloc": "arabic",
+      "orientation": "إماراتي",
+      "speaker": "فولوديمير شوماكوف",
+      "speaker_original": "Volodymyr Shumakov",
+      "speaker_role": "دبلوماسي أوكراني سابق",
+      "is_host": false,
+      "type": "opinion",
+      "start": 239.0,
+      "end": 261.0,
+      "summary_ar": "شوماكوف يرى أن استبعاد زيلينسكي من قمة مجموعة العشرين بميامي هو انتقام أمريكي لرفض كييف الاستسلام.",
+      "setting": "studio",
+      "source_channel": "",
+      "voice": "analyst",
+      "original_of": null,
+      "heard": null,
+      "speaker_proof": "chyron",
+      "audited": true,
+      "on_screen": "most",
+      "delivery": "own"
+     },
+     {
+      "bite_id": "ZEymN7TdzGI:g350",
+      "video_id": "ZEymN7TdzGI",
+      "channel": "سكاي نيوز عربية",
+      "bloc": "arabic",
+      "orientation": "إماراتي",
+      "speaker": "فولوديمير شوماكوف",
+      "speaker_original": "Volodymyr Shumakov",
+      "speaker_role": "دبلوماسي أوكراني سابق",
+      "is_host": false,
+      "type": "opinion",
+      "start": 350.0,
+      "end": 375.0,
+      "summary_ar": "شوماكوف يعتبر حضور بوتين واستبعاد أوكرانيا من قمة العشرين بميامي صفعة لكييف وللأوروبيين.",
+      "setting": "studio",
+      "source_channel": "",
+      "voice": "analyst",
+      "original_of": null,
+      "heard": null,
+      "speaker_proof": "chyron",
+      "audited": true,
+      "on_screen": "partly",
+      "delivery": "own"
+     },
+     {
+      "bite_id": "fYy6QD65sl4:g306",
+      "video_id": "fYy6QD65sl4",
+      "channel": "TVBS新聞",
+      "bloc": "chinese",
+      "orientation": "تايواني",
+      "speaker": "ني جيا هوي",
+      "speaker_original": "倪嘉徽",
+      "speaker_role": "مراسلة القناة في الولايات المتحدة",
+      "is_host": false,
+      "type": "fact",
+      "start": 305.48,
+      "end": 322.78,
+      "summary_ar": "مراسلة القناة تكشف أن عشاء ترامب وشي سيكون عفويًا دون محاور مسبقة وأن واشنطن لا تتوقع صفقة كبرى بل تسعى لعلاقات مستقرة.",
+      "setting": "studio",
+      "source_channel": "",
+      "voice": "analyst",
+      "original_of": null,
+      "heard": true,
+      "speaker_proof": "chyron",
+      "audited": null,
+      "on_screen": "most",
+      "delivery": "own"
+     },
+     {
+      "bite_id": "7JeVs4rP6eM:g1123",
+      "video_id": "7JeVs4rP6eM",
+      "channel": "Дождь",
+      "bloc": "russian",
+      "orientation": "معارض في المنفى",
+      "speaker": "ميخائيل فيشمان",
+      "speaker_original": "Михаил Фишман",
+      "speaker_role": "صحفي ومحلل سياسي في تلفزيون دوجد",
+      "is_host": false,
+      "type": "opinion",
+      "start": 1123.42,
+      "end": 1149.28,
+      "summary_ar": "فيشمان يوضح أن بوتين لم يكن ينوي الذهاب شخصيا إلى ميامي لحضور القمة خشية لقاء زيلينسكي ولعدم ثقته التامة بترامب.",
+      "setting": "studio",
+      "source_channel": "",
+      "voice": "analyst",
+      "original_of": null,
+      "heard": true,
+      "speaker_proof": "chyron",
+      "audited": true,
+      "on_screen": "partly",
+      "delivery": "own"
+     },
+     {
+      "bite_id": "7JeVs4rP6eM:g1153",
+      "video_id": "7JeVs4rP6eM",
+      "channel": "Дождь",
+      "bloc": "russian",
+      "orientation": "معارض في المنفى",
+      "speaker": "ميخائيل فيشمان",
+      "speaker_original": "Михаил Фишман",
+      "speaker_role": "صحفي ومحلل سياسي في تلفزيون دوجد",
+      "is_host": false,
+      "type": "opinion",
+      "start": 1152.84,
+      "end": 1182.76,
+      "summary_ar": "فيشمان يعتبر أن مشاركة بوتين عبر زوم تمنحه فرصة لإظهار استمرار علاقته بترامب دون أن يخسر شيئا حتى لو احتج الأوروبيون.",
+      "setting": "studio",
+      "source_channel": "",
+      "voice": "analyst",
+      "original_of": null,
+      "heard": true,
+      "speaker_proof": "chyron",
+      "audited": true,
+      "on_screen": "partly",
+      "delivery": "own"
+     },
+     {
+      "bite_id": "7JeVs4rP6eM:g1236",
+      "video_id": "7JeVs4rP6eM",
+      "channel": "Дождь",
+      "bloc": "russian",
+      "orientation": "معارض في المنفى",
+      "speaker": "ميخائيل فيشمان",
+      "speaker_original": "Михаил Фишман",
+      "speaker_role": "صحفي ومحلل سياسي في تلفزيون دوجد",
+      "is_host": false,
+      "type": "opinion",
+      "start": 1236.02,
+      "end": 1268.78,
+      "summary_ar": "فيشمان يوضح أن ترامب يمارس ضغوطا كبرى على زيلينسكي للاستسلام لبوتين بهدف إعلان اتفاق في قمة ميامي قبل نهاية العام.",
+      "setting": "studio",
+      "source_channel": "",
+      "voice": "analyst",
+      "original_of": null,
+      "heard": true,
+      "speaker_proof": "chyron",
+      "audited": true,
+      "on_screen": "partly",
+      "delivery": "own"
+     },
+     {
+      "bite_id": "6RxA2h1CABU:g1176",
+      "video_id": "6RxA2h1CABU",
+      "channel": "Habertürk",
+      "bloc": "turkish",
+      "orientation": "قريب من الحكومة",
+      "speaker": "سينا ألكان",
+      "speaker_original": "Sena Alkan",
+      "speaker_role": "مراسلة قناة خبر تورك في ميامي",
+      "is_host": false,
+      "type": "opinion",
+      "start": 1176.0,
+      "end": 1208.0,
+      "summary_ar": "توضح مراسلة قناة خبر تورك أن ترجيح خيار نقل منظومة إس-400 لإندونيسيا لا يعني تسليم مقاتلات إف-35 لتركيا مباشرة لارتباطه بقرارات الكونغرس الأمريكي.",
+      "setting": "studio",
+      "source_channel": "",
+      "voice": "analyst",
+      "original_of": null,
+      "heard": null,
+      "speaker_proof": "chyron",
+      "audited": true,
+      "on_screen": "most",
+      "delivery": "own"
+     },
+     {
+      "bite_id": "ADgCCE_haGA:g241",
+      "video_id": "ADgCCE_haGA",
+      "channel": "الجزيرة",
+      "bloc": "arabic",
+      "orientation": "قطري",
+      "speaker": "إلياس حنا",
+      "speaker_original": "إلياس حنا",
+      "speaker_role": "خبير عسكري واستراتيجي",
+      "is_host": false,
+      "type": "opinion",
+      "start": 240.76,
+      "end": 276.02,
+      "summary_ar": "توضيح الخبير العسكري والاستراتيجي إلياس حنا أن قمة العشرين في ميامي تعكس تركيبة النظام العالمي وتوازنات القوى العظمى والإقليمية.",
+      "setting": "studio",
+      "source_channel": "",
+      "voice": "analyst",
+      "original_of": null,
+      "heard": true,
+      "speaker_proof": "chyron",
+      "audited": true,
+      "on_screen": "partly",
+      "delivery": "own"
+     },
+     {
+      "bite_id": "uu8kafIVOCk:g127",
+      "video_id": "uu8kafIVOCk",
+      "channel": "DW News",
+      "bloc": "english",
+      "orientation": "ألماني حكومي",
+      "speaker": "ناديا كالفينيو",
+      "speaker_original": "Nadia Calviño",
+      "speaker_role": "رئيسة بنك الاستثمار الأوروبي",
+      "is_host": false,
+      "type": "fact",
+      "start": 127.06,
+      "end": 151.4,
+      "summary_ar": "تؤكد رئيسة بنك الاستثمار الأوروبي ناديا كالفينيو غياب البنك التام عن مجموعة العشرين تحت الرئاسة الأمريكية وتعدّه موقفًا سياسيًا قويًا.",
+      "setting": "studio",
+      "source_channel": "",
+      "voice": "actor",
+      "original_of": null,
+      "heard": true,
+      "speaker_proof": "chyron",
+      "audited": true,
+      "on_screen": "most",
+      "delivery": "own"
+     },
+     {
+      "bite_id": "7JeVs4rP6eM:g337",
+      "video_id": "7JeVs4rP6eM",
+      "channel": "Дождь",
+      "bloc": "russian",
+      "orientation": "معارض في المنفى",
+      "speaker": "دونالد ترامب",
+      "speaker_original": "Donald Trump",
+      "speaker_role": "الرئيس الأمريكي",
+      "is_host": false,
+      "type": "fact",
+      "start": 333.68,
+      "end": 340.9,
+      "summary_ar": "ترامب يؤكد أن الرئيس الأوكراني فولوديمير زيلينسكي لن يحضر قمة مجموعة العشرين بميامي لكونه ليس عضوا فيها بخلاف روسيا.",
+      "setting": "external",
+      "source_channel": "",
+      "voice": "actor",
+      "original_of": null,
+      "heard": true,
+      "speaker_proof": "chyron",
+      "audited": true,
+      "on_screen": "most",
+      "delivery": "own"
+     }
+    ],
+    "error": "",
+    "extracted": 20,
+    "cost": {
+     "claude": {
+      "claude-haiku-5-5": 0.00393,
+      "claude-sonnet-5": 0.03412,
+      "claude-opus-5": 0.27592,
+      "claude-opus-5-5": 0.02679
+     },
+     "gemini": 0.47,
+     "proxy_bytes": 39972700
+    }
+   }
   },
   {
    "id": "3631e8d0fe72",
