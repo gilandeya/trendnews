@@ -388,8 +388,12 @@ def write_frame(title: str, topic: dict, questions: list[dict], by_bite: dict, f
     system = llm.with_notes(str(s.get("system", "")).replace("{context_max_words}", str(limit)).replace(
         "{question_max_words}", str(int(cfg.path("reel.script.v2.question_max_words", 10)))).replace(
         "{main_question_max_words}", str(int(cfg.path("reel.script.v2.main_question_max_words", 12)))), cfg)
+    tool = CONTEXT_TOOL
     if topic.get("auto_editorial"):
-        from . import reel_board
+        from . import reel_board, reel_event
+        if "_event_rows" in topic:
+            tool = reel_event.frame_tool(CONTEXT_TOOL)
+            system += "\n" + reel_event.RULES
         system += "\n" + reel_board.brief(topic) + " أعد context_first=true وopening فارغًا."
     elif _evidence_opening_enabled(cfg, questions):
         limit_opening = int(s["evidence_opening"]["max_words"])
@@ -409,6 +413,8 @@ def write_frame(title: str, topic: dict, questions: list[dict], by_bite: dict, f
     messages: list[dict] = [{"role": "user", "content": frame_message(title, topic, questions, by_bite, facts, context_ids)}]
     if topic.get("auto_editorial"):
         messages[0]["content"] += reel_board.note(topic)
+        if "_event_rows" in topic:
+            messages[0]["content"] += "\n" + reel_event.message(topic["_event_rows"])
     clip_texts = [str((by_bite.get(b) or {}).get("text_ar") or "") for b in context_ids or []]
     reasons: list[str] = []
     data: dict = {}
@@ -419,7 +425,7 @@ def write_frame(title: str, topic: dict, questions: list[dict], by_bite: dict, f
         resp = None
         for budget in budgets:
             resp = _create(client, model=s.get("model", "claude-opus-5"), max_tokens=budget, system=system,
-                           tools=[CONTEXT_TOOL], tool_choice={"type": "tool", "name": CONTEXT_TOOL["name"]},
+                           tools=[tool], tool_choice={"type": "tool", "name": CONTEXT_TOOL["name"]},
                            messages=messages)
             if getattr(resp, "stop_reason", "") != "max_tokens":
                 break
@@ -615,6 +621,9 @@ def make_builder(title: str, titles: list[str], topic: dict, questions: list[dic
             if info.get("title_gap") and draft is not None:
                 draft["title_gap"] = True
             return None, reason
+        if draft is not None and "_event_rows" in topic:
+            from . import reel_event
+            draft["event_review"] = reel_event.assess(data, topic["_event_rows"])
         # الكاتب يرى الأسئلة الباقية وحدها بترتيبها، فصياغته تُطابقها واحدًا بواحد
         texts, reworded = reword_questions(data, [q["text"] for q in live], cfg)
         for q, text in zip(qs, texts):
@@ -846,6 +855,8 @@ def _compose(topic, data, priv, marks, questions, bites, notes, cfg, client, iss
     facts = facts[: int(cfg.path("reel.script.v2.facts_max", 6))]
     draft = build_draft(topic, data, title, int(_scfg(cfg).get("hook_options", 3)))
     if topic.get("auto_editorial"):
+        from . import reel_event
+        topic = dict(topic, _event_rows=reel_event.collect(topic, data["date"], bites, cfg))
         draft["editorial_date"] = data["date"]
         draft["editorial_note"] = topic.get("editorial_note", "")
     if allow_audio_only:
