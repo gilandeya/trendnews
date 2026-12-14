@@ -424,7 +424,1168 @@
    ],
    "qa_requested_at": "2026-12-14T06:53:26.368452+00:00",
    "selected_from": 2204,
-   "auto_editorial": true
+   "auto_editorial": true,
+   "qa": {
+    "attempts": 1,
+    "at": "2026-12-14T06:56:28.529422+00:00",
+    "videos": [
+     {
+      "video_id": "XL6uKRe672o",
+      "channel": "الميادين",
+      "bloc": "arabic",
+      "minutes": 50.9,
+      "bites": 5,
+      "rejected": 0
+     },
+     {
+      "video_id": "xmVgcjo5j4k",
+      "channel": "ILTV",
+      "bloc": "israeli",
+      "minutes": 15.3,
+      "bites": 12,
+      "rejected": 0
+     },
+     {
+      "video_id": "uoTafWDh1kM",
+      "channel": "Iran International",
+      "bloc": "persian",
+      "minutes": 14.6,
+      "bites": 4,
+      "rejected": 0
+     },
+     {
+      "video_id": "PsE4P5IdFdY",
+      "channel": "CNN Türk",
+      "bloc": "turkish",
+      "minutes": 41.1,
+      "bites": 11,
+      "rejected": 0
+     },
+     {
+      "video_id": "eMe8Qt28PAQ",
+      "channel": "Fox News",
+      "bloc": "english",
+      "minutes": 10.1,
+      "bites": 6,
+      "rejected": 0
+     },
+     {
+      "video_id": "Xf8y0LANWf0",
+      "channel": "CCTV中文",
+      "bloc": "chinese",
+      "minutes": 7.1,
+      "bites": 12,
+      "rejected": 0
+     },
+     {
+      "video_id": "aWiJOLV3V0M",
+      "channel": "الجزيرة",
+      "bloc": "arabic",
+      "minutes": 29.9,
+      "bites": 13,
+      "rejected": 0
+     }
+    ],
+    "video_scores": {
+     "wvVbE36B9Wo": 0,
+     "n1vjYNLITRY": 1,
+     "Zi1_4XGMZ4k": 2,
+     "Xf8y0LANWf0": 2,
+     "qC_ErreUkA8": 1,
+     "PsE4P5IdFdY": 2,
+     "PBTjIwSWRn8": 2,
+     "IkseR0PwUjY": 2,
+     "eMe8Qt28PAQ": 2,
+     "xmVgcjo5j4k": 3,
+     "nSgbxi-qol0": 3,
+     "7JU8gzDWjl0": 3,
+     "SjSF02Va0Hc": 2,
+     "Y5gFAERFIWY": 3,
+     "uoTafWDh1kM": 3,
+     "_dLsxdPMlwM": 3,
+     "N0zVyw-5rMo": 2,
+     "uWf-KlBs-bU": 1,
+     "XUb5Irpvbdk": 2,
+     "aWiJOLV3V0M": 3,
+     "P-E7RqcI53M": 2,
+     "7iiW_QGKCCk": 2,
+     "EbSbZ-WSLnE": 2,
+     "rYSTdQ6HZy0": 2,
+     "Y6c_cKZ5eT0": 3,
+     "LZB2NRp6pY8": 3,
+     "DfTnXmb2Gz4": 3,
+     "Ig8KKc64m9c": 2,
+     "IZhzuidIESs": 2,
+     "2tcWydkpUOA": 2,
+     "kGL_9WJiX6Y": 2,
+     "EO4RerKG2HQ": 3,
+     "SGtuY5OZn80": 3,
+     "XL6uKRe672o": 3
+    },
+    "gemini_cost": 0.782,
+    "gemini_rejected": 0,
+    "channels": 7,
+    "answer_channels": 7,
+    "originals": [
+     {
+      "bite_id": "XL6uKRe672o:g1974",
+      "source_channel": "القناة 13 الإسرائيلية",
+      "found": false,
+      "queries": [
+       "שי גולדין נתניהו יודע לנהל אופוזיציה קרבית",
+       "Shai Golden Netanyahu combative opposition Eisenkot government",
+       "שי גולדין ראיון גדי איזנקוט ראש הממשלה",
+       "شاي غولدين القناة 13 الإسرائيلية",
+       "شاي غولدين"
+      ],
+      "reason": "لا مرشّح من قناة المصدر"
+     },
+     {
+      "bite_id": "XL6uKRe672o:g2000",
+      "source_channel": "آي 24 نيوز الإسرائيلية",
+      "found": false,
+      "queries": [
+       "נדב אילימלך",
+       "נדב אילימלך גדי איזנקוט ממשלה הפגנות הכנסת חוקים",
+       "ناداف إيليملخ آي 24 نيوز الإسرائيلية",
+       "ناداف إيليملخ"
+      ],
+      "reason": "لا مرشّح من قناة المصدر"
+     },
+     {
+      "bite_id": "PsE4P5IdFdY:g5383",
+      "source_channel": "",
+      "found": false,
+      "queries": [
+       "נתניהו כיכר קפלן מפגינים ימניים",
+       "Netanyahu Kaplan square right-wing protesters thank you speech",
+       "נתניהו נאום כיכר קפלן הערב אנחנו נלחמים יחד",
+       "Benjamin Netanyahu"
+      ],
+      "candidate": "qXOD1sypsaM",
+      "candidates": [
+       "btdBaPjpr8s",
+       "5NyNGvQc7kg",
+       "qXOD1sypsaM"
+      ],
+      "reason": "لم يُعثر على الكلام"
+     },
+     {
+      "bite_id": "PsE4P5IdFdY:g5734",
+      "source_channel": "",
+      "found": false,
+      "queries": [
+       "Itamar Ben-Gvir"
+      ],
+      "candidate": "m0W2f9BmunU",
+      "candidates": [
+       "yt4u4XEhnUw",
+       "d4aGL6DZd-A",
+       "m0W2f9BmunU"
+      ],
+      "reason": "لم يُعثر على الكلام"
+     }
+    ],
+    "originals_found": 0,
+    "read_dropped": 2,
+    "read_dropped_speakers": [
+     "إيتمار بن غفير",
+     "بنيامين نتنياهو"
+    ],
+    "source": "gemini",
+    "failures": [],
+    "unproven": 0,
+    "audit": {
+     "checked": 61,
+     "errors": 0,
+     "dropped": [
+      {
+       "bite_id": "uoTafWDh1kM:g494",
+       "channel": "Iran International",
+       "reason": "ملخّص النقطة ينسبها إلى شخص آخر: مقدّم البرنامج أو محلل (المتحدث الفعلي غير مذكور في النص)"
+      },
+      {
+       "bite_id": "Xf8y0LANWf0:g355",
+       "channel": "CCTV中文",
+       "reason": "ملخّص النقطة ينسبها إلى شخص آخر: لياو بايتشي (المتحدث نفسه) ينقل كلام الحديث عن نتنياهو، والمتحدث المذكور هو لياو بايتشي نفسه، لذا الجواب الصحيح yes"
+      },
+      {
+       "bite_id": "aWiJOLV3V0M:g167",
+       "channel": "الجزيرة",
+       "reason": "ملخّص النقطة ينسبها إلى شخص آخر: مهند مصطفى ينقل عن نفسه ويتحدث عن آيزنكوت، والمتحدث المذكور هو مهند مصطفى نفسه؛ الجواب الصحيح yes"
+      },
+      {
+       "bite_id": "aWiJOLV3V0M:g1734",
+       "channel": "الجزيرة",
+       "reason": "ملخّص النقطة ينسبها إلى شخص آخر: مهند مصطفى"
+      },
+      {
+       "bite_id": "aWiJOLV3V0M:g2143",
+       "channel": "الجزيرة",
+       "reason": "ملخّص النقطة ينسبها إلى شخص آخر: محمد العريمي"
+      }
+     ]
+    },
+    "plan": {
+     "attempts": [
+      {
+       "model": "claude-sonnet-5",
+       "stop_reason": "tool_use",
+       "bites": 49,
+       "rows": 5,
+       "raw_type": "list",
+       "answers": 26,
+       "bad_n": 0,
+       "error": ""
+      }
+     ]
+    },
+    "audio_misses": {},
+    "verify": {
+     "checked": 29,
+     "ok": 14,
+     "no_match": 0,
+     "failed": 15,
+     "no_text": 0,
+     "left": 3,
+     "audio_seconds": 867,
+     "skipped": "",
+     "audio_fallbacks": 7,
+     "unit_log": [
+      {
+       "unit": "Xf8y0LANWf0@47",
+       "seconds": 115,
+       "cut": false,
+       "kb": 3328,
+       "sections": 1
+      },
+      {
+       "unit": "eMe8Qt28PAQ@0",
+       "seconds": 29,
+       "cut": false,
+       "kb": 768,
+       "sections": 1
+      },
+      {
+       "unit": "PsE4P5IdFdY@1509",
+       "seconds": 175,
+       "cut": false,
+       "kb": 6656,
+       "sections": 1
+      },
+      {
+       "unit": "aWiJOLV3V0M@473",
+       "seconds": 192,
+       "cut": true,
+       "kb": 0,
+       "sections": 0,
+       "audio_fallback": true
+      },
+      {
+       "unit": "XL6uKRe672o@1954",
+       "seconds": 192,
+       "cut": true,
+       "kb": 0,
+       "sections": 0,
+       "audio_fallback": true
+      },
+      {
+       "unit": "xmVgcjo5j4k@290",
+       "seconds": 192,
+       "cut": true,
+       "kb": 0,
+       "sections": 0,
+       "audio_fallback": true
+      },
+      {
+       "unit": "xmVgcjo5j4k@104",
+       "seconds": 272,
+       "cut": true,
+       "kb": 1280,
+       "sections": 0
+      },
+      {
+       "unit": "eMe8Qt28PAQ@202",
+       "seconds": 84,
+       "cut": false,
+       "kb": 768,
+       "sections": 1
+      },
+      {
+       "unit": "Xf8y0LANWf0@243",
+       "seconds": 160,
+       "cut": true,
+       "kb": 0,
+       "sections": 0,
+       "audio_fallback": true
+      },
+      {
+       "unit": "XL6uKRe672o@2232",
+       "seconds": 138,
+       "cut": false,
+       "kb": 3637,
+       "sections": 1
+      },
+      {
+       "unit": "aWiJOLV3V0M@1189",
+       "seconds": 185,
+       "cut": false,
+       "kb": 1536,
+       "sections": 1
+      },
+      {
+       "unit": "PsE4P5IdFdY@1938",
+       "seconds": 202,
+       "cut": true,
+       "kb": 0,
+       "sections": 0,
+       "audio_fallback": true
+      },
+      {
+       "unit": "aWiJOLV3V0M@2481",
+       "seconds": 79,
+       "cut": false,
+       "kb": 1536,
+       "sections": 1
+      },
+      {
+       "unit": "aWiJOLV3V0M@240",
+       "seconds": 108,
+       "cut": false,
+       "kb": 7270,
+       "sections": 1
+      },
+      {
+       "unit": "Xf8y0LANWf0@491",
+       "seconds": 48,
+       "cut": false,
+       "kb": 1280,
+       "sections": 1
+      },
+      {
+       "unit": "xmVgcjo5j4k@596",
+       "seconds": 191,
+       "cut": true,
+       "kb": 0,
+       "sections": 0,
+       "audio_fallback": true
+      },
+      {
+       "unit": "aWiJOLV3V0M@630",
+       "seconds": 197,
+       "cut": true,
+       "kb": 0,
+       "sections": 0,
+       "deadline": true,
+       "audio_fallback": true
+      }
+     ],
+     "cut_off": 8,
+     "units": 17,
+     "seconds": 480
+    },
+    "capped": 7,
+    "selected_seconds": 104.1,
+    "source_trial": {
+     "limit": 5,
+     "later_sources": 2,
+     "selected_answers": 2,
+     "selected_context": 0
+    },
+    "cartoon_options": [
+     {
+      "idea_ar": "نتنياهو يخلع سترته ويمدها نحو آيزنكوت بابتسامة واثقة (يمين الشاشة) وآيزنكوت يُدخل ذراعًا واحدة في السترة نفسها ويرفع حاجبه مترددًا كأنه يقيس هل تناسبه (يسار الشاشة)",
+      "basis_ar": "إجابة لياو بايتشي (1) أن الاختلاف في أسلوب التقديم لا في الأهداف، وإجابة محجوب الزويري (4) أن حكومة آيزنكوت امتداد لنهج نتنياهو، وإجابة إبراهيم فريحات (5) عن صعوبة تفكيك منظومة نتنياهو، مقابل إجابة روان تسونغتسي (3) عن براغماتية آيزنكوت. التردد في المشهد يترك السؤال مفتوحًا",
+      "title_n": 1,
+      "title": "هل يختلف آيزنكوت فعلاً عن نتنياهو أم يكرر سياساته؟",
+      "parts": [
+       {
+        "desc_ar": "نتنياهو يخلع سترته ويمدها نحو آيزنكوت بابتسامة واثقة",
+        "side": "right"
+       },
+       {
+        "desc_ar": "آيزنكوت يُدخل ذراعًا واحدة في السترة نفسها ويرفع حاجبه مترددًا كأنه يقيس هل تناسبه",
+        "side": "left"
+       }
+      ]
+     },
+     {
+      "idea_ar": "آيزنكوت يجرّ حقيبة سفر ويمد يده للمصافحة بابتسامة عريضة وهو يتقدم مسرعًا (يمين الشاشة) ورون بروسور ينحني قليلًا وهو يفتح بابًا كبيرًا على مصراعيه ويشير لآيزنكوت أن يدخل (يسار الشاشة)",
+      "basis_ar": "إجابة لياو بايتشي (6) أن ترميم العلاقات مع واشنطن وكسر العزلة أولوية الحكومة، وإجابة روان تسونغتسي (7) عن الزيارة المرتقبة لواشنطن، وإجابة جيرالد شتاينبرغ (8) عن تعيين رون بروسور سفيرًا في واشنطن، وإجابة مهند مصطفى (9) عن ترتيب لقاءات وزيارات عاجلة",
+      "title_n": 2,
+      "title": "كيف تحاول حكومة آيزنكوت إنهاء عزلة إسرائيل الدولية؟",
+      "parts": [
+       {
+        "desc_ar": "آيزنكوت يجرّ حقيبة سفر ويمد يده للمصافحة بابتسامة عريضة وهو يتقدم مسرعًا",
+        "side": "right"
+       },
+       {
+        "desc_ar": "رون بروسور ينحني قليلًا وهو يفتح بابًا كبيرًا على مصراعيه ويشير لآيزنكوت أن يدخل",
+        "side": "left"
+       }
+      ]
+     },
+     {
+      "idea_ar": "آيزنكوت جالس بهدوء وبرود على كرسي متمايل أرجله غير متساوية، يقرأ أوراقه دون أن يلتفت (يسار الشاشة) ونتنياهو جاثم عند الكرسي يشد إحدى أرجله بكلتا يديه بجهد واضح، والكرسي يهتز ولا يسقط (يمين الشاشة)",
+      "basis_ar": "إجابة حسن بصري يالتشين (10) وإجابة جاك كين (11) عن هشاشة الائتلاف، وإجابة شاي غولدين (18) وإجابة ناداف إيليملخ (13) عن معارضة نتنياهو الساعية لإفشاله، مقابل إجابة لياو بايتشي (12) عن صعوبة جمع 61 صوتًا، وإجابة مهند مصطفى (14) عن برود آيزنكوت وإجابة ناصر اللحام (19) عن تجاهله لنتنياهو. الكرسي يهتز ولا يسقط، فيبقى السؤال مفتوحًا",
+      "title_n": 3,
+      "title": "هل يستطيع نتنياهو إسقاط حكومة آيزنكوت الهشة؟",
+      "parts": [
+       {
+        "desc_ar": "آيزنكوت جالس بهدوء وبرود على كرسي متمايل أرجله غير متساوية، يقرأ أوراقه دون أن يلتفت",
+        "side": "left"
+       },
+       {
+        "desc_ar": "نتنياهو جاثم عند الكرسي يشد إحدى أرجله بكلتا يديه بجهد واضح، والكرسي يهتز ولا يسقط",
+        "side": "right"
+       }
+      ]
+     }
+    ],
+    "status": "ready",
+    "titles": [
+     "هل يختلف آيزنكوت فعلاً عن نتنياهو أم يكرر سياساته؟",
+     "كيف تحاول حكومة آيزنكوت إنهاء عزلة إسرائيل الدولية؟",
+     "هل يستطيع نتنياهو إسقاط حكومة آيزنكوت الهشة؟"
+    ],
+    "questions": [
+     {
+      "text": "هل يختلف غادي آيزنكوت جوهريًا عن بنيامين نتنياهو في الأهداف الاستراتيجية؟",
+      "answers": [
+       {
+        "n": 10,
+        "fit": "direct",
+        "view": "صقر لا يختلف عن نتنياهو جوهريًا",
+        "view_count": 1,
+        "selected": true,
+        "bite_id": "Xf8y0LANWf0:g125"
+       },
+       {
+        "n": 6,
+        "fit": "direct",
+        "view": "أزمة إسرائيل أعمق من نتنياهو وحده",
+        "view_count": 1,
+        "selected": true,
+        "bite_id": "PsE4P5IdFdY:g1615"
+       },
+       {
+        "n": 11,
+        "fit": "weak",
+        "view": "براغماتيته تختلف عن تشدد نتنياهو",
+        "view_count": 1,
+        "selected": false,
+        "bite_id": "Xf8y0LANWf0:g263"
+       },
+       {
+        "n": 17,
+        "fit": "direct",
+        "view": "امتداد لنهج نتنياهو شكليًا فقط",
+        "view_count": 1,
+        "selected": false,
+        "bite_id": "aWiJOLV3V0M:g1209"
+       },
+       {
+        "n": 19,
+        "fit": "direct",
+        "view": "لم يفكك منظومة نتنياهو وثقافته",
+        "view_count": 1,
+        "selected": false,
+        "bite_id": "aWiJOLV3V0M:g2501"
+       }
+      ]
+     },
+     {
+      "text": "كيف تسعى حكومة آيزنكوت لترميم العلاقات مع واشنطن وإنهاء عزلة إسرائيل الدولية؟",
+      "answers": [
+       {
+        "n": 9,
+        "fit": "direct",
+        "view": "تهدئة العلاقات مع واشنطن وإنهاء العزلة",
+        "view_count": 1,
+        "selected": false,
+        "bite_id": "Xf8y0LANWf0:g67"
+       },
+       {
+        "n": 12,
+        "fit": "direct",
+        "view": "زيارة واشنطن لإصلاح الشراكة الأمريكية",
+        "view_count": 1,
+        "selected": false,
+        "bite_id": "Xf8y0LANWf0:g300"
+       },
+       {
+        "n": 4,
+        "fit": "direct",
+        "view": "تعيين سفير مهني إشارة إيجابية لواشنطن",
+        "view_count": 1,
+        "selected": true,
+        "bite_id": "xmVgcjo5j4k:g616"
+       },
+       {
+        "n": 14,
+        "fit": "weak",
+        "view": "تسامح دولي سريع مع الحكومة الجديدة",
+        "view_count": 1,
+        "selected": true,
+        "bite_id": "aWiJOLV3V0M:g260"
+       }
+      ]
+     },
+     {
+      "text": "ما التحدي الأبرز أمام استمرار حكومة آيزنكوت في مواجهة معارضة نتنياهو؟",
+      "answers": [
+       {
+        "n": 5,
+        "fit": "direct",
+        "view": "قدرة الائتلاف على الصمود أمام نتنياهو",
+        "view_count": 1,
+        "selected": false,
+        "bite_id": "PsE4P5IdFdY:g1529"
+       },
+       {
+        "n": 8,
+        "fit": "direct",
+        "view": "مشاركة النواب العرب تهدد الاستقرار",
+        "view_count": 1,
+        "selected": false,
+        "bite_id": "eMe8Qt28PAQ:g222"
+       },
+       {
+        "n": 13,
+        "fit": "weak",
+        "view": "عقبات عددية صعبة أمام نتنياهو لإسقاطها",
+        "view_count": 1,
+        "selected": false,
+        "bite_id": "Xf8y0LANWf0:g511"
+       },
+       {
+        "n": 2,
+        "fit": "direct",
+        "view": "تظاهرات وقوانين لإحراج الائتلاف",
+        "view_count": 1,
+        "selected": false,
+        "bite_id": "XL6uKRe672o:g2000"
+       },
+       {
+        "n": 18,
+        "fit": "weak",
+        "view": "لن تسقطها احتجاجات نتنياهو",
+        "view_count": 1,
+        "selected": false,
+        "bite_id": "aWiJOLV3V0M:g1949"
+       }
+      ]
+     },
+     {
+      "text": "كيف توظف حكومة آيزنكوت تغيير الخطاب للتنصل من تبعات حرب غزة؟",
+      "answers": [
+       {
+        "n": 7,
+        "fit": "direct",
+        "view": "ذم نتنياهو لتلميع صورة إسرائيل",
+        "view_count": 1,
+        "selected": false,
+        "bite_id": "PsE4P5IdFdY:g1693"
+       },
+       {
+        "n": 16,
+        "fit": "direct",
+        "view": "تحميل نتنياهو وحده وزر الإبادة",
+        "view_count": 1,
+        "selected": false,
+        "bite_id": "aWiJOLV3V0M:g554"
+       },
+       {
+        "n": 15,
+        "fit": "direct",
+        "view": "مساعدات إنسانية مع استمرار الاغتيالات",
+        "view_count": 1,
+        "selected": false,
+        "bite_id": "aWiJOLV3V0M:g493"
+       }
+      ]
+     },
+     {
+      "text": "كيف يرد نتنياهو على حكومة آيزنكوت الجديدة؟",
+      "answers": [
+       {
+        "n": 1,
+        "fit": "direct",
+        "view": "معارضة قتالية لإفشال الائتلاف",
+        "view_count": 1,
+        "selected": false,
+        "bite_id": "XL6uKRe672o:g1974"
+       },
+       {
+        "n": 3,
+        "fit": "direct",
+        "view": "آيزنكوت يتجاهله بسياسة ذكية",
+        "view_count": 1,
+        "selected": false,
+        "bite_id": "XL6uKRe672o:g2252"
+       }
+      ]
+     }
+    ],
+    "context": [
+     {
+      "n": 20,
+      "selected": true,
+      "bite_id": "eMe8Qt28PAQ:g1"
+     },
+     {
+      "n": 21,
+      "selected": true,
+      "bite_id": "xmVgcjo5j4k:g143"
+     },
+     {
+      "n": 22,
+      "selected": false,
+      "bite_id": "xmVgcjo5j4k:g327"
+     }
+    ],
+    "bites": [
+     {
+      "bite_id": "XL6uKRe672o:g1974",
+      "video_id": "XL6uKRe672o",
+      "channel": "الميادين",
+      "bloc": "arabic",
+      "orientation": "مقربة من النظام الإيراني",
+      "speaker": "شاي غولدين",
+      "speaker_original": "",
+      "speaker_role": "مقدم برامج وكاتب صحافي إسرائيلي",
+      "is_host": false,
+      "type": "opinion",
+      "start": 1974.0,
+      "end": 1985.0,
+      "summary_ar": "رأى الصحفي الإسرائيلي شاي غولدين أن نتنياهو يقود معارضة قتالية تهدف لإفشال ائتلاف آيزنكوت.",
+      "setting": "other_channel",
+      "source_channel": "القناة 13 الإسرائيلية",
+      "voice": "analyst",
+      "original_of": null,
+      "heard": null,
+      "speaker_proof": "chyron",
+      "audited": true,
+      "on_screen": "most",
+      "delivery": "own"
+     },
+     {
+      "bite_id": "XL6uKRe672o:g2000",
+      "video_id": "XL6uKRe672o",
+      "channel": "الميادين",
+      "bloc": "arabic",
+      "orientation": "مقربة من النظام الإيراني",
+      "speaker": "ناداف إيليملخ",
+      "speaker_original": "",
+      "speaker_role": "مراسل الشؤون السياسية في قناة آي 24 نيوز الإسرائيلية",
+      "is_host": false,
+      "type": "fact",
+      "start": 2000.0,
+      "end": 2016.0,
+      "summary_ar": "أوضح الصحفي الإسرائيلي ناداف إيليملخ أن المعارضة تعد تظاهرات ومشاريع قوانين لإحراج ائتلاف آيزنكوت الجديد.",
+      "setting": "other_channel",
+      "source_channel": "آي 24 نيوز الإسرائيلية",
+      "voice": "analyst",
+      "original_of": null,
+      "heard": null,
+      "speaker_proof": "chyron",
+      "audited": true,
+      "on_screen": "most",
+      "delivery": "own"
+     },
+     {
+      "bite_id": "XL6uKRe672o:g2252",
+      "video_id": "XL6uKRe672o",
+      "channel": "الميادين",
+      "bloc": "arabic",
+      "orientation": "مقربة من النظام الإيراني",
+      "speaker": "ناصر اللحام",
+      "speaker_original": "",
+      "speaker_role": "محلل في الشؤون السياسية والإقليمية",
+      "is_host": false,
+      "type": "opinion",
+      "start": 2252.08,
+      "end": 2286.06,
+      "summary_ar": "رأى المحلل ناصر اللحام أن نتنياهو فقد زمام القرار ولجأ للتحريض، معتبراً تجاهل آيزنكوت له خطوة ذكية.",
+      "setting": "studio",
+      "source_channel": "",
+      "voice": "analyst",
+      "original_of": null,
+      "heard": true,
+      "speaker_proof": "chyron",
+      "audited": true,
+      "on_screen": "most",
+      "delivery": "own"
+     },
+     {
+      "bite_id": "xmVgcjo5j4k:g616",
+      "video_id": "xmVgcjo5j4k",
+      "channel": "ILTV",
+      "bloc": "israeli",
+      "orientation": "يمين",
+      "speaker": "جيرالد شتاينبرغ",
+      "speaker_original": "Gerald Steinberg",
+      "speaker_role": "رئيس منظمة مراقبة المنظمات غير الحكومية وأستاذ في جامعة بار إيلان",
+      "is_host": false,
+      "type": "opinion",
+      "start": 616.0,
+      "end": 633.0,
+      "summary_ar": "رأى أن تعيين رون بروسور سفيرًا في واشنطن خطوة مهنية وإشارة جيدة للحزبين الأمريكيين.",
+      "setting": "studio",
+      "source_channel": "",
+      "voice": "analyst",
+      "original_of": null,
+      "heard": null,
+      "speaker_proof": "chyron",
+      "audited": true,
+      "on_screen": "most",
+      "delivery": "own"
+     },
+     {
+      "bite_id": "PsE4P5IdFdY:g1529",
+      "video_id": "PsE4P5IdFdY",
+      "channel": "CNN Türk",
+      "bloc": "turkish",
+      "orientation": "قريب من الحكومة",
+      "speaker": "حسن بصري يالتشين",
+      "speaker_original": "Hasan Basri Yalçın",
+      "speaker_role": "نائب رئيس حزب العدالة والتنمية التركي",
+      "is_host": false,
+      "type": "opinion",
+      "start": 1529.44,
+      "end": 1561.72,
+      "summary_ar": "يرى نائب رئيس حزب العدالة والتنمية التركي حسن بصري يالتشين أن التحدي الأكبر لحكومة رئيس الوزراء الإسرائيلي غادي آيزنكوت يكمن في مدى قدرتها على الصمود أمام محاولات بنيامين نتنياهو لتفكيك الائتلافات الهشة.",
+      "setting": "studio",
+      "source_channel": "",
+      "voice": "analyst",
+      "original_of": null,
+      "heard": true,
+      "speaker_proof": "chyron",
+      "audited": true,
+      "on_screen": "most",
+      "delivery": "own"
+     },
+     {
+      "bite_id": "PsE4P5IdFdY:g1615",
+      "video_id": "PsE4P5IdFdY",
+      "channel": "CNN Türk",
+      "bloc": "turkish",
+      "orientation": "قريب من الحكومة",
+      "speaker": "حسن بصري يالتشين",
+      "speaker_original": "Hasan Basri Yalçın",
+      "speaker_role": "نائب رئيس حزب العدالة والتنمية التركي",
+      "is_host": false,
+      "type": "opinion",
+      "start": 1615.6,
+      "end": 1640.84,
+      "summary_ar": "يشدد نائب رئيس حزب العدالة والتنمية التركي حسن بصري يالتشين على أن الأزمة ممتدة لعقود وليست مرتبطة ببنيامين نتنياهو وحده، واصفًا توقع تحسن كل الملفات بقدوم غادي آيزنكوت بالسذاجة.",
+      "setting": "studio",
+      "source_channel": "",
+      "voice": "analyst",
+      "original_of": null,
+      "heard": true,
+      "speaker_proof": "chyron",
+      "audited": true,
+      "on_screen": "most",
+      "delivery": "own"
+     },
+     {
+      "bite_id": "PsE4P5IdFdY:g1693",
+      "video_id": "PsE4P5IdFdY",
+      "channel": "CNN Türk",
+      "bloc": "turkish",
+      "orientation": "قريب من الحكومة",
+      "speaker": "حسن بصري يالتشين",
+      "speaker_original": "Hasan Basri Yalçın",
+      "speaker_role": "نائب رئيس حزب العدالة والتنمية التركي",
+      "is_host": false,
+      "type": "forecast",
+      "start": 1692.96,
+      "end": 1715.6,
+      "summary_ar": "يتوقع نائب رئيس حزب العدالة والتنمية التركي حسن بصري يالتشين أن تكون أولى أولويات رئيس الوزراء الإسرائيلي غادي آيزنكوت تلميع صورة إسرائيل في الغرب والتبرؤ من بنيامين نتنياهو.",
+      "setting": "studio",
+      "source_channel": "",
+      "voice": "analyst",
+      "original_of": null,
+      "heard": true,
+      "speaker_proof": "chyron",
+      "audited": true,
+      "on_screen": "most",
+      "delivery": "own"
+     },
+     {
+      "bite_id": "eMe8Qt28PAQ:g222",
+      "video_id": "eMe8Qt28PAQ",
+      "channel": "Fox News",
+      "bloc": "english",
+      "orientation": "أمريكي محافظ",
+      "speaker": "جاك كين",
+      "speaker_original": "Jack Keane",
+      "speaker_role": "محلل استراتيجي في فوكس نيوز وجنرال أمريكي متقاعد",
+      "is_host": false,
+      "type": "forecast",
+      "start": 222.44,
+      "end": 248.8,
+      "summary_ar": "كين يرى أن حكومة آيزنكوت الائتلافية هشة وستواجه صعوبات في صياغة السياسات بسبب مشاركة النواب العرب فيها.",
+      "setting": "studio",
+      "source_channel": "",
+      "voice": "analyst",
+      "original_of": null,
+      "heard": true,
+      "speaker_proof": "chyron",
+      "audited": true,
+      "on_screen": "most",
+      "delivery": "own"
+     },
+     {
+      "bite_id": "Xf8y0LANWf0:g67",
+      "video_id": "Xf8y0LANWf0",
+      "channel": "CCTV中文",
+      "bloc": "chinese",
+      "orientation": "صيني حكومي",
+      "speaker": "لياو بايتشي",
+      "speaker_original": "廖百智",
+      "speaker_role": "مدير معهد دراسات الشرق الأوسط في الأكاديمية الصينية للعلاقات الدولية المعاصرة",
+      "is_host": false,
+      "type": "opinion",
+      "start": 66.74,
+      "end": 93.4,
+      "summary_ar": "لياو بايتشي يوضح أن أولوية حكومة غادي آيزنكوت هي ترميم العلاقات مع واشنطن وكسر عزلة إسرائيل الدولية عبر إبداء مرونة وتنسيق العقوبات ضد إيران.",
+      "setting": "studio",
+      "source_channel": "",
+      "voice": "analyst",
+      "original_of": null,
+      "heard": true,
+      "speaker_proof": "chyron",
+      "audited": true,
+      "on_screen": "partly",
+      "delivery": "own"
+     },
+     {
+      "bite_id": "Xf8y0LANWf0:g125",
+      "video_id": "Xf8y0LANWf0",
+      "channel": "CCTV中文",
+      "bloc": "chinese",
+      "orientation": "صيني حكومي",
+      "speaker": "لياو بايتشي",
+      "speaker_original": "廖百智",
+      "speaker_role": "مدير معهد دراسات الشرق الأوسط في الأكاديمية الصينية للعلاقات الدولية المعاصرة",
+      "is_host": false,
+      "type": "opinion",
+      "start": 124.42,
+      "end": 158.78,
+      "summary_ar": "لياو بايتشي يؤكد أن غادي آيزنكوت يبقى صقرًا يمينيًا متشددًا لا يختلف جوهريًا عن بنيامين نتنياهو في الأهداف الاستراتيجية بل في أسلوب التقديم الدبلوماسي.",
+      "setting": "studio",
+      "source_channel": "",
+      "voice": "analyst",
+      "original_of": null,
+      "heard": true,
+      "speaker_proof": "chyron",
+      "audited": true,
+      "on_screen": "partly",
+      "delivery": "own"
+     },
+     {
+      "bite_id": "Xf8y0LANWf0:g263",
+      "video_id": "Xf8y0LANWf0",
+      "channel": "CCTV中文",
+      "bloc": "chinese",
+      "orientation": "صيني حكومي",
+      "speaker": "روان تسونغتسي",
+      "speaker_original": "阮宗泽",
+      "speaker_role": "باحث في المعهد الصيني للدراسات الدولية",
+      "is_host": false,
+      "type": "opinion",
+      "start": 263.0,
+      "end": 294.0,
+      "summary_ar": "روان تسونغتسي يرى أن براغماتية رئيس الحكومة الإسرائيلية غادي آيزنكوت وانضباطه العسكري سيسهمان في إصلاح العلاقات مع الولايات المتحدة الأمريكية.",
+      "setting": "studio",
+      "source_channel": "",
+      "voice": "analyst",
+      "original_of": null,
+      "heard": null,
+      "speaker_proof": "chyron",
+      "audited": true,
+      "on_screen": "partly",
+      "delivery": "own"
+     },
+     {
+      "bite_id": "Xf8y0LANWf0:g300",
+      "video_id": "Xf8y0LANWf0",
+      "channel": "CCTV中文",
+      "bloc": "chinese",
+      "orientation": "صيني حكومي",
+      "speaker": "روان تسونغتسي",
+      "speaker_original": "阮宗泽",
+      "speaker_role": "باحث في المعهد الصيني للدراسات الدولية",
+      "is_host": false,
+      "type": "forecast",
+      "start": 300.0,
+      "end": 326.0,
+      "summary_ar": "روان تسونغتسي يشير إلى أن زيارة رئيس الحكومة الإسرائيلية المرتقبة لواشنطن تهدف لترميم التحالف مع الولايات المتحدة لكسر عزلة إسرائيل وتخفيف حدة العداء الإقليمي.",
+      "setting": "studio",
+      "source_channel": "",
+      "voice": "analyst",
+      "original_of": null,
+      "heard": null,
+      "speaker_proof": "chyron",
+      "audited": true,
+      "on_screen": "most",
+      "delivery": "own"
+     },
+     {
+      "bite_id": "Xf8y0LANWf0:g511",
+      "video_id": "Xf8y0LANWf0",
+      "channel": "CCTV中文",
+      "bloc": "chinese",
+      "orientation": "صيني حكومي",
+      "speaker": "لياو بايتشي",
+      "speaker_original": "廖百智",
+      "speaker_role": "مدير معهد دراسات الشرق الأوسط في الأكاديمية الصينية للعلاقات الدولية المعاصرة",
+      "is_host": false,
+      "type": "fact",
+      "start": 510.52,
+      "end": 531.32,
+      "summary_ar": "لياو بايتشي يوضح صعوبة إسقاط بنيامين نتنياهو لحكومة غادي آيزنكوت حاليًا لحاجته إلى جمع 61 صوتًا في الكنيست الإسرائيلي بينما تفصله 11 مقعدًا.",
+      "setting": "studio",
+      "source_channel": "",
+      "voice": "analyst",
+      "original_of": null,
+      "heard": true,
+      "speaker_proof": "chyron",
+      "audited": true,
+      "on_screen": "partly",
+      "delivery": "own"
+     },
+     {
+      "bite_id": "aWiJOLV3V0M:g260",
+      "video_id": "aWiJOLV3V0M",
+      "channel": "الجزيرة",
+      "bloc": "arabic",
+      "orientation": "قطري",
+      "speaker": "مهند مصطفى",
+      "speaker_original": "مهند مصطفى",
+      "speaker_role": "أكاديمي وخبير بالشؤون الإسرائيلية",
+      "is_host": false,
+      "type": "opinion",
+      "start": 259.72,
+      "end": 287.22,
+      "summary_ar": "يشير إلى وجود تسامح دولي وأوروبي سريع مع حكومة غادي آيزنكوت تمثل في ترتيب لقاءات وزيارات عاجلة.",
+      "setting": "studio",
+      "source_channel": "",
+      "voice": "analyst",
+      "original_of": null,
+      "heard": true,
+      "speaker_proof": "chyron",
+      "audited": true,
+      "on_screen": "most",
+      "delivery": "own"
+     },
+     {
+      "bite_id": "aWiJOLV3V0M:g493",
+      "video_id": "aWiJOLV3V0M",
+      "channel": "الجزيرة",
+      "bloc": "arabic",
+      "orientation": "قطري",
+      "speaker": "زياد ماجد",
+      "speaker_original": "زياد ماجد",
+      "speaker_role": "أستاذ العلوم السياسية بالجامعة الأمريكية في باريس",
+      "is_host": false,
+      "type": "opinion",
+      "start": 493.0,
+      "end": 513.0,
+      "summary_ar": "يوضح أن الجانب الإسرائيلي يسعى لتجميل صورته بالسماح بالمساعدات لغزة بالتوازي مع مواصلة الاغتيالات.",
+      "setting": "studio",
+      "source_channel": "",
+      "voice": "analyst",
+      "original_of": null,
+      "heard": null,
+      "speaker_proof": "chyron",
+      "audited": true,
+      "on_screen": "most",
+      "delivery": "own"
+     },
+     {
+      "bite_id": "aWiJOLV3V0M:g554",
+      "video_id": "aWiJOLV3V0M",
+      "channel": "الجزيرة",
+      "bloc": "arabic",
+      "orientation": "قطري",
+      "speaker": "إبراهيم فريحات",
+      "speaker_original": "إبراهيم فريحات",
+      "speaker_role": "أستاذ النزاعات الدولية بمعهد الدوحة للدراسات العليا",
+      "is_host": false,
+      "type": "opinion",
+      "start": 554.0,
+      "end": 576.0,
+      "summary_ar": "يشير إلى محاولة إسرائيل إحداث قطيعة مع عهد بنيامين نتنياهو وتحميله وحده مسؤولية الإبادة الجماعية.",
+      "setting": "studio",
+      "source_channel": "",
+      "voice": "analyst",
+      "original_of": null,
+      "heard": null,
+      "speaker_proof": "chyron",
+      "audited": true,
+      "on_screen": "most",
+      "delivery": "own"
+     },
+     {
+      "bite_id": "aWiJOLV3V0M:g1209",
+      "video_id": "aWiJOLV3V0M",
+      "channel": "الجزيرة",
+      "bloc": "arabic",
+      "orientation": "قطري",
+      "speaker": "محجوب الزويري",
+      "speaker_original": "محجوب الزويري",
+      "speaker_role": "أكاديمي وخبير في القضايا الإستراتيجية ومحلل السياسات",
+      "is_host": false,
+      "type": "opinion",
+      "start": 1207.74,
+      "end": 1233.68,
+      "summary_ar": "يصف حكومة غادي آيزنكوت بأنها امتداد لنهج بنيامين نتنياهو، معتبرًا تغيير خطابها محاولة شكلية لتغيير الموقف الأوروبي.",
+      "setting": "studio",
+      "source_channel": "",
+      "voice": "analyst",
+      "original_of": null,
+      "heard": true,
+      "speaker_proof": "chyron",
+      "audited": true,
+      "on_screen": "most",
+      "delivery": "own"
+     },
+     {
+      "bite_id": "aWiJOLV3V0M:g1949",
+      "video_id": "aWiJOLV3V0M",
+      "channel": "الجزيرة",
+      "bloc": "arabic",
+      "orientation": "قطري",
+      "speaker": "مهند مصطفى",
+      "speaker_original": "مهند مصطفى",
+      "speaker_role": "أكاديمي وخبير بالشؤون الإسرائيلية",
+      "is_host": false,
+      "type": "opinion",
+      "start": 1949.0,
+      "end": 1975.0,
+      "summary_ar": "يستبعد سقوط حكومة غادي آيزنكوت تحت ضغط الشارع بفضل شخصيته الباردة وخبرته في التعامل مع مناورات بنيامين نتنياهو.",
+      "setting": "studio",
+      "source_channel": "",
+      "voice": "analyst",
+      "original_of": null,
+      "heard": null,
+      "speaker_proof": "chyron",
+      "audited": true,
+      "on_screen": "most",
+      "delivery": "own"
+     },
+     {
+      "bite_id": "aWiJOLV3V0M:g2501",
+      "video_id": "aWiJOLV3V0M",
+      "channel": "الجزيرة",
+      "bloc": "arabic",
+      "orientation": "قطري",
+      "speaker": "إبراهيم فريحات",
+      "speaker_original": "إبراهيم فريحات",
+      "speaker_role": "أستاذ النزاعات الدولية بمعهد الدوحة للدراسات العليا",
+      "is_host": false,
+      "type": "opinion",
+      "start": 2501.38,
+      "end": 2529.22,
+      "summary_ar": "يعتبر أن التحدي الأكبر أمام غادي آيزنكوت يتمثل في تفكيك ثقافة بنيامين نتنياهو ومنظومته القائمة على التفوق اليهودي.",
+      "setting": "studio",
+      "source_channel": "",
+      "voice": "analyst",
+      "original_of": null,
+      "heard": true,
+      "speaker_proof": "chyron",
+      "audited": true,
+      "on_screen": "most",
+      "delivery": "own"
+     },
+     {
+      "bite_id": "eMe8Qt28PAQ:g1",
+      "video_id": "eMe8Qt28PAQ",
+      "channel": "Fox News",
+      "bloc": "english",
+      "orientation": "أمريكي محافظ",
+      "speaker": "دونالد ترامب",
+      "speaker_original": "Donald Trump",
+      "speaker_role": "الرئيس الأمريكي",
+      "is_host": false,
+      "type": "opinion",
+      "start": 0.62,
+      "end": 15.88,
+      "summary_ar": "ترامب يثني على رئيس الوزراء الإسرائيلي المكلف غادي آيزنكوت ويتوقع أن يؤدي عملا ممتازا بعد محادثات متكررة معه.",
+      "setting": "external",
+      "source_channel": "",
+      "voice": "actor",
+      "original_of": null,
+      "heard": true,
+      "speaker_proof": "chyron",
+      "audited": true,
+      "on_screen": "most",
+      "delivery": "own"
+     },
+     {
+      "bite_id": "xmVgcjo5j4k:g143",
+      "video_id": "xmVgcjo5j4k",
+      "channel": "ILTV",
+      "bloc": "israeli",
+      "orientation": "يمين",
+      "speaker": "بنيامين نتنياهو",
+      "speaker_original": "Benjamin Netanyahu",
+      "speaker_role": "رئيس الوزراء الإسرائيلي السابق زعيم المعارضة",
+      "is_host": false,
+      "type": "opinion",
+      "start": 143.0,
+      "end": 158.0,
+      "summary_ar": "حض الإسرائيليين على رفع رؤوسهم متعهدًا بإنقاذ إسرائيل من الحكومة الجديدة.",
+      "setting": "external",
+      "source_channel": "",
+      "voice": "actor",
+      "original_of": null,
+      "heard": null,
+      "speaker_proof": "introduced",
+      "audited": true,
+      "on_screen": "most",
+      "delivery": "own"
+     },
+     {
+      "bite_id": "xmVgcjo5j4k:g327",
+      "video_id": "xmVgcjo5j4k",
+      "channel": "ILTV",
+      "bloc": "israeli",
+      "orientation": "يمين",
+      "speaker": "غادي آيزنكوت",
+      "speaker_original": "Gadi Eisenkot",
+      "speaker_role": "رئيس الوزراء الإسرائيلي",
+      "is_host": false,
+      "type": "opinion",
+      "start": 327.0,
+      "end": 343.0,
+      "summary_ar": "أكد أن حكومته تباشر مهامها وسط مسؤولية ثقيلة وفترة أمنية وسياسية مشحونة.",
+      "setting": "external",
+      "source_channel": "",
+      "voice": "actor",
+      "original_of": null,
+      "heard": null,
+      "speaker_proof": "introduced",
+      "audited": true,
+      "on_screen": "most",
+      "delivery": "own"
+     }
+    ],
+    "error": "",
+    "extracted": 49,
+    "cost": {
+     "claude": {
+      "claude-haiku-5-5": 0.01037,
+      "claude-sonnet-5": 0.06623,
+      "claude-opus-5-5": 0.02865
+     },
+     "gemini": 0.782,
+     "proxy_bytes": 30171417
+    }
+   }
   },
   {
    "id": "cc7786d47a1f",
