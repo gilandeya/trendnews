@@ -945,6 +945,8 @@ def _reel_item_lines(idx: int, d: dict, cfg, *, single: bool = False) -> list[st
         only, labels = ("go1", "go3", "publish"), {"go3": texts.get("go3", ""), "publish": texts.get("publish", "")}
         if unified:
             only, labels = ("go3",), {"go3": "🎬 ركّب الريل وأرسل الفيديو للمعاينة فقط"}
+            from . import reel_event
+            out.extend(reel_event.review_lines(d.get("event_review")))
             out.extend([f"📅 نسخة {d['editorial_date']} · نُشرت مقاطع التحليل بين الخامسة صباح اليوم السابق والخامسة صباح يوم النسخة بتوقيت إسطنبول.", ""])
         narrator = reel_script.narrator_label(script, cfg)
         seconds = round(reel_script.estimate_seconds(script, cfg))

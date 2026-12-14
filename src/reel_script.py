@@ -2298,6 +2298,8 @@ def _write_for_draft(draft: dict, topic: dict, member_points: list[dict], articl
     ctx = {"script": script, "valid": valid, "want": min(int(_rcfg(cfg, "clips", 3)), len(valid)),
            "points": used,
            "facts": event_facts(member_points, cfg)}
+    if draft.get("editorial_date") and "_event_rows" in topic:
+        ctx["event_rows"] = topic["_event_rows"]
     reel_editor.run(draft, ctx, cfg, client)
     from . import reel_advisory
     reel_advisory.run(draft, cfg)
