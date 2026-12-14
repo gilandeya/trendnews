@@ -1,0 +1,771 @@
+{
+  "id": "46b899c6a9d3",
+  "created_at": "2026-12-14T07:49:40.638788+00:00",
+  "status": "pending",
+  "origin": "analysis",
+  "format": "reel",
+  "script_status": "ready",
+  "title": "تولي غادي آيزنكوت رئاسة الحكومة الإسرائيلية",
+  "event": "تولي غادي آيزنكوت رئاسة الحكومة الإسرائيلية",
+  "tier": 7,
+  "blocs": [
+    "arabic",
+    "chinese",
+    "english",
+    "israeli",
+    "persian",
+    "russian",
+    "turkish"
+  ],
+  "channels": [
+    "BBC News",
+    "BBC Persian",
+    "CCTV中文",
+    "CNN",
+    "CNN Türk",
+    "DW News",
+    "Fox News",
+    "Habertürk",
+    "ILTV",
+    "Iran International",
+    "Дождь",
+    "כאן חדשות",
+    "ערוץ 14",
+    "الجزيرة",
+    "العربية",
+    "الميادين",
+    "سكاي نيوز عربية"
+  ],
+  "agreement": "",
+  "score": 0,
+  "warnings": [
+    "⏱️ السياق 26 كلمة (الحد 25) فقُبل كما هو لأن المادة من اختيارك — راجعه",
+    "✏️ صيغ السؤال 1 ليتصل بالسياق: كان «هل يختلف غادي آيزنكوت جوهريًا عن بنيامين نتنياهو في الأهداف الاستراتيجية؟» صار «هل يختلف آيزنكوت جوهريًا عن نتنياهو في الأهداف الاستراتيجية؟»",
+    "✏️ صيغ السؤال 2 ليتصل بالسياق: كان «كيف تسعى حكومة آيزنكوت لترميم العلاقات مع واشنطن وإنهاء عزلة إسرائيل الدولية؟» صار «ماذا يعني تعيين بروسور سفيرًا لترميم العلاقة مع واشنطن؟»",
+    "✏️ صيغ السؤال 3 ليتصل بالسياق: كان «كيف توظف حكومة آيزنكوت تغيير الخطاب للتنصل من تبعات حرب غزة؟» صار «كيف يوظف آيزنكوت تغيير الخطاب للتبرؤ من نتنياهو؟»",
+    "تقدّم السياق لشرح الحدث قبل أول إجابة. راجع وضوح المصطلحات ووقت بدء التحليل.",
+    "⏱️ أول إجابة تحليلية بعد نحو 22 ث. راجع التمهيد قبل اعتماد السيناريو.",
+    "✂️ مدة السيناريو المقدّرة 109 ث. راجع ما يضيفه كل مقطع والسؤال الثانوي قبل الاعتماد."
+  ],
+  "run_date": "2026-12-14",
+  "topic_date": "2026-12-14",
+  "arabic": {
+    "post_title": "كيف تحاول حكومة آيزنكوت إنهاء عزلة إسرائيل الدولية؟",
+    "urgent": false,
+    "category": "تحليل"
+  },
+  "source": {
+    "link": "",
+    "publishers": [
+      "BBC News",
+      "BBC Persian",
+      "CCTV中文",
+      "CNN",
+      "CNN Türk",
+      "DW News",
+      "Fox News",
+      "Habertürk",
+      "ILTV",
+      "Iran International",
+      "Дождь",
+      "כאן חדשות",
+      "ערוץ 14",
+      "الجزيرة",
+      "العربية",
+      "الميادين",
+      "سكاي نيوز عربية"
+    ]
+  },
+  "source_videos": [],
+  "meta_topic_id": "47da4e453dce",
+  "meta_issue": null,
+  "hook_pick": 3,
+  "cost_qa": {
+    "claude": {
+      "claude-haiku-5-5": 0.01037,
+      "claude-sonnet-5": 0.06623,
+      "claude-opus-5-5": 0.02865
+    },
+    "gemini": 0.782,
+    "proxy_bytes": 30171417
+  },
+  "editorial_date": "2026-12-14",
+  "editorial_note": "",
+  "cartoon_brief": {
+    "source": "option",
+    "text": "الفكرة عن العنوان «كيف تحاول حكومة آيزنكوت إنهاء عزلة إسرائيل الدولية؟»: آيزنكوت يجرّ حقيبة سفر ويمد يده للمصافحة بابتسامة عريضة وهو يتقدم مسرعًا (يمين الشاشة) ورون بروسور ينحني قليلًا وهو يفتح بابًا كبيرًا على مصراعيه ويشير لآيزنكوت أن يدخل (يسار الشاشة) (يقوم على: إجابة لياو بايتشي (6) أن ترميم العلاقات مع واشنطن وكسر العزلة أولوية الحكومة، وإجابة روان تسونغتسي (7) عن الزيارة المرتقبة لواشنطن، وإجابة جيرالد شتاينبرغ (8) عن تعيين رون بروسور سفيرًا في واشنطن، وإجابة مهند مصطفى (9) عن ترتيب لقاءات وزيارات عاجلة)"
+  },
+  "clip_audit": {
+    "error": "",
+    "rows": [],
+    "library": 3
+  },
+  "names_audit": [
+    {
+      "arabic": "محجوب الزويري",
+      "latin": ""
+    },
+    {
+      "arabic": "جيرالد شتاينبرغ",
+      "latin": "Gerald Steinberg"
+    },
+    {
+      "arabic": "حسن بصري يالتشين",
+      "latin": "Hasan Basri Yalçın"
+    },
+    {
+      "arabic": "نتنياهو",
+      "latin": "Netanyahu"
+    },
+    {
+      "arabic": "آيزنكوت",
+      "latin": "Eisenkot"
+    },
+    {
+      "arabic": "رون بروسور",
+      "latin": "Ron Prosor"
+    },
+    {
+      "arabic": "غادي آيزنكوت",
+      "latin": "Gadi Eisenkot"
+    },
+    {
+      "arabic": "بنيامين نتنياهو",
+      "latin": "Benjamin Netanyahu"
+    },
+    {
+      "arabic": "بروسور",
+      "latin": "Prosor"
+    }
+  ],
+  "script_attempts": [
+    {
+      "attempt": 1,
+      "reasons": [
+        "السياق أطول من 25 كلمة (26)"
+      ]
+    }
+  ],
+  "headlines": [
+    "هل يكفي تغيير الصورة لإنهاء عزلة إسرائيل دوليًا؟"
+  ],
+  "headline_selected": 0,
+  "script": {
+    "version": 2,
+    "narrator": "female",
+    "title": "كيف يحاول غادي آيزنكوت تحسين صورة إسرائيل دوليًا؟",
+    "question": "هل يكفي تغيير الصورة لإنهاء عزلة إسرائيل دوليًا؟",
+    "event": "",
+    "scenes": [
+      {
+        "kind": "title_card",
+        "text": "كيف يحاول غادي آيزنكوت تحسين صورة إسرائيل دوليًا؟"
+      },
+      {
+        "kind": "narration",
+        "role": "context",
+        "text": "يتوقع محللون أن يسعى غادي آيزنكوت، في حال توليه رئاسة الحكومة الإسرائيلية خلفًا لبنيامين نتنياهو، إلى تعيين الدبلوماسي رون بروسور سفيرًا في واشنطن لترميم صورة إسرائيل دوليًا بعد حرب غزة."
+      },
+      {
+        "kind": "narration",
+        "role": "question",
+        "qrole": "",
+        "q": 0,
+        "text": "هل يختلف آيزنكوت جوهريًا عن نتنياهو في الأهداف الاستراتيجية؟"
+      },
+      {
+        "kind": "clip",
+        "point_id": "b446fc4464b1",
+        "q": 0,
+        "stance": "",
+        "angle": "",
+        "repeats": false,
+        "video_url": "https://www.youtube.com/watch?v=aWiJOLV3V0M",
+        "start": 1206.7,
+        "end": 1233.7,
+        "speaker_name": "محجوب الزويري",
+        "speaker_role": "أكاديمي وخبير في القضايا الإستراتيجية ومحلل السياسات",
+        "speaker_verified": true,
+        "speaker_verified_from": "gemini",
+        "speaker_name_latin": "محجوب الزويري",
+        "channel_display": "الجزيرة",
+        "channel_original": "الجزيرة",
+        "quote_arabic": "هذه حكومة إسرائيلية في جلباب نتنياهو. التغيرات التي نتوقعها ستكون أشياء ظاهرية، لكن دعوني أنبه إلى ثلاث قضايا أساسية: القضية الأولى، هذه الحكومة تعتقد أنها بتغيير خطابها ستغير وجهة نظر الأوروبيين وستجبرهم على أن يتغنوا بها شعرا.",
+        "quote_original": "المشهد كما أراه كالتالي، هذه حكومة إسرائيلية في جلباب نتنياهو. التغيرات التي نتوقعها ستكون يعني حسب كل ما نراه الآن هي أشياء ظاهرية، لكن دعيني أنبه إلى ثلاثة قضايا أساسية: القضية الأولى، هذه الحكومة تعتقد بأنه بتغيير خطابها ستغير وجهة نظر الأوروبيين وستجبرهم على أن يتغنوا بها شعرا.",
+        "language": "ar",
+        "video_published": "2026-12-13T21:00:08Z",
+        "relay": "",
+        "relay_source": "",
+        "exclusive": true
+      },
+      {
+        "kind": "narration",
+        "role": "question",
+        "qrole": "",
+        "q": 1,
+        "text": "ماذا يعني تعيين بروسور سفيرًا لترميم العلاقة مع واشنطن؟"
+      },
+      {
+        "kind": "clip",
+        "point_id": "769253d41e9c",
+        "q": 1,
+        "stance": "",
+        "angle": "",
+        "repeats": false,
+        "video_url": "https://www.youtube.com/watch?v=xmVgcjo5j4k",
+        "start": 615.0,
+        "end": 633.0,
+        "speaker_name": "جيرالد شتاينبرغ",
+        "speaker_role": "رئيس منظمة مراقبة المنظمات غير الحكومية وأستاذ في جامعة بار إيلان",
+        "speaker_verified": true,
+        "speaker_verified_from": "gemini",
+        "speaker_name_latin": "Gerald Steinberg",
+        "channel_display": "ILTV",
+        "channel_original": "ILTV",
+        "quote_arabic": "أعتقد أن تعيين رون بروسور يمثل إشارة مهمة للغاية؛ فهو دبلوماسي مهني أثبت كفاءته ولديه علاقات بكلا الجانبين الديمقراطي والجمهوري في الولايات المتحدة، وتلك بداية جيدة، غير أن هناك الكثير مما ينبغي إنجازه.",
+        "quote_original": "The appointment of Ron Prosor I think is a very important signal. A very professional diplomat, someone who has proven his capabilities. He has ties both on the Democratic and Republican side, so that's a good beginning. But there's a lot that has to be done.",
+        "language": "en",
+        "video_published": "2026-12-13T12:33:31Z",
+        "relay": "",
+        "relay_source": "",
+        "exclusive": true
+      },
+      {
+        "kind": "narration",
+        "role": "question",
+        "qrole": "",
+        "q": 2,
+        "text": "كيف يُتوقع أن يوظف آيزنكوت تغيير الخطاب تجاه نتنياهو؟"
+      },
+      {
+        "kind": "clip",
+        "point_id": "f9712ac1d08e",
+        "q": 2,
+        "stance": "",
+        "angle": "",
+        "repeats": false,
+        "video_url": "https://www.youtube.com/watch?v=PsE4P5IdFdY",
+        "start": 1692.0,
+        "end": 1715.6,
+        "speaker_name": "حسن بصري يالتشين",
+        "speaker_role": "نائب رئيس حزب العدالة والتنمية",
+        "speaker_verified": true,
+        "speaker_verified_from": "description",
+        "speaker_name_latin": "Hasan Basri Yalçın",
+        "channel_display": "سي إن إن ترك",
+        "channel_original": "CNN Türk",
+        "quote_arabic": "من المرجح أن يكون أول ما سيحاول غادي آيزنكوت فعله في المرحلة المقبلة هو إعادة بناء صورة إسرائيل المنهارة لدى الرأي العام الغربي؛ سيقوم بذم بنيامين نتنياهو قليلًا والتلميح إلى تغيير السياسات، وسيبذل قصارى جهده لخلق صورة مقبولة ولطيفة لإسرائيل.",
+        "quote_original": "Muhtemelen zaten Ayzenkot önümüzdeki dönemde ilk yapmaya çalışacağı şeylerden bir tanesi Batı kamuoyunda İsrail'in yitirdiği imajını tekrar inşa etmeye çalışacak. Biraz Netanyahu'yu kötüleyecek, biraz politikaları değiştireceğini ima edecek ve böyle sevimli bir İsrail imajı yaratmak için elinden geleni yapacak.",
+        "language": "tr",
+        "video_published": "2026-12-13T14:28:10Z",
+        "relay": "",
+        "relay_source": "",
+        "exclusive": true
+      },
+      {
+        "kind": "question",
+        "text": "هل يكفي تغيير الصورة لإنهاء عزلة إسرائيل دوليًا؟"
+      },
+      {
+        "kind": "outro"
+      }
+    ],
+    "trimmed": [],
+    "narrator_voices": [
+      {
+        "id": "s7VusoUfleDWGRQNqsF6",
+        "name": "Woman2",
+        "gender": "female"
+      },
+      {
+        "id": "imSStoespHEDicyPMZ3i",
+        "name": "Man2",
+        "gender": "male"
+      }
+    ]
+  },
+  "editor_revision": {
+    "at": "2026-12-14T07:49:54.262987+00:00",
+    "applied": true,
+    "error": null,
+    "before": [
+      {
+        "category": "fact_outdated",
+        "severity": "high",
+        "location": "h1",
+        "original": "تولى غادي آيزنكوت رئاسة الحكومة الإسرائيلية خلفًا لبنيامين نتنياهو",
+        "fix": "",
+        "note": "لا يوجد ما يثبت أن آيزنكوت تولى فعلاً رئاسة الحكومة الإسرائيلية خلفًا لنتنياهو؛ الشهادات المرفقة (المقاطع 4، 6، 8) تتحدث بصيغة الترقب والاحتمال (\"سيقوم\"، \"من المرجح\"، \"يعني تعيين\") وليس كواقعة مؤكدة قد وقعت. هذا الادعاء غير مسنود بوضوح من أي مصدر مرفق كحدث مكتمل.",
+        "sources": []
+      },
+      {
+        "category": "other",
+        "severity": "high",
+        "location": "body",
+        "original": "تولى غادي آيزنكوت رئاسة الحكومة الإسرائيلية خلفًا لبنيامين نتنياهو، وعيّن الدبلوماسي رون بروسور سفيرًا في واشنطن، في وقت تواجه فيه إسرائيل عزلة دولية بعد حرب غزة.",
+        "fix": "",
+        "note": "سطر السياق يصف الحدث كواقعة مكتملة (تولي الحكومة، تعيين السفير) لكنه يتجاوز 25 كلمة (26 كلمة) ويخلط حدثًا مفترضًا بتفسير (عزلة دولية) دون تثبيت تاريخ أو مصدر واضح لتولي آيزنكوت الرئاسة؛ يستحسن التحقق من دقة الواقعة وصياغتها ضمن الحد المسموح.",
+        "sources": []
+      },
+      {
+        "category": "other",
+        "severity": "high",
+        "location": "headline_3",
+        "original": "كيف يوظف آيزنكوت تغيير الخطاب للتبرؤ من نتنياهو؟",
+        "fix": "هل يكفي تغيير الصورة لإنهاء عزلة إسرائيل دوليًا؟",
+        "note": "السؤال [7] يفترض جوابًا (أن آيزنكوت يوظف تغيير الخطاب فعلاً للتبرؤ) بدل طرح المسألة بحياد، وهذا يخالف شرط السؤال التحليلي المحايد؛ كما أن سؤال الختام [9] يعيد فقط إلى فكرة \"تغيير الخطاب\" الواردة في [7] ولا يستفيد من شهادة شتاينبرغ [6] عن السفير أو شهادة الزويري [4] عن الموقف الأوروبي تحديدًا، فيضيّق نطاق الختام على شهادة واحدة بدل القضية كاملة.",
+        "sources": []
+      },
+      {
+        "category": "vague_attribution",
+        "severity": "low",
+        "location": "body",
+        "original": "في وقت تواجه فيه إسرائيل عزلة دولية بعد حرب غزة",
+        "fix": "",
+        "note": "عبارة \"عزلة دولية\" مطلقة بلا نسبة لمصدر أو تحديد مظاهرها، رغم أنها فرضية أساسية يبنى عليها الهوك كله.",
+        "sources": []
+      }
+    ],
+    "unresolved": [
+      {
+        "n": 1,
+        "reason": "لا يوجد في المصادر المرفقة ما يثبت تولي آيزنكوت رئاسة الحكومة فعليًا كواقعة مكتملة؛ أعيدت الصياغة بصيغة سؤال احتمالي يطابق لهجة الترقب في المقاطع، لكن لا يمكن تأكيد الواقعة أو نفيها من المصادر المتاحة."
+      }
+    ]
+  },
+  "editor_review": {
+    "at": "2026-12-14T07:49:54.262987+00:00",
+    "applied": [
+      {
+        "category": "headline_overclaims",
+        "severity": "high",
+        "location": "h1",
+        "original": "كيف تحاول حكومة آيزنكوت إنهاء عزلة إسرائيل الدولية؟",
+        "fix": "كيف تحاول حكومة آيزنكوت تحسين صورة إسرائيل دوليًا؟",
+        "note": "العنوان يفترض أن هناك مسعى فعليًا ومتكاملًا لإنهاء العزلة الدولية، بينما المقاطع تصف خطوات أولية (تعيين سفير، تغيير خطاب) يصفها المتحدثون أنفسهم بأنها شكلية وغير كافية (الزويري: \"أشياء ظاهرية\"؛ شتاينبرغ: \"الكثير مما ينبغي إنجازه\"؛ يالتشين: \"ذم نتنياهو قليلًا\"). لا تسند المصادر جزمًا بمحاولة شاملة لإنهاء العزلة.",
+        "sources": []
+      }
+    ],
+    "notes": [
+      {
+        "category": "fact_outdated",
+        "severity": "high",
+        "location": "h1",
+        "original": "تولى غادي آيزنكوت رئاسة الحكومة الإسرائيلية خلفًا لبنيامين نتنياهو",
+        "fix": "",
+        "note": "لا يوجد ما يثبت أن آيزنكوت تولى فعلاً رئاسة الحكومة الإسرائيلية خلفًا لنتنياهو؛ الشهادات المرفقة (المقاطع 4، 6، 8) تتحدث بصيغة الترقب والاحتمال (\"سيقوم\"، \"من المرجح\"، \"يعني تعيين\") وليس كواقعة مؤكدة قد وقعت. هذا الادعاء غير مسنود بوضوح من أي مصدر مرفق كحدث مكتمل.",
+        "sources": []
+      }
+    ],
+    "error": null,
+    "searches": 0,
+    "search_skipped": null,
+    "speaker_unresolved": []
+  },
+  "reel_quote": {
+    "status": "ready",
+    "tried": [
+      {
+        "name": "جوزيف ناي",
+        "lang": "ar",
+        "reason": "لا صفحة"
+      },
+      {
+        "name": "إدوارد بيرنايز",
+        "lang": "ar",
+        "reason": "لا صفحة"
+      },
+      {
+        "name": "نيكولو مكيافيلي",
+        "lang": "ar",
+        "reason": "لم يجد النموذج جملة تناسب"
+      },
+      {
+        "name": "نيكولو مكيافيلي",
+        "lang": "en",
+        "reason": "طول الاقتباس 37 كلمة خارج الحد"
+      },
+      {
+        "name": "هنري كيسنجر",
+        "lang": "ar",
+        "reason": "لم يجد النموذج جملة تناسب"
+      },
+      {
+        "name": "Nazism",
+        "lang": "en",
+        "reason": "لم يجد النموذج جملة تناسب"
+      },
+      {
+        "name": "Statesmanship",
+        "lang": "en",
+        "reason": "لم يجد النموذج جملة تناسب"
+      }
+    ],
+    "candidates": 3,
+    "speaker_ar": "جوزيف ناي",
+    "speaker_en": "Joseph Nye",
+    "url": "https://en.wikiquote.org/wiki/Joseph_Nye",
+    "why": "يفسّر لماذا تحتاج إسرائيل إلى ترميم صورتها: بعد حرب غزة صار ناشطون ومنظمات يستخدمون المعلومات لتعبئة الرأي العام والضغط على الحكومات، فلم تعد الحكومات وحدها من يقرّر.",
+    "quote": "Governments now have to share the stage with actors who can use information to enhance their soft power and press governments directly, or indirectly by mobilizing their publics.",
+    "text_ar": "على الحكومات الآن أن تتشارك المسرح مع فاعلين قادرين على استخدام المعلومات لتعزيز قوتهم الناعمة والضغط على الحكومات مباشرة، أو بشكل غير مباشر عبر تعبئة جماهيرها.",
+    "lang": "en",
+    "fit": 2,
+    "cartoon": {
+      "path": "drafts/2026-12-14/46b899c6a9d3-thinker.png",
+      "cost_usd": 0.0414
+    }
+  },
+  "hook_cartoon": {
+    "status": "ready",
+    "brief": {
+      "source": "option",
+      "text": "الفكرة عن العنوان «كيف تحاول حكومة آيزنكوت إنهاء عزلة إسرائيل الدولية؟»: آيزنكوت يجرّ حقيبة سفر ويمد يده للمصافحة بابتسامة عريضة وهو يتقدم مسرعًا (يمين الشاشة) ورون بروسور ينحني قليلًا وهو يفتح بابًا كبيرًا على مصراعيه ويشير لآيزنكوت أن يدخل (يسار الشاشة) (يقوم على: إجابة لياو بايتشي (6) أن ترميم العلاقات مع واشنطن وكسر العزلة أولوية الحكومة، وإجابة روان تسونغتسي (7) عن الزيارة المرتقبة لواشنطن، وإجابة جيرالد شتاينبرغ (8) عن تعيين رون بروسور سفيرًا في واشنطن، وإجابة مهند مصطفى (9) عن ترتيب لقاءات وزيارات عاجلة)"
+    },
+    "idea_ar": "غادي آيزنكوت يتقدم مسرعًا من يمين المشهد بابتسامة عريضة، يجرّ حقيبة سفر ويمد يده للمصافحة، والدبلوماسي الإسرائيلي رون بروسور على اليسار ينحني قليلًا وهو يفتح بابًا كبيرًا على مصراعيه ويشير إليه أن يدخل.",
+    "basis_ar": "التعليمات تبني المشهد على الإجابات (6) و(7) و(8) و(9): كسر العزلة أولوية، والزيارة المرتقبة لواشنطن، وتعيين بروسور سفيرًا في واشنطن، وترتيب لقاءات عاجلة. وفي المادة المرفقة يسند المشهدَ أيضًا: (2) شتاينبرغ: تعيين بروسور إشارة مهمة، فهو دبلوماسي له علاقات بالحزبين الديمقراطي والجمهوري، وهي بداية جيدة لترميم العلاقة مع واشنطن. (3) يالتشين: أول ما سيحاوله آيزنكوت إعادة بناء صورة إسرائيل لدى الرأي العام الغربي وخلق صورة مقبولة ولطيفة لها.",
+    "prompt_en": "Political editorial cartoon, bold clean ink lines with flat colors, exaggerated caricature style, no text, no letters, no words anywhere. On the RIGHT side: a caricature of Gadi Eisenkot, the Israeli politician and former general — bald head with a thin fringe of short gray hair at the sides, strong square face, thick dark eyebrows, wearing a dark navy business suit, white shirt and tie. He hurries forward toward the left in a brisk, eager stride, leaning forward, with a huge broad exaggerated smile, his right arm stretched far out toward the left offering a handshake. With his other hand he drags a rolling travel suitcase behind him, the suitcase colored white with two horizontal blue stripes and a blue Star of David, in the Israeli flag colors. On the LEFT side: a large, tall double door (two panels) swung wide open toward the viewer, its panels painted with the stars and stripes of the United States flag in red, white and blue, a dark open doorway between them. Standing just to the right of the door, in front of it, is a caricature of Ron Prosor, the Israeli diplomat — slim older man with neatly combed silver-gray hair, glasses, light gray suit and tie. He bows slightly at the waist, one hand holding the edge of the open door panel, the other hand making a welcoming sweeping gesture inviting Eisenkot to step inside, with a polite courteous smile. The two men face each other across the middle of the scene. Each element (the door, Prosor, Eisenkot with his suitcase) is drawn clearly separated so it can be isolated individually.",
+    "relations": [
+      {
+        "a_ar": "رون بروسور",
+        "verb_ar": "يفتح الباب ويدعو إلى الدخول",
+        "b_ar": "غادي آيزنكوت",
+        "basis": [
+          2
+        ],
+        "accusatory": true
+      },
+      {
+        "a_ar": "غادي آيزنكوت",
+        "verb_ar": "يتقدم مسرعًا ويمد يده للمصافحة مبتسمًا نحو",
+        "b_ar": "الباب الكبير",
+        "basis": [
+          3
+        ],
+        "accusatory": true
+      },
+      {
+        "a_ar": "غادي آيزنكوت",
+        "verb_ar": "يجرّ",
+        "b_ar": "حقيبة السفر",
+        "basis": [
+          3
+        ],
+        "accusatory": false
+      }
+    ],
+    "model": "gemini-3.1-flash-image",
+    "scene_pieces": [
+      {
+        "name_ar": "الباب الكبير",
+        "element_en": "large wide-open double door painted with the United States flag stars and stripes",
+        "trigger_ar": "دوليًا",
+        "enter": "left",
+        "z": 1
+      },
+      {
+        "name_ar": "رون بروسور",
+        "element_en": "Ron Prosor caricature bowing slightly, holding the door and gesturing to enter",
+        "trigger_ar": "صورة",
+        "enter": "left",
+        "z": 2
+      },
+      {
+        "name_ar": "آيزنكوت وحقيبته",
+        "element_en": "Gadi Eisenkot caricature hurrying forward with broad smile, hand out for handshake, dragging an Israeli-flag-colored suitcase",
+        "trigger_ar": "آيزنكوت",
+        "enter": "right",
+        "z": 3
+      }
+    ],
+    "review": {
+      "reviews": [
+        {
+          "approve": true,
+          "seen": "آيزنكوت على اليمين يتقدم مسرعًا بابتسامة عريضة ويمد يده للمصافحة ويجرّ حقيبة بألوان العلم الإسرائيلي، وبروسور على اليسار بنظارة وبدلة رمادية ينحني قليلًا أمام باب كبير مفتوح بألوان العلم الأمريكي ويشير إليه بالدخول.",
+          "issues": "",
+          "prompt_en": ""
+        }
+      ],
+      "draws": 1,
+      "prompts": [
+        "Political editorial cartoon, bold clean ink lines with flat colors, exaggerated caricature style, no text, no letters, no words anywhere. On the RIGHT side: a caricature of Gadi Eisenkot, the Israeli politician and former general — bald head with a thin fringe of short gray hair at the sides, strong square face, thick dark eyebrows, wearing a dark navy business suit, white shirt and tie. He hurries forward toward the left in a brisk, eager stride, leaning forward, with a huge broad exaggerated smile, his right arm stretched far out toward the left offering a handshake. With his other hand he drags a rolling travel suitcase behind him, the suitcase colored white with two horizontal blue stripes and a blue Star of David, in the Israeli flag colors. On the LEFT side: a large, tall double door (two panels) swung wide open toward the viewer, its panels painted with the stars and stripes of the United States flag in red, white and blue, a dark open doorway between them. Standing just to the right of the door, in front of it, is a caricature of Ron Prosor, the Israeli diplomat — slim older man with neatly combed silver-gray hair, glasses, light gray suit and tie. He bows slightly at the waist, one hand holding the edge of the open door panel, the other hand making a welcoming sweeping gesture inviting Eisenkot to step inside, with a polite courteous smile. The two men face each other across the middle of the scene. Each element (the door, Prosor, Eisenkot with his suitcase) is drawn clearly separated so it can be isolated individually."
+      ]
+    },
+    "layers": [
+      {
+        "name_ar": "الباب الكبير",
+        "ok": false,
+        "retried": true,
+        "reasons": [
+          "الطبقة 1 تكاد تكون المشهد كله (1.0)"
+        ],
+        "merged_into": "رون بروسور"
+      },
+      {
+        "name_ar": "رون بروسور",
+        "ok": true,
+        "retried": false,
+        "reasons": [],
+        "exclusive": {
+          "kept": 0.991,
+          "dup": 0.0,
+          "invented": 0.009
+        }
+      },
+      {
+        "name_ar": "آيزنكوت وحقيبته",
+        "ok": true,
+        "retried": false,
+        "reasons": [],
+        "exclusive": {
+          "kept": 0.601,
+          "dup": 0.396,
+          "invented": 0.005
+        }
+      }
+    ],
+    "cost_usd": 0.2683,
+    "scene_path": "drafts/2026-12-14/46b899c6a9d3-cartoon-scene.png",
+    "scene_check": {
+      "reasons": [],
+      "inside": [
+        1.0,
+        1.0
+      ],
+      "share": [
+        0.756,
+        0.238
+      ],
+      "iou": 0.994,
+      "diff": 0.0
+    },
+    "mode": "scene",
+    "pieces": [
+      {
+        "name_ar": "رون بروسور",
+        "person_ar": "رون بروسور",
+        "element_en": "Ron Prosor caricature bowing slightly, holding the door and gesturing to enter",
+        "trigger_ar": "صورة",
+        "enter": "left",
+        "z": 2,
+        "merged": [
+          "الباب الكبير"
+        ],
+        "path": "drafts/2026-12-14/46b899c6a9d3-cartoon-0.png",
+        "canvas": true
+      },
+      {
+        "name_ar": "آيزنكوت وحقيبته",
+        "person_ar": "غادي آيزنكوت",
+        "element_en": "Gadi Eisenkot caricature hurrying forward with broad smile, hand out for handshake, dragging an Israeli-flag-colored suitcase",
+        "trigger_ar": "آيزنكوت",
+        "enter": "right",
+        "z": 3,
+        "path": "drafts/2026-12-14/46b899c6a9d3-cartoon-1.png",
+        "canvas": true
+      }
+    ],
+    "path": "drafts/2026-12-14/46b899c6a9d3-cartoon.png"
+  },
+  "reel_bg": {
+    "url": "https://www.aljazeera.net/wp-content/uploads/2026/12/getty_6b1b7f57d4-1796964183.jpg?resize=1544,1029&quality=65",
+    "kind": "web_search",
+    "publisher": "aljazeera.net",
+    "shows": "رجل بدلة داكنة يتحدث خلف منصة خشبية عليها شعار دولة إسرائيل، وعلم إسرائيل وعلم أزرق بشعار، وخلفية جدارية معدنية",
+    "text_checked": true,
+    "judged": true,
+    "rejected": [
+      {
+        "url": "https://ichef.bbci.co.uk/news/1024/branded_arabic/3453/live/28380bf0-f71d-11f1-8809-836296c609cb.png",
+        "shows": "مبانٍ مدمرة وركام كبير مع آليات حفر وأشخاص يبحثون بين الأنقاض، وهي مشاهد دمار في غزة",
+        "reason": "الصورة تُظهر دمار غزة وعمليات انتشال، بينما سؤال الريل يتعلق بسياسة إسرائيلية ودبلوماسية في واشنطن ولا يتعلق بالمكان أو الحدث المصوَّر مباشرة."
+      },
+      {
+        "url": "https://www.aljazeera.net/wp-content/uploads/2026/12/swydacabe-1-1797164263.jpg?resize=1920%2C1365",
+        "shows": "رافعة شاحنة تنقل محوّل كهربائي ثقيل على منصة خشبية، مع رجلين يعملان في موقع خارجي",
+        "reason": "الصورة لعمل فني تقني في موقع كهرباء لا علاقة لها بسياسة إسرائيل أو غادي آيزنكوت أو حرب غزة."
+      }
+    ]
+  },
+  "hook_candidates": [
+    {
+      "video_id": "q0Rq_HnMLSk",
+      "title": "Netanyahu ousted from power as rival forms new Israeli govt",
+      "channel": "CNN",
+      "views": 2697332,
+      "duration": 579,
+      "published": "2026-12-10T20:37:34Z",
+      "views_per_hour": 32388.5,
+      "gemini": {
+        "start": 224,
+        "end": 232,
+        "impact": 2,
+        "desc": "حشود في شوارع تل أبيب تحتفل وتبتهج بعد الإعلان عن الإطاحة بنتنياهو وتشكيل حكومة جديدة"
+      }
+    },
+    {
+      "video_id": "R7EHbl3AZmw",
+      "title": "Tel Aviv rallies for and against Eisenkot government as Israeli attacks on Gaza continue",
+      "channel": "Al Jazeera English",
+      "views": 353138,
+      "duration": 820,
+      "published": "2026-12-13T01:12:29Z",
+      "views_per_hour": 11503.4,
+      "gemini": {
+        "start": 136,
+        "end": 140,
+        "impact": 2,
+        "desc": "حشود ضخمة من الإسرائيليين تلوّح بالأعلام في ساحة بتل أبيب دعمًا للحكومة الجديدة"
+      }
+    },
+    {
+      "video_id": "aaeJf1QxY7M",
+      "title": "Gadi Eisenkot wins confidence vote, Netanyahu out as PM",
+      "channel": "Al Jazeera English",
+      "views": 406270,
+      "duration": 451,
+      "published": "2026-12-10T20:27:59Z",
+      "views_per_hour": 4869.0,
+      "gemini": {
+        "start": 393,
+        "end": 402,
+        "impact": 2,
+        "desc": "حشود كبيرة من الإسرائيليين في تل أبيب يحتفلون ويرفعون الأعلام والهواتف في الشارع ليلاً"
+      }
+    },
+    {
+      "video_id": "VOqfcEzednc",
+      "title": "Netanyahu ousted as Israel's PM as Gadi Eisenkot takes power | BBC News",
+      "channel": "BBC News",
+      "views": 337858,
+      "duration": 339,
+      "published": "2026-12-10T23:02:59Z",
+      "views_per_hour": 4178.5,
+      "gemini": {
+        "start": 34,
+        "end": 42,
+        "impact": 2,
+        "desc": "حشود إسرائيلية تحتفل في شوارع تل أبيب وترفع لافتات وأعلامًا ابتهاجًا بتغيير الحكومة"
+      }
+    }
+  ],
+  "hook_search": {
+    "attempts": [
+      {
+        "broad": false,
+        "window": [
+          "2026-12-12T00:00:00Z",
+          "2026-12-16T00:00:00Z"
+        ],
+        "queries": [
+          {
+            "query": "غادي آيزنكوت يلقي خطابا أمام الصحفيين",
+            "raw": 0,
+            "channel_ok": 0
+          },
+          {
+            "query": "دبلوماسيون إسرائيليون في مكتب السفارة بواشنطن",
+            "raw": 1,
+            "channel_ok": 0
+          },
+          {
+            "query": "مظاهرة مؤيدة لإسرائيل في عاصمة أوروبية",
+            "raw": 0,
+            "channel_ok": 0
+          }
+        ],
+        "duration_ok": 0,
+        "judged_ok": 0,
+        "rejected_channels": [
+          "نشرة الساعة"
+        ]
+      },
+      {
+        "broad": true,
+        "window": [
+          "2026-12-10T00:00:00Z",
+          "2026-12-17T00:00:00Z"
+        ],
+        "queries": [
+          {
+            "query": "غادي آيزنكوت إسرائيل",
+            "raw": 30,
+            "channel_ok": 22
+          },
+          {
+            "query": "Gadi Eisenkot Israel prime minister",
+            "raw": 30,
+            "channel_ok": 15
+          },
+          {
+            "query": "Gadi Eisenkot Israel government",
+            "raw": 30,
+            "channel_ok": 19
+          }
+        ],
+        "duration_ok": 42,
+        "judged_ok": 42,
+        "rejected_channels": [
+          "On Record India",
+          "Hespress",
+          "رؤية مغربية",
+          "اخبار تهمك",
+          "Lahcen AQARTIT",
+          "مجتمع بريس tv",
+          "Aziz Nawfal  | عزيز نوفل",
+          "اخبار النجوم"
+        ]
+      }
+    ],
+    "gemini_vet": {
+      "checked": 4,
+      "ok": 4,
+      "rejected": [],
+      "errors": 0,
+      "cost": 0.0702
+    },
+    "picked": [
+      "q0Rq_HnMLSk",
+      "R7EHbl3AZmw",
+      "aaeJf1QxY7M",
+      "VOqfcEzednc"
+    ]
+  },
+  "broll_plan": [
+    {
+      "scene": 1,
+      "sentence": 0,
+      "text": "يتوقع محللون أن يسعى غادي آيزنكوت، في حال توليه رئاسة الحكومة الإسرائيلية خلفًا لبنيامين نتنياهو، إلى تعيين الدبلوماسي رون بروسور سفيرًا في واشنطن لترميم صورة إسرائيل دوليًا بعد حرب غزة.",
+      "visual": ""
+    },
+    {
+      "scene": 2,
+      "sentence": 0,
+      "text": "هل يختلف آيزنكوت جوهريًا عن نتنياهو في الأهداف الاستراتيجية؟",
+      "visual": ""
+    },
+    {
+      "scene": 4,
+      "sentence": 0,
+      "text": "ماذا يعني تعيين بروسور سفيرًا لترميم العلاقة مع واشنطن؟",
+      "visual": ""
+    },
+    {
+      "scene": 6,
+      "sentence": 0,
+      "text": "كيف يُتوقع أن يوظف آيزنكوت تغيير الخطاب تجاه نتنياهو؟",
+      "visual": ""
+    }
+  ],
+  "cost_script": {
+    "claude": {
+      "claude-sonnet-5": 0.28086,
+      "claude-haiku-5-5": 0.0039,
+      "claude-opus-5": 0.13045,
+      "claude-opus-5-5": 0.05108
+    },
+    "gemini": 0.3799
+  },
+  "review_issue": 2208,
+  "stage2_issue": 2208
+}
