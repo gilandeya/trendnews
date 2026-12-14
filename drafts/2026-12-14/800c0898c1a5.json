@@ -1,0 +1,728 @@
+{
+  "id": "800c0898c1a5",
+  "created_at": "2026-12-14T12:05:05.951440+00:00",
+  "status": "pending",
+  "origin": "analysis",
+  "format": "reel",
+  "script_status": "ready",
+  "title": "قمة مجموعة العشرين في ميامي",
+  "event": "قمة مجموعة العشرين في ميامي",
+  "tier": 5,
+  "blocs": [
+    "arabic",
+    "chinese",
+    "english",
+    "russian",
+    "turkish"
+  ],
+  "channels": [
+    "CNN Türk",
+    "DW News",
+    "Fox News",
+    "Habertürk",
+    "TVBS新聞",
+    "Дождь",
+    "الجزيرة",
+    "سكاي نيوز عربية"
+  ],
+  "agreement": "",
+  "score": 0,
+  "warnings": [
+    "🔧 تُرك سؤال لم تبق له إجابة بعد فحص المقاطع: هل تنتج قمة ميامي صفقة كبرى أم مجرد تهدئة بين الكبار؟",
+    "⏱️ السياق 46 كلمة (الحد 37) فقُبل كما هو لأن المادة من اختيارك — راجعه",
+    "✏️ صيغ السؤال 1 ليتصل بالسياق: كان «لماذا يشارك الرئيس الروسي فلاديمير بوتين عبر الفيديو بدل حضوره قمة ميامي؟» صار «لماذا يشارك بوتين عبر الفيديو بدل حضوره قمة ميامي؟»",
+    "✏️ صيغ السؤال 2 ليتصل بالسياق: كان «لماذا غاب الرئيس الأوكراني فولوديمير زيلينسكي عن قمة العشرين في ميامي؟» صار «لماذا غاب زيلينسكي عن قمة العشرين في ميامي؟»",
+    "تقدّم السياق لشرح الحدث قبل أول إجابة. راجع وضوح المصطلحات ووقت بدء التحليل.",
+    "⏱️ أول إجابة تحليلية بعد نحو 40 ث. راجع التمهيد قبل اعتماد السيناريو.",
+    "✂️ مدة السيناريو المقدّرة 103 ث. راجع ما يضيفه كل مقطع والسؤال الثانوي قبل الاعتماد."
+  ],
+  "run_date": "2026-12-14",
+  "topic_date": "2026-12-14",
+  "arabic": {
+    "post_title": "هل تحوّلت قمة العشرين في ميامي إلى منصة لبوتين؟",
+    "urgent": false,
+    "category": "تحليل"
+  },
+  "source": {
+    "link": "",
+    "publishers": [
+      "CNN Türk",
+      "DW News",
+      "Fox News",
+      "Habertürk",
+      "TVBS新聞",
+      "Дождь",
+      "الجزيرة",
+      "سكاي نيوز عربية"
+    ]
+  },
+  "source_videos": [],
+  "meta_topic_id": "cc7786d47a1f",
+  "meta_issue": null,
+  "hook_pick": 3,
+  "cost_qa": {
+    "claude": {
+      "claude-haiku-5-5": 0.00393,
+      "claude-sonnet-5": 0.03412,
+      "claude-opus-5": 0.27592,
+      "claude-opus-5-5": 0.02679
+    },
+    "gemini": 0.47,
+    "proxy_bytes": 39972700
+  },
+  "editorial_date": "2026-12-14",
+  "editorial_note": "",
+  "cartoon_brief": {
+    "source": "option",
+    "text": "الفكرة عن العنوان «هل تحوّلت قمة العشرين في ميامي إلى منصة لبوتين؟»: شاشة ضخمة على رأس طاولة القمة، يملؤها وجه الرئيس الروسي فلاديمير بوتين مبتسمًا ويلوّح بيده (وسط الشاشة) والرئيس الأمريكي دونالد ترامب جالسًا إلى الطاولة، ملتفتًا نحو الشاشة ويرفع إبهامه لبوتين (يمين الشاشة) والرئيس الصيني شي جين بينغ جالسًا إلى الطاولة، رافعًا حاجبيه ويتابع الشاشة بدهشة (يسار الشاشة) (يقوم على: الإجابة 2 (شوماكوف: ترامب هو من اقترح أن يشارك بوتين عبر الفيديو)، والإجابة 3 (فيشمان: زوم يتيح لبوتين أن يُظهر استمرار علاقته بترامب دون أن يخسر شيئًا)، والإجابة 4 (شوماكوف: حضور بوتين صفعة لكييف وللأوروبيين))"
+  },
+  "clip_audit": {
+    "error": "",
+    "rows": [
+      {
+        "point_id": "cddcf2547214",
+        "speaker_said_it": "no",
+        "other_name": "مسؤولون كبار في البيت الأبيض (مراسلة القناة تنقل عنهم)",
+        "faithful": false,
+        "quote_arabic_fixed": "الكلام لمسؤولين كبار في البيت الأبيض لا لمتحدثه، إذ تكشف المراسلة ما قاله المسؤولون: عشاء الثلاثاء المسائي بين ترامب وشي لن يكون فيه أي موضوع حديث معدّ مسبقًا، بل تبادل آراء عفوي. ولا تتوقع واشنطن صفقة كبرى شاملة، بل تسعى إلى استقرار العلاقات الثنائية.",
+        "complete": "yes",
+        "incomplete_reason": "",
+        "channel": "تي في بي إس"
+      }
+    ],
+    "library": 3
+  },
+  "clip_dropped": [
+    {
+      "point_id": "cddcf2547214",
+      "channel": "تي في بي إس",
+      "reason": "ملخّص النقطة ينسبها إلى شخص آخر: مسؤولون كبار في البيت الأبيض (مراسلة القناة تنقل عنهم)"
+    }
+  ],
+  "name_corrections": [
+    {
+      "from": "فولوديمير شوماكوف",
+      "to": "فلاديمير شوماكوف",
+      "latin": "Володимир Шумаков",
+      "sources": [
+        "dostor.org",
+        "youm7.com",
+        "elwatannews.com",
+        "mobtada.com",
+        "ahram.org.eg",
+        "skynewsarabia.com",
+        "visioncntr.com",
+        "france24.com"
+      ],
+      "kind": "بحث"
+    }
+  ],
+  "names_audit": [
+    {
+      "arabic": "ميخائيل فيشمان",
+      "latin": "Михаил Фишман"
+    },
+    {
+      "arabic": "فلاديمير شوماكوف",
+      "latin": "Володимир Шумаков"
+    },
+    {
+      "arabic": "دونالد ترامب",
+      "latin": "Donald Trump"
+    },
+    {
+      "arabic": "فولوديمير زيلينسكي",
+      "latin": "Володимир Зеленський"
+    },
+    {
+      "arabic": "فلاديمير بوتين",
+      "latin": "Владимир Путин"
+    }
+  ],
+  "event_review": {
+    "status": "reported",
+    "sources": [
+      {
+        "video_id": "ADgCCE_haGA",
+        "channel": "الجزيرة",
+        "published": "2026-12-13T21:35:39Z"
+      },
+      {
+        "video_id": "7JeVs4rP6eM",
+        "channel": "Дождь",
+        "published": "2026-12-13T11:32:50Z"
+      }
+    ],
+    "note": ""
+  },
+  "script_attempts": [
+    {
+      "attempt": 1,
+      "reasons": [
+        "السياق أطول من 37 كلمة (46)"
+      ]
+    }
+  ],
+  "headlines": [
+    "هل تحوّلت قمة العشرين في ميامي إلى منصة لبوتين؟"
+  ],
+  "headline_selected": 0,
+  "script": {
+    "version": 2,
+    "narrator": "female",
+    "title": "هل غاب زيلينسكي عن قمة ميامي بسبب موقف بوتين؟",
+    "question": "كيف فسّر الضيوف غياب زيلينسكي ومشاركة بوتين عن بُعد؟",
+    "event": "",
+    "scenes": [
+      {
+        "kind": "title_card",
+        "text": "هل غاب زيلينسكي عن قمة ميامي بسبب موقف بوتين؟"
+      },
+      {
+        "kind": "narration",
+        "role": "context",
+        "text": "تستضيف مدينة ميامي الأمريكية قمة مجموعة العشرين، وهي تجمع أكبر اقتصادات العالم. روسيا عضو فيها وأوكرانيا ليست كذلك."
+      },
+      {
+        "kind": "narration",
+        "role": "context",
+        "text": "الرئيس الأمريكي دونالد ترامب سُئل عن حضور الرئيس الأوكراني فولوديمير زيلينسكي، فكان هذا رده."
+      },
+      {
+        "kind": "clip",
+        "role": "context",
+        "point_id": "37ac5f5b9165",
+        "q": "c0",
+        "stance": "",
+        "angle": "",
+        "repeats": false,
+        "video_url": "https://www.youtube.com/watch?v=7JeVs4rP6eM",
+        "start": 332.7,
+        "end": 340.9,
+        "speaker_name": "دونالد ترامب",
+        "speaker_role": "الرئيس الأمريكي",
+        "speaker_verified": true,
+        "speaker_verified_from": "gemini",
+        "speaker_name_latin": "Donald Trump",
+        "channel_display": "تلفزيون دوشد",
+        "channel_original": "Дождь",
+        "quote_arabic": "زيلينسكي ليس عضوًا في مجموعة العشرين، وهناك فارق، فروسيا عضو في مجموعة العشرين بينما زيلينسكي ليس كذلك، هل هذا مفهوم؟",
+        "quote_original": "Zelensky is not a member of the G20. See, there's a difference. Russia is a member of the G20, Zelensky is not. Understand?",
+        "language": "en",
+        "video_published": "2026-12-13T11:32:50Z",
+        "relay": "external",
+        "relay_source": "",
+        "exclusive": false,
+        "hide_channel": true
+      },
+      {
+        "kind": "narration",
+        "role": "context",
+        "text": "أما الرئيس الروسي فلاديمير بوتين فقرر، بحسب الصحفي ميخائيل فيشمان، المشاركة عبر الفيديو بدل السفر إلى الولايات المتحدة."
+      },
+      {
+        "kind": "narration",
+        "role": "question",
+        "qrole": "",
+        "q": 0,
+        "text": "بحسب فيشمان، لماذا يشارك بوتين بالفيديو لا حضورًا؟"
+      },
+      {
+        "kind": "clip",
+        "point_id": "81e963cd4498",
+        "q": 0,
+        "stance": "",
+        "angle": "",
+        "repeats": false,
+        "video_url": "https://www.youtube.com/watch?v=7JeVs4rP6eM",
+        "start": 1122.4,
+        "end": 1149.3,
+        "speaker_name": "ميخائيل فيشمان",
+        "speaker_role": "صحفي",
+        "speaker_verified": true,
+        "speaker_verified_from": "description",
+        "speaker_name_latin": "Михаил Фишман",
+        "channel_display": "تلفزيون دوشد",
+        "channel_original": "Дождь",
+        "quote_arabic": "كنا ندرك منذ البداية، حين خططوا لذلك في أكتوبر، أنه لن يسافر شخصيًا لأنه يخشى لقاء الرئيس الأوكراني فولوديمير زيلينسكي الذي يرفض الاستسلام، وهو أمر يمثل أزمة لبوتين؛ لذا لن يذهب حتى مع عدم دعوة الرئيس الأمريكي دونالد ترامب لزيلينسكي علنًا إلى ميامي، لخوفه وعدم ثقته الكافية بترامب.",
+        "quote_original": "То, что он не собирался туда ехать, мы понимали с самого начала, ещё там когда в октябре они всё это планировали, потому что именно потому что он боится пересечься там с Зеленским, который отказывается сдаваться. Это для Путина ЧП, поэтому он туда не едет. Он даже сейчас, несмотря на то что Трамп уже публично не зовёт Зеленского в Майами, всё равно не поедет, потому что боится, не доверяет Трампу в достаточной мере.",
+        "language": "ru",
+        "video_published": "2026-12-13T11:32:50Z",
+        "relay": "",
+        "relay_source": "",
+        "exclusive": true
+      },
+      {
+        "kind": "narration",
+        "role": "question",
+        "qrole": "",
+        "q": 1,
+        "text": "لماذا غاب زيلينسكي عن قمة العشرين في ميامي؟"
+      },
+      {
+        "kind": "clip",
+        "point_id": "f4da04a08fca",
+        "q": 1,
+        "stance": "",
+        "angle": "",
+        "repeats": false,
+        "video_url": "https://www.youtube.com/watch?v=ZEymN7TdzGI",
+        "start": 238.0,
+        "end": 261.0,
+        "speaker_name": "فلاديمير شوماكوف",
+        "speaker_role": "دبلوماسي أوكراني سابق",
+        "speaker_verified": true,
+        "speaker_verified_from": "gemini",
+        "speaker_name_latin": "Volodymyr Shumakov",
+        "channel_display": "سكاي نيوز عربية",
+        "channel_original": "سكاي نيوز عربية",
+        "quote_arabic": "أكيد هذا، عدم وجود زيلينسكي، عدم حضور زيلينسكي، أكيد هذا انتقام، انتقام من عصيان لأوكرانيا، أوكرانيا التي لا ترغب أن تستسلم، أوكرانيا التي غير منصاعة ولا ترضخ معذرة بصفة عامة.",
+        "quote_original": "ولكن حول زيلينسكي وحول أوكرانيا، أكيد هذا، وعدم وجود زيلينسكي، عدم حضور زيلينسكي، أكيد هذا انتقام، انتقام من عصيان لأوكرانيا، أوكرانيا التي لا ترغب أن تستسلم، أوكرانيا التي غير منصاعة ولا ترضخ معذرة بصفة عامة.",
+        "language": "ar",
+        "video_published": "2026-12-13T19:00:22Z",
+        "relay": "",
+        "relay_source": "",
+        "exclusive": true
+      },
+      {
+        "kind": "question",
+        "text": "كيف فسّر الضيوف غياب زيلينسكي ومشاركة بوتين عن بُعد؟"
+      },
+      {
+        "kind": "outro"
+      }
+    ],
+    "trimmed": [],
+    "narrator_voices": [
+      {
+        "id": "s7VusoUfleDWGRQNqsF6",
+        "name": "Woman2",
+        "gender": "female"
+      },
+      {
+        "id": "imSStoespHEDicyPMZ3i",
+        "name": "Man2",
+        "gender": "male"
+      }
+    ]
+  },
+  "editor_revision": {
+    "at": "2026-12-14T12:05:28.598803+00:00",
+    "applied": true,
+    "error": null,
+    "before": [
+      {
+        "category": "other",
+        "severity": "high",
+        "location": "body",
+        "original": "هل يدفع غياب أوكرانيا عن طاولة ميامي كييف إلى تنازلات جديدة؟",
+        "fix": "",
+        "note": "سؤال الختام [10] يفترض أثرًا مستقبليًا (تنازلات جديدة) لم يرد في أي من المقاطع المعروضة قبله؛ المقاطع تتحدث عن أسباب الغياب والمشاركة بالفيديو وليس عن توقعات بتنازلات. هذا يحوّل سؤال الختام إلى افتراض نتيجة لم يسندها الضيوف.",
+        "sources": []
+      },
+      {
+        "category": "other",
+        "severity": "low",
+        "location": "body",
+        "original": "لماذا يشارك بوتين عبر الفيديو بدل حضوره قمة ميامي؟",
+        "fix": "",
+        "note": "سؤال التحليل [6] يفترض أن القرار نهائي ومعلن سببه بوضوح لكن الجواب في [7] هو تحليل صحفي (فيشمان) يرجّح تفسيرًا شخصيًا بلا تأكيد رسمي من الكرملين؛ يفضَّل إسناد الرأي صراحة لتفادي الإيهام بأنه حقيقة مؤكدة.",
+        "sources": []
+      },
+      {
+        "category": "vague_attribution",
+        "severity": "low",
+        "location": "body",
+        "original": "أما الرئيس الروسي فلاديمير بوتين فقرر المشاركة عبر الفيديو بدل السفر إلى الولايات المتحدة.",
+        "fix": "",
+        "note": "سطر السياق [5] يذكر قرار بوتين كواقعة مؤكدة لكنه مبني على تحليل صحفي واحد (فيشمان) في المقطع [7]؛ يحسن الإشارة إلى أن هذا تفسير لا تأكيد رسمي.",
+        "sources": []
+      }
+    ],
+    "unresolved": [],
+    "attempts": [
+      {
+        "attempt": 1,
+        "error": "السؤال # أطول من # كلمات (#)"
+      }
+    ]
+  },
+  "editor_review": {
+    "at": "2026-12-14T12:05:28.598803+00:00",
+    "applied": [
+      {
+        "category": "headline_overclaims",
+        "severity": "high",
+        "location": "h1",
+        "original": "هل تحوّلت قمة العشرين في ميامي إلى منصة لبوتين؟",
+        "fix": "هل غاب زيلينسكي عن قمة ميامي بسبب موقف بوتين؟",
+        "note": "الهوك يفترض أن بوتين استخدم القمة كـ'منصة' له، لكن المقاطع [7] و[9] لا تدعمان هذا: فيشمان يشرح أن بوتين تجنب الحضور الشخصي خوفًا من لقاء زيلينسكي وعدم ثقته بترامب، وشوماكوف يتحدث عن استبعاد زيلينسكي كـ'انتقام' من أوكرانيا. لا أحد من المتحدثين يصف القمة بأنها 'منصة لبوتين'. العنوان يقفز إلى استنتاج تحليلي لم يصرّح به أي ضيف.",
+        "sources": []
+      }
+    ],
+    "notes": [],
+    "error": null,
+    "searches": 0,
+    "search_skipped": null,
+    "speaker_unresolved": []
+  },
+  "reel_quote": {
+    "status": "none",
+    "tried": [
+      {
+        "name": "توماس شيلينغ",
+        "lang": "ar",
+        "reason": "لا صفحة"
+      },
+      {
+        "name": "توماس شيلينغ",
+        "lang": "en",
+        "reason": "لم يجد النموذج جملة تناسب"
+      },
+      {
+        "name": "إرفينغ غوفمان",
+        "lang": "ar",
+        "reason": "لا صفحة"
+      },
+      {
+        "name": "إرفينغ غوفمان",
+        "lang": "en",
+        "reason": "لم يجد النموذج جملة تناسب"
+      },
+      {
+        "name": "هنري كيسنجر",
+        "lang": "ar",
+        "reason": "لم يجد النموذج جملة تناسب"
+      },
+      {
+        "name": "هنري كيسنجر",
+        "lang": "en",
+        "reason": "لم يجد النموذج جملة تناسب"
+      },
+      {
+        "name": "نيقولو مكيافيلي",
+        "lang": "ar",
+        "reason": "لا صفحة"
+      },
+      {
+        "name": "نيقولو مكيافيلي",
+        "lang": "en",
+        "reason": "طول الاقتباس 38 كلمة خارج الحد"
+      },
+      {
+        "name": "إروينغ جانيس",
+        "lang": "ar",
+        "reason": "لا صفحة"
+      },
+      {
+        "name": "إروينغ جانيس",
+        "lang": "en",
+        "reason": "لا صفحة"
+      },
+      {
+        "name": "—",
+        "lang": "",
+        "reason": "لا اقتباس حرفي صالح"
+      }
+    ],
+    "candidates": 0
+  },
+  "hook_cartoon": {
+    "status": "none",
+    "brief": {
+      "source": "option",
+      "text": "الفكرة عن العنوان «هل تحوّلت قمة العشرين في ميامي إلى منصة لبوتين؟»: شاشة ضخمة على رأس طاولة القمة، يملؤها وجه الرئيس الروسي فلاديمير بوتين مبتسمًا ويلوّح بيده (وسط الشاشة) والرئيس الأمريكي دونالد ترامب جالسًا إلى الطاولة، ملتفتًا نحو الشاشة ويرفع إبهامه لبوتين (يمين الشاشة) والرئيس الصيني شي جين بينغ جالسًا إلى الطاولة، رافعًا حاجبيه ويتابع الشاشة بدهشة (يسار الشاشة) (يقوم على: الإجابة 2 (شوماكوف: ترامب هو من اقترح أن يشارك بوتين عبر الفيديو)، والإجابة 3 (فيشمان: زوم يتيح لبوتين أن يُظهر استمرار علاقته بترامب دون أن يخسر شيئًا)، والإجابة 4 (شوماكوف: حضور بوتين صفعة لكييف وللأوروبيين))"
+    },
+    "idea_ar": "شاشة ضخمة على رأس طاولة قمة العشرين يملؤها وجه الرئيس الروسي فلاديمير بوتين مبتسمًا ويلوّح، والرئيس الأمريكي دونالد ترامب جالس يمينها يرفع له إبهامه، والرئيس الصيني شي جين بينغ جالس يسارها رافعًا حاجبيه بدهشة.",
+    "basis_ar": "بحسب تعليمات صاحب المشروع: الإجابة 2 (شوماكوف: ترامب هو من اقترح أن يشارك بوتين عبر الفيديو)، والإجابة 3 (فيشمان: زوم يتيح لبوتين أن يُظهر استمرار علاقته بترامب دون أن يخسر شيئًا)، والإجابة 4 (شوماكوف: حضور بوتين صفعة لكييف وللأوروبيين). ومن مادة الريل الإجابة 1 (فيشمان: بوتين يشارك بالفيديو ولا يسافر). دهشة شي جين بينغ عنصر بصري حدده صاحب المشروع، ولا تسنده إجابة، فلم تُسجَّل علاقةً. ملاحظة للمراجع: الإجابتان 3 و4 ليستا في المادة المعروضة هنا، والإجابة 2 فيها نصّها مختلف (غياب زيلينسكي انتقام من أوكرانيا).",
+    "prompt_en": "Political caricature, bold editorial cartoon style, exaggerated faces, no text, no letters, no logos anywhere. In the center stands a huge flat video screen on a stand at the head of a long polished summit conference table with small microphones and water glasses on it. The screen is filled with a big caricature of Vladimir Putin's face and shoulders: his receding light hair and narrow pale eyes, a broad smug smile, one hand raised in a friendly wave toward the table. On the right side of the screen, Donald Trump sits at the table in a dark suit with a long red tie and his swept blond hair. He has turned his chair toward the screen, grinning, and gives the screen an enthusiastic thumbs-up. On the left side of the screen, Xi Jinping sits at the table in a dark suit with his neat black hair and round face. His eyebrows are raised high and his eyes are wide as he watches the screen in surprise. Both men are slightly smaller than the screen and slightly in front of the table's far end. Clean outlines, flat colors, no background scenery.",
+    "relations": [
+      {
+        "a_ar": "ترامب",
+        "verb_ar": "يرفع إبهامه مؤيّدًا لـ",
+        "b_ar": "بوتين على الشاشة",
+        "basis": [
+          2,
+          3
+        ],
+        "accusatory": true
+      },
+      {
+        "a_ar": "بوتين على الشاشة",
+        "verb_ar": "يلوّح مبتسمًا نحو",
+        "b_ar": "طاولة القمة",
+        "basis": [
+          1,
+          3,
+          4
+        ],
+        "accusatory": false
+      }
+    ],
+    "model": "gemini-3.1-flash-image",
+    "scene_pieces": [
+      {
+        "name_ar": "طاولة القمة",
+        "element_en": "long polished summit conference table with microphones and water glasses",
+        "trigger_ar": "قمة",
+        "enter": "bottom",
+        "z": 1
+      },
+      {
+        "name_ar": "شي جين بينغ",
+        "element_en": "Xi Jinping seated at the table, eyebrows raised, watching the screen in surprise",
+        "trigger_ar": "ميامي",
+        "enter": "left",
+        "z": 3
+      },
+      {
+        "name_ar": "ترامب",
+        "element_en": "Donald Trump seated at the table, turned toward the screen, giving a thumbs-up",
+        "trigger_ar": "موقف",
+        "enter": "right",
+        "z": 3
+      },
+      {
+        "name_ar": "الشاشة وعليها بوتين",
+        "element_en": "huge video screen showing Vladimir Putin smiling and waving",
+        "trigger_ar": "بوتين",
+        "enter": "bottom",
+        "z": 2
+      }
+    ],
+    "review": {
+      "reviews": [],
+      "draws": 1,
+      "prompts": [
+        "Political caricature, bold editorial cartoon style, exaggerated faces, no text, no letters, no logos anywhere. In the center stands a huge flat video screen on a stand at the head of a long polished summit conference table with small microphones and water glasses on it. The screen is filled with a big caricature of Vladimir Putin's face and shoulders: his receding light hair and narrow pale eyes, a broad smug smile, one hand raised in a friendly wave toward the table. On the right side of the screen, Donald Trump sits at the table in a dark suit with a long red tie and his swept blond hair. He has turned his chair toward the screen, grinning, and gives the screen an enthusiastic thumbs-up. On the left side of the screen, Xi Jinping sits at the table in a dark suit with his neat black hair and round face. His eyebrows are raised high and his eyes are wide as he watches the screen in surprise. Both men are slightly smaller than the screen and slightly in front of the table's far end. Clean outlines, flat colors, no background scenery."
+      ]
+    },
+    "cost_usd": 0.0879,
+    "scene_error": "لم يُفصل المشهد عن خلفيته",
+    "error": "تعذّر رسم الكاريكاتير من تعليماتك: لم يُفصل المشهد عن خلفيته"
+  },
+  "reel_bg": {
+    "url": "https://www.24.ae/images/2026/12/20261214155030853D9.jpg",
+    "kind": "news_photo",
+    "publisher": "موقع 24",
+    "shows": "شعار قمة مجموعة العشرين \"ميامي 2026\" على جدار داكن، أعمدة رخامية وسجادة حمراء ودرج مزيّن بالزهور",
+    "text_checked": true,
+    "judged": true
+  },
+  "hook_candidates": [
+    {
+      "video_id": "NDsSpo6COsg",
+      "title": "World leaders arrive in Miami for Trump-hosted G20 summit",
+      "channel": "TRT World",
+      "views": 4354,
+      "duration": 166,
+      "published": "2026-12-14T07:49:20Z",
+      "views_per_hour": 1007.4,
+      "gemini": {
+        "start": 20,
+        "end": 24,
+        "impact": 2,
+        "desc": "زورق تابع لخفر السواحل الأمريكي مزود برشاش يقوم بدوريات تأمين بحرية في فلوريدا لمواكبة قمة العشرين"
+      }
+    },
+    {
+      "video_id": "mdBo3DJaDGc",
+      "title": "Xi, Modi, Carney And Lavrov Arrive In Miami As Trump Hosts G20 Summit | APT",
+      "channel": "APT",
+      "views": 55101,
+      "duration": 228,
+      "published": "2026-12-13T20:48:34Z",
+      "views_per_hour": 3593.2,
+      "gemini": {
+        "start": 91,
+        "end": 96,
+        "impact": 1,
+        "desc": "وصول وزير الخارجية الروسي سيرغي لافروف إلى مطار ميامي ونزوله من الطائرة الرسمية الروسية لحضور قمة العشرين"
+      }
+    },
+    {
+      "video_id": "e-8aDUrvat4",
+      "title": "Trump arrives in Miami ahead of G20 summit",
+      "channel": "Associated Press",
+      "views": 24786,
+      "duration": 76,
+      "published": "2026-12-14T04:48:26Z",
+      "views_per_hour": 3378.1,
+      "gemini": {
+        "start": 0,
+        "end": 4,
+        "impact": 1,
+        "desc": "طائرة الرئاسة الأمريكية تقف على مدرج مطار ميامي ليلاً تمهيداً لقمة العشرين"
+      }
+    },
+    {
+      "video_id": "MZE6QrHvaAU",
+      "title": "G20 Summit 2026 LIVE: World Leaders Arrive in Miami | Modi, Jinping | Trump | Carney | Burnham",
+      "channel": "CNN-News18",
+      "views": 6389,
+      "duration": 0,
+      "published": "2026-12-14T07:21:27Z",
+      "views_per_hour": 1334.7
+    }
+  ],
+  "hook_search": {
+    "attempts": [
+      {
+        "broad": false,
+        "window": [
+          "2026-12-12T00:00:00Z",
+          "2026-12-16T00:00:00Z"
+        ],
+        "queries": [
+          {
+            "query": "مطار ميامي استقبال الوفود قمة العشرين",
+            "raw": 7,
+            "channel_ok": 0
+          },
+          {
+            "query": "Miami G20 summit delegates arriving airport",
+            "raw": 4,
+            "channel_ok": 0
+          },
+          {
+            "query": "Miami G20 Gipfel Delegierte Ankunft",
+            "raw": 1,
+            "channel_ok": 0
+          }
+        ],
+        "duration_ok": 0,
+        "judged_ok": 0,
+        "rejected_channels": [
+          "Enlace 13 Televisión",
+          "بقولك News",
+          "الترند",
+          "ترند اليوم | Trend El Yom",
+          "اخبار في ثواني",
+          "قصاصة نيوز",
+          "MILENIO",
+          "CRUX"
+        ]
+      },
+      {
+        "broad": true,
+        "window": [
+          "2026-12-10T00:00:00Z",
+          "2026-12-17T00:00:00Z"
+        ],
+        "queries": [
+          {
+            "query": "قمة مجموعة العشرين ميامي",
+            "raw": 30,
+            "channel_ok": 5
+          },
+          {
+            "query": "G20 Miami summit",
+            "raw": 30,
+            "channel_ok": 4
+          },
+          {
+            "query": "G20 Gipfel Miami",
+            "raw": 30,
+            "channel_ok": 3
+          }
+        ],
+        "duration_ok": 10,
+        "judged_ok": 10,
+        "rejected_channels": [
+          "Emirates News Agency - وكالة أنباء الإمارات",
+          "Jorge Armando Rocha",
+          "THV11",
+          "SEL",
+          "ما وراء الأخبار",
+          "WPLG Local 10",
+          "MyGov India",
+          "WHIO"
+        ]
+      }
+    ],
+    "gemini_vet": {
+      "checked": 4,
+      "ok": 3,
+      "rejected": [],
+      "errors": 1,
+      "cost": 0.0216
+    },
+    "picked": [
+      "NDsSpo6COsg",
+      "mdBo3DJaDGc",
+      "e-8aDUrvat4",
+      "MZE6QrHvaAU"
+    ]
+  },
+  "broll_plan": [
+    {
+      "scene": 1,
+      "sentence": 0,
+      "text": "تستضيف مدينة ميامي الأمريكية قمة مجموعة العشرين، وهي تجمع أكبر اقتصادات العالم.",
+      "visual": "قادة عالميون يصلون إلى مطار ميامي",
+      "map": {
+        "places": [
+          "ميامي"
+        ],
+        "countries": [
+          "الولايات المتحدة"
+        ]
+      }
+    },
+    {
+      "scene": 1,
+      "sentence": 1,
+      "text": "روسيا عضو فيها وأوكرانيا ليست كذلك.",
+      "visual": "",
+      "map": {
+        "countries": [
+          "روسيا",
+          "أوكرانيا"
+        ]
+      }
+    },
+    {
+      "scene": 2,
+      "sentence": 0,
+      "text": "الرئيس الأمريكي دونالد ترامب سُئل عن حضور الرئيس الأوكراني فولوديمير زيلينسكي، فكان هذا رده.",
+      "visual": "ترامب يتحدث للصحفيين في ميامي",
+      "person": {
+        "name_ar": "دونالد ترامب",
+        "name_en": "Donald Trump"
+      }
+    },
+    {
+      "scene": 4,
+      "sentence": 0,
+      "text": "أما الرئيس الروسي فلاديمير بوتين فقرر، بحسب الصحفي ميخائيل فيشمان، المشاركة عبر الفيديو بدل السفر إلى الولايات المتحدة.",
+      "visual": "",
+      "person": {
+        "name_ar": "فلاديمير بوتين",
+        "name_en": "Vladimir Putin"
+      }
+    },
+    {
+      "scene": 5,
+      "sentence": 0,
+      "text": "بحسب فيشمان، لماذا يشارك بوتين بالفيديو لا حضورًا؟",
+      "visual": ""
+    },
+    {
+      "scene": 7,
+      "sentence": 0,
+      "text": "لماذا غاب زيلينسكي عن قمة العشرين في ميامي؟",
+      "visual": ""
+    }
+  ],
+  "cost_script": {
+    "claude": {
+      "claude-haiku-5-5": 0.00295,
+      "claude-sonnet-5": 0.26407,
+      "claude-opus-5": 0.20291,
+      "claude-opus-5-5": 0.05477
+    },
+    "gemini": 0.1095
+  },
+  "review_issue": 2211,
+  "stage2_issue": 2211
+}
