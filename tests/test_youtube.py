@@ -4536,7 +4536,7 @@ def test_meta_topics() -> None:
         {"name": "P", "channel_id": "UCp", "bloc": "persian", "orientation": "مؤيد", "language": "fa"},
         {"name": "رصدکده", "channel_id": "UCr", "bloc": "persian", "orientation": "مؤيد", "language": "fa"}]})
     now = datetime(2026, 11, 4, 12, tzinfo=timezone.utc)
-    pub = "2026-11-04T06:00:00Z"
+    pub = "2026-11-04T00:00:00Z"
     tmpl = "اشتركوا في القناة"
 
     def v(ch, bloc, dur=1800, title="t", desc="", live=False, published=pub):
@@ -4887,7 +4887,7 @@ def test_meta_notify_remaining() -> None:
         check("رقم قضية الترشيح الحالية هو الجديدة، ورابطها في جسم المغلقة لا تعليقًا عليها",
               pub["selection_issue"] == 702 and "#702" in bodies.get(701, "") and not any(n == 701 for n, _ in comments),
               comments)
-        check("نتيجة الاعتماد في الجسم لا تعد بقضية مفتوحة", "حين تجهز" in bodies.get(701, "")
+        check("نتيجة الاعتماد تفيد بإعداد السيناريو للمراجعة", "يجهّز المجلس" in bodies.get(701, "") and t2.get("auto_editorial")
               and bodies[701].count(mt.RESULT_MARK) == 1)
         check("لا تعليق «بدأ الاستخراج» ولا إشعار عند الاختيار", not inbox, inbox)
 
@@ -4909,6 +4909,11 @@ def test_meta_notify_remaining() -> None:
         off["youtube"] = {**cfg["youtube"], "meta_topics": {**cfg["youtube"]["meta_topics"], "reopen_remaining": False}}
         check("reopen_remaining false ← لا قضية متبقية", mt._open_remaining(mt._load_public(date), 701, off) is None)
 
+        # اختبارات الإشعارات المتبقية تخص المواضيع المختارة قبل تفعيل المجلس.
+        legacy = mt._load_public(date)
+        for entry in legacy["topics"]:
+            entry.pop("auto_editorial", None)
+        mt._save_public(legacy)
         # الاستخراج: القضية تُفتح والأسئلة في جسمها، بعنوانها الجديد وسطر الذكر، وبلا تعليق «استُخرجت»
         def fake_extract(meta, segs, lang, cfg_, client=None, max_chars=None):
             k = int(meta["video_id"][1:])
@@ -6094,9 +6099,9 @@ def test_meta_topics_chapters() -> None:
             {"start": 1200, "title": "موازنة تركيا"}]
     desc = intro + "\n" + "\n".join(f"{c['start'] // 60}:{c['start'] % 60:02d} {c['title']}" for c in chap)
     videos = {"c1": {"channel": "A", "bloc": "arabic", "duration_seconds": 3600, "title": "نشرة", "description": desc,
-                     "live": False, "published": "2026-11-11T06:00:00Z", "language": "ar", "chapters": chap},
+                     "live": False, "published": "2026-11-11T00:00:00Z", "language": "ar", "chapters": chap},
               "n1": {"channel": "A", "bloc": "arabic", "duration_seconds": 3600, "title": "حلقة", "description": "حلقة عن غزة",
-                     "live": False, "published": "2026-11-11T07:00:00Z", "language": "ar"}}
+                     "live": False, "published": "2026-11-11T01:00:00Z", "language": "ar"}}
     el = {v["video_id"]: v for v in mt.eligible_videos(videos, cfg, now)}
     c1 = el["c1"]
     check("الفهرس منفصل عن الوصف وكامل رغم قصّ الوصف", len(c1["chapter_lines"]) == 4

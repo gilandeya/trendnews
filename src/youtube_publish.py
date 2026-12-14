@@ -919,7 +919,13 @@ def _reel_clip_note_lines(d: dict, script: dict, texts: dict) -> list[str]:
     return [*out, ""] if out else []
 
 
-def _reel_item_lines(idx: int, d: dict, cfg) -> list[str]:
+def _review_details(title: str, lines: list[str], compact: bool) -> list[str]:
+    if not compact or not lines:
+        return lines
+    return [f"<details><summary>{title}</summary>", "", *lines, "", "</details>", ""]
+
+
+def _reel_item_lines(idx: int, d: dict, cfg, *, single: bool = False) -> list[str]:
     """بند الريل في المرحلة 2 (Issue #1336، R1؛ السيناريو في #1338، R2). بلا سيناريو بعد (أو والمفتاح مطفأ):
     سطر «⏳» وخيار go1 وحده. سيناريو فشل: سببه وgo1 وحده. سيناريو جاهز: العنوان وجنس الراوي والمدة المقدَّرة، جدول
     زمني بالمشاهد، كتلة نص قابلة للتعديل، العناوين الثلاثة، المحرر والتنبيهات، وخياران: go1 وgo3 بنص الريل."""
@@ -927,6 +933,7 @@ def _reel_item_lines(idx: int, d: dict, cfg) -> list[str]:
     out = [f"**{idx}. {texts.get('reel', '🎬')} — {d['title']}**  <!-- draft:{d['id']} -->", ""]
     script = d.get("script")
     on = bool(cfg.path("reel.enabled", False))
+    unified = bool(d.get("editorial_date"))
     only, labels = ("go1",), None
     if on and d.get("script_status") == "failed":
         out += [f"  {texts.get('script_failed_line', '').format(reason=d.get('script_error', ''))}", ""]
@@ -936,6 +943,9 @@ def _reel_item_lines(idx: int, d: dict, cfg) -> list[str]:
     elif on and script and d.get("script_status") == "ready":
         from . import editor, reel_advisory, reel_quote, reel_script
         only, labels = ("go1", "go3", "publish"), {"go3": texts.get("go3", ""), "publish": texts.get("publish", "")}
+        if unified:
+            only, labels = ("go3",), {"go3": "🎬 ركّب الريل وأرسل الفيديو للمعاينة فقط"}
+            out.extend([f"📅 نسخة {d['editorial_date']} · نُشرت مقاطع التحليل بين الخامسة صباح اليوم السابق والخامسة صباح يوم النسخة بتوقيت إسطنبول.", ""])
         narrator = reel_script.narrator_label(script, cfg)
         seconds = round(reel_script.estimate_seconds(script, cfg))
         visuals: dict[int, list[str]] = {}
@@ -948,15 +958,14 @@ def _reel_item_lines(idx: int, d: dict, cfg) -> list[str]:
                 "<details>", f"<summary>{texts.get('timeline_header', '')}</summary>", "",
                 *reel_script.timeline_lines(script, cfg, d.get("hook_clash")), "", "</details>", "",
                 *_reel_clip_note_lines(d, script, texts),
-                *reel_advisory.review_lines(d),
+                *_review_details("اقتراحات الافتتاحية", reel_advisory.review_lines(d), unified),
                 *_reel_clash_lines(d, cfg),
-                *_reel_hook_lines(d, texts),
+                *_review_details("لقطة الهوك المختارة وبدائلها", _reel_hook_lines(d, texts), unified),
                 # اقتباس المفكر قبل سؤال الختام (23/11): يُعرض بمصدره ومربع موافقة غير معلَّم، ولا يدخل الريل إلا بتعليمه
                 *reel_quote.review_lines(d, cfg),
                 # كاريكاتير الهوك (23/11): الصورة ومربع غير معلَّم؛ لا يدخل الريل إلا بتعليمه
                 *_reel_cartoon_lines(d, cfg),
-                *broll_lines,
-                *_reel_bg_lines(d, cfg, texts),
+                *_review_details("خلفية الريل ولقطات السياق", broll_lines + _reel_bg_lines(d, cfg, texts), unified),
                 f"  {texts.get('edit_header', '')}", "",
                 *reel_script.edit_block(d["id"], script), "",
                 *review.headline_boxes(d, "🏷️ **العناوين المقترحة** (علّم المختار، الأول افتراضي):"),
@@ -969,7 +978,11 @@ def _reel_item_lines(idx: int, d: dict, cfg) -> list[str]:
             out += [*[f"  {line}" for line in fixes], ""]
     else:
         out += [f"  {texts.get('script_pending', '')}", ""]
-    out += [*stages.options_block(2, d["id"], cfg, has_stage1=review.has_stage1(d), only=only, labels=labels)]
+    options = stages.options_block(2, d["id"], cfg, has_stage1=review.has_stage1(d), only=only, labels=labels)
+    # مراجعة منفردة فقط. في القضايا المجمّعة يتعمّد المراجع اختيار كل ريل.
+    if unified and single:
+        options = [line.replace("- [ ]", "- [x]", 1) if "<!-- go:go3:" in line else line for line in options]
+    out += options
     if on and script and d.get("script_status") == "ready":
         from . import editor
         if editor.blocking_reasons(d, cfg):
@@ -1024,13 +1037,17 @@ def build_review_body(drafts: list[dict], repo: str, branch: str, cfg=None) -> s
     max_per_run = cfg.path("youtube.publish.max_per_run", 3)
     spacing = cfg.path("youtube.publish.spacing_minutes", 40)
 
+    unified = bool(drafts) and all(d.get("format") == "reel" and d.get("editorial_date") for d in drafts)
     if drafts and all(d.get("format") == "reel" for d in drafts):
         # قضية ريل وحده (ومنها قضية السيناريو من مسار العناوين): سطر الصحة وسقف النشر وملاحظة البطاقة خاصّة بالمقالات
         # (الريل يُنشر بعد التركيب لا بـpublish_ids، ولا بطاقة له) فلا تُعرض؛ يبقى الرأس وشرح خاص بالريل (شرح الأخبار يذكر الصورة ولا صورة للريل)
         parts = [
-            stages.stage_header(2, cfg),
+            "### 🎬 مراجعة اختيارات المجلس والسيناريو" if unified else stages.stage_header(2, cfg),
             "",
-            cfg.path("reel.texts.review_header_note", ""),
+            ("راجع الهوك والمقاطع وسؤال الختام. عدّل كلام الراوي داخل كتلة النص مع إبقاء أرقام المشاهد. "
+             "علّم الكاريكاتير أو المقولة لإدراجهما، واترك أيًّا منهما فارغًا لاستبعاده. "
+             "تأكّد من تعليم «ركّب الريل» ثم أضف وسم `approved`. لن يُنشر الفيديو قبل مراجعة منفصلة."
+             if unified else cfg.path("reel.texts.review_header_note", "")),
             "",
             "---",
             "",
@@ -1085,7 +1102,7 @@ def build_review_body(drafts: list[dict], repo: str, branch: str, cfg=None) -> s
         if group and d is group[0]:
             parts += [rtexts.get("topic_line", "{title}").format(title=d["title"]), ""]
         if d.get("format") == "reel":
-            parts += _reel_item_lines(idx, d, cfg)
+            parts += _reel_item_lines(idx, d, cfg, single=len(drafts) == 1)
             parts += _add_format_lines(d, group, rtexts) if reel_on else []
             parts += ["---", ""]
             continue
@@ -1165,6 +1182,9 @@ def build_review_body(drafts: list[dict], repo: str, branch: str, cfg=None) -> s
             "",
         ]
 
+    if unified:
+        parts.append("**الخطوة التالية** · وسم `approved` يطلب تركيب الريل المعلّم. إغلاق القضية يتجاهل الطلب.")
+        return "\n".join(parts)
     parts.append(
         "<sub>وسم `approved` = تنفيذ المعلَّم (بسقف وتباعد للنشر) · "
         "إغلاق الـ Issue = تجاهل الكل</sub>"
@@ -1218,7 +1238,7 @@ def pending_youtube_drafts() -> list[tuple[Path, dict]]:
     لا الفحص الخام الذي يستعمله src/open_review.py للمسار العام (انظر توثيق
     الوحدة أعلاه)."""
     return [(p, d) for p, d in store.pending_drafts()
-            if store.origin_of(d) == "analysis" and not d.get("review_issue")]
+            if store.origin_of(d) == "analysis" and not d.get("review_issue") and not d.get("editorial_date")]
 
 
 def open_review(cfg=None, now: datetime | None = None) -> dict:

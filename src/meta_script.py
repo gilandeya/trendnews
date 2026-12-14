@@ -113,13 +113,13 @@ def selected_context(marks: dict, priv: dict, answer_bites: list[dict]) -> list[
 def bites_points(bites: list[dict], date: str) -> list[dict]:
     """المقاطع بشكل النقطة الذي يقرؤه أنبوب الريل، مع ما لا يحمله ملف الأسئلة: رابط الفيديو وعنوانه ووصفه وتاريخه (من ملف
     القياس) لأن identify_speakers يوثّق المتحدث من عنوان الفيديو ووصفه."""
-    from . import meta_qa, youtube_bites
+    from . import meta_qa, reel_window, youtube_bites
     rich = []
     for b in bites:
         meta = meta_qa.video_meta(b["video_id"], date)
         rich.append(dict(b, video_url=f"https://www.youtube.com/watch?v={b['video_id']}",
                          video_title=meta.get("title", ""), video_description=meta.get("description", ""),
-                         video_published=meta.get("published") or ""))
+                         video_published=reel_window.publication(meta) or reel_window.publication(b)))
     points = youtube_bites.bites_as_points(rich)
     for p, b in zip(points, rich):
         p["orientation"] = b.get("orientation") or ""
@@ -388,7 +388,10 @@ def write_frame(title: str, topic: dict, questions: list[dict], by_bite: dict, f
     system = llm.with_notes(str(s.get("system", "")).replace("{context_max_words}", str(limit)).replace(
         "{question_max_words}", str(int(cfg.path("reel.script.v2.question_max_words", 10)))).replace(
         "{main_question_max_words}", str(int(cfg.path("reel.script.v2.main_question_max_words", 12)))), cfg)
-    if _evidence_opening_enabled(cfg, questions):
+    if topic.get("auto_editorial"):
+        from . import reel_board
+        system += "\n" + reel_board.brief(topic) + " أعد context_first=true وopening فارغًا."
+    elif _evidence_opening_enabled(cfg, questions):
         limit_opening = int(s["evidence_opening"]["max_words"])
         system += (
             "\nاختر ترتيب المشاهد وفق ما يحتاجه مشاهد يسمع بالحدث لأول مرة. "
@@ -404,6 +407,8 @@ def write_frame(title: str, topic: dict, questions: list[dict], by_bite: dict, f
     system += " افحص العنوان المختار مقابل الإجابات نفسها. أعد title_gap فارغًا إن كفت، وإلا صف النقص بلا اختلاق جواب."
     system += reel_council.writer_brief([by_bite.get(bid, {}) for q in questions for bid in q["bite_ids"]], cfg)
     messages: list[dict] = [{"role": "user", "content": frame_message(title, topic, questions, by_bite, facts, context_ids)}]
+    if topic.get("auto_editorial"):
+        messages[0]["content"] += reel_board.note(topic)
     clip_texts = [str((by_bite.get(b) or {}).get("text_ar") or "") for b in context_ids or []]
     reasons: list[str] = []
     data: dict = {}
@@ -570,6 +575,8 @@ def make_builder(title: str, titles: list[str], topic: dict, questions: list[dic
             else:
                 info.setdefault("warnings", []).append(
                     _texts(cfg).get("question_dropped", "🔧 تُرك سؤال لم تبق له إجابة بعد فحص المقاطع: {q}").format(q=q["text"]))
+        if topic.get("auto_editorial") and sum(len(q["answers"]) for q in qs) < max(2, int(cfg.path("reel.script.min_clips", 2))):
+            return None, "بقي أقل من الحد الأدنى لإجابات التحليل بعد فحص القائلين."
         if not qs:
             return None, _texts(cfg).get("no_answers_left", "لم تبق إجابة معلَّمة بعد فحص قائلي المقاطع")
         ctx_ids = [bid for bid in context_ids or [] if pid_of.get(bid) in valid_ids]
@@ -604,7 +611,7 @@ def make_builder(title: str, titles: list[str], topic: dict, questions: list[dic
                                         "closing_question": data.get("closing_question")}, valid, narrator, topic, cfg)
         if data.get("context_first") is True and _evidence_opening_enabled(cfg, qs):
             info["warnings"].append("تقدّم السياق لشرح الحدث قبل أول إجابة. راجع وضوح المصطلحات ووقت بدء التحليل.")
-        elif _evidence_opening_enabled(cfg, qs):
+        elif not topic.get("auto_editorial") and _evidence_opening_enabled(cfg, qs):
             revised = reel_script.put_evidence_first(script, data.get("opening"), valid, cfg)
             if revised is script:
                 info["warnings"].append("راجع الافتتاحية: بقي السياق قبل أول جواب لعدم توفر تمهيد قصير مقبول.")
@@ -752,14 +759,14 @@ def requeue_qa(issue_number: int, topic: dict, data: dict, cfg, now: datetime | 
     return True
 
 
-def cartoon_brief(issue_number: int, marks: dict, topic: dict, cfg) -> dict | None:
+def cartoon_brief(issue_number: int | None, marks: dict, topic: dict, cfg) -> dict | None:
     """تعليمات الكاريكاتير (9/12): آخر تعليق أوله «/كاريكاتور» يغلب، وإلا الفكرة المعلَّمة من الخيارات الثلاثة؛ وإلا None (الفكرة الآلية).
     عطل قراءة التعليقات لا يمنع السيناريو: يبقى الخيار المعلَّم."""
     from . import reel_cartoon, review
     if not reel_cartoon.brief_enabled(cfg):
         return None
     try:
-        text = reel_cartoon.parse_brief_comment(review.list_comments(issue_number),
+        text = reel_cartoon.parse_brief_comment(review.list_comments(issue_number) if issue_number else [],
                                                 str(reel_cartoon.bcfg(cfg).get("command", "/كاريكاتور")))
     except Exception as exc:  # noqa: BLE001
         log.warning("تعذّرت قراءة تعليقات القضية #%s: %s", issue_number, str(exc)[:150])
@@ -798,10 +805,36 @@ def _request_source_review(issue_number, topic, data, cfg):
     return 0
 
 
+def _compose(topic, data, priv, marks, questions, bites, notes, cfg, client, issue_number=None, allow_audio_only=False):
+    from . import reel_script
+    titles = list(priv.get("titles") or []) or [topic["title"]]
+    title = titles[marks["title"]] if 0 <= marks["title"] < len(titles) else titles[0]
+    ctx_bites = selected_context(marks, priv, bites)
+    bites = bites + ctx_bites
+    points = bites_points(bites, data["date"])
+    pid_of = {b["bite_id"]: reel_script.point_key_id(p) for b, p in zip(bites, points)}
+    by_bite = {b["bite_id"]: b for b in bites}
+    facts = [b.get("summary_ar", "") for b in bites if b.get("type") == "fact" and b.get("summary_ar")]
+    facts = facts[: int(cfg.path("reel.script.v2.facts_max", 6))]
+    draft = build_draft(topic, data, title, int(_scfg(cfg).get("hook_options", 3)))
+    if topic.get("auto_editorial"):
+        draft["editorial_date"] = data["date"]
+        draft["editorial_note"] = topic.get("editorial_note", "")
+    if allow_audio_only:
+        draft["allow_audio_only_analysis"] = True
+    brief = cartoon_brief(issue_number, marks, topic, cfg)
+    if brief:
+        draft["cartoon_brief"] = brief
+    builder = make_builder(title, titles, topic, questions, by_bite, pid_of, facts, cfg, client, notes,
+                           context_ids=[b["bite_id"] for b in ctx_bites])
+    result = reel_script.write_for_draft(draft, topic, points, "", [], cfg, client, builder=builder)
+    return draft, result
+
+
 def finalize(issue_number: int, body: str, cfg, client=None) -> int:
     """اعتماد قضية الموضوع: سيناريو من المعلَّم ← مسودة ← قضية سيناريو، ثم تعليق برابطها وإغلاق قضية الموضوع. لا علامة ← تعليق
     وتبقى القضية مفتوحة (تُزال approved) ليعلّم صاحب المشروع ويعيد الوسم."""
-    from . import meta_qa, meta_topics, notify, review, store, reel_script, youtube_publish
+    from . import meta_qa, meta_topics, notify, review, store, youtube_publish
     t = _texts(cfg)
     m_tid, m_date = TOPIC_ISSUE_RE.search(body or ""), meta_topics.DATE_RE.search(body or "")
     data = meta_topics._load_public(m_date.group(1)) if m_date else None
@@ -811,6 +844,10 @@ def finalize(issue_number: int, body: str, cfg, client=None) -> int:
         return 1
     if topic.get("script_issue"):
         # المساران لحدث وسم واحد، أو إعادة وسم بعد فتح قضية السيناريو: لا سيناريو ثانٍ
+        return 0
+    if topic.get("auto_editorial"):
+        if not requeue_qa(issue_number, topic, data, cfg):
+            review.remove_label(issue_number, "approved")
         return 0
     if (topic.get("qa") or {}).get("status") == "retry_failed" and qa_in_flight(topic, cfg, datetime.now(timezone.utc)):
         # تُعاد الآن فيديوهات فشلت (القضية 2121) وسيُستبدل جسم القضية: سيناريو من التعليم القديم يضيع ما سيأتي
@@ -850,24 +887,8 @@ def finalize(issue_number: int, body: str, cfg, client=None) -> int:
                        "اختر إجابة يظهر فيها المتحدث، أو علّم الاستثناء الصريح في القضية ثم أعد وسم `approved`.")
         review.remove_label(issue_number, "approved")
         return 0
-    titles = list(priv.get("titles") or []) or [topic["title"]]
-    title = titles[marks["title"]] if 0 <= marks["title"] < len(titles) else titles[0]
-    ctx_bites = selected_context(marks, priv, bites)
-    bites = bites + ctx_bites
-    points = bites_points(bites, data["date"])
-    pid_of = {b["bite_id"]: reel_script.point_key_id(p) for b, p in zip(bites, points)}
-    by_bite = {b["bite_id"]: b for b in bites}
-    facts = [b.get("summary_ar", "") for b in bites if b.get("type") == "fact" and b.get("summary_ar")]
-    facts = facts[: int(cfg.path("reel.script.v2.facts_max", 6))]
-    draft = build_draft(topic, data, title, int(_scfg(cfg).get("hook_options", 3)))
-    if allow_audio_only:
-        draft["allow_audio_only_analysis"] = True
-    brief = cartoon_brief(issue_number, marks, topic, cfg)
-    if brief:
-        draft["cartoon_brief"] = brief
-    builder = make_builder(title, titles, topic, questions, by_bite, pid_of, facts, cfg, client, notes,
-                           context_ids=[b["bite_id"] for b in ctx_bites])
-    result = reel_script.write_for_draft(draft, topic, points, "", [], cfg, client, builder=builder)
+    draft, result = _compose(topic, data, priv, marks, questions, bites, notes, cfg, client, issue_number, allow_audio_only)
+    title = draft["arabic"]["post_title"]
     if result.get("status") != "ready":
         # فشل لا يُحفظ مسودةً: مسودة ريل معلّقة بلا قضية يجمعها open_review في قضية مجمّعة. السبب ومحاولات الكتابة في التعليق،
         # والقضية تبقى مفتوحة بلا approved فيعيد صاحب المشروع الوسم (أو يغيّر اختياره) فيُكتب من جديد

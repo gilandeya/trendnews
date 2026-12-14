@@ -400,6 +400,29 @@ def approve(script: dict, broll_plan, q: dict, cfg) -> tuple[dict, list | None]:
     return new, [*moved, *plan_entries(new, q)]
 
 
+def reset_for_revision(draft: dict) -> dict:
+    """تغييرات تعكس approve عند إعادة السيناريو للمحرّر، مع حفظ المقترح ومصدره."""
+    quote = draft.get("reel_quote")
+    if not isinstance(quote, dict) or not quote.get("approved"):
+        return {}
+    changes = {"reel_quote": dict(quote, approved=False)}
+    script = draft.get("script") or {}
+    scenes = script.get("scenes") or []
+    at = next((i for i, scene in enumerate(scenes) if scene.get("role") == "quote"), None)
+    if at is None:
+        return changes
+    changes["script"] = dict(script, scenes=scenes[:at] + scenes[at + 1:])
+    plan = draft.get("broll_plan")
+    if isinstance(plan, list):
+        restored = []
+        for entry in plan:
+            index = int(entry.get("scene", -1)) if isinstance(entry, dict) else -1
+            if index != at:
+                restored.append(dict(entry, scene=index - 1) if index > at else entry)
+        changes["broll_plan"] = restored
+    return changes
+
+
 def parse_ok(body: str) -> set[str]:
     """معرّفات المسودات التي عُلّم لها مربع «أضف الاقتباس»."""
     return {did for mark, did in QUOTE_OK_RE.findall(body or "") if mark.lower() == "x"}

@@ -779,6 +779,9 @@ def review_lines(d: dict, cfg, image_url: str = "") -> list[str]:
         mark = " "
     if rec.get("brief"):
         mark = "x"     # 9/12: الرسم من تعليمات صاحب المشروع أو خياره نفسه، فهو مختار ما لم يُلغِه
+    if d.get("editorial_date"):
+        # اختار المجلس الفكرة، ولم يعتمدها المراجع بعد.
+        mark = " "
     out += [f"  - [{mark}] {t.get('approve', 'استعمله خلفيةً للهوك')} <!-- cartoonok:{d['id']} -->", ""]
     return out
 

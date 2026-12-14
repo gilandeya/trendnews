@@ -22,6 +22,7 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 from . import llm
+from .reel_window import edition_date, in_window
 
 log = logging.getLogger("meta_topics")
 
@@ -164,21 +165,22 @@ def eligible_videos(videos: dict, cfg, now: datetime) -> list[dict]:
     m = _mcfg(cfg)
     channels = {c.get("name"): c for c in cfg.get("channels", []) if c.get("active", True)}
     excluded = set(m.get("exclude_channels") or [])
-    cutoff = now - timedelta(hours=float(m.get("window_hours", 36)))
+    edition = edition_date(now)
+    short_signals = tuple(term.casefold() for term in m.get("interview_signals", []) if term)
     by_channel: dict[str, list] = {}
     for vid, v in (videos or {}).items():
         ch = channels.get(v.get("channel"))
         if not ch or v.get("channel") in excluded or v.get("live"):
             continue
-        if (v.get("duration_seconds") or 0) < int(m.get("min_seconds", 600)):
-            continue
-        try:
-            when = datetime.fromisoformat(str(v.get("published", "")).replace("Z", "+00:00"))
-        except ValueError:
-            continue
-        if when < cutoff:
+        if not in_window(v.get("published"), edition):
             continue
         title = v.get("title") or ""
+        seconds = v.get("duration_seconds") or 0
+        if seconds < int(m.get("min_seconds", 600)):
+            # إشارات مقابلة فقط، والتصنيف السياسي اللاحق يحسم الأهلية.
+            head = (title + " " + (v.get("description") or "")[:200]).casefold()
+            if seconds < int(m.get("short_interview_seconds", 120)) or not any(k in head for k in short_signals):
+                continue
         if any(p.lower() in title.lower() for p in ch.get("exclude_patterns") or []):
             continue
         by_channel.setdefault(v["channel"], []).append({**v, "video_id": vid})
@@ -439,29 +441,41 @@ def group_topics(items: list[dict], cfg, client) -> tuple[list[dict], str | None
 
 def score_events(events: list[dict], items: list[dict], cfg, keep_all: bool = False) -> list[dict]:
     """لكل حدث: الكتل المختلفة، والتوجّهات المختلفة (زوج كتلة/توجّه، فقناتان بالتوجّه نفسه صوت واحد)، والدقائق
-    التقديرية (مدة الفيديو ÷ عدد مواضيعه)، والفيديوهات. يُبقي ما بلغ `min_blocs` ويرتّب بالكتل ثم التوجّهات ثم الدقائق
-    (ترتيب صاحب المشروع)، والفيديو الواحد لا يُعدّ مرتين في الحدث."""
+    التقديرية. التطبيع بالنسبة إلى أعلى قيمة لكل مؤشر في عدد اليوم. لا يفترض استقلال كل فيديو أو كل قناة."""
     m = _mcfg(cfg)
     out = []
     for ev in events:
         seen: set[str] = set()
+        episodes = {}
         blocs, orients, channels, minutes, videos = set(), set(), set(), 0.0, []
         for i in ev["members"]:
             it = items[i]
             if it["video_id"] in seen:
                 continue
             seen.add(it["video_id"])
-            blocs.add(it["bloc"])
-            orients.add((it["bloc"], it.get("orientation") or it["channel"]))
+            if it.get("bloc"):
+                blocs.add(it["bloc"])
+                orients.add((it["bloc"], it.get("orientation") or it["channel"]))
+            # لا نضاعف وزن إعادة الرفع بالعنوان نفسه على القناة نفسها. لا نحذف رابط المصدر.
+            title = " ".join((it.get("title") or "").casefold().split())
+            key = (it["channel"], title if len(title) >= 12 else it["video_id"])
+            episodes[key] = max(episodes.get(key, 0), it["minutes"])
             channels.add(it["channel"])
-            minutes += it["minutes"]
-            videos.append({k: it[k] for k in ("video_id", "channel", "bloc", "orientation", "title", "minutes")})
+            videos.append({k: it.get(k) for k in ("video_id", "channel", "bloc", "orientation", "title", "minutes", "published")})
+        minutes = sum(episodes.values())
         out.append({"title": ev["title"], "blocs": sorted(blocs), "orientations": len(orients),
-                    "channels": sorted(channels), "minutes": round(minutes), "videos": videos})
+                    "channels": sorted(channels), "minutes": round(minutes), "episodes": len(episodes), "videos": videos})
     if keep_all:
         return out
     out = [e for e in out if len(e["blocs"]) >= int(m.get("min_blocs", 2))]
-    out.sort(key=lambda e: (-len(e["blocs"]), -e["orientations"], -e["minutes"]))
+    if not out:
+        return []
+    weights = (35, 25, 15, 15, 10)
+    rows = [(len(e["blocs"]), e["orientations"], len(e["channels"]), e["episodes"], e["minutes"]) for e in out]
+    peaks = [max(1, max(col)) for col in zip(*rows)]
+    for event, row in zip(out, rows):
+        event["reach"] = round(sum(weight * value / peak for weight, value, peak in zip(weights, row, peaks)), 2)
+    out.sort(key=lambda e: (-e["reach"], -len(e["blocs"]), -e["orientations"], -e["minutes"]))
     return out[: int(m.get("max_topics", 10))]
 
 
@@ -487,7 +501,7 @@ def run(cfg, now: datetime | None = None, client=None, videos: dict | None = Non
         labels = topics.get(v["video_id"]) or []
         for label in labels:
             items.append({"label": label, "video_id": v["video_id"], "channel": v["channel"], "bloc": v.get("bloc"),
-                          "orientation": v.get("orientation"), "title": v.get("title", ""),
+                          "orientation": v.get("orientation"), "title": v.get("title", ""), "published": v.get("published"),
                           "minutes": (v.get("duration_seconds") or 0) / 60 / len(labels)})
     events, gerr, ginfo = group_topics(items, cfg, client)
     if gerr:
@@ -496,7 +510,7 @@ def run(cfg, now: datetime | None = None, client=None, videos: dict | None = Non
     # للتشخيص في الملف الخاص: كل الأحداث بأعدادها (لا الفائزة وحدها) وكل موضوع بفيديوه، كي يُفهم ما فعله التجميع
     every = [{k: e[k] for k in ("title", "blocs", "orientations", "channels", "minutes")} | {"videos": len(e["videos"])}
              for e in score_events(events, items, cfg, keep_all=True)]
-    return {"generated_at": now.isoformat(), "eligible": len(vids), "political": len(topics),
+    return {"edition_date": edition_date(now), "generated_at": now.isoformat(), "eligible": len(vids), "political": len(topics),
             "topics": len(items), "events": len(events), "grouped": ginfo.get("grouped", 0), "group": ginfo,
             "retried": tinfo.get("retried", 0), "missing": sum(1 for x in tinfo.get("verdicts", {}).values() if x == "missing"),
             "verdicts": tinfo.get("verdicts", {}),
@@ -527,7 +541,7 @@ def preview_safe(cfg) -> None:
     try:
         res = run(cfg)
         from . import youtube_transcripts
-        path = youtube_transcripts.bites_dir() / "meta_topics" / f"{res['generated_at'][:10]}.json"
+        path = youtube_transcripts.bites_dir() / "meta_topics" / f"{res['edition_date']}.json"
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text(json.dumps(res, ensure_ascii=False, indent=1), encoding="utf-8")
         print("\n".join(preview_lines(res, cfg)))
@@ -566,7 +580,8 @@ def slim(res: dict, date: str) -> dict:
     for e in res.get("ranked") or []:
         topics.append({"id": topic_id(date, e["title"]), "title": e["title"], "blocs": e["blocs"],
                        "orientations": e["orientations"], "minutes": e["minutes"], "channels": e["channels"],
-                       "videos": [{k: v.get(k) for k in ("video_id", "channel", "bloc", "orientation", "minutes")}
+                       **{k: e[k] for k in ("reach", "episodes") if k in e},
+                       "videos": [{k: v.get(k) for k in ("video_id", "channel", "bloc", "orientation", "minutes", "published")}
                                   for v in e.get("videos") or []]})
     return {"date": date, "generated_at": res.get("generated_at"), "topics": topics}
 
@@ -586,6 +601,11 @@ def selection_body(data: dict, cfg, topics: list | None = None, note: str = "") 
     t = _mcfg(cfg).get("texts") or {}
     lines = [t.get("selection_header", "## 🧭 مواضيع اليوم من عناوين الفيديوهات وأوصافها"),
              "", t.get("selection_explainer", ""), "", f"<!-- meta-date:{data['date']} -->", ""]
+    if any("reach" in topic for topic in data["topics"]):
+        previous = datetime.fromisoformat(data["date"]).date() - timedelta(days=1)
+        lines += [f"🕔 من {previous} إلى {data['date']}، الخامسة صباحًا بتوقيت إسطنبول.",
+                  "مؤشر الانتشار نسبي بين مواضيع اليوم حسب الكتل 35%، التوجهات 25%، القنوات 15%، "
+                  "الحلقات المقدّرة 15% والدقائق المقدّرة 10%. لا يثبت استقلال الضيوف أو مدة النقاش الفعلية.", ""]
     if note:
         lines += [note, ""]
     for k, e in enumerate(data["topics"] if topics is None else topics, 1):
@@ -593,6 +613,9 @@ def selection_body(data: dict, cfg, topics: list | None = None, note: str = "") 
         lines.append("  " + t.get("selection_meta", "{blocs} كتل ({bloc_names})، {orientations} توجهات، {minutes} دقيقة (تقديرية)").format(
             blocs=len(e["blocs"]), bloc_names=_bloc_names(e["blocs"], cfg), orientations=e["orientations"],
             minutes=_fmt_minutes(e["minutes"])))
+        if "reach" in e:
+            lines.append(f"  🌍 الانتشار {e['reach']:.1f}/100 · {len(e['channels'])} قنوات · نحو {e['episodes']} حلقة")
+        lines.append(f"  ✍️ توجيه اختياري في هذا السطر <!-- angle:{e['id']} --> ")
         vids = " · ".join(f"[{v['channel']} {_fmt_minutes(v['minutes'])} د](https://youtu.be/{v['video_id']})"
                           for v in e["videos"])
         lines.append(f"  <details><summary>{len(e['videos'])} فيديو</summary>\n\n  {vids}\n  </details>")
@@ -689,16 +712,30 @@ def finalize(issue_number: int, body: str, cfg) -> int:
         review.comment(issue_number, t.get("finalize_missing", "⚠️ لم أجد ملف مواضيع هذه القضية."))
         return 1
     marked = [tid for mark, tid in MTOPIC_RE.findall(body) if mark.lower() == "x"]
+    angles = {tid: text.strip()[:500] for tid, text in re.findall(r"<!-- angle:([0-9a-f]+) -->([^\n]*)", body)}
     by_id = {e["id"]: e for e in data["topics"]}
     lines = []
     opened = False
+    retry_editorial = False
     for tid in marked:
         topic = by_id.get(tid)
         if not topic:
             continue
         now_iso = datetime.now(timezone.utc).isoformat()
-        if topic.get("topic_issue"):
+        if topic.get("script_issue") and topic.get("auto_editorial"):
+            lines.append(f"- {topic['title']} ← #{topic['script_issue']}")
+        elif topic.get("topic_issue"):
             lines.append(f"- {topic['title']} ← #{topic['topic_issue']}{_reselect(topic, cfg)}")
+        elif topic.get("editorial_error") and not topic.get("script_issue") and deferred(cfg):
+            # إعادة قرار المجلس فقط إن كانت الإجابات جاهزة، مع السماح بمحاولة استخراج جديدة بعد استنفادها.
+            topic.pop("editorial_error")
+            if (topic.get("qa") or {}).get("status") == "failed":
+                topic["qa"]["attempts"] = 0
+            topic.update(auto_editorial=True, qa_requested_at=now_iso, selected_from=issue_number)
+            if tid in angles:
+                topic["editorial_note"] = angles[tid]
+            retry_editorial = True
+            lines.append(f"- {topic['title']} — طُلبت إعادة المحاولة مع الاحتفاظ بالإجابات الجاهزة.")
         elif topic.get("qa_requested_at"):
             # اختير من قبل وقضيته لم تُفتح بعد (أسئلته تُستخرج): لا طلب ثانٍ
             lines.append(f"- {topic['title']}{t.get('finalize_in_progress', ' — أسئلته تُستخرج')}")
@@ -706,8 +743,11 @@ def finalize(issue_number: int, body: str, cfg) -> int:
             # وقت طلب الاستخراج: به يجده meta_qa.pending_topics، وبه يميّز meta_script.qa_in_flight «لم تُحفظ النتيجة بعد»
             topic["qa_requested_at"] = now_iso
             topic["selected_from"] = issue_number
+            topic["auto_editorial"] = True
+            if angles.get(tid):
+                topic["editorial_note"] = angles[tid]
             opened = True
-            lines.append(f"- {topic['title']}{t.get('finalize_pending', ' — تُفتح قضية اختيار أسئلته حين تجهز')}")
+            lines.append(f"- {topic['title']}{t.get('finalize_pending', ' — يجهّز المجلس السيناريو للمراجعة')}")
         else:
             ensure_topic_issue(topic, data, cfg, topic_body(topic, data, cfg))
             topic["qa_requested_at"] = now_iso
@@ -731,7 +771,7 @@ def finalize(issue_number: int, body: str, cfg) -> int:
     review.close_issue(issue_number)
     # إعادة الفيديوهات الفاشلة (2121) تحتاج تشغيلة الأسئلة كاختيار جديد، وتُطلب بعد حفظ الحالة كي تجدها التشغيلة
     retried = any(((by_id.get(tid) or {}).get("qa") or {}).get("status") == "retry_failed" for tid in marked)
-    if (opened or retried) and (m.get("qa") or {}).get("enabled"):
+    if (opened or retried or retry_editorial) and (m.get("qa") or {}).get("enabled"):
         request_qa_run(issue_number, cfg)
     return 0
 
