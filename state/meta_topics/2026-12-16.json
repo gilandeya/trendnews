@@ -1,0 +1,1389 @@
+{
+ "date": "2026-12-16",
+ "generated_at": "2026-12-16T02:05:38.740934+00:00",
+ "topics": [
+  {
+   "id": "75912fc38a5a",
+   "title": "قمة مجموعة العشرين في ميامي",
+   "blocs": [
+    "arabic",
+    "chinese",
+    "english",
+    "french",
+    "persian",
+    "russian",
+    "turkish"
+   ],
+   "orientations": 17,
+   "minutes": 1445,
+   "channels": [
+    "BBC News",
+    "BBC Persian",
+    "CCTV中文",
+    "CGTN",
+    "CNN",
+    "CNN Türk",
+    "DW News",
+    "FRANCE 24",
+    "Fox News",
+    "Habertürk",
+    "TVBS新聞",
+    "Дождь",
+    "Настоящее Время",
+    "الجزيرة",
+    "العربية",
+    "الميادين",
+    "سكاي نيوز عربية",
+    "凤凰卫视"
+   ],
+   "reach": 100.0,
+   "episodes": 61,
+   "videos": [
+    {
+     "video_id": "1HLcvEVbgyk",
+     "channel": "BBC News",
+     "bloc": "english",
+     "orientation": "بريطاني عام",
+     "minutes": 4.183333333333334,
+     "published": "2026-12-16T00:45:22Z"
+    },
+    {
+     "video_id": "VQ4jinnSc4k",
+     "channel": "BBC Persian",
+     "bloc": "persian",
+     "orientation": "بريطاني عام",
+     "minutes": 19.444444444444446,
+     "published": "2026-12-15T19:31:26Z"
+    },
+    {
+     "video_id": "8_KgSQUvNL0",
+     "channel": "BBC Persian",
+     "bloc": "persian",
+     "orientation": "بريطاني عام",
+     "minutes": 13.5,
+     "published": "2026-12-15T19:46:54Z"
+    },
+    {
+     "video_id": "VycpfoYwup0",
+     "channel": "BBC Persian",
+     "bloc": "persian",
+     "orientation": "بريطاني عام",
+     "minutes": 30.125,
+     "published": "2026-12-15T20:52:51Z"
+    },
+    {
+     "video_id": "raJFxz9LdFA",
+     "channel": "CCTV中文",
+     "bloc": "chinese",
+     "orientation": "صيني حكومي",
+     "minutes": 11.916666666666666,
+     "published": "2026-12-15T07:48:03Z"
+    },
+    {
+     "video_id": "r9KUNgKsTvY",
+     "channel": "CGTN",
+     "bloc": "english",
+     "orientation": "صيني حكومي",
+     "minutes": 0.9041666666666667,
+     "published": "2026-12-15T04:38:50Z"
+    },
+    {
+     "video_id": "PZDZhPEpU6A",
+     "channel": "CGTN",
+     "bloc": "english",
+     "orientation": "صيني حكومي",
+     "minutes": 9.177777777777779,
+     "published": "2026-12-15T08:30:12Z"
+    },
+    {
+     "video_id": "kdMAKjk_vUw",
+     "channel": "CGTN",
+     "bloc": "english",
+     "orientation": "صيني حكومي",
+     "minutes": 9.883333333333333,
+     "published": "2026-12-15T11:23:22Z"
+    },
+    {
+     "video_id": "OBM0XNxdf7w",
+     "channel": "CGTN",
+     "bloc": "english",
+     "orientation": "صيني حكومي",
+     "minutes": 14.366666666666667,
+     "published": "2026-12-15T13:40:21Z"
+    },
+    {
+     "video_id": "d8ei4g5CxkE",
+     "channel": "CGTN",
+     "bloc": "english",
+     "orientation": "صيني حكومي",
+     "minutes": 11.46111111111111,
+     "published": "2026-12-15T16:09:39Z"
+    },
+    {
+     "video_id": "SD9vH6Mre-k",
+     "channel": "CNN",
+     "bloc": "english",
+     "orientation": "أمريكي ليبرالي",
+     "minutes": 6.872222222222223,
+     "published": "2026-12-15T03:15:00Z"
+    },
+    {
+     "video_id": "Lo0Lt1FzafY",
+     "channel": "CNN",
+     "bloc": "english",
+     "orientation": "أمريكي ليبرالي",
+     "minutes": 22.058333333333334,
+     "published": "2026-12-15T04:45:42Z"
+    },
+    {
+     "video_id": "NrGI9u0ylCo",
+     "channel": "CNN",
+     "bloc": "english",
+     "orientation": "أمريكي ليبرالي",
+     "minutes": 8.45,
+     "published": "2026-12-15T13:31:01Z"
+    },
+    {
+     "video_id": "gwKk_mTmegA",
+     "channel": "CNN",
+     "bloc": "english",
+     "orientation": "أمريكي ليبرالي",
+     "minutes": 230.26666666666668,
+     "published": "2026-12-15T19:55:44Z"
+    },
+    {
+     "video_id": "b_uNTlo5PX0",
+     "channel": "CNN",
+     "bloc": "english",
+     "orientation": "أمريكي ليبرالي",
+     "minutes": 69.9,
+     "published": "2026-12-15T23:14:11Z"
+    },
+    {
+     "video_id": "4g3a4GPgiJ0",
+     "channel": "CNN",
+     "bloc": "english",
+     "orientation": "أمريكي ليبرالي",
+     "minutes": 5.491666666666666,
+     "published": "2026-12-16T01:30:25Z"
+    },
+    {
+     "video_id": "VqUy9bKsFMU",
+     "channel": "CNN Türk",
+     "bloc": "turkish",
+     "orientation": "قريب من الحكومة",
+     "minutes": 21.683333333333334,
+     "published": "2026-12-15T15:00:28Z"
+    },
+    {
+     "video_id": "tN6v0dgWQpg",
+     "channel": "CNN Türk",
+     "bloc": "turkish",
+     "orientation": "قريب من الحكومة",
+     "minutes": 27.966666666666665,
+     "published": "2026-12-15T16:15:10Z"
+    },
+    {
+     "video_id": "KxJ_GXzzP28",
+     "channel": "CNN Türk",
+     "bloc": "turkish",
+     "orientation": "قريب من الحكومة",
+     "minutes": 35.16111111111111,
+     "published": "2026-12-15T17:18:39Z"
+    },
+    {
+     "video_id": "GPQ1HsNOqd8",
+     "channel": "CNN Türk",
+     "bloc": "turkish",
+     "orientation": "قريب من الحكومة",
+     "minutes": 122.7,
+     "published": "2026-12-15T17:41:00Z"
+    },
+    {
+     "video_id": "RY2PvxFqrds",
+     "channel": "CNN Türk",
+     "bloc": "turkish",
+     "orientation": "قريب من الحكومة",
+     "minutes": 33.25,
+     "published": "2026-12-15T18:00:34Z"
+    },
+    {
+     "video_id": "qndOpEIq5HQ",
+     "channel": "CNN Türk",
+     "bloc": "turkish",
+     "orientation": "قريب من الحكومة",
+     "minutes": 22.466666666666665,
+     "published": "2026-12-15T19:00:10Z"
+    },
+    {
+     "video_id": "dG7TzpknWj0",
+     "channel": "CNN Türk",
+     "bloc": "turkish",
+     "orientation": "قريب من الحكومة",
+     "minutes": 20.883333333333333,
+     "published": "2026-12-15T19:30:03Z"
+    },
+    {
+     "video_id": "azFABmAenGc",
+     "channel": "CNN Türk",
+     "bloc": "turkish",
+     "orientation": "قريب من الحكومة",
+     "minutes": 16.05,
+     "published": "2026-12-15T20:34:18Z"
+    },
+    {
+     "video_id": "tXr0DSTN7Jk",
+     "channel": "CNN Türk",
+     "bloc": "turkish",
+     "orientation": "قريب من الحكومة",
+     "minutes": 10.05,
+     "published": "2026-12-15T21:00:23Z"
+    },
+    {
+     "video_id": "8xGORaUDWH8",
+     "channel": "CNN Türk",
+     "bloc": "turkish",
+     "orientation": "قريب من الحكومة",
+     "minutes": 25.783333333333335,
+     "published": "2026-12-15T21:45:08Z"
+    },
+    {
+     "video_id": "iIAqDkKSYgI",
+     "channel": "CNN Türk",
+     "bloc": "turkish",
+     "orientation": "قريب من الحكومة",
+     "minutes": 53.06666666666667,
+     "published": "2026-12-15T22:08:23Z"
+    },
+    {
+     "video_id": "pCNGwR7k_DI",
+     "channel": "CNN Türk",
+     "bloc": "turkish",
+     "orientation": "قريب من الحكومة",
+     "minutes": 36.4,
+     "published": "2026-12-15T22:56:36Z"
+    },
+    {
+     "video_id": "SeMnpSqqA0o",
+     "channel": "CNN Türk",
+     "bloc": "turkish",
+     "orientation": "قريب من الحكومة",
+     "minutes": 17.95,
+     "published": "2026-12-15T23:30:23Z"
+    },
+    {
+     "video_id": "W03AkoVawfc",
+     "channel": "DW News",
+     "bloc": "english",
+     "orientation": "ألماني حكومي",
+     "minutes": 4.944444444444445,
+     "published": "2026-12-15T12:06:17Z"
+    },
+    {
+     "video_id": "QkbFp7FMQbE",
+     "channel": "DW News",
+     "bloc": "english",
+     "orientation": "ألماني حكومي",
+     "minutes": 5.766666666666667,
+     "published": "2026-12-16T00:00:20Z"
+    },
+    {
+     "video_id": "Uh570uvSQP4",
+     "channel": "FRANCE 24",
+     "bloc": "french",
+     "orientation": "فرنسي حكومي",
+     "minutes": 20.991666666666667,
+     "published": "2026-12-15T19:21:23Z"
+    },
+    {
+     "video_id": "lvVFw0YkcK4",
+     "channel": "FRANCE 24",
+     "bloc": "french",
+     "orientation": "فرنسي حكومي",
+     "minutes": 17.666666666666668,
+     "published": "2026-12-15T22:46:07Z"
+    },
+    {
+     "video_id": "vdWMpNJ6ZBw",
+     "channel": "Fox News",
+     "bloc": "english",
+     "orientation": "أمريكي محافظ",
+     "minutes": 68.55,
+     "published": "2026-12-16T00:00:24Z"
+    },
+    {
+     "video_id": "YH8Wprgu5Rk",
+     "channel": "Habertürk",
+     "bloc": "turkish",
+     "orientation": "قريب من الحكومة",
+     "minutes": 5.691666666666666,
+     "published": "2026-12-15T12:30:19Z"
+    },
+    {
+     "video_id": "-IifECdPQnQ",
+     "channel": "Habertürk",
+     "bloc": "turkish",
+     "orientation": "قريب من الحكومة",
+     "minutes": 5.891666666666667,
+     "published": "2026-12-15T15:44:34Z"
+    },
+    {
+     "video_id": "u5jA8UQ6Z-M",
+     "channel": "Habertürk",
+     "bloc": "turkish",
+     "orientation": "قريب من الحكومة",
+     "minutes": 58.825,
+     "published": "2026-12-15T19:58:12Z"
+    },
+    {
+     "video_id": "aqE-Z_mURmE",
+     "channel": "Habertürk",
+     "bloc": "turkish",
+     "orientation": "قريب من الحكومة",
+     "minutes": 39.06666666666667,
+     "published": "2026-12-15T20:21:25Z"
+    },
+    {
+     "video_id": "jXXsWcZxu30",
+     "channel": "Habertürk",
+     "bloc": "turkish",
+     "orientation": "قريب من الحكومة",
+     "minutes": 6.427777777777778,
+     "published": "2026-12-15T22:15:38Z"
+    },
+    {
+     "video_id": "8Tp8945lAO4",
+     "channel": "Habertürk",
+     "bloc": "turkish",
+     "orientation": "قريب من الحكومة",
+     "minutes": 2.8833333333333333,
+     "published": "2026-12-16T01:00:37Z"
+    },
+    {
+     "video_id": "j0HaKDJM08U",
+     "channel": "TVBS新聞",
+     "bloc": "chinese",
+     "orientation": "تايواني",
+     "minutes": 16.841666666666665,
+     "published": "2026-12-15T04:57:02Z"
+    },
+    {
+     "video_id": "q4rbxB5mHWE",
+     "channel": "TVBS新聞",
+     "bloc": "chinese",
+     "orientation": "تايواني",
+     "minutes": 15.155555555555557,
+     "published": "2026-12-15T13:00:10Z"
+    },
+    {
+     "video_id": "B9fpe6oWidU",
+     "channel": "TVBS新聞",
+     "bloc": "chinese",
+     "orientation": "تايواني",
+     "minutes": 20.227777777777778,
+     "published": "2026-12-15T14:46:52Z"
+    },
+    {
+     "video_id": "9E4n2qD3sFc",
+     "channel": "TVBS新聞",
+     "bloc": "chinese",
+     "orientation": "تايواني",
+     "minutes": 8.15,
+     "published": "2026-12-16T00:17:55Z"
+    },
+    {
+     "video_id": "0NwJrfk3XiY",
+     "channel": "Дождь",
+     "bloc": "russian",
+     "orientation": "معارض في المنفى",
+     "minutes": 3.806666666666667,
+     "published": "2026-12-15T06:20:56Z"
+    },
+    {
+     "video_id": "9XtdO61tt_g",
+     "channel": "Дождь",
+     "bloc": "russian",
+     "orientation": "معارض في المنفى",
+     "minutes": 5.516666666666667,
+     "published": "2026-12-15T11:30:07Z"
+    },
+    {
+     "video_id": "5LA7IBFFwO4",
+     "channel": "Дождь",
+     "bloc": "russian",
+     "orientation": "معارض في المنفى",
+     "minutes": 10.141666666666667,
+     "published": "2026-12-15T16:03:47Z"
+    },
+    {
+     "video_id": "1OAnPHn0Xs8",
+     "channel": "Настоящее Время",
+     "bloc": "russian",
+     "orientation": "أمريكي حكومي",
+     "minutes": 5.953333333333333,
+     "published": "2026-12-15T08:33:00Z"
+    },
+    {
+     "video_id": "Afkxibm-ScM",
+     "channel": "Настоящее Время",
+     "bloc": "russian",
+     "orientation": "أمريكي حكومي",
+     "minutes": 5.803333333333333,
+     "published": "2026-12-15T15:02:12Z"
+    },
+    {
+     "video_id": "QhxILmeYpCo",
+     "channel": "الجزيرة",
+     "bloc": "arabic",
+     "orientation": "قطري",
+     "minutes": 4.155555555555556,
+     "published": "2026-12-15T19:30:18Z"
+    },
+    {
+     "video_id": "w_nGFaUydRg",
+     "channel": "العربية",
+     "bloc": "arabic",
+     "orientation": "سعودي",
+     "minutes": 11.183333333333334,
+     "published": "2026-12-15T07:00:51Z"
+    },
+    {
+     "video_id": "FA-599Aq2z8",
+     "channel": "العربية",
+     "bloc": "arabic",
+     "orientation": "سعودي",
+     "minutes": 23.208333333333332,
+     "published": "2026-12-15T15:59:10Z"
+    },
+    {
+     "video_id": "sXHA0lx0474",
+     "channel": "العربية",
+     "bloc": "arabic",
+     "orientation": "سعودي",
+     "minutes": 47.083333333333336,
+     "published": "2026-12-15T18:55:59Z"
+    },
+    {
+     "video_id": "bPYdypKnpOM",
+     "channel": "العربية",
+     "bloc": "arabic",
+     "orientation": "سعودي",
+     "minutes": 5.133333333333334,
+     "published": "2026-12-15T23:05:09Z"
+    },
+    {
+     "video_id": "Y8ikhUKYsPs",
+     "channel": "العربية",
+     "bloc": "arabic",
+     "orientation": "سعودي",
+     "minutes": 34.21666666666667,
+     "published": "2026-12-15T23:07:09Z"
+    },
+    {
+     "video_id": "8yQD4Fcnq60",
+     "channel": "الميادين",
+     "bloc": "arabic",
+     "orientation": "مقربة من النظام الإيراني",
+     "minutes": 14.258333333333333,
+     "published": "2026-12-15T23:24:29Z"
+    },
+    {
+     "video_id": "QV_zdJYJh_4",
+     "channel": "سكاي نيوز عربية",
+     "bloc": "arabic",
+     "orientation": "إماراتي",
+     "minutes": 14.216666666666667,
+     "published": "2026-12-15T13:00:34Z"
+    },
+    {
+     "video_id": "Kbu3ml2bW_0",
+     "channel": "سكاي نيوز عربية",
+     "bloc": "arabic",
+     "orientation": "إماراتي",
+     "minutes": 25.116666666666667,
+     "published": "2026-12-15T22:00:09Z"
+    },
+    {
+     "video_id": "YdHQOcaTuks",
+     "channel": "凤凰卫视",
+     "bloc": "chinese",
+     "orientation": "هونغ كونغ قريب من بكين",
+     "minutes": 6.4125,
+     "published": "2026-12-15T10:30:09Z"
+    },
+    {
+     "video_id": "DQjwXFcYdHE",
+     "channel": "凤凰卫视",
+     "bloc": "chinese",
+     "orientation": "هونغ كونغ قريب من بكين",
+     "minutes": 8.805555555555555,
+     "published": "2026-12-15T11:00:07Z"
+    },
+    {
+     "video_id": "d8fO5IjkRH8",
+     "channel": "凤凰卫视",
+     "bloc": "chinese",
+     "orientation": "هونغ كونغ قريب من بكين",
+     "minutes": 11.866666666666667,
+     "published": "2026-12-15T11:30:08Z"
+    }
+   ]
+  },
+  {
+   "id": "9f24f47d3e3e",
+   "title": "صفقة بيع مقاتلات F-35 وF-16 لتركيا",
+   "blocs": [
+    "arabic",
+    "chinese",
+    "israeli",
+    "turkish"
+   ],
+   "orientations": 5,
+   "minutes": 585,
+   "channels": [
+    "CNN Türk",
+    "Habertürk",
+    "ILTV",
+    "TVBS新聞",
+    "العربية",
+    "凤凰卫视"
+   ],
+   "reach": 42.06,
+   "episodes": 23,
+   "videos": [
+    {
+     "video_id": "oKeIzmXs0pc",
+     "channel": "CNN Türk",
+     "bloc": "turkish",
+     "orientation": "قريب من الحكومة",
+     "minutes": 15.783333333333333,
+     "published": "2026-12-15T14:30:08Z"
+    },
+    {
+     "video_id": "oaEMzGv4BcQ",
+     "channel": "CNN Türk",
+     "bloc": "turkish",
+     "orientation": "قريب من الحكومة",
+     "minutes": 64.28333333333333,
+     "published": "2026-12-15T14:36:31Z"
+    },
+    {
+     "video_id": "PkLG8tgYgeg",
+     "channel": "CNN Türk",
+     "bloc": "turkish",
+     "orientation": "قريب من الحكومة",
+     "minutes": 34.88333333333333,
+     "published": "2026-12-15T15:56:59Z"
+    },
+    {
+     "video_id": "KxJ_GXzzP28",
+     "channel": "CNN Türk",
+     "bloc": "turkish",
+     "orientation": "قريب من الحكومة",
+     "minutes": 35.16111111111111,
+     "published": "2026-12-15T17:18:39Z"
+    },
+    {
+     "video_id": "1acJj7J7d08",
+     "channel": "CNN Türk",
+     "bloc": "turkish",
+     "orientation": "قريب من الحكومة",
+     "minutes": 52.6,
+     "published": "2026-12-15T17:33:59Z"
+    },
+    {
+     "video_id": "DTFUOHQkvjw",
+     "channel": "CNN Türk",
+     "bloc": "turkish",
+     "orientation": "قريب من الحكومة",
+     "minutes": 20.166666666666668,
+     "published": "2026-12-15T18:30:22Z"
+    },
+    {
+     "video_id": "M_WoiACCAps",
+     "channel": "Habertürk",
+     "bloc": "turkish",
+     "orientation": "قريب من الحكومة",
+     "minutes": 6.658333333333333,
+     "published": "2026-12-15T09:30:13Z"
+    },
+    {
+     "video_id": "1WsBnrETKjk",
+     "channel": "Habertürk",
+     "bloc": "turkish",
+     "orientation": "قريب من الحكومة",
+     "minutes": 5.1,
+     "published": "2026-12-15T12:00:24Z"
+    },
+    {
+     "video_id": "JWqZOflYfpw",
+     "channel": "Habertürk",
+     "bloc": "turkish",
+     "orientation": "قريب من الحكومة",
+     "minutes": 10.858333333333333,
+     "published": "2026-12-15T17:00:37Z"
+    },
+    {
+     "video_id": "tcTRJjw_n1A",
+     "channel": "Habertürk",
+     "bloc": "turkish",
+     "orientation": "قريب من الحكومة",
+     "minutes": 5.416666666666667,
+     "published": "2026-12-15T21:30:22Z"
+    },
+    {
+     "video_id": "51mlrJwsVNw",
+     "channel": "Habertürk",
+     "bloc": "turkish",
+     "orientation": "قريب من الحكومة",
+     "minutes": 26.166666666666668,
+     "published": "2026-12-15T22:30:35Z"
+    },
+    {
+     "video_id": "D2qcoh1IJXY",
+     "channel": "Habertürk",
+     "bloc": "turkish",
+     "orientation": "قريب من الحكومة",
+     "minutes": 86.475,
+     "published": "2026-12-15T23:04:05Z"
+    },
+    {
+     "video_id": "q6UkrHjuQQ4",
+     "channel": "Habertürk",
+     "bloc": "turkish",
+     "orientation": "قريب من الحكومة",
+     "minutes": 39.52777777777778,
+     "published": "2026-12-16T00:00:07Z"
+    },
+    {
+     "video_id": "gvcLTqgSSOE",
+     "channel": "Habertürk",
+     "bloc": "turkish",
+     "orientation": "قريب من الحكومة",
+     "minutes": 86.35,
+     "published": "2026-12-16T00:25:52Z"
+    },
+    {
+     "video_id": "8Tp8945lAO4",
+     "channel": "Habertürk",
+     "bloc": "turkish",
+     "orientation": "قريب من الحكومة",
+     "minutes": 2.8833333333333333,
+     "published": "2026-12-16T01:00:37Z"
+    },
+    {
+     "video_id": "eTqHx1VFeQA",
+     "channel": "ILTV",
+     "bloc": "israeli",
+     "orientation": "يمين",
+     "minutes": 7.425,
+     "published": "2026-12-15T12:47:07Z"
+    },
+    {
+     "video_id": "hy4qUf74J3k",
+     "channel": "ILTV",
+     "bloc": "israeli",
+     "orientation": "يمين",
+     "minutes": 4.9111111111111105,
+     "published": "2026-12-15T15:37:15Z"
+    },
+    {
+     "video_id": "4ocHnH9-gsc",
+     "channel": "ILTV",
+     "bloc": "israeli",
+     "orientation": "يمين",
+     "minutes": 6.191666666666666,
+     "published": "2026-12-15T18:00:00Z"
+    },
+    {
+     "video_id": "V8Rhqvc3EL0",
+     "channel": "ILTV",
+     "bloc": "israeli",
+     "orientation": "يمين",
+     "minutes": 7.95,
+     "published": "2026-12-15T19:44:53Z"
+    },
+    {
+     "video_id": "Wv5JiaSkYT0",
+     "channel": "TVBS新聞",
+     "bloc": "chinese",
+     "orientation": "تايواني",
+     "minutes": 7.308333333333334,
+     "published": "2026-12-16T00:16:13Z"
+    },
+    {
+     "video_id": "HJVwM9Qmx3U",
+     "channel": "العربية",
+     "bloc": "arabic",
+     "orientation": "سعودي",
+     "minutes": 26.241666666666667,
+     "published": "2026-12-15T20:37:40Z"
+    },
+    {
+     "video_id": "5pVkf47NHlc",
+     "channel": "العربية",
+     "bloc": "arabic",
+     "orientation": "سعودي",
+     "minutes": 7.45,
+     "published": "2026-12-15T21:30:12Z"
+    },
+    {
+     "video_id": "DOFPkoTQLaw",
+     "channel": "凤凰卫视",
+     "bloc": "chinese",
+     "orientation": "هونغ كونغ قريب من بكين",
+     "minutes": 25.2,
+     "published": "2026-12-15T12:00:09Z"
+    }
+   ]
+  },
+  {
+   "id": "07cafeba4a7b",
+   "title": "تصعيد التوتر في مضيق هرمز وتهديد إيران للملاحة",
+   "blocs": [
+    "arabic",
+    "chinese",
+    "persian"
+   ],
+   "orientations": 7,
+   "minutes": 270,
+   "channels": [
+    "BBC Persian",
+    "Iran International",
+    "TVBS新聞",
+    "الجزيرة",
+    "العربية",
+    "الميادين",
+    "سكاي نيوز عربية"
+   ],
+   "reach": 38.16,
+   "episodes": 21,
+   "videos": [
+    {
+     "video_id": "VQ4jinnSc4k",
+     "channel": "BBC Persian",
+     "bloc": "persian",
+     "orientation": "بريطاني عام",
+     "minutes": 19.444444444444446,
+     "published": "2026-12-15T19:31:26Z"
+    },
+    {
+     "video_id": "8_KgSQUvNL0",
+     "channel": "BBC Persian",
+     "bloc": "persian",
+     "orientation": "بريطاني عام",
+     "minutes": 13.5,
+     "published": "2026-12-15T19:46:54Z"
+    },
+    {
+     "video_id": "VycpfoYwup0",
+     "channel": "BBC Persian",
+     "bloc": "persian",
+     "orientation": "بريطاني عام",
+     "minutes": 30.125,
+     "published": "2026-12-15T20:52:51Z"
+    },
+    {
+     "video_id": "ftow8A1PbUI",
+     "channel": "Iran International",
+     "bloc": "persian",
+     "orientation": "معارض للنظام",
+     "minutes": 11.433333333333334,
+     "published": "2026-12-15T14:15:39Z"
+    },
+    {
+     "video_id": "ZHGiAyRLh3o",
+     "channel": "Iran International",
+     "bloc": "persian",
+     "orientation": "معارض للنظام",
+     "minutes": 10.975,
+     "published": "2026-12-15T17:37:51Z"
+    },
+    {
+     "video_id": "SgH0eZTVyU8",
+     "channel": "Iran International",
+     "bloc": "persian",
+     "orientation": "معارض للنظام",
+     "minutes": 14.672222222222222,
+     "published": "2026-12-15T19:37:31Z"
+    },
+    {
+     "video_id": "4h5wR9CtnR0",
+     "channel": "Iran International",
+     "bloc": "persian",
+     "orientation": "معارض للنظام",
+     "minutes": 7.15,
+     "published": "2026-12-15T22:13:36Z"
+    },
+    {
+     "video_id": "O5lkXHu6KFA",
+     "channel": "TVBS新聞",
+     "bloc": "chinese",
+     "orientation": "تايواني",
+     "minutes": 4.429166666666666,
+     "published": "2026-12-15T15:00:11Z"
+    },
+    {
+     "video_id": "ZirmYI6UXoM",
+     "channel": "الجزيرة",
+     "bloc": "arabic",
+     "orientation": "قطري",
+     "minutes": 10.591666666666667,
+     "published": "2026-12-15T09:00:33Z"
+    },
+    {
+     "video_id": "HbfNxUqKk60",
+     "channel": "الجزيرة",
+     "bloc": "arabic",
+     "orientation": "قطري",
+     "minutes": 4.6611111111111105,
+     "published": "2026-12-15T13:20:34Z"
+    },
+    {
+     "video_id": "akqJwthy0o4",
+     "channel": "الجزيرة",
+     "bloc": "arabic",
+     "orientation": "قطري",
+     "minutes": 1.3666666666666667,
+     "published": "2026-12-15T17:15:33Z"
+    },
+    {
+     "video_id": "QhxILmeYpCo",
+     "channel": "الجزيرة",
+     "bloc": "arabic",
+     "orientation": "قطري",
+     "minutes": 4.155555555555556,
+     "published": "2026-12-15T19:30:18Z"
+    },
+    {
+     "video_id": "vY8c46xBuh8",
+     "channel": "الجزيرة",
+     "bloc": "arabic",
+     "orientation": "قطري",
+     "minutes": 30.0,
+     "published": "2026-12-15T21:15:16Z"
+    },
+    {
+     "video_id": "qVXslYdJOno",
+     "channel": "العربية",
+     "bloc": "arabic",
+     "orientation": "سعودي",
+     "minutes": 14.566666666666666,
+     "published": "2026-12-15T13:41:12Z"
+    },
+    {
+     "video_id": "Hl2hb4eAVuY",
+     "channel": "العربية",
+     "bloc": "arabic",
+     "orientation": "سعودي",
+     "minutes": 14.166666666666666,
+     "published": "2026-12-15T14:44:00Z"
+    },
+    {
+     "video_id": "Bc8CgcQWqa4",
+     "channel": "العربية",
+     "bloc": "arabic",
+     "orientation": "سعودي",
+     "minutes": 16.333333333333332,
+     "published": "2026-12-15T19:40:31Z"
+    },
+    {
+     "video_id": "mKbOze0rI7s",
+     "channel": "العربية",
+     "bloc": "arabic",
+     "orientation": "سعودي",
+     "minutes": 6.266666666666667,
+     "published": "2026-12-15T20:00:28Z"
+    },
+    {
+     "video_id": "u4EFHwUSTDQ",
+     "channel": "الميادين",
+     "bloc": "arabic",
+     "orientation": "مقربة من النظام الإيراني",
+     "minutes": 13.291666666666666,
+     "published": "2026-12-15T21:00:01Z"
+    },
+    {
+     "video_id": "5iW014cu7I4",
+     "channel": "الميادين",
+     "bloc": "arabic",
+     "orientation": "مقربة من النظام الإيراني",
+     "minutes": 17.444444444444446,
+     "published": "2026-12-15T22:20:27Z"
+    },
+    {
+     "video_id": "8yQD4Fcnq60",
+     "channel": "الميادين",
+     "bloc": "arabic",
+     "orientation": "مقربة من النظام الإيراني",
+     "minutes": 14.258333333333333,
+     "published": "2026-12-15T23:24:29Z"
+    },
+    {
+     "video_id": "KcoSrIocinw",
+     "channel": "سكاي نيوز عربية",
+     "bloc": "arabic",
+     "orientation": "إماراتي",
+     "minutes": 11.1,
+     "published": "2026-12-15T14:00:34Z"
+    }
+   ]
+  },
+  {
+   "id": "20dc1f074847",
+   "title": "خطة إسرائيلية أمريكية محتملة لضرب إيران",
+   "blocs": [
+    "arabic",
+    "chinese",
+    "israeli",
+    "persian"
+   ],
+   "orientations": 4,
+   "minutes": 97,
+   "channels": [
+    "CCTV中文",
+    "ILTV",
+    "Iran International",
+    "العربية"
+   ],
+   "reach": 31.85,
+   "episodes": 8,
+   "videos": [
+    {
+     "video_id": "fMhY_AAwmos",
+     "channel": "CCTV中文",
+     "bloc": "chinese",
+     "orientation": "صيني حكومي",
+     "minutes": 3.507142857142857,
+     "published": "2026-12-15T07:00:58Z"
+    },
+    {
+     "video_id": "4ocHnH9-gsc",
+     "channel": "ILTV",
+     "bloc": "israeli",
+     "orientation": "يمين",
+     "minutes": 6.191666666666666,
+     "published": "2026-12-15T18:00:00Z"
+    },
+    {
+     "video_id": "ky6rTl1HKSQ",
+     "channel": "Iran International",
+     "bloc": "persian",
+     "orientation": "معارض للنظام",
+     "minutes": 5.966666666666667,
+     "published": "2026-12-15T16:33:13Z"
+    },
+    {
+     "video_id": "ZHGiAyRLh3o",
+     "channel": "Iran International",
+     "bloc": "persian",
+     "orientation": "معارض للنظام",
+     "minutes": 10.975,
+     "published": "2026-12-15T17:37:51Z"
+    },
+    {
+     "video_id": "7XyP85wKZwU",
+     "channel": "Iran International",
+     "bloc": "persian",
+     "orientation": "معارض للنظام",
+     "minutes": 43.983333333333334,
+     "published": "2026-12-15T18:55:42Z"
+    },
+    {
+     "video_id": "SgH0eZTVyU8",
+     "channel": "Iran International",
+     "bloc": "persian",
+     "orientation": "معارض للنظام",
+     "minutes": 14.672222222222222,
+     "published": "2026-12-15T19:37:31Z"
+    },
+    {
+     "video_id": "LxZgCZcKKcI",
+     "channel": "العربية",
+     "bloc": "arabic",
+     "orientation": "سعودي",
+     "minutes": 5.875,
+     "published": "2026-12-15T12:01:42Z"
+    },
+    {
+     "video_id": "mKbOze0rI7s",
+     "channel": "العربية",
+     "bloc": "arabic",
+     "orientation": "سعودي",
+     "minutes": 6.266666666666667,
+     "published": "2026-12-15T20:00:28Z"
+    }
+   ]
+  },
+  {
+   "id": "3f982005a1f6",
+   "title": "هدنة الأعياد بين روسيا وأوكرانيا",
+   "blocs": [
+    "arabic",
+    "chinese",
+    "english",
+    "russian"
+   ],
+   "orientations": 4,
+   "minutes": 19,
+   "channels": [
+    "BBC News",
+    "TVBS新聞",
+    "Настоящее Время",
+    "الجزيرة"
+   ],
+   "reach": 30.33,
+   "episodes": 4,
+   "videos": [
+    {
+     "video_id": "1HLcvEVbgyk",
+     "channel": "BBC News",
+     "bloc": "english",
+     "orientation": "بريطاني عام",
+     "minutes": 4.183333333333334,
+     "published": "2026-12-16T00:45:22Z"
+    },
+    {
+     "video_id": "O5lkXHu6KFA",
+     "channel": "TVBS新聞",
+     "bloc": "chinese",
+     "orientation": "تايواني",
+     "minutes": 4.429166666666666,
+     "published": "2026-12-15T15:00:11Z"
+    },
+    {
+     "video_id": "1OAnPHn0Xs8",
+     "channel": "Настоящее Время",
+     "bloc": "russian",
+     "orientation": "أمريكي حكومي",
+     "minutes": 5.953333333333333,
+     "published": "2026-12-15T08:33:00Z"
+    },
+    {
+     "video_id": "QhxILmeYpCo",
+     "channel": "الجزيرة",
+     "bloc": "arabic",
+     "orientation": "قطري",
+     "minutes": 4.155555555555556,
+     "published": "2026-12-15T19:30:18Z"
+    }
+   ]
+  },
+  {
+   "id": "28cdf184855d",
+   "title": "حكومة إيزنكوت الإسرائيلية الجديدة وتحدياتها",
+   "blocs": [
+    "arabic",
+    "chinese",
+    "israeli"
+   ],
+   "orientations": 5,
+   "minutes": 108,
+   "channels": [
+    "ILTV",
+    "ערוץ 14",
+    "الجزيرة",
+    "العربية",
+    "الميادين",
+    "凤凰卫视"
+   ],
+   "reach": 30.07,
+   "episodes": 8,
+   "videos": [
+    {
+     "video_id": "yaM6DakZi6c",
+     "channel": "ILTV",
+     "bloc": "israeli",
+     "orientation": "يمين",
+     "minutes": 11.5,
+     "published": "2026-12-15T21:00:19Z"
+    },
+    {
+     "video_id": "D6m2sVtE7vM",
+     "channel": "ערוץ 14",
+     "bloc": "israeli",
+     "orientation": "يمين",
+     "minutes": 11.833333333333334,
+     "published": "2026-12-15T06:10:49Z"
+    },
+    {
+     "video_id": "FYobm5uK82I",
+     "channel": "ערוץ 14",
+     "bloc": "israeli",
+     "orientation": "يمين",
+     "minutes": 5.3,
+     "published": "2026-12-15T11:06:58Z"
+    },
+    {
+     "video_id": "HgoBliE4ZKg",
+     "channel": "ערוץ 14",
+     "bloc": "israeli",
+     "orientation": "يمين",
+     "minutes": 14.233333333333333,
+     "published": "2026-12-15T20:49:37Z"
+    },
+    {
+     "video_id": "VCtE0DYOTA0",
+     "channel": "الجزيرة",
+     "bloc": "arabic",
+     "orientation": "قطري",
+     "minutes": 7.975,
+     "published": "2026-12-15T14:43:41Z"
+    },
+    {
+     "video_id": "hYUwcrz7888",
+     "channel": "العربية",
+     "bloc": "arabic",
+     "orientation": "سعودي",
+     "minutes": 25.016666666666666,
+     "published": "2026-12-15T21:45:26Z"
+    },
+    {
+     "video_id": "nR4ELdAPMZQ",
+     "channel": "الميادين",
+     "bloc": "arabic",
+     "orientation": "مقربة من النظام الإيراني",
+     "minutes": 25.55,
+     "published": "2026-12-15T19:59:24Z"
+    },
+    {
+     "video_id": "YdHQOcaTuks",
+     "channel": "凤凰卫视",
+     "bloc": "chinese",
+     "orientation": "هونغ كونغ قريب من بكين",
+     "minutes": 6.4125,
+     "published": "2026-12-15T10:30:09Z"
+    }
+   ]
+  },
+  {
+   "id": "e4ed3e76d338",
+   "title": "تطبيع العلاقات الإسرائيلية الأوروبية والعربية",
+   "blocs": [
+    "arabic",
+    "israeli"
+   ],
+   "orientations": 5,
+   "minutes": 100,
+   "channels": [
+    "ILTV",
+    "الجزيرة",
+    "العربية",
+    "الميادين",
+    "سكاي نيوز عربية"
+   ],
+   "reach": 24.92,
+   "episodes": 11,
+   "videos": [
+    {
+     "video_id": "lXN9L6r2fKY",
+     "channel": "ILTV",
+     "bloc": "israeli",
+     "orientation": "يمين",
+     "minutes": 15.258333333333333,
+     "published": "2026-12-15T12:35:07Z"
+    },
+    {
+     "video_id": "eTqHx1VFeQA",
+     "channel": "ILTV",
+     "bloc": "israeli",
+     "orientation": "يمين",
+     "minutes": 7.425,
+     "published": "2026-12-15T12:47:07Z"
+    },
+    {
+     "video_id": "hy4qUf74J3k",
+     "channel": "ILTV",
+     "bloc": "israeli",
+     "orientation": "يمين",
+     "minutes": 4.9111111111111105,
+     "published": "2026-12-15T15:37:15Z"
+    },
+    {
+     "video_id": "4ocHnH9-gsc",
+     "channel": "ILTV",
+     "bloc": "israeli",
+     "orientation": "يمين",
+     "minutes": 6.191666666666666,
+     "published": "2026-12-15T18:00:00Z"
+    },
+    {
+     "video_id": "V8Rhqvc3EL0",
+     "channel": "ILTV",
+     "bloc": "israeli",
+     "orientation": "يمين",
+     "minutes": 7.95,
+     "published": "2026-12-15T19:44:53Z"
+    },
+    {
+     "video_id": "yaM6DakZi6c",
+     "channel": "ILTV",
+     "bloc": "israeli",
+     "orientation": "يمين",
+     "minutes": 11.5,
+     "published": "2026-12-15T21:00:19Z"
+    },
+    {
+     "video_id": "VCtE0DYOTA0",
+     "channel": "الجزيرة",
+     "bloc": "arabic",
+     "orientation": "قطري",
+     "minutes": 7.975,
+     "published": "2026-12-15T14:43:41Z"
+    },
+    {
+     "video_id": "-hTQPDrx6KE",
+     "channel": "العربية",
+     "bloc": "arabic",
+     "orientation": "سعودي",
+     "minutes": 5.075,
+     "published": "2026-12-15T09:25:58Z"
+    },
+    {
+     "video_id": "LxZgCZcKKcI",
+     "channel": "العربية",
+     "bloc": "arabic",
+     "orientation": "سعودي",
+     "minutes": 5.875,
+     "published": "2026-12-15T12:01:42Z"
+    },
+    {
+     "video_id": "u4EFHwUSTDQ",
+     "channel": "الميادين",
+     "bloc": "arabic",
+     "orientation": "مقربة من النظام الإيراني",
+     "minutes": 13.291666666666666,
+     "published": "2026-12-15T21:00:01Z"
+    },
+    {
+     "video_id": "nkBrpKz8tPE",
+     "channel": "سكاي نيوز عربية",
+     "bloc": "arabic",
+     "orientation": "إماراتي",
+     "minutes": 14.144444444444444,
+     "published": "2026-12-15T17:00:09Z"
+    }
+   ]
+  },
+  {
+   "id": "85bf46c89804",
+   "title": "تبادل أسرى واسع بين روسيا وأوكرانيا عبر بيلاروسيا",
+   "blocs": [
+    "english",
+    "russian"
+   ],
+   "orientations": 4,
+   "minutes": 41,
+   "channels": [
+    "BBC News",
+    "CGTN",
+    "Дождь",
+    "Настоящее Время"
+   ],
+   "reach": 20.97,
+   "episodes": 6,
+   "videos": [
+    {
+     "video_id": "1HLcvEVbgyk",
+     "channel": "BBC News",
+     "bloc": "english",
+     "orientation": "بريطاني عام",
+     "minutes": 4.183333333333334,
+     "published": "2026-12-16T00:45:22Z"
+    },
+    {
+     "video_id": "8IYq7gzOTpE",
+     "channel": "CGTN",
+     "bloc": "english",
+     "orientation": "صيني حكومي",
+     "minutes": 9.894444444444444,
+     "published": "2026-12-15T06:17:51Z"
+    },
+    {
+     "video_id": "9XtdO61tt_g",
+     "channel": "Дождь",
+     "bloc": "russian",
+     "orientation": "معارض في المنفى",
+     "minutes": 5.516666666666667,
+     "published": "2026-12-15T11:30:07Z"
+    },
+    {
+     "video_id": "5LA7IBFFwO4",
+     "channel": "Дождь",
+     "bloc": "russian",
+     "orientation": "معارض في المنفى",
+     "minutes": 10.141666666666667,
+     "published": "2026-12-15T16:03:47Z"
+    },
+    {
+     "video_id": "1OAnPHn0Xs8",
+     "channel": "Настоящее Время",
+     "bloc": "russian",
+     "orientation": "أمريكي حكومي",
+     "minutes": 5.953333333333333,
+     "published": "2026-12-15T08:33:00Z"
+    },
+    {
+     "video_id": "Afkxibm-ScM",
+     "channel": "Настоящее Время",
+     "bloc": "russian",
+     "orientation": "أمريكي حكومي",
+     "minutes": 5.803333333333333,
+     "published": "2026-12-15T15:02:12Z"
+    }
+   ]
+  },
+  {
+   "id": "535f4d89a9d5",
+   "title": "حفل تأبين وطني لغينيت كولينكا وجدل حضور التجمع الوطني",
+   "blocs": [
+    "french",
+    "russian"
+   ],
+   "orientations": 3,
+   "minutes": 34,
+   "channels": [
+    "BFMTV",
+    "CNEWS",
+    "Настоящее Время"
+   ],
+   "reach": 18.13,
+   "episodes": 4,
+   "videos": [
+    {
+     "video_id": "7GUn_NdZe6c",
+     "channel": "BFMTV",
+     "bloc": "french",
+     "orientation": "خاص (وسط)",
+     "minutes": 9.608333333333333,
+     "published": "2026-12-15T08:37:58Z"
+    },
+    {
+     "video_id": "nYuCB95rPK8",
+     "channel": "BFMTV",
+     "bloc": "french",
+     "orientation": "خاص (وسط)",
+     "minutes": 6.5,
+     "published": "2026-12-15T09:05:10Z"
+    },
+    {
+     "video_id": "qGCzB5siThU",
+     "channel": "CNEWS",
+     "bloc": "french",
+     "orientation": "يميني",
+     "minutes": 11.65,
+     "published": "2026-12-15T18:39:03Z"
+    },
+    {
+     "video_id": "Afkxibm-ScM",
+     "channel": "Настоящее Время",
+     "bloc": "russian",
+     "orientation": "أمريكي حكومي",
+     "minutes": 5.803333333333333,
+     "published": "2026-12-15T15:02:12Z"
+    }
+   ]
+  }
+ ],
+ "selection_issue": 2215
+}
