@@ -2342,6 +2342,12 @@ start/end offsets (`split_windows`، حتى `max_minutes`) وتعليمة `note`
 - **التشخيص:** خطأ حارس المدة يُلحق به `_short_detail`: مسارا الملف المضموم وإطاراته والمشاهد المختلفة، فيُعرف أكان القصر في الضمّ أم التمريرة الأخيرة.
 - `tests.helpers.load_config` يطفئهما؛ الاختبار `tests/test_youtube.py:test_reel_join_frames_178` (فيه ffmpeg حقيقي). `render_version` بلا تغيير.
 
+## شعار الزاوية 140 (قرار صاحب المشروع 17/12) — `config.yaml: reel.render.logo`
+
+عرض شعار الزاوية 140 بدل 168 (كان نحو خُمس عرض نافذة الكلام ويقترب من رأس المتحدث)، ويمينه وأعلاه كما هما فيبقى فراغه 16 بكسل عن حافتي
+النافذة. الشعار الكبير في الافتتاح والختام (`outro.logo_width` 315) بلا تغيير. `render_version` = 107 (للقادم فقط، S11). الاختبار
+`tests/test_youtube.py:test_reel_corner_logo_1712`.
+
 ## Retired paths
 
 - **«مقال» (`src/article.py`, label `مقال`, `.github/workflows/article.yml`) and «طلب» (`src/request.py`, label `طلب`
