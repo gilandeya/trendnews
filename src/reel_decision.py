@@ -18,6 +18,40 @@ def timings(script, cfg):
     return source, answer, round(reel_script.estimate_seconds(script, cfg), 6)
 
 
+def answer_limit(pace):
+    return float(pace.get("latest_answer_seconds", 20)) + max(0.0, float(pace.get("answer_grace_seconds", 5)))
+
+
+def repair_lead(draft, cfg):
+    """بعد المراجعة وقبل تخطيط المشاهد، احتفظ بالسؤال المنطوق مرة واحدة."""
+    from . import meta_script
+    script = draft["script"]
+    if not reel_script.is_v2(script) or not cfg.path("reel.script.pacing.enabled"):
+        return
+    scenes = script["scenes"]
+    if not scenes or scenes[0].get("kind") != "title_card":
+        return
+    shorter = meta_script.shorten_lead(script, cfg)
+    if shorter is not script:
+        draft.setdefault("warnings", []).append("اختُصرت عبارات تمهيدية زائدة قبل التحليل.")
+        draft["script"] = script = shorter
+        scenes = script["scenes"]
+    first = next((i for i, s in enumerate(scenes) if s.get("role") == "question"), None)
+    if first is None or first + 1 >= len(scenes) or any(s.get("role") not in ("context", "opening")
+                                                        for s in scenes[1:first]):
+        return
+    card, clip = scenes[first:first + 2]
+    hook = " ".join((scenes[0].get("text") or "").split())
+    if (not hook or hook != " ".join((card.get("text") or "").split())
+            or card.get("kind") != "narration" or card.get("q") is None
+            or clip.get("kind") != "clip" or clip.get("role") == "context" or clip.get("q") != card["q"]):
+        return
+    # لا نضع q على العنوان كي لا يُحسب عضوًا في لوحة المقاطع.
+    title = dict(scenes[0], hook_q=card["q"])
+    draft["script"] = dict(script, scenes=[title, *scenes[1:first], *scenes[first + 1:]])
+    draft.setdefault("warnings", []).append("أُزيل تكرار سؤال الهوك قبل الإجابة الأولى. بقيت الإجابات كاملة.")
+
+
 def findings(draft, cfg):
     """رموز مستقرة للقرار. الإيقاع التقريبي لا يخفف أي اعتراض على الدليل."""
     script = draft["script"]
@@ -50,17 +84,18 @@ def findings(draft, cfg):
         early = float(pace.get("first_source_seconds", 8))
         target = float(pace.get("first_answer_seconds", 15))
         latest = float(pace.get("latest_answer_seconds", 20))
-        grace = max(0.0, float(pace.get("answer_grace_seconds", 2)))
+        limit = answer_limit(pace)
         maximum = float(pace.get("max_total_seconds", 90))
         goal = float(pace.get("target_seconds", 85))
         if source is not None and source > early:
             add("first_source", f"أول مصدر عند {source:.1f} ث.", "warning", seconds=source, target=early)
-        if answer is not None and answer > min(target, latest + grace):
-            late = answer > latest + grace
-            msg = (f"تأخرت أول إجابة إلى {answer:.1f} ث، الحد مع الهامش {latest + grace:g} ث."
-                   if late else f"أول إجابة عند {answer:.1f} ث ضمن الهامش المقبول.")
+        if answer is not None and answer > min(target, limit):
+            late = answer > limit
+            msg = (f"تأخرت أول إجابة إلى {answer:.1f} ث، الحد مع الهامش {limit:g} ث."
+                   if late else f"أول إجابة عند {answer:.1f} ث. راجع إيقاع السياق قبل الاعتماد."
+                   if answer > latest else f"أول إجابة عند {answer:.1f} ث ضمن الوقت المقبول.")
             add("first_answer", msg, "block" if late else "warning", seconds=answer, target=target,
-                limit=latest + grace)
+                limit=limit)
         if total > min(goal, maximum):
             late = total > maximum
             msg = (f"اختصر السرد، المدة {total:.1f} ث، الحد {maximum:g} ث."
@@ -85,7 +120,9 @@ def retry_material(priv, draft):
                                  and r.get("original") and r.get("arabic"))
     unresolved.update(r["arabic"] for r in identities if r.get("decision") == "conflict" and r.get("arabic"))
     material = dict(priv, bites=[b for b in priv["bites"] if b.get("speaker") not in unresolved])
-    if any(row["severity"] == "block" and row["code"] in ("first_answer", "duration")
-           for row in draft.get("decision_findings") or []):
-        material.update(context=[], _trim_for_timing=True)
+    blockers = {row["code"] for row in draft.get("decision_findings") or [] if row["severity"] == "block"}
+    if blockers & {"first_answer", "duration"}:
+        material["context"] = []  # استبعاد مقتطفات التمهيد الاختيارية، مع بقاء شرح الراوي.
+    if "duration" in blockers:
+        material["_trim_for_timing"] = True  # لا تُنقص عدد المحللين بسبب تأخر البداية وحده.
     return material
