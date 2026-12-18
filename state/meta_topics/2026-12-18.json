@@ -155,7 +155,10 @@
      "minutes": 17.016666666666666,
      "published": "2026-12-17T22:45:01Z"
     }
-   ]
+   ],
+   "qa_requested_at": "2026-12-18T07:51:19.763762+00:00",
+   "selected_from": 2217,
+   "auto_editorial": true
   },
   {
    "id": "98a06e1758e1",
@@ -1245,5 +1248,5 @@
    ]
   }
  ],
- "selection_issue": 2217
+ "selection_issue": 2219
 }
