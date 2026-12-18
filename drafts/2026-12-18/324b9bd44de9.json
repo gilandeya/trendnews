@@ -1,0 +1,591 @@
+{
+  "id": "324b9bd44de9",
+  "created_at": "2026-12-18T16:35:04.976839+00:00",
+  "status": "pending",
+  "origin": "analysis",
+  "format": "reel",
+  "script_status": "ready",
+  "title": "تجاوز الكونغرس فيتو ترامب بشأن ملفات إبستين",
+  "event": "تجاوز الكونغرس فيتو ترامب بشأن ملفات إبستين",
+  "tier": 4,
+  "blocs": [
+    "arabic",
+    "english",
+    "persian",
+    "russian"
+  ],
+  "channels": [
+    "BBC News",
+    "CNN",
+    "DW News",
+    "Fox News",
+    "Iran International",
+    "RTVI",
+    "Дождь",
+    "Настоящее Время",
+    "الميادين"
+  ],
+  "agreement": "",
+  "score": 0,
+  "warnings": [
+    "⏱️ السياق 26 كلمة (الحد 25) فقُبل كما هو لأن المادة من اختيارك — راجعه",
+    "✏️ صيغ السؤال 1 ليتصل بالسياق: كان «هل يملك ترامب أي وسيلة لمنع نشر ملفات إبستين بعد تجاوز الفيتو؟» صار «هل يملك ترامب أي وسيلة لتعطيل هذا القانون النافذ؟»",
+    "✏️ صيغ السؤال 2 ليتصل بالسياق: كان «ما دلالة نتيجة تصويت الكونغرس الأمريكي على تجاوز فيتو ترامب؟» صار «ماذا يعني تصويت المشرعين ضد رئيس حزبهم للضحايا؟»",
+    "✏️ صيغ سؤال الهوك: كان «هل يملك ترامب أي وسيلة لمنع نشر ملفات إبستين بعد تجاوز الفيتو؟» صار «هل يستطيع ترامب منع نشر ملفات إبستين بعد تجاوز الفيتو؟»",
+    "أول مصدر عند 20.4 ث.",
+    "أول إجابة عند 20.4 ث. راجع إيقاع السياق قبل الاعتماد."
+  ],
+  "run_date": "2026-12-18",
+  "topic_date": "2026-12-18",
+  "arabic": {
+    "post_title": "هل يملك ترامب أي وسيلة لمنع نشر ملفات إبستين بعد تجاوز الفيتو؟",
+    "urgent": false,
+    "category": "تحليل"
+  },
+  "source": {
+    "link": "",
+    "publishers": [
+      "BBC News",
+      "CNN",
+      "DW News",
+      "Fox News",
+      "Iran International",
+      "RTVI",
+      "Дождь",
+      "Настоящее Время",
+      "الميادين"
+    ]
+  },
+  "source_videos": [],
+  "meta_topic_id": "873afc5877a0",
+  "meta_issue": null,
+  "hook_pick": 3,
+  "cost_qa": {
+    "claude": {
+      "claude-haiku-5-5": 0.00455,
+      "claude-sonnet-5": 0.03453,
+      "claude-opus-5-5": 0.02191
+    },
+    "gemini": 0.8275,
+    "proxy_bytes": 44613219
+  },
+  "editorial_date": "2026-12-18",
+  "cost_script_previous": {
+    "claude": {
+      "claude-sonnet-5": 0.6758,
+      "claude-haiku-5-5": 0.00666,
+      "claude-opus-5": 0.51749,
+      "claude-opus-5-5": 0.01514
+    },
+    "gemini": 0.6545000000000001
+  },
+  "editorial_note": "",
+  "clip_audit": {
+    "error": "",
+    "rows": [],
+    "library": 2
+  },
+  "speaker_identities": {
+    "4dcc21d6a47e": {
+      "original": "Scott Lucas",
+      "arabic": "سكوت لوكاس",
+      "source": "chyron",
+      "role": "أستاذ الدراسات الأمريكية بكلية دبلن الجامعية",
+      "decision": "sound"
+    },
+    "5ac8c5110c34": {
+      "original": "Danielle Bensky",
+      "arabic": "دانييل بينسكي",
+      "source": "chyron",
+      "role": "ناجية من انتهاكات جيفري إبستين",
+      "decision": "sound"
+    }
+  },
+  "event_review": {
+    "status": "reported",
+    "sources": [
+      {
+        "video_id": "lx-uA2Cu4M8",
+        "channel": "CNN",
+        "published": "2026-12-17T21:40:33Z"
+      },
+      {
+        "video_id": "imAegXtMcnI",
+        "channel": "DW News",
+        "published": "2026-12-17T22:15:15Z"
+      }
+    ],
+    "note": ""
+  },
+  "script_attempts": [
+    {
+      "attempt": 1,
+      "reasons": [
+        "السياق أطول من 25 كلمة (26)"
+      ]
+    }
+  ],
+  "headlines": [
+    "هل يستطيع ترامب منع نشر ملفات إبستين بعد تجاوز الفيتو؟"
+  ],
+  "headline_selected": 0,
+  "names_audit": [
+    {
+      "arabic": "ترامب",
+      "latin": "Trump"
+    },
+    {
+      "arabic": "جيفري إبستين",
+      "latin": "Jeffrey Epstein"
+    },
+    {
+      "arabic": "دونالد ترامب",
+      "latin": "Donald Trump"
+    },
+    {
+      "arabic": "إبستين",
+      "latin": "Epstein"
+    }
+  ],
+  "script": {
+    "version": 2,
+    "narrator": "female",
+    "title": "هل يستطيع ترامب منع نشر ملفات إبستين بعد تجاوز الفيتو؟",
+    "question": "هل تكفي قوة القانون وحدها لضمان وصول كل ملف إلى الضحايا؟",
+    "event": "",
+    "scenes": [
+      {
+        "kind": "title_card",
+        "text": "هل يستطيع ترامب منع نشر ملفات إبستين بعد تجاوز الفيتو؟"
+      },
+      {
+        "kind": "narration",
+        "role": "context",
+        "text": "صوّت مجلسا النواب والشيوخ الأمريكيان على تجاوز فيتو الرئيس دونالد ترامب لقانون يفرض نشر ملفات جيفري إبستين، وهو أول تجاوز لفيتو في ولايته الثانية."
+      },
+      {
+        "kind": "narration",
+        "role": "question",
+        "qrole": "",
+        "q": 0,
+        "text": "هل يملك ترامب أي وسيلة لتعطيل هذا القانون النافذ؟"
+      },
+      {
+        "kind": "clip",
+        "point_id": "4dcc21d6a47e",
+        "q": 0,
+        "stance": "",
+        "angle": "",
+        "repeats": false,
+        "video_url": "https://www.youtube.com/watch?v=imAegXtMcnI",
+        "start": 548.6,
+        "end": 564.2,
+        "speaker_name": "سكوت لوكاس",
+        "speaker_role": "أستاذ الدراسات الأمريكية بكلية دبلن الجامعية",
+        "speaker_verified": true,
+        "speaker_verified_from": "gemini",
+        "speaker_name_latin": "Scott Lucas",
+        "channel_display": "دويتشه فيله",
+        "channel_original": "DW News",
+        "quote_arabic": "في عالم ترامب قد يعتقد أن بإمكانه فعل ذلك، ولكن في عالم الواقع القائم على الدستور الأمريكي والعملية السياسية في الولايات المتحدة، بمجرد إسقاط الفيتو يصبح التشريع قانونًا نافذًا، ولا يمكن للرئيس محوه بمجرد التمني.",
+        "quote_original": "In Trump world, maybe he thinks he can. In the real world of the US Constitution and the US political process, once a veto is overridden, it becomes law, and the president cannot wish it away.",
+        "language": "en",
+        "video_published": "2026-12-17T22:15:15Z",
+        "relay": "",
+        "relay_source": "",
+        "exclusive": true,
+        "speaker_name_locked": "Scott Lucas",
+        "speaker_original_only": ""
+      },
+      {
+        "kind": "narration",
+        "role": "question",
+        "qrole": "",
+        "q": 1,
+        "text": "ماذا يعني تصويت المشرعين ضد رئيس حزبهم بالنسبة لها؟"
+      },
+      {
+        "kind": "clip",
+        "point_id": "5ac8c5110c34",
+        "q": 1,
+        "stance": "",
+        "angle": "",
+        "repeats": false,
+        "video_url": "https://www.youtube.com/watch?v=lx-uA2Cu4M8",
+        "start": 390.2,
+        "end": 402.8,
+        "speaker_name": "دانييل بينسكي",
+        "speaker_role": "ناجية من انتهاكات جيفري إبستين",
+        "speaker_verified": true,
+        "speaker_verified_from": "gemini",
+        "speaker_name_latin": "Danielle Bensky",
+        "channel_display": "سي إن إن",
+        "channel_original": "CNN",
+        "quote_arabic": "يبدو هذا نصرًا تاريخيًا لأسباب عديدة، لكنه كذلك تحديدًا لأن مشرعينا استمعوا إلى القصص الإنسانية من دون اعتبارات حزبية.",
+        "quote_original": "And this just feels like such a momentous win for so many reasons, but really just because our lawmakers are listening to the human stories without partisan views.",
+        "language": "en",
+        "video_published": "2026-12-17T21:40:33Z",
+        "relay": "",
+        "relay_source": "",
+        "exclusive": true,
+        "speaker_name_locked": "Danielle Bensky",
+        "speaker_original_only": ""
+      },
+      {
+        "kind": "question",
+        "text": "هل تكفي قوة القانون وحدها لضمان وصول كل ملف إلى الضحايا؟"
+      },
+      {
+        "kind": "outro"
+      }
+    ],
+    "trimmed": [],
+    "hook_quote": "بمجرد إسقاط الفيتو يصبح التشريع قانونًا نافذًا، ولا يمكن للرئيس محوه بمجرد التمني",
+    "narrator_voices": [
+      {
+        "id": "s7VusoUfleDWGRQNqsF6",
+        "name": "Woman2",
+        "gender": "female"
+      },
+      {
+        "id": "imSStoespHEDicyPMZ3i",
+        "name": "Man2",
+        "gender": "male"
+      }
+    ]
+  },
+  "editor_revision": {
+    "at": "2026-12-18T16:35:15.970172+00:00",
+    "applied": true,
+    "error": null,
+    "before": [
+      {
+        "category": "other",
+        "severity": "high",
+        "location": "body",
+        "original": "[5] ماذا يعني تصويت المشرعين ضد رئيس حزبهم للضحايا؟",
+        "fix": "ماذا يعني تصويت المشرعين ضد رئيس حزبهم بالنسبة لها؟",
+        "note": "السؤال [5] يطلب تحديدًا تفسير دلالة التصويت 'للضحايا'، لكن إجابة [6] (دانييل بينسكي) لا تتحدث عن الضحايا كمجموعة بل عن شعورها الشخصي بأنه نصر تاريخي وعن تقديرها لاستماع المشرعين للقصص الإنسانية بعيدًا عن الحزبية. هذا تعميم من تجربة فرد (شاهدة واحدة) على 'الضحايا' ككل، وهو ما تحظره التعليمات (لا تعمّم تجربة فرد على الجميع). يفضَّل سؤال لا يفترض إجابة جماعية.",
+        "sources": []
+      },
+      {
+        "category": "other",
+        "severity": "low",
+        "location": "body",
+        "original": "صوّت مجلسا النواب والشيوخ الأمريكيان على تجاوز فيتو الرئيس دونالد ترامب لقانون يفرض نشر مزيد من ملفات جيفري إبستين، وهو أول تجاوز لفيتو في ولايته الثانية.",
+        "fix": "صوّت مجلسا النواب والشيوخ الأمريكيان على تجاوز فيتو الرئيس دونالد ترامب لقانون يفرض نشر ملفات جيفري إبستين، وهو أول تجاوز لفيتو في ولايته الثانية.",
+        "note": "سطر السياق [2] يتجاوز حد 25 كلمة (26 كلمة) كما أشارت تنبيهات المسودة؛ يفضَّل تقصيره بحذف كلمة لإبقائه ضمن الحد.",
+        "sources": []
+      }
+    ],
+    "unresolved": []
+  },
+  "editor_review": {
+    "at": "2026-12-18T16:35:15.970172+00:00",
+    "applied": [],
+    "notes": [],
+    "error": null,
+    "searches": 0,
+    "search_skipped": null,
+    "speaker_unresolved": []
+  },
+  "decision_findings": [
+    {
+      "code": "first_source",
+      "severity": "warning",
+      "message": "أول مصدر عند 20.4 ث.",
+      "seconds": 20.374697,
+      "target": 8.0
+    },
+    {
+      "code": "first_answer",
+      "severity": "warning",
+      "message": "أول إجابة عند 20.4 ث. راجع إيقاع السياق قبل الاعتماد.",
+      "seconds": 20.374697,
+      "target": 15.0,
+      "limit": 25.0
+    }
+  ],
+  "decision_pass": 1,
+  "reel_quote": {
+    "status": "ready",
+    "tried": [
+      {
+        "name": "مونتسكيو",
+        "lang": "ar",
+        "reason": "لم يجد النموذج جملة تناسب"
+      },
+      {
+        "name": "ماكس فيبر",
+        "lang": "ar",
+        "reason": "لا صفحة"
+      },
+      {
+        "name": "ماكس فيبر",
+        "lang": "en",
+        "reason": "لم يجد النموذج جملة تناسب"
+      },
+      {
+        "name": "ميشيل فوكو",
+        "lang": "en",
+        "reason": "طول الاقتباس 37 كلمة خارج الحد"
+      },
+      {
+        "name": "هانا أرندت",
+        "lang": "ar",
+        "reason": "لا صفحة"
+      },
+      {
+        "name": "ألكسندر هاملتون",
+        "lang": "ar",
+        "reason": "لا صفحة"
+      }
+    ],
+    "candidates": 4,
+    "speaker_ar": "مونتسكيو",
+    "speaker_en": "Montesquieu",
+    "url": "https://en.wikiquote.org/wiki/Montesquieu",
+    "why": "تجاوز الكونغرس الأمريكي لفيتو الرئيس الأمريكي دونالد ترامب هو بالضبط سلطة تشريعية توقف سلطة تنفيذية.",
+    "quote": "To prevent this abuse, it is necessary that, by the arrangement of things, power shall stop power.",
+    "text_ar": "لمنع هذا التعسف، لا بد أن يكون ترتيب الأمور بحيث توقف السلطةُ السلطةَ.",
+    "lang": "en",
+    "fit": 3,
+    "cartoon": {
+      "path": "drafts/2026-12-18/324b9bd44de9-thinker.png",
+      "cost_usd": 0.043
+    }
+  },
+  "hook_cartoon": {
+    "status": "none",
+    "idea_ar": "ترامب يحاول إغلاق صندوق ملفات مغلق بقفل بينما الكونغرس (ممثلًا بمبنى الكابيتول) يمسك المفتاح الذي فتح القفل بالفعل بعد تجاوز الفيتو",
+    "basis_ar": "1",
+    "prompt_en": "A political cartoon scene. On the left, US President Donald Trump, recognizable caricature, formal suit, stands with both hands pressed against a large closed filing box/safe labeled with no text, trying physically to push it shut or hold it closed, his face strained with effort. The box already has its lid cracked open with papers visible spilling slightly out, symbolizing the Epstein files law already in effect. On the right, a stylized US Capitol building dome (representing Congress) stands solid and still, with a large ornate key lying at its base on the ground, the key having already turned in the lock visible on the box - implying the override already happened and the law is now enacted. Between Trump and the Capitol dome there is a visible tension: Trump pushes against the box but cannot close it, the box resists, papers slightly visible through the gap, no one pulling triumphantly, just a frozen tense standoff. Clean minimal background, no decorative symbols, no text or numbers anywhere in the image.",
+    "relations": [
+      {
+        "a_ar": "ترامب",
+        "verb_ar": "يحاول إغلاق",
+        "b_ar": "صندوق الملفات",
+        "basis": [
+          1
+        ],
+        "accusatory": true
+      },
+      {
+        "a_ar": "قبة الكابيتول",
+        "verb_ar": "فتحت القفل بمفتاحها (الفيتو تم تجاوزه)",
+        "b_ar": "صندوق الملفات",
+        "basis": [
+          1
+        ],
+        "accusatory": false
+      }
+    ],
+    "model": "gemini-3.1-flash-image",
+    "scene_pieces": [
+      {
+        "name_ar": "ترامب",
+        "element_en": "Donald Trump pushing with both hands against a large box that is already slightly open, straining to close it",
+        "trigger_ar": "ترامب",
+        "enter": "left",
+        "z": 3
+      },
+      {
+        "name_ar": "صندوق الملفات",
+        "element_en": "A large filing box/safe with its lid cracked open and papers slightly spilling out",
+        "trigger_ar": "ملفات",
+        "enter": "bottom",
+        "z": 2
+      },
+      {
+        "name_ar": "قبة الكابيتول",
+        "element_en": "A stylized US Capitol dome standing solid, representing Congress",
+        "trigger_ar": "الفيتو",
+        "enter": "right",
+        "z": 1
+      },
+      {
+        "name_ar": "المفتاح على الأرض",
+        "element_en": "An ornate key lying on the ground at the base of the Capitol dome, already turned",
+        "trigger_ar": "تجاوز",
+        "enter": "bottom",
+        "z": 1
+      }
+    ],
+    "reading": {
+      "reading": "رجل بشعر أشقر مميز (يشبه شخصية سياسية أمريكية معروفة) يدفع خزنة حديدية متشققة تخرج منها أوراق بعيدًا عن مبنى الكابيتول (مبنى الكونغرس الأمريكي)، بينما يظهر مفتاح كبير ملقى على الأرض أمام المبنى، مما يوحي بأنه يحاول إبعاد أسرار أو وثائق عن المبنى ومنع الوصول إليها رغم وجود المفتاح.",
+      "unknown": "لا يظهر في الرسم ما هي الوثائق أو الأسرار الموجودة داخل الخزنة تحديدًا، ولا من يملك المفتاح أو من سيستخدمه.",
+      "verdict": "contradicts",
+      "reason": "لم تُثبت مطابقة أدوار الأطراف للمادة. المشاهد يرى ترامب يحاول إبعاد الخزنة بعيدًا عن الكابيتول والمفتاح ملقى على الأرض بلا مالك واضح، بينما الفكرة تحدد أن الكابيتول هو من فتح القفل فعلاً بمفتاحه؛ هذا الغموض في من يملك المفتاح ومن فتح القفل يجعل المشاهد لا يدرك أن الكونغرس قد أنجز الفتح بالفعل وأن محاولة ترامب متأخرة وعبثية.",
+      "direction": "unsupported",
+      "attempts": 1
+    },
+    "cost_usd": 0.0432,
+    "error": "استُبعد الرسم قبل فصل الطبقات لعدم إثبات مطابقته للمادة. لم تُثبت مطابقة أدوار الأطراف للمادة. المشاهد يرى ترامب يحاول إبعاد الخزنة بعيدًا عن الكابيتول والمفتاح ملقى على الأرض بلا مالك واضح، بينما الفكرة تحدد أن الكابيتول هو من فتح القفل فعلاً بمفتاحه؛ هذا الغموض في من يملك المفتاح ومن فتح القفل يجعل المشاهد لا يدرك أن الكونغرس قد أنجز الفتح بالفعل وأن محاولة ترامب متأخرة وعبثية."
+  },
+  "reel_bg": {
+    "url": "",
+    "kind": "none",
+    "publisher": "",
+    "judged": true,
+    "rejected": [
+      {
+        "url": "https://www.aljazeera.net/wp-content/uploads/2026/12/afp_6b244712ed97-1797539602.jpg?resize=1544,1029&quality=65",
+        "shows": "تمثالان برونزيان لرجلين يتصافحان أمام قبة الكابيتول الأمريكي",
+        "reason": "الصورة تُظهر تمثالين لرجلين يتصافحان أمام الكابيتول، ولا تُظهر ترامب بشكل مباشر ولا موضوع ملفات إبستين، فهي لا تطابق الحدث بوضوح."
+      },
+      {
+        "url": "https://imgs.search.brave.com/iCgzx0Plvxk9C1crEqkYRIgYgmATvIKlh_-TThr1pCg/rs:fit:500:0:1:0/g:ce/aHR0cHM6Ly93d3cu/YWxqYXplZXJhLm5l/dC93cC1jb250ZW50/L3VwbG9hZHMvMjAy/Ni8xMi9hZnBfNmIy/NDQ3MTJlZDk3LTE3/OTc1Mzk2MDIuanBn/P3Jlc2l6ZT0xNTQ0/LDEwMjkmcXVhbGl0/eT02NQ",
+        "shows": "تمثالان برونزيان لرجلين يتصافحان أمام قبة مبنى الكابيتول الأمريكي",
+        "reason": "الصورة تُظهر تمثالين لشخصين يتصافحان، لا علاقة مباشرة لها بملفات إبستين أو تجاوز الفيتو؛ قد تُفهم كإشارة لشخصيات محددة دون سياق للخبر، ولا تُظهر موضوع الريل."
+      },
+      {
+        "url": "https://www.ajnet.me/wp-content/uploads/2026/12/afp_6b244712ed97-1797539602.jpg?resize=1544,1029&quality=65",
+        "shows": "تمثالان برونزيان لرجلين يتصافحان أمام قبة مبنى الكونغرس الأمريكي",
+        "reason": "الصورة تُظهر تمثالين لشخصين يتصافحان أمام الكابيتول، وليست لها علاقة مباشرة بملفات إبستين أو بتجاوز الفيتو؛ ولا تُظهر الأطراف المعنية بالخبر بشكل واضح."
+      }
+    ]
+  },
+  "hook_candidates": [
+    {
+      "video_id": "uUDM1Ex2HoQ",
+      "title": "Senate voting to override Trump veto of Epstein act",
+      "channel": "ABC News",
+      "views": 248760,
+      "duration": 445,
+      "published": "2026-12-17T19:07:59Z",
+      "views_per_hour": 11565.1,
+      "gemini": {
+        "start": 15,
+        "end": 25,
+        "impact": 1,
+        "desc": "لقطة مباشرة من داخل قاعة مجلس الشيوخ الأمريكي أثناء جلسة التصويت لتجاوز فيتو ترامب"
+      }
+    },
+    {
+      "video_id": "I7YaLSmvqfQ",
+      "title": "Details on House and Senate override of Trump veto on Epstein files bill",
+      "channel": "CBS News",
+      "views": 223048,
+      "duration": 386,
+      "published": "2026-12-17T19:44:07Z",
+      "views_per_hour": 10668.4,
+      "gemini": {
+        "start": 26,
+        "end": 32,
+        "impact": 1,
+        "desc": "مشهد عام لقاعة مجلس الشيوخ الأمريكي أثناء جلسة التصويت لتجاوز الفيتو الرئاسي."
+      }
+    },
+    {
+      "video_id": "VOpYxEg5TUY",
+      "title": "Senate votes to override Trump's veto of bipartisan Epstein bill | Special Report",
+      "channel": "CBS News",
+      "views": 471948,
+      "duration": 452,
+      "published": "2026-12-17T19:08:12Z",
+      "views_per_hour": 21944.9
+    },
+    {
+      "video_id": "FGBQSeBGmVs",
+      "title": "BREAKING: Senate and House override Trump's veto of Epstein files bill",
+      "channel": "NBC News",
+      "views": 287642,
+      "duration": 734,
+      "published": "2026-12-17T19:43:06Z",
+      "views_per_hour": 13746.8
+    }
+  ],
+  "hook_search": {
+    "attempts": [
+      {
+        "broad": false,
+        "window": [
+          "2026-12-16T00:00:00Z",
+          "2026-12-20T00:00:00Z"
+        ],
+        "queries": [
+          {
+            "query": "مجلس النواب يصوت على ملفات إبستين",
+            "raw": 30,
+            "channel_ok": 2
+          },
+          {
+            "query": "Congress votes override Trump veto Epstein files",
+            "raw": 30,
+            "channel_ok": 10
+          },
+          {
+            "query": "Capitol Hill lawmakers vote Epstein files bill",
+            "raw": 30,
+            "channel_ok": 6
+          }
+        ],
+        "duration_ok": 18,
+        "judged_ok": 18,
+        "rejected_channels": [
+          "WGRZ-TV",
+          "Elizabeth Cronise McLaughlin",
+          "New York Post",
+          "40/29 News",
+          "Nick's Thoughts",
+          "USA TODAY",
+          "Dave Jorgenson",
+          "KVUE"
+        ]
+      }
+    ],
+    "gemini_vet": {
+      "checked": 4,
+      "ok": 2,
+      "rejected": [
+        {
+          "video_id": "VOpYxEg5TUY",
+          "reason": "الفيديو عبارة عن تغطية إخبارية تعتمد على المذيع في الأستوديو والشاشات المنقسمة مع المراسلين، ولم تتضمن أي لقطة ميدانية كاملة الإطار لمدة 3 ثوانٍ متصلة."
+        },
+        {
+          "video_id": "FGBQSeBGmVs",
+          "reason": "الفيديو عبارة عن تغطية إخبارية من داخل الأستوديو ومداخلات للمراسلين مع لقطات لقاعة مجلس الشيوخ مغطاة بأشرطة إخبارية عريضة دون وجود مشاهد ميدانية خالية من المذيع"
+        }
+      ],
+      "errors": 0,
+      "cost": 0.0652
+    },
+    "picked": [
+      "uUDM1Ex2HoQ",
+      "I7YaLSmvqfQ",
+      "VOpYxEg5TUY",
+      "FGBQSeBGmVs"
+    ]
+  },
+  "broll_plan": [
+    {
+      "scene": 1,
+      "sentence": 0,
+      "text": "صوّت مجلسا النواب والشيوخ الأمريكيان على تجاوز فيتو الرئيس دونالد ترامب لقانون يفرض نشر ملفات جيفري إبستين، وهو أول تجاوز لفيتو في ولايته الثانية.",
+      "visual": ""
+    },
+    {
+      "scene": 2,
+      "sentence": 0,
+      "text": "هل يملك ترامب أي وسيلة لتعطيل هذا القانون النافذ؟",
+      "visual": ""
+    },
+    {
+      "scene": 4,
+      "sentence": 0,
+      "text": "ماذا يعني تصويت المشرعين ضد رئيس حزبهم بالنسبة لها؟",
+      "visual": ""
+    }
+  ],
+  "cost_script": {
+    "claude": {
+      "claude-opus-5": 0.17826,
+      "claude-haiku-5-5": 0.00245,
+      "claude-sonnet-5": 0.30434,
+      "claude-opus-5-5": 0.00995
+    },
+    "gemini": 0.1514
+  },
+  "review_issue": 2227,
+  "stage2_issue": 2227
+}
