@@ -183,7 +183,7 @@ def choose(topic: dict, priv: dict, cfg) -> tuple[dict, str]:
         shared = set().union(*(_terms(priv["questions"][i - 1]["text"]) for i, _ in chosen))
         return bool((_terms(priv["questions"][row[0] - 1]["text"]) & shared) - _terms(topic.get("title")))
 
-    if timed and topic.get("_repair"):
+    if timed and priv.get("_trim_for_timing"):
         maximum = minimum
     while len(chosen) < maximum:
         options = [row for row in candidates if fits(chosen + [row]) and

@@ -646,6 +646,16 @@ def prune_old_reels(cfg, reels_dir: Path | None = None, today=None) -> dict:
         # لا أقل من 30 يومًا: أقصر من ذلك قد يحذف ريلًا لم يُراجَع بعد
         keep = max(30, int(rc.get("keep_days", 30)))
         now = today or datetime.now(timezone.utc).date()
+        cache = base / "_sentence_audio"
+        if not cache.is_symlink():
+            for entry in cache.glob("*.mp3"):
+                if not re.fullmatch(r"[0-9a-f]{64}\.mp3", entry.name) or entry.is_symlink():
+                    continue
+                try:
+                    if (now - datetime.fromtimestamp(entry.stat().st_mtime, timezone.utc).date()).days > keep:
+                        entry.unlink()
+                except OSError:
+                    continue
         statuses = set(rc.get("keep_statuses") or [])
         protected = set()
         for p in store.DRAFTS_DIR.glob("*/*.json"):
@@ -5798,12 +5808,24 @@ def judge_same_person(a: str, a_original: str, b: str, b_original: str, cfg, cli
     raise RuntimeError("رد بلا أداة")
 
 
+def _same_original(left, right):
+    import unicodedata
+
+    def key(name):
+        return " ".join(unicodedata.normalize("NFC", name).casefold().split())
+
+    return bool(key(left)) and key(left) == key(right)
+
+
 def same_person(name_arabic: str, name_original: str, speaker_text: str, cfg, scene: dict | None = None) -> bool | None:
     """speaker_matches ثم حكم نموذج حين تقول المقارنة الحرفية «مختلفان» (ريل 5a0f331d2847، 4/12): «آدم كليتش» في السيناريو و«آدم كليج»
     عند Gemini (Kılıç بنقلين) عُدّا شخصين فحُذف المقطع، وقبله «باسطوخوف/باستوخوف» و«ظافر يشيل غول/ظفر يشيلغول» — كل حادثة أضافت قاعدة
     حروف والنقل الأجنبي لا تحصره قواعد. القاعدة الحرفية تبقى أولًا (مجانية، وما تقبله يُقبل)، ولا يُسأل النموذج إلا قبل حذف: «same» وحده
     يقلب الحكم، و«different» و«unsure» والعطل يُبقيان الحذف (نسبة الكلام إلى غير صاحبه أسوأ من نقص إجابة). الحكم يُحفظ للزوج في
     العملية فلا يُسأل مرتين. chyron.same_person.enabled: false ← speaker_matches كما هو."""
+    locked = (scene or {}).get("speaker_name_locked")
+    if locked and name_original and _same_original(locked, name_original):
+        return True
     base = speaker_matches(name_arabic, name_original, speaker_text, cfg)
     jc = cfg.path("reel.render.chyron.same_person") or {}
     if base is not False or not jc.get("enabled"):
@@ -8667,6 +8689,12 @@ def _relabel(i: int, script: dict, run: list, clips: dict, speakers: dict, new: 
     if any(p.get("is_host") and same(new["name_arabic"], new["name_original"], p.get("name_arabic") or p.get("name_original") or "")
            for p in roster):
         return {**fail, "reason_key": "drop_relabel_host"}
+    if locked := scene.get("speaker_name_locked"):
+        if _same_original(locked, new.get("name_original") or ""):
+            speakers.setdefault(str(i), {"accepted": False}).pop("mismatch", None)
+            return None
+        # لا تستبدل قائلًا وثّقه المصدر بمقترح آلي أثناء التركيب.
+        return {**fail, "reason_key": "drop_relabel_conflict"}
     # (أ) اسم القائل القديم منطوق في الريل: تصحيح القائل خلف ظهر نص يسمّيه لا يكفي، يُراجَع
     skip = _speaker_words(" ".join(cfg.path("reel.render.chyron.unnamed_words", []) or []))
     # الاسم وحده: «منيف الحربي، كاتب ومحلل سياسي من الرياض» ← ما قبل الفاصلة، وإلا لحجبت مدينةٌ أو صفةٌ في الراوي («الرياض») التصحيحَ
@@ -10554,6 +10582,12 @@ def _assemble(script: dict, clips: dict, cfg, deps: Deps, tmp: Path, voice: str,
             dur = _timed_scene(frames, audio, out, cfg, deps, tmp, tail, lead)
         else:
             continue
+        if (meta is not None and scene.get("kind") == "clip" and scene.get("role") != "context"
+                and "analysis_slot" not in meta):
+            intro = 0.0
+            if kind == "panel" and not seq and len(members) > 1 and not on_bg:
+                intro = float(cfg.path("reel.render.panel.intro", 0))
+            meta["analysis_slot"] = (len(scene_files), intro)
         scene_files.append(out)
         kinds.append(kind)
         durs.append(dur)
@@ -10986,7 +11020,20 @@ RENDER_META_KEYS = (("render_roster", "roster"), ("render_roster_source", "roste
                     ("render_context_rebuild", "context_rebuild"), ("render_library_trusted", "library_trusted"),
                     ("render_screen_check", "screen_check"))
 RENDER_KEYS = tuple(k for k, _ in RENDER_META_KEYS) + ("render_exact_selfcheck", "render_budget", "render_timing", "render_sfx",
-                                                       "render_join")
+                                                       "render_join", "render_answer_start")
+
+
+def _record_analysis_time(draft, slot, join_info, cfg, notes):
+    """زمن بداية لوحة الإجابة بعد قياس ملفات المشاهد والتداخل، دون تخمين بداية أول كلمة."""
+    index, intro = slot
+    starts = join_info.get("starts") or []
+    if not 0 <= index < len(starts):
+        return
+    seconds = round(starts[index] + intro, 2)
+    draft["render_answer_start"] = seconds
+    pace = cfg.path("reel.script.pacing") or {}
+    if pace.get("enabled") and seconds > float(pace.get("latest_answer_seconds", 20)):
+        notes.append(f"⏱️ يبدأ مقطع التحليل الأول في الفيديو عند {seconds:.1f} ث.")
 
 
 def _saved_render_fields(draft: dict, speaker_meta: dict) -> dict:
@@ -11021,6 +11068,11 @@ def _render(path: Path, draft: dict, cfg, deps: Deps, reels_dir: Path, tmp: Path
     if not script.get("scenes"):
         raise RuntimeError("لا سيناريو معتمد")
     notes = notes if notes is not None else []
+    if draft.get("speaker_identities"):
+        from . import reel_identity
+        reel_identity.restore(draft, cfg)
+        if problems := list(reel_identity.concerns(draft)):
+            raise RuntimeError("، ".join(problems))
     deps.speaker_names = tuple(s["speaker_name"] for s in script["scenes"] if s.get("speaker_name"))
     stage_mark("clips")
     clips, drops, approx_found = _fetch_clips(script, draft, cfg, deps, tmp, notes)
@@ -11068,6 +11120,8 @@ def _render(path: Path, draft: dict, cfg, deps: Deps, reels_dir: Path, tmp: Path
     join_info: dict = {}
     stage_mark("join")
     joined = _join(scene_files, kinds, durs, cfg, deps, tmp, join_info)
+    if draft.get("editorial_date") and speaker_meta.get("analysis_slot"):
+        _record_analysis_time(draft, speaker_meta["analysis_slot"], join_info, cfg, notes)
     if join_info.get("join_fallback"):
         # تشغيلة 178: الضمّ بالانتقالات قصر فأُعيد بلا انتقالات؛ يُحفظ ويُكتب فيُعرف لماذا خلا الريل من التلاشي
         draft["render_join"] = {**join_info["join_fallback"],
@@ -11806,6 +11860,11 @@ def main(argv: list[str] | None = None) -> int:
         if not args.skip_qa:
             from . import meta_qa
             meta_qa.process_safe(cfg)
+        try:
+            from . import reel_recovery
+            reel_recovery.process(cfg)
+        except Exception:
+            log.exception("تعذّرت معالجة طلبات إعادة المراجعة")
         try:
             from . import reel_editorial
             reel_editorial.process_pending(cfg)

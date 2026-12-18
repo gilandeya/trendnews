@@ -10,6 +10,9 @@ from tempfile import NamedTemporaryFile
 
 def synthesize(provider, request, generate):
     directory = os.environ.get("TRENDNEWS_REEL_AUDIO_CACHE")
+    if directory is None and os.environ.get("TRENDNEWS_REELS_DIR"):
+        # جذر خاص صريح في عامل التركيب. لا تستخدم state/reels العام افتراضيًا.
+        directory = Path(os.environ["TRENDNEWS_REELS_DIR"]) / "_sentence_audio"
     if not directory:
         return generate()
     identity = json.dumps([provider, request], sort_keys=True, ensure_ascii=False).encode()

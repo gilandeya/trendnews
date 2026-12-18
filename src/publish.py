@@ -1311,9 +1311,9 @@ def approve_reel_scripts(issue_number: int, reel_ids: list[str], body: str, cfg,
         if (d.get("editorial_date") and d.get("meta_topic_id") and not d.get("decision_pass")
                 and ((d.get("event_review") or {}).get("note")
                      or any("لم تتأكد مطابقة صوت" in w for w in d.get("warnings") or []))):
-            from . import reel_editorial
+            from . import reel_recovery
             blocked.append(did)
-            lines.append(reel_editorial.replace_pending(path, d, issue_number, cfg))
+            lines.append(reel_recovery.request(path, d, issue_number, cfg))
             continue
         # ملاحظة على عنوان بديل لم يُختر لا تمنع (Issue #1541)؛ غير المعلَّم = الأول
         script, warnings = d["script"], []
@@ -1321,7 +1321,11 @@ def approve_reel_scripts(issue_number: int, reel_ids: list[str], body: str, cfg,
             script, warnings = reel_script.apply_lines(d["script"], blocks[did], texts)
         checked = d
         if d.get("editorial_date"):
-            from . import reel_council
+            from . import reel_council, reel_identity
+            if issues := list(reel_identity.concerns(dict(d, script=script))):
+                lines.append("⚠️ " + "، ".join(issues))
+                blocked.append(did)
+                continue
             # أعد فحص السطور المعدلة مع إبقاء كل اعتراضات المحرر المستقلة.
             report = d.get("editor_review") or {}
             notes = [n for n in report.get("notes") or [] if not n.get("story_check")]

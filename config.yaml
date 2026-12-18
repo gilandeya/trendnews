@@ -2683,6 +2683,7 @@ reel:
       preferred_clip_seconds: 16
       transition_reserve_seconds: 12
       latest_answer_seconds: 20
+      answer_grace_seconds: 2   # هامش تقدير زمن بدء التحليل قبل تسجيل الصوت فقط
       max_total_seconds: 90
     # مقطع لا يطابق كلامُه المحفوظ صوتَه (تفريغ الجمع، bite_audio؛ أول تشغيل: 4 من 5 كانت ترجمة يوتيوب الإنجليزية لكلام تركي) لا يدخل الريل
     exclude_audio_no_match: true

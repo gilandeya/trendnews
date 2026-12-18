@@ -4,41 +4,80 @@ import logging
 import os
 from datetime import datetime, timedelta, timezone
 
-from . import meta_qa, meta_script, meta_topics, notify, reel_board, reel_window, review, store, youtube_publish
+from . import (costs, meta_qa, meta_script, meta_topics, notify, reel_board, reel_checkpoint, reel_window,
+               review, store, youtube_publish)
 
 log = logging.getLogger(__name__)
 
 
-def pause(topic, reason):
+def pause(topic, reason, *, retryable=True):
     """لا تكرر طلبًا مدفوعًا فشل حتى يعيد المحرر طلبه."""
     topic["editorial_error"] = reason
     if topic.get("selected_from"):
         try:
-            review.comment(topic["selected_from"], f"⚠️ {topic['title']} — {reason}\n"
-                           "لإعادة المحاولة افتح هذه القضية مجددًا، وعلّم الموضوع وأعد وضع approved.")
+            hint = "\nلإعادة المحاولة افتح هذه القضية مجددًا، وعلّم الموضوع وأعد وضع approved." if retryable else ""
+            review.comment(topic["selected_from"], f"⚠️ {topic['title']} — {reason}{hint}")
         except Exception:
             log.exception("تعذّر إبلاغ المحرر بتوقف الموضوع %s", topic["id"])
 
 
 def _write(topic, data, cfg, client):
-    priv = json.loads(meta_qa.private_path(topic["id"]).read_text(encoding="utf-8"))
+    source = meta_qa.private_path(topic["id"])
+    priv = json.loads(source.read_text(encoding="utf-8"))
     if (priv.get("topic_id"), priv.get("date")) != (topic["id"], data["date"]):
         raise ValueError("ملف المقاطع لا يطابق الموضوع والإصدار")
+    material = reel_checkpoint.material_key(topic, data["date"], priv)
     eligible = {b["bite_id"] for b in priv["bites"] if reel_window.bite_eligible(b, data["date"])}
     for q in priv["questions"]:
         q["answers"] = [a for a in q["answers"] if a.get("bite_id") in eligible]
-    from . import costs, reel_decision
-    draft, result = _attempt(topic, data, priv, cfg, client)
-    if result["status"] == "blocked":
-        retry = dict(topic, _repair=draft["decision_problems"], _previous_cost=costs.merge(
-            draft.get("cost_script_previous"), draft.get("cost_script")))
-        draft, result = _attempt(retry, data, reel_decision.retry_material(priv, draft), cfg, client)
+    from . import reel_decision
+    did = meta_script.build_draft(topic, data, topic["title"])["id"]
+    key = reel_checkpoint.fingerprint(material, cfg)
+    journal = reel_checkpoint.Journal(reel_checkpoint.private_file(source, did), material, key)
+    attempts = sum(a["key"] == key for a in journal.data.get("attempts", []))
+    if attempts >= 2 and journal.data.get("key") != key:
+        pause(topic, "استُنفدت محاولات هذه المادة. نحتاج مصدرًا جديدًا أو تغييرًا في القواعد.", retryable=False)
+        return None
+    if journal.data.get("key") == key:
+        if journal.data.get("stopped"):
+            pause(topic, journal.data["stopped"], retryable=False)
+            return None
+        draft, result = journal.data["draft"], journal.data["result"]
+        if result["status"] == "interrupted" and attempts < 2:
+            draft, result = _run_attempt(topic, data, priv, cfg, client, journal)
+    else:
+        if resumed := journal.resume_timing(cfg, client):
+            return resumed
+        draft, result = _run_attempt(topic, data, priv, cfg, client, journal)
+    if result["status"] == "blocked" and sum(a["key"] == key for a in journal.data["attempts"]) < 2:
+        retry = dict(topic, _repair=draft["decision_problems"])
+        material_retry = reel_decision.retry_material(priv, draft)
+        if material_retry == priv and draft.get("script"):
+            from . import reel_script
+            retry["_prior_lines"] = reel_script.editable_lines(draft["script"])
+        draft, result = _run_attempt(retry, data, material_retry, cfg, client, journal)
     if result["status"] != "ready":
         reason = result["reason"] if result["status"] == "blocked" or not draft else (
             "لم تدعم الإجابات الهوك البديل." if draft.get("title_gap") else "لم يجتز النص فحوص الكتابة.")
-        pause(topic, "توقفت الكتابة قبل إنتاج الرسم والتركيب. " + reason[:450])
+        journal.data["stopped"] = ("توقفت الكتابة قبل إنتاج الرسم والتركيب. " + reason[:450] +
+                                   " لن تتكرر الكتابة بالمادة والقواعد نفسيهما.")
+        journal.save()
+        pause(topic, journal.data["stopped"], retryable=False)
         return None
     return draft
+
+
+def _run_attempt(topic, data, priv, cfg, client, journal):
+    previous = journal.total(topic.get("_previous_cost"))
+    usage = {}
+    try:
+        with costs.stage(usage, "cost"):
+            draft, result = _attempt(dict(topic, _previous_cost=previous), data, priv, cfg, client)
+    except Exception:
+        journal.record({}, dict(status="interrupted", reason="توقفت محاولة الكتابة إثر عطل تقني."), usage.get("cost", {}))
+        raise
+    journal.record(draft, result, draft.get("cost_script") or usage.get("cost", {}))
+    return draft, result
 
 
 def _attempt(topic, data, priv, cfg, client):
@@ -79,7 +118,16 @@ def prepare(topic, data, cfg, client=None):
         body = youtube_publish.build_review_body([draft], os.getenv("GITHUB_REPOSITORY", ""),
                                                  os.getenv("GITHUB_REF_NAME", "main"), cfg)
         template = meta_script._texts(cfg).get("issue_title", "🎬 سيناريو: {title}")
-        number = review.create_issue(template.format(title=title), body, labels=["youtube-review"])["number"]
+        # قد يكون GitHub قبل الطلب السابق قبل انقطاع الاتصال وحفظ رقمه.
+        marker = f"<!-- draft:{did} -->"
+        if os.getenv("GITHUB_TOKEN"):
+            matches = [i["number"] for i in review.list_open_issues("youtube-review", limit=100)
+                       if marker in (i.get("body") or "") and i.get("user", {}).get("login") == "github-actions[bot]"]
+            if len(matches) > 1:
+                raise ValueError("قضايا مراجعة مكررة للمسودة")
+            number = next(iter(matches), None)
+        if not number:
+            number = review.create_issue(template.format(title=title), body, labels=["youtube-review"])["number"]
         store.update_draft(path, review_issue=number, stage2_issue=number)
     topic.update(script_issue=number, script_draft=did)
     notify.say("script_ready", cfg, number, title=title)
@@ -89,18 +137,22 @@ def replace_pending(path, draft, issue_number, cfg):
     """مسودة قديمة موقوفة. أنشئ مراجعة جديدة بمعرّف مستقل دون اعتماد النسختين."""
     if draft.get("review_issue") != issue_number or draft.get("status") != "pending":
         return "تعذرت مطابقة القضية بالمسودة المعلقة."
-    if draft.get("repair_stopped"):
-        return draft["repair_stopped"]
     data = meta_topics._load_public(draft["editorial_date"])
     topic = next((t for t in (data or {}).get("topics", [])
                   if t.get("id") == draft.get("meta_topic_id")), None)
     if not topic or topic.get("script_draft") != draft["id"] or topic.get("script_issue") != issue_number:
         return "لا تطابق المسودة أحدث مراجعة للموضوع."
-    from . import costs
+    source = meta_qa.private_path(topic["id"])
+    material = None
+    if source.is_file():
+        material = reel_checkpoint.material_key(topic, data["date"], json.loads(source.read_text(encoding="utf-8")))
+    key = reel_checkpoint.fingerprint(material, cfg)
+    if draft.get("repair_stopped") and draft.get("repair_key") == key:
+        return draft["repair_stopped"]
     retry = dict(topic, script_redo=int(topic.get("script_redo") or 0) + 1,
                  _previous_cost=costs.merge(draft.get("cost_script_previous"), draft.get("cost_script")))
-    for key in ("script_issue", "script_draft", "editorial_error", "selected_from"):
-        retry.pop(key, None)
+    for field in ("script_issue", "script_draft", "editorial_error", "selected_from"):
+        retry.pop(field, None)
     try:
         prepare(retry, data, cfg)
     except Exception:
@@ -109,7 +161,7 @@ def replace_pending(path, draft, issue_number, cfg):
             return "تعذر الاتصال أثناء الإصلاح. بقيت المسودة دون تركيب. أعد الوسم للمحاولة مجددًا."
     if not retry.get("script_issue"):
         reason = retry.get("editorial_error") or "تعذر إنشاء مراجعة بديلة. بقيت النسخة محفوظة بلا تركيب."
-        store.update_draft(path, repair_stopped=reason)
+        store.update_draft(path, repair_stopped=reason, repair_key=key)
         return reason
     topic.update(script_issue=retry["script_issue"], script_draft=retry["script_draft"],
                  script_redo=retry["script_redo"])

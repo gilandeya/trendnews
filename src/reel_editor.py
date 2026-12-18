@@ -8,7 +8,7 @@ from __future__ import annotations
 from datetime import datetime
 from typing import Any
 
-from . import editor, reel_council, reel_script
+from . import editor, reel_council, reel_identity, reel_script
 
 
 def _create(client, **kwargs):
@@ -59,6 +59,9 @@ class ReelAdapter(editor.Adapter):
     def context_lines(self, draft: dict, ctx: dict) -> list[str]:
         lines = ["المنشور سيناريو ريل: h1 هو العنوان على الشاشة، وسطور [n] هي كلام الراوي وسؤال الختام."]
         script = draft.get("script") or {}
+        if draft.get("speaker_identities"):
+            lines.append("الأسماء الأجنبية في شريط التعريف من المصدر نفسه. عند غياب تعريب موثوق يجوز عرض الأصل مع "
+                         "الصفة العربية. لا تخمن تهجئة أو تُعد تعذّر التعريب وحده عيبًا في الهوية. استخدم الصفة في السرد.")
         if reel_script.is_v2(script):
             lines.extend(reel_council.scope_lines(draft))
             lines.append("راجع النص بعد تغييراتك أيضًا. تأكد أن إجابة واحدة على الأقل تسند علاقة السبب بالنتيجة في الهوك، "
@@ -150,6 +153,9 @@ def run(draft: dict, ctx: dict, cfg: Any, client=None, now: datetime | None = No
     """نقطة الدخول: لا ترفع أبدًا. `_create` تُقرأ من هذه الوحدة وقت النداء ليبقى تزييفها ممكنًا."""
     review = editor.run(draft, ADAPTER, ctx, cfg, client, now, create=_create)
     if draft.get("editorial_date"):
+        for problem in reel_identity.concerns(draft):
+            review.setdefault("notes", []).append(dict(severity="high", category="other", location="body", note=problem))
+            draft["editor_review"] = review
         for problem in reel_council.story_problems(draft.get("script") or {}):
             review.setdefault("notes", []).append(dict(severity="high", category="other", location="body", note=problem, story_check=True))
             draft["editor_review"] = review
