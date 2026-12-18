@@ -32,6 +32,7 @@ class LocalRevision(unittest.TestCase):
                           dict(kind="narration", role="question", text="ماذا يعني القرار بالنسبة لها؟"),
                           dict(kind="question", text="هل تصل كل وثيقة؟")]))
         self.proposal = dict(edits=[dict(n=2, text="طلب مزيد من الوثائق.")])
+        self.followup = dict(edits=[dict(n=5, text="كيف تلقت الشاهدة القرار؟")])
         self.approved = dict(approved=True, reason="مقبول")
 
     def test_flags(self):
@@ -54,7 +55,7 @@ class LocalRevision(unittest.TestCase):
     def test_retry_feedback_and_replay(self, problems):
         original = deepcopy(self.d)
         with patch.object(revision, "_ask", side_effect=[self.proposal, dict(approved=False, reason="ضمير"),
-                                                       self.proposal, self.approved]) as ask:
+                                                       self.followup, self.approved]) as ask:
             result = revision.correct(self.d, self.cfg)
             self.assertEqual(result, revision.correct(self.d, self.cfg))
             self.assertEqual(self.d, original)
@@ -72,7 +73,8 @@ class LocalRevision(unittest.TestCase):
 
     @patch.object(revision.reel_decision, "problems", return_value=[])
     def test_no_third_round(self, problems):
-        with patch.object(revision, "_ask", side_effect=[self.proposal, dict(approved=False, reason="x")] * 2) as ask:
+        with patch.object(revision, "_ask", side_effect=[self.proposal, dict(approved=False, reason="x"),
+                                                       self.followup, dict(approved=False, reason="x")]) as ask:
             for _ in range(2):
                 with self.assertRaises(ValueError):
                     revision.correct(self.d, self.cfg)
@@ -232,7 +234,7 @@ class LocalRevision(unittest.TestCase):
         path.write_text(revision.json.dumps(data))
         self.d.update(revision_of="parent", cost_script_previous={"claude": {"sonnet": .05}})
         with patch.object(revision, "_ask", side_effect=[dict(approved=False, reason="ضيّق السؤال"),
-                                                       self.proposal, self.approved]) as ask:
+                                                       self.followup, self.approved]) as ask:
             for _ in range(2):
                 result = revision.correct(self.d, self.cfg)
                 self.assertEqual(result["cost_script_previous"]["claude"]["sonnet"], .07)
@@ -257,7 +259,8 @@ class LocalRevision(unittest.TestCase):
             self.assertEqual(result["revision_checked"]["lines"], [2, 5])
             self.assertIn("مزيد من", result["script"]["scenes"][1]["text"])
             self.assertEqual(ask.call_args_list[3].args[4]["base_edits"], self.proposal["edits"])
-            self.assertEqual(len(ask.call_args_list[-1].args[4]["edits"]), 2)
+            final = ask.call_args_list[-1].args[4]["final"]
+            self.assertEqual([final[i]["text"] for i in (1, 4)], ["طلب مزيد من الوثائق.", "كيف تلقت الشاهدة النتيجة؟"])
 
     def test_merge_validates_replacements(self):
         base = self.proposal["edits"]
@@ -294,3 +297,70 @@ class LocalRevision(unittest.TestCase):
                 with self.assertRaisesRegex(revision.RevisionStop, "مزيد من"):
                     revision.correct(self.d, self.cfg)
             ask.assert_called_once()
+
+    def paired_draft(self):
+        script = self.d["script"]
+        script.update(version=2, hook_quote="أصبح القرار نافذًا بعد التصويت")
+        script["scenes"][2]["q"] = 0
+        script["scenes"][3].update(q=0, quote_arabic=script["hook_quote"])
+        script["scenes"].insert(5, dict(kind="clip", speaker_role="شاهدة", quote_arabic="شعرت بالراحة"))
+        return script
+
+    def test_pair_requires_matching_clip(self):
+        script = self.paired_draft()
+        allowed = revision.flags(self.d)
+        self.assertEqual(revision._lead_pair(script, allowed, self.cfg), 3)
+        script["scenes"][3]["q"] = 9
+        self.assertIsNone(revision._lead_pair(script, allowed, self.cfg))
+        script["scenes"][3].update(q=0, quote_arabic="جواب آخر")
+        self.assertIsNone(revision._lead_pair(script, allowed, self.cfg))
+
+    @patch.object(revision.reel_decision, "problems", return_value=[])
+    def test_source_questions_exclude_rejected_copy(self, problems):
+        self.paired_draft()
+        reply = dict(line_1="متى أصبح القرار نافذًا؟", line_5="كيف تلقت الشاهدة النتيجة؟",
+                     line_7="ماذا سيتغير غدًا؟")
+        with patch.object(revision, "_ask", side_effect=[self.proposal, dict(approved=False, reason="rejected"),
+                                                       reply, self.approved]) as ask:
+            result = revision.correct(self.d, self.cfg)
+        self.assertEqual(ask.call_args_list[2].args[5], "source_questions")
+        self.assertEqual(set(ask.call_args_list[2].args[6]), set(reply))
+        self.assertNotIn("rejected", str(ask.call_args_list[2].args[4]))
+        self.assertIn("شعرت بالراحة", str(ask.call_args_list[2].args[4]["anchors"]["line_5"]))
+        self.assertEqual([row["n"] for row in ask.call_args_list[3].args[4]["final"]], [1, 2, 4, 5, 6, 7])
+        self.assertEqual(result["script"]["scenes"][0]["hook_q"], 0)
+
+    @patch.object(revision.reel_decision, "problems", return_value=[])
+    def test_same_rejected_text_never_paid_twice(self, problems):
+        with patch.object(revision, "_ask", side_effect=[self.proposal, dict(approved=False, reason="x"),
+                                                       dict(edits=[])]) as ask:
+            for _ in range(2):
+                with self.assertRaisesRegex(revision.RevisionStop, "النص المرفوض"):
+                    revision.correct(self.d, self.cfg)
+            self.assertEqual(ask.call_count, 3)
+
+    def test_public_reason_is_allowlisted(self):
+        final = revision._view(self.d["script"])
+        message = revision._decline(dict(issue="attribution", line=5, reason="private"), final)
+        self.assertIn("[5]", message)
+        self.assertNotIn("private", message)
+        self.assertNotIn("private", revision._decline(dict(issue="private", line="private"), final))
+
+    @patch.object(revision.reel_decision, "problems", return_value=[])
+    def test_old_rejection_rebuilds_once_and_preserves_context(self, problems):
+        self.paired_draft()
+        path = self.lost_checkpoint()
+        base = self.proposal["edits"]
+        data = revision.json.loads(path.read_text())
+        data.update(round=5, restore_line=2, base_edits=base, feedback=dict(previous=base, reason="رفض"),
+                    stop_detail="لم يعتمد المحكّم المستقل النسخة أمام الشواهد المتاحة.")
+        path.write_text(revision.json.dumps(data))
+        reply = dict(line_1="متى أصبح القرار نافذًا؟", line_5="كيف تلقت الشاهدة النتيجة؟",
+                     line_7="ماذا سيتغير غدًا؟")
+        refusal = dict(approved=False, issue="attribution", line=5, reason="رفض")
+        with patch.object(revision, "_ask", side_effect=[reply, refusal]) as ask:
+            for _ in range(2):
+                with self.assertRaisesRegex(revision.RevisionStop, "نسبة قول"):
+                    revision.correct(self.d, self.cfg)
+            self.assertEqual([c.args[5] for c in ask.call_args_list], ["source_questions", "verify_lines"])
+            self.assertEqual(ask.call_args_list[-1].args[4]["final"][1]["text"], base[0]["text"])
