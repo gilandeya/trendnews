@@ -1,7 +1,7 @@
 {
   "id": "324b9bd44de9",
   "created_at": "2026-12-18T16:35:04.976839+00:00",
-  "status": "pending",
+  "status": "superseded",
   "origin": "analysis",
   "format": "reel",
   "script_status": "ready",
@@ -590,5 +590,5 @@
   "stage2_issue": 2227,
   "repair_stopped": "توقف التصحيح قبل التركيب. لم يعتمد المحكّم النص. نسبة قول أو صفة بلا سند. بقيت المقاطع محفوظة.",
   "repair_key": "b419ddfe4118203ec82c8a854503f1e764007e2676c2d5684d38d66836e094b4",
-  "repair_request": 2227
+  "replaced_by": "b9c70c4f7c5a"
 }
