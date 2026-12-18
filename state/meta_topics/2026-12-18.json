@@ -158,7 +158,991 @@
    ],
    "qa_requested_at": "2026-12-18T07:51:19.763762+00:00",
    "selected_from": 2217,
-   "auto_editorial": true
+   "auto_editorial": true,
+   "qa": {
+    "attempts": 1,
+    "at": "2026-12-18T07:54:51.223631+00:00",
+    "videos": [
+     {
+      "video_id": "MU6E-97G-Ug",
+      "channel": "CNN",
+      "bloc": "english",
+      "minutes": 10.9,
+      "bites": 11,
+      "rejected": 0
+     },
+     {
+      "video_id": "Vj3Pfg-0evc",
+      "channel": "RTVI",
+      "bloc": "russian",
+      "minutes": 12.9,
+      "bites": 3,
+      "rejected": 3,
+      "rejected_why": {
+       "مدبلج بالعربية ونصه الأصلي ليس ما يُسمع": 3
+      }
+     },
+     {
+      "video_id": "imAegXtMcnI",
+      "channel": "DW News",
+      "bloc": "english",
+      "minutes": 10.6,
+      "bites": 7,
+      "rejected": 0
+     },
+     {
+      "video_id": "cxZJInDZwN8",
+      "channel": "Настоящее Время",
+      "bloc": "russian",
+      "minutes": 9.9,
+      "bites": 1,
+      "rejected": 0
+     },
+     {
+      "video_id": "ZRLn9VikSWI",
+      "channel": "Fox News",
+      "bloc": "english",
+      "minutes": 59.1,
+      "bites": 1,
+      "rejected": 0
+     },
+     {
+      "video_id": "t_3X2k_dqRQ",
+      "channel": "Дождь",
+      "bloc": "russian",
+      "minutes": 9.1,
+      "bites": 1,
+      "rejected": 0
+     },
+     {
+      "video_id": "gweA06uxSUY",
+      "channel": "BBC News",
+      "bloc": "english",
+      "minutes": 6.9,
+      "bites": 4,
+      "rejected": 0
+     },
+     {
+      "video_id": "lx-uA2Cu4M8",
+      "channel": "CNN",
+      "bloc": "english",
+      "minutes": 6.8,
+      "bites": 8,
+      "rejected": 0,
+      "extra": true
+     }
+    ],
+    "video_scores": {
+     "gweA06uxSUY": 1,
+     "ncEhMg6mDn4": 2,
+     "wC49FsPXkZw": 2,
+     "WCrHWAbY2UE": 3,
+     "MU6E-97G-Ug": 3,
+     "yeXCzCbXADM": 1,
+     "lx-uA2Cu4M8": 3,
+     "QBOa_pSNwO8": 2,
+     "imAegXtMcnI": 3,
+     "ZRLn9VikSWI": 1,
+     "uh_2idP2Xck": 0,
+     "Vj3Pfg-0evc": 2,
+     "t_3X2k_dqRQ": 1,
+     "cxZJInDZwN8": 1,
+     "pwKdX5iBG9g": 0,
+     "sXiUbjN0S9k": 0
+    },
+    "gemini_cost": 0.8275,
+    "gemini_rejected": 3,
+    "channels": 7,
+    "answer_channels": 4,
+    "originals": [
+     {
+      "bite_id": "imAegXtMcnI:g68",
+      "source_channel": "",
+      "found": false,
+      "queries": [
+       "Trump veto override Epstein files Congress statement",
+       "Donald Trump"
+      ],
+      "candidate": "Yow5ipnhrzE",
+      "candidates": [
+       "PaAbRUq4oyE",
+       "LIbENe6CSJw",
+       "Yow5ipnhrzE"
+      ],
+      "reason": "لم يُعثر على الكلام"
+     },
+     {
+      "bite_id": "MU6E-97G-Ug:g0",
+      "source_channel": "",
+      "found": false,
+      "queries": [
+       "Nancy Mace"
+      ],
+      "candidate": "Ae8wwgchQh4",
+      "candidates": [
+       "3WpZOxxyNQg",
+       "4L9HtdrfAFY",
+       "Ae8wwgchQh4"
+      ],
+      "reason": "لم يُعثر على الكلام"
+     },
+     {
+      "bite_id": "MU6E-97G-Ug:g307",
+      "source_channel": "",
+      "found": false,
+      "queries": [
+       "Thomas Massie Epstein files veto override Congress",
+       "Thomas Massie Trump veto Epstein files press conference",
+       "توماس ماسي فيتو ترامب ملفات إبستين خطاب",
+       "Thomas Massie"
+      ],
+      "candidate": "yF19Io7mJlA",
+      "candidates": [
+       "pPx4wd0XG0s",
+       "6xP8kwK1y2k",
+       "yF19Io7mJlA"
+      ],
+      "reason": "لم يُعثر على الكلام"
+     },
+     {
+      "bite_id": "lx-uA2Cu4M8:g680",
+      "source_channel": "",
+      "found": false,
+      "queries": [
+       "Dan Crenshaw Epstein files veto override Congress",
+       "Dan Crenshaw Epstein files congressional floor speech",
+       "Dan Crenshaw"
+      ],
+      "candidate": "4xjWOy4KZ8w",
+      "candidates": [
+       "G-x8dULK9eE",
+       "0xc3sCZwkd0",
+       "4xjWOy4KZ8w"
+      ],
+      "reason": "لم يُعثر على الكلام"
+     }
+    ],
+    "originals_found": 0,
+    "read_dropped": 4,
+    "read_dropped_speakers": [
+     "دونالد ترامب"
+    ],
+    "source": "gemini",
+    "failures": [],
+    "unproven": 0,
+    "audit": {
+     "checked": 32,
+     "errors": 0,
+     "dropped": []
+    },
+    "plan": {
+     "attempts": [
+      {
+       "model": "claude-sonnet-5",
+       "stop_reason": "tool_use",
+       "bites": 17,
+       "rows": 5,
+       "raw_type": "list",
+       "answers": 16,
+       "bad_n": 0,
+       "error": ""
+      }
+     ]
+    },
+    "audio_misses": {
+     "CNN": 2
+    },
+    "verify": {
+     "checked": 30,
+     "ok": 25,
+     "no_match": 2,
+     "failed": 3,
+     "no_text": 0,
+     "left": 0,
+     "audio_seconds": 1233,
+     "skipped": "",
+     "audio_fallbacks": 2,
+     "unit_log": [
+      {
+       "unit": "imAegXtMcnI@127",
+       "seconds": 44,
+       "cut": false,
+       "kb": 3042,
+       "sections": 1
+      },
+      {
+       "unit": "gweA06uxSUY@227",
+       "seconds": 51,
+       "cut": false,
+       "kb": 2714,
+       "sections": 1
+      },
+      {
+       "unit": "imAegXtMcnI@491",
+       "seconds": 123,
+       "cut": false,
+       "kb": 1792,
+       "sections": 1
+      },
+      {
+       "unit": "MU6E-97G-Ug@0",
+       "seconds": 123,
+       "cut": false,
+       "kb": 5132,
+       "sections": 1
+      },
+      {
+       "unit": "MU6E-97G-Ug@287",
+       "seconds": 123,
+       "cut": false,
+       "kb": 16269,
+       "sections": 1
+      },
+      {
+       "unit": "MU6E-97G-Ug@586",
+       "seconds": 65,
+       "cut": false,
+       "kb": 5677,
+       "sections": 1
+      },
+      {
+       "unit": "MU6E-97G-Ug@480",
+       "seconds": 104,
+       "cut": false,
+       "kb": 0,
+       "sections": 1
+      },
+      {
+       "unit": "lx-uA2Cu4M8@772",
+       "seconds": 44,
+       "cut": false,
+       "kb": 0,
+       "sections": 1
+      },
+      {
+       "unit": "Vj3Pfg-0evc@476",
+       "seconds": 212,
+       "cut": true,
+       "kb": 256,
+       "sections": 0,
+       "audio_fallback": true
+      },
+      {
+       "unit": "ZRLn9VikSWI@2718",
+       "seconds": 81,
+       "cut": false,
+       "kb": 0,
+       "sections": 1
+      },
+      {
+       "unit": "lx-uA2Cu4M8@660",
+       "seconds": 81,
+       "cut": false,
+       "kb": 0,
+       "sections": 1
+      },
+      {
+       "unit": "imAegXtMcnI@360",
+       "seconds": 55,
+       "cut": false,
+       "kb": 0,
+       "sections": 1
+      },
+      {
+       "unit": "gweA06uxSUY@418",
+       "seconds": 57,
+       "cut": false,
+       "kb": 1792,
+       "sections": 1
+      },
+      {
+       "unit": "lx-uA2Cu4M8@157",
+       "seconds": 161,
+       "cut": true,
+       "kb": 0,
+       "sections": 0,
+       "audio_fallback": true
+      },
+      {
+       "unit": "lx-uA2Cu4M8@340",
+       "seconds": 109,
+       "cut": false,
+       "kb": 3258,
+       "sections": 1
+      }
+     ],
+     "cut_off": 2,
+     "units": 15,
+     "seconds": 333
+    },
+    "capped": 2,
+    "selected_seconds": 79.5,
+    "source_trial": {
+     "limit": 5,
+     "later_sources": 3,
+     "selected_answers": 1,
+     "selected_context": 1
+    },
+    "cartoon_options": [
+     {
+      "idea_ar": "ترامب ممسكًا بطرف مقود مقطوع ويشدّه للخلف بدهشة (يمين الشاشة) وفيل الحزب الجمهوري الأمريكي يدير ظهره لترامب ويمشي مبتعدًا والمقود المقطوع يتدلى من رقبته (وسط الشاشة) وصندوق ملفات مفتوح على الأرض يتجه نحوه الفيل (يسار الشاشة)",
+      "basis_ar": "إجابة غليب إغناتييف (1) عن المطلب الشعبي الحاسم بالشفافية، وإجابة إينس بول (2) التي ترى التصويت تمردًا تاريخيًا على ترامب، وإجابة دانييل بينسكي (3) عن انحياز الكونغرس الأمريكي للشعب",
+      "title_n": 1,
+      "title": "لماذا تمرد الجمهوريون على ترامب في ملف إبستين؟",
+      "parts": [
+       {
+        "desc_ar": "ترامب ممسكًا بطرف مقود مقطوع ويشدّه للخلف بدهشة",
+        "side": "right"
+       },
+       {
+        "desc_ar": "فيل الحزب الجمهوري الأمريكي يدير ظهره لترامب ويمشي مبتعدًا والمقود المقطوع يتدلى من رقبته",
+        "side": "center"
+       },
+       {
+        "desc_ar": "صندوق ملفات مفتوح على الأرض يتجه نحوه الفيل",
+        "side": "left"
+       }
+      ]
+     },
+     {
+      "idea_ar": "ترامب يدفع بكتفيه كومة ضخمة من صناديق الملفات تنزلق نحوه وقدماه تنزلقان للخلف (يمين الشاشة) ومبنى الكابيتول الأمريكي خلف الكومة يدفعها نحو ترامب (وسط الشاشة) ومبنى المحكمة العليا الأمريكية بعيدًا يلتفت إليه ترامب بنظرة جانبية (يسار الشاشة)",
+      "basis_ar": "إجابة سكوت لوكاس (5) بأن القانون صار نافذًا دستوريًا بعد إسقاط الفيتو، وإجابة غليب إغناتييف (4) بأن ترامب لن يجد مخرجًا، وإجابة إينس بول (6) التي ترجح وصول المعركة إلى المحكمة العليا الأمريكية، ويبقى مصيرها مفتوحًا دون حسم",
+      "title_n": 2,
+      "title": "هل يملك ترامب مخرجًا بعد إسقاط فيتوه؟",
+      "parts": [
+       {
+        "desc_ar": "ترامب يدفع بكتفيه كومة ضخمة من صناديق الملفات تنزلق نحوه وقدماه تنزلقان للخلف",
+        "side": "right"
+       },
+       {
+        "desc_ar": "مبنى الكابيتول الأمريكي خلف الكومة يدفعها نحو ترامب",
+        "side": "center"
+       },
+       {
+        "desc_ar": "مبنى المحكمة العليا الأمريكية بعيدًا يلتفت إليه ترامب بنظرة جانبية",
+        "side": "left"
+       }
+      ]
+     },
+     {
+      "idea_ar": "ترامب واقفًا مذهولًا يحمل ختم الفيتو مكسورًا نصفين في يديه (يمين الشاشة) وقبة الكابيتول الأمريكي مرفوعة كغطاء وأوراق الملفات تتطاير منها في الهواء (يسار الشاشة)",
+      "basis_ar": "إجابة إينس بول (10) عن الانتكاسة الكبرى لترامب، وإجابة سكوت لوكاس (11) بأن ترامب لن يتمكن بعد اليوم من إخفاء وثائق إبستين، وإجابة إريك هام (13) عن المواجهة الصعبة بين السلطتين التشريعية والتنفيذية في الولايات المتحدة",
+      "title_n": 3,
+      "title": "ماذا يخسر ترامب بعد تجاوز الكونغرس لفيتوه؟",
+      "parts": [
+       {
+        "desc_ar": "ترامب واقفًا مذهولًا يحمل ختم الفيتو مكسورًا نصفين في يديه",
+        "side": "right"
+       },
+       {
+        "desc_ar": "قبة الكابيتول الأمريكي مرفوعة كغطاء وأوراق الملفات تتطاير منها في الهواء",
+        "side": "left"
+       }
+      ]
+     }
+    ],
+    "status": "ready",
+    "titles": [
+     "لماذا تمرد الجمهوريون على ترامب في ملف إبستين؟",
+     "هل يملك ترامب مخرجًا بعد إسقاط فيتوه؟",
+     "ماذا يخسر ترامب بعد تجاوز الكونغرس لفيتوه؟"
+    ],
+    "questions": [
+     {
+      "text": "لماذا صوّت نواب الحزب الجمهوري الأمريكي ضد فيتو ترامب؟",
+      "answers": [
+       {
+        "n": 1,
+        "fit": "direct",
+        "view": "مطلب شعبي بالشفافية فاق ولاءهم لترامب",
+        "side": "الكونغرس الأمريكي",
+        "view_count": 1,
+        "selected": false,
+        "bite_id": "Vj3Pfg-0evc:g496"
+       },
+       {
+        "n": 3,
+        "fit": "weak",
+        "view": "تصويت شبه إجماعي يعكس تمردًا تاريخيًا",
+        "side": "الكونغرس الأمريكي",
+        "view_count": 1,
+        "selected": true,
+        "bite_id": "imAegXtMcnI:g147"
+       },
+       {
+        "n": 11,
+        "fit": "weak",
+        "view": "الكونغرس انحاز للشعب لا للنخبة",
+        "side": "الكونغرس الأمريكي",
+        "view_count": 1,
+        "selected": true,
+        "bite_id": "lx-uA2Cu4M8:g360"
+       }
+      ]
+     },
+     {
+      "text": "هل يملك ترامب أي وسيلة لمنع نشر ملفات إبستين بعد تجاوز الفيتو؟",
+      "answers": [
+       {
+        "n": 2,
+        "fit": "direct",
+        "view": "لا مخرج له والقضاء سيجبر وزارة العدل على النشر",
+        "side": "ترامب",
+        "view_count": 1,
+        "selected": true,
+        "bite_id": "Vj3Pfg-0evc:g582"
+       },
+       {
+        "n": 7,
+        "fit": "direct",
+        "view": "لا صلاحية له فالقانون نافذ دستوريًا",
+        "side": "ترامب",
+        "view_count": 1,
+        "selected": true,
+        "bite_id": "imAegXtMcnI:g548"
+       },
+       {
+        "n": 4,
+        "fit": "direct",
+        "view": "المعركة قد تنتقل إلى المحكمة العليا",
+        "side": "ترامب",
+        "view_count": 1,
+        "selected": false,
+        "bite_id": "imAegXtMcnI:g208"
+       }
+      ]
+     },
+     {
+      "text": "هل استند فيتو ترامب حقًا إلى حماية ضحايا إبستين؟",
+      "answers": [
+       {
+        "n": 6,
+        "fit": "direct",
+        "view": "ذريعة ونفاق يناقض مطالب الضحايا أنفسهم",
+        "side": "الكونغرس الأمريكي",
+        "view_count": 1,
+        "selected": false,
+        "bite_id": "imAegXtMcnI:g511"
+       },
+       {
+        "n": 10,
+        "fit": "direct",
+        "view": "يحمي شخصًا آخر لا الناجيات",
+        "side": "الكونغرس الأمريكي",
+        "view_count": 1,
+        "selected": false,
+        "bite_id": "lx-uA2Cu4M8:g177"
+       },
+       {
+        "n": 13,
+        "fit": "direct",
+        "view": "هو من استغل الضحايا سياسيًا لا العكس",
+        "side": "الكونغرس الأمريكي",
+        "view_count": 1,
+        "selected": false,
+        "bite_id": "lx-uA2Cu4M8:g425"
+       }
+      ]
+     },
+     {
+      "text": "ما دلالة نتيجة تصويت الكونغرس الأمريكي على تجاوز فيتو ترامب؟",
+      "answers": [
+       {
+        "n": 3,
+        "fit": "direct",
+        "view": "تمرد تاريخي وانتكاسة كبرى لترامب",
+        "side": "الكونغرس الأمريكي",
+        "view_count": 1,
+        "selected": false,
+        "bite_id": "imAegXtMcnI:g147"
+       },
+       {
+        "n": 5,
+        "fit": "direct",
+        "view": "رسالة بأن ترامب لن يحتجب خلف ذرائع بعد اليوم",
+        "side": "الكونغرس الأمريكي",
+        "view_count": 1,
+        "selected": false,
+        "bite_id": "imAegXtMcnI:g380"
+       },
+       {
+        "n": 12,
+        "fit": "direct",
+        "view": "نصر تاريخي للضحايا تجاوز الحزبية",
+        "side": "الكونغرس الأمريكي",
+        "view_count": 1,
+        "selected": false,
+        "bite_id": "lx-uA2Cu4M8:g391"
+       }
+      ]
+     },
+     {
+      "text": "ما تداعيات تجاوز الكونغرس الأمريكي لفيتو ترامب على العلاقة بين السلطتين؟",
+      "answers": [
+       {
+        "n": 8,
+        "fit": "direct",
+        "view": "مواجهة متوترة متصاعدة بين الرئاسة والكونغرس",
+        "view_count": 1,
+        "selected": false,
+        "bite_id": "gweA06uxSUY:g247"
+       },
+       {
+        "n": 9,
+        "fit": "direct",
+        "view": "القانون سينفذ ويمنح الضحايا حق مقاضاة وزارة العدل",
+        "side": "الكونغرس الأمريكي",
+        "view_count": 1,
+        "selected": false,
+        "bite_id": "gweA06uxSUY:g438"
+       }
+      ]
+     }
+    ],
+    "context": [
+     {
+      "n": 14,
+      "selected": true,
+      "bite_id": "lx-uA2Cu4M8:g702"
+     },
+     {
+      "n": 15,
+      "selected": true,
+      "bite_id": "MU6E-97G-Ug:g20"
+     },
+     {
+      "n": 16,
+      "selected": false,
+      "bite_id": "MU6E-97G-Ug:g325"
+     },
+     {
+      "n": 17,
+      "selected": false,
+      "bite_id": "ZRLn9VikSWI:g2738"
+     }
+    ],
+    "bites": [
+     {
+      "bite_id": "Vj3Pfg-0evc:g496",
+      "video_id": "Vj3Pfg-0evc",
+      "channel": "RTVI",
+      "bloc": "russian",
+      "orientation": "قريب من السلطة",
+      "speaker": "غليب إغناتييف",
+      "speaker_original": "Глеб Игнатьев",
+      "speaker_role": "محلل سياسي ومختص بالشأن الأمريكي",
+      "is_host": false,
+      "type": "opinion",
+      "start": 496.0,
+      "end": 523.0,
+      "summary_ar": "يفسر انقلاب النواب الجمهوريين على ترامب بوجود مطلب شعبي حاسم بالشفافية في ملف إبستين.",
+      "setting": "studio",
+      "source_channel": "",
+      "voice": "analyst",
+      "original_of": null,
+      "heard": null,
+      "speaker_proof": "chyron",
+      "audited": true,
+      "on_screen": "most",
+      "delivery": "own"
+     },
+     {
+      "bite_id": "Vj3Pfg-0evc:g582",
+      "video_id": "Vj3Pfg-0evc",
+      "channel": "RTVI",
+      "bloc": "russian",
+      "orientation": "قريب من السلطة",
+      "speaker": "غليب إغناتييف",
+      "speaker_original": "Глеб Игнатьев",
+      "speaker_role": "محلل سياسي ومختص بالشأن الأمريكي",
+      "is_host": false,
+      "type": "forecast",
+      "start": 582.0,
+      "end": 609.0,
+      "summary_ar": "يتوقع ألا يجد ترامب مخرجًا للالتفاف على نشر الملفات وأن يكسر مجلس الشيوخ الفيتو.",
+      "setting": "studio",
+      "source_channel": "",
+      "voice": "analyst",
+      "original_of": null,
+      "heard": null,
+      "speaker_proof": "chyron",
+      "audited": true,
+      "on_screen": "most",
+      "delivery": "own"
+     },
+     {
+      "bite_id": "imAegXtMcnI:g147",
+      "video_id": "imAegXtMcnI",
+      "channel": "DW News",
+      "bloc": "english",
+      "orientation": "ألماني حكومي",
+      "speaker": "إينس بول",
+      "speaker_original": "Ines Pohl",
+      "speaker_role": "مديرة مكتب دويتشه فيله في واشنطن",
+      "is_host": false,
+      "type": "opinion",
+      "start": 147.88,
+      "end": 168.32,
+      "summary_ar": "إينس بول تعتبر تصويت الكونغرس الحاسم تمردًا تاريخيًا وانتكاسة كبرى للرئيس الأمريكي دونالد ترامب.",
+      "setting": "studio",
+      "source_channel": "",
+      "voice": "analyst",
+      "original_of": null,
+      "heard": true,
+      "speaker_proof": "chyron",
+      "audited": true,
+      "on_screen": "most",
+      "delivery": "own"
+     },
+     {
+      "bite_id": "imAegXtMcnI:g208",
+      "video_id": "imAegXtMcnI",
+      "channel": "DW News",
+      "bloc": "english",
+      "orientation": "ألماني حكومي",
+      "speaker": "إينس بول",
+      "speaker_original": "Ines Pohl",
+      "speaker_role": "مديرة مكتب دويتشه فيله في واشنطن",
+      "is_host": false,
+      "type": "forecast",
+      "start": 208.44,
+      "end": 220.34,
+      "summary_ar": "إينس بول ترجح وصول المعركة حول نشر وثائق إبستين إلى المحكمة العليا الأمريكية.",
+      "setting": "studio",
+      "source_channel": "",
+      "voice": "analyst",
+      "original_of": null,
+      "heard": true,
+      "speaker_proof": "chyron",
+      "audited": true,
+      "on_screen": "most",
+      "delivery": "own"
+     },
+     {
+      "bite_id": "imAegXtMcnI:g380",
+      "video_id": "imAegXtMcnI",
+      "channel": "DW News",
+      "bloc": "english",
+      "orientation": "ألماني حكومي",
+      "speaker": "سكوت لوكاس",
+      "speaker_original": "Scott Lucas",
+      "speaker_role": "أستاذ الدراسات الأمريكية بكلية دبلن الجامعية",
+      "is_host": false,
+      "type": "opinion",
+      "start": 379.6,
+      "end": 402.28,
+      "summary_ar": "سكوت لوكاس يرى أن تصويت الكونغرس يوجه رسالة لترامب بأنه لن يتمكن بعد اليوم من إخفاء وثائق إبستين بحجج واهية.",
+      "setting": "studio",
+      "source_channel": "",
+      "voice": "analyst",
+      "original_of": null,
+      "heard": true,
+      "speaker_proof": "chyron",
+      "audited": true,
+      "on_screen": "most",
+      "delivery": "own"
+     },
+     {
+      "bite_id": "imAegXtMcnI:g511",
+      "video_id": "imAegXtMcnI",
+      "channel": "DW News",
+      "bloc": "english",
+      "orientation": "ألماني حكومي",
+      "speaker": "سكوت لوكاس",
+      "speaker_original": "Scott Lucas",
+      "speaker_role": "أستاذ الدراسات الأمريكية بكلية دبلن الجامعية",
+      "is_host": false,
+      "type": "opinion",
+      "start": 511.06,
+      "end": 535.66,
+      "summary_ar": "سكوت لوكاس يصف ادعاء ترامب حماية الضحايا بأنه ذريعة ونفاق يناقض رغبة الضحايا أنفسهم في الشفافية.",
+      "setting": "studio",
+      "source_channel": "",
+      "voice": "analyst",
+      "original_of": null,
+      "heard": true,
+      "speaker_proof": "chyron",
+      "audited": true,
+      "on_screen": "most",
+      "delivery": "own"
+     },
+     {
+      "bite_id": "imAegXtMcnI:g548",
+      "video_id": "imAegXtMcnI",
+      "channel": "DW News",
+      "bloc": "english",
+      "orientation": "ألماني حكومي",
+      "speaker": "سكوت لوكاس",
+      "speaker_original": "Scott Lucas",
+      "speaker_role": "أستاذ الدراسات الأمريكية بكلية دبلن الجامعية",
+      "is_host": false,
+      "type": "opinion",
+      "start": 549.64,
+      "end": 564.22,
+      "summary_ar": "سكوت لوكاس يؤكد استحالة تعطيل القانون بعد إسقاط الفيتو لأن تجاوزه يجعله قانونًا نافذًا دستورياً.",
+      "setting": "studio",
+      "source_channel": "",
+      "voice": "analyst",
+      "original_of": null,
+      "heard": true,
+      "speaker_proof": "chyron",
+      "audited": true,
+      "on_screen": "most",
+      "delivery": "own"
+     },
+     {
+      "bite_id": "gweA06uxSUY:g247",
+      "video_id": "gweA06uxSUY",
+      "channel": "BBC News",
+      "bloc": "english",
+      "orientation": "بريطاني عام",
+      "speaker": "إريك هام",
+      "speaker_original": "Eric Ham",
+      "speaker_role": "محلل سياسي أمريكي",
+      "is_host": false,
+      "type": "forecast",
+      "start": 247.12,
+      "end": 277.6,
+      "summary_ar": "يرى أن محاولة الكونغرس الأمريكي تجاوز فيتو ترامب ستفتح مواجهة متوترة وصعبة بين السلطتين التشريعية والتنفيذية.",
+      "setting": "studio",
+      "source_channel": "",
+      "voice": "analyst",
+      "original_of": null,
+      "heard": true,
+      "speaker_proof": "chyron",
+      "audited": true,
+      "on_screen": "partly",
+      "delivery": "own"
+     },
+     {
+      "bite_id": "gweA06uxSUY:g438",
+      "video_id": "gweA06uxSUY",
+      "channel": "BBC News",
+      "bloc": "english",
+      "orientation": "بريطاني عام",
+      "speaker": "غلوريا ألريد",
+      "speaker_original": "Gloria Allred",
+      "speaker_role": "محامية أمريكية تمثل ضحايا جيفري إبستين",
+      "is_host": false,
+      "type": "forecast",
+      "start": 438.24,
+      "end": 453.32,
+      "summary_ar": "تؤكد أن فيتو ترامب سيتم تجاوزه ليصبح مشروع القانون نافذًا ويمنح الضحايا الحق في مقاضاة وزارة العدل الأمريكية.",
+      "setting": "studio",
+      "source_channel": "",
+      "voice": "analyst",
+      "original_of": null,
+      "heard": true,
+      "speaker_proof": "chyron",
+      "audited": true,
+      "on_screen": "most",
+      "delivery": "own"
+     },
+     {
+      "bite_id": "lx-uA2Cu4M8:g177",
+      "video_id": "lx-uA2Cu4M8",
+      "channel": "CNN",
+      "bloc": "english",
+      "orientation": "أمريكي ليبرالي",
+      "speaker": "لارا بلوم ماكغي",
+      "speaker_original": "Lara Blume McGee",
+      "speaker_role": "ناجية من انتهاكات جيفري إبستين",
+      "is_host": false,
+      "type": "opinion",
+      "start": 177.0,
+      "end": 186.0,
+      "summary_ar": "لارا بلوم ماكغي تؤكد اعتقادها بأن ترامب يحمي شخصًا ما وليس الناجيات من خلال استخدام الفيتو.",
+      "setting": "studio",
+      "source_channel": "",
+      "voice": "analyst",
+      "original_of": null,
+      "heard": null,
+      "speaker_proof": "chyron",
+      "audited": true,
+      "on_screen": "most",
+      "delivery": "own"
+     },
+     {
+      "bite_id": "lx-uA2Cu4M8:g360",
+      "video_id": "lx-uA2Cu4M8",
+      "channel": "CNN",
+      "bloc": "english",
+      "orientation": "أمريكي ليبرالي",
+      "speaker": "دانييل بينسكي",
+      "speaker_original": "Danielle Bensky",
+      "speaker_role": "ناجية من انتهاكات جيفري إبستين",
+      "is_host": false,
+      "type": "opinion",
+      "start": 360.56,
+      "end": 378.02,
+      "summary_ar": "دانييل بينسكي تعتبر إسقاط فيتو ترامب دليلاً على انحياز الكونغرس الأمريكي للشعب لا للنخبة الثرية.",
+      "setting": "studio",
+      "source_channel": "",
+      "voice": "analyst",
+      "original_of": null,
+      "heard": true,
+      "speaker_proof": "chyron",
+      "audited": true,
+      "on_screen": "most",
+      "delivery": "own"
+     },
+     {
+      "bite_id": "lx-uA2Cu4M8:g391",
+      "video_id": "lx-uA2Cu4M8",
+      "channel": "CNN",
+      "bloc": "english",
+      "orientation": "أمريكي ليبرالي",
+      "speaker": "دانييل بينسكي",
+      "speaker_original": "Danielle Bensky",
+      "speaker_role": "ناجية من انتهاكات جيفري إبستين",
+      "is_host": false,
+      "type": "opinion",
+      "start": 391.18,
+      "end": 402.8,
+      "summary_ar": "دانييل بينسكي تصف تجاوز الفيتو بالنصر التاريخي وتثمن استماع المشرعين للقصص الإنسانية بعيدًا عن الحزبية.",
+      "setting": "studio",
+      "source_channel": "",
+      "voice": "analyst",
+      "original_of": null,
+      "heard": true,
+      "speaker_proof": "chyron",
+      "audited": true,
+      "on_screen": "most",
+      "delivery": "own"
+     },
+     {
+      "bite_id": "lx-uA2Cu4M8:g425",
+      "video_id": "lx-uA2Cu4M8",
+      "channel": "CNN",
+      "bloc": "english",
+      "orientation": "أمريكي ليبرالي",
+      "speaker": "دانييل بينسكي",
+      "speaker_original": "Danielle Bensky",
+      "speaker_role": "ناجية من انتهاكات جيفري إبستين",
+      "is_host": false,
+      "type": "opinion",
+      "start": 424.8,
+      "end": 438.62,
+      "summary_ar": "دانييل بينسكي تتهم ترامب بأنه هو من يستغل الضحايا سياسيًا رغم ادعائه حمايتهن برفض القانون.",
+      "setting": "studio",
+      "source_channel": "",
+      "voice": "analyst",
+      "original_of": null,
+      "heard": true,
+      "speaker_proof": "chyron",
+      "audited": true,
+      "on_screen": "most",
+      "delivery": "own"
+     },
+     {
+      "bite_id": "lx-uA2Cu4M8:g702",
+      "video_id": "lx-uA2Cu4M8",
+      "channel": "CNN",
+      "bloc": "english",
+      "orientation": "أمريكي ليبرالي",
+      "speaker": "دان كرينشو",
+      "speaker_original": "Dan Crenshaw",
+      "speaker_role": "عضو مجلس النواب الأمريكي",
+      "is_host": false,
+      "type": "forecast",
+      "start": 701.76,
+      "end": 711.66,
+      "summary_ar": "دان كرينشو يرجح خيبة أمل الرأي العام من الوثائق ويحذر من تصدر أسماء الضحايا وأشخاص آخرين للعناوين.",
+      "setting": "studio",
+      "source_channel": "",
+      "voice": "actor",
+      "original_of": null,
+      "heard": true,
+      "speaker_proof": "chyron",
+      "audited": true,
+      "on_screen": "most",
+      "delivery": "own"
+     },
+     {
+      "bite_id": "MU6E-97G-Ug:g20",
+      "video_id": "MU6E-97G-Ug",
+      "channel": "CNN",
+      "bloc": "english",
+      "orientation": "أمريكي ليبرالي",
+      "speaker": "نانسي ميس",
+      "speaker_original": "Nancy Mace",
+      "speaker_role": "نائبة في مجلس النواب الأمريكي",
+      "is_host": false,
+      "type": "opinion",
+      "start": 21.22,
+      "end": 34.54,
+      "summary_ar": "نانسي ميس تعتبر استخدام الفيتو للتستر على جرائم الاعتداء غير شجاع مقارنة بتوحد الحزبين لتجاوزه.",
+      "setting": "external",
+      "source_channel": "",
+      "voice": "actor",
+      "original_of": null,
+      "heard": true,
+      "speaker_proof": "chyron",
+      "audited": true,
+      "on_screen": "most",
+      "delivery": "own"
+     },
+     {
+      "bite_id": "MU6E-97G-Ug:g325",
+      "video_id": "MU6E-97G-Ug",
+      "channel": "CNN",
+      "bloc": "english",
+      "orientation": "أمريكي ليبرالي",
+      "speaker": "توماس ماسي",
+      "speaker_original": "Thomas Massie",
+      "speaker_role": "نائب في مجلس النواب الأمريكي",
+      "is_host": false,
+      "type": "opinion",
+      "start": 325.14,
+      "end": 341.08,
+      "summary_ar": "توماس ماسي يوضح أن ترامب أخطأ في الحسابات السياسية والقانونية بنقضه مشروع قانون إبستين.",
+      "setting": "studio",
+      "source_channel": "",
+      "voice": "actor",
+      "original_of": null,
+      "heard": true,
+      "speaker_proof": "chyron",
+      "audited": true,
+      "on_screen": "most",
+      "delivery": "own"
+     },
+     {
+      "bite_id": "ZRLn9VikSWI:g2738",
+      "video_id": "ZRLn9VikSWI",
+      "channel": "Fox News",
+      "bloc": "english",
+      "orientation": "أمريكي محافظ",
+      "speaker": "",
+      "speaker_original": "",
+      "speaker_role": "",
+      "is_host": false,
+      "type": "fact",
+      "start": 2738.58,
+      "end": 2753.66,
+      "summary_ar": "رئيس جلسة مجلس الشيوخ الأمريكي يعلن إقرار قانون شفافية ملفات إبستين بأغلبية 98 صوتًا مقابل صوت واحد متجاوزًا فيتو الرئيس الأمريكي.",
+      "setting": "external",
+      "source_channel": "",
+      "voice": "actor",
+      "original_of": null,
+      "heard": true,
+      "speaker_proof": "",
+      "audited": null,
+      "on_screen": "most",
+      "delivery": "own"
+     }
+    ],
+    "error": "",
+    "extracted": 17,
+    "cost": {
+     "claude": {
+      "claude-haiku-5-5": 0.00455,
+      "claude-sonnet-5": 0.03453,
+      "claude-opus-5-5": 0.02191
+     },
+     "gemini": 0.8275,
+     "proxy_bytes": 44613219
+    }
+   }
   },
   {
    "id": "98a06e1758e1",
