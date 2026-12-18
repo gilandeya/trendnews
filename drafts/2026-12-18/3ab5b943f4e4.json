@@ -1,0 +1,773 @@
+{
+  "id": "3ab5b943f4e4",
+  "created_at": "2026-12-18T08:10:47.007648+00:00",
+  "status": "pending",
+  "origin": "analysis",
+  "format": "reel",
+  "script_status": "ready",
+  "title": "تجاوز الكونغرس فيتو ترامب بشأن ملفات إبستين",
+  "event": "تجاوز الكونغرس فيتو ترامب بشأن ملفات إبستين",
+  "tier": 4,
+  "blocs": [
+    "arabic",
+    "english",
+    "persian",
+    "russian"
+  ],
+  "channels": [
+    "BBC News",
+    "CNN",
+    "DW News",
+    "Fox News",
+    "Iran International",
+    "RTVI",
+    "Дождь",
+    "Настоящее Время",
+    "الميادين"
+  ],
+  "agreement": "",
+  "score": 0,
+  "warnings": [
+    "اسم لم يُحسم: دان كرينشو (Dan Krenshaw) — لا رسم مرشّح ظهر في 2 نطاقات عربية مستقلة (أقصى ما وُجد: 1)",
+    "🎧 لم تتأكد مطابقة صوت غليب إغناتييف للنص. راجع المقطع في المصدر قبل الاعتماد.",
+    "⏱️ السياق 38 كلمة (الحد 37) فقُبل كما هو لأن المادة من اختيارك — راجعه",
+    "✏️ صيغ السؤال 1 ليتصل بالسياق: كان «لماذا صوّت نواب الحزب الجمهوري الأمريكي ضد فيتو ترامب؟» صار «لماذا صوّت نواب الحزب الجمهوري ضد فيتو ترامب؟»",
+    "✏️ صيغ السؤال 2 ليتصل بالسياق: كان «هل يملك ترامب أي وسيلة لمنع نشر ملفات إبستين بعد تجاوز الفيتو؟» صار «هل يملك ترامب وسيلة لمنع نشر الملفات؟»",
+    "✏️ صيغ السؤال 3 ليتصل بالسياق: كان «ما دلالة نتيجة تصويت الكونغرس الأمريكي على تجاوز فيتو ترامب؟» صار «ما دلالة نتيجة التصويت على تجاوز الفيتو؟»",
+    "✏️ صيغ سؤال الهوك: كان «هل يملك ترامب مخرجًا بعد إسقاط فيتوه؟» صار «هل يملك ترامب مخرجًا بعد إسقاط الكونغرس فيتوه؟»",
+    "⏱️ أول مقتطف بعد نحو 16 ث. اختصر التمهيد إن أمكن.",
+    "⏱️ أول إجابة تحليلية بعد نحو 30 ث. راجع التمهيد قبل اعتماد السيناريو.",
+    "✂️ مدة السيناريو المقدّرة 105 ث. راجع ما يضيفه كل مقطع والسؤال الثانوي قبل الاعتماد."
+  ],
+  "run_date": "2026-12-18",
+  "topic_date": "2026-12-18",
+  "arabic": {
+    "post_title": "هل يملك ترامب مخرجًا بعد إسقاط فيتوه؟",
+    "urgent": false,
+    "category": "تحليل"
+  },
+  "source": {
+    "link": "",
+    "publishers": [
+      "BBC News",
+      "CNN",
+      "DW News",
+      "Fox News",
+      "Iran International",
+      "RTVI",
+      "Дождь",
+      "Настоящее Время",
+      "الميادين"
+    ]
+  },
+  "source_videos": [],
+  "meta_topic_id": "873afc5877a0",
+  "meta_issue": null,
+  "hook_pick": 3,
+  "cost_qa": {
+    "claude": {
+      "claude-haiku-5-5": 0.00455,
+      "claude-sonnet-5": 0.03453,
+      "claude-opus-5-5": 0.02191
+    },
+    "gemini": 0.8275,
+    "proxy_bytes": 44613219
+  },
+  "editorial_date": "2026-12-18",
+  "editorial_note": "",
+  "clip_audit": {
+    "error": "",
+    "rows": [],
+    "library": 4
+  },
+  "name_unresolved": [
+    {
+      "arabic": "دان كرينشو",
+      "latin": "Dan Krenshaw",
+      "reason": "لا رسم مرشّح ظهر في 2 نطاقات عربية مستقلة (أقصى ما وُجد: 1)"
+    }
+  ],
+  "names_audit": [
+    {
+      "arabic": "غليب إغناتييف",
+      "latin": "Gleb Ignatiev"
+    },
+    {
+      "arabic": "سكوت لوكاس",
+      "latin": "Scott Lucas"
+    },
+    {
+      "arabic": "دانييل بينسكي",
+      "latin": "Daniel Pinsky"
+    },
+    {
+      "arabic": "دان كرينشو",
+      "latin": "Dan Krenshaw"
+    },
+    {
+      "arabic": "جيفري إبستين",
+      "latin": "Jeffrey Epstein"
+    },
+    {
+      "arabic": "دونالد ترامب",
+      "latin": "Donald Trump"
+    },
+    {
+      "arabic": "دان كرينشو",
+      "latin": "Dan Crenshaw"
+    }
+  ],
+  "event_review": {
+    "status": "reported",
+    "sources": [
+      {
+        "video_id": "imAegXtMcnI",
+        "channel": "DW News",
+        "published": "2026-12-17T22:15:15Z"
+      }
+    ],
+    "note": "لا يكفي عدد الشواهد النصية المختلفة للجزم بوقوع الحدث. راجع السياق وتوقيت الأفعال."
+  },
+  "script_attempts": [
+    {
+      "attempt": 1,
+      "reasons": [
+        "السياق أطول من 37 كلمة (38)"
+      ]
+    }
+  ],
+  "headlines": [
+    "هل يملك ترامب مخرجًا بعد إسقاط الكونغرس فيتوه؟"
+  ],
+  "headline_selected": 0,
+  "script": {
+    "version": 2,
+    "narrator": "female",
+    "title": "هل يملك ترامب مخرجًا بعد إسقاط الكونغرس فيتوه؟",
+    "question": "بين نصر تاريخي للضحايا وتحذير من سيل عناوين يطال أسماءهم، أي شهادة تقنعك أكثر؟",
+    "event": "",
+    "scenes": [
+      {
+        "kind": "title_card",
+        "text": "هل يملك ترامب مخرجًا بعد إسقاط الكونغرس فيتوه؟"
+      },
+      {
+        "kind": "narration",
+        "role": "context",
+        "text": "في واشنطن، صوّت مجلسا النواب والشيوخ الأمريكيان لتجاوز فيتو الرئيس دونالد ترامب على قانون نشر ملفات جيفري إبستين، في أول إسقاط لفيتو في ولايته الثانية."
+      },
+      {
+        "kind": "clip",
+        "role": "context",
+        "point_id": "9c08990b56c4",
+        "q": "c0",
+        "stance": "",
+        "angle": "",
+        "repeats": false,
+        "video_url": "https://www.youtube.com/watch?v=lx-uA2Cu4M8",
+        "start": 700.8,
+        "end": 711.7,
+        "speaker_name": "دان كرينشو",
+        "speaker_role": "عضو في مجلس النواب الأمريكي",
+        "speaker_verified": true,
+        "speaker_verified_from": "description",
+        "speaker_name_latin": "Crenshaw",
+        "channel_display": "سي إن إن",
+        "channel_original": "CNN",
+        "quote_arabic": "قد أكون مخطئًا، لكنني أعتقد أن الناس سيشعرون بخيبة أمل. كما سنشهد الآن سيلًا من العناوين الإخبارية التي تتضمن الكثير من أسماء الضحايا وأسماء أشخاص آخرين وردت في تلك الرسائل.",
+        "quote_original": "Could be wrong, but I think people are going to be disappointed by this. What we also are going to see are a ton of headlines now with a lot of victims' names and a lot of other people's names that are in those emails.",
+        "language": "en",
+        "video_published": "2026-12-17T21:40:33Z",
+        "relay": "",
+        "relay_source": "",
+        "exclusive": true
+      },
+      {
+        "kind": "narration",
+        "role": "question",
+        "qrole": "",
+        "q": 0,
+        "text": "لماذا صوّت نواب الحزب الجمهوري ضد فيتو ترامب؟"
+      },
+      {
+        "kind": "clip",
+        "point_id": "2964aa6e994c",
+        "q": 0,
+        "stance": "",
+        "angle": "",
+        "repeats": false,
+        "video_url": "https://www.youtube.com/watch?v=Vj3Pfg-0evc",
+        "start": 495.0,
+        "end": 523.0,
+        "speaker_name": "غليب إغناتييف",
+        "speaker_role": "محلل سياسي ومختص بالشأن الأمريكي",
+        "speaker_verified": true,
+        "speaker_verified_from": "gemini",
+        "speaker_name_latin": "Глеб Игнатьев",
+        "channel_display": "آر تي في آي",
+        "channel_original": "RTVI",
+        "quote_arabic": "لأن هذه القضية محسومة ولا أحد يؤيد جيفري إبستين، كما أنه لا يملك أي أنصار أيديولوجيين في الوقت الحالي، وفكرة فرض الفيتو على نشر ملفاته لم تكن موفقة للرئيس الأمريكي ولا لحزبه، ويدرك الجمهوريون جيدًا أن هناك رغبة شعبية واضحة في الشفافية المطلقة في هذا الملف، ولذا انحازوا بالكامل إلى الجمهور حتى لو تعارض ذلك مع رأي الرئيس الأمريكي دونالد ترامب.",
+        "quote_original": "Потому что это дело однозначно. Никто не поддерживает Джеффри Эпштейна, у него нет каких-то идеологических сторонников в данный момент. И сама идея наложить вето на публикацию его файлов, в общем-то, не самая удачная для президента и для его партии. А республиканцы прекрасно понимают, что в населении есть явный запрос на абсолютную прозрачность в этом вопросе. Поэтому они полностью встают на сторону населения в данном случае, даже если это противоречит мнению Дональда Тرامпа.",
+        "language": "ru",
+        "video_published": "2026-12-17T20:45:21Z",
+        "relay": "",
+        "relay_source": "",
+        "exclusive": true
+      },
+      {
+        "kind": "narration",
+        "role": "question",
+        "qrole": "",
+        "q": 1,
+        "text": "هل يملك ترامب وسيلة لمنع نشر الملفات؟"
+      },
+      {
+        "kind": "clip",
+        "point_id": "4dcc21d6a47e",
+        "q": 1,
+        "stance": "",
+        "angle": "",
+        "repeats": false,
+        "video_url": "https://www.youtube.com/watch?v=imAegXtMcnI",
+        "start": 548.6,
+        "end": 564.2,
+        "speaker_name": "سكوت لوكاس",
+        "speaker_role": "أستاذ الدراسات الأمريكية في كلية الجامعة دبلن",
+        "speaker_verified": true,
+        "speaker_verified_from": "description",
+        "speaker_name_latin": "Scott Lucas",
+        "channel_display": "دويتشه فيله",
+        "channel_original": "DW News",
+        "quote_arabic": "في عالم ترامب قد يعتقد أن بإمكانه فعل ذلك، ولكن في عالم الواقع القائم على الدستور الأمريكي والعملية السياسية في الولايات المتحدة، بمجرد إسقاط الفيتو يصبح التشريع قانونًا نافذًا، ولا يمكن للرئيس محوه بمجرد التمني.",
+        "quote_original": "In Trump world, maybe he thinks he can. In the real world of the US Constitution and the US political process, once a veto is overridden, it becomes law, and the president cannot wish it away.",
+        "language": "en",
+        "video_published": "2026-12-17T22:15:15Z",
+        "relay": "",
+        "relay_source": "",
+        "exclusive": true
+      },
+      {
+        "kind": "narration",
+        "role": "question",
+        "qrole": "",
+        "q": 2,
+        "text": "ما دلالة نتيجة التصويت على تجاوز الفيتو؟"
+      },
+      {
+        "kind": "clip",
+        "point_id": "5ac8c5110c34",
+        "q": 2,
+        "stance": "",
+        "angle": "",
+        "repeats": false,
+        "video_url": "https://www.youtube.com/watch?v=lx-uA2Cu4M8",
+        "start": 390.2,
+        "end": 402.8,
+        "speaker_name": "دانييل بينسكي",
+        "speaker_role": "ناجية من انتهاكات جيفري إبستين",
+        "speaker_verified": true,
+        "speaker_verified_from": "gemini",
+        "speaker_name_latin": "Danielle Bensky",
+        "channel_display": "سي إن إن",
+        "channel_original": "CNN",
+        "quote_arabic": "يبدو هذا نصرًا تاريخيًا لأسباب عديدة، لكنه كذلك تحديدًا لأن مشرعينا استمعوا إلى القصص الإنسانية من دون اعتبارات حزبية.",
+        "quote_original": "And this just feels like such a momentous win for so many reasons, but really just because our lawmakers are listening to the human stories without partisan views.",
+        "language": "en",
+        "video_published": "2026-12-17T21:40:33Z",
+        "relay": "",
+        "relay_source": "",
+        "exclusive": true
+      },
+      {
+        "kind": "question",
+        "text": "بين نصر تاريخي للضحايا وتحذير من سيل عناوين يطال أسماءهم، أي شهادة تقنعك أكثر؟"
+      },
+      {
+        "kind": "outro"
+      }
+    ],
+    "trimmed": [],
+    "narrator_voices": [
+      {
+        "id": "s7VusoUfleDWGRQNqsF6",
+        "name": "Woman2",
+        "gender": "female"
+      },
+      {
+        "id": "imSStoespHEDicyPMZ3i",
+        "name": "Man2",
+        "gender": "male"
+      }
+    ]
+  },
+  "editor_revision": {
+    "at": "2026-12-18T08:11:05.263933+00:00",
+    "applied": true,
+    "error": null,
+    "before": [
+      {
+        "category": "name_doubtful",
+        "severity": "high",
+        "location": "body",
+        "original": "حذّر عضو مجلس النواب الأمريكي دان كرينشو مما ستحمله الوثائق",
+        "fix": "",
+        "note": "رسم اسم عضو الكونغرس (Dan Crenshaw) غير مؤكد في النطاقات العربية المستقلة (تنبيه المسودة: أقصى ما وُجد تطابق واحد فقط)، وهذا يستدعي التحقق قبل النشر لأنه متحدث موثَّق من الشريط ووصف الفيديو.",
+        "sources": [],
+        "video": ""
+      },
+      {
+        "category": "other",
+        "severity": "low",
+        "location": "body",
+        "original": "في واشنطن، صوّت مجلسا النواب والشيوخ الأمريكيان لتجاوز فيتو الرئيس دونالد ترامب على قانون يفرض نشر ملفات جيفري إبستين، في أول إسقاط لفيتو في ولايته الثانية. وقبل النشر، حذّر عضو مجلس النواب الأمريكي دان كرينشو مما ستحمله الوثائق.",
+        "fix": "في واشنطن، صوّت مجلسا النواب والشيوخ الأمريكيان لتجاوز فيتو الرئيس دونالد ترامب على قانون نشر ملفات جيفري إبستين، في أول إسقاط لفيتو في ولايته الثانية.",
+        "note": "السياق 38 كلمة ويتجاوز حد 25 كلمة/3 جمل المقرر للسياق (السطر 2)، ما يستدعي تقصيره.",
+        "sources": []
+      },
+      {
+        "category": "other",
+        "severity": "low",
+        "location": "headline_2",
+        "original": "هل يملك ترامب مخرجًا بعد إسقاط فيتوه؟",
+        "fix": "",
+        "note": "سؤال الختام الحالي (نشر الملفات كاملة إنصاف للضحايا أم تشهير بأبرياء؟) لا يسأل عن مفاضلة بين الشهادات المعروضة في المقاطع 5 و7 و9 بل يطرح مفارقة لم تسندها أي إجابة مباشرة، فيما لم يرد في المقاطع ما يثبت أن النشر الكامل قد يشكّل تشهيرًا؛ كرينشو (المقطع 3) حذر من ظهور أسماء الضحايا وأشخاص آخرين في العناوين لكنه لم يصفها بالتشهير بأبرياء، وهذا يتجاوز ما تسنده الشهادة.",
+        "sources": []
+      }
+    ],
+    "unresolved": [
+      {
+        "n": 1,
+        "reason": "لا يمكن تأكيد رسم اسم دان كرينشو (Dan Crenshaw) من النطاقات العربية المستقلة المتاحة في المصادر المرفقة؛ تحويله name_doubtful يتطلب تحققًا خارج ما أتيح هنا، وأقصى ما وُجد تطابق واحد فقط كما ذكر تنبيه المسودة."
+      }
+    ]
+  },
+  "editor_review": {
+    "at": "2026-12-18T08:11:05.263933+00:00",
+    "applied": [],
+    "notes": [
+      {
+        "category": "name_doubtful",
+        "severity": "high",
+        "location": "body",
+        "original": "حذّر عضو مجلس النواب الأمريكي دان كرينشو مما ستحمله الوثائق",
+        "fix": "",
+        "note": "رسم اسم عضو الكونغرس (Dan Crenshaw) غير مؤكد في النطاقات العربية المستقلة (تنبيه المسودة: أقصى ما وُجد تطابق واحد فقط)، وهذا يستدعي التحقق قبل النشر لأنه متحدث موثَّق من الشريط ووصف الفيديو.",
+        "sources": [],
+        "video": ""
+      },
+      {
+        "severity": "high",
+        "category": "other",
+        "location": "body",
+        "note": "لا يكفي عدد الشواهد النصية المختلفة للجزم بوقوع الحدث. راجع السياق وتوقيت الأفعال."
+      }
+    ],
+    "error": null,
+    "searches": 0,
+    "search_skipped": null,
+    "speaker_unresolved": [
+      "دان كرينشو"
+    ]
+  },
+  "reel_quote": {
+    "status": "ready",
+    "tried": [
+      {
+        "name": "جيمس ماديسون",
+        "lang": "ar",
+        "reason": "لا صفحة"
+      },
+      {
+        "name": "جيمس ماديسون",
+        "lang": "en",
+        "reason": "طول الاقتباس 44 كلمة خارج الحد"
+      },
+      {
+        "name": "ألكسندر هاملتون",
+        "lang": "ar",
+        "reason": "لا صفحة"
+      },
+      {
+        "name": "ألكسندر هاملتون",
+        "lang": "en",
+        "reason": "طول الاقتباس 62 كلمة خارج الحد"
+      },
+      {
+        "name": "مونتسكيو",
+        "lang": "ar",
+        "reason": "لم يجد النموذج جملة تناسب"
+      },
+      {
+        "name": "ريتشارد نويستادت",
+        "lang": "ar",
+        "reason": "لا صفحة"
+      },
+      {
+        "name": "ريتشارد نويستادت",
+        "lang": "en",
+        "reason": "لا صفحة"
+      },
+      {
+        "name": "نيكولو ميكافيلي",
+        "lang": "ar",
+        "reason": "لا صفحة"
+      },
+      {
+        "name": "نيكولو ميكافيلي",
+        "lang": "en",
+        "reason": "طول الاقتباس 31 كلمة خارج الحد"
+      }
+    ],
+    "candidates": 1,
+    "speaker_ar": "مونتسكيو",
+    "speaker_en": "Montesquieu",
+    "url": "https://en.wikiquote.org/wiki/Montesquieu",
+    "why": "إسقاط الكونغرس الأمريكي فيتو الرئيس الأمريكي دونالد ترامب هو تطبيق حرفي لمبدأ «السلطة توقف السلطة»، إذ أوقفت السلطة التشريعية قرار السلطة التنفيذية.",
+    "quote": "To prevent this abuse, it is necessary that, by the arrangement of things, power shall stop power.",
+    "text_ar": "لمنع هذا التعسف، لا بد أن يكون ترتيب الأشياء بحيث توقف السلطة السلطة.",
+    "lang": "en",
+    "fit": 3,
+    "cartoon": {
+      "path": "drafts/2026-12-18/3ab5b943f4e4-thinker.png",
+      "cost_usd": 0.0434
+    }
+  },
+  "hook_cartoon": {
+    "status": "ready",
+    "idea_ar": "ترامب يقف أمام باب موصد عليه ختم الكونغرس الأمريكي بعد أن كُسر قلمه (الفيتو) على الأرض، ولا مخرج يظهر له",
+    "basis_ar": "المشهد يعبر عن سؤال هل يملك ترامب مخرجًا بعد إسقاط الكونغرس فيتوه، وتجيب عليه الإجابة [2] بأن لا مخرج دستوريًا بعد نفاذ القانون",
+    "prompt_en": "A political cartoon scene: On the left, U.S. President Donald Trump stands facing a large closed door in the center that is sealed with an official U.S. Capitol dome emblem stamp, his hand resting near a broken pen lying on the ground in front of him (symbolizing his vetoed veto). On the right, the United States Congress building (the Capitol dome, colored with subtle American flag stripes on its base) looms as the structure holding the door shut, with no other opening or window in the scene. Trump's expression is tense, caught in a static standoff facing the sealed door, not walking through it, not turning back — a moment of being stuck with no way out. Minimal clean background, no extra symbols.",
+    "relations": [
+      {
+        "a_ar": "ترامب",
+        "verb_ar": "يقف متوقفًا أمام",
+        "b_ar": "الباب الموصد بختم الكونغرس",
+        "basis": [
+          2
+        ],
+        "accusatory": false
+      },
+      {
+        "a_ar": "القلم المكسور",
+        "verb_ar": "يرمز إلى فشل",
+        "b_ar": "فيتو ترامب",
+        "basis": [
+          2
+        ],
+        "accusatory": false
+      },
+      {
+        "a_ar": "مبنى الكابيتول",
+        "verb_ar": "يُبقي مغلقًا",
+        "b_ar": "الباب الموصد بختم الكونغرس",
+        "basis": [
+          2
+        ],
+        "accusatory": false
+      }
+    ],
+    "model": "gemini-3.1-flash-image",
+    "scene_pieces": [
+      {
+        "name_ar": "ترامب",
+        "element_en": "Donald Trump standing with tense expression",
+        "trigger_ar": "ترامب",
+        "enter": "left",
+        "z": 2
+      },
+      {
+        "name_ar": "القلم المكسور (الفيتو)",
+        "element_en": "a broken pen lying on the ground near Trump's feet",
+        "trigger_ar": "فيتوه",
+        "enter": "bottom",
+        "z": 1
+      },
+      {
+        "name_ar": "الباب الموصد بختم الكونغرس",
+        "element_en": "a large closed door sealed with an official U.S. Capitol dome stamp",
+        "trigger_ar": "مخرجًا",
+        "enter": "right",
+        "z": 2
+      },
+      {
+        "name_ar": "مبنى الكابيتول (الكونغرس)",
+        "element_en": "the United States Capitol building dome looming behind the sealed door",
+        "trigger_ar": "الكونغرس",
+        "enter": "right",
+        "z": 1
+      }
+    ],
+    "reading": {
+      "reading": "رجل بشعر أشقر مميز يشبه رئيسًا أمريكيًا معروفًا، يقف واجمًا أمام باب مغلق عليه شعار مبنى الكابيتول، وبجانب قدميه قلم مكسور وحبر مسكوب، بينما يظهر مبنى الكابيتول الحقيقي خلف الباب",
+      "unknown": "لا يُعرف سبب إغلاق الباب بالتحديد ولا ماذا كان الرجل يحاول توقيعه أو فعله قبل أن ينكسر القلم",
+      "verdict": "match",
+      "reason": "المشاهد يدرك أن الرجل الشبيه بترامب متوقف أمام باب موصد بختم الكونغرس وأن القلم المكسور يرمز لفشل الفيتو، وهذا يطابق الفكرة الأساسية رغم غياب تفاصيل جزئية غير جوهرية.",
+      "attempts": 1
+    },
+    "layers": [
+      {
+        "name_ar": "القلم المكسور (الفيتو)",
+        "ok": true,
+        "retried": true,
+        "reasons": [],
+        "exclusive": {
+          "kept": 0.556,
+          "dup": 0.253,
+          "invented": 0.256
+        }
+      },
+      {
+        "name_ar": "مبنى الكابيتول (الكونغرس)",
+        "ok": true,
+        "retried": false,
+        "reasons": [],
+        "exclusive": {
+          "kept": 0.0,
+          "dup": 1.0,
+          "invented": 1.0
+        },
+        "dropped_duplicate": true
+      },
+      {
+        "name_ar": "ترامب",
+        "ok": true,
+        "retried": false,
+        "reasons": [],
+        "exclusive": {
+          "kept": 0.998,
+          "dup": 0.0,
+          "invented": 0.002
+        }
+      },
+      {
+        "name_ar": "الباب الموصد بختم الكونغرس",
+        "ok": true,
+        "retried": true,
+        "reasons": [],
+        "exclusive": {
+          "kept": 1.0,
+          "dup": 0.0,
+          "invented": 0.0
+        }
+      }
+    ],
+    "cost_usd": 0.3004,
+    "scene_path": "drafts/2026-12-18/3ab5b943f4e4-cartoon-scene.png",
+    "scene_check": {
+      "reasons": [],
+      "inside": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "share": [
+        0.308,
+        0.194,
+        0.497
+      ],
+      "iou": 0.999,
+      "diff": 0.0
+    },
+    "mode": "scene",
+    "pieces": [
+      {
+        "name_ar": "القلم المكسور (الفيتو)",
+        "person_ar": "",
+        "element_en": "a broken pen lying on the ground near Trump's feet",
+        "trigger_ar": "فيتوه",
+        "enter": "bottom",
+        "z": 1,
+        "path": "drafts/2026-12-18/3ab5b943f4e4-cartoon-0.png",
+        "canvas": true
+      },
+      {
+        "name_ar": "ترامب",
+        "person_ar": "",
+        "element_en": "Donald Trump standing with tense expression",
+        "trigger_ar": "ترامب",
+        "enter": "left",
+        "z": 2,
+        "path": "drafts/2026-12-18/3ab5b943f4e4-cartoon-1.png",
+        "canvas": true
+      },
+      {
+        "name_ar": "الباب الموصد بختم الكونغرس",
+        "person_ar": "",
+        "element_en": "a large closed door sealed with an official U.S. Capitol dome stamp",
+        "trigger_ar": "مخرجًا",
+        "enter": "right",
+        "z": 2,
+        "path": "drafts/2026-12-18/3ab5b943f4e4-cartoon-2.png",
+        "canvas": true
+      }
+    ],
+    "path": "drafts/2026-12-18/3ab5b943f4e4-cartoon.png"
+  },
+  "reel_bg": {
+    "url": "https://www.akhbar-sharq.com/public/uploads/post/image1797577571208.webp",
+    "kind": "news_photo",
+    "publisher": "شبكة أخبار الشرق",
+    "shows": "مبنى الكابيتول الأمريكي (مقر الكونغرس) في واشنطن مع أشجار ومساحة خضراء في وقت الغروب",
+    "text_checked": true,
+    "judged": true,
+    "rejected": [
+      {
+        "url": "https://web-cdnprod.aa.com.tr/uploads/Contents/2026/12/18/thumbs_b_c_a4311117bb42932ca1a5413360ff63a3.jpg",
+        "shows": "امرأة بقميص أبيض وعقد لؤلؤ وسترة خضراء، وعليها بطاقة مكتوب فيها \"STAND WITH SURVIVORS / RELEASE THE FILES\" مع شريط أسود،",
+        "reason": "الصورة تُظهر شخصًا بشارة احتجاجية عن ملفات إبستين، لكنها مقطوعة على الجسد ولا تُظهر الكونغرس أو ترامب أو مكانًا مرتبطًا بالتصويت، وأغلبها بطاقة نصية صغيرة، فلا تصلح كخلفية مباشرة لسؤال الريل."
+      },
+      {
+        "url": "https://web-cdnprod.aa.com.tr/uploads/Contents/2026/12/18/thumbs_b_c_186be1eea8967e64af1ec878611156b9.jpg",
+        "shows": "ملف كرتوني بني مكتوب عليه \"EPSTEIN\" فوق مكتب خشبي، وصور شخصيات صغيرة بالأبيض والأسود تبرز من الملف",
+        "reason": "الصورة تخص قضية إبستين لكنها لا تُظهر الكونغرس ولا ترامب ولا تصويت الفيتو، وفيها نص \"EPSTEIN\" على ملصق الملف، وهو مركَّب صناعيًا لا جزء طبيعي من مشهد واقعي، فلا تصلح كخلفية لهذا الريل بوضعها الحالي."
+      }
+    ]
+  },
+  "hook_candidates": [
+    {
+      "video_id": "uUDM1Ex2HoQ",
+      "title": "Senate voting to override Trump veto of Epstein act",
+      "channel": "ABC News",
+      "views": 243812,
+      "duration": 445,
+      "published": "2026-12-17T19:07:59Z",
+      "views_per_hour": 18578.6,
+      "gemini": {
+        "start": 15,
+        "end": 25,
+        "impact": 1,
+        "desc": "أعضاء مجلس الشيوخ الأمريكي أثناء جلسة التصويت داخل قاعة الكونغرس"
+      }
+    },
+    {
+      "video_id": "FGBQSeBGmVs",
+      "title": "BREAKING: Senate and House override Trump's veto of Epstein files bill",
+      "channel": "NBC News",
+      "views": 283814,
+      "duration": 734,
+      "published": "2026-12-17T19:43:06Z",
+      "views_per_hour": 22636.3
+    },
+    {
+      "video_id": "I7YaLSmvqfQ",
+      "title": "Details on House and Senate override of Trump veto on Epstein files bill",
+      "channel": "CBS News",
+      "views": 217154,
+      "duration": 386,
+      "published": "2026-12-17T19:44:07Z",
+      "views_per_hour": 17343.1
+    },
+    {
+      "video_id": "p46ZtxiQytM",
+      "title": "Congress votes to override President Trump's veto of Epstein files bill",
+      "channel": "ABC News",
+      "views": 61909,
+      "duration": 60,
+      "published": "2026-12-17T19:22:58Z",
+      "views_per_hour": 4809.0
+    }
+  ],
+  "hook_search": {
+    "attempts": [
+      {
+        "broad": false,
+        "window": [
+          "2026-12-16T00:00:00Z",
+          "2026-12-20T00:00:00Z"
+        ],
+        "queries": [
+          {
+            "query": "تصويت مجلس النواب الأمريكي واشنطن",
+            "raw": 30,
+            "channel_ok": 1
+          },
+          {
+            "query": "Congress override Trump veto Epstein files vote",
+            "raw": 30,
+            "channel_ok": 10
+          },
+          {
+            "query": "Capitol Hill lawmakers vote Epstein bill crowd",
+            "raw": 0,
+            "channel_ok": 0
+          }
+        ],
+        "duration_ok": 11,
+        "judged_ok": 11,
+        "rejected_channels": [
+          "DWS News",
+          "DRM News",
+          "The Daily Guardian",
+          "KGW News",
+          "The National Desk",
+          "KOMO News",
+          "Gio Zamora",
+          "خارج العنوان"
+        ]
+      }
+    ],
+    "gemini_vet": {
+      "checked": 4,
+      "ok": 1,
+      "rejected": [
+        {
+          "video_id": "FGBQSeBGmVs",
+          "reason": "الفيديو عبارة عن تغطية إخبارية مباشرة تضم المذيعة ومراسلين يتحدثون، مع شاشات مقسمة ونصوص إخبارية كبيرة تعلو الشاشة، وتغيب عنه اللقطات الميدانية النقية الخالية م"
+        },
+        {
+          "video_id": "I7YaLSmvqfQ",
+          "reason": "الفيديو مقتصر بالكامل على مذيعة الاستوديو، ومراسلة، وكلمات لأعضاء الكونغرس، وصور ثابتة ومنشورات، دون وجود لقطات ميدانية حقيقية ملائمة."
+        },
+        {
+          "video_id": "p46ZtxiQytM",
+          "reason": "الفيديو عبارة عن تسجيل لجلسة داخل قاعة مجلس الشيوخ وتغطي الشاشة لوحة نصية إخبارية كبيرة طوال المقطع، دون وجود لقطات ميدانية نظيفة خالية من النصوص."
+        }
+      ],
+      "errors": 0,
+      "cost": 0.0538
+    },
+    "picked": [
+      "uUDM1Ex2HoQ",
+      "FGBQSeBGmVs",
+      "I7YaLSmvqfQ",
+      "p46ZtxiQytM"
+    ]
+  },
+  "broll_plan": [
+    {
+      "scene": 1,
+      "sentence": 0,
+      "text": "في واشنطن، صوّت مجلسا النواب والشيوخ الأمريكيان لتجاوز فيتو الرئيس دونالد ترامب على قانون نشر ملفات جيفري إبستين، في أول إسقاط لفيتو في ولايته الثانية.",
+      "visual": ""
+    },
+    {
+      "scene": 3,
+      "sentence": 0,
+      "text": "لماذا صوّت نواب الحزب الجمهوري ضد فيتو ترامب؟",
+      "visual": ""
+    },
+    {
+      "scene": 5,
+      "sentence": 0,
+      "text": "هل يملك ترامب وسيلة لمنع نشر الملفات؟",
+      "visual": ""
+    },
+    {
+      "scene": 7,
+      "sentence": 0,
+      "text": "ما دلالة نتيجة التصويت على تجاوز الفيتو؟",
+      "visual": ""
+    }
+  ],
+  "cost_script": {
+    "claude": {
+      "claude-sonnet-5": 0.29143,
+      "claude-haiku-5-5": 0.00288,
+      "claude-opus-5": 0.19406,
+      "claude-opus-5-5": 0.00726
+    },
+    "gemini": 0.3976
+  },
+  "review_issue": 2220,
+  "stage2_issue": 2220
+}
