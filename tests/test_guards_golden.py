@@ -6124,13 +6124,13 @@ def test_reel_render_r3b1_guards() -> None:
         check("r3b1-هـ: المجلد المؤقت للمقاطع حُذف", not (tmp / "work").exists() or not any((tmp / "work").iterdir()))
 
         # ── و) تمريرة الشعار مرة واحدة ──
-        # الهوك (Issue #1429): الشعار يبدأ كبيرًا ويصل 168 في الزاوية بتعابير t، فالأمر بـeval=frame لا overlay ثابت
+        # الهوك (Issue #1429): الشعار يبدأ كبيرًا ويصل 140 (كان 168 حتى 17/12) في الزاوية بتعابير t، فالأمر بـeval=frame لا overlay ثابت
         # final.mp4: أوامر المقاطع صارت تحمل eval=frame (بوابة الصوت، Q6) وoverlay=x= (الشريط المنزلق) فلا يكفيان علامةً
         logo_cmds = [c for c in log["cmds"] if "eval=frame" in " ".join(c) and "overlay=x=" in " ".join(c)
                      and "final.mp4" in " ".join(c)]
         lg = cfg.path("reel.render.logo")
-        check("r3b1-و: الإعداد 266/126/168 (S10 ثم فراغ 16 متساوٍ عن ركن النافذة 2/11)", (lg["top"], lg["right"], lg["width"]) == (266, 126, 168), lg)
-        check("r3b1-و: تمريرة شعار واحدة تنتهي بعرض 168", len(logo_cmds) == 1 and "(168-" in " ".join(logo_cmds[0]),
+        check("r3b1-و: الإعداد 266/126/140 (S10 ثم فراغ 16 متساوٍ عن ركن النافذة 2/11، والعرض 140 منذ 17/12)", (lg["top"], lg["right"], lg["width"]) == (266, 126, 140), lg)
+        check("r3b1-و: تمريرة شعار واحدة تنتهي بعرض 140", len(logo_cmds) == 1 and "(140-" in " ".join(logo_cmds[0]),
               len(logo_cmds))
         check("r3b1-و: الشعار في أمر واحد فقط (لا في المشاهد)",
               sum(1 for c in log["cmds"] if "logo" in " ".join(c).lower()) == 1)
@@ -9478,15 +9478,16 @@ def test_reel_hook_r5c1_guards() -> None:
             check("g301: t=0.5 الهندسة نفسها",
                   abs(wd - 420) < 1e-6 and abs(x - 330) < 1e-6 and abs(y - 500) < 1e-6 and abs(a - 1) < 1e-6, (x, y, wd, a))
             x, y, wd, a = reel_render.logo_state(end + 0.3, cfg, end)
-            check("g301: منتصف الحركة بعرض بين 168 و420", 168 < wd < 420, wd)
+            check("g301: منتصف الحركة بعرض بين عرض الزاوية و420", int(cfg.path("reel.render.logo")["width"]) < wd < 420, wd)
             x, y, wd, a = reel_render.logo_state(end + 0.6, cfg, end)
             # موضع الزاوية من الإعداد: تغيّر 2/11 إلى فراغ متساوٍ عن ركن نافذة الكلام
             lgc = cfg.path("reel.render.logo")
-            cx, cy = 1080 - int(lgc["right"]) - 168, int(lgc["top"])
-            check("g301: بعد الحركة في الزاوية", abs(wd - 168) < 1e-6 and abs(x - cx) < 1e-6
+            cx, cy = 1080 - int(lgc["right"]) - cw, int(lgc["top"])
+            cw = int(lgc["width"])  # 168 حتى 17/12 ثم 140 (قرار صاحب المشروع)
+            check("g301: بعد الحركة في الزاوية", abs(wd - cw) < 1e-6 and abs(x - cx) < 1e-6
                   and abs(y - cy) < 1e-6 and abs(a - 1) < 1e-6, (x, y, wd, a))
             x, y, wd, a = reel_render.logo_state(30, cfg, end)
-            check("g301: يبقى في الزاوية حتى النهاية", abs(wd - 168) < 1e-6 and abs(x - cx) < 1e-6 and abs(y - cy) < 1e-6)
+            check("g301: يبقى في الزاوية حتى النهاية", abs(wd - cw) < 1e-6 and abs(x - cx) < 1e-6 and abs(y - cy) < 1e-6)
             r = render("r5c1000g301a1", tmp)
             g = " ".join(final_cmd(r))
             check("g301: الأمر الأخير فيه eval=frame", "eval=frame" in g, g[-300:])
@@ -9628,7 +9629,7 @@ def test_reel_hook_r5c1_guards() -> None:
             x, y, wd, a = reel_render.logo_state(end + move, cfg, end)
             lgc = cfg.path("reel.render.logo")
             check("g307: آخر حالة متحركة = الثابت تمامًا",
-                  (x, y, wd, a) == (1080 - int(lgc["right"]) - 168, int(lgc["top"]), 168, 1.0), (x, y, wd, a))
+                  (x, y, wd, a) == (1080 - int(lgc["right"]) - int(lgc["width"]), int(lgc["top"]), int(lgc["width"]), 1.0), (x, y, wd, a))
             r = render("r5c1000g307a1", tmp)
             g = " ".join(final_cmd(r))
             hook_end = r["joined"]["durs"][0] - reel_render.transition_seconds(cfg)
@@ -9636,7 +9637,7 @@ def test_reel_hook_r5c1_guards() -> None:
             m = re.search(r"enable='between\(t,([\d.]+),", g)
             check("g307: يبدأ عند hook_end + logo_move", bool(m) and abs(float(m.group(1)) - (hook_end + move)) <= 0.01,
                   (m.group(1) if m else None, hook_end + move))
-            check("g307: scale ثابت بعرض 168", "scale=168:-1" in g, g[-400:])
+            check("g307: scale ثابت بعرض الزاوية", f"scale={lgc['width']}:-1" in g, g[-400:])
         guarded("g307", g307)
     finally:
         shutil.rmtree(tmp, ignore_errors=True)
