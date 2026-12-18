@@ -349,7 +349,8 @@
         "shows": "تمثالان برونزيان لرجلين يتصافحان أمام قبة مبنى الكونغرس الأمريكي",
         "reason": "الصورة تُظهر تمثالين لشخصين يتصافحان أمام الكابيتول، وليست لها علاقة مباشرة بملفات إبستين أو بتجاوز الفيتو؛ ولا تُظهر الأطراف المعنية بالخبر بشكل واضح."
       }
-    ]
+    ],
+    "layout": "A"
   },
   "hook_candidates": [
     {
@@ -458,10 +459,7 @@
       "cost": 0.0652
     },
     "picked": [
-      "uUDM1Ex2HoQ",
-      "I7YaLSmvqfQ",
-      "VOpYxEg5TUY",
-      "FGBQSeBGmVs"
+      "uUDM1Ex2HoQ"
     ]
   },
   "broll_plan": [
@@ -560,7 +558,966 @@
   },
   "review_issue": 2235,
   "stage2_issue": 2235,
-  "render_status": "queued",
+  "render_status": "rendered",
   "approved_script_at": "2026-12-18T21:47:45.108579+00:00",
-  "hook_picked": 0
+  "hook_picked": 0,
+  "hook_video": {
+    "video_id": "uUDM1Ex2HoQ",
+    "start": 15,
+    "end": 25,
+    "channel": "ABC News",
+    "title": "Senate voting to override Trump veto of Epstein act",
+    "source": "auto",
+    "views": 248760,
+    "impact": 1,
+    "pre_ok": false,
+    "strong_start": 15,
+    "reason": "لقطة وجدها Gemini: لقطة مباشرة من داخل قاعة مجلس الشيوخ الأمريكي أثناء جلسة التصويت لتجاوز فيتو ترامب",
+    "gemini": true,
+    "render_version": 107
+  },
+  "reel_file": "reels/2026-12-18/b9c70c4f7c5a.mp4",
+  "reel_gif": "reels/2026-12-18/b9c70c4f7c5a.gif",
+  "duration_seconds": 69.6,
+  "render_version": 107,
+  "render_attempts": 0,
+  "reel_music": "kulakovka-financial-news-614884.mp3",
+  "render_sources": "دويتشه فيله، سي إن إن، ABC News، CBS News",
+  "render_crops": {
+    "2": {
+      "source": "split_screen",
+      "panel_q": 0,
+      "tile_crop": null,
+      "frame_crop": null,
+      "speaker_shots": [
+        [
+          5.28,
+          16.58,
+          0.5
+        ]
+      ],
+      "quote_sync": "words",
+      "quote_mode": "line"
+    },
+    "4": {
+      "source": "contained_portrait",
+      "quote_sync": "words",
+      "quote_mode": "line"
+    },
+    "closing": {
+      "source": "continuous"
+    }
+  },
+  "render_speakers": {
+    "2": {
+      "accepted": false,
+      "source": "library"
+    },
+    "4": {
+      "accepted": false,
+      "source": "library"
+    }
+  },
+  "render_bg_track": {
+    "continuous": true,
+    "pieces": [
+      {
+        "t0": 0.0,
+        "t1": 10.0,
+        "src": "footage",
+        "video_id": "uUDM1Ex2HoQ",
+        "start": 15.0,
+        "channel": "ABC News",
+        "how": "hook"
+      },
+      {
+        "t0": 10.0,
+        "t1": 15.11,
+        "src": "footage",
+        "video_id": "uUDM1Ex2HoQ",
+        "start": 34.07,
+        "channel": "ABC News",
+        "how": "assigned",
+        "joined": false
+      },
+      {
+        "t0": 15.11,
+        "t1": 23.17,
+        "src": "footage",
+        "video_id": "I7YaLSmvqfQ",
+        "start": 14,
+        "channel": "CBS News",
+        "how": "spare"
+      }
+    ],
+    "base": 23.17,
+    "need": 96.88
+  },
+  "render_library_trusted": {
+    "4dcc21d6a47e": "chyron",
+    "5ac8c5110c34": "chyron"
+  },
+  "render_screen_check": [
+    {
+      "point_id": "4dcc21d6a47e",
+      "verdict": "shown",
+      "yes": 5,
+      "split": 1,
+      "no": 0,
+      "n": 5,
+      "what": ""
+    },
+    {
+      "point_id": "5ac8c5110c34",
+      "verdict": "absent",
+      "yes": 0,
+      "split": 0,
+      "no": 5,
+      "n": 5,
+      "what": "مذيعة سي إن إن في الاستوديو تتحدث عن خبر عاجل بشأن إبستين"
+    }
+  ],
+  "render_exact_selfcheck": {
+    "ok": true,
+    "reason": ""
+  },
+  "render_sfx": [
+    {
+      "t": 17.5,
+      "effect": "enter"
+    },
+    {
+      "t": 17.95,
+      "effect": "shine"
+    },
+    {
+      "t": 33.08,
+      "effect": "riser"
+    },
+    {
+      "t": 33.86,
+      "effect": "exit"
+    },
+    {
+      "t": 34.0,
+      "effect": "tick"
+    },
+    {
+      "t": 38.847,
+      "effect": "enter"
+    },
+    {
+      "t": 39.297,
+      "effect": "shine"
+    },
+    {
+      "t": 52.247,
+      "effect": "exit"
+    },
+    {
+      "t": 52.387,
+      "effect": "tick"
+    }
+  ],
+  "render_answer_start": 17.5,
+  "render_broll": [
+    {
+      "scene": 1,
+      "sentence": 0,
+      "photo": "جملة مجرّدة"
+    },
+    {
+      "scene": 3,
+      "sentence": 0,
+      "video_id": "uUDM1Ex2HoQ",
+      "start": 34.07,
+      "end": 38.93,
+      "channel": "ABC News",
+      "desc": "قاعة مجلس الشيوخ، موظفون عند المنصة والطاولات · قاعة مجلس الشيوخ، طاولات الكتبة وأعضاء قرب المنصة · قاعة مجلس الشيوخ، مشهد هادئ للطاولات والمقاعد",
+      "fallback": true
+    },
+    {
+      "scene": 5,
+      "sentence": 0,
+      "photo": "جملة مجرّدة"
+    }
+  ],
+  "broll_scan": {
+    "videos": {
+      "uUDM1Ex2HoQ": {
+        "downloaded": 444,
+        "classified": 360,
+        "sheets": 15,
+        "kinds": {
+          "anchor": 306,
+          "studio": 12,
+          "event_footage": 32,
+          "other": 8,
+          "graphic": 2
+        },
+        "footage_relevant": 32,
+        "footage_other": 0,
+        "chains": 2,
+        "longest": 23
+      },
+      "I7YaLSmvqfQ": {
+        "downloaded": 385,
+        "classified": 360,
+        "sheets": 15,
+        "kinds": {
+          "graphic": 6,
+          "anchor": 224,
+          "studio": 22,
+          "event_footage": 14,
+          "text_heavy": 64,
+          "other": 30
+        },
+        "footage_relevant": 14,
+        "footage_other": 0,
+        "chains": 1,
+        "longest": 10
+      }
+    },
+    "sheets_used": 30,
+    "chains": [
+      {
+        "video_id": "uUDM1Ex2HoQ",
+        "start": 25,
+        "end": 48,
+        "desc": "قاعة مجلس الشيوخ، موظفون عند المنصة والطاولات · قاعة مجلس الشيوخ، طاولات الكتبة وأعضاء قرب المنصة · قاعة مجلس الشيوخ، مشهد هادئ للطاولات والمقاعد",
+        "channel": "ABC News",
+        "relevant": true
+      },
+      {
+        "video_id": "uUDM1Ex2HoQ",
+        "start": 112,
+        "end": 120,
+        "desc": "قاعة مجلس الشيوخ تملأ الإطار وأعضاء يتحركون · قاعة مجلس الشيوخ هادئة والمقاعد شبه ممتلئة",
+        "channel": "ABC News",
+        "relevant": true
+      },
+      {
+        "video_id": "I7YaLSmvqfQ",
+        "start": 14,
+        "end": 24,
+        "desc": "مسؤولان في قاعة مجلس الشيوخ يتفحصان أوراقًا عند المنصة · مسؤولان عند منصة مجلس الشيوخ يتبادلان أوراقًا",
+        "channel": "CBS News",
+        "relevant": true
+      }
+    ],
+    "assign": []
+  },
+  "render_timing": {
+    "minutes": 19.8,
+    "stages": [
+      [
+        "clips",
+        0.0
+      ],
+      [
+        "clip 2 دويتشه فيله",
+        0.2
+      ],
+      [
+        "clip 4 سي إن إن",
+        0.9
+      ],
+      [
+        "background",
+        4.1
+      ],
+      [
+        "hook_scan",
+        4.1
+      ],
+      [
+        "broll",
+        4.1
+      ],
+      [
+        "assemble",
+        13.9
+      ],
+      [
+        "speakers",
+        13.9
+      ],
+      [
+        "maps",
+        14.6
+      ],
+      [
+        "figures",
+        14.6
+      ],
+      [
+        "scene 0 title_card",
+        17.6
+      ],
+      [
+        "scene 1 narration",
+        17.9
+      ],
+      [
+        "scene 2 clip",
+        18.0
+      ],
+      [
+        "scene 3 narration",
+        18.4
+      ],
+      [
+        "scene 4 clip",
+        18.5
+      ],
+      [
+        "scene 5 narration",
+        18.8
+      ],
+      [
+        "scene 6 question",
+        18.9
+      ],
+      [
+        "join",
+        19.2
+      ],
+      [
+        "final",
+        19.5
+      ],
+      [
+        "quality",
+        19.8
+      ],
+      [
+        "gif",
+        19.8
+      ]
+    ],
+    "left_minutes": 34.4,
+    "resources": {
+      "min_mem_free_mb": 11210,
+      "min_disk_free_mb": 85050,
+      "last": {
+        "mem_free_mb": 13762,
+        "mem_used_mb": 1938,
+        "swap_used_mb": 0,
+        "proc_rss_mb": 1088,
+        "disk_free_mb": 85265,
+        "stage": "gif",
+        "minute": 19.8
+      },
+      "samples": [
+        {
+          "mem_free_mb": 13824,
+          "mem_used_mb": 1877,
+          "swap_used_mb": 0,
+          "proc_rss_mb": 1052,
+          "ffmpeg_rss_mb": 37,
+          "disk_free_mb": 85296,
+          "stage": "broll",
+          "minute": 5.0
+        },
+        {
+          "mem_free_mb": 13695,
+          "mem_used_mb": 2006,
+          "swap_used_mb": 0,
+          "proc_rss_mb": 1052,
+          "ffmpeg_rss_mb": 174,
+          "disk_free_mb": 85291,
+          "stage": "broll",
+          "minute": 5.3
+        },
+        {
+          "mem_free_mb": 13693,
+          "mem_used_mb": 2008,
+          "swap_used_mb": 0,
+          "proc_rss_mb": 1052,
+          "ffmpeg_rss_mb": 175,
+          "disk_free_mb": 85287,
+          "stage": "broll",
+          "minute": 5.7
+        },
+        {
+          "mem_free_mb": 13691,
+          "mem_used_mb": 2009,
+          "swap_used_mb": 0,
+          "proc_rss_mb": 1052,
+          "ffmpeg_rss_mb": 176,
+          "disk_free_mb": 85284,
+          "stage": "broll",
+          "minute": 6.0
+        },
+        {
+          "mem_free_mb": 13692,
+          "mem_used_mb": 2009,
+          "swap_used_mb": 0,
+          "proc_rss_mb": 1052,
+          "ffmpeg_rss_mb": 177,
+          "disk_free_mb": 85281,
+          "stage": "broll",
+          "minute": 6.3
+        },
+        {
+          "mem_free_mb": 13692,
+          "mem_used_mb": 2009,
+          "swap_used_mb": 0,
+          "proc_rss_mb": 1052,
+          "ffmpeg_rss_mb": 177,
+          "disk_free_mb": 85278,
+          "stage": "broll",
+          "minute": 6.7
+        },
+        {
+          "mem_free_mb": 13690,
+          "mem_used_mb": 2011,
+          "swap_used_mb": 0,
+          "proc_rss_mb": 1052,
+          "ffmpeg_rss_mb": 178,
+          "disk_free_mb": 85274,
+          "stage": "broll",
+          "minute": 7.0
+        },
+        {
+          "mem_free_mb": 13690,
+          "mem_used_mb": 2011,
+          "swap_used_mb": 0,
+          "proc_rss_mb": 1052,
+          "ffmpeg_rss_mb": 178,
+          "disk_free_mb": 85271,
+          "stage": "broll",
+          "minute": 7.3
+        },
+        {
+          "mem_free_mb": 13689,
+          "mem_used_mb": 2011,
+          "swap_used_mb": 0,
+          "proc_rss_mb": 1052,
+          "ffmpeg_rss_mb": 179,
+          "disk_free_mb": 85269,
+          "stage": "broll",
+          "minute": 7.7
+        },
+        {
+          "mem_free_mb": 13689,
+          "mem_used_mb": 2011,
+          "swap_used_mb": 0,
+          "proc_rss_mb": 1052,
+          "ffmpeg_rss_mb": 179,
+          "disk_free_mb": 85266,
+          "stage": "broll",
+          "minute": 8.0
+        },
+        {
+          "mem_free_mb": 13689,
+          "mem_used_mb": 2011,
+          "swap_used_mb": 0,
+          "proc_rss_mb": 1052,
+          "ffmpeg_rss_mb": 180,
+          "disk_free_mb": 85263,
+          "stage": "broll",
+          "minute": 8.3
+        },
+        {
+          "mem_free_mb": 13689,
+          "mem_used_mb": 2012,
+          "swap_used_mb": 0,
+          "proc_rss_mb": 1052,
+          "ffmpeg_rss_mb": 181,
+          "disk_free_mb": 85260,
+          "stage": "broll",
+          "minute": 8.7
+        },
+        {
+          "mem_free_mb": 13836,
+          "mem_used_mb": 1865,
+          "swap_used_mb": 0,
+          "proc_rss_mb": 1054,
+          "disk_free_mb": 85247,
+          "stage": "broll",
+          "minute": 9.0
+        },
+        {
+          "mem_free_mb": 13837,
+          "mem_used_mb": 1863,
+          "swap_used_mb": 0,
+          "proc_rss_mb": 1054,
+          "disk_free_mb": 85247,
+          "stage": "broll",
+          "minute": 9.3
+        },
+        {
+          "mem_free_mb": 13839,
+          "mem_used_mb": 1861,
+          "swap_used_mb": 0,
+          "proc_rss_mb": 1055,
+          "disk_free_mb": 85247,
+          "stage": "broll",
+          "minute": 9.7
+        },
+        {
+          "mem_free_mb": 13715,
+          "mem_used_mb": 1986,
+          "swap_used_mb": 0,
+          "proc_rss_mb": 1055,
+          "ffmpeg_rss_mb": 32,
+          "disk_free_mb": 85247,
+          "stage": "broll",
+          "minute": 10.0
+        },
+        {
+          "mem_free_mb": 13819,
+          "mem_used_mb": 1882,
+          "swap_used_mb": 0,
+          "proc_rss_mb": 1055,
+          "ffmpeg_rss_mb": 32,
+          "disk_free_mb": 85247,
+          "stage": "broll",
+          "minute": 10.3
+        },
+        {
+          "mem_free_mb": 13819,
+          "mem_used_mb": 1882,
+          "swap_used_mb": 0,
+          "proc_rss_mb": 1055,
+          "ffmpeg_rss_mb": 32,
+          "disk_free_mb": 85247,
+          "stage": "broll",
+          "minute": 10.7
+        },
+        {
+          "mem_free_mb": 13819,
+          "mem_used_mb": 1882,
+          "swap_used_mb": 0,
+          "proc_rss_mb": 1055,
+          "ffmpeg_rss_mb": 32,
+          "disk_free_mb": 85247,
+          "stage": "broll",
+          "minute": 11.0
+        },
+        {
+          "mem_free_mb": 13702,
+          "mem_used_mb": 1999,
+          "swap_used_mb": 0,
+          "proc_rss_mb": 1055,
+          "ffmpeg_rss_mb": 31,
+          "disk_free_mb": 85247,
+          "stage": "broll",
+          "minute": 11.3
+        },
+        {
+          "mem_free_mb": 13817,
+          "mem_used_mb": 1884,
+          "swap_used_mb": 0,
+          "proc_rss_mb": 1055,
+          "ffmpeg_rss_mb": 37,
+          "disk_free_mb": 85247,
+          "stage": "broll",
+          "minute": 11.7
+        },
+        {
+          "mem_free_mb": 13817,
+          "mem_used_mb": 1884,
+          "swap_used_mb": 0,
+          "proc_rss_mb": 1055,
+          "ffmpeg_rss_mb": 37,
+          "disk_free_mb": 85247,
+          "stage": "broll",
+          "minute": 12.0
+        },
+        {
+          "mem_free_mb": 13817,
+          "mem_used_mb": 1883,
+          "swap_used_mb": 0,
+          "proc_rss_mb": 1055,
+          "ffmpeg_rss_mb": 37,
+          "disk_free_mb": 85247,
+          "stage": "broll",
+          "minute": 12.3
+        },
+        {
+          "mem_free_mb": 13829,
+          "mem_used_mb": 1872,
+          "swap_used_mb": 0,
+          "proc_rss_mb": 1055,
+          "disk_free_mb": 85247,
+          "stage": "broll",
+          "minute": 12.7
+        },
+        {
+          "mem_free_mb": 13745,
+          "mem_used_mb": 1955,
+          "swap_used_mb": 0,
+          "proc_rss_mb": 1055,
+          "ffmpeg_rss_mb": 90,
+          "disk_free_mb": 85246,
+          "stage": "broll",
+          "minute": 13.0
+        },
+        {
+          "mem_free_mb": 13835,
+          "mem_used_mb": 1866,
+          "swap_used_mb": 0,
+          "proc_rss_mb": 1055,
+          "disk_free_mb": 85226,
+          "stage": "broll",
+          "minute": 13.3
+        },
+        {
+          "mem_free_mb": 13835,
+          "mem_used_mb": 1866,
+          "swap_used_mb": 0,
+          "proc_rss_mb": 1055,
+          "disk_free_mb": 85226,
+          "stage": "broll",
+          "minute": 13.7
+        },
+        {
+          "mem_free_mb": 13835,
+          "mem_used_mb": 1866,
+          "swap_used_mb": 0,
+          "proc_rss_mb": 1055,
+          "disk_free_mb": 85226,
+          "stage": "assemble",
+          "minute": 13.9
+        },
+        {
+          "mem_free_mb": 13835,
+          "mem_used_mb": 1866,
+          "swap_used_mb": 0,
+          "proc_rss_mb": 1061,
+          "disk_free_mb": 85226,
+          "stage": "speakers",
+          "minute": 13.9
+        },
+        {
+          "mem_free_mb": 13789,
+          "mem_used_mb": 1912,
+          "swap_used_mb": 0,
+          "proc_rss_mb": 1061,
+          "ffmpeg_rss_mb": 70,
+          "disk_free_mb": 85226,
+          "stage": "speakers",
+          "minute": 14.0
+        },
+        {
+          "mem_free_mb": 13840,
+          "mem_used_mb": 1861,
+          "swap_used_mb": 0,
+          "proc_rss_mb": 1061,
+          "disk_free_mb": 85225,
+          "stage": "speakers",
+          "minute": 14.3
+        },
+        {
+          "mem_free_mb": 13806,
+          "mem_used_mb": 1895,
+          "swap_used_mb": 0,
+          "proc_rss_mb": 1066,
+          "disk_free_mb": 85173,
+          "stage": "maps",
+          "minute": 14.6
+        },
+        {
+          "mem_free_mb": 13798,
+          "mem_used_mb": 1902,
+          "swap_used_mb": 0,
+          "proc_rss_mb": 1075,
+          "disk_free_mb": 85173,
+          "stage": "figures",
+          "minute": 14.6
+        },
+        {
+          "mem_free_mb": 13802,
+          "mem_used_mb": 1899,
+          "swap_used_mb": 0,
+          "proc_rss_mb": 1081,
+          "disk_free_mb": 85173,
+          "stage": "figures",
+          "minute": 14.7
+        },
+        {
+          "mem_free_mb": 13812,
+          "mem_used_mb": 1889,
+          "swap_used_mb": 0,
+          "proc_rss_mb": 1081,
+          "disk_free_mb": 85173,
+          "stage": "figures",
+          "minute": 15.0
+        },
+        {
+          "mem_free_mb": 13810,
+          "mem_used_mb": 1891,
+          "swap_used_mb": 0,
+          "proc_rss_mb": 1081,
+          "ffmpeg_rss_mb": 32,
+          "disk_free_mb": 85173,
+          "stage": "figures",
+          "minute": 15.3
+        },
+        {
+          "mem_free_mb": 13809,
+          "mem_used_mb": 1892,
+          "swap_used_mb": 0,
+          "proc_rss_mb": 1081,
+          "ffmpeg_rss_mb": 38,
+          "disk_free_mb": 85173,
+          "stage": "figures",
+          "minute": 15.7
+        },
+        {
+          "mem_free_mb": 13698,
+          "mem_used_mb": 2003,
+          "swap_used_mb": 0,
+          "proc_rss_mb": 1081,
+          "ffmpeg_rss_mb": 31,
+          "disk_free_mb": 85172,
+          "stage": "figures",
+          "minute": 16.0
+        },
+        {
+          "mem_free_mb": 13803,
+          "mem_used_mb": 1897,
+          "swap_used_mb": 0,
+          "proc_rss_mb": 1081,
+          "ffmpeg_rss_mb": 38,
+          "disk_free_mb": 85172,
+          "stage": "figures",
+          "minute": 16.3
+        },
+        {
+          "mem_free_mb": 13694,
+          "mem_used_mb": 2007,
+          "swap_used_mb": 0,
+          "proc_rss_mb": 1081,
+          "ffmpeg_rss_mb": 37,
+          "disk_free_mb": 85168,
+          "stage": "figures",
+          "minute": 16.7
+        },
+        {
+          "mem_free_mb": 13549,
+          "mem_used_mb": 2152,
+          "swap_used_mb": 0,
+          "proc_rss_mb": 1081,
+          "ffmpeg_rss_mb": 296,
+          "disk_free_mb": 85167,
+          "stage": "figures",
+          "minute": 17.0
+        },
+        {
+          "mem_free_mb": 13273,
+          "mem_used_mb": 2428,
+          "swap_used_mb": 0,
+          "proc_rss_mb": 1081,
+          "ffmpeg_rss_mb": 563,
+          "disk_free_mb": 85154,
+          "stage": "figures",
+          "minute": 17.3
+        },
+        {
+          "mem_free_mb": 13788,
+          "mem_used_mb": 1913,
+          "swap_used_mb": 0,
+          "proc_rss_mb": 1081,
+          "disk_free_mb": 85143,
+          "stage": "scene 0 title_card",
+          "minute": 17.6
+        },
+        {
+          "mem_free_mb": 13810,
+          "mem_used_mb": 1891,
+          "swap_used_mb": 0,
+          "proc_rss_mb": 1081,
+          "disk_free_mb": 85143,
+          "stage": "scene",
+          "minute": 17.7
+        },
+        {
+          "mem_free_mb": 13552,
+          "mem_used_mb": 2149,
+          "swap_used_mb": 0,
+          "proc_rss_mb": 1081,
+          "disk_free_mb": 85125,
+          "stage": "scene 1 narration",
+          "minute": 17.9
+        },
+        {
+          "mem_free_mb": 13687,
+          "mem_used_mb": 2014,
+          "swap_used_mb": 0,
+          "proc_rss_mb": 1082,
+          "disk_free_mb": 85113,
+          "stage": "scene 2 clip",
+          "minute": 18.0
+        },
+        {
+          "mem_free_mb": 13686,
+          "mem_used_mb": 2015,
+          "swap_used_mb": 0,
+          "proc_rss_mb": 1085,
+          "disk_free_mb": 85112,
+          "stage": "scene",
+          "minute": 18.0
+        },
+        {
+          "mem_free_mb": 11474,
+          "mem_used_mb": 4227,
+          "swap_used_mb": 0,
+          "proc_rss_mb": 1085,
+          "ffmpeg_rss_mb": 2339,
+          "disk_free_mb": 85106,
+          "stage": "scene",
+          "minute": 18.3
+        },
+        {
+          "mem_free_mb": 13697,
+          "mem_used_mb": 2003,
+          "swap_used_mb": 0,
+          "proc_rss_mb": 1085,
+          "disk_free_mb": 85106,
+          "stage": "scene 3 narration",
+          "minute": 18.4
+        },
+        {
+          "mem_free_mb": 13550,
+          "mem_used_mb": 2150,
+          "swap_used_mb": 0,
+          "proc_rss_mb": 1085,
+          "disk_free_mb": 85100,
+          "stage": "scene 4 clip",
+          "minute": 18.5
+        },
+        {
+          "mem_free_mb": 11210,
+          "mem_used_mb": 4491,
+          "swap_used_mb": 0,
+          "proc_rss_mb": 1085,
+          "ffmpeg_rss_mb": 2612,
+          "disk_free_mb": 85099,
+          "stage": "scene",
+          "minute": 18.7
+        },
+        {
+          "mem_free_mb": 13509,
+          "mem_used_mb": 2192,
+          "swap_used_mb": 0,
+          "proc_rss_mb": 1085,
+          "disk_free_mb": 85098,
+          "stage": "scene 5 narration",
+          "minute": 18.8
+        },
+        {
+          "mem_free_mb": 13569,
+          "mem_used_mb": 2132,
+          "swap_used_mb": 0,
+          "proc_rss_mb": 1085,
+          "disk_free_mb": 85071,
+          "stage": "scene 6 question",
+          "minute": 18.9
+        },
+        {
+          "mem_free_mb": 13657,
+          "mem_used_mb": 2043,
+          "swap_used_mb": 0,
+          "proc_rss_mb": 1085,
+          "disk_free_mb": 85071,
+          "stage": "scene",
+          "minute": 19.0
+        },
+        {
+          "mem_free_mb": 13565,
+          "mem_used_mb": 2135,
+          "swap_used_mb": 0,
+          "proc_rss_mb": 1086,
+          "disk_free_mb": 85054,
+          "stage": "join",
+          "minute": 19.2
+        },
+        {
+          "mem_free_mb": 13084,
+          "mem_used_mb": 2617,
+          "swap_used_mb": 0,
+          "proc_rss_mb": 1086,
+          "ffmpeg_rss_mb": 748,
+          "disk_free_mb": 85050,
+          "stage": "join",
+          "minute": 19.3
+        },
+        {
+          "mem_free_mb": 13660,
+          "mem_used_mb": 2041,
+          "swap_used_mb": 0,
+          "proc_rss_mb": 1086,
+          "disk_free_mb": 85286,
+          "stage": "final",
+          "minute": 19.5
+        },
+        {
+          "mem_free_mb": 12985,
+          "mem_used_mb": 2716,
+          "swap_used_mb": 0,
+          "proc_rss_mb": 1088,
+          "ffmpeg_rss_mb": 837,
+          "disk_free_mb": 85279,
+          "stage": "final",
+          "minute": 19.7
+        },
+        {
+          "mem_free_mb": 13760,
+          "mem_used_mb": 1941,
+          "swap_used_mb": 0,
+          "proc_rss_mb": 1088,
+          "disk_free_mb": 85275,
+          "stage": "quality",
+          "minute": 19.8
+        },
+        {
+          "mem_free_mb": 13762,
+          "mem_used_mb": 1938,
+          "swap_used_mb": 0,
+          "proc_rss_mb": 1088,
+          "disk_free_mb": 85265,
+          "stage": "gif",
+          "minute": 19.8
+        }
+      ]
+    }
+  },
+  "render_dropped": [],
+  "render_approx": [],
+  "rendered_at": "2026-12-18T22:09:51.759535+00:00",
+  "cost_renders": [
+    {
+      "claude": {
+        "claude-haiku-5-5": 0.0191,
+        "claude-sonnet-5": 0.08397,
+        "claude-opus-5-5": 0.02911
+      },
+      "tts": 0.04599,
+      "proxy_bytes": 60800374,
+      "at": "2026-12-18T22:09:51.759584+00:00"
+    }
+  ],
+  "render_notes": [
+    "### 🎬 تركيب الريل",
+    "- ⏱️ المدة: 69.6 ث",
+    "- 🎞️ [الملف](https://github.com/gilandeya/trendnews-data/blob/main/reels/2026-12-18/b9c70c4f7c5a.mp4) · [المعاينة](https://github.com/gilandeya/trendnews-data/blob/main/reels/2026-12-18/b9c70c4f7c5a.gif)",
+    "- 🟦 لا صورة صالحة لخلفية الراوي — خلفية كحلية تُركَّب فوقها الخرائط ولقطات الحدث",
+    "- 🎞️ لقطة الهوك: ABC News — [Senate voting to override Trump veto of Epstein act](https://www.youtube.com/watch?v=uUDM1Ex2HoQ&t=15) (15–25 ث) · 248,760 مشاهدة",
+    "- 🛡️ 2 مقاطع قائلها موثَّق في المكتبة وصوتها مطابق قبل الاختيار: لم يُعَد الحكم على قائليها في التركيب",
+    "- 👁️ سكوت لوكاس — قُرّبت لقطات المتحدث المؤكدة وبقيت بقية المشاهد كاملة العرض.",
+    "- 👁️ مقطع دانييل بينسكي (سي إن إن): لا يظهر المتكلم في الصورة (مذيعة سي إن إن في الاستوديو تتحدث عن خبر عاجل بشأن إبستين) فيُعرض صوته بصورته أو ببطاقة صوت",
+    "- 🎙️ مقطع دانييل بينسكي (سي إن إن) بصوته وحده: الكاميرا على غيره ولم توجد له صورة فعُرض ببطاقة صوت",
+    "- 🎨 أشخاص الكاريكاتير يتبعون الراوي في 1 جمل: مونتسكيو",
+    "- ✂️ أُخفي شريط القناة في ABC News: قُصّ أسفل 21%",
+    "- 🎞️ لقطات الحدث: 1 من 3 جمل (منها 1 احتياطية) (ABC News ×1) — 2 بالصورة",
+    "- ✂️ أُخفي شريط القناة في CBS News: قُصّ أسفل 24%",
+    "- 🎞️ خلفية واحدة متصلة: فيديو 23 ث (ABC News، CBS News) يتكرر بتلاشٍ بين نهايته وبدايته",
+    "- 🎙️ الصوت: ElevenLabs (657 حرف في هذا الريل؛ الرصيد غير معروف: مفتاح ElevenLabs بلا صلاحية قراءة الاشتراك — فعّل User → Read في إعدادات المفتاح)",
+    "- 🔤 نُطقت أسماء أجنبية برسمها الأصلي: ترامب ← Trump، جيفري إبستين ← Jeffrey Epstein، مونتسكيو ← Montesquieu، إبستين ← Epstein",
+    "- 💵 كلفة الريل: 3.75$ — المقاطع والأسئلة 0.89$ · السيناريو 2.68$ · التركيب 0.18$ (Sonnet 1.22$ · Opus 0.77$ · Haiku 0.03$ · Gemini 1.68$ · صوت 0.05$ · بروكسي 105 MB) · البروكسي خارج المجموع"
+  ],
+  "reel_review_issue": 2236
 }
