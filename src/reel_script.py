@@ -1046,13 +1046,18 @@ def pacing_notes(script: dict, cfg) -> list[str]:
         return []
     elapsed = 0.0
     first_answer = None
+    first_source = None
     for scene, duration in zip(script.get("scenes") or [], scene_durations(script, cfg)):
+        if scene.get("kind") == "clip" and first_source is None:
+            first_source = elapsed
         if scene.get("kind") == "clip" and scene.get("role") != "context":
             first_answer = elapsed
             break
         elapsed += duration
     total = round(estimate_seconds(script, cfg))
     notes = []
+    if first_source is not None and first_source > float(pacing.get("first_source_seconds", 8)):
+        notes.append(f"⏱️ أول مقتطف بعد نحو {round(first_source)} ث. اختصر التمهيد إن أمكن.")
     if first_answer is not None and first_answer > float(pacing.get("first_answer_seconds", 15)):
         notes.append(f"⏱️ أول إجابة تحليلية بعد نحو {round(first_answer)} ث. راجع التمهيد قبل اعتماد السيناريو.")
     if total > int(pacing.get("target_seconds", 95)):
@@ -2307,6 +2312,9 @@ def _write_for_draft(draft: dict, topic: dict, member_points: list[dict], articl
     draft["script"], pauses = add_pauses(draft["script"], cfg, client)
     if pauses:
         draft["script_pauses"] = pauses
+        if draft.get("editorial_date"):
+            from . import reel_council
+            reel_council.align_hook(draft)
     for note in pacing_notes(draft["script"], cfg):
         if note not in draft.setdefault("warnings", []):
             draft["warnings"].append(note)

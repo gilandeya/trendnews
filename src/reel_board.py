@@ -38,7 +38,7 @@ def note(topic):
 
 
 def _terms(text):
-    return {w.removeprefix("ال") for w in _fold(text or "").split() if len(w) >= 3
+    return {w.removeprefix("ال") for w in _fold(text or "").split() if len(w.removeprefix("ال")) >= 3
             and w not in {"لماذا", "كيف", "ماذا", "الذي", "هذه", "علي", "بعد", "بين", "هذا"}}
 
 
@@ -47,7 +47,6 @@ def _title(titles, topic, chosen, questions=()):
     subject = _terms(topic.get("title")) | _terms(topic.get("editorial_note"))
     quotes = [_fold(b.get("text_ar") or b.get("summary_ar") or "") for b in chosen]
     evidence = set().union(*map(_terms, quotes))
-    causal = any(re.search(r"\b(?:لان|بسبب|السبب|بهدف|لكي|نتيجه|من اجل)\b", q) for q in quotes)
 
     # اسم الشخص أو الحكومة لا يثبت الحدث. رجّح زاوية سؤال له إجابة مختارة،
     # وأعطِ الكلمات المتكررة في عناوين متعددة وزنًا أقل.
@@ -56,11 +55,13 @@ def _title(titles, topic, chosen, questions=()):
     angles = [_terms(q["text"]) for q in questions]
 
     def score(i):
-        words = _terms(titles[i])
-        why = _fold(titles[i]).startswith(("لماذا ", "ما سبب ", "ما هدف "))
+        words = vocab[i]
+        why = re.search(r"\b(?:لماذا|ما سبب|ما هدف|بسبب|تسبب|دفع الي)\b", _fold(titles[i]))
+        explains = any(re.search(r"\b(?:لان|بسبب|السبب|بهدف|لكي|نتيجه|من اجل)\b", q)
+                       and words & _terms(q) - subject for q in quotes)
         supported = words & distinctive
         match = max((len(supported & angle) / len(supported) for angle in angles if supported), default=0)
-        return (bool(words & evidence), not why or causal, bool(match), len(supported & evidence), match,
+        return (bool(words & evidence), not why or explains, bool(match), len(supported & evidence), match,
                 len(words & subject & evidence),
                 sum(bool(words & _terms(q)) for q in quotes), len(words & evidence) / max(len(words), 1))
 
@@ -78,6 +79,10 @@ def choose(topic: dict, priv: dict, cfg) -> tuple[dict, str]:
     by_id = {b["bite_id"]: b for b in bites if b.get("bite_id")}
     excluded = {e.get("bite_id") for e in (topic.get("qa") or {}).get("excluded") or []}
     candidates = []
+    labels = {}
+    repeats = {}
+    aligned = {}
+    hook_terms = [_terms(t) - _terms(topic.get("title")) for t in titles]
     for i, question in enumerate(priv.get("questions") or [], 1):
         if not question.get("text"):
             continue
@@ -91,6 +96,13 @@ def choose(topic: dict, priv: dict, cfg) -> tuple[dict, str]:
                 continue
             if meta_qa._sec(b) > 0 and b.get("text_ar"):
                 candidates.append((i, b))
+                labels[i, b["bite_id"]] = answer
+                terms = _terms(b["text_ar"])
+                aligned[b["bite_id"]] = [bool(terms & angle) for angle in hook_terms]
+                # تكرار عبارتين متجاورتين أو لازمة ثنائية داخل الجواب. لا نغيّر حدود الصوت.
+                words = _fold(b["text_ar"]).split()
+                pairs = list(zip(words, words[1:]))
+                repeats[b["bite_id"]] = len(pairs) - len(set(pairs)) + sum(x == y for x, y in pairs)
 
     budget = float(qa.get("max_seconds", 120))
     q_max = int(script.get("max_questions", 3))
@@ -98,10 +110,18 @@ def choose(topic: dict, priv: dict, cfg) -> tuple[dict, str]:
     minimum, maximum = script.get("total_answers", [2, 12])
     minimum = max(2, minimum, int(cfg.path("reel.script.min_clips", 2)))
 
+    def features(rows):
+        return [labels[i, b["bite_id"]] for i, b in rows]
+
+    def coverage(rows):
+        return [sum(k in (a.get("supports") or []) for a in features(rows)) for k in range(1, len(titles) + 1)]
+
     def fits(rows):
         indices = [i for i, _ in rows]
         clips = [b for _, b in rows]
-        return (len(rows) <= maximum and len(set(indices)) <= q_max
+        views = [meta_qa._view_key(a) for a in features(rows) if a.get("view")]
+        return (len(set(views)) == len(views)
+                and len(rows) <= maximum and len(set(indices)) <= q_max
                 and max(indices.count(i) for i in indices) <= per_q
                 and len({_fold(meta_qa._speaker_key(b)) for b in clips}) == len(rows)
                 and len({_fold(b["text_ar"]) for b in clips}) == len(rows)
@@ -109,7 +129,17 @@ def choose(topic: dict, priv: dict, cfg) -> tuple[dict, str]:
 
     def score(rows):
         clips = [b for _, b in rows]
-        return (sum(bool(b.get("heard")) for b in clips),
+        answers = features(rows)
+        sides = {_fold(a["side"]) for a in answers if a.get("side")}
+        different = len(sides) >= 2 and (qa.get("balance") or {}).get("sides", True)
+        common = any(i == j and a.get("side") and b.get("side") and _fold(a["side"]) != _fold(b["side"])
+                     and a.get("view") and b.get("view")
+                     for ((i, _), a), ((j, _), b) in combinations(zip(rows, answers), 2))
+        shared_angle = max(sum(aligned[b["bite_id"]][index] for b in clips) for index in range(len(titles)))
+        return (max(coverage(rows)), shared_angle,
+                different and common, different,
+                sum(bool(b.get("heard")) for b in clips),
+                -sum(repeats[b["bite_id"]] for b in clips),
                 sum(meta_qa.visual_status(b) == "visible" for b in clips),
                 len({b.get("channel") for b in clips}),
                 len({b.get("bloc") for b in clips}),
@@ -125,9 +155,20 @@ def choose(topic: dict, priv: dict, cfg) -> tuple[dict, str]:
     pace = cfg.path("reel.script.pacing") or {}
     target = float(pace.get("target_seconds", 95))
     reserve = float(pace.get("first_answer_seconds", 15)) + float(script.get("fixed_seconds", 8))
+    # لا نضف موضوعًا جانبيًا لمجرد ملء الزمن المتاح.
+    def relevant(row):
+        if row[0] in {i for i, _ in chosen}:
+            side = _fold(features([row])[0].get("side") or "")
+            if not side or side in {_fold(a.get("side") or "") for a in features(chosen)}:
+                return False
+        if max(coverage(chosen)):
+            return max(coverage(chosen + [row])) > max(coverage(chosen))
+        shared = set().union(*(_terms(priv["questions"][i - 1]["text"]) for i, _ in chosen))
+        return bool((_terms(priv["questions"][row[0] - 1]["text"]) & shared) - _terms(topic.get("title")))
+
     while len(chosen) < maximum:
         options = [row for row in candidates if fits(chosen + [row]) and
-                   (len(chosen) < minimum or (row[0] not in {i for i, _ in chosen}
+                   (len(chosen) < minimum or (relevant(row)
                     and sum(meta_qa._sec(b) for _, b in chosen + [row]) + reserve <= target))]
         if not options:
             break
@@ -138,18 +179,32 @@ def choose(topic: dict, priv: dict, cfg) -> tuple[dict, str]:
     for i, b in chosen:
         answers.setdefault(i, []).append(b["bite_id"])
     clips = [b for _, b in chosen]
-    title = _title(titles, topic, clips, [priv["questions"][i - 1] for i in answers])
+    hits = coverage(chosen)
+    best = [i for i, n in enumerate(hits) if n == max(hits)]
+    title = best[_title([titles[i] for i in best], topic, clips, [priv["questions"][i - 1] for i in answers])]
     cartoon = cartoon_for(topic, titles, title)
+    # سؤال له إجابتان مباشرتان أقوى من عنوان لم تسنده أي إجابة.
+    fallback = {}
+    if not max(hits) and len(answers) == 1:
+        question = priv["questions"][next(iter(answers)) - 1]["text"].strip()
+        if question.endswith(("؟", "?")) and question not in titles:
+            fallback["question_hook"] = question
+            cartoon = None
     remaining = target - reserve - sum(meta_qa._sec(b) for b in clips)
     context = []
-    for row in priv.get("context") or []:
+    anchors = set().union(*(_terms(b["text_ar"]) for b in clips)) - _terms(topic.get("title"))
+    def context_score(row):
+        b = by_id.get(row.get("bite_id")) or {}
+        return len(anchors & _terms(b.get("text_ar")))
+
+    for row in sorted(priv.get("context") or [], key=context_score, reverse=True):
         clip = by_id.get(row.get("bite_id"))
         if (clip and row.get("selected") and clip["bite_id"] not in excluded
                 and clip not in clips and 0 < meta_qa._sec(clip) <= remaining
                 and meta_qa.visual_status(clip) != "audio_only"):
             context.append(clip["bite_id"])
             break
-    return {"title": title, "cartoon": cartoon, "questions": sorted(answers), "answers": answers,
+    return {**fallback, "title": title, "cartoon": cartoon, "questions": sorted(answers), "answers": answers,
             "context": context, "allow_audio_only_analysis": False}, ""
 
 

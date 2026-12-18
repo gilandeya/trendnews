@@ -673,11 +673,13 @@ def usable(draft: dict, cfg) -> list[dict] | None:
     rec = draft.get("hook_cartoon")
     if not enabled(cfg) or not isinstance(rec, dict) or rec.get("status") != "ready" or not rec.get("approved"):
         return None
+    if rec.get("whole_background") and (rec.get("reading") or {}).get("verdict") != "match":
+        return None
     out = []
     for p in rec.get("pieces") or []:
         f = local_path(p.get("path")) if isinstance(p, dict) else None
         if f is not None:
-            out.append({**p, "file": clean_file(f, cfg)})
+            out.append({**p, "file": f if rec.get("whole_background") else clean_file(f, cfg)})
     if rec.get("mode") == "scene" and out:
         out = exclusive_files(rec, out, cfg)
     # قضية 2044: لا يُعاد ترتيب القطع هنا. كانت تُرتَّب بـx (قضية 2027) والمعاينة التي اعتمدها المراجع بترتيب الكتابة، فظهر ترامب
@@ -779,10 +781,11 @@ def review_lines(d: dict, cfg, image_url: str = "") -> list[str]:
         mark = " "
     if rec.get("brief"):
         mark = "x"     # 9/12: الرسم من تعليمات صاحب المشروع أو خياره نفسه، فهو مختار ما لم يُلغِه
-    if d.get("editorial_date"):
+    if d.get("editorial_date") or rec.get("whole_background"):
         # اختار المجلس الفكرة، ولم يعتمدها المراجع بعد.
         mark = " "
-    out += [f"  - [{mark}] {t.get('approve', 'استعمله خلفيةً للهوك')} <!-- cartoonok:{d['id']} -->", ""]
+    label = "اعتمد الرسم الكامل بخلفيته في الهوك" if rec.get("whole_background") else t.get("approve", "استعمله خلفيةً للهوك")
+    out += [f"  - [{mark}] {label} <!-- cartoonok:{d['id']} -->", ""]
     return out
 
 
@@ -1269,7 +1272,7 @@ def _draw_scene_once(con: dict, cfg, key: str, note: str = "") -> tuple[Any, Any
             return img, scene, usd, ""
         if img is None:
             break
-    return None, None, usd, err or "لم يُفصل المشهد عن خلفيته"
+    return img, None, usd, err or "لم يُفصل المشهد عن خلفيته"
 
 
 def _draw_read(con: dict, title: str, cfg, client, key: str, rec: dict) -> tuple[Any, Any, float, str]:
@@ -1289,7 +1292,7 @@ def _draw_read(con: dict, title: str, cfg, client, key: str, rec: dict) -> tuple
                 scene_rgb, scene = prev
                 warn(rec, _redraw_failed_text(cfg, err))
                 return scene_rgb, scene, usd, ""
-            return None, None, usd, err or "لم يُفصل المشهد عن خلفيته"
+            return scene_rgb, None, usd, err or "لم يُفصل المشهد عن خلفيته"
         prev = (scene_rgb, scene)
         if not rd.get("enabled", False):
             return scene_rgb, scene, usd, ""
@@ -1319,6 +1322,20 @@ def _draw_read(con: dict, title: str, cfg, client, key: str, rec: dict) -> tuple
         reading=last.get("reading", ""), reason=last.get("reason", ""))
 
 
+def _whole_candidate(image, cfg):
+    """استبعد اللوحة الفارغة أو لون المفتاح الظاهر قبل كلفة القراءة."""
+    import numpy as np
+    from . import imaging
+
+    thumb = image.convert("RGB")
+    thumb.thumbnail((256, 256))
+    pixels = np.asarray(thumb, dtype=np.int32)
+    c = ccfg(cfg)
+    key = np.array(imaging.hex_rgb(str(c.get("key_color", "#FF00FF"))))
+    near = ((pixels - key) ** 2).sum(axis=2) <= float(c.get("key_tolerance", 110)) ** 2
+    return near.mean() < .01 and pixels.std(axis=(0, 1)).max() >= 8
+
+
 def _plan_scene(draft: dict, cfg, client, key: str, rec: dict) -> str:
     """المشهد: المخطط ← الصورة كاملة ← القراءة العمياء ← عزل كل عنصر ← التحقق. يعيد "ready" (scene أو whole)، أو "stop" (رُسم المشهد
     وقرأه المشاهد غير المقصود: لا كاريكاتير، لأن القطع المنفصلة لا تُقرأ فتمرّ بالخطأ نفسه)، أو "" ليجرّب plan القطع المنفصلة. لا يرفع.
@@ -1341,6 +1358,17 @@ def _plan_scene(draft: dict, cfg, client, key: str, rec: dict) -> str:
         warn(rec, str((ccfg(cfg).get("texts") or {}).get("concept_kept", "⚠️ في فكرة الرسم ما يخالف القواعد: {why}")).format(why=w))
     draw = _draw_review if brief else _draw_read
     scene_rgb, scene, usd, stop = draw(con, title, cfg, client, key, rec)
+    if scene is None and scene_rgb is not None and _whole_candidate(scene_rgb, cfg):
+        # لا تُعرض لوحة غير مفصولة بلا قراءة ناجحة حتى في وضع always.
+        reading = read_scene(scene_rgb, con, title, cfg, client)
+        rec["reading"] = reading
+        scene = scene_rgb.convert("RGBA")
+        if reading.get("verdict") == "match" and not reading.get("error"):
+            rec["whole_background"] = True
+            stop = ""
+        else:
+            stop = "لم يجتز الرسم الكامل الفحص البصري: " + str(
+                reading.get("reason") or reading.get("error") or reading.get("verdict") or "حكم غير متاح")
     if scene is None:
         costs.add("gemini", round(usd, 4))
         rec["cost_usd"] = round(usd, 4)
@@ -1357,7 +1385,7 @@ def _plan_scene(draft: dict, cfg, client, key: str, rec: dict) -> str:
     scene.save(full, "PNG")
     hints = sc.get("retry_hints") or {}
     good, bad, layers_log = [], [], []
-    for piece in sorted(con["pieces"], key=lambda p: p["z"]):
+    for piece in sorted([] if rec.get("whole_background") else con["pieces"], key=lambda p: p["z"]):
         lay, cost, err = _isolate(scene_rgb, scene, piece, con, cfg, key)
         usd += cost
         probs = layer_problems(scene, lay, len(good), cfg) if lay is not None else [("failed", err)]
@@ -1390,7 +1418,7 @@ def _plan_scene(draft: dict, cfg, client, key: str, rec: dict) -> str:
             if extra is not None and into is not None:
                 good[into][1] = merge_layers(good[into][1], extra)
     t = ccfg(cfg).get("texts") or {}
-    fallback = ""
+    fallback = "تعذّر فصل الخلفية، فاحتُفظ باللوحة بعد التحقق البصري" if rec.get("whole_background") else ""
     if bad and len(bad) > 1:
         fallback = "؛ ".join(f"{p['name_ar']}: {'، '.join(r for L in layers_log if L['name_ar'] == p['name_ar'] for r in L['reasons'])}"
                             for p in bad)[:300]
@@ -1735,7 +1763,7 @@ def _draw_review(con: dict, title: str, cfg, client, key: str, rec: dict) -> tup
                 con["prompt_en"] = prompts[-2]
                 warn(rec, _redraw_failed_text(cfg, err))
                 break
-            return None, None, usd, err or "لم يُفصل المشهد عن خلفيته"
+            return scene_rgb, None, usd, err or "لم يُفصل المشهد عن خلفيته"
         prev = (scene_rgb, scene)
         if i == tries - 1:
             break
