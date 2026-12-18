@@ -308,7 +308,7 @@ _REASONS = {
 def _decline(check, final):
     reason = _REASONS.get(str(check.get("issue")), _REASONS["other"])
     line = check.get("line")
-    visible = {s["n"] for s in final if s["kind"] in reel_script.EDITABLE_KINDS}
+    visible = {s["n"] for s in final if s["kind"] in (*reel_script.EDITABLE_KINDS, "clip")}
     where = f" في السطر [{line}]" if type(line) is int and line in visible else ""
     return f"لم يعتمد المحكّم النص. {reason}{where}."
 
@@ -317,6 +317,35 @@ def _spoken_key(script):
     # سجل التصحيح نفسه مقيّد ببصمة المصادر والسياسة. تجاهل الترقيم فقط، واحفظ النفي والأعداد.
     return reel_checkpoint.digest([_fold(s.get("text") or "") for s in script["scenes"]
                                    if s["kind"] in reel_script.EDITABLE_KINDS])
+
+
+def _judge_view(result, script, pair, proofs):
+    # حافظ على الترقيم قبل دمج سؤال الافتتاح، ولا تغيّر مدخل بصمة التحرير القديمة.
+    final = _view(result["script"])
+    for row, scene in zip(final, result["script"]["scenes"]):
+        if pair and len(final) == len(script["scenes"]) - 1 and row["n"] >= pair:
+            row["n"] += 1
+        if scene.get("kind") == "clip" and scene.get("point_id") in proofs:
+            row["speaker_proof"] = proofs[scene["point_id"]]
+    return final
+
+
+def _identity_retry(state, final, spoken):
+    """اربط اعتراض الهوية بنفس الاسم والسطر المرفوض، ولا تُعِد تحكيم اعتراض على الكلام."""
+    feedback = state.get("feedback") or {}
+    if (state.get("identity_attempt") or state.get("verdict") or not state.get("base_edits")
+            or state["base_edits"] != feedback.get("previous")
+            or (state.get("rejected") or [None])[-1] != spoken
+            or state.get("stop_detail") != "لم يعتمد المحكّم النص. نسبة قول أو صفة بلا سند."):
+        return False
+    reason = str(feedback.get("reason", ""))
+    for row in final:
+        proof = row.get("speaker_proof")
+        if (proof and re.search(rf"السطر\s*\[?{row['n']}(?!\d)", reason)
+                and "اسم" in reason and proof["display"] in reason
+                and ("غير مذكور" in reason or "هوية" in reason)):
+            return True
+    return False
 
 
 def correct(draft, cfg, client=None, rows=None):
@@ -341,8 +370,14 @@ def correct(draft, cfg, client=None, rows=None):
     path = reel_checkpoint.private_file(source, "revision-" + key)
     if path is None:
         raise ValueError("لا يتوفر حفظ خاص")
+    from . import reel_identity
+    library = json.loads(source.read_text(encoding="utf-8")) if draft.get("speaker_identities") and source.is_file() else {}
+    proofs = reel_identity.clip_proofs(draft, library, cfg)
+    proof_key = reel_checkpoint.digest(proofs)
     journal = reel_checkpoint.Journal(path, key, key)
     state = journal.data
+    if state.get("approved") and state.get("proof_key") and state["proof_key"] != proof_key:
+        raise RevisionStop("تغيّر دليل هوية المتحدث بعد التحكيم. توقّف اعتماد النسخة.")
     # استئناف لمرة واحدة لسجل الإصدار السابق فقط، دون تغيير بصمة المادة أو تصفير عداداتها.
     feedback = state.get("feedback") or {}
     if (state.get("round") == 2 and feedback.get("reason") == "نص غير صالح"
@@ -405,14 +440,14 @@ def correct(draft, cfg, client=None, rows=None):
     def ask_once(step, *args):
         index = str(state.get("round", 0)) + step
         calls = state.setdefault("calls", {})
-        label = "المحكّم" if step == "judge" else "المحرر"
-        cap = 1 if state.get("restore_line") else 2
+        label = "المحرر" if step == "edit" else "المحكّم"
+        cap = 1 if step == "identity" or state.get("restore_line") else 2
         while calls.get(index, 0) < cap:
             calls[index] = calls.get(index, 0) + 1
             journal.save()
             before = costs.snapshot()
             try:
-                expanded = calls[index] > 1 or bool(state.get("restore_line") and step == "judge")
+                expanded = step == "identity" or calls[index] > 1 or bool(state.get("restore_line") and step == "judge")
                 return _ask(cfg, client, *args, retry=expanded)
             except TruncatedReply:
                 state.setdefault("truncated", []).append(index)
@@ -426,9 +461,16 @@ def correct(draft, cfg, client=None, rows=None):
     # لا تضاف مصاريف الجلسة الجارية مرتين، إذ يحسبها costs.stage في pending.
     prior_cost = costs.merge(*(row.get("cost") for row in state.get("expenses", [])))
     while not state.get("approved"):
+        identity_retry = False
         budget = _rounds(state) + int(bool(state.get("restore_line")))
         if state.get("round", 0) >= budget and state.get("source_pass") != state.get("round", 0):
-            raise RevisionStop(state.get("stop_detail") or "استُنفدت محاولات التصحيح دون اعتماد النص.")
+            if proofs and state.get("base_edits") and not state.get("identity_attempt"):
+                saved = _apply(draft, state["base_edits"], allowed, cfg)
+                view = _judge_view(saved, script, pair, proofs)
+                identity_retry = _identity_retry(state, view, _spoken_key(saved["script"]))
+            if not identity_retry:
+                raise RevisionStop(state.get("stop_detail") or "استُنفدت محاولات التصحيح دون اعتماد النص.")
+            state["edits"] = state["base_edits"]
         if "edits" not in state:
             model = settings.get("model", "haiku")
             if state.get("length_recovery") or state.get("over_limit"):
@@ -470,15 +512,19 @@ def correct(draft, cfg, client=None, rows=None):
             state["base_edits"] = state["edits"]
             state.pop("stop_detail", None)
             spoken = _spoken_key(result["script"])
-            if spoken in state.get("rejected", []):
+            if spoken in state.get("rejected", []) and not identity_retry:
                 raise RevisionStop("عاد النص المرفوض نفسه. لم تُكرّر كلفة التحكيم.")
-            final = _view(result["script"])
+            final = _judge_view(result, script, pair, proofs)
             evidence = dict(event=rows or [], evidence=script["hook_quote"], final=final)
-            if pair and len(final) == len(script["scenes"]) - 1:
-                for row in final:
-                    if row["n"] >= pair:
-                        row["n"] += 1
-            check = ask_once("judge", settings.get("judge", "claude-sonnet-5"),
+            if identity_retry:
+                state["identity_attempt"] = reel_checkpoint.digest([spoken, final])
+                state["stop_detail"] = "لم يكتمل تحكيم دليل الهوية. لم يُعتمد النص."
+            check = ask_once("identity" if identity_retry else "judge", settings.get("judge", "claude-sonnet-5"),
+                             "تثبت event وقائع الخبر ولا تحصر أسماء ضيوف الفيديو. في كل مقطع يثبت speaker_proof "
+                             "هوية صاحبه من شريط القناة chyron أو تعريف المقدّم introduced، وdisplay هو اسم العرض "
+                             "للأصل original. لا تشترط ورود الاسم في وصف الخبر عند وجود هذا الإثبات. "
+                             "لا تنقل الدليل بين المقاطع ولا تستنتج من الهوية قولًا أو موقفًا. تحقّق من الصفة أمام role "
+                             "ومن الإسناد أمام quote_original نفسه وارفض التعارض أو الادعاء بلا دليل. "
                              "حكّم النص المنطوق في final أمام مصادر الخبر وشهادة كل ضيف. افحص نطاق الخبر ودقة الإسناد والضمائر "
                              "والتكرار المعنوي والافتراضات المخفية. يجب أن يسمّي الهوك موضوعه، ولا تعمّم شهادة فرد. "
                              "احكم على final بعد دمج السؤال المتكرر. ارفض إذا بقي عيب أو لم تكف الأدلة. "
@@ -493,6 +539,8 @@ def correct(draft, cfg, client=None, rows=None):
             reason = check["reason"]
             if check["approved"] and (check.get("issue", "none") != "none" or check.get("line", 0) != 0):
                 raise RevisionStop("تعارضت موافقة المحكّم مع اعتراضه. لم يُعتمد النص.")
+            state["verdict"] = dict(issue=check.get("issue"), line=check.get("line"), approved=check["approved"])
+            state["proof_key"] = proof_key
             if check["approved"]:
                 state["approved"] = True
                 journal.save()
