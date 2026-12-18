@@ -141,3 +141,60 @@ class LocalRevision(unittest.TestCase):
         create.return_value.stop_reason = "max_tokens"
         with self.assertRaises(ValueError):
             revision._ask(self.cfg, None, "haiku", "test", {}, "edit_lines", {})
+
+    def long_context(self):
+        return dict(edits=[dict(n=2, text="مزيد من الوثائق " + "كلمة " * 23)])
+
+    def test_word_diagnostics_and_clip_allowance(self):
+        edits = self.long_context()["edits"]
+        with self.assertRaisesRegex(revision.WordLimit, r"26 والحد 25.*\[2\]"):
+            revision._apply(self.d, edits, revision.flags(self.d), self.cfg)
+        self.d["script"]["scenes"].append(dict(kind="clip", role="context"))
+        with patch.object(revision.reel_decision, "problems", return_value=[]):
+            revision._apply(self.d, edits, revision.flags(self.d), self.cfg)
+
+    @patch.object(revision.reel_decision, "problems", return_value=[])
+    def test_length_feedback_escalates_once(self, problems):
+        with patch.object(revision, "_ask", side_effect=[self.long_context(), self.proposal, self.approved]) as ask:
+            revision.correct(self.d, self.cfg)
+            revision.correct(self.d, self.cfg)
+        self.assertEqual([c.args[5] for c in ask.call_args_list], ["edit_lines", "edit_lines", "verify_lines"])
+        self.assertEqual(ask.call_args_list[1].args[2], "claude-sonnet-5")
+        self.assertIn("26 والحد 25", ask.call_args_list[1].args[4]["feedback"]["reason"])
+
+    def legacy(self, judged=False):
+        data = dict(round=2, calls={"0edit": 1, "1edit": 1},
+                    feedback=dict(previous=self.long_context()["edits"], reason="نص غير صالح"))
+        if judged:
+            data["calls"]["0judge"] = 1
+        path = Path(self.tmp.name) / "legacy.json"
+        path.write_text(revision.json.dumps(data))
+        mock = patch.object(revision.reel_checkpoint, "private_file", return_value=path)
+        mock.start()
+        self.addCleanup(mock.stop)
+        return path
+
+    @patch.object(revision.reel_decision, "problems", return_value=[])
+    def test_old_length_checkpoint_only(self, problems):
+        path = self.legacy()
+        with patch.object(revision, "_ask", side_effect=[self.proposal, self.approved]) as ask:
+            revision.correct(self.d, self.cfg)
+            revision.correct(self.d, self.cfg)
+            self.assertEqual(ask.call_count, 2)
+        state = revision.json.loads(path.read_text())
+        self.assertEqual(state["calls"], {"0edit": 1, "1edit": 1, "2edit": 1, "2judge": 1})
+        self.assertTrue(state["approved"])
+
+    def test_old_judgment_not_reopened(self):
+        self.legacy(judged=True)
+        with patch.object(revision, "_ask") as ask, self.assertRaises(revision.RevisionStop):
+            self.addCleanup(ask.assert_not_called)
+            revision.correct(self.d, self.cfg)
+
+    def test_repeated_length_failure_stops(self):
+        self.legacy()
+        with patch.object(revision, "_ask", return_value=self.long_context()) as ask:
+            for _ in range(2):
+                with self.assertRaisesRegex(revision.RevisionStop, "26 والحد 25"):
+                    revision.correct(self.d, self.cfg)
+            ask.assert_called_once()
