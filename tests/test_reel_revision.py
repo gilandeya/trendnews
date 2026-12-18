@@ -364,3 +364,60 @@ class LocalRevision(unittest.TestCase):
                     revision.correct(self.d, self.cfg)
             self.assertEqual([c.args[5] for c in ask.call_args_list], ["source_questions", "verify_lines"])
             self.assertEqual(ask.call_args_list[-1].args[4]["final"][1]["text"], base[0]["text"])
+
+    def test_shortening_keeps_negation_and_numbers(self):
+        text = "والسؤال هنا، ما الذي يمنع تسليم 12 وثيقة إن لم يكتمل الفحص؟"
+        self.assertEqual(revision._short_question(text, {}, None, 10, ""),
+                         "ماذا يمنع تسليم 12 وثيقة إن لم يكتمل الفحص؟")
+        self.assertEqual(revision._short_question(text, {}, None, 4, ""), text)
+
+    def test_witness_transition_requires_verified_role(self):
+        scene = dict(role="question")
+        text = "كيف كانت تجربتك شخصيًا مع هذا التصويت كناجية من انتهاكات إبستين؟"
+        clip = dict(speaker_role="ناجية من انتهاكات جيفري إبستين", speaker_verified=True)
+        context = "نشر مزيد من ملفات جيفري إبستين"
+        self.assertEqual(revision._short_question(text, scene, clip, 10, context),
+                         "ماذا يعني هذا التصويت لناجية من انتهاكات جيفري إبستين؟")
+        for wrong in (None, dict(clip, speaker_verified=False), dict(clip, speaker_role="صحفية")):
+            self.assertEqual(revision._short_question(text, scene, wrong, 10, context), text)
+        self.assertEqual(revision._short_question(text, scene, clip, 10, ""), text)
+
+    @patch.object(revision.reel_decision, "problems", return_value=[])
+    def test_saved_length_failure_resumes_only_unpaid_judgment(self, problems):
+        script = self.paired_draft()
+        script["scenes"][5].update(speaker_role="ناجية من انتهاكات خطيرة للشهود", speaker_verified=True)
+        text = "كيف كانت تجربتك شخصيًا مع هذا التصويت كناجية من انتهاكات خطيرة للشهود؟"
+        edits = self.proposal["edits"] + [dict(n=5, text=text)]
+        path = self.legacy()
+        data = dict(round=6, source_pass=5, restore_line=2, over_limit=True,
+                    feedback=dict(previous=edits), calls={"5edit": 1})
+        path.write_text(revision.json.dumps(data))
+        with patch.object(revision, "_ask", return_value=self.approved) as ask:
+            for _ in range(2):
+                result = revision.correct(self.d, self.cfg)
+                self.assertEqual(result["script"]["scenes"][4]["text"],
+                                 "ماذا يعني هذا التصويت لناجية من انتهاكات خطيرة للشهود؟")
+            ask.assert_called_once()
+            self.assertEqual(ask.call_args.args[5], "verify_lines")
+        self.assertEqual(revision.json.loads(path.read_text())["calls"], {"5edit": 1, "5judge": 1})
+
+    @patch.object(revision.reel_decision, "problems", return_value=[])
+    def test_new_long_question_fixed_before_judging(self, problems):
+        patch_only = dict(n=5, text="والسؤال هنا، ما الذي يمنع تسليم 12 وثيقة إن لم يكتمل الفحص؟")
+        with patch.object(revision, "_ask", side_effect=[dict(edits=self.proposal["edits"] + [patch_only]),
+                                                       self.approved]) as ask:
+            result = revision.correct(self.d, self.cfg)
+            self.assertEqual(result["script"]["scenes"][4]["text"],
+                             "ماذا يمنع تسليم 12 وثيقة إن لم يكتمل الفحص؟")
+            self.assertEqual([c.args[5] for c in ask.call_args_list], ["edit_lines", "verify_lines"])
+
+    @patch.object(revision.reel_decision, "problems", return_value=[])
+    def test_only_merged_card_uses_title_limit(self, problems):
+        self.paired_draft()
+        title = "ما الذي يترتب على هذا القرار بعد التصويت في المجلس اليوم؟"
+        edits = self.proposal["edits"] + [dict(n=1, text=title), dict(n=3, text=title)]
+        result = revision._apply(self.d, edits, revision.flags(self.d), self.cfg)
+        self.assertEqual(result["script"]["scenes"][0]["hook_q"], 0)
+        edits[-1]["text"] = title.replace("اليوم", "أمس")
+        with self.assertRaises(revision.WordLimit):
+            revision._apply(self.d, edits, revision.flags(self.d), self.cfg)
