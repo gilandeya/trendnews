@@ -54,7 +54,9 @@ class EditorialFlow(unittest.TestCase):
     def write(self, draft, topic, points, article, unresolved, cfg, client, builder):
         script, reason = builder(reel_script.valid_clips(points, [], cfg), "female", {})
         self.assertFalse(reason)
-        draft.update(script=script, script_status="ready")
+        # يحاكي الكاتب المزيّف مسودة اجتازت تدقيق الأدلة والتحرير.
+        draft.update(script=script, script_status="ready", decision_pass=1,
+                     event_review={"status": "reported", "note": "", "sources": []})
         return {"status": "ready"}
 
     def test_qa_to_review_to_render(self):

@@ -27,24 +27,29 @@ def _write(topic, data, cfg, client):
     eligible = {b["bite_id"] for b in priv["bites"] if reel_window.bite_eligible(b, data["date"])}
     for q in priv["questions"]:
         q["answers"] = [a for a in q["answers"] if a.get("bite_id") in eligible]
+    from . import costs, reel_decision
+    draft, result = _attempt(topic, data, priv, cfg, client)
+    if result["status"] == "blocked":
+        retry = dict(topic, _repair=draft["decision_problems"], _previous_cost=costs.merge(
+            draft.get("cost_script_previous"), draft.get("cost_script")))
+        draft, result = _attempt(retry, data, reel_decision.retry_material(priv, draft), cfg, client)
+    if result["status"] != "ready":
+        reason = result["reason"] if result["status"] == "blocked" or not draft else (
+            "لم تدعم الإجابات الهوك البديل." if draft.get("title_gap") else "لم يجتز النص فحوص الكتابة.")
+        pause(topic, "توقفت الكتابة قبل إنتاج الرسم والتركيب. " + reason[:450])
+        return None
+    return draft
+
+
+def _attempt(topic, data, priv, cfg, client):
     marks, reason = reel_board.choose(topic, priv, cfg)
     if not marks:
-        pause(topic, reason)
-        return None
+        return {}, {"status": "failed", "reason": reason}
     notes = []
     questions, bites = meta_script.selected_material(marks, priv, cfg, notes)
     if len(bites) < max(2, int(cfg.path("reel.script.min_clips", 2))):
-        pause(topic, "لم يتبقَّ ما يكفي من الإجابات بعد حذف التكرار.")
-        return None
-    draft, result = meta_script._compose(topic, data, priv, marks, questions, bites, notes, cfg, client)
-    if result.get("status") != "ready":
-        log.warning("السيناريو %s: %s", topic["id"], result.get("reason"))
-        if draft.get("title_gap"):
-            pause(topic, "لم تدعم الإجابات زاوية الهوك بعد فحص العناوين المتاحة. حُفظت الإجابات. عدّل توجيه الموضوع قبل إعادة المحاولة.")
-        else:
-            pause(topic, "لم يجتز السيناريو فحوص الكتابة. راجع زاوية الموضوع أو اختر مادة أخرى.")
-        return None
-    return draft
+        return {}, {"status": "failed", "reason": "لم يتبقَّ ما يكفي من الإجابات بعد حذف التكرار."}
+    return meta_script._compose(topic, data, priv, marks, questions, bites, notes, cfg, client)
 
 
 def prepare(topic, data, cfg, client=None):
@@ -69,7 +74,7 @@ def prepare(topic, data, cfg, client=None):
     if not existing:
         path = store.save_draft(draft)
     number = draft.get("review_issue")
-    title = draft["arabic"]["post_title"]
+    title = draft["script"].get("title") or draft["arabic"]["post_title"]
     if not number:
         body = youtube_publish.build_review_body([draft], os.getenv("GITHUB_REPOSITORY", ""),
                                                  os.getenv("GITHUB_REF_NAME", "main"), cfg)
@@ -78,6 +83,39 @@ def prepare(topic, data, cfg, client=None):
         store.update_draft(path, review_issue=number, stage2_issue=number)
     topic.update(script_issue=number, script_draft=did)
     notify.say("script_ready", cfg, number, title=title)
+
+
+def replace_pending(path, draft, issue_number, cfg):
+    """مسودة قديمة موقوفة. أنشئ مراجعة جديدة بمعرّف مستقل دون اعتماد النسختين."""
+    if draft.get("review_issue") != issue_number or draft.get("status") != "pending":
+        return "تعذرت مطابقة القضية بالمسودة المعلقة."
+    if draft.get("repair_stopped"):
+        return draft["repair_stopped"]
+    data = meta_topics._load_public(draft["editorial_date"])
+    topic = next((t for t in (data or {}).get("topics", [])
+                  if t.get("id") == draft.get("meta_topic_id")), None)
+    if not topic or topic.get("script_draft") != draft["id"] or topic.get("script_issue") != issue_number:
+        return "لا تطابق المسودة أحدث مراجعة للموضوع."
+    from . import costs
+    retry = dict(topic, script_redo=int(topic.get("script_redo") or 0) + 1,
+                 _previous_cost=costs.merge(draft.get("cost_script_previous"), draft.get("cost_script")))
+    for key in ("script_issue", "script_draft", "editorial_error", "selected_from"):
+        retry.pop(key, None)
+    try:
+        prepare(retry, data, cfg)
+    except Exception:
+        log.exception("تعذر استئناف إصلاح المراجعة %s", issue_number)
+        if not retry.get("script_issue"):
+            return "تعذر الاتصال أثناء الإصلاح. بقيت المسودة دون تركيب. أعد الوسم للمحاولة مجددًا."
+    if not retry.get("script_issue"):
+        reason = retry.get("editorial_error") or "تعذر إنشاء مراجعة بديلة. بقيت النسخة محفوظة بلا تركيب."
+        store.update_draft(path, repair_stopped=reason)
+        return reason
+    topic.update(script_issue=retry["script_issue"], script_draft=retry["script_draft"],
+                 script_redo=retry["script_redo"])
+    meta_topics._save_public(data)
+    store.update_draft(path, status="superseded", replaced_by=retry["script_draft"])
+    return f"أُعيد تحرير المادة في #{retry['script_issue']} للمراجعة. لم يبدأ التركيب."
 
 
 def process_pending(cfg, now=None, client=None):

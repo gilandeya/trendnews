@@ -1307,6 +1307,14 @@ def approve_reel_scripts(issue_number: int, reel_ids: list[str], body: str, cfg,
             lines.append("⚠️ " + error)
             blocked.append(did)
             continue
+        # لا تنقل موافقة قديمة إلى نص جديد. يظل التركيب مشروطًا بمراجعة مستقلة.
+        if (d.get("editorial_date") and d.get("meta_topic_id") and not d.get("decision_pass")
+                and ((d.get("event_review") or {}).get("note")
+                     or any("لم تتأكد مطابقة صوت" in w for w in d.get("warnings") or []))):
+            from . import reel_editorial
+            blocked.append(did)
+            lines.append(reel_editorial.replace_pending(path, d, issue_number, cfg))
+            continue
         # ملاحظة على عنوان بديل لم يُختر لا تمنع (Issue #1541)؛ غير المعلَّم = الأول
         script, warnings = d["script"], []
         if did in blocks:

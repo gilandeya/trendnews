@@ -946,6 +946,8 @@ def _reel_item_lines(idx: int, d: dict, cfg, *, single: bool = False) -> list[st
         if unified:
             only, labels = ("go3",), {"go3": "🎬 ركّب الريل وأرسل الفيديو للمعاينة فقط"}
             from . import reel_event
+            if d.get("decision_pass") == 2:
+                out.extend(["🔧 أعاد المجلس اختيار المادة وتحرير السيناريو بعد المراجعة الأولى.", ""])
             out.extend(reel_event.review_lines(d.get("event_review")))
             out.extend([f"📅 نسخة {d['editorial_date']} · نُشرت مقاطع التحليل بين الخامسة صباح اليوم السابق والخامسة صباح يوم النسخة بتوقيت إسطنبول.", ""])
         narrator = reel_script.narrator_label(script, cfg)
