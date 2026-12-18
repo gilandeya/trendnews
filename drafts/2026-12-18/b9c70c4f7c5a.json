@@ -1,7 +1,7 @@
 {
   "id": "b9c70c4f7c5a",
   "created_at": "2026-12-18T16:35:04.976839+00:00",
-  "status": "pending",
+  "status": "approved_script",
   "origin": "analysis",
   "format": "reel",
   "script_status": "ready",
@@ -223,6 +223,13 @@
         "speaker_original_only": ""
       },
       {
+        "kind": "narration",
+        "role": "quote",
+        "text": "يذكّر هذا بقول مونتسكيو: «لمنع هذا التعسف، لا بد أن يكون ترتيب الأمور بحيث توقف السلطةُ السلطةَ.»",
+        "quote_source": "https://en.wikiquote.org/wiki/Montesquieu",
+        "quote_speaker": "مونتسكيو"
+      },
+      {
         "kind": "question",
         "text": "كيف قد يتأثر الناس بما تكشفه هذه الملفات لاحقًا؟"
       },
@@ -318,7 +325,8 @@
     "cartoon": {
       "path": "drafts/2026-12-18/324b9bd44de9-thinker.png",
       "cost_usd": 0.043
-    }
+    },
+    "approved": true
   },
   "reel_bg": {
     "url": "",
@@ -357,7 +365,8 @@
         "end": 25,
         "impact": 1,
         "desc": "لقطة مباشرة من داخل قاعة مجلس الشيوخ الأمريكي أثناء جلسة التصويت لتجاوز فيتو ترامب"
-      }
+      },
+      "picked": true
     },
     {
       "video_id": "I7YaLSmvqfQ",
@@ -467,6 +476,16 @@
       "sentence": 0,
       "text": "ماذا يعني هذا التصويت لناجية من انتهاكات جيفري إبستين؟",
       "visual": ""
+    },
+    {
+      "scene": 5,
+      "sentence": 0,
+      "text": "يذكّر هذا بقول مونتسكيو: «لمنع هذا التعسف، لا بد أن يكون ترتيب الأمور بحيث توقف السلطةُ السلطةَ.»",
+      "visual": "",
+      "person": {
+        "name_ar": "مونتسكيو",
+        "name_en": "Montesquieu"
+      }
     }
   ],
   "revision_of": "324b9bd44de9",
@@ -540,5 +559,8 @@
     "gemini": 0.0423
   },
   "review_issue": 2235,
-  "stage2_issue": 2235
+  "stage2_issue": 2235,
+  "render_status": "queued",
+  "approved_script_at": "2026-12-18T21:47:45.108579+00:00",
+  "hook_picked": 0
 }
