@@ -15809,3 +15809,17 @@ def test_reel_join_frames_178() -> None:
               bool(v and a and abs(v - 10) < 0.2 and abs(a - 10) < 0.2)
               and len(final_pixel) == 3 and final_pixel[2] > 200 and real_info["starts"] == [0, 6],
               (v, a, list(final_pixel), real_info))
+
+
+def test_reel_corner_logo_1712() -> None:
+    """شعار الزاوية أصغر (قرار صاحب المشروع 17/12): عرضه 140، وطرفاه الأيمن والأعلى في موضعهما فيبقى فراغه عن حافتي النافذة."""
+    print("\n--- اختبار: شعار الزاوية 140 (17/12) ---")
+    from src import reel_render
+    from src.config import load_config as real_load
+    real = real_load()
+    lg = real.path("reel.render.logo")
+    check("1712-أ: شعار الزاوية عرضه 140 وموضعه كما كان", lg == {"top": 266, "right": 126, "width": 140}, lg)
+    x, y, w, _ = reel_render.logo_state(100.0, real, 1.0)
+    check("1712-ب: بعد الافتتاح يستقر بعرض 140 وطرفه الأيمن عند الحافة نفسها",
+          abs(w - 140) < 1e-6 and abs((x + w) - (real.path("reel.render.width") - 126)) < 1e-6 and abs(y - 266) < 1e-6, (x, y, w))
+    check("1712-ج: نسخة التركيب رُفعت (للقادم فقط)", real.path("reel.render.version") >= 107, real.path("reel.render.version"))
