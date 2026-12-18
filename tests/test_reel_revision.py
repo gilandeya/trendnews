@@ -72,7 +72,7 @@ class LocalRevision(unittest.TestCase):
 
     @patch.object(revision.reel_decision, "problems", return_value=[])
     def test_no_third_round(self, problems):
-        with patch.object(revision, "_ask", side_effect=[self.proposal, dict(approved="yes", reason="x")] * 2) as ask:
+        with patch.object(revision, "_ask", side_effect=[self.proposal, dict(approved=False, reason="x")] * 2) as ask:
             for _ in range(2):
                 with self.assertRaises(ValueError):
                     revision.correct(self.d, self.cfg)
@@ -198,3 +198,50 @@ class LocalRevision(unittest.TestCase):
                 with self.assertRaisesRegex(revision.RevisionStop, "26 والحد 25"):
                     revision.correct(self.d, self.cfg)
             ask.assert_called_once()
+
+    @patch.object(revision.reel_decision, "problems", return_value=[])
+    def test_truncated_judge_only_retries_judge(self, problems):
+        from types import SimpleNamespace
+        def reply(name, data, stopped="tool_use"):
+            return SimpleNamespace(stop_reason=stopped, content=[SimpleNamespace(
+                type="tool_use", name=name, input=data)])
+        with patch.object(revision.llm, "create", side_effect=[
+                reply("edit_lines", self.proposal),
+                reply("verify_lines", self.approved, "max_tokens"),
+                reply("verify_lines", self.approved)]) as create:
+            revision.correct(self.d, self.cfg)
+            revision.correct(self.d, self.cfg)
+            self.assertEqual([c.kwargs["max_tokens"] for c in create.call_args_list], [1300, 2600, 4096])
+
+    @patch.object(revision.reel_decision, "problems", return_value=[])
+    def test_no_partial_or_third_judge(self, problems):
+        with patch.object(revision, "_ask", side_effect=[self.proposal, revision.TruncatedReply,
+                                                       revision.TruncatedReply]) as ask:
+            for _ in range(2):
+                with self.assertRaisesRegex(revision.RevisionStop, "حد الإخراج"):
+                    revision.correct(self.d, self.cfg)
+            self.assertEqual(ask.call_count, 3)
+
+    @patch.object(revision.reel_decision, "problems", return_value=[])
+    def test_resume_paid_judge_and_follow_up_one_real_rejection(self, problems):
+        path = self.legacy()
+        data = revision.json.loads(path.read_text())
+        data.update(length_recovery=True, edits=self.proposal["edits"],
+                    expenses=[dict(step="2judge", cost={"claude": {"sonnet": .02}})])
+        data["calls"]["2judge"] = 1
+        path.write_text(revision.json.dumps(data))
+        self.d.update(revision_of="parent", cost_script_previous={"claude": {"sonnet": .05}})
+        with patch.object(revision, "_ask", side_effect=[dict(approved=False, reason="ضيّق السؤال"),
+                                                       self.proposal, self.approved]) as ask:
+            for _ in range(2):
+                result = revision.correct(self.d, self.cfg)
+                self.assertEqual(result["cost_script_previous"]["claude"]["sonnet"], .07)
+            self.assertEqual([c.args[5] for c in ask.call_args_list], ["verify_lines", "edit_lines", "verify_lines"])
+            self.assertTrue(ask.call_args_list[0].kwargs["retry"])
+
+    @patch.object(revision.reel_decision, "problems", return_value=[])
+    def test_malformed_verdict_is_not_editorial_feedback(self, problems):
+        with patch.object(revision, "_ask", side_effect=[self.proposal, dict(approved="yes", reason="x")]) as ask:
+            with self.assertRaisesRegex(revision.RevisionStop, "قرارًا صالحًا"):
+                revision.correct(self.d, self.cfg)
+            self.assertEqual(ask.call_count, 2)
