@@ -60,7 +60,7 @@ class TruncatedReply(ValueError):
 
 
 def _ask(cfg, client, model, prompt, data, name, properties, *, retry=False):
-    limit = 2600 if name == "verify_lines" else 1300
+    limit = 2600 if name in ("verify_lines", "restore_lines") else 1300
     if retry:
         limit = min(4096, int(cfg.path("reel.script.v2.max_tokens_retry", 7000)))
     tool = dict(name=name, description=prompt, input_schema=dict(
@@ -97,6 +97,24 @@ class WordLimit(RevisionStop):
         super().__init__(f"{subject} {count} والحد {limit}. اختصر السطر [{line}] مع إبقاء القيود والنفي.")
 
 
+class MissingLimit(RevisionStop):
+    def __init__(self, line, terms):
+        self.line = line
+        super().__init__(f"فقد السطر [{line}] قيد الكمية «{'، '.join(terms)}».")
+
+
+def _rounds(state):
+    return (3 if state.get("length_recovery") else 2) + int(bool(state.get("judge_feedback_retry")))
+
+
+def _merge_edits(base, patch):
+    """معرّفات السطور تخص النص الأصلي قبل دمج السؤال. لا تخفِ التكرار أو الخطأ عن _apply."""
+    if not isinstance(patch, list) or any(not isinstance(e, dict) or type(e.get("n")) is not int for e in patch):
+        return patch
+    changed = {e["n"] for e in patch}
+    return [e for e in base if e["n"] not in changed] + patch
+
+
 def _apply(draft, changes, allowed, cfg):
     result = deepcopy(draft)
     script = result["script"]
@@ -130,9 +148,10 @@ def _apply(draft, changes, allowed, cfg):
         source = draft["script"]["scenes"][n - 1]
         if source.get("role") == "context":
             for item in (draft.get("editor_revision") or {}).get("before") or []:
-                if (_fold(item.get("fix") or "") == _fold(source["text"])
-                        and _lost_limits(item.get("original") or "", script["scenes"][n - 1]["text"])):
-                    raise ValueError("لم يُستعد قيد الكمية")
+                if _fold(item.get("fix") or "") == _fold(source["text"]):
+                    lost = _lost_limits(item.get("original") or "", script["scenes"][n - 1]["text"])
+                    if lost:
+                        raise MissingLimit(n, lost)
     # يخص حد السياق مجموع جمل الراوي، وتضاف مساحة لتعريف مقاطع السياق كما في meta_script.
     context_lines = [i for i, row in enumerate(script["scenes"], 1)
                      if row.get("kind") == "narration" and row.get("role") == "context"]
@@ -191,6 +210,21 @@ def correct(draft, cfg, client=None, rows=None):
             journal.save()
         except ValueError:
             pass
+    # في السجلات القديمة طغى الرد الجزئي على اقتراح اجتاز الفحص. لا نفترض سلامة الرد
+    # الأخير ولا نسترجع من موضوع آخر. نطلب حقولًا صريحة مرة واحدة من الأصل والشواهد.
+    if (state.get("round") == _rounds(state) and not state.get("approved") and "base_edits" not in state
+            and feedback.get("reason") == "لم يُستعد قيد الكمية"
+            and any(k.endswith("judge") for k in state.get("calls", {}))):
+        try:
+            _apply(draft, feedback.get("previous"), allowed, cfg)
+        except MissingLimit as exc:
+            if not any(e["n"] == exc.line for e in feedback["previous"]):
+                state["restore_line"] = exc.line
+                feedback["reason"] = str(exc)
+                journal.save()
+        except ValueError:
+            pass
+
     edit = dict(type="object", properties=dict(n=dict(type="integer"), text=dict(type="string")),
                 required=["n", "text"], additionalProperties=False)
 
@@ -200,12 +234,14 @@ def correct(draft, cfg, client=None, rows=None):
         index = str(state.get("round", 0)) + step
         calls = state.setdefault("calls", {})
         label = "المحكّم" if step == "judge" else "المحرر"
-        while calls.get(index, 0) < 2:
+        cap = 1 if state.get("restore_line") else 2
+        while calls.get(index, 0) < cap:
             calls[index] = calls.get(index, 0) + 1
             journal.save()
             before = costs.snapshot()
             try:
-                return _ask(cfg, client, *args, retry=calls[index] > 1)
+                expanded = calls[index] > 1 or bool(state.get("restore_line") and step == "judge")
+                return _ask(cfg, client, *args, retry=expanded)
             except TruncatedReply:
                 state.setdefault("truncated", []).append(index)
             finally:
@@ -218,21 +254,34 @@ def correct(draft, cfg, client=None, rows=None):
     # لا تضاف مصاريف الجلسة الجارية مرتين، إذ يحسبها costs.stage في pending.
     prior_cost = costs.merge(*(row.get("cost") for row in state.get("expenses", [])))
     while not state.get("approved"):
-        rounds = 3 if state.get("length_recovery") else 2
-        if state.get("round", 0) >= rounds + int(bool(state.get("judge_feedback_retry"))):
+        if state.get("round", 0) >= _rounds(state) + int(bool(state.get("restore_line"))):
             raise RevisionStop(state.get("stop_detail") or "استُنفدت محاولات التصحيح دون اعتماد النص.")
         if "edits" not in state:
             model = settings.get("model", "haiku")
             if state.get("length_recovery") or state.get("over_limit"):
                 model = settings.get("judge", "claude-sonnet-5")
-            proposal = ask_once("edit", model,
-                                "عدّل السطور اللازمة فقط من allowed. أعد [] إن كانت سليمة. لا تغير كلام الضيوف. "
-                                "أعد كل التعديلات على الأصل عند وجود ملاحظة سابقة. احسب الكلمات بالفصل بالمسافة. "
-                                "استهدف أقل من max_words بكلمتين. اختصر التركيب ولا تبتر الجملة. "
-                                "راجع جميع المواضع المحددة حتى لو أغفلها الاقتراح السابق.",
-                                dict(payload, feedback=state.get("feedback")), "edit_lines",
-                                dict(edits=dict(type="array", items=edit)))
-            state["edits"] = proposal.get("edits")
+            base = state.get("base_edits", [])
+            data = dict(payload, feedback=state.get("feedback"), base_edits=base)
+            prompt = ("عدّل السطور اللازمة فقط من allowed. لا تغير كلام الضيوف. احسب الكلمات بالفصل بالمسافة. "
+                      "استهدف أقل من max_words بكلمتين. اختصر التركيب ولا تبتر الجملة. "
+                      "سمّ موضوع الخبر في الهوك. انتقل للشاهد بصفته المثبتة واسأل عن تجربته وحده. "
+                      "لا تنسب لأي طرف انتماءً أو دوافع من غير دليل. اختم بسؤال عن الأثر بلا افتراضات.")
+            if state.get("restore_line"):
+                fields = {f"line_{i}": dict(type="string", description=allowed[i]) for i in sorted(allowed)}
+                proposal = ask_once("edit", settings.get("judge", "claude-sonnet-5"),
+                                    prompt + " أعد نص كل حقل مطلوب. استعد قيد الكمية حرفيًا من original "
+                                    "مع ما يقيّده. الاقتراح السابق ناقص وليس مصدرًا للحقائق.",
+                                    data, "restore_lines", fields)
+                if not isinstance(proposal, dict) or proposal.keys() != fields.keys():
+                    raise RevisionStop("لم يكتمل استرجاع السطور المطلوبة.")
+                changes = [dict(n=i, text=proposal[f"line_{i}"]) for i in sorted(allowed)]
+            else:
+                proposal = ask_once("edit", model,
+                                    prompt + " أرسل التغييرات فقط بترقيم الأصل. ما لا تذكره يبقى كما في base_edits. "
+                                    "feedback يصف آخر محاولة وقد لا تكون صالحة. أعد [] إن لم يلزم تعديل.",
+                                    data, "edit_lines", dict(edits=dict(type="array", items=edit)))
+                changes = proposal.get("edits") if isinstance(proposal, dict) else None
+            state["edits"] = _merge_edits(base, changes)
             journal.save()
         try:
             result = _apply(draft, state["edits"], allowed, cfg)
@@ -241,6 +290,8 @@ def correct(draft, cfg, client=None, rows=None):
             state["over_limit"] = isinstance(exc, WordLimit)
             state["stop_detail"] = reason if isinstance(exc, RevisionStop) else "لم يجتز النص فحوص المحتوى قبل التحكيم."
         else:
+            # أساس التصحيح التالي هو آخر نص اجتاز الفحوص المحلية، ولا يعني هذا موافقة المحكّم.
+            state["base_edits"] = state["edits"]
             state.pop("stop_detail", None)
             check = ask_once("judge", settings.get("judge", "claude-sonnet-5"),
                              "حكّم النسخة النهائية أمام المصدر والأصل. افحص نطاق الخبر ودقة الإسناد والضمائر "
@@ -259,7 +310,7 @@ def correct(draft, cfg, client=None, rows=None):
                 break
             state["stop_detail"] = "لم يعتمد المحكّم المستقل النسخة أمام الشواهد المتاحة."
             # جولات الطول السابقة لم تصل للحكم. اسمح بتصحيح واحد فقط بعد أول رفض صريح.
-            if state.get("length_recovery") and state.get("round") == 2:
+            if not state.get("restore_line") and state.get("length_recovery") and state.get("round") == 2:
                 state["judge_feedback_retry"] = True
         state["feedback"] = dict(previous=state.pop("edits"), reason=str(reason)[:500])
         state["round"] = state.get("round", 0) + 1
