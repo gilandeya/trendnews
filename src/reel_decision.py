@@ -70,6 +70,8 @@ def findings(draft, cfg):
         add("identity", issue)
     for issue in reel_council.story_problems(script):
         add("story", issue)
+    if script.get("hook_quote") and not reel_council.hook_support(script):
+        add("hook", "تغيّر نص الشاهد أو سقط مقطعه. اربط الهوك بإجابة باقية.")
     hook = reel_council.hook_review(script)
     if hook.startswith("⚠"):
         add("hook", hook)

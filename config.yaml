@@ -3174,6 +3174,7 @@ reel:
     # الفحص البصري القديم. max_minutes أول ما يُقرأ من كل فيديو. enabled: false ← كما كان
     gemini_vet:
       enabled: true
+      stop_at_best: true  # توقف عن فحص البدائل عند بلوغ أقصى درجة للقطة صالحة في الريل التحليلي
       use_in_render: true
       model: gemini-3.8-flash
       max_videos: 5

@@ -22,6 +22,8 @@ RULES = (
 def frame_tool(base):
     schema = base["input_schema"]
     fields = dict(schema["properties"])
+    fields["hook_quote"] = {"type": "string", "description":
+                            "انسخ حرفيًا أربع كلمات متصلة على الأقل من ترجمة إجابة تحليلية تجيب السؤال، مع النفي والشرط. إن غابت اشرح في title_gap."}
     fields["event_status"] = {"type": "string", "enum": list(STATUS),
                               "description": "حالة الحدث المركزي في الأوصاف، وليست حالة التوقعات عن نتائجه"}
     fields["event_evidence"] = {
@@ -29,7 +31,7 @@ def frame_tool(base):
         "items": {"type": "object", "properties": {"video_id": {"type": "string"}, "quote": {"type": "string"}},
                   "required": ["video_id", "quote"]}}
     return {**base, "input_schema": {**schema, "properties": fields,
-                                    "required": [*schema["required"], "event_status", "event_evidence"]}}
+                                    "required": [*schema["required"], "event_status", "event_evidence", "hook_quote"]}}
 
 
 def collect(topic, day, bites, cfg):

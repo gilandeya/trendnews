@@ -151,6 +151,10 @@ def replace_pending(path, draft, issue_number, cfg):
         return draft["repair_stopped"]
     retry = dict(topic, script_redo=int(topic.get("script_redo") or 0) + 1,
                  _previous_cost=costs.merge(draft.get("cost_script_previous"), draft.get("cost_script")))
+    from . import reel_council, reel_script
+    if issues := reel_council.story_repairs(draft.get("script") or {}):
+        retry["_prior_lines"] = reel_script.editable_lines(draft["script"])
+        retry["_story_feedback"] = issues
     for field in ("script_issue", "script_draft", "editorial_error", "selected_from"):
         retry.pop(field, None)
     try:

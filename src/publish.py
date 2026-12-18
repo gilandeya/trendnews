@@ -1322,6 +1322,13 @@ def approve_reel_scripts(issue_number: int, reel_ids: list[str], body: str, cfg,
         checked = d
         if d.get("editorial_date"):
             from . import reel_council, reel_identity
+            if (d.get("meta_topic_id") and d.get("decision_pass") and not d["script"].get("hook_quote")
+                    and reel_council.story_repairs(d["script"])
+                    and reel_council.story_repairs(script)):
+                from . import reel_recovery
+                blocked.append(did)
+                lines.append(reel_recovery.request(path, d, issue_number, cfg))
+                continue
             if issues := list(reel_identity.concerns(dict(d, script=script))):
                 lines.append("⚠️ " + "، ".join(issues))
                 blocked.append(did)
@@ -1357,7 +1364,11 @@ def approve_reel_scripts(issue_number: int, reel_ids: list[str], body: str, cfg,
             lines.append(cfg.path("reel.quote.texts.added", "").format(speaker=quote.get("speaker_ar", "")))
         # كاريكاتير الهوك (23/11) لا يدخل الريل إلا بمربعه، كالاقتباس؛ بلا تعليم تبقى الخلفية لقطة الحدث كما كانت
         cartoon = d.get("hook_cartoon")
-        if did in cartoon_ok and isinstance(cartoon, dict) and cartoon.get("status") == "ready":
+        if (did in cartoon_ok and d.get("editorial_date") and isinstance(cartoon, dict)
+                and cartoon.get("status") == "ready"
+                and not reel_cartoon.source_matches(cartoon, script)):
+            lines.append("⚠️ استُبعد الرسم لعدم التحقق من أدوار الأطراف مع الهوك الحالي. ستُستخدم لقطة الحدث.")
+        elif did in cartoon_ok and isinstance(cartoon, dict) and cartoon.get("status") == "ready":
             extra["hook_cartoon"] = dict(cartoon, approved=True)
             lines.append(str((cfg.path("reel.cartoon.texts") or {}).get("added", "🎨 يُستعمل الكاريكاتير خلفيةً للهوك")))
         # لقطة هوك اختارها صاحب المشروع (قضية السيناريو لمواضيع العناوين): المرشّح المختار يتقدّم ويُعلَّم picked فيغلب في الهوك إن
