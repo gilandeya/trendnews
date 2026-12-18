@@ -60,7 +60,7 @@ class TruncatedReply(ValueError):
 
 
 def _ask(cfg, client, model, prompt, data, name, properties, *, retry=False):
-    limit = 2600 if name in ("verify_lines", "restore_lines") else 1300
+    limit = 2600 if name in ("verify_lines", "restore_lines", "source_questions") else 1300
     if retry:
         limit = min(4096, int(cfg.path("reel.script.v2.max_tokens_retry", 7000)))
     tool = dict(name=name, description=prompt, input_schema=dict(
@@ -173,6 +173,79 @@ def _apply(draft, changes, allowed, cfg):
     return result
 
 
+def _lead_pair(script, allowed, cfg):
+    """وحّد مدخل السؤال فقط إذا كان شاهد الهوك هو الإجابة الأولى ويمكن دمج بطاقتها."""
+    support = reel_council.hook_support(script)
+    first, clip = next(reel_council.answer_scenes(script), (0, None))
+    if not support or support[0] != first or 1 not in allowed or first - 1 not in allowed:
+        return None
+    scenes = script["scenes"]
+    card = scenes[first - 2]
+    if (reel_script.is_v2(script) and cfg.path("reel.script.pacing.enabled")
+            and scenes[0]["kind"] == "title_card" and card.get("role") == "question"
+            and card.get("q") is not None and card["q"] == clip.get("q")
+            and all(s.get("role") in ("context", "opening") for s in scenes[1:first - 2])):
+        return first - 1
+    return None
+
+
+def _question_edits(ask, model, script, allowed, pair, base, rows, cfg):
+    """لا نعرض الأسئلة المرفوضة على الكاتب الجديد. ثبّت السياق واربط كل انتقال بشاهده."""
+    scenes = _view(script)
+    saved = {e["n"]: e["text"] for e in base}
+    context = [saved.get(s["n"], s.get("text")) for s in scenes if s.get("role") == "context"]
+    fields, anchors = {}, {}
+    for i in sorted(allowed):
+        scene = scenes[i - 1]
+        if i == pair or scene.get("role") == "context":
+            continue
+        if i == 1:
+            hint = "سمّ الموضوع في سؤال يجيب عنه شاهد الافتتاح حرفيًا وبحدود ما يثبته."
+            anchor = script["hook_quote"]
+        elif scene["kind"] == "question":
+            hint = "سؤال عن أثر مفتوح على الناس دون تعميم أو استحقاق أو تسليم مفترض."
+            anchor = "السياق الموثق"
+        else:
+            hint = "عرّف الشاهد بصفته واسأل عن تجربته وحده بلا انتماءات أو دوافع أو تعميم."
+            anchor = next((s for s in scenes[i:] if s["kind"] == "clip" and s.get("role") != "context"), None)
+            if not anchor:
+                raise RevisionStop(f"لا يوجد شاهد للسؤال [{i}].")
+        key = f"line_{i}"
+        fields[key] = dict(type="string", description=f"{hint} الحد {_limit(scene, cfg)} كلمات.")
+        anchors[key] = anchor
+    reply = ask("edit", model, "اكتب أسئلة عربية جديدة بمقدمات يثبتها الشاهد المحدد لكل حقل. "
+                "سؤال الافتتاح يُقرأ مرة واحدة قبل السياق ثم تأتي الإجابة مباشرة. "
+                "لا تنقل توصيفات المصدر الإخباري إلى كلام الضيف. اكتب نص السؤال فقط منتهيًا بعلامة ؟.",
+                dict(context=context, event=rows, anchors=anchors), "source_questions", fields)
+    if not isinstance(reply, dict) or reply.keys() != fields.keys():
+        raise RevisionStop("لم تكتمل أسئلة الشواهد.")
+    edits = [dict(n=int(k[5:]), text=v) for k, v in reply.items()]
+    return edits + [dict(n=pair, text=reply["line_1"])]
+
+
+_REASONS = {
+    "scope": "نطاق السؤال أوسع من الدليل",
+    "duplicate": "تكرار في الأسئلة",
+    "attribution": "نسبة قول أو صفة بلا سند",
+    "context": "تفصيل في السياق لم تثبته المصادر",
+    "other": "لم تكفِ الشواهد لاعتماد النص",
+}
+
+
+def _decline(check, final):
+    reason = _REASONS.get(str(check.get("issue")), _REASONS["other"])
+    line = check.get("line")
+    visible = {s["n"] for s in final if s["kind"] in reel_script.EDITABLE_KINDS}
+    where = f" في السطر [{line}]" if type(line) is int and line in visible else ""
+    return f"لم يعتمد المحكّم النص. {reason}{where}."
+
+
+def _spoken_key(script):
+    # سجل التصحيح نفسه مقيّد ببصمة المصادر والسياسة. تجاهل الترقيم فقط، واحفظ النفي والأعداد.
+    return reel_checkpoint.digest([_fold(s.get("text") or "") for s in script["scenes"]
+                                   if s["kind"] in reel_script.EDITABLE_KINDS])
+
+
 def correct(draft, cfg, client=None, rows=None):
     """نداء تحرير محدود ثم تحكيم مستقل. لا تعاد محاولة مدفوعة لمجرد إعادة تسليم القضية."""
     allowed = flags(draft)
@@ -225,6 +298,17 @@ def correct(draft, cfg, client=None, rows=None):
         except ValueError:
             pass
 
+    pair = _lead_pair(script, allowed, cfg)
+    # ترحيل سجل الاسترداد القديم بعد رفض صريح فقط، دون أي تمديد للنصوص غير المكتملة.
+    if (pair and state.get("restore_line") and not state.get("approved") and not state.get("source_pass")
+            and state.get("round") == _rounds(state) + 1 and state.get("base_edits")
+            and state["base_edits"] == feedback.get("previous")
+            and state.get("stop_detail") == "لم يعتمد المحكّم المستقل النسخة أمام الشواهد المتاحة."):
+        previous = _apply(draft, state["base_edits"], allowed, cfg)
+        state.setdefault("rejected", []).append(_spoken_key(previous["script"]))
+        state["source_pass"] = state["round"]
+        journal.save()
+
     edit = dict(type="object", properties=dict(n=dict(type="integer"), text=dict(type="string")),
                 required=["n", "text"], additionalProperties=False)
 
@@ -254,7 +338,8 @@ def correct(draft, cfg, client=None, rows=None):
     # لا تضاف مصاريف الجلسة الجارية مرتين، إذ يحسبها costs.stage في pending.
     prior_cost = costs.merge(*(row.get("cost") for row in state.get("expenses", [])))
     while not state.get("approved"):
-        if state.get("round", 0) >= _rounds(state) + int(bool(state.get("restore_line"))):
+        budget = _rounds(state) + int(bool(state.get("restore_line")))
+        if state.get("round", 0) >= budget and state.get("source_pass") != state.get("round", 0):
             raise RevisionStop(state.get("stop_detail") or "استُنفدت محاولات التصحيح دون اعتماد النص.")
         if "edits" not in state:
             model = settings.get("model", "haiku")
@@ -266,7 +351,10 @@ def correct(draft, cfg, client=None, rows=None):
                       "استهدف أقل من max_words بكلمتين. اختصر التركيب ولا تبتر الجملة. "
                       "سمّ موضوع الخبر في الهوك. انتقل للشاهد بصفته المثبتة واسأل عن تجربته وحده. "
                       "لا تنسب لأي طرف انتماءً أو دوافع من غير دليل. اختم بسؤال عن الأثر بلا افتراضات.")
-            if state.get("restore_line"):
+            if pair and state.get("source_pass") == state.get("round", 0):
+                changes = _question_edits(ask_once, settings.get("judge", "claude-sonnet-5"),
+                                          script, allowed, pair, base, rows, cfg)
+            elif state.get("restore_line"):
                 fields = {f"line_{i}": dict(type="string", description=allowed[i]) for i in sorted(allowed)}
                 proposal = ask_once("edit", settings.get("judge", "claude-sonnet-5"),
                                     prompt + " أعد نص كل حقل مطلوب. استعد قيد الكمية حرفيًا من original "
@@ -293,25 +381,43 @@ def correct(draft, cfg, client=None, rows=None):
             # أساس التصحيح التالي هو آخر نص اجتاز الفحوص المحلية، ولا يعني هذا موافقة المحكّم.
             state["base_edits"] = state["edits"]
             state.pop("stop_detail", None)
+            spoken = _spoken_key(result["script"])
+            if spoken in state.get("rejected", []):
+                raise RevisionStop("عاد النص المرفوض نفسه. لم تُكرّر كلفة التحكيم.")
+            final = _view(result["script"])
+            evidence = dict(event=rows or [], evidence=script["hook_quote"], final=final)
+            if pair and len(final) == len(script["scenes"]) - 1:
+                for row in final:
+                    if row["n"] >= pair:
+                        row["n"] += 1
             check = ask_once("judge", settings.get("judge", "claude-sonnet-5"),
-                             "حكّم النسخة النهائية أمام المصدر والأصل. افحص نطاق الخبر ودقة الإسناد والضمائر "
+                             "حكّم النص المنطوق في final أمام مصادر الخبر وشهادة كل ضيف. افحص نطاق الخبر ودقة الإسناد والضمائر "
                              "والتكرار المعنوي والافتراضات المخفية. يجب أن يسمّي الهوك موضوعه، ولا تعمّم شهادة فرد. "
                              "احكم على final بعد دمج السؤال المتكرر. ارفض إذا بقي عيب أو لم تكف الأدلة. "
-                             "استعمل الأداة فقط. اختصر السبب في 40 كلمة مع أرقام السطور الأصلية من allowed دون نسخ النص.",
-                             dict(payload, edits=state["edits"], final=_view(result["script"])), "verify_lines",
-                             dict(approved=dict(type="boolean"), reason=dict(type="string")))
+                             "استعمل الأداة فقط. اختصر السبب في 40 كلمة مع أرقام السطور في final دون نسخ النص."
+                             " عند القبول استخدم issue=none وline=0، وعند الرفض حدّد أهم سبب ورقم السطر.",
+                             evidence, "verify_lines",
+                             dict(approved=dict(type="boolean"), reason=dict(type="string"),
+                                  issue=dict(type="string", enum=["none", *_REASONS]), line=dict(type="integer")))
             if (not isinstance(check, dict) or type(check.get("approved")) is not bool
                     or not isinstance(check.get("reason"), str) or not check["reason"].strip()):
                 raise RevisionStop("لم يُرجع المحكّم قرارًا صالحًا مع سبب. لم يُعتمد النص.")
             reason = check["reason"]
+            if check["approved"] and (check.get("issue", "none") != "none" or check.get("line", 0) != 0):
+                raise RevisionStop("تعارضت موافقة المحكّم مع اعتراضه. لم يُعتمد النص.")
             if check["approved"]:
                 state["approved"] = True
                 journal.save()
                 break
-            state["stop_detail"] = "لم يعتمد المحكّم المستقل النسخة أمام الشواهد المتاحة."
+            state.setdefault("rejected", []).append(spoken)
+            state["stop_detail"] = _decline(check, final)
             # جولات الطول السابقة لم تصل للحكم. اسمح بتصحيح واحد فقط بعد أول رفض صريح.
             if not state.get("restore_line") and state.get("length_recovery") and state.get("round") == 2:
                 state["judge_feedback_retry"] = True
+            # في المسودات الجديدة استعمل جولة التصحيح المتبقية ضمن السقف الأصلي.
+            following = state.get("round", 0) + 1
+            if pair and not state.get("restore_line") and not state.get("source_pass") and following < _rounds(state):
+                state["source_pass"] = following
         state["feedback"] = dict(previous=state.pop("edits"), reason=str(reason)[:500])
         state["round"] = state.get("round", 0) + 1
         journal.save()
