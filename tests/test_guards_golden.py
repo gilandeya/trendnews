@@ -9482,8 +9482,8 @@ def test_reel_hook_r5c1_guards() -> None:
             x, y, wd, a = reel_render.logo_state(end + 0.6, cfg, end)
             # موضع الزاوية من الإعداد: تغيّر 2/11 إلى فراغ متساوٍ عن ركن نافذة الكلام
             lgc = cfg.path("reel.render.logo")
-            cx, cy = 1080 - int(lgc["right"]) - cw, int(lgc["top"])
             cw = int(lgc["width"])  # 168 حتى 17/12 ثم 140 (قرار صاحب المشروع)
+            cx, cy = 1080 - int(lgc["right"]) - cw, int(lgc["top"])
             check("g301: بعد الحركة في الزاوية", abs(wd - cw) < 1e-6 and abs(x - cx) < 1e-6
                   and abs(y - cy) < 1e-6 and abs(a - 1) < 1e-6, (x, y, wd, a))
             x, y, wd, a = reel_render.logo_state(30, cfg, end)
