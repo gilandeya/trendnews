@@ -815,6 +815,8 @@ def _reel_hook_lines(d: dict, texts: dict) -> list[str]:
             if isinstance(gw, dict):
                 out.append("    " + texts.get("hook_gemini_ok", "🔎 Gemini: {desc} ({start}–{end})").format(
                     desc=gw.get("desc", ""), start=_mmss(gw.get("start")), end=_mmss(gw.get("end"))))
+            elif c.get("vet_deferred"):
+                out.append("    مرشّح احتياطي لم يُفحص بعد العثور على لقطة بأعلى تقييم.")
             else:
                 rej = next((r for r in ((hs.get("gemini_vet") or {}).get("rejected") or []) if r.get("video_id") == c["video_id"]),
                            None)

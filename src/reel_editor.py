@@ -66,7 +66,9 @@ class ReelAdapter(editor.Adapter):
             lines.extend(reel_council.scope_lines(draft))
             lines.append("راجع النص بعد تغييراتك أيضًا. تأكد أن إجابة واحدة على الأقل تسند علاقة السبب بالنتيجة في الهوك، "
                          "ولا تجمع شطرين من تفسيرين مختلفين لإثباتها. عند غياب الدليل ضع المفارقة في سؤال محايد. "
-                         "اكتب ختامًا يطلب حكم المشاهد على مفاضلة من الشهادات ولا تسأله ماذا قال الضيوف أو عمّا لم يرد. "
+                         "اختبر قوة الهوك بسؤال محدد له جواب في المقطع، وضيّق أي تعميم يتجاوز الجواب. "
+                         "اجعل الانتقال سؤالًا يوضح ما يضيفه المتحدث التالي. لا تفاضل بين الشهادات المتكاملة. "
+                         "اختم بسؤال قصير عن أثر لم يُحسم، بلا برأيك أو في رأيك. لا تخترع خيارين. "
                          "حافظ على سرعة الافتتاح ولا تشرح المقطع قبل سماعه أو تكرر اسم القائل في جملتين متتاليتين.")
             lines.append("قارن الهوك وأسئلة التحليل والختام بنطاق الموضوع والزاوية المختارة. هذان مرجعان للتحرير لا دليلان. "
                          "صحّح الانحراف إلى تفصيل من شهادة واحدة. لا تعمّم تجربة فرد على الجميع. "
@@ -153,6 +155,10 @@ def run(draft: dict, ctx: dict, cfg: Any, client=None, now: datetime | None = No
     """نقطة الدخول: لا ترفع أبدًا. `_create` تُقرأ من هذه الوحدة وقت النداء ليبقى تزييفها ممكنًا."""
     review = editor.run(draft, ADAPTER, ctx, cfg, client, now, create=_create)
     if draft.get("editorial_date"):
+        script = draft.get("script") or {}
+        for scene in script.get("scenes") or []:
+            if scene.get("kind") == "question":
+                scene["text"] = script["question"] = reel_council.clean_closing(scene.get("text"))
         for problem in reel_identity.concerns(draft):
             review.setdefault("notes", []).append(dict(severity="high", category="other", location="body", note=problem))
             draft["editor_review"] = review

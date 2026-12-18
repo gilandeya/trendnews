@@ -953,6 +953,7 @@ def gemini_vet(cands: list[dict], draft: dict, cfg, post=None, key: str | None =
     subject = reel_event(draft.get("script") or {}, draft)
     out: dict = {"checked": 0, "ok": 0, "rejected": [], "errors": 0, "cost": 0.0}
     for c in cands[:int(vc.get("max_videos", 5))]:
+        c.pop("vet_deferred", None)
         out["checked"] += 1
         try:
             code, resp, _s = gemini.generate(_vet_request(c, subject, cfg), vc.get("model", "gemini-3.8-flash"), key, post=post,
@@ -982,6 +983,13 @@ def gemini_vet(cands: list[dict], draft: dict, cfg, post=None, key: str | None =
             continue
         c["gemini"] = win
         out["ok"] += 1
+        # تبقى البدائل متاحة للفحص في التركيب، ولا نطلب تقييمًا مدفوعًا بعد أعلى درجة.
+        if draft.get("editorial_date") and vc.get("stop_at_best") and win["impact"] == 3:
+            out["unchecked"] = len(cands) - out["checked"]
+            for other in cands[out["checked"]:]:
+                other.pop("gemini", None)
+                other["vet_deferred"] = True
+            break
     order = {id(c): k for k, c in enumerate(cands)}
     cands.sort(key=lambda c: (not c.get("gemini"), -int((c.get("gemini") or {}).get("impact", 0)), order[id(c)]))
     return out

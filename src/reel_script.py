@@ -1613,6 +1613,12 @@ def apply_lines(script: dict, text: str, cfg_texts: dict | None = None, title: s
         if not new:
             warnings.append(t.get("edit_ignored_empty", "سطر [{n}] فارغ").format(n=n))
             continue
+        if scenes[n - 1]["kind"] == "question":
+            from . import reel_council
+            new = reel_council.clean_closing(new)
+            if not new:
+                warnings.append(t.get("edit_ignored_empty", "سطر [{n}] فارغ").format(n=n))
+                continue
         scenes[n - 1]["text"] = new
         if scenes[n - 1]["kind"] == "title_card":
             out["title"] = new

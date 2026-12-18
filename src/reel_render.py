@@ -6194,7 +6194,8 @@ def fog_layer(cfg) -> Image.Image:
 def closing_question_text(q: str, cfg) -> str:
     """نص سؤال الختام المعروض والمقروء معًا: تُحذف واو العطف من أوله إن تبعتها مباشرةً إحدى أدوات reel.closing.question_words،
     لأن السؤال يأتي بعد «برأيك..» فلا معطوف عليه. كلمة تبدأ بالواو ولا تعقبها أداة كاملة («وزير») لا تُمسّ."""
-    text = str(q or "").strip()
+    from . import reel_council
+    text = reel_council.clean_closing(str(q or ""))
     words = list(cfg.path("reel.closing.question_words", []) or [])
     if text.startswith("و") and text[1:].split(" ", 1)[0].rstrip("؟?،,.!") in words:
         return text[1:]
