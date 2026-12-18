@@ -55,14 +55,21 @@ def flags(draft):
     return result
 
 
-def _ask(cfg, client, model, prompt, data, name, properties):
+class TruncatedReply(ValueError):
+    """انتهاء ميزانية الإخراج لا يمثل حكمًا على المادة."""
+
+
+def _ask(cfg, client, model, prompt, data, name, properties, *, retry=False):
+    limit = 2600 if name == "verify_lines" else 1300
+    if retry:
+        limit = min(4096, int(cfg.path("reel.script.v2.max_tokens_retry", 7000)))
     tool = dict(name=name, description=prompt, input_schema=dict(
         type="object", properties=properties, required=list(properties), additionalProperties=False))
-    resp = llm.create(client, cfg=cfg, model=model, max_tokens=1300, system=RULES + " " + prompt,
+    resp = llm.create(client, cfg=cfg, model=model, max_tokens=limit, system=RULES + " " + prompt,
                       tools=[tool], tool_choice=dict(type="tool", name=name),
                       messages=[dict(role="user", content=json.dumps(data, ensure_ascii=False))])
     if getattr(resp, "stop_reason", "") == "max_tokens":
-        raise ValueError("رد غير مكتمل")
+        raise TruncatedReply("رد غير مكتمل")
     return meta_topics._tool_input(resp, name) or {}
 
 
@@ -192,19 +199,27 @@ def correct(draft, cfg, client=None, rows=None):
     def ask_once(step, *args):
         index = str(state.get("round", 0)) + step
         calls = state.setdefault("calls", {})
-        if calls.get(index, 0) >= 2:
-            raise ValueError("استنفدت محاولة الاستئناف")
-        calls[index] = calls.get(index, 0) + 1
-        journal.save()
-        before = costs.snapshot()
-        try:
-            return _ask(cfg, client, *args)
-        finally:
-            state.setdefault("expenses", []).append(dict(step=index, cost=costs.delta(before)))
+        label = "المحكّم" if step == "judge" else "المحرر"
+        while calls.get(index, 0) < 2:
+            calls[index] = calls.get(index, 0) + 1
             journal.save()
+            before = costs.snapshot()
+            try:
+                return _ask(cfg, client, *args, retry=calls[index] > 1)
+            except TruncatedReply:
+                state.setdefault("truncated", []).append(index)
+            finally:
+                state.setdefault("expenses", []).append(dict(step=index, cost=costs.delta(before)))
+                journal.save()
+        if index in state.get("truncated", []):
+            raise RevisionStop(f"انقطع رد {label} عند حد الإخراج. لم يُعتمد الرد الجزئي واستُنفدت إعادة الطلب.")
+        raise RevisionStop(f"استُنفدت محاولة استئناف رد {label}.")
 
+    # لا تضاف مصاريف الجلسة الجارية مرتين، إذ يحسبها costs.stage في pending.
+    prior_cost = costs.merge(*(row.get("cost") for row in state.get("expenses", [])))
     while not state.get("approved"):
-        if state.get("round", 0) >= (3 if state.get("length_recovery") else 2):
+        rounds = 3 if state.get("length_recovery") else 2
+        if state.get("round", 0) >= rounds + int(bool(state.get("judge_feedback_retry"))):
             raise RevisionStop(state.get("stop_detail") or "استُنفدت محاولات التصحيح دون اعتماد النص.")
         if "edits" not in state:
             model = settings.get("model", "haiku")
@@ -226,22 +241,33 @@ def correct(draft, cfg, client=None, rows=None):
             state["over_limit"] = isinstance(exc, WordLimit)
             state["stop_detail"] = reason if isinstance(exc, RevisionStop) else "لم يجتز النص فحوص المحتوى قبل التحكيم."
         else:
-            state["stop_detail"] = "لم يعتمد المحكّم المستقل النسخة أمام الشواهد المتاحة."
+            state.pop("stop_detail", None)
             check = ask_once("judge", settings.get("judge", "claude-sonnet-5"),
                              "حكّم النسخة النهائية أمام المصدر والأصل. افحص نطاق الخبر ودقة الإسناد والضمائر "
-                             "والتكرار المعنوي والافتراضات المخفية. ارفض إذا بقي عيب أو لم تكف الأدلة.",
-                             dict(payload, final=_view(result["script"])), "verify_lines",
+                             "والتكرار المعنوي والافتراضات المخفية. يجب أن يسمّي الهوك موضوعه، ولا تعمّم شهادة فرد. "
+                             "احكم على final بعد دمج السؤال المتكرر. ارفض إذا بقي عيب أو لم تكف الأدلة. "
+                             "استعمل الأداة فقط. اختصر السبب في 40 كلمة مع أرقام السطور الأصلية من allowed دون نسخ النص.",
+                             dict(payload, edits=state["edits"], final=_view(result["script"])), "verify_lines",
                              dict(approved=dict(type="boolean"), reason=dict(type="string")))
-            reason = check.get("reason")
-            if check.get("approved") is True and isinstance(reason, str) and reason.strip():
+            if (not isinstance(check, dict) or type(check.get("approved")) is not bool
+                    or not isinstance(check.get("reason"), str) or not check["reason"].strip()):
+                raise RevisionStop("لم يُرجع المحكّم قرارًا صالحًا مع سبب. لم يُعتمد النص.")
+            reason = check["reason"]
+            if check["approved"]:
                 state["approved"] = True
                 journal.save()
                 break
+            state["stop_detail"] = "لم يعتمد المحكّم المستقل النسخة أمام الشواهد المتاحة."
+            # جولات الطول السابقة لم تصل للحكم. اسمح بتصحيح واحد فقط بعد أول رفض صريح.
+            if state.get("length_recovery") and state.get("round") == 2:
+                state["judge_feedback_retry"] = True
         state["feedback"] = dict(previous=state.pop("edits"), reason=str(reason)[:500])
         state["round"] = state.get("round", 0) + 1
         journal.save()
     else:
         result = _apply(draft, state["edits"], allowed, cfg)
+    if draft.get("revision_of") and prior_cost:
+        result["cost_script_previous"] = costs.merge(draft.get("cost_script_previous"), prior_cost)
     result["revision_checked"] = dict(key=key, lines=sorted(x["n"] for x in state["edits"]))
     return result
 
