@@ -555,6 +555,8 @@ def draw_thinker(draft: dict, cfg, key: str) -> None:
     c = ccfg(cfg)
     if not isinstance(q, dict) or q.get("status") != "ready" or not c.get("thinker", {}).get("enabled", False):
         return
+    if draft.get("editorial_date") and (not q.get("approved") or q.get("cartoon")):
+        return
     name = q.get("speaker_en") or q.get("speaker_ar") or ""
     piece = {"name_ar": q.get("speaker_ar", ""), "person_ar": q.get("speaker_ar", ""), "person_en": q.get("speaker_en", ""),
              "prompt_en": str(c["thinker"].get("prompt", "{name}")).format(name=name)}
@@ -573,6 +575,23 @@ def draw_thinker(draft: dict, cfg, key: str) -> None:
         q["cartoon"] = {"path": f"drafts/{out_dir.name}/{path.name}", "cost_usd": usd}
     except Exception as exc:  # noqa: BLE001 -- إضافة: الاقتباس صالح بلا رسم
         q["cartoon"] = {"error": f"{type(exc).__name__}: {str(exc)[:150]}"}
+
+
+def approved_thinker(path, draft, cfg):
+    from . import store
+    quote = draft.get("reel_quote") or {}
+    key = os.environ.get("GEMINI_API_KEY")
+    if key and draft.get("editorial_date") and quote.get("approved") and not quote.get("cartoon"):
+        draw_thinker(draft, cfg, key)
+        if quote.get("cartoon"):
+            store.update_draft(path, reel_quote=quote)
+
+
+def neutral_candidate(rec):
+    reading = rec.get("reading") or {}
+    return (not rec.get("neutral_retry") and not rec.get("brief") and not reading.get("error")
+            and reading.get("direction") in ("reversed", "unsupported")
+            and float(rec.get("cost_usd") or 0) <= .06)
 
 
 def plan(draft: dict, cfg: Any, client=None) -> dict | None:
@@ -596,7 +615,14 @@ def plan(draft: dict, cfg: Any, client=None) -> dict | None:
         brief = brief_of(draft, cfg)
         if brief:
             rec["brief"] = brief
+        if draft.get("editorial_date") and not brief and neutral_candidate(draft.get("hook_cartoon") or {}):
+            rec["neutral_retry"] = True
         outcome = _plan_scene(draft, cfg, client, key, rec) if (scene_mode(cfg) or brief) else ""
+        if outcome == "stop" and draft.get("editorial_date") and not brief and neutral_candidate(rec):
+            previous = rec.get("cost_usd", 0)
+            rec = {"status": "none", "neutral_retry": True}
+            outcome = _plan_scene(draft, cfg, client, key, rec)
+            rec["cost_usd"] = round(previous + rec.get("cost_usd", 0), 4)
         if brief and not outcome:
             # تعليمات صاحب المشروع لا تُستبدل بفكرة آلية: فشل رسمها سبب يراه في القضية، لا قطع منفصلة من فكرة غيرها
             rec["error"] = str((c.get("texts") or {}).get("brief_failed", "تعذّر رسم الكاريكاتير من تعليماتك: {why}")).format(
@@ -941,6 +967,10 @@ def scene_concept(script: dict, cfg, client=None) -> tuple[dict | None, str]:
     keep = always(cfg)
     # 3/12: الكاريكاتير دائمًا ← «لا مشهد» يُردّ إلى الكاتب بطلب مشهد (feasible_note) ومحاولة أخرى، والمخالفة الباقية تنبيه لا إسقاط
     tries = int(sc.get("concept_tries", 3)) if keep else 2
+    if script.get("_neutral"):
+        tries = 1
+        messages[0]["content"] += ("\nارسم فكرة مختلفة محايدة برمزين منفصلين يمثلان الحدث المثبت فقط. "
+                                   "بلا أشخاص أو وجوه أو فعل يوحي بدافع أو عرقلة أو نتيجة غير مؤكدة.")
     for _ in range(tries):
         resp = _create(client, cfg=cfg, model=c.get("concept_model", "claude-sonnet-5"),
                        max_tokens=int(c.get("max_tokens", 2000)), system=llm.with_notes(str(sc.get("system", "")) + DIRECTION, cfg),
@@ -1300,7 +1330,7 @@ def _draw_scene_once(con: dict, cfg, key: str, note: str = "") -> tuple[Any, Any
     (scene.background_retry_note). القضية 2150: البرومبت وصف «خلفية كريمية وشريط أرض» فغلب تعليمة لون المفتاح، وقصّ الخلفية لا يجد
     لونها فيُرفض الرسم كله؛ التذكير يُلحق بآخر البرومبت لأن المولّد يأخذ بآخر ما يقال. فارغ ← لا إعادة كما كان."""
     base = scene_prompt(con, cfg) + (f"\n\n{note}" if note else "")
-    retry = str(scfg(cfg).get("background_retry_note", "") or "").strip()
+    retry = "" if con.get("_neutral") else str(scfg(cfg).get("background_retry_note", "") or "").strip()
     usd, err = 0.0, ""
     for extra in ([""] + ([retry] if retry else [])):
         img, cost, err = _gen_image([{"text": base + (f"\n\n{extra}" if extra else "")}], cfg, key)
@@ -1319,6 +1349,8 @@ def _draw_read(con: dict, title: str, cfg, client, key: str, rec: dict) -> tuple
     rd = rdcfg(cfg)
     usd, note, attempts = 0.0, "", []
     tries = 1 + (int(rd.get("max_redraws", 1)) if rd.get("enabled", False) else 0)
+    if con.get("_neutral"):
+        tries = 1
     scene_rgb = scene = None
     prev = None
     for _ in range(tries):
@@ -1384,7 +1416,10 @@ def _plan_scene(draft: dict, cfg, client, key: str, rec: dict) -> str:
     (السيناريو 2054: فشل عنصر واحد فنزل المشهد كله قطعة واحدة ورُميت طبقتان سليمتان)."""
     from . import costs, store
     brief = brief_of(draft, cfg)
-    con, why = brief_concept(draft["script"], brief, cfg, client) if brief else scene_concept(draft["script"], cfg, client)
+    script = dict(draft["script"], _neutral=True) if rec.get("neutral_retry") else draft["script"]
+    con, why = brief_concept(script, brief, cfg, client) if brief else scene_concept(script, cfg, client)
+    if con and rec.get("neutral_retry"):
+        con["_neutral"] = True
     if not con:
         rec["scene_error"] = why
         return ""
@@ -1439,7 +1474,8 @@ def _plan_scene(draft: dict, cfg, client, key: str, rec: dict) -> str:
     scene.save(full, "PNG")
     hints = sc.get("retry_hints") or {}
     good, bad, layers_log = [], [], []
-    for piece in sorted([] if rec.get("whole_background") else con["pieces"], key=lambda p: p["z"]):
+    whole = rec.get("whole_background") or rec.get("neutral_retry")
+    for piece in sorted([] if whole else con["pieces"], key=lambda p: p["z"]):
         lay, cost, err = _isolate(scene_rgb, scene, piece, con, cfg, key)
         usd += cost
         probs = layer_problems(scene, lay, len(good), cfg) if lay is not None else [("failed", err)]

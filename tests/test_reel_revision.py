@@ -1,0 +1,143 @@
+import os
+import unittest
+from copy import deepcopy
+from pathlib import Path
+from tempfile import TemporaryDirectory
+from unittest.mock import Mock, patch
+
+from PIL import Image
+
+from src import config, reel_cartoon, reel_render, reel_revision as revision
+
+
+class LocalRevision(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.cfg = config.load_config()
+
+    def setUp(self):
+        self.tmp = TemporaryDirectory()
+        self.addCleanup(self.tmp.cleanup)
+        path = patch.object(revision.meta_qa, "private_path", return_value=Path(self.tmp.name) / "qa.json")
+        path.start()
+        self.addCleanup(path.stop)
+        title = "هل يستطيع المجلس منع القرار؟"
+        self.d = dict(editorial_date="2026-12-18", meta_topic_id="test",
+                      editor_revision=dict(before=[dict(original="طلب مزيد من الوثائق", fix="طلب الوثائق")]),
+                      script=dict(title=title, hook_quote="شهادة", scenes=[
+                          dict(kind="title_card", text=title),
+                          dict(kind="narration", role="context", text="طلب الوثائق"),
+                          dict(kind="narration", role="question", text="هل يملك المجلس حق التعطيل؟"),
+                          dict(kind="clip", speaker_name="شاهد", quote_arabic="شهادة"),
+                          dict(kind="narration", role="question", text="ماذا يعني القرار بالنسبة لها؟"),
+                          dict(kind="question", text="هل تصل كل وثيقة؟")]))
+        self.proposal = dict(edits=[dict(n=2, text="طلب مزيد من الوثائق.")])
+        self.approved = dict(approved=True, reason="مقبول")
+
+    def test_flags(self):
+        self.assertEqual(set(revision.flags(self.d)), {1, 2, 3, 5, 6})
+        self.assertFalse(revision.flags(dict(self.d, editorial_date=None)))
+
+    def test_no_charge(self):
+        self.d["script"].pop("hook_quote")
+        with patch.object(revision, "_ask") as ask:
+            self.assertIs(revision.correct(self.d, self.cfg), self.d)
+            ask.assert_not_called()
+
+    def test_rejects_unsafe_edits(self):
+        for changes in ([], [dict(n=4, text="من؟")], [dict(n=1, text="https://x؟")],
+                        [dict(n=2, text="طلب الوثائق")], self.proposal["edits"] * 2, ["invalid"]):
+            with self.assertRaises(ValueError):
+                revision._apply(self.d, changes, revision.flags(self.d), self.cfg)
+
+    @patch.object(revision.reel_decision, "problems", return_value=[])
+    def test_retry_feedback_and_replay(self, problems):
+        original = deepcopy(self.d)
+        with patch.object(revision, "_ask", side_effect=[self.proposal, dict(approved=False, reason="ضمير"),
+                                                       self.proposal, self.approved]) as ask:
+            result = revision.correct(self.d, self.cfg)
+            self.assertEqual(result, revision.correct(self.d, self.cfg))
+            self.assertEqual(self.d, original)
+            self.assertEqual(ask.call_count, 4)
+            self.assertEqual(ask.call_args_list[2].args[4]["feedback"]["reason"], "ضمير")
+            self.assertEqual(result["script"]["scenes"][3], original["script"]["scenes"][3])
+
+    @patch.object(revision.reel_decision, "problems", return_value=[])
+    def test_interrupted_judge(self, problems):
+        with patch.object(revision, "_ask", side_effect=[self.proposal, TimeoutError, self.approved]) as ask:
+            with self.assertRaises(TimeoutError):
+                revision.correct(self.d, self.cfg)
+            self.assertTrue(revision.correct(self.d, self.cfg)["revision_checked"])
+            self.assertEqual([call.args[5] for call in ask.call_args_list], ["edit_lines", "verify_lines", "verify_lines"])
+
+    @patch.object(revision.reel_decision, "problems", return_value=[])
+    def test_no_third_round(self, problems):
+        with patch.object(revision, "_ask", side_effect=[self.proposal, dict(approved="yes", reason="x")] * 2) as ask:
+            for _ in range(2):
+                with self.assertRaises(ValueError):
+                    revision.correct(self.d, self.cfg)
+            self.assertEqual(ask.call_count, 4)
+
+    @patch.dict(os.environ, GEMINI_API_KEY="test")
+    def test_defer_portrait(self):
+        self.d["reel_quote"] = dict(status="ready", speaker_ar="شاهد")
+        with patch.object(reel_cartoon, "_draw_piece", return_value=(None, 0, "failed")) as draw, \
+                patch("src.store.update_draft") as save:
+            reel_cartoon.draw_thinker(self.d, self.cfg, "test")
+            draw.assert_not_called()
+            self.d["reel_quote"]["approved"] = True
+            for _ in range(2):
+                reel_cartoon.approved_thinker("path", self.d, self.cfg)
+            draw.assert_called_once()
+            save.assert_called_once()
+
+    @patch.dict(os.environ, GEMINI_API_KEY="test")
+    def test_one_neutral_attempt(self):
+        def reject(draft, cfg, client, key, rec):
+            rec.update(reading=dict(direction="unsupported"), cost_usd=.04)
+            return "stop"
+        with patch.object(reel_cartoon, "_plan_scene", side_effect=reject) as draw:
+            record = reel_cartoon.plan(self.d, self.cfg)
+            self.assertEqual(draw.call_count, 2)
+            self.assertEqual(record["status"], "none")
+            self.assertTrue(record["neutral_retry"])
+            self.assertAlmostEqual(record["cost_usd"], .08)
+
+    def test_duplicate_background(self):
+        judge = Mock(return_value=dict(fits=False))
+        with patch.object(reel_render, "face_reason", return_value=""):
+            reel_render.pick_background(self.d, self.cfg, dict(
+                news=lambda *a: [dict(url="https://example.org/" + i) for i in "abc"],
+                web=lambda *a: [], free=lambda *a: [], judge=judge,
+                download=lambda url: Image.new("RGB", (40, 40), "red" if url.endswith("c") else "blue")))
+        self.assertEqual(judge.call_count, 2)
+
+    def test_more_than_one_quantity(self):
+        self.assertEqual(revision._lost_limits("تبرع بعض السكان بأكثر من مليون على الأقل", "تبرع السكان بمليون"),
+                         ["بعض", "على الأقل"])
+
+    def test_old_approval_only_requests_review(self):
+        from src import publish
+        self.d.update(id="old", status="pending", script_status="ready", review_issue=42, decision_pass=1)
+        with patch("src.store.load_draft", return_value=("path", self.d)), patch("src.review.comment"), \
+                patch("src.reel_window.draft_error", return_value=""), patch("src.store.update_draft") as update, \
+                patch("src.reel_recovery.request", return_value="requested") as request:
+            for number in (41, 42):
+                self.assertEqual(publish.approve_reel_scripts(number, ["old"], "", self.cfg), ["old"])
+            request.assert_called_once_with("path", self.d, 42, self.cfg)
+            update.assert_not_called()
+
+    def test_word_limits_from_config(self):
+        scenes = self.d["script"]["scenes"]
+        for n, key in [(0, "main_question"), (1, "context"), (2, "question")]:
+            self.assertEqual(revision._limit(scenes[n], self.cfg), self.cfg.path(f"reel.script.v2.{key}_max_words"))
+
+    @patch.object(revision.llm, "create")
+    def test_tool_response(self, create):
+        from types import SimpleNamespace
+        create.return_value = SimpleNamespace(content=[
+            SimpleNamespace(type="tool_use", name="edit_lines", input=self.proposal)])
+        self.assertEqual(revision._ask(self.cfg, None, "haiku", "test", {}, "edit_lines", {}), self.proposal)
+        create.return_value.stop_reason = "max_tokens"
+        with self.assertRaises(ValueError):
+            revision._ask(self.cfg, None, "haiku", "test", {}, "edit_lines", {})

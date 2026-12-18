@@ -2183,7 +2183,7 @@ def llm_rows(value) -> list:
 
 # كل مفتاح تكتبه write_for_draft على المسودة (Issue #1458، R5d3). publish._write_reel_script يحفظ بهذه القائمة وحدها، فمفتاح
 # جديد يُكتب هنا ولا يُضاف إليها يضيع بين الذاكرة والقرص بلا أي خطأ (هكذا ضاعت الخلفية والهوك وخطة اللقطات)؛ g371 يفحص ذلك.
-SCRIPT_KEYS = ("decision_pass", "decision_findings", "decision_problems", "speaker_identities", "script", "script_status", "script_error", "headlines", "headline_selected", "warnings", "editor_review",
+SCRIPT_KEYS = ("revision_checked", "decision_pass", "decision_findings", "decision_problems", "speaker_identities", "script", "script_status", "script_error", "headlines", "headline_selected", "warnings", "editor_review",
                "name_corrections", "name_unresolved", "names_audit", "reel_bg", "hook_candidates", "hook_search",
                "broll_plan", "broll_plan_error", "quote_retranslated", "clip_dropped", "clip_audit",
                "editor_revision", "script_attempts", "script_fit", "script_raw", "script_repairs", "clip_rechecked", "script_picks",
@@ -2337,6 +2337,13 @@ def _write_for_draft(draft: dict, topic: dict, member_points: list[dict], articl
         if problems:
             draft.update(script_status="blocked", decision_problems=problems)
             return {"status": "blocked", "reason": "؛ ".join(problems)}
+        from . import reel_revision
+        if reel_revision.flags(draft):
+            try:
+                draft.update(reel_revision.correct(draft, cfg, client, ctx.get("event_rows")))
+            except Exception:
+                log.exception("تعذّر اعتماد التصحيح الموضعي")
+                return _fail("توقف التصحيح الموضعي قبل إنتاج الملحقات.")
         draft["decision_pass"] = 2 if topic.get("_repair") else 1
     return finish_review(draft, cfg, client, hook_deps)
 

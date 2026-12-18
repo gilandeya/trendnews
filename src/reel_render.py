@@ -2011,6 +2011,7 @@ def pick_background(draft: dict, cfg, providers: dict | None = None, draft_date:
     subject = reel_hook_search.subject_text(draft.get("script") or {}, draft)
     judging = bool(judge and subject)
     rejected: list[dict] = []
+    rejected_pixels = []
     verdict: dict = {}
     max_rejected = int(cfg.path("reel.render.background.judge.max_rejected", 10))
 
@@ -2033,12 +2034,20 @@ def pick_background(draft: dict, cfg, providers: dict | None = None, draft_date:
         if not judging:
             return True
         try:
+            sample = None
+            if draft.get("editorial_date") and hasattr(img, "convert"):
+                sample = img.convert("RGB").resize((16, 16)).tobytes()
+                if any(sum(abs(a - b) for a, b in zip(sample, previous)) <= 3 * len(sample)
+                       for previous in rejected_pixels):
+                    return False
             v = judge(img, subject, cfg) or {}
         except Exception as exc:  # noqa: BLE001 -- عطل الحكم لا يرفض: السلوك قبل Q7
             verdict["error"] = str(exc)[:150]
             log.warning("تعذّر حكم النموذج على مرشّح الخلفية: %s", str(exc)[:100])
             return True
         if v.get("fits") is False:
+            if sample:
+                rejected_pixels.append(sample)
             log.info("رفض النموذج مرشّح خلفية الراوي %s: %s", url[:80], v.get("shows"))
             if len(rejected) < max_rejected:
                 rejected.append({"url": url, "shows": v.get("shows", ""), "reason": v.get("reason", "")})
@@ -11084,6 +11093,8 @@ def _render(path: Path, draft: dict, cfg, deps: Deps, reels_dir: Path, tmp: Path
     need = int(scfg.get("min_clips", 2))
     if len(clips) < need:
         raise RuntimeError(f"بقي {len(clips)} مقطعًا من {wanted} بعد الحذف والأدنى المطلوب {need}")
+    from . import reel_cartoon
+    reel_cartoon.approved_thinker(path, draft, cfg)
     voice = cfg.path(f"reel.tts.narrator_voices.{script.get('narrator', 'female')}")
     # صوت أُخرج من narrator_pairs (قضية 2007) لا يُقرأ به ريل لم يُركَّب بعد: الزوج الحالي بدله
     vscript = reel_script.current_voices(script, cfg)

@@ -948,6 +948,12 @@ def _reel_item_lines(idx: int, d: dict, cfg, *, single: bool = False) -> list[st
         if unified:
             only, labels = ("go3",), {"go3": "🎬 ركّب الريل وأرسل الفيديو للمعاينة فقط"}
             from . import reel_event
+            if check := d.get("revision_checked"):
+                changes = "، ".join(map(str, check["lines"])) or "لم يلزم تغيير"
+                out.extend([f"🔎 اجتاز النص تحكيمًا إضافيًا. السطور المعدّلة بترقيم النسخة السابقة · {changes}", ""])
+            if d.get("cost_script_previous"):
+                from . import costs
+                out.extend([f"كلفة هذه الجولة التقديرية ضمن الإجمالي · ${costs.usd(d.get('cost_script'), cfg):.3f}", ""])
             if d.get("decision_pass") == 2:
                 out.extend(["🔧 اجتازت النسخة فحص المتابعة بعد المراجعة الأولى.", ""])
             originals = list(dict.fromkeys(s["speaker_name"] for s in script["scenes"]

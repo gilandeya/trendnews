@@ -8,7 +8,7 @@ from . import costs, reel_discovery
 from .config import ROOT
 
 # يتغير عند تعديل قواعد القرار، لا عند كل إيداع بيانات في المستودع.
-POLICY = 4
+POLICY = 5
 
 
 def digest(value):
@@ -77,6 +77,9 @@ class Journal:
         draft = deepcopy(draft)
         reel_decision.repair_lead(draft, cfg)
         if reel_decision.problems(draft, cfg, final=True):
+            return None
+        from . import reel_revision
+        if reel_revision.flags(draft):
             return None
         draft.update(decision_pass=2, script_status="ready")
         draft.pop("decision_problems", None)
