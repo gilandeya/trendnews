@@ -8,7 +8,7 @@ from . import costs, reel_discovery
 from .config import ROOT
 
 # يتغير عند تعديل قواعد القرار، لا عند كل إيداع بيانات في المستودع.
-POLICY = 2
+POLICY = 3
 
 
 def digest(value):
@@ -71,8 +71,12 @@ class Journal:
         draft = self.data.get("draft") or {}
         blockers = {f["code"] for f in draft.get("decision_findings", []) if f["severity"] == "block"}
         if (self.data.get("material") != self.material or draft.get("script_status") != "blocked"
-                or not blockers or not blockers <= {"first_source", "first_answer", "duration"}
-                or reel_decision.problems(draft, cfg, final=True)):
+                or not blockers or not blockers <= {"first_source", "first_answer", "duration"}):
+            return None
+        from copy import deepcopy
+        draft = deepcopy(draft)
+        reel_decision.repair_lead(draft, cfg)
+        if reel_decision.problems(draft, cfg, final=True):
             return None
         draft.update(decision_pass=2, script_status="ready")
         draft.pop("decision_problems", None)

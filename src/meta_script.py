@@ -447,6 +447,36 @@ def shorten_lead(script, cfg):
     return dict(script, scenes=scenes) if changed else script
 
 
+def earlier_analysis(script, data, cfg):
+    """انقل التفاصيل فقط إذا أقر الكاتب باستقلالها. لا تفصل سؤالًا عن مجموعته."""
+    from . import reel_decision
+    pace = cfg.path("reel.script.pacing") or {}
+    scenes = script["scenes"]
+    if (not pace.get("enabled") or data.get("context_first") is not False
+            or not _evidence_opening_enabled(cfg, scenes) or len(scenes) < 5
+            or scenes[1].get("kind") != "narration" or scenes[1].get("role") != "context"
+            or scenes[2].get("role") != "question" or scenes[2].get("q") is None
+            or any(s.get("role") == "context" and s is not scenes[1] for s in scenes)
+            or any(s.get(k) in (None, "") for s in scenes if s.get("kind") == "clip" for k in ("start", "end"))):
+        return script
+    opening = data.get("opening")
+    lead, sep, rest = scenes[1]["text"].partition(". ")
+    if (not sep or not rest.strip() or not isinstance(opening, str) or not lead.strip()
+            or opening.strip().rstrip(".") != lead or len(lead.split()) > int(
+                cfg.path("youtube.meta_topics.script.evidence_opening.max_words", 12))):
+        return script
+    answer = reel_decision.timings(script, cfg)[1]
+    if answer is None or answer <= reel_decision.answer_limit(pace):
+        return script
+    end = 3
+    while end < len(scenes) and scenes[end].get("kind") == "clip" and scenes[end].get("q") == scenes[2]["q"]:
+        end += 1
+    if end == 3:
+        return script
+    return dict(script, scenes=[scenes[0], dict(scenes[1], text=lead + "."), *scenes[2:end],
+                                dict(scenes[1], text=rest), *scenes[end:]])
+
+
 def unique_questions(texts, originals, hook):
     """ارفض إعادة صياغة تكرر الهوك أو سؤالاً آخر، ولا تفصل الإجابة عن سؤالها."""
     from .meta_original import _fold
@@ -480,7 +510,13 @@ def write_frame(title: str, topic: dict, questions: list[dict], by_bite: dict, f
         if "_event_rows" in topic:
             tool = reel_event.frame_tool(CONTEXT_TOOL)
             system += "\n" + reel_event.RULES
-        system += "\n" + reel_board.brief(topic) + " أعد context_first=true وopening فارغًا."
+        system += "\n" + reel_board.brief(topic)
+        if _evidence_opening_enabled(cfg, questions) and not context_ids and cfg.path("reel.script.pacing.enabled"):
+            system += (" إذا كانت جملة السياق الأولى كافية وحدها لفهم السؤال الأول وإجاباته، "
+                       "وكان باقي السياق مستقلًا يصلح بعد الإجابات، أعد context_first=false وانسخ الجملة الأولى حرفيًا في opening. "
+                       "وإلا أعد context_first=true وopening فارغًا. لا تكرر الهوك في السؤال الأول.")
+        else:
+            system += " أعد context_first=true وopening فارغًا."
     elif _evidence_opening_enabled(cfg, questions):
         limit_opening = int(s["evidence_opening"]["max_words"])
         system += (
@@ -758,6 +794,10 @@ def make_builder(title: str, titles: list[str], topic: dict, questions: list[dic
             if shorter is not script:
                 info.setdefault("repairs", []).append("حُذفت عبارات تمهيدية زائدة قبل أول إجابة.")
                 script = shorter
+            revised = earlier_analysis(script, data, cfg)
+            if revised is not script:
+                info.setdefault("repairs", []).append("قُدّمت إجابات السؤال الأول بعد تعريف الحدث وقبل التفاصيل المكمّلة.")
+                script = revised
         if not topic.get("auto_editorial") and data.get("context_first") is True and _evidence_opening_enabled(cfg, qs):
             info["warnings"].append("تقدّم السياق لشرح الحدث قبل أول إجابة. راجع وضوح المصطلحات ووقت بدء التحليل.")
         elif not topic.get("auto_editorial") and _evidence_opening_enabled(cfg, qs):

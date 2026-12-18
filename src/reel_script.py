@@ -2326,6 +2326,7 @@ def _write_for_draft(draft: dict, topic: dict, member_points: list[dict], articl
     reel_editor.run(draft, ctx, cfg, client)
     if unified:
         from . import reel_decision
+        reel_decision.repair_lead(draft, cfg)
         problems = reel_decision.problems(draft, cfg, final=bool(topic.get("_repair")))
         if problems:
             draft.update(script_status="blocked", decision_problems=problems)

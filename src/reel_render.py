@@ -7422,7 +7422,7 @@ def question_progress(script: dict, groups: dict, q) -> tuple | None:
     order: list = []
     for g in sorted(groups or {}):
         qq = (script.get("scenes") or [])[g].get("q") if g < len(script.get("scenes") or []) else None
-        if qq and not str(qq).startswith("c") and qq not in order:
+        if qq not in (None, "") and not str(qq).startswith("c") and qq not in order:
             order.append(qq)
     if q not in order or len(order) < 2:
         return None
@@ -8342,8 +8342,9 @@ def _iter_runs(order: list):
 def _question_text(script: dict, first_member: int) -> str:
     """نص بطاقة السؤال الذي تتبعه الإجابات التي أولها هذا الفهرس (للتعليق وسجل المحذوف)."""
     q = script["scenes"][first_member].get("q")
-    return next((sc.get("text", "") for sc in script["scenes"] if sc.get("kind") == "narration" and sc.get("role") == "question"
-                 and sc.get("q") == q), "")
+    return next((sc.get("text", "") for sc in script["scenes"]
+                 if (sc.get("kind") == "narration" and sc.get("role") == "question" and sc.get("q") == q)
+                 or (sc.get("kind") == "title_card" and q is not None and sc.get("hook_q") == q)), "")
 
 
 # ───────────────────── قائمة ضيوف الحلقة وتحديد القائل من النص (Issue #1679، Q12) ─────────────────────
