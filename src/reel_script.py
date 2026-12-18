@@ -698,7 +698,7 @@ def _build(data: dict, valid: list[dict], narrator: str) -> dict:
 
 _CLIP_COPY = ("video_url", "start", "end", "speaker_name", "speaker_role", "speaker_verified", "speaker_verified_from",
               "speaker_name_latin", "channel_display", "channel_original", "quote_arabic", "quote_original", "language", "video_published",
-              "relay", "relay_source", "exclusive")
+              "relay", "relay_source", "exclusive", "speaker_name_locked", "speaker_original_only")
 
 
 def _v2(cfg: Any, key: str, default: Any) -> Any:
@@ -1748,6 +1748,9 @@ def storyboard_lines(draft: dict, cfg: Any, *, visuals: dict[int, list[str]] | N
         elapsed += duration
     if not rows:
         return []
+    if draft.get("editorial_date"):
+        from . import reel_decision
+        evidence, analysis, _ = reel_decision.timings(script, cfg)
     first_evidence = _mmss(evidence) if evidence is not None else "لا يوجد مقتطف"
     first_analysis = _mmss(analysis) if analysis is not None else "لا توجد إجابة"
     from . import reel_council
@@ -1831,7 +1834,11 @@ def _audit_names(draft: dict, script: dict, sources: list[str], cfg: Any) -> dic
     proxy = {"arabic": {"post_title": script.get("title", ""),
                         "post_body": "\n".join(editable_lines(script, ("narration", "question")))},
              "caption": "", "warnings": []}
-    names_audit.run(proxy, sources, cfg)
+    if draft.get("speaker_identities"):
+        from . import reel_identity
+        reel_identity.audit_narration(proxy, sources, draft, script, cfg)
+    else:
+        names_audit.run(proxy, sources, cfg)
     new, _ = apply_lines(script, proxy["arabic"]["post_body"])
     new["title"] = proxy["arabic"]["post_title"]
     for s in new["scenes"]:
@@ -2170,7 +2177,7 @@ def llm_rows(value) -> list:
 
 # كل مفتاح تكتبه write_for_draft على المسودة (Issue #1458، R5d3). publish._write_reel_script يحفظ بهذه القائمة وحدها، فمفتاح
 # جديد يُكتب هنا ولا يُضاف إليها يضيع بين الذاكرة والقرص بلا أي خطأ (هكذا ضاعت الخلفية والهوك وخطة اللقطات)؛ g371 يفحص ذلك.
-SCRIPT_KEYS = ("script", "script_status", "script_error", "headlines", "headline_selected", "warnings", "editor_review",
+SCRIPT_KEYS = ("decision_pass", "decision_findings", "decision_problems", "speaker_identities", "script", "script_status", "script_error", "headlines", "headline_selected", "warnings", "editor_review",
                "name_corrections", "name_unresolved", "names_audit", "reel_bg", "hook_candidates", "hook_search",
                "broll_plan", "broll_plan_error", "quote_retranslated", "clip_dropped", "clip_audit",
                "editor_revision", "script_attempts", "script_fit", "script_raw", "script_repairs", "clip_rechecked", "script_picks",
@@ -2248,7 +2255,11 @@ def _write_for_draft(draft: dict, topic: dict, member_points: list[dict], articl
         draft["clip_audit"] = {"error": f"{type(exc).__name__}: {str(exc)[:100]}", "rows": []}
     if reason := _insufficient(valid):
         return _fail(reason)
-    valid = _audit_speakers(draft, identify_speakers(valid, member_points, cfg, client), member_points, cfg)
+    if topic.get("auto_editorial") and draft.get("meta_topic_id"):
+        from . import reel_identity
+        valid = reel_identity.identify(draft, valid, member_points, cfg, client)
+    else:
+        valid = _audit_speakers(draft, identify_speakers(valid, member_points, cfg, client), member_points, cfg)
     pair = next_narrator_pair(cfg, draft.get("id", ""))
     narrator = pair[0]["gender"] if pair else next_narrator(cfg, draft.get("id", ""))
     info: dict = {}
@@ -2309,7 +2320,8 @@ def _write_for_draft(draft: dict, topic: dict, member_points: list[dict], articl
     if unified and (draft.get("event_review") or {}).get("note"):
         # المحرر لا يغيّر شواهد الكاتب. أعد الكتابة قبل دفع ثمن تدقيق لن يحسمها.
         reason = draft["event_review"]["note"]
-        draft.update(script_status="blocked", decision_problems=[reason])
+        draft.update(script_status="blocked", decision_problems=[reason],
+                     decision_findings=[dict(code="evidence", severity="block", message=reason)])
         return {"status": "blocked", "reason": reason}
     reel_editor.run(draft, ctx, cfg, client)
     if unified:
@@ -2319,7 +2331,14 @@ def _write_for_draft(draft: dict, topic: dict, member_points: list[dict], articl
             draft.update(script_status="blocked", decision_problems=problems)
             return {"status": "blocked", "reason": "؛ ".join(problems)}
         draft["decision_pass"] = 2 if topic.get("_repair") else 1
+    return finish_review(draft, cfg, client, hook_deps)
+
+
+def finish_review(draft, cfg, client=None, hook_deps=None):
+    """تجهيز ملحقات المراجعة بعد اجتياز النص، بما في ذلك الاستئناف من نسخة خاصة."""
     from . import reel_advisory
+    draft["script_status"] = "ready"
+    draft.pop("decision_problems", None)
     reel_advisory.run(draft, cfg)
     # وقفات التنفّس بعد المحرر (قد يعيد كتابة نص) وقبل الهوك وخطة اللقطات (تقرآن الجمل بنصها النهائي)
     draft["script"], pauses = add_pauses(draft["script"], cfg, client)
@@ -2328,7 +2347,12 @@ def _write_for_draft(draft: dict, topic: dict, member_points: list[dict], articl
         if draft.get("editorial_date"):
             from . import reel_council
             reel_council.align_hook(draft)
-    for note in pacing_notes(draft["script"], cfg):
+    if draft.get("decision_pass"):
+        timing_notes = [row["message"] for row in draft.get("decision_findings", [])
+                        if row["severity"] == "warning"]
+    else:
+        timing_notes = pacing_notes(draft["script"], cfg)
+    for note in timing_notes:
         if note not in draft.setdefault("warnings", []):
             draft["warnings"].append(note)
     # هوك المواجهة (8/11): جملتان من إجابتين معتمدتين بعد المحرر؛ لا يُسقط سيناريو صالحًا أبدًا

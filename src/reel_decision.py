@@ -1,45 +1,91 @@
 """قرارات المراجعة الموحّدة قبل توليد الرسم والصوت. لا قصّ للإجابات."""
-from . import editor, reel_council, reel_event, reel_script, reel_window
+from . import editor, reel_council, reel_event, reel_identity, reel_script, reel_window
+
+
+def timings(script, cfg):
+    """توقيت العرض التقديري. تسبق مقدمة اللوحة، إن وُجدت، كلام أول ضيف."""
+    source = answer = None
+    elapsed = 0.0
+    for scene, duration in zip(script["scenes"], reel_script.scene_durations(script, cfg)):
+        if scene.get("kind") == "clip":
+            start = round(elapsed + duration - reel_script.scene_duration(scene, cfg, 2), 6)
+            if source is None:
+                source = start
+            if scene.get("role") != "context":
+                answer = start
+                break
+        elapsed += duration
+    return source, answer, round(reel_script.estimate_seconds(script, cfg), 6)
+
+
+def findings(draft, cfg):
+    """رموز مستقرة للقرار. الإيقاع التقريبي لا يخفف أي اعتراض على الدليل."""
+    script = draft["script"]
+    report = draft.get("editor_review") or {}
+    result = []
+
+    def add(code, message, severity="block", **details):
+        if message:
+            result.append(dict(code=code, severity=severity, message=message, **details))
+
+    for issue in editor.blocking_reasons(dict(draft, editor_review=dict(report, speaker_unresolved=[])), cfg, 0):
+        add("editor", issue)
+    for issue in editor.blocking_reasons(dict(draft, editor_review=dict(report, notes=[])), cfg, 0):
+        add("identity", issue)
+    for issue in reel_identity.concerns(draft):
+        add("identity", issue)
+    for issue in reel_council.story_problems(script):
+        add("story", issue)
+    hook = reel_council.hook_review(script)
+    if hook.startswith("⚠"):
+        add("hook", hook)
+    add("window", reel_window.draft_error(draft))
+    add("evidence", reel_event.context_warning(draft) if draft.get("event_review") else "غاب فحص أدلة الحدث.")
+    if not report or report.get("error"):
+        add("editor_unavailable", "تعذّرت مراجعة المحرر.")
+
+    pace = cfg.path("reel.script.pacing") or {}
+    if pace.get("enabled"):
+        source, answer, total = timings(script, cfg)
+        early = float(pace.get("first_source_seconds", 8))
+        target = float(pace.get("first_answer_seconds", 15))
+        latest = float(pace.get("latest_answer_seconds", 20))
+        grace = max(0.0, float(pace.get("answer_grace_seconds", 2)))
+        maximum = float(pace.get("max_total_seconds", 90))
+        goal = float(pace.get("target_seconds", 85))
+        if source is not None and source > early:
+            add("first_source", f"أول مصدر عند {source:.1f} ث.", "warning", seconds=source, target=early)
+        if answer is not None and answer > min(target, latest + grace):
+            late = answer > latest + grace
+            msg = (f"تأخرت أول إجابة إلى {answer:.1f} ث، الحد مع الهامش {latest + grace:g} ث."
+                   if late else f"أول إجابة عند {answer:.1f} ث ضمن الهامش المقبول.")
+            add("first_answer", msg, "block" if late else "warning", seconds=answer, target=target,
+                limit=latest + grace)
+        if total > min(goal, maximum):
+            late = total > maximum
+            msg = (f"اختصر السرد، المدة {total:.1f} ث، الحد {maximum:g} ث."
+                   if late else f"المدة التقديرية {total:.1f} ث ضمن الحد المقبول.")
+            add("duration", msg, "block" if late else "warning", seconds=total, target=goal, limit=maximum)
+    return result
 
 
 def problems(draft, cfg, *, final=False):
-    script = draft["script"]
-    issues = editor.blocking_reasons(draft, cfg, 0) + reel_council.story_problems(script)
-    hook = reel_council.hook_review(script)
-    if hook.startswith("⚠"):
-        issues.append(hook)
-    for issue in (reel_window.draft_error(draft), reel_event.context_warning(draft)):
-        if issue:
-            issues.append(issue)
-    if not draft.get("event_review"):
-        issues.append("غاب فحص أدلة الحدث.")
-    if not draft.get("editor_review") or draft["editor_review"].get("error"):
-        issues.append("تعذّرت مراجعة المحرر.")
-    pace = cfg.path("reel.script.pacing") or {}
-    if pace.get("enabled"):
-        # أول مرور يستهدف الإيقاع المفضل، والثاني يسمح بهامش للفهم.
-        elapsed = 0.0
-        source = False
-        for scene, seconds in zip(script["scenes"], reel_script.scene_durations(script, cfg)):
-            if scene.get("kind") == "clip":
-                if not source and not final and elapsed > float(pace.get("first_source_seconds", 8)):
-                    issues.append(f"اختصر التمهيد، أول مصدر عند {elapsed:.1f} ث.")
-                source = True
-                if scene.get("role") != "context":
-                    limit = float(pace.get("latest_answer_seconds", 20) if final else pace.get("first_answer_seconds", 15))
-                    if elapsed > limit:
-                        issues.append(f"تأخرت أول إجابة إلى {elapsed:.1f} ث، الحد {limit:g} ث.")
-                    break
-            elapsed += seconds
-        total = reel_script.estimate_seconds(script, cfg)
-        limit = float(pace.get("max_total_seconds", 90) if final else pace.get("target_seconds", 85))
-        if total > limit:
-            issues.append(f"اختصر السرد، المدة {total:.1f} ث، الحد {limit:g} ث.")
-    return list(dict.fromkeys(issues))
+    """تُحفظ نتائج آخر تقييم فقط. لا إعادة كتابة مدفوعة لمجرد تجاوز هدف مرن."""
+    rows = findings(draft, cfg)
+    draft["decision_findings"] = rows
+    return list(dict.fromkeys(row["message"] for row in rows if row["severity"] == "block"))
 
 
 def retry_material(priv, draft):
-    """استبعد الأسماء غير المحسومة قبل إعادة الاختيار من المكتبة نفسها."""
+    """تعارض الهوية يستدعي بديلًا. اختلاف التهجئة مع أصل موثّق يبقي المقطع."""
     unresolved = set((draft.get("editor_review") or {}).get("speaker_unresolved") or [])
     unresolved.update(n["arabic"] for n in draft.get("name_unresolved") or [] if isinstance(n, dict) and n.get("arabic"))
-    return dict(priv, context=[], bites=[b for b in priv["bites"] if b.get("speaker") not in unresolved])
+    identities = list((draft.get("speaker_identities") or {}).values())
+    unresolved.difference_update(r["arabic"] for r in identities if r.get("decision") == "original"
+                                 and r.get("original") and r.get("arabic"))
+    unresolved.update(r["arabic"] for r in identities if r.get("decision") == "conflict" and r.get("arabic"))
+    material = dict(priv, bites=[b for b in priv["bites"] if b.get("speaker") not in unresolved])
+    if any(row["severity"] == "block" and row["code"] in ("first_answer", "duration")
+           for row in draft.get("decision_findings") or []):
+        material.update(context=[], _trim_for_timing=True)
+    return material
