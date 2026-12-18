@@ -93,6 +93,8 @@ class RevisionStop(ValueError):
 
 class WordLimit(RevisionStop):
     def __init__(self, line, count, limit, *, context=False):
+        self.line = line
+        self.context = context
         subject = "مجموع كلمات السياق" if context else "عدد الكلمات"
         super().__init__(f"{subject} {count} والحد {limit}. اختصر السطر [{line}] مع إبقاء القيود والنفي.")
 
@@ -164,9 +166,13 @@ def _apply(draft, changes, allowed, cfg):
         if count > limit:
             line = max(changed, key=lambda i: len(script["scenes"][i - 1]["text"].split()))
             lengths.append(WordLimit(line, count, limit, context=True))
-    if lengths:
-        raise lengths[0]
+    # عند دمج البطاقة لا يُنطق سوى العنوان، فيسري حد العنوان عليه وحده.
+    pair = _lead_pair(script, allowed, cfg) if lengths else None
     reel_decision.repair_lead(result, cfg)
+    for failure in lengths:
+        if (failure.line != pair or len(result["script"]["scenes"]) != len(script["scenes"]) - 1
+                or len(script["scenes"][0]["text"].split()) > _limit(script["scenes"][0], cfg)):
+            raise failure
     reel_council.align_hook(result)
     if reel_decision.problems(result, cfg, final=True):
         raise ValueError("لم تجتز النسخة فحوص القرار")
@@ -189,6 +195,72 @@ def _lead_pair(script, allowed, cfg):
     return None
 
 
+def _short_question(text, scene, clip, limit, context):
+    """تحويلات كاملة لا تقطع نهاية السؤال ولا تحذف نفيًا أو عددًا."""
+    if scene.get("role") == "question" and clip and clip.get("speaker_verified"):
+        role = (clip.get("speaker_role") or "").strip()
+        match = re.fullmatch(r"كيف كانت تجربتك(?: شخصيً?اً?)? مع ((?:هذا|هذه) [ء-ي]+) ك(.+)؟", text)
+        if match and role and not role.startswith("ال"):
+            event, described = match.groups()
+            # لا نستبدل صفة غير متطابقة ولا نضيف وصفًا لا يظهر في تعريف الضيف.
+            words = role.split()
+            # الاسم المختصر في السؤال قد يغفل الاسم الأول المذكور في السياق.
+            if len(words) >= 4 and " ".join(words[-2:]) in context:
+                if described.split() == words[:-2] + words[-1:]:
+                    described = role
+            if _fold(described) == _fold(role):
+                short = f"ماذا يعني {event} ل{role}؟"
+                if len(short.split()) <= limit:
+                    return short
+    short = re.sub(r"^(?:وهنا يطرح السؤال نفسه|والسؤال الذي يطرح نفسه|والسؤال هنا)[،: ]+", "", text)
+    short = re.sub(r"^ما الذي (?=[يت])", "ماذا ", short)
+    return short if len(short.split()) <= limit else text
+
+
+def _fit_questions(draft, edits, allowed, cfg):
+    """يُستدعى بعد فحص بنية الرد. اختصر الأسئلة وحدها ثم أعد جميع الفحوص."""
+    script = draft["script"]
+    scenes = script["scenes"]
+    fitted = deepcopy(edits)
+    by_line = {e["n"]: e for e in fitted}
+    context = " ".join(by_line.get(i, s).get("text", "") for i, s in enumerate(scenes, 1)
+                       if s.get("role") == "context")
+    for n, entry in by_line.items():
+        scene = scenes[n - 1]
+        text = " ".join(entry["text"].split())
+        if scene.get("role") == "context" or len(text.split()) <= _limit(scene, cfg):
+            continue
+        clip = scenes[n] if n < len(scenes) and scenes[n]["kind"] == "clip" else None
+        if clip and (clip.get("role") == "context" or clip.get("q") != scene.get("q")):
+            clip = None
+        entry["text"] = _short_question(text, scene, clip, _limit(scene, cfg), context)
+    pair = _lead_pair(script, allowed, cfg)
+    if pair in by_line and 1 in by_line and by_line[pair]["text"] == by_line[1]["text"]:
+        # استعد موضوعًا مذكورًا في العنوان الأصلي والسياق، دون تخمين اسم من الخبر.
+        _, separator, topic = str(draft.get("event") or "").rpartition(" بشأن ")
+        topic = topic.strip() if separator else ""
+        hook = by_line[1]["text"]
+        if (re.fullmatch(r"[ء-ي]+(?: [ء-ي]+){1,3}", topic) and topic in script.get("title", "")
+                and set(_fold(topic).split()) <= set(_fold(context).split()) and "بشأن" not in hook
+                and not set(_fold(topic).split()).intersection(_fold(hook).split()) and hook.endswith("؟")):
+            full = f"{hook[:-1]} بشأن {topic}؟"
+            if len(full.split()) <= _limit(scenes[0], cfg):
+                by_line[1]["text"] = by_line[pair]["text"] = full
+    return fitted
+
+
+def _checked_edits(draft, edits, allowed, cfg):
+    try:
+        return _apply(draft, edits, allowed, cfg), edits
+    except WordLimit as exc:
+        if exc.context:
+            raise
+        fitted = _fit_questions(draft, edits, allowed, cfg)
+        if fitted == edits:
+            raise
+        return _apply(draft, fitted, allowed, cfg), fitted
+
+
 def _question_edits(ask, model, script, allowed, pair, base, rows, cfg):
     """لا نعرض الأسئلة المرفوضة على الكاتب الجديد. ثبّت السياق واربط كل انتقال بشاهده."""
     scenes = _view(script)
@@ -206,12 +278,13 @@ def _question_edits(ask, model, script, allowed, pair, base, rows, cfg):
             hint = "سؤال عن أثر مفتوح على الناس دون تعميم أو استحقاق أو تسليم مفترض."
             anchor = "السياق الموثق"
         else:
-            hint = "عرّف الشاهد بصفته واسأل عن تجربته وحده بلا انتماءات أو دوافع أو تعميم."
+            hint = "سؤال قصير بصيغة الغائب عن تجربة الشاهد وحده بصفته المثبتة. لا تخاطبه كأنك أجريت المقابلة."
             anchor = next((s for s in scenes[i:] if s["kind"] == "clip" and s.get("role") != "context"), None)
             if not anchor:
                 raise RevisionStop(f"لا يوجد شاهد للسؤال [{i}].")
         key = f"line_{i}"
-        fields[key] = dict(type="string", description=f"{hint} الحد {_limit(scene, cfg)} كلمات.")
+        limit = _limit(scene, cfg)
+        fields[key] = dict(type="string", description=f"{hint} استهدف {max(1, limit - 2)} كلمات والحد {limit}.")
         anchors[key] = anchor
     reply = ask("edit", model, "اكتب أسئلة عربية جديدة بمقدمات يثبتها الشاهد المحدد لكل حقل. "
                 "سؤال الافتتاح يُقرأ مرة واحدة قبل السياق ثم تأتي الإجابة مباشرة. "
@@ -309,6 +382,21 @@ def correct(draft, cfg, client=None, rows=None):
         state["source_pass"] = state["round"]
         journal.save()
 
+    # استأنف حكمًا لم يبدأ أصلًا، على نفس رقم الجولة ودون فتح ميزانية تحرير أخرى.
+    prior = state.get("round", 0) - 1
+    if (state.get("over_limit") and not state.get("approved") and not state.get("local_fit")
+            and prior >= 0 and "edits" not in state and state.get("calls", {}).get(f"{prior}edit")
+            and not state["calls"].get(f"{prior}judge")):
+        previous = feedback.get("previous")
+        try:
+            _, fitted = _checked_edits(draft, previous, allowed, cfg)
+        except ValueError:
+            pass  # يبقى حد المحاولات الأصلي نافذًا
+        else:
+            if fitted != previous:
+                state.update(round=prior, edits=fitted, local_fit=True, over_limit=False)
+                journal.save()
+
     edit = dict(type="object", properties=dict(n=dict(type="integer"), text=dict(type="string")),
                 required=["n", "text"], additionalProperties=False)
 
@@ -372,7 +460,7 @@ def correct(draft, cfg, client=None, rows=None):
             state["edits"] = _merge_edits(base, changes)
             journal.save()
         try:
-            result = _apply(draft, state["edits"], allowed, cfg)
+            result, state["edits"] = _checked_edits(draft, state["edits"], allowed, cfg)
         except ValueError as exc:
             reason = str(exc)
             state["over_limit"] = isinstance(exc, WordLimit)
