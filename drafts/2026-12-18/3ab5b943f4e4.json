@@ -1,7 +1,7 @@
 {
   "id": "3ab5b943f4e4",
   "created_at": "2026-12-18T08:10:47.007648+00:00",
-  "status": "pending",
+  "status": "superseded",
   "origin": "analysis",
   "format": "reel",
   "script_status": "ready",
@@ -772,5 +772,5 @@
   "stage2_issue": 2220,
   "repair_stopped": "توقفت الكتابة قبل إنتاج الرسم والتركيب. تأخرت أول إجابة إلى 22.7 ث، الحد مع الهامش 22 ث. لن تتكرر الكتابة بالمادة والقواعد نفسيهما.",
   "repair_key": "2b546b1f7caddf987c4a5d103e658a8360e5d31f6fbe58d68452b33dee5e1fe1",
-  "repair_request": 2220
+  "replaced_by": "470d59e25ca4"
 }
