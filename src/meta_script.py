@@ -377,6 +377,56 @@ def _evidence_opening_enabled(cfg, questions: list) -> bool:
     return bool(pacing.get("enabled") and questions)
 
 
+def story_brief(questions, by_bite, context_ids, cfg):
+    """ميزانية الكلمات من زمن المادة الفعلية، دون اجتزاء أي إجابة."""
+    from . import meta_qa, reel_script
+
+    def seconds(bid):
+        return max(0, meta_qa._sec(by_bite.get(bid) or {}))
+
+    context = sum(seconds(bid) for bid in context_ids)
+    answers = sum(seconds(bid) for q in questions for bid in q["bite_ids"])
+    panels = sum(len(q["bite_ids"]) > 1 for q in questions) * reel_script.panel_intro(cfg)
+    fixed = float(cfg.path("reel.script.v2.fixed_seconds", 9))
+    pace = cfg.path("reel.script.pacing") or {}
+    target = float(pace.get("target_seconds", 85))
+    first = min(20, float(pace.get("first_answer_seconds", 15)) + context)
+    rate = reel_script.narration_wps(cfg)
+    lead = reel_script.scene_duration({"kind": "title_card", "text": ""}, cfg, 2)
+    words = int((target - fixed - panels - context - answers) * rate)
+    early = int((float(pace.get("first_source_seconds", 8)) - lead) * rate)
+    before = int((first - lead - context) * rate)
+    budget = (f"استهدف نحو {words} كلمة على الأكثر للسرد كله بما فيه الهوك والأسئلة والختام."
+              if words >= 20 else "زمن المقاطع طويل. اختصر السرد مع إبقاء الحد الأدنى اللازم للفهم.")
+    timing = f"اجعل مجموع الكلمات قبل أول مقتطف نحو {early} كلمة." if early >= 7 else ""
+    if before >= 12:
+        timing += f" وقبل أول تحليل نحو {before} كلمة إجمالاً."
+    return (
+        f"\nإخراج السرد. زمن المقاطع نحو {context + answers:.0f} ثانية. {budget} {timing} "
+        "هذه أهداف مرنة، لا تحذف تعريف المتحدث أو حقيقة ضرورية ولا تطل السرد لملء الوقت. "
+        "افتح بمفارقة ملموسة تصلح لأول إجابة. اجمع الحدث وتمهيد أول تصريح في جملة قصيرة واحدة "
+        "تسمّي صاحبه قبل المقطع مباشرة. لا تقل فكان هذا رده ولا تستبق كلامه. "
+        "حوّل الأسئلة إلى وصلات قصيرة: من الواقعة إلى تفسيرها، ثم ما يختلف فيه الشاهد التالي أو يضيفه، "
+        "ثم الأثر إن وُجد. لا تكرّر مضمون الهوك أو جملة التمهيد في السؤال. "
+        "اجعل الختام اختيارًا حقيقيًا أو مفارقة بقيت مفتوحة للمشاهد، بلا نتيجة مفترضة أو اختبار ذاكرة مثل كيف فسّر الضيوف."
+    )
+
+
+def unique_questions(texts, originals, hook):
+    """ارفض إعادة صياغة تكرر الهوك أو سؤالاً آخر، ولا تفصل الإجابة عن سؤالها."""
+    from .meta_original import _fold
+    reserved = {_fold(q) for q in originals}
+    used = {_fold(hook)}
+    result = []
+    for new, old in zip(texts, originals):
+        key = _fold(new)
+        if key in used or (key in reserved and key != _fold(old)):
+            new = old
+        used.add(_fold(new))
+        result.append(new)
+    return result
+
+
 def write_frame(title: str, topic: dict, questions: list[dict], by_bite: dict, facts: list[str], cfg, client=None,
                 info: dict | None = None, context_ids: list[str] | None = None) -> tuple[dict | None, str]:
     """(بيانات السياق والختام، السبب). الرد المقطوع لا يُقبل، والمخالفة تُعاد مرة واحدة في المحادثة نفسها بسببها."""
@@ -391,6 +441,7 @@ def write_frame(title: str, topic: dict, questions: list[dict], by_bite: dict, f
     tool = CONTEXT_TOOL
     if topic.get("auto_editorial"):
         from . import reel_board, reel_event
+        system += story_brief(questions, by_bite, context_ids or [], cfg)
         if "_event_rows" in topic:
             tool = reel_event.frame_tool(CONTEXT_TOOL)
             system += "\n" + reel_event.RULES
@@ -595,6 +646,13 @@ def make_builder(title: str, titles: list[str], topic: dict, questions: list[dic
                     who=(by_bite.get(bid) or {}).get("speaker") or bid))
         evidence = [by_bite.get(bid, {}) for bid in ctx_ids + [bid for q in live for bid in q["bite_ids"]]]
         supported = {b.get("summary_ar") for b in evidence if b.get("type") == "fact"}
+        if topic.get("auto_editorial"):
+            for q in live:
+                for bid in q["bite_ids"]:
+                    clip = by_bite[bid]
+                    if not clip.get("heard"):
+                        who = clip.get("speaker") or clip.get("channel") or "ضيف"
+                        info["warnings"].append(f"🎧 لم تتأكد مطابقة صوت {who} للنص. راجع المقطع في المصدر قبل الاعتماد.")
         active_title = title
         eligible_titles = list(titles)
         live_facts = [f for f in facts if f in supported]
@@ -626,6 +684,12 @@ def make_builder(title: str, titles: list[str], topic: dict, questions: list[dic
             draft["event_review"] = reel_event.assess(data, topic["_event_rows"])
         # الكاتب يرى الأسئلة الباقية وحدها بترتيبها، فصياغته تُطابقها واحدًا بواحد
         texts, reworded = reword_questions(data, [q["text"] for q in live], cfg)
+        if topic.get("auto_editorial"):
+            originals = [q["text"] for q in live]
+            clean = unique_questions(texts, originals, reword_hook(data, active_title, cfg)[0])
+            if clean != texts:
+                texts, reworded = reword_questions(dict(data, questions=clean), originals, cfg)
+                reworded.append("حُفظ السؤال الأصلي بدل صياغة مكرّرة.")
         for q, text in zip(qs, texts):
             q["text"] = text
         info.setdefault("warnings", []).extend(reworded)
@@ -644,7 +708,7 @@ def make_builder(title: str, titles: list[str], topic: dict, questions: list[dic
         script = reel_script._build_v2({"main_question": hook, "context": data.get("context"), "questions": qs,
                                         "context_clips": [pid_of[bid] for bid in ctx_ids], "context_beats": beats,
                                         "closing_question": data.get("closing_question")}, valid, narrator, topic, cfg)
-        if data.get("context_first") is True and _evidence_opening_enabled(cfg, qs):
+        if not topic.get("auto_editorial") and data.get("context_first") is True and _evidence_opening_enabled(cfg, qs):
             info["warnings"].append("تقدّم السياق لشرح الحدث قبل أول إجابة. راجع وضوح المصطلحات ووقت بدء التحليل.")
         elif not topic.get("auto_editorial") and _evidence_opening_enabled(cfg, qs):
             revised = reel_script.put_evidence_first(script, data.get("opening"), valid, cfg)
@@ -846,6 +910,8 @@ def _compose(topic, data, priv, marks, questions, bites, notes, cfg, client, iss
     from . import reel_script
     titles = list(priv.get("titles") or []) or [topic["title"]]
     title = titles[marks["title"]] if 0 <= marks["title"] < len(titles) else titles[0]
+    if topic.get("auto_editorial") and marks.get("question_hook"):
+        title = marks["question_hook"]
     ctx_bites = selected_context(marks, priv, bites)
     bites = bites + ctx_bites
     points = bites_points(bites, data["date"])

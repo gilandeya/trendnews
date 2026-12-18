@@ -61,6 +61,10 @@ class ReelAdapter(editor.Adapter):
         script = draft.get("script") or {}
         if reel_script.is_v2(script):
             lines.extend(reel_council.scope_lines(draft))
+            lines.append("راجع النص بعد تغييراتك أيضًا. تأكد أن إجابة واحدة على الأقل تسند علاقة السبب بالنتيجة في الهوك، "
+                         "ولا تجمع شطرين من تفسيرين مختلفين لإثباتها. عند غياب الدليل ضع المفارقة في سؤال محايد. "
+                         "اكتب ختامًا يطلب حكم المشاهد على مفاضلة من الشهادات ولا تسأله ماذا قال الضيوف أو عمّا لم يرد. "
+                         "حافظ على سرعة الافتتاح ولا تشرح المقطع قبل سماعه أو تكرر اسم القائل في جملتين متتاليتين.")
             lines.append("قارن الهوك وأسئلة التحليل والختام بنطاق الموضوع والزاوية المختارة. هذان مرجعان للتحرير لا دليلان. "
                          "صحّح الانحراف إلى تفصيل من شهادة واحدة. لا تعمّم تجربة فرد على الجميع. "
                          "افحص سؤال الافتتاح أمام كلام الضيوف المعروض قبل الختام فقط. إذا غاب الجواب فاقترح سؤالًا "
@@ -113,10 +117,12 @@ class ReelAdapter(editor.Adapter):
     def problems(self, title: str, body: str, headlines: list[str], ctx: dict, cfg: Any) -> set[str]:
         script, _ = reel_script.apply_lines(ctx.get("script") or {}, body)
         script["title"] = title
+        for scene in script.get("scenes") or []:
+            if scene.get("kind") == "title_card":
+                scene["text"] = title
         reasons = reel_script.validate(script, ctx.get("valid") or [], cfg, int(ctx.get("want", 0)))
         problems = {editor.norm_msg(r) for r in reasons}
-        if reel_council.repeated_closing(script):
-            problems.add("سؤال الختام يكرر سؤال تحليل")
+        problems.update(reel_council.story_problems(script))
         return problems
 
     def speakers_unresolved(self, draft: dict, ctx: dict) -> list[str]:
@@ -143,6 +149,11 @@ ADAPTER = ReelAdapter()
 def run(draft: dict, ctx: dict, cfg: Any, client=None, now: datetime | None = None) -> dict:
     """نقطة الدخول: لا ترفع أبدًا. `_create` تُقرأ من هذه الوحدة وقت النداء ليبقى تزييفها ممكنًا."""
     review = editor.run(draft, ADAPTER, ctx, cfg, client, now, create=_create)
+    if draft.get("editorial_date"):
+        for problem in reel_council.story_problems(draft.get("script") or {}):
+            review.setdefault("notes", []).append(dict(severity="high", category="other", location="body", note=problem, story_check=True))
+            draft["editor_review"] = review
+        reel_council.align_hook(draft)
     if draft.get("event_review"):
         from . import reel_event
         note = reel_event.context_warning(draft)

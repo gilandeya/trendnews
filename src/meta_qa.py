@@ -43,6 +43,8 @@ PLAN_TOOL = {
                         "properties": {"n": {"type": "integer"},
                                        "fit": {"type": "string", "enum": ["direct", "weak"]},
                                        "view": {"type": "string"},
+                                       "supports": {"type": "array", "items": {"type": "integer"},
+                                                    "description": "أرقام عناوين الهوك التي يجيبها القول مباشرة، بدءًا من 1"},
                                        # قضية 2031: الطرف الذي تحمل الإجابة روايته (من parties)، به يعرض الاختيار الآلي الطرفين
                                        "side": {"type": "string"}},
                         "required": ["n", "fit"]}},
@@ -538,6 +540,13 @@ def _plan_once(topic: dict, bites: list[dict], cfg, client, model: str, diag: di
     guidance = reel_board.brief(topic) if topic.get("auto_editorial") else ""
     message = plan_message(topic, bites)
     if guidance:
+        guidance += (
+            "\nاجعل الهوكات الثلاثة مختلفة الزاوية. لكل إجابة أعِد supports بأرقام العناوين التي تدعمها عباراتها "
+            "مباشرة أو [] إن لم تدعم أيًا منها. لا يكفي اشتراك الأسماء. لا تنسب سببًا لم تثبته الإجابة. "
+            "ابحث بين المقاطع عن تفسير مقابل للسؤال نفسه، واضبط view وside من القول دون افتراض رأي من جنسية "
+            "المتحدث أو قناته. لا تختلق تعارضًا. رتّب الأسئلة من الفكرة المحورية إلى التفسير المخالف ثم العواقب. "
+            "فضّل الشهادة المكتملة الموجزة الواضحة على الإطالة والتلعثم والتكرار."
+        )
         message += reel_board.note(topic)
     try:
         resp = _create(client, cfg=cfg, model=model, max_tokens=int(q.get("max_tokens", 6000)),
@@ -569,6 +578,8 @@ def _plan_once(topic: dict, bites: list[dict], cfg, client, model: str, diag: di
                 continue
             seen.add(n)
             ans = {"n": n, "fit": "weak" if a.get("fit") == "weak" else "direct"}
+            if guidance and isinstance(a.get("supports"), list):
+                ans["supports"] = sorted({k for x in a["supports"] if (k := _int(x)) and 1 <= k <= min(len(titles), 3)})
             view = " ".join(str(a.get("view") or "").split())
             if view:
                 ans["view"] = view

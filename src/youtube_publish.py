@@ -970,7 +970,9 @@ def _reel_item_lines(idx: int, d: dict, cfg, *, single: bool = False) -> list[st
                 *_review_details("خلفية الريل ولقطات السياق", broll_lines + _reel_bg_lines(d, cfg, texts), unified),
                 f"  {texts.get('edit_header', '')}", "",
                 *reel_script.edit_block(d["id"], script), "",
-                *review.headline_boxes(d, "🏷️ **العناوين المقترحة** (علّم المختار، الأول افتراضي):"),
+                *(["🏷️ يتبع عنوان النشر نص الهوك [1] بعد تعديلاتك.", ""]
+                  if unified and len(d.get("headlines") or []) <= 1 else
+                  review.headline_boxes(d, "🏷️ **العناوين المقترحة** (علّم المختار، الأول افتراضي):")),
                 *editor.render_lines(d, cfg)]
         if d.get("warnings"):
             out += [f"  ⚠️ **{len(d['warnings'])} تنبيه/تنبيهات للمراجعة:**", "",

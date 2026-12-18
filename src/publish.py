@@ -1308,7 +1308,18 @@ def approve_reel_scripts(issue_number: int, reel_ids: list[str], body: str, cfg,
             blocked.append(did)
             continue
         # ملاحظة على عنوان بديل لم يُختر لا تمنع (Issue #1541)؛ غير المعلَّم = الأول
-        reasons = editor_mod.blocking_reasons(d, cfg, choice.get(did, 0))
+        script, warnings = d["script"], []
+        if did in blocks:
+            script, warnings = reel_script.apply_lines(d["script"], blocks[did], texts)
+        checked = d
+        if d.get("editorial_date"):
+            from . import reel_council
+            # أعد فحص السطور المعدلة مع إبقاء كل اعتراضات المحرر المستقلة.
+            report = d.get("editor_review") or {}
+            notes = [n for n in report.get("notes") or [] if not n.get("story_check")]
+            notes.extend(dict(severity="high", note=msg) for msg in reel_council.story_problems(script))
+            checked = dict(d, editor_review=dict(report, notes=notes))
+        reasons = editor_mod.blocking_reasons(checked, cfg, choice.get(did, 0))
         override = bool(reasons) and did in ok_ids      # Issue #1478 (R4c): القرار للمراجع مع go3 ومربع ✍️ معًا
         if reasons and not override:
             lines.append("- " + cfg.path("editor.texts.gate_comment").format(title=title, reason="؛ ".join(reasons))
@@ -1323,9 +1334,6 @@ def approve_reel_scripts(issue_number: int, reel_ids: list[str], body: str, cfg,
                 except Exception as exc:
                     log.warning("تعذّر إدراج مربع التجاوز في القضية #%s: %s", issue_number, exc)
             continue
-        script, warnings = d["script"], []
-        if did in blocks:
-            script, warnings = reel_script.apply_lines(d["script"], blocks[did], texts)
         extra = {"editor_override": {"at": datetime.now(timezone.utc).isoformat(), "reasons": reasons}} if override else {}
         # اقتباس المفكر لا يدخل إلا بمربعه (قرار صاحب المشروع 23/11)؛ يُدرج بعد تطبيق السطور المعدَّلة لأن أرقامها [n] أرقام مشاهد قبله
         quote = d.get("reel_quote")
@@ -1354,6 +1362,8 @@ def approve_reel_scripts(issue_number: int, reel_ids: list[str], body: str, cfg,
         elif (actions or {}).get(did) == "publish":
             extra.update(publish_on_render=True)
         extra["headline_selected"] = choice.get(did, 0)
+        if d.get("editorial_date") and script.get("title") and len(d.get("headlines") or []) <= 1:
+            extra.update(headlines=[script["title"]], headline_selected=0)
         store.update_draft(path, status="approved_script", render_status="queued", script=script,
                            approved_script_at=datetime.now(timezone.utc).isoformat(), **extra)
         lines.append(texts.get("script_approved", "").format(title=title))

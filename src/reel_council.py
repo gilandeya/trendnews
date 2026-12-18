@@ -173,3 +173,42 @@ def review_lines(script, durations, cfg):
     if long:
         lines.append("الصوت · راجع مواضع التنفّس في مشاهد السرد الطويلة " + "، ".join(long))
     return [*lines, ""]
+
+
+def story_problems(script):
+    """قرائن نصية قابلة للفحص بعد كل تصحيح. فحص المعنى يبقى للمحرر."""
+    issues = []
+    hook = _fold(script.get("title") or "")
+    scenes = script.get("scenes") or []
+    closing = _fold(next((s.get("text") for s in reversed(scenes) if s.get("kind") == "question"), "") or "")
+    if closing and (closing == hook or repeated_closing(script)):
+        issues.append("الختام يكرر سؤالًا سبق طرحه. افتح مفاضلة لم تحسمها الإجابات.")
+    if re.search(r"^(?:كيف|ماذا|بماذا|بم|ما الذي|ما) .{0,38}\b(?:الضيوف|المحللون|المحللين|المتحدثون|المتحدثين|الخبراء|المقاطع|الشهادات)\b", closing):
+        issues.append("الختام يطلب تلخيص الأقوال. اسأل عن تقدير المشاهد لمفارقة محددة في الحدث.")
+    # «هل حدث أ بسبب ب» يتطلب في الإجابة نفسها رابطًا بين الطرفين.
+    parts = re.split(r"\b(?:بسبب|نتيجه ل|بفعل)\b", hook, maxsplit=1)
+    if len(parts) == 2:
+        left, right = (_terms(part) - {"موقف", "قرار", "سبب", "نتيجه"} for part in parts)
+        cause = r"\b(?:[وف]?(?:لان(?:ه|ها|هم)?|بسبب|بفعل|نتيجه|السبب|سبب|ادي|دفعت?|تسببت?|وراء))\b"
+        quotes = [_fold(s.get("quote_arabic") or "") for _, s in answer_scenes(script)]
+        if not any(re.search(cause, q) and (left - right) & _terms(q) and (right - left) & _terms(q)
+                   for q in quotes):
+            issues.append("الهوك يربط حدثين سببيًا دون شاهد صريح في إجابة واحدة. اسأل عن المفارقة أو انسب التفسير.")
+    return issues
+
+
+def align_hook(draft):
+    """العنوان المصحّح هو عنوان النشر الافتراضي للمراجعة الموحّدة."""
+    if not draft.get("editorial_date"):
+        return
+    script = draft.get("script") or {}
+    title = (script.get("title") or "").strip()
+    if not title:
+        return
+    draft["headlines"] = [title]
+    draft["headline_selected"] = 0
+    selected = (draft.get("arabic") or {}).get("post_title")
+    brief = draft.get("cartoon_brief") or {}
+    if brief.get("source") == "option" and selected and _fold(selected) != _fold(title):
+        # لا نفرض على الرسام فكرة العنوان السابق. يستنبط المشهد من النص النهائي.
+        draft.pop("cartoon_brief", None)
