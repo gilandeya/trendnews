@@ -57,7 +57,7 @@ def _write(topic, data, cfg, client):
             retry["_prior_lines"] = reel_script.editable_lines(draft["script"])
         draft, result = _run_attempt(retry, data, material_retry, cfg, client, journal)
     if result["status"] != "ready":
-        reason = result["reason"] if result["status"] == "blocked" or not draft else (
+        reason = result["reason"] if result["status"] == "blocked" or not draft or result.get("revision_stop") else (
             "لم تدعم الإجابات الهوك البديل." if draft.get("title_gap") else "لم يجتز النص فحوص الكتابة.")
         journal.data["stopped"] = ("توقفت الكتابة قبل إنتاج الرسم والتركيب. " + reason[:450] +
                                    " لن تتكرر الكتابة بالمادة والقواعد نفسيهما.")
@@ -107,6 +107,9 @@ def prepare(topic, data, cfg, client=None):
             from . import reel_revision
             try:
                 draft = reel_revision.pending(parent, did, cfg, topic, data)
+            except reel_revision.RevisionStop as exc:
+                pause(topic, f"توقف التصحيح قبل التركيب. {exc} بقيت المقاطع محفوظة.", retryable=False)
+                return
             except ValueError:
                 log.exception("لم يجتز التصحيح الموضعي الفحص")
                 pause(topic, "توقف التصحيح الموضعي قبل التركيب لعدم ثبوت سلامة النسخة.", retryable=False)
@@ -155,13 +158,16 @@ def replace_pending(path, draft, issue_number, cfg):
     material = None
     if source.is_file():
         material = reel_checkpoint.material_key(topic, data["date"], json.loads(source.read_text(encoding="utf-8")))
+    from . import reel_council, reel_script, reel_revision
+    local = not draft.get("revision_checked") and reel_revision.flags(draft)
     key = reel_checkpoint.fingerprint(material, cfg)
+    if local:
+        key = reel_checkpoint.digest([key, "revision-length-v2"])
     if draft.get("repair_stopped") and draft.get("repair_key") == key:
         return draft["repair_stopped"]
     retry = dict(topic, script_redo=int(topic.get("script_redo") or 0) + 1,
                  _previous_cost=costs.merge(draft.get("cost_script_previous"), draft.get("cost_script")))
-    from . import reel_council, reel_script, reel_revision
-    if not draft.get("revision_checked") and reel_revision.flags(draft):
+    if local:
         retry["_local_parent"] = draft
     elif issues := reel_council.story_repairs(draft.get("script") or {}):
         retry["_prior_lines"] = reel_script.editable_lines(draft["script"])

@@ -80,12 +80,23 @@ def _limit(scene, cfg):
     return int(cfg.path("reel.script.v2.question_max_words", 10))
 
 
+class RevisionStop(ValueError):
+    """رسالة عامة آمنة من الكود وحده، لا نعرض نص النموذج أو المصدر الخاص."""
+
+
+class WordLimit(RevisionStop):
+    def __init__(self, line, count, limit, *, context=False):
+        subject = "مجموع كلمات السياق" if context else "عدد الكلمات"
+        super().__init__(f"{subject} {count} والحد {limit}. اختصر السطر [{line}] مع إبقاء القيود والنفي.")
+
+
 def _apply(draft, changes, allowed, cfg):
     result = deepcopy(draft)
     script = result["script"]
     if not isinstance(changes, list) or any(not isinstance(e, dict) or set(e) != {"n", "text"} for e in changes):
         raise ValueError("صيغة تصحيح غير صالحة")
     seen = set()
+    lengths = []
     for edit in changes:
         n = edit["n"]
         if type(n) is not int or n not in allowed or n in seen or not isinstance(edit["text"], str):
@@ -99,9 +110,10 @@ def _apply(draft, changes, allowed, cfg):
             text = reel_council.clean_closing(text)
         context = s.get("role") == "context"
         if (not text or len(text) > 360 or re.search(r"[<>\x60]|https?://|@|\[\d+\]", text)
-                or (not context and (not text.endswith("؟") or text.count("؟") != 1))
-                or len(text.split()) > _limit(s, cfg)):
-            raise ValueError("نص غير صالح")
+                or (not context and (not text.endswith("؟") or text.count("؟") != 1))):
+            raise RevisionStop(f"صيغة السطر [{n}] غير صالحة. يلزم نص عادي وسؤال واحد لغير السياق.")
+        if not context and len(text.split()) > _limit(s, cfg):
+            lengths.append(WordLimit(n, len(text.split()), _limit(s, cfg)))
         s["text"] = text
         if s["kind"] == "title_card":
             script["title"] = text
@@ -114,6 +126,20 @@ def _apply(draft, changes, allowed, cfg):
                 if (_fold(item.get("fix") or "") == _fold(source["text"])
                         and _lost_limits(item.get("original") or "", script["scenes"][n - 1]["text"])):
                     raise ValueError("لم يُستعد قيد الكمية")
+    # يخص حد السياق مجموع جمل الراوي، وتضاف مساحة لتعريف مقاطع السياق كما في meta_script.
+    context_lines = [i for i, row in enumerate(script["scenes"], 1)
+                     if row.get("kind") == "narration" and row.get("role") == "context"]
+    changed = [i for i in context_lines if i in seen]
+    if changed:
+        clips = sum(row.get("kind") == "clip" and row.get("role") == "context" for row in script["scenes"])
+        limit = int(cfg.path("reel.script.v2.context_max_words", 25)) + clips * int(
+            cfg.path("youtube.meta_topics.script.words_per_context_clip", 0) or 0)
+        count = sum(len(script["scenes"][i - 1]["text"].split()) for i in context_lines)
+        if count > limit:
+            line = max(changed, key=lambda i: len(script["scenes"][i - 1]["text"].split()))
+            lengths.append(WordLimit(line, count, limit, context=True))
+    if lengths:
+        raise lengths[0]
     reel_decision.repair_lead(result, cfg)
     reel_council.align_hook(result)
     if reel_decision.problems(result, cfg, final=True):
@@ -145,6 +171,19 @@ def correct(draft, cfg, client=None, rows=None):
         raise ValueError("لا يتوفر حفظ خاص")
     journal = reel_checkpoint.Journal(path, key, key)
     state = journal.data
+    # استئناف لمرة واحدة لسجل الإصدار السابق فقط، دون تغيير بصمة المادة أو تصفير عداداتها.
+    feedback = state.get("feedback") or {}
+    if (state.get("round") == 2 and feedback.get("reason") == "نص غير صالح"
+            and not state.get("approved") and not state.get("length_recovery")
+            and not any(k.endswith("judge") for k in state.get("calls", {}))):
+        try:
+            _apply(draft, feedback.get("previous"), allowed, cfg)
+        except WordLimit as exc:
+            feedback["reason"] = str(exc)
+            state["length_recovery"] = True
+            journal.save()
+        except ValueError:
+            pass
     edit = dict(type="object", properties=dict(n=dict(type="integer"), text=dict(type="string")),
                 required=["n", "text"], additionalProperties=False)
 
@@ -157,15 +196,25 @@ def correct(draft, cfg, client=None, rows=None):
             raise ValueError("استنفدت محاولة الاستئناف")
         calls[index] = calls.get(index, 0) + 1
         journal.save()
-        return _ask(cfg, client, *args)
+        before = costs.snapshot()
+        try:
+            return _ask(cfg, client, *args)
+        finally:
+            state.setdefault("expenses", []).append(dict(step=index, cost=costs.delta(before)))
+            journal.save()
 
     while not state.get("approved"):
-        if state.get("round", 0) >= 2:
-            raise ValueError("لم يثبت سلامة النص بعد محاولتين")
+        if state.get("round", 0) >= (3 if state.get("length_recovery") else 2):
+            raise RevisionStop(state.get("stop_detail") or "استُنفدت محاولات التصحيح دون اعتماد النص.")
         if "edits" not in state:
-            proposal = ask_once("edit", settings.get("model", "haiku"),
+            model = settings.get("model", "haiku")
+            if state.get("length_recovery") or state.get("over_limit"):
+                model = settings.get("judge", "claude-sonnet-5")
+            proposal = ask_once("edit", model,
                                 "عدّل السطور اللازمة فقط من allowed. أعد [] إن كانت سليمة. لا تغير كلام الضيوف. "
-                                "أعد كل التعديلات على الأصل عند وجود ملاحظة سابقة.",
+                                "أعد كل التعديلات على الأصل عند وجود ملاحظة سابقة. احسب الكلمات بالفصل بالمسافة. "
+                                "استهدف أقل من max_words بكلمتين. اختصر التركيب ولا تبتر الجملة. "
+                                "راجع جميع المواضع المحددة حتى لو أغفلها الاقتراح السابق.",
                                 dict(payload, feedback=state.get("feedback")), "edit_lines",
                                 dict(edits=dict(type="array", items=edit)))
             state["edits"] = proposal.get("edits")
@@ -174,7 +223,10 @@ def correct(draft, cfg, client=None, rows=None):
             result = _apply(draft, state["edits"], allowed, cfg)
         except ValueError as exc:
             reason = str(exc)
+            state["over_limit"] = isinstance(exc, WordLimit)
+            state["stop_detail"] = reason if isinstance(exc, RevisionStop) else "لم يجتز النص فحوص المحتوى قبل التحكيم."
         else:
+            state["stop_detail"] = "لم يعتمد المحكّم المستقل النسخة أمام الشواهد المتاحة."
             check = ask_once("judge", settings.get("judge", "claude-sonnet-5"),
                              "حكّم النسخة النهائية أمام المصدر والأصل. افحص نطاق الخبر ودقة الإسناد والضمائر "
                              "والتكرار المعنوي والافتراضات المخفية. ارفض إذا بقي عيب أو لم تكف الأدلة.",

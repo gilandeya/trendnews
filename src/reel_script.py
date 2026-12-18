@@ -2341,6 +2341,8 @@ def _write_for_draft(draft: dict, topic: dict, member_points: list[dict], articl
         if reel_revision.flags(draft):
             try:
                 draft.update(reel_revision.correct(draft, cfg, client, ctx.get("event_rows")))
+            except reel_revision.RevisionStop as exc:
+                return dict(_fail(str(exc)), revision_stop=True)
             except Exception:
                 log.exception("تعذّر اعتماد التصحيح الموضعي")
                 return _fail("توقف التصحيح الموضعي قبل إنتاج الملحقات.")
