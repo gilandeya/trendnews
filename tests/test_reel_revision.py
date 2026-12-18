@@ -421,3 +421,68 @@ class LocalRevision(unittest.TestCase):
         edits[-1]["text"] = title.replace("اليوم", "أمس")
         with self.assertRaises(revision.WordLimit):
             revision._apply(self.d, edits, revision.flags(self.d), self.cfg)
+
+    def identity_fixture(self):
+        from src import reel_script
+        bite = dict(video_id="abc12345678", channel="source", speaker="سارة سالم", speaker_original="Sara Salem",
+                    speaker_role="مراسلة", name_source="chyron", speaker_proof="chyron", start=12.18, end=18.6,
+                    text_original="the original words", summary_ar="ملخص", heard=True, audited=True, audio=dict(status="ok"))
+        library = dict(date=self.d["editorial_date"], topic_id=self.d["meta_topic_id"], bites=[bite])
+        pid = reel_script.point_key_id(dict(video_id=bite["video_id"], statement=bite["summary_ar"]))
+        start, end = reel_script.clip_window(bite, self.cfg)
+        scene = self.d["script"]["scenes"][3]
+        scene.update(point_id=pid, speaker_name=bite["speaker"], speaker_role=bite["speaker_role"],
+                     speaker_name_locked=bite["speaker_original"], speaker_name_latin=bite["speaker_original"],
+                     channel_original=bite["channel"], speaker_verified=True, start=start, end=end,
+                     quote_original=bite["text_original"], video_url="https://www.youtube.com/watch?v=abc12345678")
+        self.d["speaker_identities"] = {pid: dict(source="chyron", original=bite["speaker_original"],
+                                                arabic=bite["speaker"], role=bite["speaker_role"], decision="sound")}
+        return library, pid
+
+    def test_proof_is_bound_to_the_clip(self):
+        from src import reel_identity
+        library, pid = self.identity_fixture()
+        self.assertEqual(reel_identity.clip_proofs(self.d, library, self.cfg)[pid]["source"], "chyron")
+        for changes in (dict(start=0), dict(speaker_name="سارة"), dict(speaker_role="خبيرة"),
+                        dict(speaker_name_locked="Other Name"), dict(quote_original="different"),
+                        dict(speaker_verified=False), dict(video_url="wrong"), dict(channel_original="wrong")):
+            draft = deepcopy(self.d)
+            draft["script"]["scenes"][3].update(changes)
+            self.assertFalse(reel_identity.clip_proofs(draft, library, self.cfg))
+        for changes in (dict(date="wrong"), dict(topic_id="wrong"), dict(bites=library["bites"] * 2),
+                        dict(bites=[dict(library["bites"][0], heard=False)])):
+            self.assertFalse(reel_identity.clip_proofs(self.d, dict(library, **changes), self.cfg))
+
+    @patch.object(revision.reel_decision, "problems", return_value=[])
+    def test_identity_recheck_once_only(self, problems):
+        library, pid = self.identity_fixture()
+        (Path(self.tmp.name) / "qa.json").write_text(revision.json.dumps(library))
+        edits = self.proposal["edits"]
+        candidate = revision._apply(self.d, edits, revision.flags(self.d), self.cfg)
+        path = self.legacy()
+        data = dict(round=2, base_edits=edits, rejected=[revision._spoken_key(candidate["script"])],
+                    stop_detail="لم يعتمد المحكّم النص. نسبة قول أو صفة بلا سند.",
+                    feedback=dict(previous=edits, reason="السطر4 اسم سارة سالم غير مذكور في وصف الخبر"))
+        path.write_text(revision.json.dumps(data))
+        with patch.object(revision, "_ask", return_value=self.approved) as ask:
+            for _ in range(2):
+                result = revision.correct(self.d, self.cfg)
+                self.assertEqual(candidate["script"], result["script"])
+            ask.assert_called_once()
+            self.assertEqual(ask.call_args.args[5], "verify_lines")
+            final = ask.call_args.args[4]["final"]
+            self.assertEqual(final[3]["speaker_proof"]["original"], "Sara Salem")
+            self.assertIn("[4]", revision._decline(dict(issue="attribution", line=4), final))
+            library["bites"][0]["audited"] = False
+            (Path(self.tmp.name) / "qa.json").write_text(revision.json.dumps(library))
+            with self.assertRaises(revision.RevisionStop):
+                revision.correct(self.d, self.cfg)
+            ask.assert_called_once()
+
+    def test_unrelated_decline_never_opens_identity_retry(self):
+        state = dict(base_edits=[1], rejected=["k"], stop_detail="لم يعتمد المحكّم النص. نسبة قول أو صفة بلا سند.")
+        final = [dict(n=6, speaker_proof=dict(display="سارة سالم"))]
+        for reason in ("السطر6 كلام الضيف لا يثبت الادعاء", "السطر5 اسم سارة سالم غير مذكور",
+                       "السطر6 اسم شخص آخر غير مذكور"):
+            state["feedback"] = dict(previous=[1], reason=reason)
+            self.assertFalse(revision._identity_retry(state, final, "k"))

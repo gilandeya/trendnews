@@ -160,3 +160,53 @@ def audit_narration(proxy, sources, draft, script, cfg):
     for marker, name in protected.items():
         for key, text in fields.items():
             fields[key] = text.replace(marker, name)
+
+
+def clip_proofs(draft, library, cfg):
+    """أدلة هوية من ملف المقاطع الخاص، مستقلة عن وصف الحدث وعن النص المترجم."""
+    from . import meta_qa, reel_script
+
+    records = draft.get("speaker_identities") or {}
+    if (not records or not draft.get("meta_topic_id") or not draft.get("editorial_date")
+            or library.get("topic_id") != draft["meta_topic_id"]
+            or library.get("date") != draft["editorial_date"]):
+        return {}
+    matches = {}
+    for bite in library.get("bites") or []:
+        vid = bite.get("video_id")
+        if not vid or not bite.get("summary_ar"):
+            continue
+        pid = reel_script.point_key_id(dict(video_id=vid, statement=bite["summary_ar"]))
+        if pid in records:
+            matches.setdefault(pid, []).append(bite)
+    proofs = {}
+    ids = [s.get("point_id") for s in draft["script"]["scenes"] if s.get("kind") == "clip"]
+    for scene in draft["script"]["scenes"]:
+        pid = scene.get("point_id")
+        if scene.get("kind") != "clip" or ids.count(pid) != 1 or len(matches.get(pid, [])) != 1:
+            continue
+        bite = matches[pid][0]
+        rec = records[pid]
+        source = meta_qa.speaker_proof(bite, cfg)
+        original = _original(bite, cfg)
+        display = original if rec.get("decision") == "original" else rec.get("arabic")
+        if (not source or not original or rec.get("decision") not in ("sound", "verified", "original")
+                or not (source == bite.get("speaker_proof") == rec.get("source"))
+                or not scene.get("speaker_verified") or not display or display != scene.get("speaker_name")
+                or not (original == rec.get("original") == scene.get("speaker_name_locked") == scene.get("speaker_name_latin"))
+                or not (bite.get("speaker_role") == rec.get("role") == scene.get("speaker_role"))
+                or not bite.get("audited") or not bite.get("heard") or (bite.get("audio") or {}).get("status") != "ok"
+                or not bite.get("channel") or bite["channel"] != scene.get("channel_original")
+                or not bite.get("text_original") or bite["text_original"] != scene.get("quote_original")
+                or scene.get("video_url") != f"https://www.youtube.com/watch?v={bite['video_id']}"):
+            continue
+        try:
+            if (not 0 <= float(bite["start"]) < float(bite["end"])
+                    or reel_script.clip_window(bite, cfg) != (scene["start"], scene["end"])):
+                continue
+        except (KeyError, TypeError, ValueError):
+            continue
+        proofs[pid] = dict(source=source, original=original, display=display, role=rec.get("role"),
+                           video_id=bite["video_id"], start=bite["start"], end=bite["end"],
+                           channel=bite.get("channel"), point_id=pid)
+    return proofs
