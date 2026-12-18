@@ -103,7 +103,16 @@ def prepare(topic, data, cfg, client=None):
                 or draft.get("script_status") != "ready" or draft.get("status") != "pending"):
             raise ValueError("مسودة سابقة غير قابلة للاستئناف")
     else:
-        draft = _write(topic, data, cfg, client)
+        if parent := topic.get("_local_parent"):
+            from . import reel_revision
+            try:
+                draft = reel_revision.pending(parent, did, cfg, topic, data)
+            except ValueError:
+                log.exception("لم يجتز التصحيح الموضعي الفحص")
+                pause(topic, "توقف التصحيح الموضعي قبل التركيب لعدم ثبوت سلامة النسخة.", retryable=False)
+                return
+        else:
+            draft = _write(topic, data, cfg, client)
         if not draft:
             return
     error = reel_window.draft_error(draft)
@@ -151,8 +160,10 @@ def replace_pending(path, draft, issue_number, cfg):
         return draft["repair_stopped"]
     retry = dict(topic, script_redo=int(topic.get("script_redo") or 0) + 1,
                  _previous_cost=costs.merge(draft.get("cost_script_previous"), draft.get("cost_script")))
-    from . import reel_council, reel_script
-    if issues := reel_council.story_repairs(draft.get("script") or {}):
+    from . import reel_council, reel_script, reel_revision
+    if not draft.get("revision_checked") and reel_revision.flags(draft):
+        retry["_local_parent"] = draft
+    elif issues := reel_council.story_repairs(draft.get("script") or {}):
         retry["_prior_lines"] = reel_script.editable_lines(draft["script"])
         retry["_story_feedback"] = issues
     for field in ("script_issue", "script_draft", "editorial_error", "selected_from"):

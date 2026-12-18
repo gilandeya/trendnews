@@ -2675,6 +2675,7 @@ reel:
   script:
     # أهداف تحريرية تقديرية تظهر للمراجع عند تجاوزها، بلا قصّ للمقاطع المعلّمة.
     council: {breath_seconds: 8}
+    local_revision: {model: haiku, judge: claude-sonnet-5}
     pacing:
       enabled: true
       first_source_seconds: 8

@@ -1321,7 +1321,20 @@ def approve_reel_scripts(issue_number: int, reel_ids: list[str], body: str, cfg,
             script, warnings = reel_script.apply_lines(d["script"], blocks[did], texts)
         checked = d
         if d.get("editorial_date"):
-            from . import reel_council, reel_identity
+            from . import reel_council, reel_identity, reel_revision
+            if d.get("review_issue") and d["review_issue"] != issue_number:
+                blocked.append(did)
+                lines.append("⚠️ لا تطابق القضية مراجعة هذه المسودة.")
+                continue
+            if d.get("repair_request") or (d.get("meta_topic_id") and d.get("decision_pass")
+                    and not d.get("revision_checked") and reel_revision.flags(d)):
+                blocked.append(did)
+                if reel_script.editable_lines(script) != reel_script.editable_lines(d["script"]):
+                    lines.append("⚠️ بقي تعديلك في القضية. لن تستبدله إعادة التحرير الآلية أو يبدأ التركيب.")
+                else:
+                    from . import reel_recovery
+                    lines.append(reel_recovery.request(path, d, issue_number, cfg))
+                continue
             if (d.get("meta_topic_id") and d.get("decision_pass") and not d["script"].get("hook_quote")
                     and reel_council.story_repairs(d["script"])
                     and reel_council.story_repairs(script)):
@@ -1337,7 +1350,7 @@ def approve_reel_scripts(issue_number: int, reel_ids: list[str], body: str, cfg,
             report = d.get("editor_review") or {}
             notes = [n for n in report.get("notes") or [] if not n.get("story_check")]
             notes.extend(dict(severity="high", note=msg) for msg in reel_council.story_problems(script))
-            checked = dict(d, editor_review=dict(report, notes=notes))
+            checked = dict(d, script=script, editor_review=dict(report, notes=notes))
         reasons = editor_mod.blocking_reasons(checked, cfg, choice.get(did, 0))
         override = bool(reasons) and did in ok_ids      # Issue #1478 (R4c): القرار للمراجع مع go3 ومربع ✍️ معًا
         if reasons and not override:
@@ -1363,6 +1376,12 @@ def approve_reel_scripts(issue_number: int, reel_ids: list[str], body: str, cfg,
                 extra["broll_plan"] = plan
             lines.append(cfg.path("reel.quote.texts.added", "").format(speaker=quote.get("speaker_ar", "")))
         # كاريكاتير الهوك (23/11) لا يدخل الريل إلا بمربعه، كالاقتباس؛ بلا تعليم تبقى الخلفية لقطة الحدث كما كانت
+        if d.get("revision_checked"):
+            from . import reel_decision
+            if issues := reel_decision.problems(dict(checked, script=script), cfg, final=True):
+                blocked.append(did)
+                lines.append("⚠️ " + "، ".join(issues))
+                continue
         cartoon = d.get("hook_cartoon")
         if (did in cartoon_ok and d.get("editorial_date") and isinstance(cartoon, dict)
                 and cartoon.get("status") == "ready"
