@@ -588,5 +588,6 @@
   },
   "review_issue": 2227,
   "stage2_issue": 2227,
-  "repair_request": 2227
+  "repair_stopped": "توقف التصحيح الموضعي قبل التركيب لعدم ثبوت سلامة النسخة.",
+  "repair_key": "dd5ea216e96c13b3ac86c00df2101bc3175f5c0034f892dad57a54efa56fda17"
 }
