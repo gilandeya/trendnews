@@ -78,6 +78,13 @@ def choose(topic: dict, priv: dict, cfg) -> tuple[dict, str]:
     bites = priv.get("bites") or []
     by_id = {b["bite_id"]: b for b in bites if b.get("bite_id")}
     excluded = {e.get("bite_id") for e in (topic.get("qa") or {}).get("excluded") or []}
+    automatic = topic.get("auto_editorial")
+    pace = cfg.path("reel.script.pacing") or {}
+    timed = automatic and pace.get("enabled")
+    preferred = float(pace.get("preferred_clip_seconds", 16))
+    def heard(clip):
+        return clip.get("heard") and (clip.get("audio") or {}).get("status", "ok") == "ok"
+
     candidates = []
     labels = {}
     repeats = {}
@@ -91,6 +98,8 @@ def choose(topic: dict, priv: dict, cfg) -> tuple[dict, str]:
             if not b or b["bite_id"] in excluded or answer.get("fit") == "weak":
                 continue
             if meta_qa.not_analyst(b, cfg) or meta_qa.visual_status(b) == "audio_only":
+                continue
+            if automatic and not heard(b):
                 continue
             if b.get("incomplete") or meta_qa.meta_verify.unheard(b):
                 continue
@@ -109,6 +118,9 @@ def choose(topic: dict, priv: dict, cfg) -> tuple[dict, str]:
     per_q = min(int(qa.get("answers_per_question", 4)), script.get("answers_per_question", [1, 4])[1])
     minimum, maximum = script.get("total_answers", [2, 12])
     minimum = max(2, minimum, int(cfg.path("reel.script.min_clips", 2)))
+
+    if automatic and len(candidates) < minimum:
+        return {}, "لا تكفي الإجابات المباشرة المطابقة للصوت ضمن نافذة الإصدار."
 
     def features(rows):
         return [labels[i, b["bite_id"]] for i, b in rows]
@@ -136,7 +148,8 @@ def choose(topic: dict, priv: dict, cfg) -> tuple[dict, str]:
                      and a.get("view") and b.get("view")
                      for ((i, _), a), ((j, _), b) in combinations(zip(rows, answers), 2))
         shared_angle = max(sum(aligned[b["bite_id"]][index] for b in clips) for index in range(len(titles)))
-        return (max(coverage(rows)), shared_angle,
+        excess = sum(max(0, meta_qa._sec(b) - preferred) for b in clips) if timed else 0
+        return (max(coverage(rows)), -excess, shared_angle,
                 different and common, different,
                 sum(bool(b.get("heard")) for b in clips),
                 -sum(repeats[b["bite_id"]] for b in clips),
@@ -152,9 +165,11 @@ def choose(topic: dict, priv: dict, cfg) -> tuple[dict, str]:
         return {}, "لا يوجد زوج من إجابات مباشرة لمتحدثين مختلفين صالحين للعرض ضمن المدة."
     chosen = list(pair)
     # الأولوية لمقطع يضيف سؤالًا جديدًا مع ترك زمن للهوك والسرد والختام.
-    pace = cfg.path("reel.script.pacing") or {}
     target = float(pace.get("target_seconds", 95))
     reserve = float(pace.get("first_answer_seconds", 15)) + float(script.get("fixed_seconds", 8))
+    if timed:
+        # اترك حيزًا للأسئلة التالية والختام وهوامش المقاطع.
+        reserve += float(pace.get("transition_reserve_seconds", 12))
     # لا نضف موضوعًا جانبيًا لمجرد ملء الزمن المتاح.
     def relevant(row):
         if row[0] in {i for i, _ in chosen}:
@@ -163,9 +178,13 @@ def choose(topic: dict, priv: dict, cfg) -> tuple[dict, str]:
                 return False
         if max(coverage(chosen)):
             return max(coverage(chosen + [row])) > max(coverage(chosen))
+        if automatic and row[0] not in {i for i, _ in chosen}:
+            return False
         shared = set().union(*(_terms(priv["questions"][i - 1]["text"]) for i, _ in chosen))
         return bool((_terms(priv["questions"][row[0] - 1]["text"]) & shared) - _terms(topic.get("title")))
 
+    if timed and topic.get("_repair"):
+        maximum = minimum
     while len(chosen) < maximum:
         options = [row for row in candidates if fits(chosen + [row]) and
                    (len(chosen) < minimum or (relevant(row)
@@ -185,12 +204,15 @@ def choose(topic: dict, priv: dict, cfg) -> tuple[dict, str]:
     cartoon = cartoon_for(topic, titles, title)
     # سؤال له إجابتان مباشرتان أقوى من عنوان لم تسنده أي إجابة.
     fallback = {}
-    if not max(hits) and len(answers) == 1:
+    if not automatic and not max(hits) and len(answers) == 1:
         question = priv["questions"][next(iter(answers)) - 1]["text"].strip()
         if question.endswith(("؟", "?")) and question not in titles:
             fallback["question_hook"] = question
             cartoon = None
     remaining = target - reserve - sum(meta_qa._sec(b) for b in clips)
+    if timed:
+        remaining = min(remaining, float(pace.get("latest_answer_seconds", 20))
+                        - float(pace.get("first_source_seconds", 8)) - 3)
     context = []
     anchors = set().union(*(_terms(b["text_ar"]) for b in clips)) - _terms(topic.get("title"))
     def context_score(row):
@@ -200,11 +222,29 @@ def choose(topic: dict, priv: dict, cfg) -> tuple[dict, str]:
     for row in sorted(priv.get("context") or [], key=context_score, reverse=True):
         clip = by_id.get(row.get("bite_id"))
         if (clip and row.get("selected") and clip["bite_id"] not in excluded
+                and (not automatic or (heard(clip) and not clip.get("incomplete")))
                 and clip not in clips and 0 < meta_qa._sec(clip) <= remaining
                 and meta_qa.visual_status(clip) != "audio_only"):
             context.append(clip["bite_id"])
             break
-    return {**fallback, "title": title, "cartoon": cartoon, "questions": sorted(answers), "answers": answers,
+    order = sorted(answers)
+    if automatic:
+        # أول سؤال يخدم الهوك، لا أول سؤال في قائمة الاستخراج.
+        def direct(i):
+            return any(title + 1 in (labels[i, bid].get("supports") or []) for bid in answers[i])
+        order.sort(key=lambda i: not direct(i))
+        for i in order:
+            answers[i].sort(key=lambda bid: title + 1 not in (labels[i, bid].get("supports") or []))
+        if not max(hits):
+            # المكتبات السابقة لا تحفظ دائمًا صلة الإجابة بالعناوين.
+            first = max(order, key=lambda i: len(answers[i]))
+            order.remove(first)
+            order.insert(0, first)
+            question = priv["questions"][first - 1]["text"].strip()
+            if question.endswith(("؟", "?")):
+                fallback["question_hook"] = question
+                cartoon = None
+    return {**fallback, "title": title, "cartoon": cartoon, "questions": order, "answers": answers,
             "context": context, "allow_audio_only_analysis": False}, ""
 
 

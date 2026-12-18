@@ -539,7 +539,12 @@ def _plan_once(topic: dict, bites: list[dict], cfg, client, model: str, diag: di
     from . import reel_board
     guidance = reel_board.brief(topic) if topic.get("auto_editorial") else ""
     message = plan_message(topic, bites)
+    tool = PLAN_TOOL
     if guidance:
+        from copy import deepcopy
+        tool = deepcopy(PLAN_TOOL)
+        answers = tool["input_schema"]["properties"]["questions"]["items"]["properties"]["answers"]
+        answers["items"]["required"].append("supports")
         guidance += (
             "\nاجعل الهوكات الثلاثة مختلفة الزاوية. لكل إجابة أعِد supports بأرقام العناوين التي تدعمها عباراتها "
             "مباشرة أو [] إن لم تدعم أيًا منها. لا يكفي اشتراك الأسماء. لا تنسب سببًا لم تثبته الإجابة. "
@@ -553,7 +558,7 @@ def _plan_once(topic: dict, bites: list[dict], cfg, client, model: str, diag: di
                        system=llm.with_notes(q.get("system", "") + guidance +
                                           "\nمحرر المصادر يقدّم سؤالًا مشتركًا تجيبه شهادتان مختلفتان مباشرة إن توفر، "
                                           "ولا يعد تكرار الشخص في فيديوهات متعددة تعددًا للآراء. اربط كل عنوان بدليل "
-                                          "متاح وتجنب أسئلة النوايا حين لا يصف الدليل إلا النتائج.", cfg), tools=[PLAN_TOOL],
+                                          "متاح وتجنب أسئلة النوايا حين لا يصف الدليل إلا النتائج.", cfg), tools=[tool],
                        tool_choice={"type": "tool", "name": PLAN_TOOL["name"]},
                        messages=[{"role": "user", "content": message}])
     except Exception as exc:  # noqa: BLE001

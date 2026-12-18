@@ -2305,7 +2305,20 @@ def _write_for_draft(draft: dict, topic: dict, member_points: list[dict], articl
            "facts": event_facts(member_points, cfg)}
     if draft.get("editorial_date") and "_event_rows" in topic:
         ctx["event_rows"] = topic["_event_rows"]
+    unified = topic.get("auto_editorial") and draft.get("editorial_date")
+    if unified and (draft.get("event_review") or {}).get("note"):
+        # المحرر لا يغيّر شواهد الكاتب. أعد الكتابة قبل دفع ثمن تدقيق لن يحسمها.
+        reason = draft["event_review"]["note"]
+        draft.update(script_status="blocked", decision_problems=[reason])
+        return {"status": "blocked", "reason": reason}
     reel_editor.run(draft, ctx, cfg, client)
+    if unified:
+        from . import reel_decision
+        problems = reel_decision.problems(draft, cfg, final=bool(topic.get("_repair")))
+        if problems:
+            draft.update(script_status="blocked", decision_problems=problems)
+            return {"status": "blocked", "reason": "؛ ".join(problems)}
+        draft["decision_pass"] = 2 if topic.get("_repair") else 1
     from . import reel_advisory
     reel_advisory.run(draft, cfg)
     # وقفات التنفّس بعد المحرر (قد يعيد كتابة نص) وقبل الهوك وخطة اللقطات (تقرآن الجمل بنصها النهائي)
