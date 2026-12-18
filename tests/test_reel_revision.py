@@ -245,3 +245,52 @@ class LocalRevision(unittest.TestCase):
             with self.assertRaisesRegex(revision.RevisionStop, "قرارًا صالحًا"):
                 revision.correct(self.d, self.cfg)
             self.assertEqual(ask.call_count, 2)
+
+    @patch.object(revision.reel_decision, "problems", return_value=[])
+    def test_partial_update_preserves_fixed_context_after_restart(self, problems):
+        patch_only = dict(edits=[dict(n=5, text="كيف تلقت الشاهدة النتيجة؟")])
+        with patch.object(revision, "_ask", side_effect=[self.proposal, dict(approved=False, reason="السؤال"),
+                                                       TimeoutError, patch_only, self.approved]) as ask:
+            with self.assertRaises(TimeoutError):
+                revision.correct(self.d, self.cfg)
+            result = revision.correct(self.d, self.cfg)
+            self.assertEqual(result["revision_checked"]["lines"], [2, 5])
+            self.assertIn("مزيد من", result["script"]["scenes"][1]["text"])
+            self.assertEqual(ask.call_args_list[3].args[4]["base_edits"], self.proposal["edits"])
+            self.assertEqual(len(ask.call_args_list[-1].args[4]["edits"]), 2)
+
+    def test_merge_validates_replacements(self):
+        base = self.proposal["edits"]
+        for change in ([dict(n=2, text="طلب الوثائق")], base * 2, [dict(n=4, text="من؟")], [None]):
+            with self.assertRaises(ValueError):
+                revision._apply(self.d, revision._merge_edits(base, change), revision.flags(self.d), self.cfg)
+        self.assertEqual(revision._merge_edits(base, []), base)
+
+    def lost_checkpoint(self):
+        path = self.legacy(judged=True)
+        data = revision.json.loads(path.read_text())
+        data.update(length_recovery=True, judge_feedback_retry=True, round=4,
+                    feedback=dict(previous=[dict(n=5, text="ما رأي الشاهدة؟")], reason="لم يُستعد قيد الكمية"))
+        path.write_text(revision.json.dumps(data))
+        return path
+
+    @patch.object(revision.reel_decision, "problems", return_value=[])
+    def test_restore_once_then_require_judgment(self, problems):
+        self.lost_checkpoint()
+        restored = {f"line_{n}": "ما مصير القرار؟" for n in revision.flags(self.d)}
+        restored["line_2"] = "طلب مزيد من الوثائق."
+        with patch.object(revision, "_ask", side_effect=[restored, self.approved]) as ask:
+            for _ in range(2):
+                result = revision.correct(self.d, self.cfg)
+                self.assertIn("مزيد من", result["script"]["scenes"][1]["text"])
+            self.assertEqual([c.args[5] for c in ask.call_args_list], ["restore_lines", "verify_lines"])
+            self.assertIn("line_2", ask.call_args_list[0].args[6])
+
+    def test_restore_no_budget_reset_on_missing_quantity(self):
+        self.lost_checkpoint()
+        restored = {f"line_{n}": "ما مصير القرار؟" for n in revision.flags(self.d)}
+        with patch.object(revision, "_ask", return_value=restored) as ask:
+            for _ in range(2):
+                with self.assertRaisesRegex(revision.RevisionStop, "مزيد من"):
+                    revision.correct(self.d, self.cfg)
+            ask.assert_called_once()
