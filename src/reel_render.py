@@ -4225,7 +4225,7 @@ def _span_and_gate(clip: dict, span_info: dict | None, scene: dict, segs: list, 
     if res:
         clip["span"] = res["rec"]
         if res["action"] == "ok":
-            if res.get("display"):
+            if res.get("display") and not scene.get("translation_fixed"):
                 clip["display_text"] = res["display"]
             clip["segs"], clip["wstart"] = res["segs"], float(wstart)
     is_approx = bool(approx and approx[-1]["point_id"] == scene.get("point_id", "") and approx[-1]["start"] == wstart) or not segs

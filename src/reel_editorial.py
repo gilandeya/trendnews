@@ -207,8 +207,9 @@ def replace_pending(path, draft, issue_number, cfg):
     material = None
     if source.is_file():
         material = reel_checkpoint.material_key(topic, data["date"], json.loads(source.read_text(encoding="utf-8")))
-    from . import reel_council, reel_script, reel_revision
-    local = not draft.get("revision_checked") and reel_revision.flags(draft)
+    from . import reel_council, reel_decision, reel_revision, reel_script, reel_standards
+    review = reel_decision.needs_domain_review(draft)
+    local = not review and not draft.get("revision_checked") and reel_revision.flags(draft)
     key = reel_checkpoint.fingerprint(material, cfg)
     if local:
         key = reel_checkpoint.digest([key, "revision-speaker-proof-v7"])
@@ -216,7 +217,11 @@ def replace_pending(path, draft, issue_number, cfg):
         return draft["repair_stopped"]
     retry = dict(topic, script_redo=int(topic.get("script_redo") or 0) + 1,
                  _previous_cost=costs.merge(draft.get("cost_script_previous"), draft.get("cost_script")))
-    if local:
+    if review:
+        retry["_prior_lines"] = reel_script.editable_lines(draft["script"])
+        retry["_story_feedback"] = [reel_standards.PURPOSE_NOTE,
+            "افحص الترجمة والاختصاص ولا تكرر الهوك. قدّم الجواب الأول بعد سياق موجز وحافظ على القيود."]
+    elif local:
         retry["_local_parent"] = draft
     elif issues := reel_council.story_repairs(draft.get("script") or {}):
         retry["_prior_lines"] = reel_script.editable_lines(draft["script"])
