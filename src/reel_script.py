@@ -2364,6 +2364,8 @@ def finish_review(draft, cfg, client=None, hook_deps=None):
             from . import reel_council
             reel_council.align_hook(draft)
     if draft.get("decision_pass"):
+        from . import reel_decision
+        reel_decision.refresh_timing(draft, cfg)
         timing_notes = [row["message"] for row in draft.get("decision_findings", [])
                         if row["severity"] == "warning"]
     else:

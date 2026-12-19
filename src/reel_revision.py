@@ -272,10 +272,10 @@ def _question_edits(ask, model, script, allowed, pair, base, rows, cfg):
         if i == pair or scene.get("role") == "context":
             continue
         if i == 1:
-            hint = "سمّ الموضوع في سؤال يجيب عنه شاهد الافتتاح حرفيًا وبحدود ما يثبته."
+            hint = "سمّ الموضوع في سؤال مباشر عن فعل محدد يجيب عنه شاهد الافتتاح حرفيًا وبحدود ما يثبته."
             anchor = script["hook_quote"]
         elif scene["kind"] == "question":
-            hint = "سؤال عن أثر مفتوح على الناس دون تعميم أو استحقاق أو تسليم مفترض."
+            hint = "سؤال عن أثر ملموس لم يُحسم يخص هذا الحدث وحده دون تعميم أو استحقاق أو تسليم مفترض."
             anchor = "السياق الموثق"
         else:
             hint = "سؤال قصير بصيغة الغائب عن تجربة الشاهد وحده بصفته المثبتة. لا تخاطبه كأنك أجريت المقابلة."
@@ -600,5 +600,6 @@ def pending(old, did, cfg, topic, data):
             if not old_art.get("brief") and reel_cartoon.neutral_candidate(old_art):
                 repaired["hook_cartoon"] = old_art
             reel_cartoon.plan(repaired, cfg)
+    reel_decision.refresh_timing(repaired, cfg)
     repaired.update(usage)
     return repaired
