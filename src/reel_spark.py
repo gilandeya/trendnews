@@ -35,6 +35,20 @@ def _ease(u: float) -> float:
     return 1 - (1 - u) ** 3
 
 
+def edge_times(seconds: float, fade: float, cfg, *, enter: bool, exit: bool) -> dict | None:
+    """Keep the point and line outside the scene crossfade, within existing media time."""
+    sc = spark_cfg(cfg)
+    if not sc or not (enter or exit):
+        return None
+    duration = float(cfg.path("reel.render.panel.lux.blink_seconds") or 0)
+    if duration <= 0 or seconds - (enter + exit) * (fade + duration) < float(sc.get("min_hold", 0.5)):
+        return None
+    start = fade if enter else 0.0
+    end = seconds - fade if exit else seconds
+    return {"fly0": start, "open0": start, "full": start + duration if enter else start,
+            "close0": end - duration if exit else end, "closed": end, "gone": end, "edge": True}
+
+
 def spark_times(seconds: float, gate: dict | None, cfg) -> dict | None:
     """(دالة خالصة) أزمنة الحركة بثواني المقطع: fly0 بدء الطيران، open0 بدء الشعاع (= أول الصوت)، full اكتمال الانفتاح، close0 بدء
     الانطواء، closed انطواؤه إلى نقطة (= آخر الصوت)، gone انطفاء النقطتين بعد عودتهما. بلا بوابة: الكلام بين lead_seconds وclip_tail_seconds.
@@ -268,6 +282,9 @@ def build(k: int, seconds: float, times: dict, frame: tuple, origin: tuple, targ
             v = 1 - (t - times["close0"]) / max(times["closed"] - times["close0"], 1e-6)
         else:
             return None, None
+        if times.get("edge"):
+            # Hold the dot for two frames at 30 fps. The same mask runs backwards on exit.
+            v = max(0.0, (v - 0.15) / 0.85)
         win, br = spark_rects(v, frame, bar, band, cfg)
         if band_img is not None:
             x0, y0, x1, y1 = (int(round(q)) for q in br)
@@ -278,7 +295,13 @@ def build(k: int, seconds: float, times: dict, frame: tuple, origin: tuple, targ
         _glow_rect(img, win, gold, 0.95, edge_w)
         _glow_rect(img, br, gold, 0.8 * glow + 0.2, max(edge_w - 1, 1))
         # النجمتان تذوبان في الشعاعين كلما انفتحا
-        if glow > 0.02:
+        if times.get("edge"):
+            from PIL import ImageDraw
+            if win[3] - win[1] <= float(sc.get("beam_px", 4)):
+                radius = max(2 * edge_w, int(sc.get("beam_px", 4)))
+                x, y = c1
+                ImageDraw.Draw(img).ellipse((x - radius, y - radius, x + radius, y + radius), fill=gold)
+        elif glow > 0.02:
             _paste_star(img, c1, r1 * (0.6 + 0.4 * glow), glow, sun, rays)
             _paste_star(img, c2, r1 * (0.5 + 0.5 * glow), glow, sun, rays)
         return img, _mask(win, frame, base)
