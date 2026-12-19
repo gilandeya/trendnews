@@ -1,0 +1,630 @@
+{
+  "id": "d3291b3c93ee",
+  "created_at": "2026-12-19T07:34:34.697418+00:00",
+  "status": "pending",
+  "origin": "analysis",
+  "format": "reel",
+  "script_status": "ready",
+  "title": "تجاوز الكونغرس فيتو ترامب بشأن ملفات إبستين",
+  "event": "تجاوز الكونغرس فيتو ترامب بشأن ملفات إبستين",
+  "tier": 5,
+  "blocs": [
+    "arabic",
+    "english",
+    "french",
+    "russian",
+    "turkish"
+  ],
+  "channels": [
+    "BBC News",
+    "BFMTV",
+    "CNN",
+    "CNN Türk",
+    "SÖZCÜ",
+    "Дождь",
+    "Настоящее Время",
+    "الجزيرة",
+    "الميادين"
+  ],
+  "agreement": "",
+  "score": 0,
+  "warnings": [
+    "✏️ صيغ السؤال 1 ليتصل بالسياق: كان «ما المسار القانوني المتوقع لملفات إبستين بعد سريان القانون؟» صار «ما المسار القانوني المتوقع للملفات بعد سريان هذا القانون؟»",
+    "✏️ صيغ سؤال الهوك: كان «ما مصير ملفات إبستين بعد تجاوز الفيتو؟» صار «هل يعني تجاوز الكونغرس فيتو ترامب نشر ملفات إبستين فعلًا؟»",
+    "أول مصدر عند 19.9 ث.",
+    "أول إجابة عند 19.9 ث ضمن الوقت المقبول."
+  ],
+  "run_date": "2026-12-19",
+  "topic_date": "2026-12-19",
+  "arabic": {
+    "post_title": "ما مصير ملفات إبستين بعد تجاوز الفيتو؟",
+    "urgent": false,
+    "category": "تحليل"
+  },
+  "source": {
+    "link": "",
+    "publishers": [
+      "BBC News",
+      "BFMTV",
+      "CNN",
+      "CNN Türk",
+      "SÖZCÜ",
+      "Дождь",
+      "Настоящее Время",
+      "الجزيرة",
+      "الميادين"
+    ]
+  },
+  "source_videos": [],
+  "meta_topic_id": "defa06cb2595",
+  "meta_issue": null,
+  "hook_pick": 3,
+  "cost_qa": {
+    "claude": {
+      "claude-haiku-5-5": 0.00396,
+      "claude-sonnet-5": 0.0351,
+      "claude-opus-5-5": 0.02573
+    },
+    "gemini": 0.7783,
+    "proxy_bytes": 20955259
+  },
+  "editorial_date": "2026-12-19",
+  "editorial_note": "",
+  "clip_audit": {
+    "error": "",
+    "rows": [],
+    "library": 2
+  },
+  "speaker_identities": {
+    "f31ceb1b180b": {
+      "original": "Romuald Sciora",
+      "arabic": "روموالد سيورا",
+      "source": "chyron",
+      "role": "باحث ومدير مرصد الولايات المتحدة بمعهد إيريس",
+      "decision": "sound"
+    },
+    "1075d4c644b8": {
+      "original": "Yunus Paksoy",
+      "arabic": "يونس باكسوي",
+      "source": "chyron",
+      "role": "مراسل CNN Türk في الولايات المتحدة",
+      "decision": "sound"
+    }
+  },
+  "event_review": {
+    "status": "reported",
+    "sources": [
+      {
+        "video_id": "WS9roo8_NtM",
+        "channel": "BFMTV",
+        "published": "2026-12-18T14:37:39Z"
+      },
+      {
+        "video_id": "iOs13dmogQg",
+        "channel": "BBC News",
+        "published": "2026-12-18T19:42:17Z"
+      },
+      {
+        "video_id": "sTPJwqP004k",
+        "channel": "CNN Türk",
+        "published": "2026-12-18T18:00:05Z"
+      }
+    ],
+    "note": ""
+  },
+  "headlines": [
+    "هل يعني تجاوز الكونغرس فيتو ترامب نشر ملفات إبستين فعلًا؟"
+  ],
+  "headline_selected": 0,
+  "names_audit": [
+    {
+      "arabic": "دونالد ترامب",
+      "latin": "Donald Trump"
+    },
+    {
+      "arabic": "جيفري إبستين",
+      "latin": "Epstein"
+    }
+  ],
+  "script": {
+    "version": 2,
+    "narrator": "female",
+    "title": "هل يعني تجاوز الكونغرس فيتو ترامب نشر ملفات إبستين فعلًا؟",
+    "question": "هل تصمد إرادة الكونغرس أمام سنوات من التقاضي، حتى تُنشر أسماء الملفات؟",
+    "event": "",
+    "scenes": [
+      {
+        "kind": "title_card",
+        "text": "هل يعني تجاوز الكونغرس فيتو ترامب نشر ملفات إبستين فعلًا؟"
+      },
+      {
+        "kind": "narration",
+        "role": "context",
+        "text": "في 17 ديسمبر، صوّت الكونغرس الأمريكي لتجاوز فيتو الرئيس دونالد ترامب على قانون يلزم وزارة العدل بنشر مزيد من ملفات جيفري إبستين."
+      },
+      {
+        "kind": "narration",
+        "role": "question",
+        "qrole": "",
+        "q": 0,
+        "text": "ما المسار القانوني المتوقع للملفات بعد سريان هذا القانون؟"
+      },
+      {
+        "kind": "clip",
+        "point_id": "f31ceb1b180b",
+        "q": 0,
+        "stance": "",
+        "angle": "",
+        "repeats": false,
+        "video_url": "https://www.youtube.com/watch?v=WS9roo8_NtM",
+        "start": 255.7,
+        "end": 281.2,
+        "speaker_name": "روموالد سيورا",
+        "speaker_role": "باحث ومدير مرصد الولايات المتحدة بمعهد إيريس",
+        "speaker_verified": true,
+        "speaker_verified_from": "gemini",
+        "speaker_name_latin": "Romuald Sciora",
+        "channel_display": "بي إف إم تي في",
+        "channel_original": "BFMTV",
+        "quote_arabic": "سيسمح هذا القانون للقضاة الفدراليين بإلزام وزارة العدل الأمريكية بنشر الملفات. وبالتأكيد سترفض الوزارة ذلك، لكن ملاحقات قضائية ستُرفع ضد الحكومة وقد تصل القضية إلى المحكمة العليا الأمريكية، وبالتالي لن نحصل على كامل الوثائق غدًا، لكن المؤكد أننا سنحصل عليها عاجلًا أم آجلًا.",
+        "quote_original": "Cette loi va permettre que des juges fédéraux exigent de la part du département de la Justice, du ministère de la Justice des États-Unis, de rendre public ce dossier. Bien évidemment, le département va refuser, néanmoins des poursuites pourront être engagées contre le gouvernement, et l'affaire pourra aller jusqu'à la Cour suprême. Donc on ne va pas demain avoir l'entièreté des dossiers sur nos iPhones, par contre il est certain que nous les aurons tôt ou tard.",
+        "language": "fr",
+        "video_published": "2026-12-18T14:37:39Z",
+        "relay": "",
+        "relay_source": "",
+        "exclusive": true,
+        "speaker_name_locked": "Romuald Sciora",
+        "speaker_original_only": ""
+      },
+      {
+        "kind": "clip",
+        "point_id": "1075d4c644b8",
+        "q": 0,
+        "stance": "",
+        "angle": "",
+        "repeats": false,
+        "video_url": "https://www.youtube.com/watch?v=sTPJwqP004k",
+        "start": 611.0,
+        "end": 628.0,
+        "speaker_name": "يونس باكسوي",
+        "speaker_role": "مراسل CNN Türk في الولايات المتحدة",
+        "speaker_verified": true,
+        "speaker_verified_from": "gemini",
+        "speaker_name_latin": "Yunus Paksoy",
+        "channel_display": "سي إن إن ترك",
+        "channel_original": "CNN Türk",
+        "quote_arabic": "نرى أن هذا القانون سيتنقل بين المحاكم؛ محكمة ابتدائية ثم عليا ثم استئناف ثم المحكمة الدستورية. ترامب سيأخذ هذا الملف إلى أبعد مدى ممكن قضائيًا، ولهذا لا يبدو قلقًا كثيرًا.",
+        "quote_original": "Bu yasanın biz mahkemeler, mahkeme mahkeme dolaşacağını görüyoruz. Yani alt mahkeme, üst mahkeme, temyiz, Anayasa Mahkemesi... Yani götürebildiği kadar Trump bunu götürecek. Ondan dolayı da çok da endişeli görünmüyor.",
+        "language": "tr",
+        "video_published": "2026-12-18T18:00:05Z",
+        "relay": "",
+        "relay_source": "",
+        "exclusive": true,
+        "speaker_name_locked": "Yunus Paksoy",
+        "speaker_original_only": ""
+      },
+      {
+        "kind": "question",
+        "text": "هل تصمد إرادة الكونغرس أمام سنوات من التقاضي، حتى تُنشر أسماء الملفات؟"
+      },
+      {
+        "kind": "outro"
+      }
+    ],
+    "trimmed": [],
+    "hook_quote": "لن نحصل على كامل الوثائق غدًا، لكن المؤكد أننا سنحصل عليها عاجلًا أم آجلًا",
+    "narrator_voices": [
+      {
+        "id": "s7VusoUfleDWGRQNqsF6",
+        "name": "Woman2",
+        "gender": "female"
+      },
+      {
+        "id": "imSStoespHEDicyPMZ3i",
+        "name": "Man2",
+        "gender": "male"
+      }
+    ]
+  },
+  "editor_review": {
+    "at": "2026-12-19T07:34:46.456617+00:00",
+    "applied": [],
+    "notes": [],
+    "error": null,
+    "searches": 0,
+    "search_skipped": null,
+    "speaker_unresolved": []
+  },
+  "decision_findings": [
+    {
+      "code": "first_source",
+      "message": "أول مصدر عند 19.9 ث.",
+      "severity": "warning",
+      "seconds": 19.907843,
+      "target": 8.0
+    },
+    {
+      "code": "first_answer",
+      "message": "أول إجابة عند 19.9 ث ضمن الوقت المقبول.",
+      "severity": "warning",
+      "seconds": 19.907843,
+      "target": 15.0,
+      "limit": 25.0
+    }
+  ],
+  "decision_pass": 1,
+  "script_pauses": [
+    {
+      "scene": 1,
+      "before": "في 17 ديسمبر صوّت الكونغرس الأمريكي لتجاوز فيتو الرئيس دونالد ترامب على قانون يلزم وزارة العدل بنشر مزيد من ملفات جيفري إبستين.",
+      "after": "في 17 ديسمبر، صوّت الكونغرس الأمريكي لتجاوز فيتو الرئيس دونالد ترامب على قانون يلزم وزارة العدل بنشر مزيد من ملفات جيفري إبستين."
+    },
+    {
+      "scene": 5,
+      "before": "هل تصمد إرادة الكونغرس أمام سنوات من التقاضي حتى تُنشر أسماء الملفات؟",
+      "after": "هل تصمد إرادة الكونغرس أمام سنوات من التقاضي، حتى تُنشر أسماء الملفات؟"
+    }
+  ],
+  "reel_quote": {
+    "status": "ready",
+    "tried": [
+      {
+        "name": "ماكس فيبر",
+        "lang": "ar",
+        "reason": "لا صفحة"
+      },
+      {
+        "name": "ماكس فيبر",
+        "lang": "en",
+        "reason": "لم يجد النموذج جملة تناسب"
+      },
+      {
+        "name": "ميشيل فوكو",
+        "lang": "en",
+        "reason": "طول الاقتباس 37 كلمة خارج الحد"
+      },
+      {
+        "name": "ألكسيس دي توكفيل",
+        "lang": "ar",
+        "reason": "لا صفحة"
+      },
+      {
+        "name": "ألكسيس دي توكفيل",
+        "lang": "en",
+        "reason": "لم يجد النموذج جملة تناسب"
+      },
+      {
+        "name": "صن تزو",
+        "lang": "ar",
+        "reason": "لا صفحة"
+      },
+      {
+        "name": "صن تزو",
+        "lang": "en",
+        "reason": "طول الاقتباس 1 كلمة خارج الحد"
+      }
+    ],
+    "candidates": 3,
+    "speaker_ar": "مونتسكيو",
+    "speaker_en": "Montesquieu",
+    "url": "https://en.wikiquote.org/wiki/Montesquieu",
+    "why": "تجاوز الكونغرس الأمريكي فيتو الرئيس ترامب مثال مباشر على سلطة توقف سلطة، أي التوازن بين التشريع والتنفيذ الذي يحسم مصير نشر ملفات إبستين.",
+    "quote": "To prevent this abuse, it is necessary that, by the arrangement of things, power shall stop power.",
+    "text_ar": "لمنع هذا التعسف، لا بد أن تكون الأمور مرتبة بحيث توقف السلطةُ السلطةَ.",
+    "lang": "en",
+    "fit": 3
+  },
+  "hook_cartoon": {
+    "status": "none",
+    "idea_ar": "الكونغرس الأمريكي يمسك طرف حبل مربوط بصندوق ملفات إبستين، وترامب يمسك الطرف الآخر ويشده نحوه، بينما الصندوق معلق في منتصف المسافة فوق بوابة محكمة ترمز لمسار قضائي طويل، في توتر لا يحسم من يفوز بالملفات",
+    "basis_ar": "الإجابتان 1 و2 تصفان القانون كبداية مسار قضائي طويل متجاذب بين وزارة العدل/ترامب من جهة والقضاء من جهة أخرى، لا نشرًا فوريًا للملفات",
+    "prompt_en": "A political cartoon scene: on the left side, a building facade representing the US Congress (with 'US Capitol' dome silhouette, no text) holds one end of a thick rope. On the right side, Donald Trump, recognizable caricature, in a formal suit, grips the other end of the same rope, pulling it taut with effort, facial expression determined but not panicked. In the center, suspended mid-air by the rope's tension, a closed cardboard box labeled only by a simple plain folder icon (no text, no numbers) representing the Epstein files, neither side winning, the box hanging stuck in the middle. Behind the box, in the background center, a small classical courthouse building with columns, representing the judicial path the files must travel through. No other symbols, no text, no arrows, no clouds, no gears. Clean minimalist editorial cartoon style, muted serious newspaper color palette.",
+    "relations": [
+      {
+        "a_ar": "الكونغرس الأمريكي",
+        "verb_ar": "يشد الحبل مع",
+        "b_ar": "ترامب",
+        "basis": [
+          1,
+          2
+        ],
+        "accusatory": false
+      },
+      {
+        "a_ar": "صندوق ملفات إبستين",
+        "verb_ar": "معلق متوترًا بين",
+        "b_ar": "ترامب والكونغرس",
+        "basis": [
+          1,
+          2
+        ],
+        "accusatory": false
+      },
+      {
+        "a_ar": "صندوق ملفات إبستين",
+        "verb_ar": "مساره يمر عبر",
+        "b_ar": "مبنى المحكمة",
+        "basis": [
+          1,
+          2
+        ],
+        "accusatory": false
+      }
+    ],
+    "model": "gemini-3.1-flash-image",
+    "scene_pieces": [
+      {
+        "name_ar": "الكونغرس الأمريكي",
+        "element_en": "Congress building holding one end of a rope",
+        "trigger_ar": "الكونغرس",
+        "enter": "left",
+        "z": 2
+      },
+      {
+        "name_ar": "ترامب",
+        "element_en": "Donald Trump gripping the other end of the rope, pulling",
+        "trigger_ar": "ترامب",
+        "enter": "right",
+        "z": 3
+      },
+      {
+        "name_ar": "صندوق ملفات إبستين",
+        "element_en": "closed box representing Epstein files suspended by the rope",
+        "trigger_ar": "إبستين",
+        "enter": "bottom",
+        "z": 1
+      },
+      {
+        "name_ar": "مبنى المحكمة",
+        "element_en": "small courthouse building in the background behind the suspended box",
+        "trigger_ar": "نشر",
+        "enter": "bottom",
+        "z": 0
+      }
+    ],
+    "reading": {
+      "reading": "رجل بشعر أشقر وبذلة (يشبه بملامحه ترامب) يشد حبلًا في لعبة شد الحبل ضد مبنى الكابيتول (الكونغرس)، وصندوق كرتوني مربوط في منتصف الحبل، ويبدو الرجل يسحب الصندوق نحوه متقدمًا على المبنى.",
+      "unknown": "ما بداخل الصندوق، ودلالة مبنى آخر يشبه معبدًا في الخلفية، وما الذي يمثله الصراع تحديدًا",
+      "verdict": "contradicts",
+      "reason": "لم تُثبت مطابقة أدوار الأطراف للمادة. الفكرة تصور توترًا غير محسوم بين ترامب والكونغرس حول الصندوق المعلق في المنتصف دون أن يتقدم أحدهما، لكن المشاهد يرى ترامب يتقدم ويسحب الصندوق نحوه متفوقًا على الكونغرس، وهو عكس المقصود الذي يفترض شد حبل متكافئ لا يحسم فائزًا.",
+      "direction": "reversed",
+      "attempts": 1
+    },
+    "cost_usd": 0.0887,
+    "error": "استُبعد الرسم قبل فصل الطبقات لعدم إثبات مطابقته للمادة. لم تُثبت مطابقة أدوار الأطراف للمادة. الفكرة تصور توترًا غير محسوم بين ترامب والكونغرس حول الصندوق المعلق في المنتصف دون أن يتقدم أحدهما، لكن المشاهد يرى ترامب يتقدم ويسحب الصندوق نحوه متفوقًا على الكونغرس، وهو عكس المقصود الذي يفترض شد حبل متكافئ لا يحسم فائزًا."
+  },
+  "reel_bg": {
+    "url": "https://factjo.com/storage/articles/WyqS6TkecBcgXwDAfUHjrrNrLl9Iqi2tYV3fxt0q.webp",
+    "kind": "news_photo",
+    "publisher": "الحقيقة الدولية",
+    "shows": "تمثالان برونزيان لترامب وإبستين يتشابكان بالأيدي أمام مبنى الكابيتول الأمريكي في واشنطن",
+    "crop": [
+      0.0,
+      0.0,
+      1.0,
+      0.8
+    ],
+    "text_checked": true,
+    "judged": true
+  },
+  "hook_candidates": [
+    {
+      "video_id": "WCrHWAbY2UE",
+      "title": "House overrides Trump’s Epstein bill veto: CNN’s first reactions",
+      "channel": "CNN",
+      "views": 4373876,
+      "duration": 697,
+      "published": "2026-12-17T16:30:50Z",
+      "views_per_hour": 111824.4
+    },
+    {
+      "video_id": "XmSv1D4y4z4",
+      "title": "‘The Trump era is done’: Ex-allies slam Trump over Epstein veto",
+      "channel": "CNN",
+      "views": 1094659,
+      "duration": 626,
+      "published": "2026-12-19T01:09:01Z",
+      "views_per_hour": 168996.3
+    },
+    {
+      "video_id": "TDzUpiWIXTY",
+      "title": "'Slap in the face to survivors': Bipartisan fury as lawmakers vow to Override Trump's Epstein veto",
+      "channel": "The No Cap Press [America]",
+      "views": 10,
+      "duration": 288,
+      "published": "2026-12-17T12:00:21Z",
+      "views_per_hour": 0.2
+    },
+    {
+      "video_id": "UIWQvNb9Ie4",
+      "title": "Trump says he ‘expected’ override of Epstein files bill veto",
+      "channel": "NBC News",
+      "views": 98743,
+      "duration": 56,
+      "published": "2026-12-19T00:36:42Z",
+      "views_per_hour": 14050.3
+    },
+    {
+      "video_id": "VOpYxEg5TUY",
+      "title": "Senate votes to override Trump's veto of bipartisan Epstein bill | Special Report",
+      "channel": "CBS News",
+      "views": 480843,
+      "duration": 452,
+      "published": "2026-12-17T19:08:12Z",
+      "views_per_hour": 13172.8
+    },
+    {
+      "video_id": "FGBQSeBGmVs",
+      "title": "BREAKING: Senate and House override Trump's veto of Epstein files bill",
+      "channel": "NBC News",
+      "views": 302422,
+      "duration": 734,
+      "published": "2026-12-17T19:43:06Z",
+      "views_per_hour": 8419.0
+    },
+    {
+      "video_id": "I7YaLSmvqfQ",
+      "title": "Details on House and Senate override of Trump veto on Epstein files bill",
+      "channel": "CBS News",
+      "views": 239236,
+      "duration": 386,
+      "published": "2026-12-17T19:44:07Z",
+      "views_per_hour": 6663.2
+    }
+  ],
+  "hook_search": {
+    "attempts": [
+      {
+        "broad": false,
+        "window": [
+          "2026-12-17T00:00:00Z",
+          "2026-12-21T00:00:00Z"
+        ],
+        "queries": [
+          {
+            "query": "مبنى الكونغرس الأمريكي واشنطن تصويت",
+            "raw": 26,
+            "channel_ok": 0
+          },
+          {
+            "query": "Congress vote Epstein files release crowd reporters",
+            "raw": 10,
+            "channel_ok": 1
+          },
+          {
+            "query": "Epstein survivors press conference Capitol Hill",
+            "raw": 17,
+            "channel_ok": 2
+          }
+        ],
+        "duration_ok": 3,
+        "judged_ok": 3,
+        "rejected_channels": [
+          "DWS News",
+          "Trend Zoom - تريند زووم",
+          "خارج العنوان",
+          "Awoken With Aulden",
+          "KOMO News",
+          "GBS",
+          "Collin Ostrander",
+          "The Daily World"
+        ]
+      },
+      {
+        "broad": "footage",
+        "window": [
+          "2026-12-15T00:00:00Z",
+          "2026-12-22T00:00:00Z"
+        ],
+        "queries": [
+          {
+            "query": "تصويت الكونغرس تجاوز فيتو ترامب إبستين",
+            "raw": 0,
+            "channel_ok": 0
+          },
+          {
+            "query": "Congress Epstein files veto override vote footage",
+            "raw": 30,
+            "channel_ok": 5
+          },
+          {
+            "query": "Congress vote Epstein files Trump veto press conference",
+            "raw": 30,
+            "channel_ok": 11
+          }
+        ],
+        "duration_ok": 15,
+        "judged_ok": 15,
+        "rejected_channels": [
+          "CBS Detroit",
+          "CBS Boston",
+          "WFXR NEWS",
+          "KTLA 5",
+          "First Alert 6",
+          "NeoDev",
+          "KGET News",
+          "Atlanta News First"
+        ],
+        "footage": true
+      }
+    ],
+    "gemini_vet": {
+      "checked": 3,
+      "ok": 0,
+      "rejected": [
+        {
+          "video_id": "WCrHWAbY2UE",
+          "reason": "الفيديو عبارة عن تغطية استوديو ومراسل يتحدث طوال الوقت، ولقطات قاعة الكونغرس معروضة فقط كنافذة صغيرة داخل شاشة مقسمة ولا توجد لقطة ميدانية تملأ الإطار."
+        },
+        {
+          "video_id": "XmSv1D4y4z4",
+          "reason": "الفيديو عبارة عن حوار أستوديو إخباري ومقابلات وكلمات سياسية على منصات المؤتمرات، ولا يحتوي على لقطات ميدانية حقيقية للكونغرس أو أماكن الحدث خالية من المتحدثين و"
+        },
+        {
+          "video_id": "TDzUpiWIXTY",
+          "reason": "الفيديو عبارة عن مقاطع سيلفي وتصريحات شخصية لنواب يتحدثون مباشرة إلى الكاميرا، ولا يتضمن أي لقطات ميدانية أو مشاهد عامة خالية من المتحدثين."
+        }
+      ],
+      "errors": 0,
+      "cost": 0.0489
+    },
+    "footage_vet": {
+      "checked": 4,
+      "ok": 0,
+      "rejected": [
+        {
+          "video_id": "UIWQvNb9Ie4",
+          "reason": "الفيديو يقتصر بالكامل على حديث دونالد ترامب للصحفيين دون أي لقطات ميدانية."
+        },
+        {
+          "video_id": "VOpYxEg5TUY",
+          "reason": "الفيديو عبارة عن تغطية خاصة من الأستوديو تعتمد على شاشات منقسمة مع المذيع والمراسلين وصور ثابتة، دون وجود لقطة ميدانية كاملة الإطار وخالية من عناصر الأستوديو لم"
+        },
+        {
+          "video_id": "FGBQSeBGmVs",
+          "reason": "الفيديو عبارة عن تغطية إخبارية داخل الاستوديو ومداخلات للمراسلين، وتتخلله لقطات لقاعة مجلس الشيوخ مع تغطية نصية إخبارية كبيرة تملأ الشاشة ودون وجود مشاهد ميداني"
+        },
+        {
+          "video_id": "I7YaLSmvqfQ",
+          "reason": "الفيديو مقتصر على تغطية الأستوديو والمراسلة وكلمات النواب داخل قاعة الكونغرس وصور أرشيفية ثابتة دون لقطات ميدانية."
+        }
+      ],
+      "errors": 0,
+      "cost": 0.0503
+    },
+    "picked": [
+      "WCrHWAbY2UE",
+      "XmSv1D4y4z4",
+      "TDzUpiWIXTY",
+      "UIWQvNb9Ie4",
+      "VOpYxEg5TUY",
+      "FGBQSeBGmVs",
+      "I7YaLSmvqfQ"
+    ]
+  },
+  "broll_plan": [
+    {
+      "scene": 1,
+      "sentence": 0,
+      "text": "في 17 ديسمبر، صوّت الكونغرس الأمريكي لتجاوز فيتو الرئيس دونالد ترامب على قانون يلزم وزارة العدل بنشر مزيد من ملفات جيفري إبستين.",
+      "visual": ""
+    },
+    {
+      "scene": 2,
+      "sentence": 0,
+      "text": "ما المسار القانوني المتوقع للملفات بعد سريان هذا القانون؟",
+      "visual": ""
+    }
+  ],
+  "cost_script": {
+    "claude": {
+      "claude-haiku-5-5": 0.0025,
+      "claude-opus-5": 0.18739,
+      "claude-sonnet-5": 0.28471,
+      "claude-opus-5-5": 0.00672
+    },
+    "gemini": 0.1879
+  },
+  "review_issue": 2240,
+  "stage2_issue": 2240
+}
