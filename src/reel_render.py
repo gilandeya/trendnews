@@ -28,7 +28,7 @@ from typing import Any, Callable
 from PIL import Image, ImageDraw
 
 from . import imaging, notify, reel_bgtrack, reel_broll, reel_clash, reel_clips, reel_figures, reel_hook_search, reel_map, reel_quality, reel_script, reel_spark, store, tts
-from . import gemini_speakers as gemini_speakers_mod
+from . import gemini_speakers as gemini_speakers_mod, reel_director
 from .config import MUSIC_DIR, REELS_DIR, load_config
 
 log = logging.getLogger("trendnews.reel_render")
@@ -1697,6 +1697,7 @@ class Deps:
     figure_faces: Callable[[Any], list] | None = None
     figure_judge: Callable[[Any, dict, Any], dict] | None = None
     inspect_final: Callable[[Path], dict] | None = None
+    speech_level: Callable[[Path], float | None] | None = None
 
     def resolved(self, cfg) -> "Deps":
         # جلسة واحدة للتركيب كله كالجمع (R8)؛ تُنشأ عند أول جلب لا عند الاستيراد
@@ -1760,6 +1761,7 @@ class Deps:
             diacritize=self.diacritize or (lambda text: tts.diacritize_full(text, cfg)),
             run=self.run or (lambda cmd: _run(cmd, timeout)),
             probe=self.probe or probe_duration,
+            speech_level=self.speech_level or ((lambda p: reel_quality.speech_level(p, timeout)) if real else None),
             inspect_final=self.inspect_final or (lambda path: reel_quality.inspect_mp4(path, timeout)),
             load_points=self.load_points or points,
             faces=self.faces or _detect_faces,
@@ -3292,17 +3294,18 @@ def pick_music(draft: dict, cfg) -> str | None:
     return files[(files.index(last) + 1) % len(files)] if last in files else files[0]
 
 
-def _music_mix(cfg, music: Path, seconds: float) -> tuple[list[str], str]:
+def _music_mix(cfg, music: Path, seconds: float, bed_lufs=None) -> tuple[list[str], str]:
     """(مدخل المقطوعة، مرشحات الصوت في filter_complex). المرشحات مطابقة للمزج الذي سمعه صاحب المشروع: الموسيقى
     loudnorm إلى bed_lufs بظهور/اختفاء تدريجيين، ومفتاح الضغط الجانبي هو نسخة من الصوت فتنخفض تحت أي كلام، ثم المزج
     فـloudnorm النهائي كما كان. -stream_loop -1 يكرّر المقطوعة إن كان الريل أطول منها، وamix duration=first يقصّ الصوت
     بطول الفيديو (الصوت الأصلي هو الأول)."""
     m = cfg.path("reel.music")
+    bed_lufs = m["bed_lufs"] if bed_lufs is None else bed_lufs
     dk = m["duck"]
     fade_out = float(m["fade_out"])
     start = max(seconds - fade_out, 0.0)
     rate = cfg.path("reel.render.audio_rate", 48000)
-    audio = (f"[2:a]aresample={rate},aformat=channel_layouts=stereo,loudnorm=I={m['bed_lufs']}:TP=-3:LRA=11,"
+    audio = (f"[2:a]aresample={rate},aformat=channel_layouts=stereo,loudnorm=I={bed_lufs}:TP=-3:LRA=11,"
              f"afade=t=in:d={m['fade_in']},afade=t=out:st={_fmt(start)}:d={m['fade_out']}[music];"
              f"[0:a]asplit=2[voice][key];"
              f"[music][key]sidechaincompress=threshold={dk['threshold']}:ratio={dk['ratio']}:attack={dk['attack']}:"
@@ -3327,7 +3330,7 @@ def quote_layout(cfg, text: str) -> list[dict]:
     p = _Pen(cfg, [], transparent=True)
     big, small = (int(v) for v in cfg.path("reel.render.sizes.quote"))
     path, weight = p.face(text, "body")
-    limit = p.max_w - 4        # هامش لفرق الحبر عن التقدّم فلا يتجاوز الحبر max_w
+    limit = min(p.max_w, int(cfg.path("reel.render.panel.frame.width", p.max_w)) - 48) - 4  # هامش لفرق الحبر عن التقدّم فلا يتجاوز الحبر max_w
 
     def width(s: str, size: int) -> int:
         return imaging.measure(p.d, s, imaging.load_font(path, size, weight))[0]
@@ -3356,6 +3359,13 @@ def quote_layout(cfg, text: str) -> list[dict]:
             cur = []
     if cur:
         lines.append({"words": cur, "size": big})
+    # Keep sentence boundaries and word timings, but repair an isolated last word.
+    for prev, line in zip(lines, lines[1:]):
+        if len(line["words"]) == 1 and len(prev["words"]) >= 3 and prev["words"][-1][-1] not in (marks or ""):
+            pair = [prev["words"][-1], *line["words"]]
+            if width(" ".join(pair), line["size"]) <= limit:
+                prev["words"].pop()
+                line["words"] = pair
     for ln in lines:
         ln["width"] = width(" ".join(ln["words"]), ln["size"])
     return lines
@@ -3378,8 +3388,10 @@ def frame_quote_state(cfg, layout: list[dict], line: int, shown: int) -> Image.I
     top = band_top(cfg)
     lh = int(int(cfg.path("reel.render.sizes.quote")[0]) * float(cfg.path("reel.render.fonts.line_factor", 1.62)))
     box_h = lh + 36
-    by = top - 24 - box_h
-    p.d.rectangle((p.x0 - 24, by, p.x1 + 24, by + box_h), fill=(8, 14, 28, 175))
+    panel = cfg.path("reel.render.panel.frame") or {}
+    by = min(top, panel.get("top", 0) + panel.get("height", top)) - 24 - box_h
+    half = min(p.cx - p.x0 + 24, panel.get("width", p.w) // 2 - 8)
+    p.d.rectangle((p.cx - half, by, p.cx + half, by + box_h), fill=(8, 14, 28, 175))
     text = " ".join(ln["words"])
     path, weight = p.face(text, "body")
     font = imaging.load_font(path, size, weight)
@@ -4546,7 +4558,7 @@ def _speech(text: str, voice: str, cfg, deps: Deps, tmp: Path, tag: str) -> tupl
     latin_on = bool(cfg.path("reel.tts.latin_names.enabled")) and session is not None and session.multilingual()
     wavs, parts = [], []
     # ريل 1913: أسماء الأشخاص الأجنبية تُنطق برسمها الأصلي، و21/11: الأرقام بالكلمات؛ المعروض (parts أدناه) كما هو
-    from .reel_pronunciation import connected_speech, spoken_names
+    from .reel_pronunciation import connected_speech, pause_filter, spoken_names
     lines = []
     # لا يُستبدل طه بتهجئة لاتينية ولو أخطأ نموذج التشكيل في تصنيف الاسم.
     speech_nouns = [n for n in nouns or [] if "طه" not in tts.strip_tashkeel(n.get("text") or "").split()]
@@ -4576,13 +4588,27 @@ def _speech(text: str, voice: str, cfg, deps: Deps, tmp: Path, tag: str) -> tupl
                          getattr(deps, "speech_pauses", None) is not None)
         if natural_pause:
             measured = tmp / f"{tag}_{k}_unpadded.wav"
-            deps.run(_base("-i", str(mp3), "-af", filters, str(measured)))
-            duration = float(deps.probe(measured) or 0)
-            tail = _narration_silence_tail(measured, duration, cfg, deps)
-            if tail > silence + 0.01:
-                duration_filter = f"atrim=end={_fmt(duration - tail + silence)}"
-            else:
-                duration_filter = f"apad=pad_dur={_fmt(max(silence - tail, 0))}"
+            for attempt in range(2):
+                deps.run(_base("-i", str(mp3), "-af", filters, str(measured)))
+                duration = float(deps.probe(measured) or 0)
+                try:
+                    pauses = deps.speech_pauses(measured, cfg) or []
+                except (OSError, ValueError, TypeError, subprocess.SubprocessError):
+                    pauses = []
+                if not any(a <= .01 and b >= duration - .01 for a, b in pauses):
+                    break
+                if attempt:
+                    raise reel_quality.ReelQualityError(f"جملة الراوي {tag}/{k+1} صامتة بعد إعادة واحدة")
+                from .reel_audio_cache import refresh_sentence
+                token = refresh_sentence.set(True)
+                try:
+                    retry = deps.synthesize(spoken, voice)
+                finally:
+                    refresh_sentence.reset(token)
+                if not retry.get("ok") or not retry.get("audio"):
+                    raise reel_quality.ReelQualityError(f"تعذرت إعادة جملة الراوي الصامتة {tag}/{k+1}")
+                mp3.write_bytes(retry["audio"])
+            duration_filter = pause_filter(pauses, duration, silence)
             deps.run(_base("-i", str(measured), "-af", duration_filter, str(wav)))
         else:
             deps.run(_base("-i", str(mp3), "-af", filters + f",apad=pad_dur={silence}", str(wav)))
@@ -7043,19 +7069,22 @@ def _speaker_shots(clip, times, frames, cfg):
 
     follow = cfg.path("reel.render.crop.follow") or {}
     need = max(2, int(follow.get("confirm_samples", 2)))
-    if not follow.get("enabled") or not any(f["speaker_visible"] == "yes" for f in frames):
+    if not follow.get("enabled") or not any(
+            f["speaker_visible"] == "yes" or f.get("pane_left") is not None for f in frames):
         return []
     end = float(clip.get("seconds") or 0)
     cuts = [t for t in _follow_cuts(clip, _scene_cuts(clip["file"], cfg)) if 0 < t < end]
-    if not cuts:
-        return []
     samples = [(_scene_time(clip, t), f) for t, f in zip(times, frames)]
     if any(t is None for t, _ in samples):
         return []
     shots = []
     for start, stop in zip([0.0, *cuts], [*cuts, end]):
         group = [(t, f) for t, f in samples if start <= t < stop]
-        if not group or any(f["speaker_visible"] != "yes" for _, f in group):
+        pane = reel_director.split_focus(group, follow)
+        if pane:
+            shots.append((start, stop, *pane))
+            continue
+        if not cuts or not group or any(f["speaker_visible"] != "yes" for _, f in group):
             continue
         xs = [f.get("center_x") for _, f in group]
         if any(type(x) not in (int, float) or not 0 < x < 1 for x in xs):
@@ -7076,6 +7105,17 @@ def _mixed_screen_filter(w, h, shots, cfg):
     full = _split_screen_filter(w, h, cfg)
     if not shots:
         return full
+    panes = [shot for shot in shots if len(shot) == 5]
+    if panes:
+        normal = [shot for shot in shots if len(shot) == 3]
+        graph = [f"split={1+len(panes)}[basepane]" + "".join(f"[pane{i}]" for i in range(len(panes))),
+                 f"[basepane]{_mixed_screen_filter(w, h, normal, cfg)}[view0]"]
+        for i, shot in enumerate(panes):
+            graph.append(reel_director.split_filter(f"pane{i}", f"zoom{i}", shot, full))
+            on = f"gte(t,{_fmt(shot[0])})*lt(t,{_fmt(shot[1])})"
+            suffix = f"[view{i+1}]" if i+1 < len(panes) else ""
+            graph.append(f"[view{i}][zoom{i}]overlay=enable='{on}'{suffix}")
+        return ";".join(graph)
     intervals = [(f"gte(t,{_fmt(a)})*lt(t,{_fmt(b)})", x) for a, b, x in shots]
     enabled = "+".join(test for test, _ in intervals)
     center = "+".join(f"({test})*{x}" for test, x in intervals)
@@ -7326,6 +7366,28 @@ def _panel_scene(members: list[tuple[int, dict]], clips: dict, out: Path, cfg, d
     first_notes: list = []
     total = _panel_scene_once(members, clips, out, cfg, deps, tmp, speakers, first_notes, nar_bg, nar_plan, bg_start,
                               **_progress_kw(progress))
+    failed = {i: clips[i].pop("lost_shots") for i, _ in members if clips[i].get("lost_shots")}
+    if failed:
+        alt = out.with_name(out.stem + "_reframe" + out.suffix)
+        saved = {i: (clips[i].get("crop"), clips[i].get("speaker_shots")) for i, _ in members}
+        revised = []
+        try:
+            for i, bad in failed.items():
+                clips[i]["speaker_shots"] = [shot for shot in saved[i][1] if shot not in bad]
+            _panel_scene_once(members, clips, alt, cfg, deps, tmp, speakers, revised, nar_bg, nar_plan,
+                              bg_start, **_progress_kw(progress))
+            if any(clips[i].get("lost_shots") for i, _ in members):
+                raise reel_quality.ReelQualityError("استمر غياب وجه الضيف بعد تصحيح النافذة")
+            alt.replace(out)
+        except (OSError, RuntimeError, subprocess.SubprocessError) as exc:
+            for i, (crop, shots) in saved.items():
+                clips[i]["crop"], clips[i]["speaker_shots"] = crop, shots
+            raise reel_quality.ReelQualityError("تعذّر استرجاع العرض الكامل للقطات فقدت وجه المتحدث") from exc
+        else:
+            first_notes = revised
+            for i, bad in failed.items():
+                clips[i]["crop"]["restored_wide"] = [shot[:2] for shot in bad]
+                first_notes.append(f"🎥 استُعيد عرض القناة في {len(bad)} لقطة بعد فحص وجه المتحدث.")
     share = float(fc.get("redo_share", 0) or 0)
     redo = {}
     if share > 0:
@@ -7868,16 +7930,20 @@ def _panel_segments(members: list[tuple[int, dict]], clips: dict, out: Path, cfg
                                      has_next=k + 1 < len(members))
         if bridge_before:
             bridge = out.with_name(f"{out.stem}_blink{k}{out.suffix}")
-            try:
-                _panel_blink(previous, seg, previous_seconds, bridge, cfg, deps, tmp, nar_bg, nar_plan,
-                             bg_start + source_elapsed, frames, progress)
-            except (OSError, RuntimeError, subprocess.SubprocessError) as exc:
-                log.warning("تعذّر تركيب انتقال نافذة الريل: %s", str(exc)[:160])
-                notes.append("⚠️ تعذّر تركيب انتقال النافذة بين إجابتين.")
-                bridge.unlink(missing_ok=True)
-                bridge_before = 0.0
-            else:
-                parts.append(bridge)
+            for attempt in range(2):
+                try:
+                    _panel_blink(previous, seg, previous_seconds, bridge, cfg, deps, tmp, nar_bg, nar_plan,
+                                 bg_start + source_elapsed, frames, progress)
+                    if not bridge.is_file() or not bridge.stat().st_size:
+                        raise RuntimeError("ملف انتقال فارغ")
+                except (OSError, RuntimeError, subprocess.SubprocessError) as exc:
+                    bridge.unlink(missing_ok=True)
+                    if attempt:
+                        raise reel_quality.ReelQualityError("تعذّر تركيب انتقال النافذة بعد محاولتين") from exc
+                    log.warning("إعادة انتقال نافذة الريل وحده: %s", str(exc)[:160])
+                else:
+                    parts.append(bridge)
+                    break
         parts.append(seg)
         previous, previous_seconds = seg, duration
         acc += bridge_before + duration
@@ -8305,7 +8371,12 @@ def _check_frame_faces(out: Path, spans: list, frame: tuple, members: list, clip
     times = [k / fps for k in range(len(boxes_list or []))]
     t = cfg.path("reel.render.texts")
     for i, a, b in spans:
-        if clips[i].get("audio_only") or clips[i].get("split_screen"):
+        if clips[i].get("split_screen"):
+            failed = reel_director.recover_shots(clips[i], a, times, boxes_list, frame, cfg, lost_spans)
+            if failed:
+                clips[i]["lost_shots"] = failed
+            continue
+        if clips[i].get("audio_only"):
             continue
         idx = [k for k, tk in enumerate(times) if a <= tk <= b]
         lost = lost_spans([times[k] - a for k in idx], [boxes_list[k] for k in idx], int(frame[2]), int(frame[3]), cfg)
@@ -9572,7 +9643,9 @@ SCREEN_TOOL = {
         "type": "object",
         "properties": {"speaker_visible": {"type": "string", "enum": ["yes", "split", "no", "unsure"]},
                        "center_x": {"type": "number", "minimum": 0, "maximum": 1,
-                                    "description": "عند yes فقط، مركز وجه المتحدث أفقيًا من يسار الصورة 0 إلى يمينها 1"},
+                                    "description": "عند yes أو split، مركز وجه المتحدث أفقيًا من يسار الصورة 0 إلى يمينها 1"},
+                       "pane_left": {"type": "number", "minimum": 0, "maximum": 1},
+                       "pane_right": {"type": "number", "minimum": 0, "maximum": 1},
                        "center_y": {"type": "number", "minimum": 0, "maximum": 1},
                        "face_height": {"type": "number", "minimum": 0, "maximum": 1},
                        "what": {"type": "string", "description": "ما تُظهره اللقطة في جملة قصيرة"}},
@@ -9641,12 +9714,14 @@ def _screen_check(script: dict, live: dict, cfg, deps: Deps, notes: list, meta: 
         if v["yes"] == len(times) and not v["split"] and all("center_x" in f for f in frames):
             c["screen_sizes"] = [(f.get("center_y"), f.get("face_height")) for f in frames]
             c["screen_positions"] = list(zip(times, (f.get("center_x") for f in frames)))
-        if v["verdict"] in ("shown", "mixed") and (v["split"] or v["no"]):
+        if v["verdict"] != "absent" and (v["split"] or v["yes"] < len(times)):
             c["split_screen"] = True
             shots = _speaker_shots(c, times, frames, cfg)
             if shots:
                 c["speaker_shots"] = shots
                 notes.append(f"👁️ {speaker} — قُرّبت لقطات المتحدث المؤكدة وبقيت بقية المشاهد كاملة العرض.")
+            elif v["verdict"] == "unsure":
+                notes.append(f"👁️ {speaker} — تعذّر تأكيد موضع الضيف، حُفظ عرض القناة.")
             elif v["verdict"] == "mixed":
                 notes.append(f"👁️ {speaker} — ظهور جزئي مؤكد، حُفظ فيديو القناة كامل العرض دون تقريب.")
             elif v["split"]:
@@ -9691,6 +9766,8 @@ def _real_speaker_shown(clip_file, times: list[float], info: dict, cfg) -> list[
     content.append({"type": "text", "text": (
         f"المتكلم المسموع: {info.get('speaker', '')} — {info.get('role', '')} — على قناة {info.get('channel', '')}.\n"
         f"ترجمة كلامه: {info.get('quote', '')[:400]}\n"
+        "عند split فقط، إذا تأكدت من هوية المتكلم وكانت نافذته عمودًا منفصلًا دون وجه آخر، أضف حدود العمود "
+        "pane_left وpane_right ومركز وجهه center_x كنسب من عرض الصورة كلها من اليسار. عند الشك احذف الإحداثيات.\n"
         f"اللقطات {len(jpegs)} بالترتيب من داخل كلامه؛ أعد حكمًا واحدًا لكل لقطة.")})
     resp = llm.create(None, cfg=cfg, model=sc.get("model", "claude-sonnet-5"), max_tokens=int(sc.get("max_tokens", 800)),
                       system=str(sc.get("system", "")), tools=[SCREEN_TOOL],
@@ -9763,12 +9840,20 @@ def _audio_only_photos(script: dict, live: dict, cfg, deps: Deps, notes: list, p
         if got.get("png") is not None:
             out = Path(c["file"]).with_name(f"audio_only_{i}.mp4")
             secs = float(c.get("file_seconds") or deps.probe(Path(c["file"])) or c.get("seconds") or 0)
+            _, _, width, height = panel_layout(1, cfg)["frame"]
+            motion = reel_director.portrait_filter(width, height, rcfg["fps"], secs, got.get("source") == "card")
             try:
-                deps.run(_base("-loop", "1", "-framerate", str(rcfg["fps"]), "-i", str(got["png"]), "-i", str(c["file"]),
-                               "-map", "0:v", "-map", "1:a", "-vf",
-                               f"setsar=1,fps={rcfg['fps']},format=yuv420p",
-                               "-t", _fmt(secs), "-c:v", "libx264", "-preset", str(rcfg.get("preset", "veryfast")),
-                               "-crf", str(rcfg.get("crf", 22)), "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "160k", str(out)))
+                for vf in (motion, f"setsar=1,fps={rcfg['fps']},format=yuv420p"):
+                    try:
+                        deps.run(_base("-loop", "1", "-framerate", str(rcfg["fps"]), "-i", str(got["png"]), "-i", str(c["file"]),
+                                       "-map", "0:v", "-map", "1:a", "-vf", vf,
+                                       "-t", _fmt(secs), "-c:v", "libx264", "-preset", str(rcfg.get("preset", "veryfast")),
+                                       "-crf", str(rcfg.get("crf", 22)), "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "160k", str(out)))
+                        break
+                    except (RuntimeError, subprocess.SubprocessError):
+                        if vf != motion:
+                            raise
+                        notes.append(f"🎙️ تعذرت حركة صورة {speaker}، استُخدمت النسخة الثابتة.")
             except Exception as exc:  # noqa: BLE001 -- ترميز الصورة فشل: الحذف كما كان
                 log.warning("تعذّر بناء مقطع الصوت وحده لـ%s: %s", speaker, str(exc)[:150])
                 got = {}
@@ -11146,8 +11231,17 @@ def _render(path: Path, draft: dict, cfg, deps: Deps, reels_dir: Path, tmp: Path
     join_info: dict = {}
     stage_mark("join")
     joined = _join(scene_files, kinds, durs, cfg, deps, tmp, join_info)
+    pace = cfg.path("reel.script.pacing") or {}
+    limit = float(pace.get("max_total_seconds") or 0) if pace.get("enabled") and reel_script.is_v2(script) else 0
+    measured = float(deps.probe(joined) or join_info["expected"]) if limit else 0
+    speed = reel_quality.delivery_speed(measured, limit, float(rcfg["fps"]))
+    if speed > 1:
+        join_info["expected"] /= speed
+        notes.append(f"⏱️ ضُبط إيقاع الصورة والصوت معًا بنسبة {(speed-1)*100:.1f}٪ دون حذف كلام.")
     if draft.get("editorial_date") and speaker_meta.get("analysis_slot"):
-        _record_analysis_time(draft, speaker_meta["analysis_slot"], join_info, cfg, notes)
+        index, intro = speaker_meta["analysis_slot"]
+        starts = [t / speed for t in join_info.get("starts", [])]
+        _record_analysis_time(draft, (index, intro / speed), {"starts": starts}, cfg, notes)
     if join_info.get("join_fallback"):
         # تشغيلة 178: الضمّ بالانتقالات قصر فأُعيد بلا انتقالات؛ يُحفظ ويُكتب فيُعرف لماذا خلا الريل من التلاشي
         draft["render_join"] = {**join_info["join_fallback"],
@@ -11169,19 +11263,35 @@ def _render(path: Path, draft: dict, cfg, deps: Deps, reels_dir: Path, tmp: Path
     final = tmp / "final.mp4"
     stage_mark("final")
     sfx_events = sfx_events_pre if sfx_events_pre is not None else sfx_timeline(scene_files, join_info.get("starts") or [])
-    music = _final_pass(joined, final, kinds, durs, cfg, deps, tmp, draft, sfx=sfx_events)
+    adjustments = {"speed": speed} if speed > 1 else {}
+    level = deps.speech_level(joined) if deps.speech_level else None
+    if level is not None and level <= -69:
+        raise reel_quality.ReelQualityError("مسار الكلام صامت قبل إضافة الموسيقى")
+    if level is not None and cfg.path("reel.music.enabled"):
+        # Preserve the configured difference between dialogue and music even on quiet material.
+        deficit = float(rcfg["loudness"]["target_lufs"]) - level
+        if deficit > 1:
+            adjustments["bed_lufs"] = max(-70, round(float(cfg.path("reel.music.bed_lufs")) - deficit, 1))
+    music = _final_pass(joined, final, kinds, durs, cfg, deps, tmp, draft, sfx=sfx_events, **adjustments)
+    if music and "bed_lufs" in adjustments:
+        notes.append(f"🎚️ خُفضت الموسيقى إلى {adjustments['bed_lufs']} LUFS وفق قياس الكلام.")
     if sfx_events:
-        draft["render_sfx"] = [{"t": t, "effect": e} for t, e in sfx_events]
+        draft["render_sfx"] = [{"t": round(t / speed, 3), "effect": e} for t, e in sfx_events]
     # للتمريرتين في _final_pass مسار صوت إلزامي، سواء خُلطت الموسيقى أم لا.
     stage_mark("quality")
     try:
+        info = deps.inspect_final(final)
         total = reel_quality.validate_mp4(
-            deps.inspect_final(final), expect_audio=True, expected=join_info.get("expected"),
+            info, expect_audio=True, expected=join_info.get("expected"),
             tolerance=float(rcfg.get("duration_tolerance", 1.5)), error_short=rcfg["texts"]["error_short"],
         )
     except reel_quality.ReelQualityError as exc:
         # تشغيلة 178: الخطأ وحده لم يقل أين قصر الريل؛ قياس الملف المضموم يفرّق بين الضمّ والتمريرة الأخيرة، والمشاهد بأرقامها
         raise reel_quality.ReelQualityError(f"{exc} — {_short_detail(joined, join_info, deps)}") from exc
+    if limit and total > limit:
+        raise reel_quality.ReelQualityError(f"مدة الملف النهائي {total:.2f} ث تتجاوز الحد {limit:g} ث")
+    for end, length in info.get("signals", {}).get("silences", []):
+        notes.append(f"🔈 وقفة في الصوت النهائي عند {max(0, end-length):.1f} ث مدتها {length:.1f} ث.")
     _place_file(final, dest)
     sub = rcfg.get("repo_subdir", "reels")
     preview = {}
@@ -11342,7 +11452,8 @@ def sfx_audio(events: list[tuple[float, str]], first_index: int, cfg, src: str =
 
 
 def _final_pass(joined: Path, final: Path, kinds: list[str], durs: list[float], cfg, deps: Deps, tmp: Path,
-                draft: dict, sfx: list | None = None) -> str | None:
+                draft: dict, sfx: list | None = None, speed: float = 1.0,
+                bed_lufs: float | None = None) -> str | None:
     """التمريرة الأخيرة (الشعار والموسيقى) مستخرجة من _render لتُختبر وحدها (Issue #1592، R5h). تمرّر outro_start إلى
     logo_state/_logo_exprs: عند الختام ينتقل الشعار من الزاوية إلى موضع عبارة «تابعوا الموجز» المحذوفة بتيار مدخل ثانٍ
     للشعار مزاح زمنيًا (setpts) ومكرَّر آخر إطاره (eof_action=repeat) فيثبت إلى النهاية."""
@@ -11423,29 +11534,36 @@ def _final_pass(joined: Path, final: Path, kinds: list[str], durs: list[float], 
             video_f += (f";[s{k}]setpts=PTS-STARTPTS+{_fmt(a)}/TB[t{k}];[{prev}][t{k}]overlay=x={sx}:y={sy}:eof_action=pass:"
                         f"enable='between(t,{_fmt(a)},{_fmt(a + sdur)})'[{nxt}]")
             prev = nxt
+    # Retiming happens after overlays and mixing, preserving every cue and the original pitch.
+    if speed > 1:
+        video_f += f";[v]setpts=(PTS-STARTPTS)/{speed:.8f},fps={rcfg['fps']}[paced]"
+    vmap = "[paced]" if speed > 1 else "[v]"
+    tempo = f",atempo={speed:.8f}" if speed > 1 else ""
     if music:
         # المدة المقيسة للمجمَّع تحدد بداية الاختفاء التدريجي؛ فشل القياس ← مجموع المدد ناقص الانتقالات
         seconds = deps.probe(joined) or (sum(durs) - transition_seconds(cfg) * max(len(durs) - 1, 0))
-        music_in, audio_f = _music_mix(cfg, Path(MUSIC_DIR) / music, float(seconds))
+        music_in, audio_f = _music_mix(cfg, Path(MUSIC_DIR) / music, float(seconds), bed_lufs)
         pre = ["-i", str(joined), *logo_in, "-i", str(logo), *music_in, *logo_static, *outro_in, *shine_in]
         # المؤثرات تُمزج في صوت الريل قبل الموسيقى، فيخفض الضغط الجانبي الموسيقى تحتها كما تحت الكلام
         sfx_in, sfx_f = sfx_audio(sfx or [], pre.count("-i"), cfg)
         if sfx_f:
             audio_f = sfx_f + ";" + audio_f.replace("[0:a]", "[sfxmix]", 1)
+        if tempo:
+            audio_f += f";[a]anull{tempo}[paced_audio]"
         deps.run(_base(*pre, *sfx_in,
                        "-filter_complex", video_f + ";" + audio_f,
-                       "-map", "[v]", "-map", "[a]", "-c:v", "libx264", "-preset", "veryfast",
+                       "-map", vmap, "-map", "[paced_audio]" if tempo else "[a]", "-c:v", "libx264", "-preset", "veryfast",
                        "-crf", str(rcfg.get("crf", 22)), "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "128k",
                        "-ar", str(rcfg.get("audio_rate", 48000)), "-ac", "2", "-movflags", "+faststart", str(final)))
     else:
         pre = ["-i", str(joined), *logo_in, "-i", str(logo), *logo_static, *outro_in, *shine_in]
         sfx_in, sfx_f = sfx_audio(sfx or [], pre.count("-i"), cfg)
         # بلا مؤثرات الأمر كما كان حرفًا (-map 0:a و-af)؛ معها يُمزج الصوت في filter_complex ثم loudnorm نفسه
-        amap, aflt = (["-map", "[a]"], []) if sfx_f else (["-map", "0:a"], ["-af", _loudnorm(cfg)])
+        amap, aflt = (["-map", "[a]"], []) if sfx_f else (["-map", "0:a"], ["-af", _loudnorm(cfg) + tempo])
         if sfx_f:
-            video_f += ";" + sfx_f + f";[sfxmix]{_loudnorm(cfg)}[a]"
+            video_f += ";" + sfx_f + f";[sfxmix]{_loudnorm(cfg)}{tempo}[a]"
         deps.run(_base(*pre, *sfx_in, "-filter_complex", video_f,
-                       "-map", "[v]", *amap, "-c:v", "libx264", "-preset", "veryfast",
+                       "-map", vmap, *amap, "-c:v", "libx264", "-preset", "veryfast",
                        "-crf", str(rcfg.get("crf", 22)), "-pix_fmt", "yuv420p", *aflt, "-c:a", "aac",
                        "-b:a", "128k", "-ar", str(rcfg.get("audio_rate", 48000)), "-ac", "2", "-movflags", "+faststart",
                        str(final)))
