@@ -1,7 +1,7 @@
 {
   "id": "c0f1cc800c8d",
   "created_at": "2026-12-19T07:56:43.571634+00:00",
-  "status": "approved_script",
+  "status": "published",
   "origin": "analysis",
   "format": "reel",
   "script_status": "ready",
@@ -1650,5 +1650,12 @@
     "- 🔤 نُطقت أسماء أجنبية برسمها الأصلي: ترامب ← Trump، إبستين ← Epstein",
     "- 💵 كلفة الريل: 2.66$ — المقاطع والأسئلة 0.84$ · السيناريو 1.67$ · التركيب 0.15$ (Sonnet 0.82$ · Opus 0.61$ · Haiku 0.03$ · Gemini 1.17$ · صوت 0.03$ · بروكسي 83 MB) · البروكسي خارج المجموع"
   ],
-  "reel_review_issue": 2245
+  "reel_review_issue": 2245,
+  "published_at": "2026-12-19T09:13:29.891545+00:00",
+  "facebook": {
+    "post_id": "1173391085608009",
+    "kind": "reel",
+    "url": "https://www.facebook.com/reel/1173391085608009"
+  },
+  "reel_seconds": 94
 }
