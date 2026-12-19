@@ -48,12 +48,13 @@ class RuntimeBudget(unittest.TestCase):
     def test_restore_same_clips_only_after_judgment(self):
         before = deepcopy(self.scenes)
         with (patch("src.reel_event.collect", return_value=[dict(video_id="a")]),
-              patch.object(reel_revision, "_ask", side_effect=[dict(edits=self.changes),
+              patch.object(reel_revision, "_ask", side_effect=[{f"line_{e['n']}": e["text"] for e in self.changes},
                            dict(approved=True, reason="ok")]) as ask,
               patch.object(reel_script, "finish_review", return_value=dict(status="ready")) as finish):
             handled, fixed = reel_editorial._fit_runtime(dict(id="test"), self.journal, self.cfg, None)
         self.assertTrue(handled)
-        self.assertEqual([c.args[5] for c in ask.call_args_list], ["edit_lines", "verify_lines"])
+        self.assertEqual([c.args[5] for c in ask.call_args_list], ["runtime_lines", "verify_lines"])
+        self.assertEqual(set(ask.call_args_list[0].args[6]), {"line_1", "line_2", "line_3", "line_5", "line_7"})
         finish.assert_called_once()
         self.assertLessEqual(reel_script.estimate_seconds(fixed["script"], self.cfg), 90)
         self.assertEqual([s for s in fixed["script"]["scenes"] if s["kind"] == "clip"], [before[3], before[5]])
@@ -73,9 +74,46 @@ class RuntimeBudget(unittest.TestCase):
 
     def test_overlong_edits_never_reach_assets(self):
         with (patch("src.reel_event.collect", return_value=[dict(video_id="a")]),
-              patch.object(reel_revision, "_ask", return_value=dict(edits=[])) as ask,
+              patch.object(reel_revision, "_ask", return_value={
+                  f"line_{i}": s["text"] for i, s in enumerate(self.scenes, 1) if "text" in s}) as ask,
               patch.object(reel_script, "finish_review") as finish):
             self.assertEqual(reel_editorial._fit_runtime(dict(id="test"), self.journal, self.cfg, None), (True, None))
             self.assertEqual(ask.call_count, 2)
             finish.assert_not_called()
             self.assertIn("السقف", self.journal.data["stopped"])
+
+    def legacy(self):
+        changes = deepcopy(self.changes)
+        changes[-1]["text"] = "هل تصل الوثائق إلى الناس فعلًا، أم يطول انتظارهم أكثر غدًا؟"
+        changes.extend(dict(n=i, text="لا يُنقل هذا النص") for i in (4, 6, 8))
+        return dict(round=2, calls={"0edit": 1, "1edit": 1},
+                    feedback=dict(previous=changes, reason="تعديل خارج السطور المحددة"))
+
+    def test_legacy_narration_is_checked_before_unused_judgment(self):
+        state = self.legacy()
+        allowed = {1, 2, 3, 5, 7}
+        self.assertTrue(reel_revision._recover_runtime(state, self.d["script"], allowed))
+        self.assertEqual({e["n"] for e in state["edits"]}, allowed)
+        self.assertFalse(reel_revision._recover_runtime(state, self.d["script"], allowed))
+        result, edits = reel_revision._checked_edits(self.d, state["edits"], allowed, self.cfg)
+        self.assertEqual(edits[-1]["text"], "هل تصل الوثائق إلى الناس، أم يطول انتظارهم أكثر غدًا؟")
+        for n in (4, 6, 8):
+            self.assertEqual(result["script"]["scenes"][n-1], self.scenes[n-1])
+
+    def test_no_recovery_for_ambiguous_or_judged_reply(self):
+        for bad in (dict(n=1, text="مكرر"), dict(n=9, text="مجهول"), dict(n=True, text="خطأ"), None):
+            state = self.legacy()
+            state["feedback"]["previous"].append(bad)
+            self.assertFalse(reel_revision._recover_runtime(state, self.d["script"], {1, 2, 3, 5, 7}))
+        state = self.legacy()
+        state["calls"]["1judge"] = 1
+        self.assertFalse(reel_revision._recover_runtime(state, self.d["script"], {1, 2, 3, 5, 7}))
+
+    def test_unexpected_clip_field_cannot_reach_judge(self):
+        reply = {f"line_{e['n']}": e["text"] for e in self.changes}
+        reply["line_4"] = "تغيير المقطع"
+        with patch.object(reel_revision, "_ask", return_value=reply) as ask:
+            with self.assertRaisesRegex(reel_revision.RevisionStop, "حقول الاختصار"):
+                reel_revision.correct(self.d, self.cfg, rows=[dict(video_id="a")],
+                                      runtime=reel_revision.runtime_budget(self.d, self.cfg))
+        ask.assert_called_once()
