@@ -1,0 +1,659 @@
+{
+  "id": "2b3c30b0c424",
+  "created_at": "2026-12-19T10:18:48.543716+00:00",
+  "status": "pending",
+  "origin": "analysis",
+  "format": "reel",
+  "script_status": "ready",
+  "title": "دعوة نتنياهو للتصعيد الشعبي في إسرائيل",
+  "event": "دعوة نتنياهو للتصعيد الشعبي في إسرائيل",
+  "tier": 3,
+  "blocs": [
+    "arabic",
+    "israeli",
+    "turkish"
+  ],
+  "channels": [
+    "CNN Türk",
+    "Habertürk",
+    "כאן חדשות",
+    "الجزيرة",
+    "العربية"
+  ],
+  "agreement": "",
+  "score": 0,
+  "warnings": [
+    "بقي ذكر مختصر للاسم القديم «آيزنكوت» بعد تصحيح غادي آيزنكوت ← غادي أيزنكوت — راجعه",
+    "✏️ صيغ السؤال 1 ليتصل بالسياق: كان «لماذا يتمسك نتنياهو بالسلطة ويدعو للتصعيد الشعبي؟» صار «لماذا يتمسك نتنياهو بالسلطة ويدعو أنصاره للشارع؟»",
+    "✏️ صيغ السؤال 2 ليتصل بالسياق: كان «كيف يخطط نتنياهو لتوظيف التصعيد ضد الحكومة الجديدة؟» صار «كيف يوظف نتنياهو التصعيد ضد حكومة آيزنكوت؟»",
+    "✏️ صيغ سؤال الهوك: كان «لماذا يدفع نتنياهو أنصاره إلى الشارع الآن؟» صار «هل يشعل نتنياهو الشارع الإسرائيلي ليهرب من محاكمته؟»",
+    "أول مصدر عند 18.0 ث.",
+    "أول إجابة عند 18.0 ث ضمن الوقت المقبول."
+  ],
+  "run_date": "2026-12-19",
+  "topic_date": "2026-12-19",
+  "arabic": {
+    "post_title": "لماذا يدفع نتنياهو أنصاره إلى الشارع الآن؟",
+    "urgent": false,
+    "category": "تحليل"
+  },
+  "source": {
+    "link": "",
+    "publishers": [
+      "CNN Türk",
+      "Habertürk",
+      "כאן חדשות",
+      "الجزيرة",
+      "العربية"
+    ]
+  },
+  "source_videos": [],
+  "meta_topic_id": "091ec91bb02f",
+  "meta_issue": null,
+  "hook_pick": 3,
+  "cost_qa": {
+    "claude": {
+      "claude-haiku-5-5": 0.00245,
+      "claude-sonnet-5": 0.02568,
+      "claude-opus-5-5": 0.02532
+    },
+    "gemini": 0.2794,
+    "proxy_bytes": 11681298
+  },
+  "editorial_date": "2026-12-19",
+  "editorial_note": "",
+  "clip_audit": {
+    "error": "",
+    "rows": [],
+    "library": 2
+  },
+  "speaker_identities": {
+    "a748096ad60b": {
+      "original": "Dr. Çağlar Özer",
+      "arabic": "تشاغلار أوزير",
+      "source": "chyron",
+      "role": "أكاديمي وباحث في العلاقات الدولية",
+      "decision": "original"
+    },
+    "448b42416d11": {
+      "original": "Haydar Oruç",
+      "arabic": "حيدر أوروتش",
+      "source": "chyron",
+      "role": "خبير تركي في شؤون الشرق الأوسط",
+      "decision": "sound"
+    }
+  },
+  "event_review": {
+    "status": "reported",
+    "sources": [
+      {
+        "video_id": "c_NGzSeiUpU",
+        "channel": "CNN Türk",
+        "published": "2026-12-18T19:30:27Z"
+      },
+      {
+        "video_id": "MCgE0QOzVfE",
+        "channel": "Habertürk",
+        "published": "2026-12-18T22:30:26Z"
+      },
+      {
+        "video_id": "PIMi3DlCEjs",
+        "channel": "العربية",
+        "published": "2026-12-18T21:30:09Z"
+      }
+    ],
+    "note": ""
+  },
+  "headlines": [
+    "هل يدفع نتنياهو أنصاره إلى الشارع لتفادي محاكمته؟"
+  ],
+  "headline_selected": 0,
+  "name_corrections": [
+    {
+      "from": "غادي آيزنكوت",
+      "to": "غادي أيزنكوت",
+      "latin": "Eisenkot",
+      "sources": [
+        "wikipedia.org",
+        "alaraby.co.uk",
+        "egypttelegraph.com",
+        "alghad.tv"
+      ],
+      "kind": "بحث"
+    }
+  ],
+  "names_audit": [
+    {
+      "arabic": "بنيامين نتنياهو",
+      "latin": "Benjamin Netanyahu"
+    },
+    {
+      "arabic": "غادي أيزنكوت",
+      "latin": "Eisenkot"
+    },
+    {
+      "arabic": "أنصاره",
+      "latin": ""
+    }
+  ],
+  "script": {
+    "version": 2,
+    "narrator": "female",
+    "title": "هل يدفع نتنياهو أنصاره إلى الشارع لتفادي محاكمته؟",
+    "question": "هل تنزع محاكمة سريعة فتيل الشارع، أم تشعله أكثر؟",
+    "event": "",
+    "scenes": [
+      {
+        "kind": "title_card",
+        "text": "هل يدفع نتنياهو أنصاره إلى الشارع لتفادي محاكمته؟"
+      },
+      {
+        "kind": "narration",
+        "role": "context",
+        "text": "خسر بنيامين نتنياهو رئاسة الوزراء في إسرائيل، وتولّى غادي أيزنكوت الحكومة. ودعا نتنياهو أنصاره إلى الشارع، فاندلعت احتجاجات واعتداءات في القدس وبئر السبع."
+      },
+      {
+        "kind": "narration",
+        "role": "question",
+        "qrole": "",
+        "q": 0,
+        "text": "لماذا يتمسك نتنياهو بالسلطة ويدعو أنصاره للشارع؟"
+      },
+      {
+        "kind": "clip",
+        "point_id": "a748096ad60b",
+        "q": 0,
+        "stance": "",
+        "angle": "",
+        "repeats": false,
+        "video_url": "https://www.youtube.com/watch?v=c_NGzSeiUpU",
+        "start": 535.1,
+        "end": 555.6,
+        "speaker_name": "Dr. Çağlar Özer",
+        "speaker_role": "أكاديمي وباحث في العلاقات الدولية",
+        "speaker_verified": true,
+        "speaker_verified_from": "gemini",
+        "speaker_name_latin": "Dr. Çağlar Özer",
+        "channel_display": "سي إن إن ترك",
+        "channel_original": "CNN Türk",
+        "quote_arabic": "نتنياهو سيستخدم الآن كل الأسلحة المتاحة لتفجير الائتلاف القائم والذهاب إلى انتخابات جديدة في أسرع وقت. لكن إن بدأ آيزنكوت محاكمته فورًا في هذه المرحلة الأولى، فستُنتزع منه هذه الورقة.",
+        "quote_original": "Netanyahu şu anda en kısa sürede mevcut olan koalisyonu çatırdatıp kırıp tekrar bir seçime gidebilmek için her türlü silahı kullanacak. Ancak dediğim gibi, eğer Eisenkot Netanyahu'yu sıcağı sıcağına hemen ilk aşamada yargılama sürecini başlatırsa bu hamlesi elinden alınmış olur.",
+        "language": "tr",
+        "video_published": "2026-12-18T19:30:27Z",
+        "relay": "",
+        "relay_source": "",
+        "exclusive": true,
+        "speaker_name_locked": "Dr. Çağlar Özer",
+        "speaker_original_only": true
+      },
+      {
+        "kind": "narration",
+        "role": "question",
+        "qrole": "",
+        "q": 1,
+        "text": "كيف يوظف نتنياهو التصعيد ضد حكومة آيزنكوت؟"
+      },
+      {
+        "kind": "clip",
+        "point_id": "448b42416d11",
+        "q": 1,
+        "stance": "",
+        "angle": "",
+        "repeats": false,
+        "video_url": "https://www.youtube.com/watch?v=MCgE0QOzVfE",
+        "start": 325.4,
+        "end": 338.3,
+        "speaker_name": "حيدر أوروتش",
+        "speaker_role": "خبير تركي في شؤون الشرق الأوسط",
+        "speaker_verified": true,
+        "speaker_verified_from": "gemini",
+        "speaker_name_latin": "Haydar Oruç",
+        "channel_display": "هابر ترك",
+        "channel_original": "Habertürk",
+        "quote_arabic": "أعتقد أنه غدًا أيضًا سيوجّه نتنياهو على الأرجح تحريضًا مباشرًا ضد أيزنكوت أو غيره من أعضاء الحكومة، وهذا قد يفتح دورة عقيمة جديدة وحلقة عنف داخل إسرائيل.",
+        "quote_original": "Yarın da muhtemelen böyle bir mitingde ya Eisenkot'u ya da işte hükümetin diğer üyelerini hedef göstereceği kanaatindeyim ama bu da tabii İsrail içerisinde yeni bir kısır döngüye, bir şiddet sarmalına yol açabilir.",
+        "language": "tr",
+        "video_published": "2026-12-18T22:30:26Z",
+        "relay": "",
+        "relay_source": "",
+        "exclusive": true,
+        "speaker_name_locked": "Haydar Oruç",
+        "speaker_original_only": ""
+      },
+      {
+        "kind": "question",
+        "text": "هل تنزع محاكمة سريعة فتيل الشارع، أم تشعله أكثر؟"
+      },
+      {
+        "kind": "outro"
+      }
+    ],
+    "trimmed": [],
+    "hook_quote": "لتفجير الائتلاف القائم والذهاب إلى انتخابات جديدة",
+    "narrator_voices": [
+      {
+        "id": "s7VusoUfleDWGRQNqsF6",
+        "name": "Woman2",
+        "gender": "female"
+      },
+      {
+        "id": "imSStoespHEDicyPMZ3i",
+        "name": "Man2",
+        "gender": "male"
+      }
+    ]
+  },
+  "editor_review": {
+    "at": "2026-12-19T10:19:04.508525+00:00",
+    "applied": [
+      {
+        "category": "h1_overclaims",
+        "severity": "high",
+        "location": "h1",
+        "original": "هل يشعل نتنياهو الشارع الإسرائيلي ليهرب من محاكمته؟",
+        "fix": "هل يدفع نتنياهو أنصاره إلى الشارع لتفادي محاكمته؟",
+        "note": "العنوان يجزم بربط سببي (الهروب من المحاكمة) كدافع مؤكد لنتنياهو، بينما المقطع [4] يقدّم ذلك كتوقع من محلل تركي (أوزير) وليس وقائع مثبتة. الصياغة بصيغة سؤال استنكاري توحي بإدانة (judgmental) أكثر مما تسنده المصادر، وهي تتجاوز ما قاله الضيف من أنه قد 'يُفقد الورقة' إن حوكم فورًا، لا أنه 'يهرب' من المحاكمة بالضرورة.",
+        "sources": []
+      },
+      {
+        "category": "headline_judgmental",
+        "severity": "high",
+        "location": "headline_1",
+        "original": "هل يشعل نتنياهو الشارع الإسرائيلي ليهرب من محاكمته؟",
+        "fix": "هل يدفع نتنياهو أنصاره إلى الشارع لتفادي محاكمته؟",
+        "note": "نفس ملاحظة h1: الصياغة تحمل حكمًا قيميًا (الهروب) غير مسند مباشرة من المقطع، وتكرر عنوان h1 حرفيًا كـ headline_1 أيضًا.",
+        "sources": []
+      }
+    ],
+    "notes": [
+      {
+        "category": "other",
+        "severity": "low",
+        "location": "body",
+        "original": "كيف يوظف نتنياهو التصعيد ضد حكومة آيزنكوت؟",
+        "fix": "كيف يوظف نتنياهو التصعيد ضد حكومة أيزنكوت؟",
+        "note": "بقي الاسم المختصر «آيزنكوت» في السطر [5] بعد أن صُحّح الاسم إلى «غادي أيزنكوت» في [2]؛ يفضَّل توحيد التهجئة (أيزنكوت) في كل الموضع لتفادي التناقض بين الشكلين.",
+        "sources": []
+      },
+      {
+        "category": "other",
+        "severity": "low",
+        "location": "body",
+        "original": "خسر بنيامين نتنياهو رئاسة الوزراء في إسرائيل، وتولّى غادي أيزنكوت الحكومة.",
+        "fix": "",
+        "note": "مشهد السياق [2] يصف الحدث (خسارة المنصب وتولي الحكومة والدعوة للشارع) وهو مطابق للمطلوب أي ما حدث لا نقاش محللين، فلا عيب هنا؛ هذه ملاحظة توضيحية فقط لتأكيد الالتزام ولا تستدعي إجراءً.",
+        "sources": []
+      }
+    ],
+    "error": null,
+    "searches": 0,
+    "search_skipped": null,
+    "speaker_unresolved": []
+  },
+  "decision_findings": [
+    {
+      "code": "first_source",
+      "message": "أول مصدر عند 18.0 ث.",
+      "severity": "warning",
+      "seconds": 18.04043,
+      "target": 8.0
+    },
+    {
+      "code": "first_answer",
+      "message": "أول إجابة عند 18.0 ث ضمن الوقت المقبول.",
+      "severity": "warning",
+      "seconds": 18.04043,
+      "target": 15.0,
+      "limit": 25.0
+    }
+  ],
+  "decision_pass": 1,
+  "reel_quote": {
+    "status": "ready",
+    "tried": [
+      {
+        "name": "نيكولو مكيافيلي",
+        "lang": "ar",
+        "reason": "لم يجد النموذج جملة تناسب"
+      },
+      {
+        "name": "نيكولو مكيافيلي",
+        "lang": "en",
+        "reason": "طول الاقتباس 31 كلمة خارج الحد"
+      },
+      {
+        "name": "غوستاف لوبون",
+        "lang": "ar",
+        "reason": "لا صفحة"
+      },
+      {
+        "name": "أفلاطون",
+        "lang": "en",
+        "reason": "طول الاقتباس 35 كلمة خارج الحد"
+      },
+      {
+        "name": "هانا أرندت",
+        "lang": "ar",
+        "reason": "لا صفحة"
+      },
+      {
+        "name": "هانا أرندت",
+        "lang": "en",
+        "reason": "طول الاقتباس 82 كلمة خارج الحد"
+      },
+      {
+        "name": "إريك هوفر",
+        "lang": "ar",
+        "reason": "لم يجد النموذج جملة تناسب"
+      }
+    ],
+    "candidates": 3,
+    "speaker_ar": "غوستاف لوبون",
+    "speaker_en": "Gustave Le Bon",
+    "url": "https://en.wikiquote.org/wiki/Gustave_Le_Bon",
+    "why": "يفسّر كيف يمسك نتنياهو بأنصاره حين يقدّم لهم رواية الاضطهاد بدل حقيقة المحاكمة، فيصبح الشارع درعه.",
+    "quote": "The masses have never thirsted after truth. Whoever can supply them with illusions is easily their master; whoever attempts to destroy their illusions is always their victim.",
+    "text_ar": "الجماهير لم تتعطش يومًا إلى الحقيقة. من يستطيع أن يمدّها بالأوهام يصبح سيدها بسهولة، ومن يحاول أن يحطّم أوهامها يصبح دائمًا ضحيتها.",
+    "lang": "en",
+    "fit": 3
+  },
+  "hook_cartoon": {
+    "status": "ready",
+    "idea_ar": "نتنياهو يهتف ويشير بيده نحو حشد من أنصاره في الشارع، بينما يقف غادي أيزنكوت في الجهة المقابلة ممسكًا بمطرقة قضائية ترمز إلى المحاكمة المنتظرة، دون أن يحاول اقتحام الحشد أو ضربه بها.",
+    "basis_ar": "1، 2",
+    "prompt_en": "A political cartoon split into two sides with visible tension, no resolution. On the right, Benjamin Netanyahu stands on a small stage-like platform, mouth open shouting, one arm raised and pointing outward toward a crowd, clearly directing them. Below and in front of him, a crowd of generic supporter figures (faceless, no distinguishing national or ethnic markers, just plain silhouettes with raised fists) fills the lower right area, visually pushed forward by Netanyahu's gesture. On the left side, Gadi Eisenkot stands upright and composed, holding a judicial gavel in one hand, held at chest height, not raised to strike anyone, simply representing the looming trial. There is a clear open gap of empty space between Netanyahu's crowd and Eisenkot, showing confrontation without contact or resolution. Plain neutral background, no flags, no symbols, no text, no arrows, no decorative elements.",
+    "relations": [
+      {
+        "a_ar": "نتنياهو",
+        "verb_ar": "يدفع ويوجّه",
+        "b_ar": "الحشد المتظاهر",
+        "basis": [
+          1,
+          2
+        ],
+        "accusatory": true
+      },
+      {
+        "a_ar": "أيزنكوت",
+        "verb_ar": "يقف مقابل",
+        "b_ar": "نتنياهو والحشد",
+        "basis": [
+          1
+        ],
+        "accusatory": false
+      }
+    ],
+    "model": "gemini-3.1-flash-image",
+    "scene_pieces": [
+      {
+        "name_ar": "نتنياهو",
+        "element_en": "Benjamin Netanyahu shouting and pointing toward a crowd",
+        "trigger_ar": "نتنياهو",
+        "enter": "right",
+        "z": 3
+      },
+      {
+        "name_ar": "الحشد المتظاهر",
+        "element_en": "a crowd of generic supporter figures with raised fists",
+        "trigger_ar": "الشارع",
+        "enter": "bottom",
+        "z": 2
+      },
+      {
+        "name_ar": "أيزنكوت",
+        "element_en": "Gadi Eisenkot standing composed holding a judicial gavel",
+        "trigger_ar": "محاكمته",
+        "enter": "left",
+        "z": 3
+      }
+    ],
+    "reading": {
+      "reading": "رجل يشبه شخصية سياسية معروفة (نتنياهو) يقف فوق منصة وسط حشد من الناس رافعي القبضات، يصرخ غاضبًا ويشير بإصبعه إلى جهة أخرى. في الجهة المقابلة يقف رجل آخر يرتدي بزة رسمية ويحمل مطرقة قاضٍ، بوجه جامد وهادئ. المشهد يوحي بمواجهة بين خطاب شعبي حاشد وسلطة قضائية أو رسمية صامتة.",
+      "unknown": "لا يظهر في الرسم من يغلب فعليًا، ولا هوية الرجل الثاني بدقة، ولا سبب الخلاف أو القضية المطروحة.",
+      "verdict": "match",
+      "reason": "المشاهد يفهم أن نتنياهو يحرّض حشدًا شعبيًا ويوجهه في مواجهة شخصية رسمية تمثل القضاء، وهو جوهر الفكرة، وإن غابت عنه تفاصيل الهوية والسياق.",
+      "direction": "supported",
+      "attempts": 1
+    },
+    "source_checked": true,
+    "source_digest": "86bf50527d749430819b71eb609c645adbd16f5a5f5774d86d23b8d846bff717",
+    "layers": [
+      {
+        "name_ar": "الحشد المتظاهر",
+        "ok": true,
+        "retried": false,
+        "reasons": [],
+        "exclusive": {
+          "kept": 0.877,
+          "dup": 0.063,
+          "invented": 0.064
+        }
+      },
+      {
+        "name_ar": "نتنياهو",
+        "ok": true,
+        "retried": false,
+        "reasons": [],
+        "exclusive": {
+          "kept": 0.981,
+          "dup": 0.0,
+          "invented": 0.019
+        }
+      },
+      {
+        "name_ar": "أيزنكوت",
+        "ok": true,
+        "retried": false,
+        "reasons": [],
+        "exclusive": {
+          "kept": 0.998,
+          "dup": 0.0,
+          "invented": 0.002
+        }
+      }
+    ],
+    "cost_usd": 0.172,
+    "scene_path": "drafts/2026-12-19/2b3c30b0c424-cartoon-scene.png",
+    "scene_check": {
+      "reasons": [],
+      "inside": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "share": [
+        0.492,
+        0.261,
+        0.246
+      ],
+      "iou": 0.999,
+      "diff": 0.0
+    },
+    "mode": "scene",
+    "pieces": [
+      {
+        "name_ar": "الحشد المتظاهر",
+        "person_ar": "",
+        "element_en": "a crowd of generic supporter figures with raised fists",
+        "trigger_ar": "الشارع",
+        "enter": "bottom",
+        "z": 2,
+        "path": "drafts/2026-12-19/2b3c30b0c424-cartoon-0.png",
+        "canvas": true
+      },
+      {
+        "name_ar": "نتنياهو",
+        "person_ar": "بنيامين نتنياهو",
+        "element_en": "Benjamin Netanyahu shouting and pointing toward a crowd",
+        "trigger_ar": "نتنياهو",
+        "enter": "right",
+        "z": 3,
+        "path": "drafts/2026-12-19/2b3c30b0c424-cartoon-1.png",
+        "canvas": true
+      },
+      {
+        "name_ar": "أيزنكوت",
+        "person_ar": "غادي أيزنكوت",
+        "element_en": "Gadi Eisenkot standing composed holding a judicial gavel",
+        "trigger_ar": "محاكمته",
+        "enter": "left",
+        "z": 3,
+        "path": "drafts/2026-12-19/2b3c30b0c424-cartoon-2.png",
+        "canvas": true
+      }
+    ],
+    "path": "drafts/2026-12-19/2b3c30b0c424-cartoon.png"
+  },
+  "reel_bg": {
+    "url": "https://news50.sa/wp-content/uploads/2026/12/rss-8a7245776e5ef3c5.webp",
+    "kind": "news_photo",
+    "publisher": "أخبار السعودية | saudi news",
+    "shows": "بنيامين نتنياهو على منصة أمام أنصاره في فعالية سياسية، بجانبه حراس، والخلفية زرقاء بشعار حزبي وكلمات عبرية",
+    "text_checked": true,
+    "judged": true
+  },
+  "hook_candidates": [
+    {
+      "video_id": "hoAM7flM8xg",
+      "title": "الشرطة الإسرائيلية تفض مظاهرة لأنصار نتنياهو في القدس وسط تصاعد التوتر",
+      "channel": "AlJazeera Arabic  قناة الجزيرة",
+      "views": 52636,
+      "duration": 465,
+      "published": "2026-12-17T18:31:27Z",
+      "views_per_hour": 1320.8,
+      "gemini": {
+        "start": 215,
+        "end": 222,
+        "impact": 3,
+        "desc": "مركبة للشرطة الإسرائيلية تطلق خراطيم المياه لتفريق المتظاهرين في القدس ليلاً"
+      }
+    },
+    {
+      "video_id": "N6pjKUv9ufQ",
+      "title": "أنصار نتنياهو يغلقون طرقًا بتل أبيب رفضًا لحكومة آيزنكوت؛ ودعوات لمظاهرة مركزية السبت.. ما التفاصيل؟",
+      "channel": "العربي - أخبار ",
+      "views": 13934,
+      "duration": 248,
+      "published": "2026-12-18T13:00:08Z",
+      "views_per_hour": 651.9,
+      "vet_deferred": true
+    },
+    {
+      "video_id": "mukX2n74ZlM",
+      "title": "الشرطة الإسرائيلية تعتقل متظاهرين من أنصار اليمين",
+      "channel": "AlJazeera Arabic  قناة الجزيرة",
+      "views": 4856,
+      "duration": 34,
+      "published": "2026-12-18T00:30:24Z",
+      "views_per_hour": 143.4,
+      "vet_deferred": true
+    },
+    {
+      "video_id": "aUHnR2HQfvc",
+      "title": "إسرائيل: توقيف أكثر من 20 شخصا في تظاهرات لليمين المتطرف ضد حكومة آيزنكوت",
+      "channel": "فرانس 24 / FRANCE 24 Arabic",
+      "views": 1384,
+      "duration": 143,
+      "published": "2026-12-18T12:32:59Z",
+      "views_per_hour": 63.4,
+      "vet_deferred": true
+    }
+  ],
+  "hook_search": {
+    "attempts": [
+      {
+        "broad": false,
+        "window": [
+          "2026-12-17T00:00:00Z",
+          "2026-12-21T00:00:00Z"
+        ],
+        "queries": [
+          {
+            "query": "أنصار نتنياهو يتظاهرون في القدس",
+            "raw": 13,
+            "channel_ok": 6
+          },
+          {
+            "query": "Netanyahu supporters protest Jerusalem streets police clash",
+            "raw": 25,
+            "channel_ok": 3
+          },
+          {
+            "query": "Israeli protesters Beersheba demonstration crowds at night",
+            "raw": 3,
+            "channel_ok": 0
+          }
+        ],
+        "duration_ok": 9,
+        "judged_ok": 9,
+        "rejected_channels": [
+          "Cross World News",
+          "شبكة رصد",
+          "نشرة الساعة",
+          "Al Mashhad المشهد",
+          "من صلب الواقع",
+          "فُـلَسِـطِيِّنِ 🇵🇸",
+          "NDTV World",
+          "Bangka Pos Official"
+        ]
+      }
+    ],
+    "gemini_vet": {
+      "checked": 1,
+      "ok": 1,
+      "rejected": [],
+      "errors": 0,
+      "cost": 0.0164,
+      "unchecked": 3
+    },
+    "picked": [
+      "hoAM7flM8xg",
+      "N6pjKUv9ufQ",
+      "mukX2n74ZlM",
+      "aUHnR2HQfvc"
+    ]
+  },
+  "broll_plan": [
+    {
+      "scene": 1,
+      "sentence": 0,
+      "text": "خسر بنيامين نتنياهو رئاسة الوزراء في إسرائيل، وتولّى غادي أيزنكوت الحكومة.",
+      "visual": ""
+    },
+    {
+      "scene": 1,
+      "sentence": 1,
+      "text": "ودعا نتنياهو أنصاره إلى الشارع، فاندلعت احتجاجات واعتداءات في القدس وبئر السبع.",
+      "visual": "الشرطة تفض مظاهرة لأنصار نتنياهو في القدس",
+      "map": {
+        "places": [
+          "القدس",
+          "بئر السبع"
+        ]
+      }
+    },
+    {
+      "scene": 2,
+      "sentence": 0,
+      "text": "لماذا يتمسك نتنياهو بالسلطة ويدعو أنصاره للشارع؟",
+      "visual": ""
+    },
+    {
+      "scene": 4,
+      "sentence": 0,
+      "text": "كيف يوظف نتنياهو التصعيد ضد حكومة آيزنكوت؟",
+      "visual": "أنصار يغلقون طرقًا في تل أبيب"
+    }
+  ],
+  "cost_script": {
+    "claude": {
+      "claude-haiku-5-5": 0.00212,
+      "claude-opus-5": 0.18843,
+      "claude-sonnet-5": 0.29101,
+      "claude-opus-5-5": 0.00642
+    },
+    "gemini": 0.1884
+  },
+  "review_issue": 2249,
+  "stage2_issue": 2249
+}
