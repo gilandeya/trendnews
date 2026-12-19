@@ -64,6 +64,8 @@ class ReelAdapter(editor.Adapter):
                          "الصفة العربية. لا تخمن تهجئة أو تُعد تعذّر التعريب وحده عيبًا في الهوية. استخدم الصفة في السرد.")
         if reel_script.is_v2(script):
             lines.extend(reel_council.scope_lines(draft))
+            if (ctx or {}).get("lead_hint"):
+                lines.append(ctx["lead_hint"])
             lines.append("لا تحذف عند الاختصار قيود الكمية مثل مزيد من وبعض أو شرطًا أو نفيًا. "
                          "لا تُحِل بضمير إلى متحدث لم يُعرّف بعد. افحص ما يفترضه كل سؤال ولو بدا محايدًا.")
             lines.append("راجع النص بعد تغييراتك أيضًا. تأكد أن إجابة واحدة على الأقل تسند علاقة السبب بالنتيجة في الهوك، "
@@ -155,6 +157,15 @@ ADAPTER = ReelAdapter()
 
 def run(draft: dict, ctx: dict, cfg: Any, client=None, now: datetime | None = None) -> dict:
     """نقطة الدخول: لا ترفع أبدًا. `_create` تُقرأ من هذه الوحدة وقت النداء ليبقى تزييفها ممكنًا."""
+    script = draft.get("script") or {}
+    if draft.get("editorial_date") and reel_script.is_v2(script) and cfg.path("reel.script.pacing.enabled"):
+        from . import reel_decision
+        _, answer, _ = reel_decision.timings(script, cfg)
+        target = float(cfg.path("reel.script.pacing.first_answer_seconds", 15))
+        if answer is not None and answer > target:
+            ctx = dict(ctx, lead_hint=f"يبدأ الجواب عند {answer:.1f} ثانية والهدف {target:g}. "
+                       f"حاول توفير نحو {max(1, round((answer - target) * reel_script.narration_wps(cfg)))} كلمات "
+                       "من الافتتاح بحذف التكرار والحشو فقط. احتفظ بالمصطلح وشرحه والقيود ولو تجاوزت الهدف.")
     review = editor.run(draft, ADAPTER, ctx, cfg, client, now, create=_create)
     if draft.get("editorial_date"):
         script = draft.get("script") or {}

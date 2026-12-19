@@ -10143,7 +10143,8 @@ def _bg_crop(cfg, bg_pan: tuple[float, float], bg_start: float, track: Path | No
 
 
 def _prepare_broll(script: dict, nar_idx: list[int], speech_cache: dict, plan: list, broll: dict, cfg, deps: Deps, tmp: Path,
-                   lead: float, notes: list, skip: set | None = None, figures: set | None = None) -> dict[int, list[dict]]:
+                   lead: float, notes: list, skip: set | None = None, figures: set | None = None,
+                   *, context_fallback: bool = False) -> dict[int, list[dict]]:
     """لقطات الحدث خلف الجمل (Issue #1452، R5d2): تقسم جمل الراوي بمددها الفعلية من تمريرة الصوت الأولى، وتطابق الخطة بالعدد
     ثم بالنص (المراجع قد يعدّل السيناريو في المرحلة 2)، ويسند النموذج، ويقرر المدقّق القطعي، وتُنزَّل النوافذ المقبولة.
     كل جملة لا تنال لقطة تبقى بالصورة المتحركة. يعيد {فهرس المشهد: [{a, b, clip, cexpr}]} ويملأ broll["result"] (render_broll)
@@ -10209,12 +10210,13 @@ def _prepare_broll(script: dict, nar_idx: list[int], speech_cache: dict, plan: l
         except Exception as exc:  # noqa: BLE001 -- الإسناد تحسين: الجمل كلها بالصورة
             log.warning("تعذّر إسناد لقطات الحدث: %s", reel_clips.scrub_text(str(exc))[:150])
             rej = {x["n"]: "no_match" for x in needy}
-    # احتياط اللقطة قبل الصورة (Issue #1644، Q2): كل جملة بقيت بالصورة لسبب غير no_visual، وجملة بطاقة السؤال المجرّدة، تُسند إليها
+    # احتياط اللقطة قبل الصورة (Issue #1644، Q2): كل جملة بقيت بالصورة لسبب غير no_visual، وبطاقة السؤال والسياق التحليلي، تُسند إليها
     # سلسلة relevant لم تُستعمل (نفس المدقّق: الطول والتداخل). لا سلسلة تصلح ← الصورة كما كانت
     if chains:
         left = [{"n": r["n"], "dur": r["b"] - r["a"]} for r in recs
                 if r["n"] not in acc and r["reason"] not in ("map", "figure")
-                and (r["reason"] != "no_visual" or script["scenes"][r["scene"]].get("role") == "question")]
+                and (r["reason"] != "no_visual" or script["scenes"][r["scene"]].get("role") == "question"
+                     or (context_fallback and script["scenes"][r["scene"]].get("role") == "context"))]
         if left:
             acc.update(reel_broll.fallback(left, chains, list(acc.values()), broll.get("hook")))
     out: dict[int, list[dict]] = {}
@@ -10426,7 +10428,8 @@ def _assemble(script: dict, clips: dict, cfg, deps: Deps, tmp: Path, voice: str,
     figured = {(i, e["sentence"]) for i, lst in scene_figs.items() for e in lst}
     if broll is not None and plan and nar_bg is not None and deps.assign_broll is not None:
         scene_broll = _prepare_broll(script, nar_idx, speech_cache, plan, broll, cfg, deps, tmp, lead,
-                                     notes if notes is not None else [], skip=mapped, figures=figured)
+                                     notes if notes is not None else [], skip=mapped, figures=figured,
+                                     context_fallback=bool((draft or {}).get("editorial_date")))
         # قنوات اللقطات المركَّبة تُنسب في الخاتمة مع قناة الهوك
         for ch in broll.get("channels", []):
             if ch.casefold() not in (n.casefold() for n in names):

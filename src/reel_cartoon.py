@@ -954,6 +954,16 @@ DIRECTION = (
 )
 
 
+def _direction_sensitive(concept):
+    """تبادل كفتي الميزان في الرسم قد يقلب نتيجة الحدث."""
+    labels = [str(concept.get(k) or "") for k in ("idea_ar", "prompt_en")]
+    for piece in concept.get("pieces") or []:
+        if isinstance(piece, dict):
+            labels.extend(str(piece.get(k) or "") for k in ("name_ar", "element_en"))
+    return bool(re.search(r"\bbalance scales?\b|\bscales of justice\b|\b(?:ال)?ميزان\b.{0,120}كف|كفتي الميزان",
+                          " ".join(labels), re.I))
+
+
 def scene_concept(script: dict, cfg, client=None) -> tuple[dict | None, str]:
     """(المخطط، "") أو (None، السبب). المخالفة تُعاد مرة في المحادثة بأسبابها (نهج Q8)؛ بقاء علاقة بلا أساس أو عدد قطع خارج الحد ←
     None (القطع المنفصلة كما كانت)، وكلمة نزول ليست في السؤال ← تُفرَّغ وحدها."""
@@ -967,6 +977,9 @@ def scene_concept(script: dict, cfg, client=None) -> tuple[dict | None, str]:
     keep = always(cfg)
     # 3/12: الكاريكاتير دائمًا ← «لا مشهد» يُردّ إلى الكاتب بطلب مشهد (feasible_note) ومحاولة أخرى، والمخالفة الباقية تنبيه لا إسقاط
     tries = int(sc.get("concept_tries", 3)) if keep else 2
+    if script.get("_editorial"):
+        messages[0]["content"] += ("\nاجعل الحدث مفهومًا من رمزين ملموسين من المادة. تجنب الميزان وكل استعارة "
+                                   "ينقلب معناها بعكس اليمين واليسار أو الأعلى والأسفل.")
     if script.get("_neutral"):
         tries = 1
         messages[0]["content"] += ("\nارسم فكرة مختلفة محايدة برمزين منفصلين يمثلان الحدث المثبت فقط. "
@@ -982,6 +995,9 @@ def scene_concept(script: dict, cfg, client=None) -> tuple[dict | None, str]:
             return None, str(got.get("idea_ar") or "لا مشهد يرسمه كاريكاتير بأمانة")
         problems = scene_problems(got, title, n, cfg, source=material(script)) if got.get("feasible") else [
             str(sc.get("feasible_note", "ارسم مشهدًا: {why}")).format(why=got.get("idea_ar") or "")]
+        risky = script.get("_editorial") and _direction_sensitive(got)
+        if risky:
+            problems.append("استبدل الميزان بفكرة لا تعتمد على ترتيب الكفتين.")
         if not problems:
             break
         block = next((b for b in getattr(resp, "content", []) or [] if getattr(b, "type", "") == "tool_use"), None)
@@ -991,7 +1007,7 @@ def scene_concept(script: dict, cfg, client=None) -> tuple[dict | None, str]:
                      {"role": "user", "content": [{"type": "tool_result", "tool_use_id": block.id, "is_error": True,
                                                    "content": "صحّح: " + "؛ ".join(problems)}]}]
     hard = [p for p in problems if not p.startswith("كلمة نزول")]
-    if hard and (not keep or not got.get("feasible")):
+    if hard and (not keep or not got.get("feasible") or risky):
         return None, "؛ ".join(hard)[:300]
     con = clean_scene(got, title, cfg)
     if not con["prompt_en"] or len(con["pieces"]) < int(sc.get("min_pieces", 2)):
@@ -1417,6 +1433,8 @@ def _plan_scene(draft: dict, cfg, client, key: str, rec: dict) -> str:
     from . import costs, store
     brief = brief_of(draft, cfg)
     script = dict(draft["script"], _neutral=True) if rec.get("neutral_retry") else draft["script"]
+    if draft.get("editorial_date") and not brief:
+        script = dict(script, _editorial=True)
     con, why = brief_concept(script, brief, cfg, client) if brief else scene_concept(script, cfg, client)
     if con and rec.get("neutral_retry"):
         con["_neutral"] = True

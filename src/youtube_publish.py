@@ -852,6 +852,11 @@ def _reel_broll_lines(d: dict, texts: dict, cfg=None, *, visuals: dict | None = 
         tail = visual or texts.get("broll_photo", "صورة")
         scenes = (d.get("script") or {}).get("scenes") or []
         sc = scenes[p["scene"]] if isinstance(p.get("scene"), int) and 0 <= p["scene"] < len(scenes) else {}
+        if d.get("editorial_date") and not visual:
+            if sc.get("role") == "question":
+                tail = "بطاقة سؤال"
+            elif sc.get("role") == "context" and d.get("hook_candidates") and cfg and cfg.path("reel.broll.enabled"):
+                tail = "لقطة من الحدث إن اجتازت الفحص، وإلا الخلفية"
         # بطاقة السؤال لا خريطة لها في التركيب (_prepare_maps) فلا تُعرض لها
         spec = None
         if maps_on and sc.get("role") != "question":
@@ -947,7 +952,9 @@ def _reel_item_lines(idx: int, d: dict, cfg, *, single: bool = False) -> list[st
         only, labels = ("go1", "go3", "publish"), {"go3": texts.get("go3", ""), "publish": texts.get("publish", "")}
         if unified:
             only, labels = ("go3",), {"go3": "🎬 ركّب الريل وأرسل الفيديو للمعاينة فقط"}
-            from . import reel_event
+            from . import reel_decision, reel_event
+            d = dict(d)
+            reel_decision.refresh_timing(d, cfg)
             if check := d.get("revision_checked"):
                 changes = "، ".join(map(str, check["lines"])) or "لم يلزم تغيير"
                 out.extend([f"🔎 اجتاز النص تحكيمًا إضافيًا. السطور المعدّلة بترقيم النسخة السابقة · {changes}", ""])

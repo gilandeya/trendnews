@@ -1,4 +1,6 @@
 """قرارات المراجعة الموحّدة قبل توليد الرسم والصوت. لا قصّ للإجابات."""
+import re
+
 from . import editor, reel_council, reel_event, reel_identity, reel_script, reel_window
 
 
@@ -80,6 +82,16 @@ def findings(draft, cfg):
     if not report or report.get("error"):
         add("editor_unavailable", "تعذّرت مراجعة المحرر.")
 
+    result.extend(timing_findings(script, cfg))
+    return result
+
+
+def timing_findings(script, cfg):
+    result = []
+
+    def add(code, message, severity, **details):
+        result.append(dict(code=code, message=message, severity=severity, **details))
+
     pace = cfg.path("reel.script.pacing") or {}
     if pace.get("enabled"):
         source, answer, total = timings(script, cfg)
@@ -104,6 +116,23 @@ def findings(draft, cfg):
                    if late else f"المدة التقديرية {total:.1f} ث ضمن الحد المقبول.")
             add("duration", msg, "block" if late else "warning", seconds=total, target=goal, limit=maximum)
     return result
+
+
+# قد تكون التنبيهات النصية أقدم من آخر decision_findings عند استئناف التحرير.
+_TIMING_NOTE = re.compile(
+    r"أول مصدر عند [\d.]+ ث\.|أول إجابة عند [\d.]+ ث(?: ضمن الوقت المقبول\.|\. راجع إيقاع السياق قبل الاعتماد\.)"
+    r"|المدة التقديرية [\d.]+ ث ضمن الحد المقبول\."
+)
+
+
+def refresh_timing(draft, cfg):
+    if not draft.get("decision_pass") or not draft.get("editorial_date"):
+        return
+    rows = timing_findings(draft["script"], cfg)
+    draft["decision_findings"] = [r for r in draft.get("decision_findings", [])
+                                  if r["code"] not in ("first_source", "first_answer", "duration")] + rows
+    kept = [w for w in draft.get("warnings") or [] if not _TIMING_NOTE.fullmatch(str(w))]
+    draft["warnings"] = kept + [r["message"] for r in rows if r["severity"] == "warning"]
 
 
 def problems(draft, cfg, *, final=False):
