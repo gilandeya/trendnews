@@ -65,6 +65,9 @@ class ReelAdapter(editor.Adapter):
         if reel_script.is_v2(script):
             lines.extend(reel_council.scope_lines(draft))
             if draft.get("editorial_date"):
+                lines.append("اختبر كل غاية بعد لام التعليل أو كي. إن لم يربط متحدث واحد الفعل بالدافع، "
+                             "استبدل السؤال بسؤال عن آلية أو أثر. راجع درجة الاتهام والاحتمال مقابل الأصل. "
+                             "إذا كررت البطاقة الأولى الهوك فوحّد نصهما حرفيًا ليحذف النظام التكرار.")
                 lines.append("تولّ دور مختص في مجال الخبر وبلده. راجع مسميات الجهات وتسلسل المحاكم والاختصاص "
                              "والفرق بين سريان القانون وتنفيذه. لا تحول توقعًا إلى مدة مؤكدة في الختام. "
                              "عند الشك نبّه لرقم الشاهد دون إعادة صياغة كلامه أو افتراض مرجع غير متاح.")
@@ -114,6 +117,8 @@ class ReelAdapter(editor.Adapter):
     def sources_lines(self, draft: dict, ctx: dict) -> list[str]:
         lines = []
         for c in ctx.get("valid") or []:
+            if draft.get("editorial_date") and c.get("quote_original") and c.get("language") != "ar":
+                lines.append(f"الأصل للمقارنة [{c['point_id']}] · {c['quote_original']}")
             lines.append(f"- {c['point_id']} | القناة: {c['channel_display']} | الشريط: "
                          f"{reel_script.speaker_band(c, None)}"
                          f" ({'موثَّق من ' + {'title': 'العنوان', 'gemini': 'شريط القناة'}.get(c.get('speaker_verified_from'), 'الوصف') if c.get('speaker_verified') else 'غير موثَّق'})"
@@ -172,6 +177,9 @@ def run(draft: dict, ctx: dict, cfg: Any, client=None, now: datetime | None = No
                        "من الافتتاح بحذف التكرار والحشو فقط. احتفظ بالمصطلح وشرحه والقيود ولو تجاوزت الهدف.")
     review = editor.run(draft, ADAPTER, ctx, cfg, client, now, create=_create)
     if draft.get("editorial_date"):
+        from . import reel_standards
+        if draft.get("script"):
+            reel_standards.normalize_spelling(draft)
         script = draft.get("script") or {}
         for scene in script.get("scenes") or []:
             if scene.get("kind") == "question":

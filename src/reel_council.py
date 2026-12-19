@@ -222,6 +222,9 @@ def review_lines(script, durations, cfg):
     n = len(speakers(s for _, s in answers))
     lines = ["**مجلس مراجعة السيناريو**",
              f"الأدلة · {len(answers)} مقطع إجابة من {n} اسم معروف."]
+    from . import reel_standards
+    if coverage := reel_standards.scope([s for _, s in answers], cfg):
+        lines.append(coverage)
     if hook:
         lines.append(hook)
     if repeated_closing(script):

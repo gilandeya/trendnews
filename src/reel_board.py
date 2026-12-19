@@ -4,7 +4,7 @@ from __future__ import annotations
 from itertools import combinations
 import re
 
-from . import meta_qa, reel_council
+from . import meta_qa, reel_council, reel_standards
 from .meta_original import _fold
 
 
@@ -27,6 +27,10 @@ def brief(topic: dict) -> str:
         "اجمع خبرة مختص بالمجال والبلد اللذين يحددهما موضوع اليوم مع محرر دولي ومدقق أدلة ومخرج. "
         "في المسائل القانونية راجع اختصاص المؤسسات وتسلسل المحاكم في بلد الحدث، وفرّق بين صدور القانون وتنفيذه. "
         "ميّز توقع المتحدث عن الحكم النافذ. فضّل من يضيف آلية أو أثرًا جديدًا على تكرار التوقع ذاته. "
+        "قارن ثلاث افتتاحيات ومسارات إن سمحت الأدلة (ما تغير، كيف حدث، ما أثره) واختر الأقوى وحده. "
+        "اختر مفارقة تشرحها أول إجابة. لا تجعل محاكمة محتملة دليلًا على أن تجنبها دافع الفاعل. "
+        "لا تجعل تشبيهًا تاريخيًا توقعًا بتكرار العنف. "
+        "للتصعيد انتقل من الحدث إلى آليته ثم عواقبه. لا تجمع توقعين لتصنع يقينًا. "
         "قارن زوايا القصة واختر ما تشرحه إجابات المتحدثين فعلاً. ابدأ بسؤال تشويقي يخص الحدث كله، "
         "ثم سياق يوضح المكان وما حدث لمن لا يعرف المنطقة، ثم تحليل متصاعد من شهادات متكاملة. "
         "ميّز الأثر عن الدافع ولا تعمم شهادة محلية. اجعل الرسم يوضح مفارقة موثقة. "
@@ -128,8 +132,11 @@ def choose(topic: dict, priv: dict, cfg) -> tuple[dict, str]:
     def features(rows):
         return [labels[i, b["bite_id"]] for i, b in rows]
 
+    avoid = {i for i, title in enumerate(titles) if automatic and reel_standards.violent_analogy(title)}
+
     def coverage(rows):
-        return [sum(k in (a.get("supports") or []) for a in features(rows)) for k in range(1, len(titles) + 1)]
+        return [0 if i in avoid else sum(i + 1 in (a.get("supports") or []) for a in features(rows))
+                for i in range(len(titles))]
 
     def fits(rows):
         indices = [i for i, _ in rows]
@@ -148,10 +155,19 @@ def choose(topic: dict, priv: dict, cfg) -> tuple[dict, str]:
     content = {b["bite_id"]: _terms(b["text_ar"]) - vocabulary for _, b in candidates} if automatic else {}
     risks = {b["bite_id"] for _, b in candidates if automatic and reel_council.legal_risk(subject, b["text_ar"])}
 
+    index = reel_standards.sources(cfg) if automatic else {}
+    profiles = {b["bite_id"]: reel_standards.profile(b, index) for _, b in candidates} if automatic else {}
+
     def redundant(a, b):
         left, right = content[a["bite_id"]], content[b["bite_id"]]
         size = min(len(left), len(right))
         return size >= 4 and len(left & right) >= .65 * size
+
+    # Preserve space for narration before rewarding a longer international pair.
+    target = float(pace.get("target_seconds", 95))
+    reserve = float(pace.get("first_answer_seconds", 15)) + float(script.get("fixed_seconds", 8))
+    if timed:
+        reserve += float(pace.get("transition_reserve_seconds", 12))
 
     def score(rows):
         clips = [b for _, b in rows]
@@ -164,8 +180,16 @@ def choose(topic: dict, priv: dict, cfg) -> tuple[dict, str]:
         shared_angle = max(sum(aligned[b["bite_id"]][index] for b in clips) for index in range(len(titles)))
         excess = sum(max(0, meta_qa._sec(b) - preferred) for b in clips) if timed else 0
         overlap = sum(redundant(a, b) for a, b in combinations(clips, 2)) if automatic and not different else 0
-        return (max(coverage(rows)), -sum(b["bite_id"] in risks for b in clips), -overlap, -excess, shared_angle,
+        fits_target = not timed or sum(meta_qa._sec(b) for b in clips) + reserve <= target
+        origins = [profiles.get(b["bite_id"], ("", "")) for b in clips]
+        countries = {country for country, _ in origins if country}
+        orientations = {o for _, o in origins if o}
+        return (max(coverage(rows)), -sum(b["bite_id"] in risks for b in clips), -overlap, fits_target,
+                shared_angle,
                 different and common, different,
+                len(countries) if len(countries) > 1 else 0,
+                len(orientations) if len(orientations) > 1 else 0,
+                -excess,
                 sum(bool(b.get("heard")) for b in clips),
                 -sum(repeats[b["bite_id"]] for b in clips),
                 sum(meta_qa.visual_status(b) == "visible" for b in clips),
@@ -180,11 +204,6 @@ def choose(topic: dict, priv: dict, cfg) -> tuple[dict, str]:
         return {}, "لا يوجد زوج من إجابات مباشرة لمتحدثين مختلفين صالحين للعرض ضمن المدة."
     chosen = list(pair)
     # الأولوية لمقطع يضيف سؤالًا جديدًا مع ترك زمن للهوك والسرد والختام.
-    target = float(pace.get("target_seconds", 95))
-    reserve = float(pace.get("first_answer_seconds", 15)) + float(script.get("fixed_seconds", 8))
-    if timed:
-        # اترك حيزًا للأسئلة التالية والختام وهوامش المقاطع.
-        reserve += float(pace.get("transition_reserve_seconds", 12))
     # لا نضف موضوعًا جانبيًا لمجرد ملء الزمن المتاح.
     def relevant(row):
         if automatic and (row[1]["bite_id"] in risks or any(
@@ -218,6 +237,7 @@ def choose(topic: dict, priv: dict, cfg) -> tuple[dict, str]:
     clips = [b for _, b in chosen]
     hits = coverage(chosen)
     best = [i for i, n in enumerate(hits) if n == max(hits)]
+    best = [i for i in best if i not in avoid] or best
     title = best[_title([titles[i] for i in best], topic, clips, [priv["questions"][i - 1] for i in answers])]
     cartoon = cartoon_for(topic, titles, title)
     # سؤال له إجابتان مباشرتان أقوى من عنوان لم تسنده أي إجابة.

@@ -258,7 +258,9 @@ def rank(subject: str, cands: list[dict], client, cfg) -> list[dict] | None:
     c = qcfg(cfg)
     lines = [f"[{n}] {x['speaker_ar']}: «{x['text_ar']}»" for n, x in enumerate(cands, 1)]
     resp = _create(client, cfg=cfg, model=c.get("rank_model", c.get("model", "claude-sonnet-5")),
-                   max_tokens=int(c.get("max_tokens", 2000)), system=llm.with_notes(str(c.get("rank_system", "")), cfg),
+                   max_tokens=int(c.get("max_tokens", 2000)), system=llm.with_notes(str(c.get("rank_system", "")) +
+                   " امنح صفرًا لما يطعن في ذكاء المشاركين أو نواياهم أو يصف جمهورًا بالخداع دون سند. "
+                   "لا يكفي اشتراك المقولة والخبر في كلمة مثل الشارع أو الجماهير.", cfg),
                    tools=[RANK_TOOL], tool_choice={"type": "tool", "name": RANK_TOOL["name"]},
                    messages=[{"role": "user", "content": f"{subject}\n\nالاقتباسات المرشّحة:\n" + "\n".join(lines)}])
     from .meta_topics import _rows
@@ -341,6 +343,9 @@ def plan(draft: dict, cfg: Any, client=None) -> dict | None:
             if any(x["speaker_en"].casefold() == speaker_en.casefold() and x["quote"] == ok["quote"] for x in cands):
                 continue
             cands.append({"speaker_ar": speaker_ar, "speaker_en": speaker_en, "url": url, "why": reason, **ok})
+        if draft.get("editorial_date"):
+            from .reel_standards import biased_quote
+            cands = [c for c in cands if not biased_quote(c.get("text_ar"))]
         rec["candidates"] = len(cands)
         best, why = choose(cands, rank(subject, cands, client, cfg) if cands else [], cfg)
         if best:

@@ -1,7 +1,7 @@
 """قرارات المراجعة الموحّدة قبل توليد الرسم والصوت. لا قصّ للإجابات."""
 import re
 
-from . import editor, reel_council, reel_event, reel_identity, reel_script, reel_window
+from . import editor, reel_council, reel_event, reel_identity, reel_script, reel_standards, reel_window
 
 
 def timings(script, cfg):
@@ -99,6 +99,8 @@ def findings(draft, cfg):
     if not report or report.get("error"):
         add("editor_unavailable", "تعذّرت مراجعة المحرر.")
 
+    if draft.get("editorial_date") and reel_standards.unsupported_purpose(script):
+        add("purpose", reel_standards.PURPOSE_NOTE)
     result.extend(jurisdiction_findings(script))
     result.extend(timing_findings(script, cfg))
     return result
@@ -106,9 +108,16 @@ def findings(draft, cfg):
 
 def needs_domain_review(draft):
     """المراجعة القديمة لم تعرض التحذير. لا تكرر التحرير إن عُرض بالفعل."""
-    return bool(draft.get("editorial_date") and draft.get("meta_topic_id") and draft.get("decision_pass")
-                and not any(r.get("code") == "jurisdiction" for r in draft.get("decision_findings") or [])
-                and jurisdiction_findings(draft["script"]))
+    if not (draft.get("editorial_date") and draft.get("meta_topic_id") and draft.get("decision_pass")):
+        return False
+    script = draft["script"]
+    cartoon = draft.get("hook_cartoon") or {}
+    seen = {r.get("code") for r in draft.get("decision_findings") or []}
+    return bool(("jurisdiction" not in seen and jurisdiction_findings(script))
+                or reel_standards.unsupported_purpose(script)
+                or (cartoon.get("status") == "ready" and reel_standards.authority_symbol(cartoon))
+                or any(reel_standards.translation_risk(c) and c.get("point_id") not in
+                       (draft.get("translation_reviewed") or []) for _, c in reel_council.answer_scenes(script)))
 
 
 def jurisdiction_findings(script):

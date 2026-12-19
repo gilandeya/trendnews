@@ -17,7 +17,7 @@ import re
 from pathlib import Path
 from typing import Any
 
-from . import llm
+from . import llm, reel_standards
 
 log = logging.getLogger(__name__)
 
@@ -619,11 +619,13 @@ def plan(draft: dict, cfg: Any, client=None) -> dict | None:
             rec["neutral_retry"] = True
         outcome = _plan_scene(draft, cfg, client, key, rec) if (scene_mode(cfg) or brief) else ""
         retry_plan = (not outcome and not rec.get("neutral_retry") and
-                      ((rec.get("scene_error") or "").startswith(_RISKY_SCENE) or rec.get("cutout_failed")))
+                      ((rec.get("scene_error") or "").startswith(_RISKY_SCENE) or rec.get("cutout_failed") or rec.get("authority_risk")))
+        if draft.get("editorial_date") and brief and brief["source"] == "option" and rec.get("authority_risk"):
+            brief = None
         if draft.get("editorial_date") and not brief and (retry_plan or (outcome == "stop" and neutral_candidate(rec))):
             previous = rec.get("cost_usd", 0)
             rec = {"status": "none", "neutral_retry": True}
-            outcome = _plan_scene(draft, cfg, client, key, rec)
+            outcome = _plan_scene(dict(draft, cartoon_brief=None), cfg, client, key, rec)
             rec["cost_usd"] = round(previous + rec.get("cost_usd", 0), 4)
         if brief and not outcome:
             # تعليمات صاحب المشروع لا تُستبدل بفكرة آلية: فشل رسمها سبب يراه في القضية، لا قطع منفصلة من فكرة غيرها
@@ -697,7 +699,8 @@ def local_path(rec_or_path) -> Path | None:
 
 def source_matches(rec, script):
     from .reel_checkpoint import digest
-    return bool(rec.get("source_checked") and rec.get("source_digest") == digest(material(script)))
+    return bool(rec.get("source_checked") and rec.get("source_digest") == digest(material(script))
+                and not reel_standards.authority_symbol(rec))
 
 
 def usable(draft: dict, cfg) -> list[dict] | None:
@@ -987,7 +990,9 @@ def scene_concept(script: dict, cfg, client=None) -> tuple[dict | None, str]:
     tries = int(sc.get("concept_tries", 3)) if keep else 2
     risky = False
     if script.get("_editorial"):
-        messages[0]["content"] += ("\nاجعل الحدث مفهومًا من رمزين ملموسين من المادة. تجنب الميزان وشد الحبل وكل استعارة "
+        messages[0]["content"] += ("\nلا تستخدم مطرقة قاضٍ أو رداء القضاء. مثّل الملف القانوني بأوراق مستقلة "
+                                   "ولا تنقل سلطة المحكمة إلى شخصية سياسية. "
+                                   "اجعل الحدث مفهومًا من رمزين ملموسين من المادة. تجنب الميزان وشد الحبل وكل استعارة "
                                    "ينقلب معناها بعكس اليمين واليسار أو الأعلى والأسفل.")
     if script.get("_neutral"):
         tries = 1
@@ -1296,6 +1301,9 @@ def read_scene(img, con: dict, title: str, cfg, client=None) -> dict:
         reading = " ".join(str(got.get("reading_ar") or "").split())
         if not reading:
             return {"error": "لم تُرجع القراءة"}
+        if con.get("_source") and reel_standards.authority_symbol({"reading": reading}):
+            return {"reading": reading, "verdict": "unsafe", "direction": "unsupported",
+                    "reason": "رمز قضائي يلتبس معه اختصاص الأطراف"}
         unknown = " ".join(str(got.get("unknown_ar") or "").split())
         rels = "؛ ".join(f"{r['a_ar']} {r['verb_ar']} {r['b_ar']}" for r in con.get("relations") or [])
         msg = (f"سؤال الهوك: {title}\nالفكرة المقصودة: {con.get('idea_ar', '')}\nالعلاقات المقصودة: {rels}\n\n"
@@ -1446,6 +1454,10 @@ def _plan_scene(draft: dict, cfg, client, key: str, rec: dict) -> str:
     if draft.get("editorial_date") and not brief:
         script = dict(script, _editorial=True)
     con, why = brief_concept(script, brief, cfg, client) if brief else scene_concept(script, cfg, client)
+    if con and draft.get("editorial_date") and reel_standards.authority_symbol(con):
+        rec["scene_error"] = "رمز قضائي قد ينسب سلطة المحكمة إلى أحد الأطراف."
+        rec["authority_risk"] = True
+        return ""
     if con and script.get("_editorial"):
         con["_automatic"] = True
     if con and rec.get("neutral_retry"):
