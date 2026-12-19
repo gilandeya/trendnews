@@ -1,7 +1,7 @@
 {
   "id": "2b3c30b0c424",
   "created_at": "2026-12-19T10:18:48.543716+00:00",
-  "status": "approved_script",
+  "status": "published",
   "origin": "analysis",
   "format": "reel",
   "script_status": "ready",
@@ -1743,5 +1743,12 @@
     "- 🔤 نُطقت أسماء أجنبية برسمها الأصلي: بنيامين نتنياهو ← Benjamin Netanyahu، غادي أيزنكوت ← Gadi Eizenkot، نتنياهو ← Netanyahu، آيزنكوت ← Eisenkot",
     "- 💵 كلفة الريل: 1.16$ — المقاطع والأسئلة 0.33$ · السيناريو 0.68$ · التركيب 0.15$ (Sonnet 0.38$ · Opus 0.24$ · Haiku 0.02$ · Gemini 0.47$ · صوت 0.04$ · بروكسي 109 MB) · البروكسي خارج المجموع"
   ],
-  "reel_review_issue": 2250
+  "reel_review_issue": 2250,
+  "published_at": "2026-12-19T11:28:52.882208+00:00",
+  "facebook": {
+    "post_id": "1632515484863008",
+    "kind": "reel",
+    "url": "https://www.facebook.com/reel/1632515484863008"
+  },
+  "reel_seconds": 71
 }
