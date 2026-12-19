@@ -106,7 +106,7 @@ class MissingLimit(RevisionStop):
 
 
 def _rounds(state):
-    return (3 if state.get("length_recovery") else 2) + int(bool(state.get("judge_feedback_retry")))
+    return (3 if state.get("length_recovery") or state.get("runtime_recovered") else 2) + int(bool(state.get("judge_feedback_retry")))
 
 
 def _merge_edits(base, patch):
@@ -187,6 +187,9 @@ def _apply(draft, changes, allowed, cfg):
         if remaining := runtime_budget(result, cfg):
             raise RevisionStop(f"بقيت {remaining['current']} كلمة منطوقة والسقف {remaining['maximum']}. "
                                "اختصر السرد دون حذف قيد أو معلومة ضرورية.")
+        if fitting:
+            codes = sorted({r["code"] for r in result["decision_findings"] if r["severity"] == "block"})
+            raise RevisionStop("لم يجتز الاختصار فحوص القرار · " + "، ".join(codes))
         raise ValueError("لم تجتز النسخة فحوص القرار")
     return result
 
@@ -226,6 +229,9 @@ def _short_question(text, scene, clip, limit, context):
                     return short
     short = re.sub(r"^(?:وهنا يطرح السؤال نفسه|والسؤال الذي يطرح نفسه|والسؤال هنا)[،: ]+", "", text)
     short = re.sub(r"^ما الذي (?=[يت])", "ماذا ", short)
+    # احذف توكيد السؤال فقط، مع إبقاء كلا الشقين والنفي وعلامة الاستفهام.
+    if scene.get("kind") == "question" and short.startswith("هل ") and short.endswith("؟"):
+        short = re.sub(r" (?:فعلًا|فعلاً)(?=، أم )", "", short, count=1)
     return short if len(short.split()) <= limit else text
 
 
@@ -385,6 +391,35 @@ def runtime_budget(draft, cfg):
                 max_seconds=maximum, rate=rate)
 
 
+def _recover_runtime(state, script, allowed):
+    """استعد حقول الراوي من رد قديم مرفوض بنيويًا فقط. لا ننقل أي حكم أو موافقة."""
+    feedback = state.get("feedback") or {}
+    calls = state.get("calls") or {}
+    if (state.get("round") != 2 or state.get("approved") or state.get("runtime_recovered")
+            or feedback.get("reason") != "تعديل خارج السطور المحددة"
+            or set(calls) != {"0edit", "1edit"} or state.get("verdict") or "edits" in state):
+        return False
+    previous = feedback.get("previous")
+    if not isinstance(previous, list):
+        return False
+    seen, edits = set(), []
+    for row in previous:
+        if (not isinstance(row, dict) or set(row) != {"n", "text"} or type(row["n"]) is not int
+                or not isinstance(row["text"], str) or row["n"] in seen or not 1 <= row["n"] <= len(script["scenes"])):
+            return False
+        seen.add(row["n"])
+        if row["n"] in allowed:
+            edits.append(row)
+        elif script["scenes"][row["n"] - 1]["kind"] in reel_script.EDITABLE_KINDS:
+            return False
+    if not edits or len(edits) == len(previous):
+        return False
+    # استعمل موضع التحكيم الذي لم يُستدعَ، مع فرصة تصحيح واحدة عند الرفض.
+    state.update(round=1, edits=edits, runtime_recovered=True)
+    state.pop("feedback", None)
+    return True
+
+
 def correct(draft, cfg, client=None, rows=None, *, runtime=None):
     """نداء تحرير محدود ثم تحكيم مستقل. لا تعاد محاولة مدفوعة لمجرد إعادة تسليم القضية."""
     allowed = flags(draft)
@@ -422,6 +457,8 @@ def correct(draft, cfg, client=None, rows=None, *, runtime=None):
     if state.get("approved") and state.get("proof_key") and state["proof_key"] != proof_key:
         raise RevisionStop("تغيّر دليل هوية المتحدث بعد التحكيم. توقّف اعتماد النسخة.")
     # استئناف لمرة واحدة لسجل الإصدار السابق فقط، دون تغيير بصمة المادة أو تصفير عداداتها.
+    if runtime and _recover_runtime(state, script, allowed):
+        journal.save()
     feedback = state.get("feedback") or {}
     if (state.get("round") == 2 and feedback.get("reason") == "نص غير صالح"
             and not state.get("approved") and not state.get("length_recovery")
@@ -529,8 +566,15 @@ def correct(draft, cfg, client=None, rows=None, *, runtime=None):
                           f"والسقف {runtime['maximum']} كلمة تشمل الهوك والسياق والأسئلة والختام معًا. "
                           "الأرقام قد تُنطق عدة كلمات. اكتب أسئلة مباشرة عن مضمون المقطع التالي. "
                           "لا تفترض إجماعًا حين توجد استثناءات. احفظ الشروط والأعداد والنفي ولا تغيّر المقاطع. "
-                          "أرسل التغييرات كاملة بترقيم الأصل والتزم أيضًا بحد كل سطر.")
-            if pair and state.get("source_pass") == state.get("round", 0):
+                          "أعد نص كل حقل مطلوب فقط. المقاطع وبطاقة النهاية شواهد للقراءة فقط. "
+                          "اكتب سؤال ختام قصيرًا عن أثر مفتوح دون افتراض نتيجة.")
+                fields = {f"line_{i}": dict(type="string", description=f"{allowed[i]} الحد {payload['max_words'][i]} كلمة.")
+                          for i in sorted(allowed)}
+                proposal = ask_once("edit", model, prompt, data, "runtime_lines", fields)
+                if not isinstance(proposal, dict) or proposal.keys() != fields.keys():
+                    raise RevisionStop("لم تطابق حقول الاختصار سطور الراوي. بقيت المقاطع محفوظة.")
+                changes = [dict(n=i, text=proposal[f"line_{i}"]) for i in sorted(allowed)]
+            elif pair and state.get("source_pass") == state.get("round", 0):
                 changes = _question_edits(ask_once, settings.get("judge", "claude-sonnet-5"),
                                           script, allowed, pair, base, rows, cfg)
             elif state.get("restore_line"):
@@ -608,7 +652,7 @@ def correct(draft, cfg, client=None, rows=None, *, runtime=None):
         journal.save()
     else:
         result = _apply(draft, state["edits"], allowed, cfg)
-    if draft.get("revision_of") and prior_cost:
+    if (draft.get("revision_of") or runtime) and prior_cost:
         result["cost_script_previous"] = costs.merge(draft.get("cost_script_previous"), prior_cost)
     result["revision_checked"] = dict(key=key, lines=sorted(x["n"] for x in state["edits"]))
     return result
