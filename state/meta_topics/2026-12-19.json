@@ -140,7 +140,10 @@
      "minutes": 11.983333333333333,
      "published": "2026-12-18T04:15:42Z"
     }
-   ]
+   ],
+   "qa_requested_at": "2026-12-19T07:12:42.920510+00:00",
+   "selected_from": 2237,
+   "auto_editorial": true
   },
   {
    "id": "57cf3821b4f8",
@@ -875,5 +878,5 @@
    ]
   }
  ],
- "selection_issue": 2237
+ "selection_issue": 2239
 }
