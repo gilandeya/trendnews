@@ -146,9 +146,18 @@ def _apply(draft, changes, allowed, cfg):
             script["title"] = text
         if s["kind"] == "question":
             script["question"] = text
+    fitting = bool(runtime_budget(draft, cfg))
     for n in allowed:
         source = draft["script"]["scenes"][n - 1]
         if source.get("role") == "context":
+            if fitting:
+                original = source.get("text") or ""
+                revised = script["scenes"][n - 1]["text"]
+                missing = _lost_limits(original, revised)
+                if missing:
+                    raise MissingLimit(n, missing)
+                if re.findall(r"\d+", original) != re.findall(r"\d+", revised):
+                    raise RevisionStop(f"حافظ على الأرقام في السطر [{n}] عند الاختصار.")
             for item in (draft.get("editor_revision") or {}).get("before") or []:
                 if _fold(item.get("fix") or "") == _fold(source["text"]):
                     lost = _lost_limits(item.get("original") or "", script["scenes"][n - 1]["text"])
@@ -175,6 +184,9 @@ def _apply(draft, changes, allowed, cfg):
             raise failure
     reel_council.align_hook(result)
     if reel_decision.problems(result, cfg, final=True):
+        if remaining := runtime_budget(result, cfg):
+            raise RevisionStop(f"بقيت {remaining['current']} كلمة منطوقة والسقف {remaining['maximum']}. "
+                               "اختصر السرد دون حذف قيد أو معلومة ضرورية.")
         raise ValueError("لم تجتز النسخة فحوص القرار")
     return result
 
@@ -348,9 +360,38 @@ def _identity_retry(state, final, spoken):
     return False
 
 
-def correct(draft, cfg, client=None, rows=None):
+def runtime_budget(draft, cfg):
+    """احسب حصة الراوي من التقدير نفسه، بما فيه مقدمات اللوحات والأرقام المنطوقة."""
+    script = draft.get("script") or {}
+    pace = cfg.path("reel.script.pacing") or {}
+    blocks = {r["code"] for r in draft.get("decision_findings", []) if r.get("severity") == "block"}
+    if (blocks != {"duration"} or not pace.get("enabled") or not draft.get("editorial_date")
+            or not reel_script.is_v2(script) or not reel_council.hook_support(script)):
+        return None
+    total = reel_script.estimate_seconds(script, cfg)
+    maximum = float(pace.get("max_total_seconds", 90))
+    if total <= maximum:
+        return None
+    rate = reel_script.narration_wps(cfg)
+    count = reel_script.spoken_words_v2(script, cfg)
+    fixed = total - count / rate
+    cap = int((maximum - fixed) * rate + 1e-8)
+    # لا تدفع مقابل اختصار مستحيل حتى مع سؤال قصير لكل مشهد.
+    minimum = sum(3 for s in script["scenes"] if s["kind"] in reel_script.EDITABLE_KINDS)
+    if cap < minimum:
+        return None
+    target = min(maximum, float(pace.get("target_seconds", 85)))
+    return dict(current=count, maximum=cap, target=max(minimum, int((target - fixed) * rate + 1e-8)),
+                max_seconds=maximum, rate=rate)
+
+
+def correct(draft, cfg, client=None, rows=None, *, runtime=None):
     """نداء تحرير محدود ثم تحكيم مستقل. لا تعاد محاولة مدفوعة لمجرد إعادة تسليم القضية."""
     allowed = flags(draft)
+    if runtime:
+        for i, s in enumerate(draft["script"]["scenes"], 1):
+            if s["kind"] in reel_script.EDITABLE_KINDS:
+                allowed.setdefault(i, "اختصر مع حفظ المعنى والقيود والعدد والنفي.")
     if not allowed or draft.get("revision_checked"):
         return draft
     settings = cfg.path("reel.script.local_revision") or {}
@@ -365,6 +406,8 @@ def correct(draft, cfg, client=None, rows=None):
                    max_words={i: _limit(script["scenes"][i - 1], cfg) for i in allowed},
                    event=rows or [], original=[x.get("original") for x in
                    (draft.get("editor_revision") or {}).get("before") or []])
+    if runtime:
+        payload["runtime"] = runtime
     key = reel_checkpoint.digest([reel_checkpoint.POLICY, settings, draft["editorial_date"],
                                   draft["meta_topic_id"], payload])
     path = reel_checkpoint.private_file(source, "revision-" + key)
@@ -406,7 +449,7 @@ def correct(draft, cfg, client=None, rows=None):
         except ValueError:
             pass
 
-    pair = _lead_pair(script, allowed, cfg)
+    pair = None if runtime else _lead_pair(script, allowed, cfg)
     # ترحيل سجل الاسترداد القديم بعد رفض صريح فقط، دون أي تمديد للنصوص غير المكتملة.
     if (pair and state.get("restore_line") and not state.get("approved") and not state.get("source_pass")
             and state.get("round") == _rounds(state) + 1 and state.get("base_edits")
@@ -481,6 +524,12 @@ def correct(draft, cfg, client=None, rows=None):
                       "استهدف أقل من max_words بكلمتين. اختصر التركيب ولا تبتر الجملة. "
                       "سمّ موضوع الخبر في الهوك. انتقل للشاهد بصفته المثبتة واسأل عن تجربته وحده. "
                       "لا تنسب لأي طرف انتماءً أو دوافع من غير دليل. اختم بسؤال عن الأثر بلا افتراضات.")
+            if runtime:
+                prompt = (f"اختصر السرد كله من {runtime['current']} كلمة منطوقة إلى نحو {runtime['target']}، "
+                          f"والسقف {runtime['maximum']} كلمة تشمل الهوك والسياق والأسئلة والختام معًا. "
+                          "الأرقام قد تُنطق عدة كلمات. اكتب أسئلة مباشرة عن مضمون المقطع التالي. "
+                          "لا تفترض إجماعًا حين توجد استثناءات. احفظ الشروط والأعداد والنفي ولا تغيّر المقاطع. "
+                          "أرسل التغييرات كاملة بترقيم الأصل والتزم أيضًا بحد كل سطر.")
             if pair and state.get("source_pass") == state.get("round", 0):
                 changes = _question_edits(ask_once, settings.get("judge", "claude-sonnet-5"),
                                           script, allowed, pair, base, rows, cfg)
