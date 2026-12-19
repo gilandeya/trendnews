@@ -58,6 +58,7 @@ def spoken_names(text: str, nouns: list, memory: dict, cfg, *, provider: str | N
 _WASL_VERBS = {
     "اجتمع": "جْتَمَع", "اتفق": "تَّفَق", "اختلف": "خْتَلَف",
     "انتقل": "نْتَقَل", "اختار": "خْتَار", "انسحب": "نْسَحَب",
+    "انتهى": "نْتَهَى", "انتشر": "نْتَشَر", "استمر": "سْتَمَرّ", "اجتاز": "جْتَاز",
     "انقسم": "نْقَسَم", "ارتفع": "رْتَفَع", "انخفض": "نْخَفَض",
 }
 
@@ -71,14 +72,15 @@ def connected_speech(text: str) -> str:
         if left.start() < pos or not gap or gap.strip(" \t"):
             continue
         first, second = (tts.strip_tashkeel(m.group()) for m in (left, right))
-        if first in ("لماذا", "ولماذا", "فلماذا") and second in _WASL_VERBS:
-            prefix = {"لماذا": "", "ولماذا": "وَ", "فلماذا": "فَ"}[first]
+        if first in ("لماذا", "ولماذا", "فلماذا", "كيف", "وكيف", "فكيف") and second in _WASL_VERBS:
+            prefix = {"و": "وَ", "ف": "فَ"}.get(first[0], "")
+            question = "كَيْفَ" if first.endswith("كيف") else "لِمَاذَ"
             groups = tts._GROUP_RE.findall(right.group())
             if "ُ" in groups[0]:
                 continue
             stem = "".join(groups[1:]) if any(len(g) > 1 for g in groups[1:-1]) else _WASL_VERBS[second] + groups[-1][1:]
-            joined = prefix + "لِمَاذَ" + stem
-        elif first == "كل" and second.startswith("ال") and len(second) > 3 and second[2] in "أإآبجحخعغفقكمهوي":
+            joined = prefix + question + stem
+        elif first == "كل" and second.startswith("ال") and len(second) > 3 and second[2] in "أإآبجحخعغفقكمهويتثدذرزسشصضطظلن":
             # نحفظ الإعراب المشكول. لا نخمن إعراب «كل» إلا بعد فعل اتصل به ضمير المفعول.
             marks = tts._GROUP_RE.findall(left.group())[-1][1:]
             vowel = next((v for v in "َُِ" if v in marks), None)
@@ -88,9 +90,39 @@ def connected_speech(text: str) -> str:
                 if tts.strip_tashkeel(words[i-1].group()) not in ("خالفه", "وخالفه", "أيده", "وأيده"):
                     continue
                 vowel = "ُ"
-            joined = "كُلّ" + vowel + "لْ" + "".join(tts._GROUP_RE.findall(right.group())[2:])
+            root = "".join(tts._GROUP_RE.findall(right.group())[2:])
+            if second[2] in "تثدذرزسشصضطظلن":
+                # Only assimilate an explicitly geminated sun letter.
+                if "ّ" not in tts._GROUP_RE.findall(root)[0]:
+                    continue
+                joined = "كُلّ" + vowel + root
+            else:
+                joined = "كُلّ" + vowel + "لْ" + root
         else:
             continue
         out.extend((text[pos:left.start()], joined))
         pos = right.end()
     return "".join(out) + text[pos:]
+
+
+def pause_filter(pauses, duration, silence):
+    """Remove only the middle of excessive silences. Keep both phoneme boundaries."""
+    filters = []
+    tail = 0.0
+    keep = max(.30, silence)
+    for start, end in pauses:
+        if not (0 <= start < end <= duration + .03):
+            continue
+        if start >= .08 and abs(duration - end) <= .03:
+            tail = duration - start
+        elif end - start > 2 * keep and end < duration - .05:
+            # Audio frames, not samples: leave a generous margin on both sides.
+            filters.append(f"between(t,{start+keep/2:.5f},{end-keep/2:.5f})")
+    chain = []
+    if tail > silence + .01:
+        chain.append(f"atrim=end={duration-tail+silence:.5f}")
+    if filters:
+        chain += ["aselect='not(" + "+".join(filters) + ")'", "asetpts=N/SR/TB"]
+    if tail <= silence + .01:
+        chain.append(f"apad=pad_dur={max(0, silence-tail):.5f}")
+    return ",".join(chain)

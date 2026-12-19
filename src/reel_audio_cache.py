@@ -1,11 +1,16 @@
 """Reuse sentence audio on runners configured with a persistent private directory."""
 from __future__ import annotations
 
+from contextvars import ContextVar
 import hashlib
 import json
 import os
 from pathlib import Path
 from tempfile import NamedTemporaryFile
+
+
+# A silent sentence must not replay the same cached bytes on its one recovery attempt.
+refresh_sentence = ContextVar("refresh_sentence", default=False)
 
 
 def synthesize(provider, request, generate):
@@ -18,7 +23,7 @@ def synthesize(provider, request, generate):
     identity = json.dumps([provider, request], sort_keys=True, ensure_ascii=False).encode()
     path = Path(directory) / (hashlib.sha256(identity).hexdigest() + ".mp3")
     try:
-        audio = path.read_bytes()
+        audio = None if refresh_sentence.get() else path.read_bytes()
         if audio:
             return {"ok": True, "audio": audio, "cached": True}
     except OSError:
