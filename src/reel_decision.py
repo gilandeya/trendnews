@@ -44,14 +44,31 @@ def repair_lead(draft, cfg):
         return
     card, clip = scenes[first:first + 2]
     hook = " ".join((scenes[0].get("text") or "").split())
-    if (not hook or hook != " ".join((card.get("text") or "").split())
+    question = " ".join((card.get("text") or "").split())
+    merge = hook == question
+    if not merge and draft.get("editorial_date") and question:
+        # احتفظ بالسؤال المتخصص. يمكن للهوك وحده تقديم جواب موثق إذا كانت البطاقة تمهيدًا عامًا.
+        support = reel_council.hook_support(script)
+        target = float(cfg.path("reel.script.pacing.first_answer_seconds", 15))
+        generic = re.fullmatch(r"(?:ما (?:المسار|الخطوة|الخطوات|التطورات|النتائج)|ماذا (?:بعد|يعني ذلك))[^؟?]*[؟?]", question)
+        if (generic and support and support[0] == first + 2
+                and not re.search(r"\b(?:ليس|لن|لم|لا|إلا|إذا|دون|غير|إن|ما لم)\b", question)):
+            from .meta_original import _fold
+            shared = _fold(" ".join(s.get("text") or "" for s in scenes[:first]))
+            filler = set(_fold("ما المسار القانوني المتوقع بعد سريان هذا هذه ذلك الخطوات الخطوة التالية التطورات "
+                               "النتائج المتوقعة ماذا يعني الآن القادمة القانون").split())
+            words = {"ا" + w[1:] if w.startswith("لل") else w for w in _fold(question).split()}
+            known = set(shared.split()) | {"ال" + w for w in shared.split()} | filler
+            merge = words <= known and (timings(script, cfg)[1] or 0) > target
+    if (not hook or not merge
             or card.get("kind") != "narration" or card.get("q") is None
             or clip.get("kind") != "clip" or clip.get("role") == "context" or clip.get("q") != card["q"]):
         return
     # لا نضع q على العنوان كي لا يُحسب عضوًا في لوحة المقاطع.
     title = dict(scenes[0], hook_q=card["q"])
     draft["script"] = dict(script, scenes=[title, *scenes[1:first], *scenes[first + 1:]])
-    draft.setdefault("warnings", []).append("أُزيل تكرار سؤال الهوك قبل الإجابة الأولى. بقيت الإجابات كاملة.")
+    draft.setdefault("warnings", []).append("أُزيل تكرار سؤال الهوك قبل الإجابة الأولى. بقيت الإجابات كاملة."
+                                             if hook == question else "اكتُفي بالهوك بدل السؤال التمهيدي العام لتقديم الإجابة.")
 
 
 def findings(draft, cfg):
@@ -82,7 +99,27 @@ def findings(draft, cfg):
     if not report or report.get("error"):
         add("editor_unavailable", "تعذّرت مراجعة المحرر.")
 
+    result.extend(jurisdiction_findings(script))
     result.extend(timing_findings(script, cfg))
+    return result
+
+
+def needs_domain_review(draft):
+    """المراجعة القديمة لم تعرض التحذير. لا تكرر التحرير إن عُرض بالفعل."""
+    return bool(draft.get("editorial_date") and draft.get("meta_topic_id") and draft.get("decision_pass")
+                and not any(r.get("code") == "jurisdiction" for r in draft.get("decision_findings") or [])
+                and jurisdiction_findings(draft["script"]))
+
+
+def jurisdiction_findings(script):
+    result = []
+    subject = " ".join([script.get("title") or "", *(s.get("text") or "" for s in script["scenes"]
+                                                    if s.get("role") == "context")])
+    for i, clip in reel_council.answer_scenes(script):
+        if reel_council.legal_risk(subject, clip.get("quote_arabic") or ""):
+            message = (f"المقطع [{i}] يذكر المحكمة الدستورية في سياق أمريكي. تحقّق من الاختصاص، "
+                       "فلا توجد محكمة دستورية اتحادية منفصلة في الولايات المتحدة.")
+            result.append(dict(code="jurisdiction", message=message, severity="warning"))
     return result
 
 
@@ -128,10 +165,11 @@ _TIMING_NOTE = re.compile(
 def refresh_timing(draft, cfg):
     if not draft.get("decision_pass") or not draft.get("editorial_date"):
         return
-    rows = timing_findings(draft["script"], cfg)
+    rows = jurisdiction_findings(draft["script"]) + timing_findings(draft["script"], cfg)
     draft["decision_findings"] = [r for r in draft.get("decision_findings", [])
-                                  if r["code"] not in ("first_source", "first_answer", "duration")] + rows
-    kept = [w for w in draft.get("warnings") or [] if not _TIMING_NOTE.fullmatch(str(w))]
+                                  if r["code"] not in ("first_source", "first_answer", "duration", "jurisdiction")] + rows
+    kept = [w for w in draft.get("warnings") or [] if not _TIMING_NOTE.fullmatch(str(w))
+            and not re.match(r"المقطع \[\d+\] يذكر المحكمة الدستورية في سياق أمريكي\.", str(w))]
     draft["warnings"] = kept + [r["message"] for r in rows if r["severity"] == "warning"]
 
 

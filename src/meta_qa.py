@@ -290,6 +290,17 @@ def gemini_topic_bites(topic: dict, data: dict, cfg, key: str, post=None,
     for v in topic_videos(topic, cfg, scores=scores):
         if gemini.exhausted():
             break
+        # لا نوفّر على حساب المصادر الجيدة أو غير المصنفة. تظل الضعيفة متاحة عند نقص التغطية.
+        score = (scores or {}).get(v.get("video_id"))
+        floor = int(q.get("min_channels", 0))
+        if (topic.get("auto_editorial") and floor > 0 and score is not None
+                and score < int((q.get("rank_videos") or {}).get("min_score", 1))):
+            eligible = drop_read(_answering(bites, cfg), cfg, {})
+            if (len(_covered(eligible, "channel")) >= floor
+                    and len(reel_council.speakers(eligible)) >= int(q.get("min_answers", 2))
+                    and len(eligible) >= int(q.get("min_bites", 4))):
+                stats.setdefault("deferred_low_score", []).append(v["video_id"])
+                continue
         bites += _extract_video(v, topic, data, cfg, key, post, stats, failures, rows)
     if gemini.exhausted():
         # قضيتا 2035 و2037: رصيد Gemini نفد. لا جولة تكميلية ولا بحث عن الأصل، و«gemini» تجعل الموضوع ينتظر الشحن لا «فشل»

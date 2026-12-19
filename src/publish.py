@@ -1321,12 +1321,12 @@ def approve_reel_scripts(issue_number: int, reel_ids: list[str], body: str, cfg,
             script, warnings = reel_script.apply_lines(d["script"], blocks[did], texts)
         checked = d
         if d.get("editorial_date"):
-            from . import reel_council, reel_identity, reel_revision
+            from . import reel_council, reel_decision, reel_identity, reel_revision
             if d.get("review_issue") and d["review_issue"] != issue_number:
                 blocked.append(did)
                 lines.append("⚠️ لا تطابق القضية مراجعة هذه المسودة.")
                 continue
-            if d.get("repair_request") or (d.get("meta_topic_id") and d.get("decision_pass")
+            if d.get("repair_request") or reel_decision.needs_domain_review(d) or (d.get("meta_topic_id") and d.get("decision_pass")
                     and not d.get("revision_checked") and reel_revision.flags(d)):
                 blocked.append(did)
                 if reel_script.editable_lines(script) != reel_script.editable_lines(d["script"]):
