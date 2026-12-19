@@ -1,7 +1,7 @@
 {
   "id": "c0f1cc800c8d",
   "created_at": "2026-12-19T07:56:43.571634+00:00",
-  "status": "pending",
+  "status": "approved_script",
   "origin": "analysis",
   "format": "reel",
   "script_status": "ready",
@@ -425,7 +425,8 @@
         "end": 23,
         "impact": 1,
         "desc": "مشهد عام لقاعة مجلس الشيوخ الأمريكي داخل مبنى الكابيتول أثناء جلسة التصويت"
-      }
+      },
+      "picked": true
     },
     {
       "video_id": "I7YaLSmvqfQ",
@@ -659,5 +660,9 @@
     "gemini": 0.2027
   },
   "review_issue": 2244,
-  "stage2_issue": 2244
+  "stage2_issue": 2244,
+  "render_status": "queued",
+  "approved_script_at": "2026-12-19T08:40:33.790531+00:00",
+  "hook_picked": 0,
+  "publish_on_render": false
 }
