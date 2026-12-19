@@ -29,8 +29,14 @@ class SplitScreenTests(unittest.TestCase):
         self.assertEqual(meta["screen_check"][0]["split"], 2)
         self.assertIn("مقسومة", notes[0])
 
-    def test_majority_absent_still_uses_audio(self):
-        scene, clip, _, _ = self.check_clip(["split", "yes", "no", "no", "no"])
+    def test_partial_split_stays_wide(self):
+        scene, clip, _, meta = self.check_clip(["split", "yes", "no", "no", "no"])
+        self.assertFalse(scene.get("audio_only"))
+        self.assertTrue(clip["split_screen"])
+        self.assertEqual(meta["screen_check"][0]["verdict"], "mixed")
+
+    def test_one_sighting_still_uses_audio(self):
+        scene, clip, _, _ = self.check_clip(["split", "no", "no", "no", "no"])
         self.assertTrue(scene["audio_only"])
         self.assertFalse(clip.get("split_screen"))
 

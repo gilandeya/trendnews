@@ -52,3 +52,45 @@ def spoken_names(text: str, nouns: list, memory: dict, cfg, *, provider: str | N
         out.extend((text[pos:m.start()], word))
         pos = m.end()
     return "".join(out) + text[pos:]
+
+
+# تهجئة صوتية فقط. لا نحذف ألفًا اعتمادًا على الرسم وحده (مثل أسماء الأعلام).
+_WASL_VERBS = {
+    "اجتمع": "جْتَمَع", "اتفق": "تَّفَق", "اختلف": "خْتَلَف",
+    "انتقل": "نْتَقَل", "اختار": "خْتَار", "انسحب": "نْسَحَب",
+    "انقسم": "نْقَسَم", "ارتفع": "رْتَفَع", "انخفض": "نْخَفَض",
+}
+
+
+def connected_speech(text: str) -> str:
+    """وصل تراكيب مأمونة في مدخل ElevenLabs دون عبور علامات الوقف أو تغيير النص المرئي."""
+    words = list(tts._WORD_RE.finditer(text))
+    out, pos = [], 0
+    for i, (left, right) in enumerate(zip(words, words[1:])):
+        gap = text[left.end():right.start()]
+        if left.start() < pos or not gap or gap.strip(" \t"):
+            continue
+        first, second = (tts.strip_tashkeel(m.group()) for m in (left, right))
+        if first in ("لماذا", "ولماذا", "فلماذا") and second in _WASL_VERBS:
+            prefix = {"لماذا": "", "ولماذا": "وَ", "فلماذا": "فَ"}[first]
+            groups = tts._GROUP_RE.findall(right.group())
+            if "ُ" in groups[0]:
+                continue
+            stem = "".join(groups[1:]) if any(len(g) > 1 for g in groups[1:-1]) else _WASL_VERBS[second] + groups[-1][1:]
+            joined = prefix + "لِمَاذَ" + stem
+        elif first == "كل" and second.startswith("ال") and len(second) > 3 and second[2] in "أإآبجحخعغفقكمهوي":
+            # نحفظ الإعراب المشكول. لا نخمن إعراب «كل» إلا بعد فعل اتصل به ضمير المفعول.
+            marks = tts._GROUP_RE.findall(left.group())[-1][1:]
+            vowel = next((v for v in "َُِ" if v in marks), None)
+            if not vowel:
+                if not i or marks.strip("ّ") or text[words[i-1].end():left.start()].strip(" \t"):
+                    continue
+                if tts.strip_tashkeel(words[i-1].group()) not in ("خالفه", "وخالفه", "أيده", "وأيده"):
+                    continue
+                vowel = "ُ"
+            joined = "كُلّ" + vowel + "لْ" + "".join(tts._GROUP_RE.findall(right.group())[2:])
+        else:
+            continue
+        out.extend((text[pos:left.start()], joined))
+        pos = right.end()
+    return "".join(out) + text[pos:]

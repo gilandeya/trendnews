@@ -4546,14 +4546,15 @@ def _speech(text: str, voice: str, cfg, deps: Deps, tmp: Path, tag: str) -> tupl
     latin_on = bool(cfg.path("reel.tts.latin_names.enabled")) and session is not None and session.multilingual()
     wavs, parts = [], []
     # ريل 1913: أسماء الأشخاص الأجنبية تُنطق برسمها الأصلي، و21/11: الأرقام بالكلمات؛ المعروض (parts أدناه) كما هو
-    from .reel_pronunciation import spoken_names
+    from .reel_pronunciation import connected_speech, spoken_names
     lines = []
     # لا يُستبدل طه بتهجئة لاتينية ولو أخطأ نموذج التشكيل في تصنيف الاسم.
     speech_nouns = [n for n in nouns or [] if "طه" not in tts.strip_tashkeel(n.get("text") or "").split()]
     names = list(nouns or []) + [{"text": name, "kind": "person"} for name in getattr(deps, "speaker_names", ())]
     for sentence in sentences:
         spoken, used = tts.spoken_line(sentence, speech_nouns, cfg, latin=latin_on)
-        lines.append((spoken_names(spoken, names, forms, cfg, provider=provider), used))
+        spoken = spoken_names(spoken, names, forms, cfg, provider=provider)
+        lines.append((connected_speech(spoken) if provider == "elevenlabs" else spoken, used))
     for k, sentence in enumerate(sentences):
         spoken, used = lines[k]
         seen = getattr(deps, "spoken_names", None)
@@ -7532,9 +7533,11 @@ def _spark_sfx(out: Path, a: float, times: dict, cfg) -> None:
     if not mc:
         return
     off = mc.get("offset") or {}
-    sfx_note(out, a + times["fly0"] + float(off.get("enter", 0.0)), "enter", cfg)
-    sfx_note(out, a + times["full"] + float(off.get("shine", 0.0)), "shine", cfg)
-    sfx_note(out, a + times["close0"] + float(off.get("exit", 0.0)), "exit", cfg)
+    if times["full"] > times["fly0"]:
+        sfx_note(out, a + times["fly0"] + float(off.get("enter", 0.0)), "enter", cfg)
+        sfx_note(out, a + times["full"] + float(off.get("shine", 0.0)), "shine", cfg)
+    if times["gone"] > times["close0"]:
+        sfx_note(out, a + times["close0"] + float(off.get("exit", 0.0)), "exit", cfg)
 
 
 def _lux_sfx(out: Path, a: float, b: float, progress: tuple | None, cfg, *, hold: bool = False, motion: dict | None = None) -> None:
@@ -7623,6 +7626,11 @@ def _panel_scene_once(members: list[tuple[int, dict]], clips: dict, out: Path, c
     # انبثاق النافذة والشريط من نقطة ضوء (طلب صاحب المشروع 9/12، reel_spark): أزمنته من بوابة صوت المقطع، وما لا يتسع له ← الحركة الفاخرة
     spark = {k: (reel_spark.spark_times(clips[i]["seconds"], clips[i].get("gate"), cfg) if lux[k] and not steady else None)
              for k, (i, _) in enumerate(members)}
+    # عند طرفي اللوحة وحدهما. الوصلة بين ضيفين لها حركة مستقلة بالفعل.
+    if blink_active:
+        for k, (i, _) in enumerate(members):
+            spark[k] = reel_spark.edge_times(float(clips[i]["seconds"]), lead, cfg,
+                                             enter=k not in follow, exit=k not in hold)
     prepared = []
     for k, (i, scene) in enumerate(members):
         clip = clips[i]
@@ -7674,7 +7682,6 @@ def _panel_scene_once(members: list[tuple[int, dict]], clips: dict, out: Path, c
         a, bb = _fmt(starts[k]), _fmt(starts[k] + float(clips[i]["seconds"]))
         fi = add("-i", str(clips[i]["file"]))
         fidx.append(fi)
-        rnd = _round_inputs(cfg, fw, fh, tmp, add, a, float(clips[i]["seconds"]), k)
         if not pop and spark[k]:
             pk = members[k - 1] if k else prev
             prev_text = _spark_text(pk[1], clips[pk[0]]) if pk else ""
@@ -7683,6 +7690,7 @@ def _panel_scene_once(members: list[tuple[int, dict]], clips: dict, out: Path, c
             spark_fx.append((starts[k], fx_list))
             _spark_sfx(sfx_out or out, sfx_offset + starts[k], spark[k], cfg)
             continue
+        rnd = _round_inputs(cfg, fw, fh, tmp, add, a, float(clips[i]["seconds"]), k)
         if not pop and lux[k]:
             end_k = starts[k] + float(clips[i]["seconds"])
             cur = _lux_window(vg, add, cur, k, fi, prepared[k][1], clips[i], rnd, starts[k], end_k,
@@ -9575,7 +9583,7 @@ SCREEN_TOOL = {
 
 def screen_verdict(frames: list, cfg) -> dict:
     """(دالة خالصة) حكم الصورة من أحكام اللقطات: shown إن ظهر المتكلم في min_shown منها فأكثر، absent إن غاب عن absent_share منها
-    فأكثر ولم يبلغ ظهوره min_shown، وإلا unsure (لا تغيير). يشمل yes الظهور المؤكد في نافذة جانبية (split)."""
+    فأكثر ولم يبلغ ظهوره min_shown، إلا عند تأكيدين على الأقل في مشهد مختلط (mixed)، وإلا unsure. يشمل yes الظهور المؤكد في نافذة جانبية (split)."""
     sc = cfg.path("reel.render.screen_check") or {}
     rows = [f for f in frames or [] if isinstance(f, dict)]
     n = len(rows)
@@ -9587,7 +9595,7 @@ def screen_verdict(frames: list, cfg) -> dict:
     if n and yes / n >= float(sc.get("min_shown", 0.5)):
         verdict = "shown"
     elif n and no / n >= float(sc.get("absent_share", 0.5)):
-        verdict = "absent"
+        verdict = "mixed" if yes >= 2 else "absent"
     return {"verdict": verdict, "yes": yes, "split": split, "no": no, "n": n, "what": " ".join(what.split())[:120]}
 
 
@@ -9633,12 +9641,14 @@ def _screen_check(script: dict, live: dict, cfg, deps: Deps, notes: list, meta: 
         if v["yes"] == len(times) and not v["split"] and all("center_x" in f for f in frames):
             c["screen_sizes"] = [(f.get("center_y"), f.get("face_height")) for f in frames]
             c["screen_positions"] = list(zip(times, (f.get("center_x") for f in frames)))
-        if v["verdict"] == "shown" and (v["split"] or v["no"]):
+        if v["verdict"] in ("shown", "mixed") and (v["split"] or v["no"]):
             c["split_screen"] = True
             shots = _speaker_shots(c, times, frames, cfg)
             if shots:
                 c["speaker_shots"] = shots
                 notes.append(f"👁️ {speaker} — قُرّبت لقطات المتحدث المؤكدة وبقيت بقية المشاهد كاملة العرض.")
+            elif v["verdict"] == "mixed":
+                notes.append(f"👁️ {speaker} — ظهور جزئي مؤكد، حُفظ فيديو القناة كامل العرض دون تقريب.")
             elif v["split"]:
                 notes.append(cfg.path("reel.render.texts.comment_screen_split").format(
                     speaker=speaker, channel=scene.get("channel_display", "")))
