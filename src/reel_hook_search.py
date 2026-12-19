@@ -378,7 +378,18 @@ def _footage_retry(draft: dict, script: dict, topic_date: str, cfg, deps: HookDe
         new, diag = _attempt(draft, script, topic_date, cfg, deps, "footage", budget, skip={c["video_id"] for c in cands})
         diag["footage"] = True
         search["attempts"].append(diag)
-        new = new[:int(fr.get("max_candidates", 4))]
+        limit = int(fr.get("max_candidates", 4))
+        if draft.get("editorial_date") and limit > 0:
+            # احجز جزءًا من الجولة نفسها لتقارير الموضوع القصيرة دون زيادة فحوص Gemini.
+            seen = {c["video_id"] for c in cands + new}
+            reports = []
+            for report in topic_video_candidates(draft, cfg, deps, search):
+                if report["video_id"] not in seen:
+                    reports.append(report)
+                    seen.add(report["video_id"])
+            split = max(1, limit // 2)
+            new = new[:split] + reports + new[split:]
+        new = new[:max(0, limit)]
         if not new:
             return cands
         vet2 = gemini_vet(new, draft, cfg)

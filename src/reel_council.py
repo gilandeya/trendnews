@@ -6,6 +6,12 @@ import re
 from .meta_original import _fold
 
 
+def legal_risk(subject, quote):
+    """إشارة للمراجعة فقط. لا نغيّر كلام الضيف أو ترجمته."""
+    us = r"الكونغرس|الولايات المتحده|الامريكي|الفدرالي الامريكي"
+    return bool(re.search(us, _fold(subject)) and "المحكمه الدستوريه" in _fold(quote))
+
+
 def speakers(bites):
     return {_fold(b.get("speaker") or b.get("speaker_original") or b.get("speaker_name") or "")
             for b in bites} - {""}

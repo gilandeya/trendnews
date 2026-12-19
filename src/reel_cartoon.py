@@ -618,7 +618,9 @@ def plan(draft: dict, cfg: Any, client=None) -> dict | None:
         if draft.get("editorial_date") and not brief and neutral_candidate(draft.get("hook_cartoon") or {}):
             rec["neutral_retry"] = True
         outcome = _plan_scene(draft, cfg, client, key, rec) if (scene_mode(cfg) or brief) else ""
-        if outcome == "stop" and draft.get("editorial_date") and not brief and neutral_candidate(rec):
+        retry_plan = (not outcome and not rec.get("neutral_retry") and
+                      ((rec.get("scene_error") or "").startswith(_RISKY_SCENE) or rec.get("cutout_failed")))
+        if draft.get("editorial_date") and not brief and (retry_plan or (outcome == "stop" and neutral_candidate(rec))):
             previous = rec.get("cost_usd", 0)
             rec = {"status": "none", "neutral_retry": True}
             outcome = _plan_scene(draft, cfg, client, key, rec)
@@ -954,14 +956,20 @@ DIRECTION = (
 )
 
 
+_RISKY_SCENE = "استبدل الميزان أو شد الحبل برمزين مستقلين لا يوحيان بغالب ومغلوب."
+
+
 def _direction_sensitive(concept):
-    """تبادل كفتي الميزان في الرسم قد يقلب نتيجة الحدث."""
+    """اتجاه الشدّ أو ميل الكفة قد يقلب نتيجة الحدث."""
     labels = [str(concept.get(k) or "") for k in ("idea_ar", "prompt_en")]
     for piece in concept.get("pieces") or []:
         if isinstance(piece, dict):
             labels.extend(str(piece.get(k) or "") for k in ("name_ar", "element_en"))
-    return bool(re.search(r"\bbalance scales?\b|\bscales of justice\b|\b(?:ال)?ميزان\b.{0,120}كف|كفتي الميزان",
-                          " ".join(labels), re.I))
+    text = " ".join(labels)
+    if re.search(r"حبل.{0,100}(?:يشد|يسحب|يجذب)|(?:pull|tug)\w*.{0,80}rope", text, re.I):
+        return True
+    return bool(re.search(r"\btug[- ]of[- ]war\b|شدّ? (?:ال)?حبل|\bbalance scales?\b|\bscales of justice\b|\b(?:ال)?ميزان\b.{0,120}كف|كفتي الميزان",
+                          text, re.I))
 
 
 def scene_concept(script: dict, cfg, client=None) -> tuple[dict | None, str]:
@@ -977,8 +985,9 @@ def scene_concept(script: dict, cfg, client=None) -> tuple[dict | None, str]:
     keep = always(cfg)
     # 3/12: الكاريكاتير دائمًا ← «لا مشهد» يُردّ إلى الكاتب بطلب مشهد (feasible_note) ومحاولة أخرى، والمخالفة الباقية تنبيه لا إسقاط
     tries = int(sc.get("concept_tries", 3)) if keep else 2
+    risky = False
     if script.get("_editorial"):
-        messages[0]["content"] += ("\nاجعل الحدث مفهومًا من رمزين ملموسين من المادة. تجنب الميزان وكل استعارة "
+        messages[0]["content"] += ("\nاجعل الحدث مفهومًا من رمزين ملموسين من المادة. تجنب الميزان وشد الحبل وكل استعارة "
                                    "ينقلب معناها بعكس اليمين واليسار أو الأعلى والأسفل.")
     if script.get("_neutral"):
         tries = 1
@@ -997,7 +1006,7 @@ def scene_concept(script: dict, cfg, client=None) -> tuple[dict | None, str]:
             str(sc.get("feasible_note", "ارسم مشهدًا: {why}")).format(why=got.get("idea_ar") or "")]
         risky = script.get("_editorial") and _direction_sensitive(got)
         if risky:
-            problems.append("استبدل الميزان بفكرة لا تعتمد على ترتيب الكفتين.")
+            problems.insert(0, _RISKY_SCENE)
         if not problems:
             break
         block = next((b for b in getattr(resp, "content", []) or [] if getattr(b, "type", "") == "tool_use"), None)
@@ -1346,7 +1355,8 @@ def _draw_scene_once(con: dict, cfg, key: str, note: str = "") -> tuple[Any, Any
     (scene.background_retry_note). القضية 2150: البرومبت وصف «خلفية كريمية وشريط أرض» فغلب تعليمة لون المفتاح، وقصّ الخلفية لا يجد
     لونها فيُرفض الرسم كله؛ التذكير يُلحق بآخر البرومبت لأن المولّد يأخذ بآخر ما يقال. فارغ ← لا إعادة كما كان."""
     base = scene_prompt(con, cfg) + (f"\n\n{note}" if note else "")
-    retry = "" if con.get("_neutral") else str(scfg(cfg).get("background_retry_note", "") or "").strip()
+    # احتفظ بمحاولة الصورة الثانية للفكرة المحايدة بدل استهلاكها في تكرار خلفية المشهد الآلي.
+    retry = "" if con.get("_neutral") or con.get("_automatic") else str(scfg(cfg).get("background_retry_note", "") or "").strip()
     usd, err = 0.0, ""
     for extra in ([""] + ([retry] if retry else [])):
         img, cost, err = _gen_image([{"text": base + (f"\n\n{extra}" if extra else "")}], cfg, key)
@@ -1436,6 +1446,8 @@ def _plan_scene(draft: dict, cfg, client, key: str, rec: dict) -> str:
     if draft.get("editorial_date") and not brief:
         script = dict(script, _editorial=True)
     con, why = brief_concept(script, brief, cfg, client) if brief else scene_concept(script, cfg, client)
+    if con and script.get("_editorial"):
+        con["_automatic"] = True
     if con and rec.get("neutral_retry"):
         con["_neutral"] = True
     if not con:
@@ -1480,6 +1492,8 @@ def _plan_scene(draft: dict, cfg, client, key: str, rec: dict) -> str:
         costs.add("gemini", round(usd, 4))
         rec["cost_usd"] = round(usd, 4)
         rec["scene_error"] = stop
+        if con.get("_automatic") and scene_rgb is not None and usd <= .06:
+            rec["cutout_failed"] = True
         return ""
     if stop:
         costs.add("gemini", round(usd, 4))

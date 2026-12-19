@@ -64,6 +64,10 @@ class ReelAdapter(editor.Adapter):
                          "الصفة العربية. لا تخمن تهجئة أو تُعد تعذّر التعريب وحده عيبًا في الهوية. استخدم الصفة في السرد.")
         if reel_script.is_v2(script):
             lines.extend(reel_council.scope_lines(draft))
+            if draft.get("editorial_date"):
+                lines.append("تولّ دور مختص في مجال الخبر وبلده. راجع مسميات الجهات وتسلسل المحاكم والاختصاص "
+                             "والفرق بين سريان القانون وتنفيذه. لا تحول توقعًا إلى مدة مؤكدة في الختام. "
+                             "عند الشك نبّه لرقم الشاهد دون إعادة صياغة كلامه أو افتراض مرجع غير متاح.")
             if (ctx or {}).get("lead_hint"):
                 lines.append(ctx["lead_hint"])
             lines.append("لا تحذف عند الاختصار قيود الكمية مثل مزيد من وبعض أو شرطًا أو نفيًا. "

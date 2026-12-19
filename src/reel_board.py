@@ -4,7 +4,7 @@ from __future__ import annotations
 from itertools import combinations
 import re
 
-from . import meta_qa
+from . import meta_qa, reel_council
 from .meta_original import _fold
 
 
@@ -12,6 +12,7 @@ def brief(topic: dict) -> str:
     """تعليمات ثابتة. يمرّ عنوان الموضوع وتوجيه المحرّر في بيانات المستخدم لا تعليمات النظام."""
     subject = _fold(" ".join((topic.get("title") or "", topic.get("editorial_note") or "")))
     domains = [
+        ("قانون وقضاء", r"قانون|محكمه|قضاء|قضائي|فيتو|كونغرس|تشريع|استئناف"),
         ("اقتصاد وطاقة", r"اقتصاد|طاقه|نفط|تضخم|تجاره|اسعار"),
         ("صحة عامة", r"صحه|وباء|فيروس|لقاح"),
         ("مناخ وبيئة", r"مناخ|بيئه|سيول|فيضان|حرائق"),
@@ -24,6 +25,8 @@ def brief(topic: dict) -> str:
     return (
         f"تخصصات المراجعة المقترحة لهذا الموضوع ({focus}). "
         "اجمع خبرة مختص بالمجال والبلد اللذين يحددهما موضوع اليوم مع محرر دولي ومدقق أدلة ومخرج. "
+        "في المسائل القانونية راجع اختصاص المؤسسات وتسلسل المحاكم في بلد الحدث، وفرّق بين صدور القانون وتنفيذه. "
+        "ميّز توقع المتحدث عن الحكم النافذ. فضّل من يضيف آلية أو أثرًا جديدًا على تكرار التوقع ذاته. "
         "قارن زوايا القصة واختر ما تشرحه إجابات المتحدثين فعلاً. ابدأ بسؤال تشويقي يخص الحدث كله، "
         "ثم سياق يوضح المكان وما حدث لمن لا يعرف المنطقة، ثم تحليل متصاعد من شهادات متكاملة. "
         "ميّز الأثر عن الدافع ولا تعمم شهادة محلية. اجعل الرسم يوضح مفارقة موثقة. "
@@ -139,6 +142,17 @@ def choose(topic: dict, priv: dict, cfg) -> tuple[dict, str]:
                 and len({_fold(b["text_ar"]) for b in clips}) == len(rows)
                 and sum(meta_qa._sec(b) for b in clips) <= budget)
 
+    # قارن المضمون بعد استبعاد مفردات الخبر المشتركة، قبل المفاضلة بالقناة.
+    subject = topic.get("title") or ""
+    vocabulary = _terms(subject)
+    content = {b["bite_id"]: _terms(b["text_ar"]) - vocabulary for _, b in candidates} if automatic else {}
+    risks = {b["bite_id"] for _, b in candidates if automatic and reel_council.legal_risk(subject, b["text_ar"])}
+
+    def redundant(a, b):
+        left, right = content[a["bite_id"]], content[b["bite_id"]]
+        size = min(len(left), len(right))
+        return size >= 4 and len(left & right) >= .65 * size
+
     def score(rows):
         clips = [b for _, b in rows]
         answers = features(rows)
@@ -149,7 +163,8 @@ def choose(topic: dict, priv: dict, cfg) -> tuple[dict, str]:
                      for ((i, _), a), ((j, _), b) in combinations(zip(rows, answers), 2))
         shared_angle = max(sum(aligned[b["bite_id"]][index] for b in clips) for index in range(len(titles)))
         excess = sum(max(0, meta_qa._sec(b) - preferred) for b in clips) if timed else 0
-        return (max(coverage(rows)), -excess, shared_angle,
+        overlap = sum(redundant(a, b) for a, b in combinations(clips, 2)) if automatic and not different else 0
+        return (max(coverage(rows)), -sum(b["bite_id"] in risks for b in clips), -overlap, -excess, shared_angle,
                 different and common, different,
                 sum(bool(b.get("heard")) for b in clips),
                 -sum(repeats[b["bite_id"]] for b in clips),
@@ -172,6 +187,9 @@ def choose(topic: dict, priv: dict, cfg) -> tuple[dict, str]:
         reserve += float(pace.get("transition_reserve_seconds", 12))
     # لا نضف موضوعًا جانبيًا لمجرد ملء الزمن المتاح.
     def relevant(row):
+        if automatic and (row[1]["bite_id"] in risks or any(
+                redundant(row[1], b) and not features([row])[0].get("side") for _, b in chosen)):
+            return False
         if row[0] in {i for i, _ in chosen}:
             side = _fold(features([row])[0].get("side") or "")
             if not side or side in {_fold(a.get("side") or "") for a in features(chosen)}:

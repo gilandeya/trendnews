@@ -804,6 +804,13 @@ def _reel_hook_lines(d: dict, texts: dict) -> list[str]:
         # قضية السيناريو لمواضيع العناوين (meta_script): ثلاثة مرشّحين مربعات أولها معلَّم، فيختار صاحب المشروع لقطة الافتتاح؛
         # الفحص البصري في التركيب يجد ثانيتها في الفيديو المختار وحده (approve_reel_scripts)
         out = [f"  {texts.get('hook_pick_header', '🎞️ لقطة الهوك (المعلَّم الأول هو المختار):')}", ""]
+        checks = [hs.get(k) or {} for k in ("gemini_vet", "footage_vet")]
+        if d.get("editorial_date") and any(v.get("checked") for v in checks):
+            checked = sum(v.get("checked", 0) for v in checks)
+            ok = sum(v.get("ok", 0) for v in checks)
+            out.append(f"  فحص الافتتاح شمل {checked} فيديو. اجتاز الفحص {ok}."
+                       + (" سيحاول التركيب إيجاد لقطة بديلة دون ضمان توفرها." if not ok else ""))
+            out.append("")
         for k, c in enumerate(cands[: int(d["hook_pick"])]):
             sec = int(c.get("duration") or 0)
             line = texts.get("hook_pick_line", "{title} — {channel} · {views} مشاهدة · {duration}").format(
@@ -818,7 +825,7 @@ def _reel_hook_lines(d: dict, texts: dict) -> list[str]:
             elif c.get("vet_deferred"):
                 out.append("    مرشّح احتياطي لم يُفحص بعد العثور على لقطة بأعلى تقييم.")
             else:
-                rej = next((r for r in ((hs.get("gemini_vet") or {}).get("rejected") or []) if r.get("video_id") == c["video_id"]),
+                rej = next((r for check in checks for r in check.get("rejected") or [] if r.get("video_id") == c["video_id"]),
                            None)
                 if rej is not None:
                     out.append("    " + texts.get("hook_gemini_no", "🔎 Gemini: بلا لقطة صالحة — {reason}").format(
