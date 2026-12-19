@@ -21,6 +21,45 @@ def pause(topic, reason, *, retryable=True):
             log.exception("تعذّر إبلاغ المحرر بتوقف الموضوع %s", topic["id"])
 
 
+def _fit_runtime(topic, journal, cfg, client):
+    """استئناف من الشواهد المحفوظة قبل دفع ثمن سيناريو آخر أو إنتاج الملحقات."""
+    from copy import deepcopy
+    from . import reel_decision, reel_event, reel_revision, reel_script
+    draft = deepcopy(journal.data.get("draft") or {})
+    if (journal.data.get("material") != journal.material or draft.get("script_status") != "blocked"
+            or draft.get("meta_topic_id") != topic.get("id") or draft.get("revision_checked")
+            or not reel_revision.runtime_budget(draft, cfg)):
+        return False, None
+    reel_decision.repair_lead(draft, cfg)
+    reel_decision.problems(draft, cfg, final=True)
+    runtime = reel_revision.runtime_budget(draft, cfg)
+    if not runtime:
+        return False, None
+    sources = (draft.get("event_review") or {}).get("sources") or []
+    rows = reel_event.collect(topic, draft["editorial_date"], sources, cfg)
+    if not sources or not {s["video_id"] for s in sources} <= {r["video_id"] for r in rows}:
+        return False, None
+    usage = {}
+    draft["cost_script_previous"] = costs.merge(draft.get("cost_script_previous"), draft.pop("cost_script", None))
+    try:
+        with costs.stage(usage, "cost_script"):
+            fixed = reel_revision.correct(draft, cfg, client, rows, runtime=runtime)
+            if not fixed.get("revision_checked") or reel_decision.problems(fixed, cfg, final=True):
+                raise reel_revision.RevisionStop("لم يجتز الاختصار فحوص المدة والمحتوى.")
+            fixed.update(decision_pass=2, runtime_budget=runtime)
+            result = reel_script.finish_review(fixed, cfg, client)
+    except reel_revision.RevisionStop as exc:
+        message = "توقف اختصار السرد قبل التركيب. " + str(exc)
+        journal.record(draft, dict(status="failed", reason=message, revision_stop=True), usage.get("cost_script", {}))
+        journal.data["stopped"] = message
+        journal.save()
+        pause(topic, message, retryable=False)
+        return True, None
+    fixed.update(usage)
+    journal.record(fixed, result, usage.get("cost_script", {}))
+    return True, fixed
+
+
 def _write(topic, data, cfg, client):
     source = meta_qa.private_path(topic["id"])
     priv = json.loads(source.read_text(encoding="utf-8"))
@@ -48,8 +87,18 @@ def _write(topic, data, cfg, client):
     else:
         if resumed := journal.resume_timing(cfg, client):
             return resumed
+        handled, resumed = _fit_runtime(topic, journal, cfg, client)
+        if handled:
+            return resumed
         draft, result = _run_attempt(topic, data, priv, cfg, client, journal)
-    if result["status"] == "blocked" and sum(a["key"] == key for a in journal.data["attempts"]) < 2:
+    for attempt in range(2):
+        if result["status"] != "blocked":
+            break
+        handled, resumed = _fit_runtime(topic, journal, cfg, client)
+        if handled:
+            return resumed
+        if attempt or sum(a["key"] == key for a in journal.data["attempts"]) >= 2:
+            break
         retry = dict(topic, _repair=draft["decision_problems"])
         material_retry = reel_decision.retry_material(priv, draft)
         if material_retry == priv and draft.get("script"):
