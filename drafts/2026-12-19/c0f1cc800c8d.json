@@ -1,0 +1,663 @@
+{
+  "id": "c0f1cc800c8d",
+  "created_at": "2026-12-19T07:56:43.571634+00:00",
+  "status": "pending",
+  "origin": "analysis",
+  "format": "reel",
+  "script_status": "ready",
+  "title": "تجاوز الكونغرس فيتو ترامب بشأن ملفات إبستين",
+  "event": "تجاوز الكونغرس فيتو ترامب بشأن ملفات إبستين",
+  "tier": 5,
+  "blocs": [
+    "arabic",
+    "english",
+    "french",
+    "russian",
+    "turkish"
+  ],
+  "channels": [
+    "BBC News",
+    "BFMTV",
+    "CNN",
+    "CNN Türk",
+    "SÖZCÜ",
+    "Дождь",
+    "Настоящее Время",
+    "الجزيرة",
+    "الميادين"
+  ],
+  "agreement": "",
+  "score": 0,
+  "warnings": [
+    "✏️ صيغ السؤال 1 ليتصل بالسياق: كان «لماذا أجمع نواب الحزبين الجمهوري والديمقراطي على تجاوز فيتو ترامب؟» صار «لماذا أجمع نواب الحزبين على تجاوز الفيتو؟»",
+    "✏️ صيغ السؤال 2 ليتصل بالسياق: كان «ما دلالة تصويت الجمهوريين ضد فيتو ترامب على نفوذه داخل حزبه؟» صار «ماذا يعني تصويت الجمهوريين ضده على نفوذه داخل حزبه؟»",
+    "✏️ صيغ سؤال الهوك: كان «هل فقد ترامب سيطرته على حزبه الجمهوري؟» صار «هل فقد ترامب سيطرته على الحزب الجمهوري في الكونغرس؟»",
+    "أول مصدر عند 13.4 ث.",
+    "المدة التقديرية 89.5 ث ضمن الحد المقبول."
+  ],
+  "run_date": "2026-12-19",
+  "topic_date": "2026-12-19",
+  "arabic": {
+    "post_title": "هل فقد ترامب سيطرته على حزبه الجمهوري؟",
+    "urgent": false,
+    "category": "تحليل"
+  },
+  "source": {
+    "link": "",
+    "publishers": [
+      "BBC News",
+      "BFMTV",
+      "CNN",
+      "CNN Türk",
+      "SÖZCÜ",
+      "Дождь",
+      "Настоящее Время",
+      "الجزيرة",
+      "الميادين"
+    ]
+  },
+  "source_videos": [],
+  "meta_topic_id": "defa06cb2595",
+  "meta_issue": null,
+  "hook_pick": 3,
+  "cost_qa": {
+    "claude": {
+      "claude-haiku-5-5": 0.00396,
+      "claude-sonnet-5": 0.0351,
+      "claude-opus-5-5": 0.02573
+    },
+    "gemini": 0.7783,
+    "proxy_bytes": 20955259
+  },
+  "editorial_date": "2026-12-19",
+  "cost_script_previous": {
+    "claude": {
+      "claude-haiku-5-5": 0.00485,
+      "claude-opus-5": 0.54608,
+      "claude-sonnet-5": 0.47997,
+      "claude-opus-5-5": 0.00672
+    },
+    "gemini": 0.1879
+  },
+  "editorial_note": "",
+  "clip_audit": {
+    "error": "",
+    "rows": [],
+    "library": 2
+  },
+  "speaker_identities": {
+    "65e0b3e1b162": {
+      "original": "Maggie Haberman",
+      "arabic": "ماغي هايبرمان",
+      "source": "chyron",
+      "role": "مراسلة شؤون البيت الأبيض في صحيفة نيويورك تايمز الأمريكية",
+      "decision": "sound"
+    },
+    "05a3f79b97be": {
+      "original": "Sarah Smith",
+      "arabic": "سارة سميث",
+      "source": "introduced",
+      "role": "محررة شؤون أمريكا الشمالية في بي بي سي",
+      "decision": "sound"
+    }
+  },
+  "event_review": {
+    "status": "reported",
+    "sources": [
+      {
+        "video_id": "iOs13dmogQg",
+        "channel": "BBC News",
+        "published": "2026-12-18T19:42:17Z"
+      },
+      {
+        "video_id": "Ywn9n3kcvWA",
+        "channel": "الميادين",
+        "published": "2026-12-18T04:15:42Z"
+      }
+    ],
+    "note": ""
+  },
+  "headlines": [
+    "هل فقد ترامب سيطرته على حزبه الجمهوري؟"
+  ],
+  "headline_selected": 0,
+  "names_audit": [
+    {
+      "arabic": "ترامب",
+      "latin": "Trump"
+    },
+    {
+      "arabic": "دونالد ترامب",
+      "latin": "Donald Trump"
+    },
+    {
+      "arabic": "إبستين",
+      "latin": "Epstein"
+    }
+  ],
+  "script": {
+    "version": 2,
+    "narrator": "female",
+    "title": "هل فقد ترامب سيطرته على حزبه الجمهوري؟",
+    "question": "هل تُنشر ملفات إبستين، أم يبقى التمرد تصويتًا بلا أثر؟",
+    "event": "",
+    "scenes": [
+      {
+        "kind": "title_card",
+        "text": "هل فقد ترامب سيطرته على حزبه الجمهوري؟"
+      },
+      {
+        "kind": "narration",
+        "role": "context",
+        "text": "تجاوز مجلسا الكونغرس فيتو ترامب على قانون نشر ملفات إبستين، وخالفه كل الجمهوريين إلا خمسة."
+      },
+      {
+        "kind": "narration",
+        "role": "question",
+        "qrole": "",
+        "q": 0,
+        "text": "لماذا اجتمع الحزبان على تجاوز الفيتو؟"
+      },
+      {
+        "kind": "clip",
+        "point_id": "65e0b3e1b162",
+        "q": 0,
+        "stance": "",
+        "angle": "",
+        "repeats": false,
+        "video_url": "https://www.youtube.com/watch?v=ta3Sns8mdVc",
+        "start": 1299.2,
+        "end": 1336.6,
+        "speaker_name": "ماغي هايبرمان",
+        "speaker_role": "مراسلة شؤون البيت الأبيض في صحيفة نيويورك تايمز الأمريكية",
+        "speaker_verified": true,
+        "speaker_verified_from": "gemini",
+        "speaker_name_latin": "Maggie Haberman",
+        "channel_display": "سي إن إن",
+        "channel_original": "CNN",
+        "quote_arabic": "لم يكن هذا القانون يشغل بال أحد تحديدًا لانشغالهم بقضايا أخرى، لكنه مسألة جمعت الحزبين والائتلافات داخلهما في وحدة متزايدة لأنها قضية تثير غضب الجمهور كما يظهر في استطلاعات الرأي مرارًا، حتى إن فريق ترامب السياسي رآها تطفو باستمرار؛ وتساءل كثيرون لمَ لا تُنشر الملفات؟ وقد استوعب الكونغرس الأمريكي درس الانتخابات النصفية حتى لو تجاهله الرئيس.",
+        "quote_original": "This was not a bill that anybody was particularly engaged with. They have been dealing with other matters. And and it is something that there has been more and more unity by both parties and the coalitions within the parties, because this is an issue that is, you know, it is upsetting to the public, and you see it in polls over and over again. Trump's own political teams saw it coming up repeatedly as an issue. More people have started wondering, why not just release the files? And Congress did learn from what happened in the midterms, even if the president is ignoring it so far.",
+        "language": "en",
+        "video_published": "2026-12-18T02:30:16Z",
+        "relay": "",
+        "relay_source": "",
+        "exclusive": true,
+        "speaker_name_locked": "Maggie Haberman",
+        "speaker_original_only": ""
+      },
+      {
+        "kind": "narration",
+        "role": "question",
+        "qrole": "",
+        "q": 1,
+        "text": "ماذا يعني تصويت أغلب الجمهوريين ضده؟"
+      },
+      {
+        "kind": "clip",
+        "point_id": "05a3f79b97be",
+        "q": 1,
+        "stance": "",
+        "angle": "",
+        "repeats": false,
+        "video_url": "https://www.youtube.com/watch?v=iOs13dmogQg",
+        "start": 171.2,
+        "end": 196.8,
+        "speaker_name": "سارة سميث",
+        "speaker_role": "محررة شؤون أمريكا الشمالية في بي بي سي",
+        "speaker_verified": true,
+        "speaker_verified_from": "gemini",
+        "speaker_name_latin": "Sarah Smith",
+        "channel_display": "بي بي سي نيوز",
+        "channel_original": "BBC News",
+        "quote_arabic": "هذا أمر هائل لأنه يمثل اللحظة الأولى التي يبدو فيها أن الرئيس الأمريكي دونالد ترامب لم يعد يسيطر على حزبه الجمهوري، إذ فرض قبضة حديدية عليهم طوال أول عامين له بعد عودته إلى البيت الأبيض ولم يجرؤ أحد من جمهوريي الكونغرس الأمريكي على تحديه تقريبًا، لكننا رأينا الآن جميعهم باستثناء خمسة يصوتون ضده ويتمردون عليه، ما يعني ترجيح تكرار ذلك خلال العامين المقبلين.",
+        "quote_original": "This is enormous because this is the first moment that Donald Trump has looked like he's not in control of his Republican Party anymore. He had a really iron grip on them for his first two years back in the White House, and almost none of his Republicans in Congress dared to defy him. But now we have seen all but five of them vote against him, rebel against Donald Trump. And that means they're probably more likely to do it again over the next two years.",
+        "language": "en",
+        "video_published": "2026-12-18T19:42:17Z",
+        "relay": "",
+        "relay_source": "",
+        "exclusive": true,
+        "speaker_name_locked": "Sarah Smith",
+        "speaker_original_only": ""
+      },
+      {
+        "kind": "question",
+        "text": "هل تُنشر ملفات إبستين، أم يبقى التمرد تصويتًا بلا أثر؟"
+      },
+      {
+        "kind": "outro"
+      }
+    ],
+    "trimmed": [],
+    "hook_quote": "لم يعد يسيطر على حزبه الجمهوري",
+    "narrator_voices": [
+      {
+        "id": "s7VusoUfleDWGRQNqsF6",
+        "name": "Woman2",
+        "gender": "female"
+      },
+      {
+        "id": "imSStoespHEDicyPMZ3i",
+        "name": "Man2",
+        "gender": "male"
+      }
+    ]
+  },
+  "editor_review": {
+    "at": "2026-12-19T07:56:53.233254+00:00",
+    "applied": [],
+    "notes": [],
+    "error": null,
+    "searches": 0,
+    "search_skipped": null,
+    "speaker_unresolved": []
+  },
+  "decision_findings": [
+    {
+      "code": "first_source",
+      "message": "أول مصدر عند 13.4 ث.",
+      "severity": "warning",
+      "seconds": 13.371895,
+      "target": 8.0
+    },
+    {
+      "code": "duration",
+      "message": "المدة التقديرية 89.5 ث ضمن الحد المقبول.",
+      "severity": "warning",
+      "seconds": 89.54155,
+      "target": 85.0,
+      "limit": 90.0
+    }
+  ],
+  "revision_checked": {
+    "key": "03a8fe939a6a5da4df129811a76bf5fd2e10fa8bccdf8cb4b4f8a00115acedcf",
+    "lines": [
+      1,
+      2,
+      3,
+      5,
+      7
+    ]
+  },
+  "decision_pass": 2,
+  "runtime_budget": {
+    "current": 55,
+    "maximum": 44,
+    "target": 34,
+    "max_seconds": 90.0,
+    "rate": 2.142
+  },
+  "reel_quote": {
+    "status": "none",
+    "tried": [
+      {
+        "name": "جيمس ماديسون",
+        "lang": "ar",
+        "reason": "لا صفحة"
+      },
+      {
+        "name": "جيمس ماديسون",
+        "lang": "en",
+        "reason": "طول الاقتباس 45 كلمة خارج الحد"
+      },
+      {
+        "name": "نيكولو مكيافيلي",
+        "lang": "ar",
+        "reason": "لم يجد النموذج جملة تناسب"
+      },
+      {
+        "name": "نيكولو مكيافيلي",
+        "lang": "en",
+        "reason": "طول الاقتباس 38 كلمة خارج الحد"
+      },
+      {
+        "name": "ماكس فيبر",
+        "lang": "ar",
+        "reason": "لا صفحة"
+      },
+      {
+        "name": "ماكس فيبر",
+        "lang": "en",
+        "reason": "طول الاقتباس 36 كلمة خارج الحد"
+      },
+      {
+        "name": "ألكسيس دو توكفيل",
+        "lang": "ar",
+        "reason": "لا صفحة"
+      },
+      {
+        "name": "ألكسيس دو توكفيل",
+        "lang": "en",
+        "reason": "لم يجد النموذج جملة تناسب"
+      },
+      {
+        "name": "ابن خلدون",
+        "lang": "en",
+        "reason": "لم يجد النموذج جملة تناسب"
+      },
+      {
+        "name": "—",
+        "lang": "",
+        "reason": "أقوى صلة 1 دون 2"
+      }
+    ],
+    "candidates": 1
+  },
+  "hook_cartoon": {
+    "status": "none",
+    "neutral_retry": true,
+    "idea_ar": "ترامب يمسك بقبضته الحديدية على مجموعة صغيرة من شارات الحزب الجمهوري، بينما سرب كبير من الشارات ذاتها يطير بعيدًا عن قبضته باتجاه صندوق تصويت تعلوه ورقة مكتوب عليها ملفات، في مشهد يجسّد تصويت أغلب الجمهوريين ضد فيتو ترامب",
+    "basis_ar": "2",
+    "prompt_en": "A political cartoon split into two symbolic halves, no faces or full human figures. On the left: a clenched fist wearing a suit sleeve with a red tie pattern (symbolizing Trump's grip) holding tightly onto only five small elephant-shaped Republican party badges, its grip visibly tight and rigid. On the right, separated by empty space: a large cluster of many identical elephant-shaped Republican party badges flying away freely in formation toward a ballot box, open and unguarded, no hand near them, moving away from the fist. The ballot box is plain wood with a slot, neutral, no flags, no text, no numbers, no additional background symbols.",
+    "relations": [
+      {
+        "a_ar": "قبضة ترامب الممسكة بخمس شارات",
+        "verb_ar": "تمسك بإحكام بـ",
+        "b_ar": "خمس شارات جمهورية فقط",
+        "basis": [
+          2
+        ],
+        "accusatory": false
+      },
+      {
+        "a_ar": "سرب الشارات الجمهورية",
+        "verb_ar": "يبتعد طائرًا عن",
+        "b_ar": "قبضة ترامب",
+        "basis": [
+          2
+        ],
+        "accusatory": false
+      }
+    ],
+    "model": "gemini-3.1-flash-image",
+    "scene_pieces": [
+      {
+        "name_ar": "قبضة ترامب الممسكة بخمس شارات",
+        "element_en": "a clenched fist in a suit sleeve tightly holding five small elephant badges",
+        "trigger_ar": "ترامب",
+        "enter": "left",
+        "z": 2
+      },
+      {
+        "name_ar": "سرب الشارات الجمهورية المتطاير نحو صندوق الاقتراع",
+        "element_en": "a large cluster of elephant badges flying toward an open ballot box",
+        "trigger_ar": "الجمهوري",
+        "enter": "right",
+        "z": 1
+      }
+    ],
+    "reading": {
+      "reading": "تظهر يد كبيرة قابضة بقوة على عدة أفيال صغيرة (رمز الحزب الجمهوري)، بينما مجموعة أخرى من الأفيال تتجه بحرية نحو صندوق اقتراع لإلقاء أصواتها فيه. يبدو المشهد وكأن جهة أو شخصًا يسيطر على بعض الجمهوريين ويمنعهم من التصويت بحرية، بينما يفلت آخرون باتجاه الصندوق.",
+      "unknown": "لا يُعرف من صاحب اليد (هل هو شخص أو جهة معينة) ولا الهدف الدقيق من القبضة على الأفيال.",
+      "verdict": "contradicts",
+      "reason": "لم تُثبت مطابقة أدوار الأطراف للمادة. الفكرة أن قبضة ترامب الحديدية تمسك بخمسة فقط وأغلب الحزب يفلت متمردًا نحو التصويت ضده، لكن المشاهد يفهم العكس: أن اليد تمنع بعض الأفيال من التصويت الحر بينما يفلت آخرون، فيبدو الإفلات تحررًا من قمع لا تمردًا على سيطرة سابقة، وينقلب معنى من يملك القبضة ومن يعرقل الفعل.",
+      "direction": "reversed",
+      "attempts": 1
+    },
+    "cost_usd": 0.0868,
+    "error": "استُبعد الرسم قبل فصل الطبقات لعدم إثبات مطابقته للمادة. لم تُثبت مطابقة أدوار الأطراف للمادة. الفكرة أن قبضة ترامب الحديدية تمسك بخمسة فقط وأغلب الحزب يفلت متمردًا نحو التصويت ضده، لكن المشاهد يفهم العكس: أن اليد تمنع بعض الأفيال من التصويت الحر بينما يفلت آخرون، فيبدو الإفلات تحررًا من قمع لا تمردًا على سيطرة سابقة، وينقلب معنى من يملك القبضة ومن يعرقل الفعل."
+  },
+  "reel_bg": {
+    "url": "https://www.ajnet.me/wp-content/uploads/2026/12/afp_6b244712ed97-1797539602.jpg?resize=1544,1029&quality=65",
+    "kind": "web_search",
+    "publisher": "ajnet.me",
+    "shows": "تمثالان برونزيان لرجلين يتصافحان، وخلفهما قبة مبنى الكابيتول في واشنطن",
+    "text_checked": true,
+    "judged": true,
+    "rejected": [
+      {
+        "url": "https://factjo.com/storage/articles/WyqS6TkecBcgXwDAfUHjrrNrLl9Iqi2tYV3fxt0q.webp",
+        "shows": "تمثالان برونزيان لشخصين يرقصان أمام مبنى الكابيتول في واشنطن، ولوحتان تذكاريتان على القاعدتين مكتوب عليهما اسما الشخصين",
+        "reason": "الصورة تُظهر تمثالين لشخصين يحملان اسمي ترامب وإبستين، وهي ليست مشهدًا عن الكونغرس أو عن تصويت الفيتو؛ قد يُفهم منها تلميح مباشر لعلاقتهما بملفات إبستين، لكنها لا تُظهر الحدث المتعلق بالسؤال نفسه، ومع"
+      }
+    ]
+  },
+  "hook_candidates": [
+    {
+      "video_id": "uUDM1Ex2HoQ",
+      "title": "Senate voting to override Trump veto of Epstein act",
+      "channel": "ABC News",
+      "views": 260139,
+      "duration": 445,
+      "published": "2026-12-17T19:07:59Z",
+      "views_per_hour": 6954.3,
+      "gemini": {
+        "start": 13,
+        "end": 23,
+        "impact": 1,
+        "desc": "مشهد عام لقاعة مجلس الشيوخ الأمريكي داخل مبنى الكابيتول أثناء جلسة التصويت"
+      }
+    },
+    {
+      "video_id": "I7YaLSmvqfQ",
+      "title": "Details on House and Senate override of Trump veto on Epstein files bill",
+      "channel": "CBS News",
+      "views": 239402,
+      "duration": 386,
+      "published": "2026-12-17T19:44:07Z",
+      "views_per_hour": 6504.7,
+      "gemini": {
+        "start": 26,
+        "end": 31,
+        "impact": 1,
+        "desc": "مشهد عام من داخل قاعة مجلس الشيوخ الأمريكي أثناء جلسة التصويت لتجاوز فيتو ترامب."
+      }
+    },
+    {
+      "video_id": "VOpYxEg5TUY",
+      "title": "Senate votes to override Trump's veto of bipartisan Epstein bill | Special Report",
+      "channel": "CBS News",
+      "views": 480967,
+      "duration": 452,
+      "published": "2026-12-17T19:08:12Z",
+      "views_per_hour": 12862.9
+    },
+    {
+      "video_id": "k_0Rqsjuxbk",
+      "title": "الكونغرس يمرر قانون إبستين رُغما عن ترمب.. مجلس الشيوخ يصوت لتجاوز فيتو الرئيس على خطى مجلس النواب",
+      "channel": "العربي - أخبار ",
+      "views": 349876,
+      "duration": 259,
+      "published": "2026-12-17T19:25:20Z",
+      "views_per_hour": 9429.1
+    },
+    {
+      "video_id": "XZf2Hgnpzdw",
+      "title": "Congress overrides President Trump’s veto of second Epstein Files Transparency Act",
+      "channel": "ABC News",
+      "views": 161180,
+      "duration": 108,
+      "published": "2026-12-18T15:11:43Z",
+      "views_per_hour": 9299.0
+    },
+    {
+      "video_id": "FGBQSeBGmVs",
+      "title": "BREAKING: Senate and House override Trump's veto of Epstein files bill",
+      "channel": "NBC News",
+      "views": 302589,
+      "duration": 734,
+      "published": "2026-12-17T19:43:06Z",
+      "views_per_hour": 8220.3
+    },
+    {
+      "video_id": "PlaC1Oj8No8",
+      "title": "الغارديان: بوتين يتعهد بتوسيع الذكاء الاصطناعي في حرب أوكرانيا - صحافة الظهيرة",
+      "channel": "الجزيرة",
+      "views": 1390,
+      "duration": 456,
+      "published": "2026-12-18T12:14:53Z",
+      "source": "topic"
+    },
+    {
+      "video_id": "XmSv1D4y4z4",
+      "title": "‘The Trump era is done’: Ex-allies slam Trump over Epstein veto",
+      "channel": "CNN",
+      "views": 1194196,
+      "duration": 626,
+      "published": "2026-12-19T01:09:01Z",
+      "source": "topic"
+    }
+  ],
+  "hook_search": {
+    "attempts": [
+      {
+        "broad": false,
+        "window": [
+          "2026-12-17T00:00:00Z",
+          "2026-12-21T00:00:00Z"
+        ],
+        "queries": [
+          {
+            "query": "مجلس النواب يصوت على ملفات إبستين",
+            "raw": 30,
+            "channel_ok": 2
+          },
+          {
+            "query": "Congress votes override Trump veto Epstein files",
+            "raw": 30,
+            "channel_ok": 14
+          },
+          {
+            "query": "Republican lawmakers Capitol Hill vote Epstein documents",
+            "raw": 30,
+            "channel_ok": 4
+          }
+        ],
+        "duration_ok": 18,
+        "judged_ok": 18,
+        "rejected_channels": [
+          "Elizabeth Cronise McLaughlin",
+          "WGRZ-TV",
+          "Senator Jeff Merkley",
+          "WUSA9",
+          "Dave Jorgenson",
+          "40/29 News",
+          "KVUE",
+          "ABC12"
+        ]
+      },
+      {
+        "broad": "footage",
+        "window": [
+          "2026-12-15T00:00:00Z",
+          "2026-12-22T00:00:00Z"
+        ],
+        "queries": [
+          {
+            "query": "مجلس النواب الأمريكي يصوت ملفات إبستين",
+            "raw": 30,
+            "channel_ok": 3
+          },
+          {
+            "query": "Congress override Trump veto Epstein files vote",
+            "raw": 30,
+            "channel_ok": 13
+          },
+          {
+            "query": "House vote Epstein files press conference footage",
+            "raw": 30,
+            "channel_ok": 2
+          }
+        ],
+        "duration_ok": 15,
+        "judged_ok": 15,
+        "rejected_channels": [
+          "WCNC",
+          "Senator Jeff Merkley",
+          "FOX 5 New York",
+          "WUSA9",
+          "Dave Jorgenson",
+          "ABC12",
+          "KVUE",
+          "DWS News"
+        ],
+        "footage": true
+      }
+    ],
+    "gemini_vet": {
+      "checked": 4,
+      "ok": 0,
+      "rejected": [
+        {
+          "video_id": "VOpYxEg5TUY",
+          "reason": "الفيديو عبارة عن تغطية خاصة من الأستوديو تعتمد بالكامل على شاشات مقسمة تظهر المذيع والمراسلين مع قاعة مجلس الشيوخ وقوالب إخبارية ونصوص، ولا توجد لقطة ميدانية كا"
+        },
+        {
+          "video_id": "k_0Rqsjuxbk",
+          "reason": "يقتصر الفيديو بالكامل على ظهور المذيع في الأستوديو والمراسلة من واشنطن مع لقطات مقسمة الشاشة دون أي مشاهد ميدانية أو أرشيفية كاملة الإطار لمدة 3 ثوانٍ متصلة."
+        },
+        {
+          "video_id": "XZf2Hgnpzdw",
+          "reason": "لا توجد لقطة ميدانية مستمرة لمدة 3 ثوانٍ دون نصوص إخبارية كبيرة أو متحدثين ومقابلات ورسوم توضيحية."
+        },
+        {
+          "video_id": "FGBQSeBGmVs",
+          "reason": "الفيديو عبارة عن استوديو إخباري ومراسلين يتحدثون، واللقطات الخاصة بقاعة مجلس الشيوخ تتضمن رسوماً بيانية بارزة لنتائج التصويت وشريط أخبار عاجلة عريضاً يغطي جزءاً"
+        }
+      ],
+      "errors": 0,
+      "cost": 0.0505
+    },
+    "topic_fallback": [
+      "PlaC1Oj8No8",
+      "XmSv1D4y4z4",
+      "7mBZBfdqS-o",
+      "sTPJwqP004k"
+    ],
+    "footage_vet": {
+      "checked": 4,
+      "ok": 2,
+      "rejected": [
+        {
+          "video_id": "PlaC1Oj8No8",
+          "reason": "الفيديو عبارة عن استعراض صحفي داخل الأستوديو مع لقطات لمقالات الصحف فقط، دون أي لقطات ميدانية تملأ الإطار."
+        },
+        {
+          "video_id": "XmSv1D4y4z4",
+          "reason": "الفيديو يقتصر بالكامل على نقاش الأستوديو ومقابلات ومقاطع لخطابات سياسية ولا يتضمن مشاهد ميدانية حية خالية من المتحدثين."
+        }
+      ],
+      "errors": 0,
+      "cost": 0.0654
+    },
+    "picked": [
+      "uUDM1Ex2HoQ",
+      "I7YaLSmvqfQ",
+      "VOpYxEg5TUY",
+      "k_0Rqsjuxbk",
+      "XZf2Hgnpzdw",
+      "FGBQSeBGmVs",
+      "PlaC1Oj8No8",
+      "XmSv1D4y4z4"
+    ]
+  },
+  "broll_plan": [
+    {
+      "scene": 1,
+      "sentence": 0,
+      "text": "تجاوز مجلسا الكونغرس فيتو ترامب على قانون نشر ملفات إبستين، وخالفه كل الجمهوريين إلا خمسة.",
+      "visual": ""
+    },
+    {
+      "scene": 2,
+      "sentence": 0,
+      "text": "لماذا اجتمع الحزبان على تجاوز الفيتو؟",
+      "visual": ""
+    },
+    {
+      "scene": 4,
+      "sentence": 0,
+      "text": "ماذا يعني تصويت أغلب الجمهوريين ضده؟",
+      "visual": ""
+    }
+  ],
+  "cost_script": {
+    "claude": {
+      "claude-sonnet-5": 0.23344,
+      "claude-haiku-5-5": 0.00237,
+      "claude-opus-5-5": 0.00719
+    },
+    "gemini": 0.2027
+  },
+  "review_issue": 2244,
+  "stage2_issue": 2244
+}
