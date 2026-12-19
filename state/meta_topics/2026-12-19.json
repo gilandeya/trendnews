@@ -1668,7 +1668,644 @@
    ],
    "qa_requested_at": "2026-12-19T10:03:28.052683+00:00",
    "selected_from": 2239,
-   "auto_editorial": true
+   "auto_editorial": true,
+   "qa": {
+    "attempts": 1,
+    "at": "2026-12-19T10:05:31.224014+00:00",
+    "videos": [
+     {
+      "video_id": "PIMi3DlCEjs",
+      "channel": "العربية",
+      "bloc": "arabic",
+      "minutes": 6.0,
+      "bites": 2,
+      "rejected": 0
+     },
+     {
+      "video_id": "MCgE0QOzVfE",
+      "channel": "Habertürk",
+      "bloc": "turkish",
+      "minutes": 5.8,
+      "bites": 5,
+      "rejected": 0
+     },
+     {
+      "video_id": "LkG_N4lIE-s",
+      "channel": "כאן חדשות",
+      "bloc": "israeli",
+      "minutes": 5.5,
+      "bites": 0,
+      "rejected": 0,
+      "error": "Gemini HTTP 403: {\n  \"error\": {\n    \"code\": 403,\n    \"message\": \"The caller does not have permission\",\n    \"status\": \"PE"
+     },
+     {
+      "video_id": "GYRzmFCfXYk",
+      "channel": "CNN Türk",
+      "bloc": "turkish",
+      "minutes": 10.8,
+      "bites": 1,
+      "rejected": 0
+     },
+     {
+      "video_id": "c_NGzSeiUpU",
+      "channel": "CNN Türk",
+      "bloc": "turkish",
+      "minutes": 12.5,
+      "bites": 4,
+      "rejected": 0
+     },
+     {
+      "video_id": "sldQgBnQi-c",
+      "channel": "الجزيرة",
+      "bloc": "arabic",
+      "minutes": 24.8,
+      "bites": 0,
+      "rejected": 0
+     },
+     {
+      "video_id": "zbY8WrT03Hk",
+      "channel": "CNN Türk",
+      "bloc": "turkish",
+      "minutes": 10.9,
+      "bites": 0,
+      "rejected": 0
+     },
+     {
+      "video_id": "pJ983v0Ictk",
+      "channel": "الجزيرة",
+      "bloc": "arabic",
+      "minutes": 2.3,
+      "bites": 0,
+      "rejected": 0,
+      "extra": true
+     }
+    ],
+    "video_scores": {
+     "c_NGzSeiUpU": 1,
+     "GYRzmFCfXYk": 2,
+     "zbY8WrT03Hk": 0,
+     "MCgE0QOzVfE": 3,
+     "LkG_N4lIE-s": 2,
+     "pJ983v0Ictk": 0,
+     "sldQgBnQi-c": 0,
+     "PIMi3DlCEjs": 3
+    },
+    "gemini_cost": 0.2794,
+    "gemini_rejected": 0,
+    "channels": 3,
+    "answer_channels": 2,
+    "originals": [
+     {
+      "bite_id": "PIMi3DlCEjs:g6",
+      "source_channel": "",
+      "found": false,
+      "queries": [
+       "בנימין נתניהו"
+      ],
+      "candidate": "RThHOpw5hVU",
+      "candidates": [
+       "ZZQnTahPy4c",
+       "TuHP32etboE",
+       "RThHOpw5hVU"
+      ],
+      "reason": "لم يُعثر على الكلام"
+     },
+     {
+      "bite_id": "PIMi3DlCEjs:g18",
+      "source_channel": "",
+      "found": false,
+      "queries": [
+       "יאיר גולן נתניהו דם ברחובות",
+       "יאיר גולן נאום נתניהו אחריות לאלימות ברחובות",
+       "יאיר גולן"
+      ],
+      "candidate": "qQ03LHHKolM",
+      "candidates": [
+       "rjyztIASlLQ",
+       "17yX7fM6w78",
+       "qQ03LHHKolM"
+      ],
+      "reason": "لم يُعثر على الكلام"
+     }
+    ],
+    "originals_found": 0,
+    "read_dropped": 2,
+    "read_dropped_speakers": [
+     "بنيامين نتنياهو",
+     "يائير غولان"
+    ],
+    "source": "gemini",
+    "failures": [
+     {
+      "video_id": "LkG_N4lIE-s",
+      "channel": "כאן חדשות",
+      "reason": "Gemini HTTP 403: {\n  \"error\": {\n    \"code\": 403,\n    \"message\": \"The caller does not have permission\",\n    \"status\": \"PE"
+     }
+    ],
+    "unproven": 0,
+    "audit": {
+     "checked": 10,
+     "errors": 0,
+     "dropped": [
+      {
+       "bite_id": "GYRzmFCfXYk:g461",
+       "channel": "CNN Türk",
+       "reason": "ملخّص النقطة ينسبها إلى شخص آخر: مقدّم البرنامج"
+      },
+      {
+       "bite_id": "c_NGzSeiUpU:g22",
+       "channel": "CNN Türk",
+       "reason": "اقتباس مبتور — ينتهي بجملة معلّقة (لأن...)"
+      }
+     ]
+    },
+    "plan": {
+     "attempts": [
+      {
+       "model": "claude-sonnet-5",
+       "stop_reason": "tool_use",
+       "bites": 8,
+       "rows": 5,
+       "raw_type": "list",
+       "answers": 16,
+       "bad_n": 0,
+       "error": ""
+      }
+     ]
+    },
+    "audio_misses": {},
+    "verify": {
+     "checked": 6,
+     "ok": 6,
+     "no_match": 0,
+     "failed": 0,
+     "no_text": 0,
+     "left": 2,
+     "audio_seconds": 271,
+     "skipped": "",
+     "audio_fallbacks": 2,
+     "unit_log": [
+      {
+       "unit": "MCgE0QOzVfE@278",
+       "seconds": 52,
+       "cut": false,
+       "kb": 2304,
+       "sections": 1
+      },
+      {
+       "unit": "MCgE0QOzVfE@0",
+       "seconds": 71,
+       "cut": false,
+       "kb": 1792,
+       "sections": 1
+      },
+      {
+       "unit": "c_NGzSeiUpU@515",
+       "seconds": 88,
+       "cut": false,
+       "kb": 256,
+       "sections": 1
+      },
+      {
+       "unit": "c_NGzSeiUpU@308",
+       "seconds": 104,
+       "cut": false,
+       "kb": 0,
+       "sections": 1
+      },
+      {
+       "unit": "MCgE0QOzVfE@114",
+       "seconds": 480,
+       "cut": true,
+       "kb": 0,
+       "sections": 0,
+       "deadline": true,
+       "audio_fallback": true
+      },
+      {
+       "unit": "c_NGzSeiUpU@46",
+       "seconds": 480,
+       "cut": true,
+       "kb": 768,
+       "sections": 0,
+       "deadline": true,
+       "audio_fallback": true
+      }
+     ],
+     "cut_off": 2,
+     "units": 6,
+     "seconds": 480
+    },
+    "capped": 4,
+    "selected_seconds": 82.9,
+    "source_trial": {
+     "limit": 5,
+     "later_sources": 3,
+     "selected_answers": 0,
+     "selected_context": 0
+    },
+    "cartoon_options": [
+     {
+      "idea_ar": "رئيس الوزراء الإسرائيلي السابق بنيامين نتنياهو يصرخ في مكبّر صوت موجّه نحو الشارع، ويلتفت خلفه بقلق (يمين الشاشة) وقفص اتهام فارغ بابه مفتوح وبجانبه مطرقة قاضٍ، كأنه ينتظر نتنياهو (يسار الشاشة)",
+      "basis_ar": "إجابة حيدر أوروتش (1) أن خروج نتنياهو من رئاسة الوزراء يعني محاكمته وسجنه، وإجابتا تشاغلار أوزير وأوزاي شندير (2، 3) أنه يستخدم الشارع لإرباك الائتلاف وتجنّب المحاكمة",
+      "title_n": 1,
+      "title": "لماذا يدفع نتنياهو أنصاره إلى الشارع الآن؟",
+      "parts": [
+       {
+        "desc_ar": "رئيس الوزراء الإسرائيلي السابق بنيامين نتنياهو يصرخ في مكبّر صوت موجّه نحو الشارع، ويلتفت خلفه بقلق",
+        "side": "right"
+       },
+       {
+        "desc_ar": "قفص اتهام فارغ بابه مفتوح وبجانبه مطرقة قاضٍ، كأنه ينتظر نتنياهو",
+        "side": "left"
+       }
+      ]
+     },
+     {
+      "idea_ar": "نتنياهو والسياسي الإسرائيلي إيتمار بن غفير يتأبّط كل منهما ذراع الآخر ويسيران إلى الأمام، وفي يد كل منهما مكبّر صوت (يمين الشاشة) ورئيس الوزراء الإسرائيلي غادي أيزنكوت جالس على كرسي يهتز تحته، ويراقبهما بتوتر (يسار الشاشة)",
+      "basis_ar": "إجابة غونغور يافوز أصلان (5) أن نتنياهو دفع أنصاره المتطرفين إلى الشارع مع بن غفير، وإجابة حيدر أوروتش (4) أن المستجيبين هم قواعد الليكود واليمين القومي المتطرف، وإجابة أوزير (9) عن استهداف الائتلاف الحكومي",
+      "title_n": 2,
+      "title": "من يقود التصعيد الشعبي في إسرائيل؟",
+      "parts": [
+       {
+        "desc_ar": "نتنياهو والسياسي الإسرائيلي إيتمار بن غفير يتأبّط كل منهما ذراع الآخر ويسيران إلى الأمام، وفي يد كل منهما مكبّر صوت",
+        "side": "right"
+       },
+       {
+        "desc_ar": "رئيس الوزراء الإسرائيلي غادي أيزنكوت جالس على كرسي يهتز تحته، ويراقبهما بتوتر",
+        "side": "left"
+       }
+      ]
+     },
+     {
+      "idea_ar": "نتنياهو واقفًا ومكبّر الصوت في يده، يتوقف مترددًا ويلتفت إلى صورة معلقة (وسط الشاشة) وصورة قديمة في إطار لرئيس الوزراء الإسرائيلي الراحل إسحاق رابين معلقة على الحائط (يمين الشاشة) وأيزنكوت يحك رأسه في حيرة وهو ينظر إلى نتنياهو والصورة (يسار الشاشة)",
+      "basis_ar": "مقارنة حيدر أوروتش (7) المشهدَ الحالي بالتحريض الذي سبق اغتيال رابين عام 1995، مقابل استبعاد أوزاي شندير (8) الحرب الأهلية حاليًا لغياب الحريديم؛ فيبقى السؤال مفتوحًا بتردد نتنياهو أمام الصورة",
+      "title_n": 3,
+      "title": "هل يكرر نتنياهو سيناريو اغتيال رابين؟",
+      "parts": [
+       {
+        "desc_ar": "نتنياهو واقفًا ومكبّر الصوت في يده، يتوقف مترددًا ويلتفت إلى صورة معلقة",
+        "side": "center"
+       },
+       {
+        "desc_ar": "صورة قديمة في إطار لرئيس الوزراء الإسرائيلي الراحل إسحاق رابين معلقة على الحائط",
+        "side": "right"
+       },
+       {
+        "desc_ar": "أيزنكوت يحك رأسه في حيرة وهو ينظر إلى نتنياهو والصورة",
+        "side": "left"
+       }
+      ]
+     }
+    ],
+    "status": "ready",
+    "titles": [
+     "لماذا يدفع نتنياهو أنصاره إلى الشارع الآن؟",
+     "من يقود التصعيد الشعبي في إسرائيل؟",
+     "هل يكرر نتنياهو سيناريو اغتيال رابين؟"
+    ],
+    "questions": [
+     {
+      "text": "لماذا يتمسك نتنياهو بالسلطة ويدعو للتصعيد الشعبي؟",
+      "answers": [
+       {
+        "n": 1,
+        "fit": "direct",
+        "supports": [
+         1
+        ],
+        "view": "يخشى المحاكمة والسجن بالفساد",
+        "view_count": 1,
+        "selected": true,
+        "bite_id": "MCgE0QOzVfE:g6"
+       },
+       {
+        "n": 7,
+        "fit": "direct",
+        "supports": [
+         1
+        ],
+        "view": "يفجر الائتلاف لتجنب المحاكمة فورًا",
+        "view_count": 1,
+        "selected": true,
+        "bite_id": "c_NGzSeiUpU:g535"
+       },
+       {
+        "n": 6,
+        "fit": "direct",
+        "supports": [
+         1
+        ],
+        "view": "يريد العودة السريعة لرئاسة الوزراء",
+        "view_count": 1,
+        "selected": false,
+        "bite_id": "c_NGzSeiUpU:g328"
+       }
+      ]
+     },
+     {
+      "text": "من هي الأطراف التي استجابت لدعوة نتنياهو ونزلت إلى الشارع؟",
+      "answers": [
+       {
+        "n": 2,
+        "fit": "direct",
+        "supports": [
+         2
+        ],
+        "view": "قواعد الليكود واليمين القومي المتطرف",
+        "view_count": 1,
+        "selected": false,
+        "bite_id": "MCgE0QOzVfE:g134"
+       },
+       {
+        "n": 5,
+        "fit": "direct",
+        "supports": [
+         2
+        ],
+        "view": "أنصار متطرفون مع وزير بن غفير",
+        "view_count": 1,
+        "selected": true,
+        "bite_id": "c_NGzSeiUpU:g66"
+       },
+       {
+        "n": 6,
+        "fit": "weak",
+        "supports": [
+         2
+        ],
+        "view": "غياب الحريديم عن الحراك",
+        "view_count": 1,
+        "selected": true,
+        "bite_id": "c_NGzSeiUpU:g328"
+       }
+      ]
+     },
+     {
+      "text": "هل يحمل تصعيد نتنياهو الحالي خطر حرب أهلية كما في اغتيال رابين؟",
+      "answers": [
+       {
+        "n": 3,
+        "fit": "direct",
+        "supports": [
+         3
+        ],
+        "view": "يذكّر بالتحريض قبل اغتيال رابين",
+        "view_count": 1,
+        "selected": false,
+        "bite_id": "MCgE0QOzVfE:g298"
+       },
+       {
+        "n": 6,
+        "fit": "direct",
+        "supports": [
+         3
+        ],
+        "view": "غياب الحريديم يستبعد الحرب الأهلية حاليًا",
+        "view_count": 1,
+        "selected": false,
+        "bite_id": "c_NGzSeiUpU:g328"
+       }
+      ]
+     },
+     {
+      "text": "كيف يخطط نتنياهو لتوظيف التصعيد ضد الحكومة الجديدة؟",
+      "answers": [
+       {
+        "n": 7,
+        "fit": "direct",
+        "supports": [
+         1
+        ],
+        "view": "يستخدم الشارع لتفجير الائتلاف",
+        "view_count": 1,
+        "selected": false,
+        "bite_id": "c_NGzSeiUpU:g535"
+       },
+       {
+        "n": 4,
+        "fit": "direct",
+        "supports": [
+         1
+        ],
+        "view": "يستهدف أيزنكوت بتحريض مباشر",
+        "view_count": 1,
+        "selected": false,
+        "bite_id": "MCgE0QOzVfE:g326"
+       },
+       {
+        "n": 6,
+        "fit": "weak",
+        "supports": [
+         1
+        ],
+        "view": "يحسب تغيير التوازنات الائتلافية",
+        "view_count": 1,
+        "selected": false,
+        "bite_id": "c_NGzSeiUpU:g328"
+       }
+      ]
+     },
+     {
+      "text": "ما تداعيات استمرار خطاب نتنياهو التصعيدي على الداخل الإسرائيلي؟",
+      "answers": [
+       {
+        "n": 4,
+        "fit": "direct",
+        "supports": [
+         2
+        ],
+        "view": "دوامة عنف وتحريض متكرر",
+        "view_count": 1,
+        "selected": false,
+        "bite_id": "MCgE0QOzVfE:g326"
+       }
+      ]
+     }
+    ],
+    "context": [],
+    "bites": [
+     {
+      "bite_id": "MCgE0QOzVfE:g6",
+      "video_id": "MCgE0QOzVfE",
+      "channel": "Habertürk",
+      "bloc": "turkish",
+      "orientation": "قريب من الحكومة",
+      "speaker": "حيدر أوروتش",
+      "speaker_original": "Haydar Oruç",
+      "speaker_role": "خبير تركي في شؤون الشرق الأوسط",
+      "is_host": false,
+      "type": "opinion",
+      "start": 5.7,
+      "end": 29.24,
+      "summary_ar": "يوضح أن خروج نتنياهو من رئاسة الوزراء يعني محاكمته وسجنه بتهم الفساد وقضايا أخرى.",
+      "setting": "studio",
+      "source_channel": "",
+      "voice": "analyst",
+      "original_of": null,
+      "heard": true,
+      "speaker_proof": "chyron",
+      "audited": true,
+      "on_screen": "most",
+      "delivery": "own"
+     },
+     {
+      "bite_id": "MCgE0QOzVfE:g134",
+      "video_id": "MCgE0QOzVfE",
+      "channel": "Habertürk",
+      "bloc": "turkish",
+      "orientation": "قريب من الحكومة",
+      "speaker": "حيدر أوروتش",
+      "speaker_original": "Haydar Oruç",
+      "speaker_role": "خبير تركي في شؤون الشرق الأوسط",
+      "is_host": false,
+      "type": "fact",
+      "start": 134.0,
+      "end": 155.0,
+      "summary_ar": "يبين أن من استجاب لدعوة نتنياهو هم قواعد الليكود واليمين القومي المتطرف دون الحريديم.",
+      "setting": "studio",
+      "source_channel": "",
+      "voice": "analyst",
+      "original_of": null,
+      "heard": null,
+      "speaker_proof": "chyron",
+      "audited": true,
+      "on_screen": "most",
+      "delivery": "own"
+     },
+     {
+      "bite_id": "MCgE0QOzVfE:g298",
+      "video_id": "MCgE0QOzVfE",
+      "channel": "Habertürk",
+      "bloc": "turkish",
+      "orientation": "قريب من الحكومة",
+      "speaker": "حيدر أوروتش",
+      "speaker_original": "Haydar Oruç",
+      "speaker_role": "خبير تركي في شؤون الشرق الأوسط",
+      "is_host": false,
+      "type": "opinion",
+      "start": 298.78,
+      "end": 315.64,
+      "summary_ar": "يقارن المشهد الحالي بالتحريض الذي قاده نتنياهو عام 1995 وأدى لاغتيال إسحاق رابين.",
+      "setting": "studio",
+      "source_channel": "",
+      "voice": "analyst",
+      "original_of": null,
+      "heard": true,
+      "speaker_proof": "chyron",
+      "audited": true,
+      "on_screen": "most",
+      "delivery": "own"
+     },
+     {
+      "bite_id": "MCgE0QOzVfE:g326",
+      "video_id": "MCgE0QOzVfE",
+      "channel": "Habertürk",
+      "bloc": "turkish",
+      "orientation": "قريب من الحكومة",
+      "speaker": "حيدر أوروتش",
+      "speaker_original": "Haydar Oruç",
+      "speaker_role": "خبير تركي في شؤون الشرق الأوسط",
+      "is_host": false,
+      "type": "forecast",
+      "start": 326.44,
+      "end": 338.26,
+      "summary_ar": "يتوقع أن يستهدف نتنياهو حكومة أيزنكوت بالتحريض المباشر مما قد يجر إسرائيل لدوامة عنف.",
+      "setting": "studio",
+      "source_channel": "",
+      "voice": "analyst",
+      "original_of": null,
+      "heard": true,
+      "speaker_proof": "chyron",
+      "audited": true,
+      "on_screen": "most",
+      "delivery": "own"
+     },
+     {
+      "bite_id": "c_NGzSeiUpU:g66",
+      "video_id": "c_NGzSeiUpU",
+      "channel": "CNN Türk",
+      "bloc": "turkish",
+      "orientation": "قريب من الحكومة",
+      "speaker": "غونغور يافوز أصلان",
+      "speaker_original": "Güngör Yavuzaslan",
+      "speaker_role": "صحفي وخبير أمني تركي",
+      "is_host": false,
+      "type": "opinion",
+      "start": 66.0,
+      "end": 81.0,
+      "summary_ar": "يشير يافوز أصلان إلى أن نتنياهو دفع بأنصاره المتطرفين إلى الشوارع إلى جانب إيتمار بن غفير للتأثير المباشر.",
+      "setting": "studio",
+      "source_channel": "",
+      "voice": "analyst",
+      "original_of": null,
+      "heard": null,
+      "speaker_proof": "chyron",
+      "audited": true,
+      "on_screen": "partly",
+      "delivery": "own"
+     },
+     {
+      "bite_id": "c_NGzSeiUpU:g328",
+      "video_id": "c_NGzSeiUpU",
+      "channel": "CNN Türk",
+      "bloc": "turkish",
+      "orientation": "قريب من الحكومة",
+      "speaker": "أوزاي شندير",
+      "speaker_original": "Özay Şendir",
+      "speaker_role": "صحفي ورئيس تحرير صحيفة ميلييت",
+      "is_host": false,
+      "type": "opinion",
+      "start": 328.84,
+      "end": 353.76,
+      "summary_ar": "يوضح شندير أن نتنياهو يهدف للعودة السريعة لرئاسة الوزراء عبر إرباك الائتلاف، مستبعدًا اندلاع حرب أهلية حاليًا لغياب الحريديم عن الحراك.",
+      "setting": "studio",
+      "source_channel": "",
+      "voice": "analyst",
+      "original_of": null,
+      "heard": true,
+      "speaker_proof": "chyron",
+      "audited": true,
+      "on_screen": "partly",
+      "delivery": "own"
+     },
+     {
+      "bite_id": "c_NGzSeiUpU:g535",
+      "video_id": "c_NGzSeiUpU",
+      "channel": "CNN Türk",
+      "bloc": "turkish",
+      "orientation": "قريب من الحكومة",
+      "speaker": "تشاغلار أوزير",
+      "speaker_original": "Dr. Çağlar Özer",
+      "speaker_role": "أكاديمي وباحث في العلاقات الدولية",
+      "is_host": false,
+      "type": "forecast",
+      "start": 536.12,
+      "end": 555.6,
+      "summary_ar": "يتوقع أوزير أن نتنياهو سيوظف الشارع لتصدير أزمة تكسر الائتلاف الحكومي لفرض انتخابات جديدة ما لم تبدأ محاكمته فورًا.",
+      "setting": "studio",
+      "source_channel": "",
+      "voice": "analyst",
+      "original_of": null,
+      "heard": true,
+      "speaker_proof": "chyron",
+      "audited": true,
+      "on_screen": "partly",
+      "delivery": "own"
+     }
+    ],
+    "error": "",
+    "extracted": 8,
+    "cost": {
+     "claude": {
+      "claude-haiku-5-5": 0.00245,
+      "claude-sonnet-5": 0.02568,
+      "claude-opus-5-5": 0.02532
+     },
+     "gemini": 0.2794,
+     "proxy_bytes": 11681298
+    }
+   }
   },
   {
    "id": "849cc7d8dcae",
