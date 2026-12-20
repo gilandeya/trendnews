@@ -93,10 +93,43 @@ def collect(topic, day, bites, cfg):
                SequenceMatcher(None, _fold(row["description"]), _fold(prev["description"])).ratio() >= .85
                for prev in rows):
             continue
+        if relevance.get(row["video_id"]) == 3:
+            row["topic_match"] = True
         rows.append(row)
         if len(rows) >= limit:
             break
     return rows
+
+
+def review_evidence(draft, rows):
+    """استعد المراجع وأرفق وصفين من قناتين أخريين للمقارنة فقط."""
+    refs = (draft.get("event_review") or {}).get("sources") or []
+    if not refs:
+        return rows or [], []
+    ids = {r["video_id"] for r in refs}
+    # لا تغيّر بصمة الشاهد الأصلي في سجلات ما قبل إضافة درجة الصلة.
+    primary = [{k: v for k, v in r.items() if k != "topic_match"} for r in rows or [] if r["video_id"] in ids]
+    if ids != {r["video_id"] for r in primary}:
+        raise ValueError("تعذرت استعادة أدلة الخبر")
+    channels = {_fold(r.get("channel") or "") for r in primary}
+    terms = reel_discovery._terms(draft.get("event") or "")
+    extra = []
+    for row in rows or []:
+        channel = _fold(row.get("channel") or "")
+        desc = row.get("description") or ""
+        if (row["video_id"] in ids or not channel or channel in channels or not desc
+                or not reel_window.in_window(row.get("published"), draft["editorial_date"])
+                or any(SequenceMatcher(None, _fold(desc), _fold(other.get("description") or "")).ratio() >= .85
+                       for other in primary + extra)):
+            continue
+        # درجة 3 من فرز الموضوع تسمح لمصدر بلغة أخرى لا تتطابق كلماته مع العربية.
+        if not row.get("topic_match") and len(terms & reel_discovery._terms(desc)) < 2:
+            continue
+        extra.append(dict(row, comparison_only=True))
+        channels.add(channel)
+        if len(extra) == 2:
+            break
+    return primary, extra
 
 
 def message(rows):
@@ -147,7 +180,9 @@ def review_lines(record):
         lines.append("قارن الكاتب ثلاث افتتاحيات قبل مراجعة المحرر.")
     for ref in record["sources"]:
         lines.append(f"- [{ref['channel']}](https://www.youtube.com/watch?v={ref['video_id']}) · نُشر {ref['published']}")
-    if record["note"]:
+    for ref in record.get("compared_sources") or []:
+        lines.append(f"- للمقارنة فقط · [{ref['channel']}](https://www.youtube.com/watch?v={ref['video_id']})")
+    if record.get("note"):
         lines.append("⚠️ " + record["note"])
     return [*lines, ""]
 

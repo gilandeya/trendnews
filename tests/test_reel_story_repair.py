@@ -123,3 +123,55 @@ class StoryRepair(unittest.TestCase):
         self.assertTrue(reel_quote.suitable(dict(text_ar="الحوار باب التفاهم"), d["script"]))
         d["cartoon_brief"] = dict(source="comment", text="فكرة المحرر")
         self.assertIs(reel_graphic.fallback(d, self.cfg, d["hook_cartoon"]), d["hook_cartoon"])
+
+    def test_comparison_only_and_window(self):
+        day = "2026-12-19T12:30:00Z"
+        first = dict(video_id="a", published=day, channel="العربية", description="خبر عن بيروت وفي ملف آخر كوبا")
+        second = dict(video_id="b", published=day, channel="CNN", description="Planning for Cuba", topic_match=True)
+        self.draft["event_review"]["sources"] = [first]
+        rows = [first, second, dict(second, video_id="c", channel="نسخة"),
+                dict(second, video_id="d", channel="قديمة", published="2026-12-19T01:00:00Z", description="old"),
+                dict(second, video_id="e", channel="أخرى", topic_match=False, description="unrelated")]
+        original, extra = reel_event.review_evidence(self.draft, rows)
+        self.assertEqual(original, [first])
+        self.assertEqual(extra, [dict(second, comparison_only=True)])
+        with self.assertRaises(ValueError):
+            reel_event.review_evidence(self.draft, [second])
+
+    def test_resume_rejected_context_only(self):
+        day = "2026-12-19T12:30:00Z"
+        first = dict(video_id="a", published=day, channel="العربية", description="خبر عن بيروت وفي ملف آخر كوبا")
+        second = dict(video_id="b", published=day, channel="CNN", description="Planning for Cuba", topic_match=True)
+        d = self.draft
+        d["event_review"]["sources"] = [{k: first[k] for k in ("video_id", "published", "channel")}]
+        reject = dict(approved=False, issue="scope", line=2, reason="السياق")
+        with (patch.object(reel_revision.meta_qa, "private_path", return_value=self.root/"qa.json"),
+              patch.object(reel_revision, "_ask", side_effect=[
+                  dict(edits=[]), dict(edits=self.edits), reject,
+                  dict(text="تتحدث مصادر عن خطط محتملة في كوبا."), reject]) as ask):
+            for rows in ([first], [first], [first, second], [first, second]):
+                with self.assertRaisesRegex(reel_revision.RevisionStop, "جملة السياق"):
+                    reel_revision.correct(d, self.cfg, rows=rows)
+            self.assertEqual([a.args[5] for a in ask.call_args_list],
+                             ["edit_lines", "edit_lines", "verify_lines", "repair_context", "verify_lines"])
+            self.assertEqual(ask.call_args_list[3].args[4]["must_change"], [2])
+            self.assertEqual(len(ask.call_args_list[-1].args[4]["event"]), 2)
+            self.assertNotIn("revision_checked", d)
+
+    def test_judge_sees_extra_sources_without_publishing_descriptions(self):
+        stamp = "2026-12-19T12:30:00Z"
+        a = dict(video_id="a", published=stamp, channel="أ", description="خبر عن بيروت وفي ملف آخر كوبا")
+        b = dict(video_id="b", published=stamp, channel="ب", description="Planning for Cuba", topic_match=True)
+        self.draft["event_review"]["sources"] = [dict(video_id="a", channel="أ", published=stamp)]
+        with (patch.object(reel_revision.meta_qa, "private_path", return_value=self.root/"qa.json"),
+              patch.object(reel_revision, "_ask", side_effect=[dict(edits=self.edits),
+                           dict(approved=False, issue="scope", line=2, reason="scope"),
+                           dict(text="تتحدث مصادر عن خطط محتملة في كوبا."), dict(approved=True, reason="ok")]) as ask):
+            result = reel_revision.correct(self.draft, self.cfg, rows=[a, b])
+            self.assertEqual(ask.call_args_list[2].args[5], "repair_context")
+            self.assertEqual(len(ask.call_args_list[-1].args[4]["event"]), 2)
+            record = result["event_review"]
+            self.assertEqual(record["status"], "expected")
+            self.assertEqual(len(record["sources"]), 1)
+            self.assertNotIn("description", record["compared_sources"][0])
+            self.assertIn("للمقارنة فقط", " ".join(reel_event.review_lines(record)))
