@@ -3,6 +3,7 @@ import math
 import shutil
 import subprocess
 import unittest
+import wave
 from pathlib import Path
 
 from src import reel_cinematic_audio as sound, reel_render as rr
@@ -21,6 +22,10 @@ class CinematicAudio(unittest.TestCase):
         start = rr._outro_start(kinds, [5, 12, 13, 11], self.cfg)
         self.assertAlmostEqual(start, 30 - overlap + rr.closing_logo_offset(11, self.cfg))
 
+    def test_logo_follows_measured_join_after_retry(self):
+        start = rr._outro_start(["panel", "closing"], [16, 11], self.cfg, [0., 16.04])
+        self.assertAlmostEqual(start, 16.04 + rr.closing_logo_offset(11, self.cfg))
+
     def test_missing_music_preserves_question_and_logo_timing(self):
         short = sound.quiet_closing(self.cfg)
         normal = rr.closing_plan(7, self.cfg, .35)
@@ -36,6 +41,32 @@ class CinematicAudio(unittest.TestCase):
             (0, "riser"), (1, "enter"), (1.2, "shine"), (4, "exit"), (4.2, "tick"),
             (4.51, "enter"), (4.6, "enter"), (8, "exit"),
         ]), [(1, "enter"), (4.51, "enter"), (8, "exit")])
+
+    def test_story_bookends_and_no_repeated_handoff(self):
+        events = [(.2, "enter"), (2, "exit"), (2.35, "enter"), (8.5, "exit")]
+        result = sound.story_cues(events, ["hook", "panel", "closing"], 9, self.cfg)
+        self.assertEqual(result, [(0., "opening"), (2.35, "enter"), (9, "logo")])
+        expression = sound.music_envelope(["hook", "panel", "closing"], [0, 2.35, 6], logo_at=9)
+        self.assertIn("t-9.000", expression)
+        self.cfg.path("reel.sfx.mix")["enabled"] = False
+        self.assertEqual(sound.story_cues(events, ["hook", "closing"], 9, self.cfg), [])
+        self.assertIsNone(sound.cue_file("opening", self.cfg))
+
+    def test_local_cues_are_short_quiet_non_ringing_and_mono_safe(self):
+        import numpy as np
+        for key in ("opening", "enter", "exit", "logo"):
+            path = sound.cue_file(key, self.cfg)
+            self.assertEqual(sound.cue_file(key, self.cfg), path)
+            with wave.open(str(path)) as f:
+                seconds = f.getnframes() / f.getframerate()
+                self.assertLess(seconds, .75)
+                pcm = np.frombuffer(f.readframes(f.getnframes()), dtype="<i2").reshape(-1, 2) / 32768.
+                self.assertLess(np.max(abs(pcm)), .51)
+                self.assertLess(np.max(abs(pcm[[0, -1]])), .0001)
+                mono = pcm.mean(axis=1)
+                self.assertGreater(np.std(mono), .04)
+                spectrum = np.abs(np.fft.rfft(mono)) ** 2
+                self.assertLess(spectrum[round(seconds * 1500):].sum() / spectrum.sum(), .01)
 
     def test_speech_edges(self):
         self.assertIn("st=1.992", sound.speech_edges(2, self.cfg))

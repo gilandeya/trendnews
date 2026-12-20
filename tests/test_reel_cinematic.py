@@ -71,3 +71,51 @@ class GuestInserts(unittest.TestCase):
             win["start"] = 2
             with self.assertRaisesRegex(ValueError, "truncated"):
                 prepare()
+
+    def test_distinct_mentions_have_guest_between_them(self):
+        words = ["تفاصيل"] * 28
+        words[5], words[14], words[23] = "كوبا", "فنزويلا", "كوبا"
+        text = " ".join(words)
+        clips = {0: {"seconds": 28}}
+        meta = {}
+        def prepare(plan, excerpt, frame, cfg, deps, tmp, idx):
+            (a, b), kind, data = plan
+            self.assertEqual(len(excerpt.split()), 4)
+            return dict(start=a, end=b, file=str(idx), source=director.reel_map.summary(data, cfg), kind=kind)
+        with patch.object(director, "_prepare", side_effect=prepare):
+            director.direct({"scenes": [dict(kind="clip", quote_arabic=text)]}, clips, {}, self.cfg, None,
+                            Path("."), [], meta, lambda *args: list(range(28)), (0,0,128,100))
+        inserts = clips[0]["cinematic_inserts"]
+        self.assertEqual([r["source"] for r in inserts], ["كوبا", "فنزويلا"])
+        self.assertNotIn("file", meta["cinematic_inserts"][0])
+        self.assertGreaterEqual(inserts[1]["start"] - inserts[0]["end"], 3)
+        self.assertEqual(director.exclude_cutaway([[1, 26]], clips[0], self.cfg),
+                         [[1,4.2], [8.2,13.2], [17.2,26]])
+        self.assertNotEqual(inserts[0]["file"], inserts[1]["file"])
+        graph = []
+        end = director.overlay(graph, Mock(side_effect=[1,2]), "base", [(0,{})], clips, [2], (0,0,128,100), self.cfg)
+        self.assertIn("6.200", graph[0])
+        self.assertIn("[guest0_0]", graph[1])
+        self.assertEqual(end, "guest0_1")
+
+    def test_uncertain_footage_and_invalid_metadata_do_not_displace_map(self):
+        text = "تحدث الضيف طويلا اليوم عن كوبا ولم تبدأ مراسم توقيع اتفاقية السلام"
+        win = dict(video_id="x", channel="channel", start=1, end=5, desc="مراسم توقيع اتفاقية السلام")
+        shots = {1: [dict(win=win, clip=__file__)]}
+        def choose():
+            return director._plan(text, list(range(len(text.split()))), 18, shots, set(), self.cfg)
+        self.assertEqual(choose()[1], "map")
+        text = text.replace("ولم تبدأ", "وبالفعل بدأت")
+        win["desc"] = "لقطات أرشيفية لمراسم توقيع اتفاقية السلام"
+        self.assertEqual(choose()[1], "map")
+        win.update(desc="مراسم توقيع اتفاقية السلام", start=None)
+        self.assertEqual(choose()[1], "map")
+
+    def test_crowded_or_impossible_timecodes(self):
+        words = ["تفاصيل"] * 20
+        words[5], words[10] = "كوبا", "فنزويلا"
+        def choices(times):
+            return director._plans(" ".join(words), times, 20, {}, set(), self.cfg)
+        self.assertEqual(len(choices(list(range(20)))), 1)
+        self.assertFalse(choices([5, 10]))
+        self.assertFalse(choices(list(reversed(range(20)))))

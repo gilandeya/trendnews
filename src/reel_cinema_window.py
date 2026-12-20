@@ -29,12 +29,21 @@ def profile(cfg):
     return Config({**cfg, "reel": dict(cfg["reel"], render=render)})
 
 
+def reveal(seconds, cfg):
+    duration = min(float(cfg.path("reel.render.cinematic.reveal_seconds", .5)), seconds / 4)
+    return max(1 / float(cfg.path("reel.render.fps")), duration)
+
+
+def band_position(start, seconds, duration):
+    phase = f"clip(min(t-{start:.4f},{start+seconds:.4f}-t)/{duration:.4f},0,1)"
+    return f"x=0:y='18*pow(1-{phase},2)'"
+
+
 def window(vg, cur, k, fi, filters, start, seconds, frame, cfg):
     """Open a horizontal aperture without resizing the face during the reveal."""
     x, y, w, h = frame
     fps = cfg.path("reel.render.fps")
-    duration = min(float(cfg.path("reel.render.cinematic.reveal_seconds", .5)), seconds / 4)
-    duration = max(1 / float(fps), duration)
+    duration = reveal(seconds, cfg)
     # A narrow luminance strip is enough: all columns have the same opacity.
     phase = f"clip(min(T,{seconds:.4f}-T)/{duration:.4f},0,1)"
     mask = f"st(0,{phase});255*lte(abs(2*(Y+.5)/H-1),ld(0)*ld(0)*(3-2*ld(0)))"

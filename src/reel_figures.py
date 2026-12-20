@@ -133,6 +133,9 @@ def zoom_filter(fx: float, fy: float, seconds: float, cfg) -> str:
     zt = float(cfg.path("reel.figures.zoom_to", 1.12))
     T = max(float(seconds), 0.1)
     z = f"(1+{zt - 1:.4f}*min(t/{T:.3f},1))"
+    if cfg.path("reel.render.cinematic.enabled"):
+        # Ease into the portrait, never crop beyond the approved zoom.
+        z = f"(1+{zt - 1:.4f}*(1-cos(PI*min(t/{T:.3f},1)))/2)"
     return (f"scale=w='trunc({W}*{z}/2)*2':h='trunc({H}*{z}/2)*2':eval=frame,"
             f"crop={W}:{H}:x='(iw-{W})*{fx / W:.4f}':y='(ih-{H})*{fy / H:.4f}'")
 
