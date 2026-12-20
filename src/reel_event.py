@@ -20,8 +20,10 @@ RULES = (
 
 
 def frame_tool(base):
+    from . import reel_stories
     schema = base["input_schema"]
     fields = dict(schema["properties"])
+    fields["alternatives"] = reel_stories.schema()
     fields["hook_question"] = {"type": "string", "description": "السؤال الأول من openings حرفيًا، يشمل الموضوع ويجيب عنه شاهد الافتتاح."}
     fields["openings"] = {
         "type": "array", "minItems": 3, "maxItems": 3, "items": {"type": "string"},
@@ -35,7 +37,7 @@ def frame_tool(base):
         "items": {"type": "object", "properties": {"video_id": {"type": "string"}, "quote": {"type": "string"}},
                   "required": ["video_id", "quote"]}}
     return {**base, "input_schema": {**schema, "properties": fields,
-                                    "required": [*schema["required"], "event_status", "event_evidence", "hook_quote", "openings", "hook_question"]}}
+                                    "required": [*schema["required"], "event_status", "event_evidence", "hook_quote", "openings", "hook_question", "alternatives"]}}
 
 
 def supplements(library, terms, known, day):
@@ -164,6 +166,8 @@ def assess(data, rows):
     elif status in ("disputed", "unclear") or not refs:
         note = "راجع صيغة الحدث المركزي. الأوصاف متعارضة أو لا تكفي للحسم."
     record = dict(status=status, sources=refs, note=note)
+    if "alternatives" in data:
+        record["_alternatives"] = data["alternatives"]
     options = data.get("openings")
     if (isinstance(options, list) and len(options) == 3 and all(isinstance(q, str) for q in options)
             and len({_fold(q) for q in options if q.strip().endswith("؟")}) == 3

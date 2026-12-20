@@ -60,7 +60,9 @@ def fallback(draft, cfg, previous):
                 candidate = gaz.countries.get(gaz.country(names[0]))
                 if candidate and _fold(candidate["ar"]) == _fold(names[0]):
                     country = candidate
-        talking = re.search(r"مفاوض|حوار|محادث|تفاوض", _fold(title + " " + context))
+        from . import reel_council
+        answers = " ".join(s.get("quote_arabic") or "" for _, s in reel_council.answer_scenes(script))
+        talking = re.search(r"مفاوض|حوار|محادث|تفاوض", _fold(" ".join((title, context, answers))))
         icons = []
         if country:
             icons.append((country["ar"], _badge(country)))
@@ -89,7 +91,7 @@ def fallback(draft, cfg, previous):
                    path=f"drafts/{folder.name}/{preview.name}", source_checked=True,
                    source_digest=reel_checkpoint.digest(reel_cartoon.material(script)),
                    idea_ar="رسم توضيحي محلي · " + " و".join(p["name_ar"] for p in pieces),
-                   basis_ar="رموز من العنوان والسياق، دون تصوير نتيجة مفترضة.")
+                   basis_ar="رموز من مادة الريل، دون تصوير نتيجة مفترضة.")
         draft["hook_cartoon"] = rec
         return rec
     except Exception:

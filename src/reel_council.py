@@ -223,6 +223,9 @@ def review_lines(script, durations, cfg):
     lines = ["**مجلس مراجعة السيناريو**",
              f"الأدلة · {len(answers)} مقطع إجابة من {n} اسم معروف."]
     from . import reel_standards
+    if choice := script.get("story_selection"):
+        lines.append(f"قبل التحرير · تأهّل {choice['eligible']} من 3 مسارات سردية. "
+                     f"اختير المسار رقم {choice['selected']} بالمقاطع نفسها.")
     if coverage := reel_standards.scope([s for _, s in answers], cfg):
         lines.append(coverage)
     if hook:
