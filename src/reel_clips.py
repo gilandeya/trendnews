@@ -853,6 +853,10 @@ def http_error_tier(failures: list) -> bool:
     return all(any(p in " ".join(map(str, f.get("error_tail") or [])) for p in pats) for f in tried)
 
 
+def requires_confirmation(text: str) -> bool:
+    return "sign in to confirm" in text.casefold()
+
+
 def download_clip(video_id: str, start: int, end: int, height: int, out_path: Path,
                   proxy: str | None, *, runner=_run_tier, clock=time.monotonic) -> dict:
     """يجرّب الدرجات a ثم b ثم c حتى تنجح واحدة ويسجّل رقمها في `tier`. عند فشل كل الدرجات
@@ -878,6 +882,8 @@ def download_clip(video_id: str, start: int, end: int, height: int, out_path: Pa
             capture.write(str(exc))
             failures.append({"tier": tier, "error_tail": capture.tail(),
                              "format_id": capture.format_id, "protocol": capture.protocol})
+            if requires_confirmation(str(exc)):
+                raise ClipDownloadError("Sign in to confirm", failures) from exc
             continue
         from . import costs
         costs.add("proxy_bytes", int(res.get("bytes", 0) or 0))   # ما نزل عبر البروكسي يدخل كلفة الريل (costs)

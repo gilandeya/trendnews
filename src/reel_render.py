@@ -605,7 +605,13 @@ def _cache_put(key: str, f: Path, cfg_max_mb: float) -> None:
             return
         Path(d).mkdir(parents=True, exist_ok=True)
         dst = Path(d) / (key + f.suffix)
-        shutil.copyfile(f, dst)
+        with tempfile.NamedTemporaryFile(dir=d, delete=False) as tmp:
+            partial = Path(tmp.name)
+        try:
+            shutil.copyfile(f, partial)
+            partial.replace(dst)
+        finally:
+            partial.unlink(missing_ok=True)
         _CLIP_CACHE["used"].append(dst)
     except Exception as exc:  # noqa: BLE001 -- المخبأ تحسين: عطله لا يُفشل التركيب
         log.warning("تعذّر حفظ المقطع في المخبأ: %s", str(exc)[:120])
@@ -3619,6 +3625,8 @@ class ClipDownloadFailed(RuntimeError):
     def __init__(self, channel: str, reason: str, proxy: bool = False):
         super().__init__(reason)
         self.channel, self.reason, self.proxy = channel, reason, proxy
+        self.missing = []
+        self.confirmation = False
 
 
 def _deadline_reached() -> bool:
@@ -3670,7 +3678,10 @@ def _download_with_retries(deps: Deps, rcfg, vid: str, wstart: int, wend: int, o
                 except Exception:  # noqa: BLE001 -- ملف لا يُقرأ ليس مقبولًا
                     continue
             raise RuntimeError(NO_STREAMS_REASON)
-        except Exception:  # noqa: BLE001
+        except Exception as exc:  # noqa: BLE001
+            # طلب التحقق لن يتغير بتكرار سلّم الجودات فورًا. اترك المحاولة للتشغيلة التالية.
+            if reel_clips.requires_confirmation(str(exc)):
+                raise
             left = reel_clips.deadline_left()
             # لا إعادة بعد موعد نهاية التنزيل: الإعادة تنتظر retry_wait_seconds ثم تفشل فورًا وتأكل وقت التجميع
             if attempt >= retries or (left is not None and left <= 0):
@@ -4266,7 +4277,8 @@ def _render_points(draft: dict, deps: Deps) -> list[dict]:
     return deps.load_points(draft.get("topic_date", ""))
 
 
-def _fetch_clips(script: dict, draft: dict, cfg, deps: Deps, tmp: Path, notes: list | None = None) -> tuple[dict, list, list]:
+def _fetch_clips(script: dict, draft: dict, cfg, deps: Deps, tmp: Path, notes: list | None = None,
+                 *, preflight=False) -> tuple[dict, list, list]:
     """لكل مشهد مقطع: نص الفيديو ← تحديد موضع الاقتباس ← تنزيل نافذته. يعيد ({فهرس المشهد: {file, seconds}}, المحذوف,
     المقاطع بنافذة تقديرية). تعذّر النص (استثناء أو فارغ) أو نص لا يحوي الاقتباس أو يكرره لا يُسقط المقطع بل يستعمل نافذة
     المشهد من طابع النقطة؛ ولا إسقاط إلا إن لم توجد نافذة (Issue #1438)."""
@@ -4284,7 +4296,7 @@ def _fetch_clips(script: dict, draft: dict, cfg, deps: Deps, tmp: Path, notes: l
     exact_fails: list = []
     exact_tried = False
     download_failed: list = []      # مقاطع تُركت لعطل تنزيلها (drop_failed_clips)
-    if exact_on and deps.transcriber_selfcheck is not None:
+    if not preflight and exact_on and deps.transcriber_selfcheck is not None:
         ok, why_sc = deps.transcriber_selfcheck(cfg)
         draft["render_exact_selfcheck"] = {"ok": bool(ok), "reason": why_sc}
         if not ok:
@@ -4409,15 +4421,21 @@ def _fetch_clips(script: dict, draft: dict, cfg, deps: Deps, tmp: Path, notes: l
             stage_mark("clip", f"{i} {scene.get('channel_display', '')}" + (" (نافذة أوسع)" if k else ""))
             try:
                 got = _download_with_retries(deps, rcfg, vid, dstart, dend, out)
+                if got is None and (preflight or draft.get("editorial_date")):
+                    raise RuntimeError("لم يُنتج التنزيل ملفًا")
             except Exception as exc:  # noqa: BLE001 -- عطل تنزيل لا إسقاط تحريري
                 if k:
                     # المحاولة الواسعة لم تُنزَّل: الحكم حكم الأولى (حذف بسببها) لا عطل تنزيل يؤجّل الريل
                     got = None
                     break
+                reason = ("طلب يوتيوب تأكيد تسجيل الدخول" if reel_clips.requires_confirmation(str(exc))
+                          else reel_clips.scrub_text(str(exc))[:120])
                 failure = ClipDownloadFailed(scene.get("channel_display", ""),
-                                             "فشل تنزيل المقطع: " + reel_clips.scrub_text(str(exc))[:120],
+                                             "فشل تنزيل المقطع: " + reason,
                                              proxy=proxy_exhausted(str(exc), cfg))
                 # نفاد الرصيد يُسقط كل مقطع بعده فالريل كله ينتظر؛ غيره عطل لهذا المقطع وحده فيُترك والريل يمضي (19/11)
+                failure.missing = [scene.get("point_id")]
+                failure.confirmation = reel_clips.requires_confirmation(str(exc))
                 if failure.proxy or not cfg.path("reel.render.drop_failed_clips", False):
                     raise failure from exc
                 # ريل 68c94cc15e39 (20/11): نفد وقت التشغيلة فتُركت 4 من 6 مقاطع بحجة «مقطع معيب» وخرج ريل بسؤال بلا إجابات.
@@ -4446,6 +4464,8 @@ def _fetch_clips(script: dict, draft: dict, cfg, deps: Deps, tmp: Path, notes: l
             clips[i] = {"file": out, "seconds": float(secs), "file_seconds": float(secs), "video_id": vid, "dstart": float(dstart),
                         "on_screen": str(point.get("on_screen") or ""),
                         "speaker_proof": str(point.get("speaker_proof") or "")}
+            if preflight:
+                break
             if k:
                 retried = True
             if not (scene_exact and margin_k is not None):
@@ -4461,7 +4481,7 @@ def _fetch_clips(script: dict, draft: dict, cfg, deps: Deps, tmp: Path, notes: l
                 why = first_why      # سبب الحذف سبب النافذة الأولى (المعروضة على المراجع) لا الواسعة
             if k + 1 < len(margins) and (diag_x or {}).get("reason") not in (xcfg.get("drop_approx_reasons") or []):
                 break      # سبب الحذف ليس بُعد النافذة (عطل المفرِّغ مثلًا): لا جدوى من نافذة أوسع
-        if skip:
+        if skip or preflight:
             continue
         is_approx_win = approx_here
         if aligned == "drop" or i not in clips:
@@ -4502,7 +4522,7 @@ def _fetch_clips(script: dict, draft: dict, cfg, deps: Deps, tmp: Path, notes: l
             clips[i]["freeze"] = {"src0": tr0 + g["start"], "src1": tr0 + g["end"], "pre": g["start"],
                                   "post": round(clips[i]["seconds"] - g["end"], 3)}
     # حارس اللغة بعد ضبط كل بوابة (ريل a69df7faf228): لا يُسمع في مقطع إلا لغة متكلمه
-    if not exact_off:
+    if not preflight and not exact_off:
         for i in sorted(clips):
             scene = script["scenes"][i]
             why = _language_guard(clips[i], scene, cfg, deps, notes)
@@ -4522,8 +4542,10 @@ def _fetch_clips(script: dict, draft: dict, cfg, deps: Deps, tmp: Path, notes: l
             else:
                 names = "، ".join(dict.fromkeys(c for c in chans if c))
                 notes.append(t["comment_exact_failed_many"].format(n=len(chans), channels=names, reason=why))
-    if download_failed and not clips:
-        # لم يُنزَّل شيء: عطل عام (شبكة، حجب) لا مقطع معيب، فالريل يؤجَّل كاملًا كما قبل drop_failed_clips
+    # في السيناريو الموحد لا نحذف شاهدًا من النص المعتمد ولو بقي الحد الأدنى.
+    if download_failed and (preflight or draft.get("editorial_date") or not clips
+                            or len(clips) < int(scfg.get("min_clips", 2))):
+        download_failed[0].missing = [pid for fail in download_failed for pid in fail.missing]
         raise download_failed[0]
     return clips, dropped, approx
 
@@ -11640,6 +11662,8 @@ def _on_timeout(path: Path, draft: dict, cfg, deps: Deps, stage: str, renders: l
     status = "queued" if attempts < limit else "failed"
     changes = {"render_status": status, "render_attempts": attempts, "render_error": reason,
                **({"render_timing": timing} if timing else {}), **({"cost_renders": renders} if renders else {})}
+    if status == "failed":
+        changes["render_failed_version"] = int(cfg.path("reel.render.version", 1))
     log.warning("توقّف تركيب الريل %s في مرحلة %s: %s", path.stem, label, reason)
     try:
         store.update_draft(path, **changes)
@@ -11728,15 +11752,25 @@ def render_draft(path: Path, draft: dict, cfg, deps: Deps | None = None, *, reel
             changes = {"render_status": "queued", "render_attempts": attempts}
             text = t["comment_download_retry"].format(channel=exc.channel, n=attempts, max=limit)
         else:
-            changes = {"render_status": "failed", "render_attempts": attempts, "render_error": exc.reason}
+            changes = {"render_status": "failed", "render_attempts": attempts, "render_error": exc.reason,
+                       "render_failed_version": int(cfg.path("reel.render.version", 1))}
             text = t["comment_download_failed"].format(channel=exc.channel, max=limit, reason=exc.reason)
         log.warning("تأجيل تركيب الريل %s: %s", path.stem, exc.reason)
         if renders := _cost_renders():
             changes["cost_renders"] = renders
             if line := costs.reel_line({**draft, "cost_renders": renders}, cfg):
                 text += "\n" + line
+        if not exc.proxy:
+            if changes["render_status"] == "queued" and exc.confirmation:
+                text += "\nطلب يوتيوب تأكيد تسجيل الدخول."
+            changes["render_missing"] = exc.missing
+            text += f"\nالمقاطع المحفوظة في المخبأ · {len(set(_CLIP_CACHE['used']))}"
         store.update_draft(path, **changes)
         issue = _render_comment_issue(draft)
+        if issue and changes["render_status"] == "failed" and draft.get("editorial_date"):
+            from . import reel_media
+            disarm()
+            text += "\n" + reel_media.reselect(path, {**draft, **changes}, exc.missing, cfg)
         if issue:
             try:
                 deps.comment(int(issue), text)
@@ -11750,7 +11784,8 @@ def render_draft(path: Path, draft: dict, cfg, deps: Deps | None = None, *, reel
         reason = ffmpeg_killed_reason(cfg) or reason
         log.error("فشل تركيب الريل %s: %s", path.stem, reason)
         keep_files = isinstance(exc, reel_quality.ReelQualityError)
-        result = {"render_status": "failed", "render_error": reason}
+        result = {"render_status": "failed", "render_error": reason,
+                  "render_failed_version": int(cfg.path("reel.render.version", 1))}
         if timing := timing_report():
             result["render_timing"] = timing
     finally:
@@ -11765,7 +11800,7 @@ def render_draft(path: Path, draft: dict, cfg, deps: Deps | None = None, *, reel
     approx_saved = [{k: v for k, v in a.items() if k != "channel"} for a in approx]
     changes = {**result, "render_dropped": dropped, "render_approx": approx_saved,
                "rendered_at": datetime.now(timezone.utc).isoformat()}
-    remove = ((["render_error"] + ([] if "render_broll" in result else ["render_broll", "broll_scan"])
+    remove = ((["render_error", "render_failed_version", "render_missing"] + ([] if "render_broll" in result else ["render_broll", "broll_scan"])
                + ([] if "render_spans" in result else ["render_spans"])
                + [k for k in (*RENDER_KEYS, "reel_gif") if k not in result] + ["render_roster_rebuild"])
               if result["render_status"] == "rendered"
@@ -11894,7 +11929,7 @@ def queued_reels(cfg=None) -> list[tuple[Path, dict]]:
                  and int(d.get("render_version") or 0) < version)
         # failed بنسخة أقدم يُحيا تلقائيًا (Issue #1406): سببه قد يكون عطلًا أُصلح في النسخة الجديدة
         revive = (version is not None and d.get("status") == "approved_script" and d.get("render_status") == "failed"
-                  and int(d.get("render_version") or 0) < version)
+                  and max(int(d.get("render_version") or 0), int(d.get("render_failed_version") or 0)) < version)
         if d.get("render_status") == "queued" or stale or revive:
             out.append((p, d))
     # مجموعتان (Issue #1423): المنتظر أولًا ثم المعاد تركيبه (stale وrevive)، وداخل كل مجموعة الأحدث اعتمادًا أولًا
@@ -12027,6 +12062,7 @@ def main(argv: list[str] | None = None) -> int:
         if opened:
             print(f"فُتحت {opened} قضية مراجعة لريلات مركَّبة سابقًا")
         batch = pending_batch(cfg)
+        failed = False
         for path, draft in batch:
             # ريل لا يبدأ بلا وقت كافٍ لإتمامه (19/11): البدء ثم القتل يضيّع المحاولة والدقائق معًا
             deadline = job_deadline(cfg)
@@ -12042,6 +12078,7 @@ def main(argv: list[str] | None = None) -> int:
                     log.warning("تعذّر تسجيل تأجيل %s: %s", path.stem, str(exc)[:120])
                 break
             res = render_draft(path, draft, cfg)
+            failed |= res["render_status"] == "failed"
             print(f"{path.stem}: {res['render_status']} {res.get('render_error', '')}")
             if _TERMINATED["signal"]:
                 # أُوقفت العملية من خارجها: لا يبدأ ريل آخر، والخروج بفشل كي تظهر الخطوة فاشلة
@@ -12049,6 +12086,7 @@ def main(argv: list[str] | None = None) -> int:
                 return 143
         if not batch:
             print("لا ريل منتظر التركيب")
+        return int(failed)
     return 0
 
 

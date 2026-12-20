@@ -4,7 +4,7 @@ import logging
 import os
 from datetime import datetime, timedelta, timezone
 
-from . import (costs, meta_qa, meta_script, meta_topics, notify, reel_board, reel_checkpoint, reel_window,
+from . import (costs, meta_qa, meta_script, meta_topics, notify, reel_checkpoint, reel_media, reel_window,
                review, store, youtube_publish)
 
 log = logging.getLogger(__name__)
@@ -82,7 +82,7 @@ def _write(topic, data, cfg, client):
             pause(topic, journal.data["stopped"], retryable=False)
             return None
         draft, result = journal.data["draft"], journal.data["result"]
-        if result["status"] == "interrupted" and attempts < 2:
+        if result["status"] in ("interrupted", "media_unavailable") and attempts < 2:
             draft, result = _run_attempt(topic, data, priv, cfg, client, journal)
     else:
         if resumed := journal.resume_timing(cfg, client):
@@ -105,6 +105,15 @@ def _write(topic, data, cfg, client):
             from . import reel_script
             retry["_prior_lines"] = reel_script.editable_lines(draft["script"])
         draft, result = _run_attempt(retry, data, material_retry, cfg, client, journal)
+    if result["status"] == "media_unavailable":
+        if (journal.path and os.getenv("GITHUB_ENV") and topic.get("selected_from")
+                and sum(a["key"] == key for a in journal.data["attempts"]) < 2
+                and cfg.path("reel.render.deadline.auto_continue", False)):
+            with open(os.environ["GITHUB_ENV"], "a", encoding="utf-8") as env:
+                env.write("TRENDNEWS_MORE_EDITORIAL=1\n")
+            return None
+        pause(topic, result["reason"], retryable=False)
+        return None
     if result["status"] != "ready":
         reason = result["reason"] if result["status"] == "blocked" or not draft or result.get("revision_stop") else (
             "لم تدعم الإجابات الهوك البديل." if draft.get("title_gap") else "لم يجتز النص فحوص الكتابة.")
@@ -130,14 +139,22 @@ def _run_attempt(topic, data, priv, cfg, client, journal):
 
 
 def _attempt(topic, data, priv, cfg, client):
-    marks, reason = reel_board.choose(topic, priv, cfg)
+    preflight = {}
+    try:
+        with costs.stage(preflight, "usage"):
+            marks, reason = reel_media.choose(topic, data["date"], priv, cfg)
+    except reel_media.MediaUnavailable as exc:
+        return {}, dict(status="media_unavailable", reason=str(exc))
     if not marks:
         return {}, {"status": "failed", "reason": reason}
     notes = []
     questions, bites = meta_script.selected_material(marks, priv, cfg, notes)
     if len(bites) < max(2, int(cfg.path("reel.script.min_clips", 2))):
         return {}, {"status": "failed", "reason": "لم يتبقَّ ما يكفي من الإجابات بعد حذف التكرار."}
-    return meta_script._compose(topic, data, priv, marks, questions, bites, notes, cfg, client)
+    draft, result = meta_script._compose(topic, data, priv, marks, questions, bites, notes, cfg, client)
+    if preflight.get("usage"):
+        draft["cost_script"] = costs.merge(preflight["usage"], draft.get("cost_script"))
+    return draft, result
 
 
 def prepare(topic, data, cfg, client=None):
