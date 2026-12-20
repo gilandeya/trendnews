@@ -226,6 +226,8 @@ def review_lines(script, durations, cfg):
     if choice := script.get("story_selection"):
         lines.append(f"قبل التحرير · تأهّل {choice['eligible']} من 3 مسارات سردية. "
                      f"اختير المسار رقم {choice['selected']} بالمقاطع نفسها.")
+    if script.get("story_arc"):
+        lines.append("خيط القصة · افتتاح واحد ثم شهادات متصلة بلا أسئلة فاصلة. راجع ما تضيفه كل شهادة.")
     if coverage := reel_standards.scope([s for _, s in answers], cfg):
         lines.append(coverage)
     if hook:
@@ -245,9 +247,23 @@ def review_lines(script, durations, cfg):
     return [*lines, ""]
 
 
+def bridge_ok(text):
+    return bool(re.fullmatch(r"[^؟?!.…\d]+\.", text) and len(text.split()) >= 2)
+
+
 def story_problems(script):
     """قرائن نصية قابلة للفحص بعد كل تصحيح. فحص المعنى يبقى للمحرر."""
     issues = story_repairs(script)
+    clips = list(answer_scenes(script))
+    for i, scene in enumerate(script.get("scenes") or [], 1):
+        if scene.get("role") != "bridge":
+            continue
+        prev = next((s for n, s in reversed(clips) if n < i), None)
+        nxt = next((s for n, s in clips if n > i), None)
+        text = scene.get("text") or ""
+        if (not prev or not nxt or nxt.get("q") != scene.get("q") or not bridge_ok(text)
+                or not _terms(text) & (_terms(prev.get("quote_arabic")) | _terms(nxt.get("quote_arabic")))):
+            issues.append(f"السطر [{i}] يحتاج جملة وصل خبرية قصيرة تستند إلى إحدى الشهادتين المتجاورتين.")
     hook = _fold(script.get("title") or "")
     scenes = script.get("scenes") or []
     closing = _fold(next((s.get("text") for s in reversed(scenes) if s.get("kind") == "question"), "") or "")

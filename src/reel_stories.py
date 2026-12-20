@@ -10,8 +10,9 @@ BRIEF = (
     "غيّر التمهيد والانتقال والختام لا كلمات العنوان وحدها. لا تغيّر الشاهد أو تنسب نية. "
     "ضع الأولى في الحقول المعتادة والثانية والثالثة في alternatives بترتيب openings وبالشاهد نفسه hook_quote. "
     "في البديلين ضع السياق كاملًا في عنصر واحد، أو عنصرًا لكل مشهد سياق بالترتيب عند تقسيمه. "
-    "احتفظ بالأرقام والنفي والقيود وتعريف كل مقطع سياق. في البديلين فقط يمكن تكرار الهوك حرفيًا في أول سؤال إذا أجاب عنه الشاهد مباشرة، "
-    "ليُقرأ مرة واحدة. لا تستبق الإجابة. اشرح الحدث بلغة منطوقة وانسب المعلومات غير المحسومة لمصادرها. "
+    "احتفظ بالأرقام والنفي والقيود وتعريف كل مقطع سياق. في alternatives فقط استخدم questions كوصلات لا كأسئلة. كرّر الهوك حرفيًا في أول عنصر "
+    "ليُقرأ مرة واحدة. ما بعده جمل خبرية تنتهي بنقطة بلا أرقام، بطول لا يتجاوز حد كلمات سؤال التحليل. "
+    "اربط كل وصلة بتفصيل مسموع في إحدى الشهادتين المتجاورتين. تجنّب العبارات العامة وأسماء الضيوف. لا تستبق الإجابة. اشرح الحدث بلغة منطوقة وانسب المعلومات غير المحسومة لمصادرها. "
     "انتقل من معلومة الضيف السابق إلى ما يشرحه التالي. اختم بمفارقة تربط الشهادات دون افتراض أثر لم تذكره. "
     "رتّب باختيار محرر الأدلة ثم مختص الموضوع ثم المخرج، حسب الدقة وقوة الجذب وتصاعد السرد والاقتصاد في زمن الراوي."
 )
@@ -21,7 +22,7 @@ def schema():
     count = 2
     string = dict(type="string")
     fields = dict(hook=string, context=dict(type="array", items=string, description="نص واحد لكل مشهد سياق بالترتيب"),
-                  questions=dict(type="array", items=string, description="سؤال لكل بطاقة تحليل بالترتيب"),
+                  questions=dict(type="array", items=string, description="عنصر لكل بطاقة بالترتيب، الهوك نفسه ثم وصلات سردية خبرية"),
                   closing=string)
     return dict(type="array", minItems=count, maxItems=count,
                 items=dict(type="object", properties=fields, required=list(fields), additionalProperties=False))
@@ -62,6 +63,9 @@ def edits(script, candidate, cfg):
                 old = scene["text"]
                 if (reel_revision._lost_context_guard(old, text) or reel_revision._lost_limits(old, text)
                         or re.findall(r"\d+", old) != re.findall(r"\d+", text)):
+                    return []
+            elif key == "questions" and i != indices[0] and reel_council.bridge_ok(text):
+                if len(text.split()) > reel_revision._limit(scene, cfg):
                     return []
             elif (not text.endswith("؟") or text.count("؟") != 1 or meta_script.compound_question(text)
                   or (len(text.split()) > reel_revision._limit(scene, cfg)
@@ -107,7 +111,7 @@ def score(script, cfg):
     anchors = sum(bool(closing & terms) for terms in texts)
     bridges = 0
     for i, scene in enumerate(script["scenes"], 1):
-        if scene.get("role") != "question":
+        if scene.get("role") not in ("question", "bridge"):
             continue
         nxt = next((j for j, (n, _) in enumerate(answers) if n > i), None)
         if nxt is not None and nxt > 0:
@@ -121,7 +125,7 @@ def score(script, cfg):
     if first is None or (pace.get("enabled") and (duration > float(pace.get("max_total_seconds", 90))
                                                   or first > reel_decision.answer_limit(pace))):
         return None
-    return (bool(hook & texts[0]), min(2, anchors), first <= float(pace.get("first_answer_seconds", 15)),
+    return (bool(hook & texts[0]), not questions, min(2, anchors), first <= float(pace.get("first_answer_seconds", 15)),
             bridges, -reel_script.spoken_words_v2(script, cfg))
 
 
@@ -145,13 +149,21 @@ def select(script, options, cfg):
             current, warnings = reel_script.apply_lines(script, body)
             if warnings or not context_ok(current, cfg):
                 continue
+            for scene in current["scenes"]:
+                if scene.get("role") == "question" and reel_council.bridge_ok(scene["text"]):
+                    scene["role"] = "bridge"
         context = " ".join(s["text"] for s in current["scenes"] if s.get("kind") == "narration"
                            and s.get("role") in ("context", "opening"))
-        key = (_fold(context), _fold(current.get("question", "")))
+        links = tuple(_fold(s["text"]) for s in current["scenes"] if s.get("role") == "bridge")
+        key = (_fold(context), _fold(current.get("question", "")), links)
         if not context or len(context.split()) > limit or key in seen:
             continue
         trial = dict(script=current, editorial_date=True)
         reel_decision.repair_lead(trial, cfg)
+        if pos != 1 and not any(s.get("role") == "question" for s in trial["script"]["scenes"]):
+            current = dict(trial["script"], story_arc=True)
+        elif links:
+            continue
         rank = score(trial["script"], cfg)
         if rank is not None:
             seen.add(key)

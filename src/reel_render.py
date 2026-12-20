@@ -9363,7 +9363,7 @@ def _prune_mismatched(script: dict, clips: dict, cfg, deps: Deps, speakers: dict
             dead_q[script["scenes"][members[0]].get("q")] = "min"
     dead = set()
     for i, sc in order:
-        if sc.get("kind") == "narration" and sc.get("role") == "question" and sc.get("q") in dead_q:
+        if sc.get("kind") == "narration" and sc.get("role") in ("question", "bridge") and sc.get("q") in dead_q:
             dead.add(i)
             key = "drop_question_empty" if dead_q[sc.get("q")] == "empty" else "drop_question_min"
             notes.append(t[key].format(text=sc.get("text", "")))

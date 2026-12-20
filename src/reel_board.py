@@ -27,6 +27,9 @@ def brief(topic: dict) -> str:
     return (
         f"تخصصات المراجعة المقترحة لهذا الموضوع ({focus}). "
         "اجمع خبرة مختص بالمجال والبلد اللذين يحددهما موضوع اليوم مع محرر دولي ومدقق أدلة ومخرج. "
+        "ابدأ مجلس القصة عند اختيار الموضوع. حدّد ما يعتقده المشاهد أولًا وما يغيّر فهمه وما يبقى مجهولًا. "
+        "الأسئلة فهرس داخلي للمادة. ضمّ الدليل أو الشهادة أو التحفظ إلى محوره ولو لم يكن جواب مقابلة. "
+        "ليختبر المدقق كل انتقال، وليحذف محرر الإيقاع كل لقطة لا تضيف معلومة توفيرًا للوقت والكلفة. "
         "في المسائل القانونية راجع اختصاص المؤسسات وتسلسل المحاكم في بلد الحدث، وفرّق بين صدور القانون وتنفيذه. "
         "ميّز توقع المتحدث عن الحكم النافذ. فضّل من يضيف آلية أو أثرًا جديدًا على تكرار التوقع ذاته. "
         "استخرج من أول إجابة ما يخالف المتوقع. اكتب ثلاث افتتاحيات قصيرة مرتبة حسب قوة الشاهد ثم الوضوح والجاذبية. "
@@ -79,6 +82,31 @@ def _title(titles, topic, chosen, questions=()):
                 sum(bool(words & _terms(q)) for q in quotes), len(words & evidence) / max(len(words), 1))
 
     return max(range(len(titles)), key=score)
+
+
+def story_pool(topic, priv, eligible, cfg):
+    """أضف محورًا داخليًا للشواهد غير المفهرسة فقط، بعد فحص النافذة والصوت."""
+    if not topic.get("auto_editorial"):
+        return priv
+    questions = priv.get("questions") or []
+    assigned = {a["bite_id"] for q in questions for a in q["answers"]}
+    reserved = {r.get("bite_id") for r in priv.get("context") or []}
+    reserved.update(r.get("bite_id") for r in (topic.get("qa") or {}).get("excluded") or [])
+    subject = _terms(topic.get("title"))
+    extra = []
+    for n, b in enumerate(priv["bites"], 1):
+        bid = b["bite_id"]
+        if (bid not in eligible or bid in assigned or bid in reserved or not b.get("heard")
+                or (b.get("audio") or {}).get("status") != "ok" or b.get("incomplete")
+                or b.get("on_screen") not in ("most", "partly") or not b.get("speaker")
+                or b.get("is_host") or meta_qa.not_analyst(b, cfg) or meta_qa.meta_verify.unheard(b)
+                or len(subject & _terms(b.get("text_ar"))) < 2):
+            continue
+        extra.append(dict(n=n, bite_id=bid, fit="evidence", supports=[]))
+    if not extra:
+        return priv
+    axis = dict(text="ما الذي تضيفه هذه الشهادة إلى فهم الحدث؟", answers=extra)
+    return dict(priv, questions=[*questions, axis])
 
 
 def choose(topic: dict, priv: dict, cfg) -> tuple[dict, str]:
@@ -148,7 +176,8 @@ def choose(topic: dict, priv: dict, cfg) -> tuple[dict, str]:
         indices = [i for i, _ in rows]
         clips = [b for _, b in rows]
         views = [meta_qa._view_key(a) for a in features(rows) if a.get("view")]
-        return (len(set(views)) == len(views)
+        return (any(a.get("fit") != "evidence" for a in features(rows))
+                and len(set(views)) == len(views)
                 and len(rows) <= maximum and len(set(indices)) <= q_max
                 and max(indices.count(i) for i in indices) <= per_q
                 and len({_fold(meta_qa._speaker_key(b)) for b in clips}) == len(rows)
@@ -190,8 +219,11 @@ def choose(topic: dict, priv: dict, cfg) -> tuple[dict, str]:
         origins = [profiles.get(b["bite_id"], ("", "")) for b in clips]
         countries = {country for country, _ in origins if country}
         orientations = {o for _, o in origins if o}
+        linked = automatic and any(
+            left & right and len(left - right) >= 2 and len(right - left) >= 2
+            for left, right in combinations((content[b["bite_id"]] for b in clips), 2))
         return (max(coverage(rows)), -sum(b["bite_id"] in risks for b in clips), -overlap, fits_target,
-                shared_angle,
+                linked, shared_angle,
                 different and common, different,
                 len(countries) if len(countries) > 1 else 0,
                 len(orientations) if len(orientations) > 1 else 0,
@@ -276,12 +308,13 @@ def choose(topic: dict, priv: dict, cfg) -> tuple[dict, str]:
         # أول سؤال يخدم الهوك، لا أول سؤال في قائمة الاستخراج.
         def direct(i):
             return any(title + 1 in (labels[i, bid].get("supports") or []) for bid in answers[i])
-        order.sort(key=lambda i: not direct(i))
+        order.sort(key=lambda i: (not direct(i), labels[i, answers[i][0]].get("fit") == "evidence"))
         for i in order:
             answers[i].sort(key=lambda bid: title + 1 not in (labels[i, bid].get("supports") or []))
         if not max(hits):
             # المكتبات السابقة لا تحفظ دائمًا صلة الإجابة بالعناوين.
-            first = max(order, key=lambda i: len(answers[i]))
+            first = max((i for i in order if labels[i, answers[i][0]].get("fit") != "evidence"),
+                        key=lambda i: len(answers[i]))
             order.remove(first)
             order.insert(0, first)
             question = priv["questions"][first - 1]["text"].strip()

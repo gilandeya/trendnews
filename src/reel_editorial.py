@@ -69,7 +69,8 @@ def _write(topic, data, cfg, client):
     eligible = {b["bite_id"] for b in priv["bites"] if reel_window.bite_eligible(b, data["date"])}
     for q in priv["questions"]:
         q["answers"] = [a for a in q["answers"] if a.get("bite_id") in eligible]
-    from . import reel_decision
+    from . import reel_board, reel_decision
+    priv = reel_board.story_pool(topic, priv, eligible, cfg)
     did = meta_script.build_draft(topic, data, topic["title"])["id"]
     key = reel_checkpoint.fingerprint(material, cfg)
     journal = reel_checkpoint.Journal(reel_checkpoint.private_file(source, did), material, key)

@@ -12,7 +12,7 @@ RULES = (
     "احفظ دلالة المزيد والبعض. لا تستنتج من نفاذ قانون أن تنفيذه مضمون أو أن كل عوائق التنفيذ زالت. "
     "لا تسأل عن دافع أو انتماء أو نتيجة لا يثبتها الدليل. السؤال والملخص ليسا دليلين. "
     "ليكن الهوك سؤالًا قصيرًا محددًا يجيب عنه الشاهد ضمن حدوده. لا تكرر معناه ببطاقة أخرى. "
-    "عرّف القادم بصفته المثبتة قبل الإحالة إليه. انتقل بين الشهادات بسؤال عن زاوية جديدة. "
+    "عرّف القادم بصفته المثبتة قبل الإحالة إليه. حافظ على الوصلة السردية bridge جملة خبرية بنقطة بلا أرقام. "
     "اختم بسؤال عن أثر ملموس مفتوح بلا مفاضلة مصطنعة أو عبارة برأيك."
 )
 
@@ -190,8 +190,9 @@ def _apply(draft, changes, allowed, cfg):
             text = reel_council.clean_closing(text)
         context = s.get("role") == "context"
         if (not text or len(text) > 360 or re.search(r"[<>\x60]|https?://|@|\[\d+\]", text)
-                or (not context and (not text.endswith("؟") or text.count("؟") != 1))):
-            raise RevisionStop(f"صيغة السطر [{n}] غير صالحة. يلزم نص عادي وسؤال واحد لغير السياق.")
+                or (s.get("role") == "bridge" and not reel_council.bridge_ok(text))
+                or (not context and s.get("role") != "bridge" and (not text.endswith("؟") or text.count("؟") != 1))):
+            raise RevisionStop(f"صيغة السطر [{n}] غير صالحة. راجع صيغة السؤال أو جملة الوصل.")
         if not context and len(text.split()) > _limit(s, cfg):
             lengths.append(WordLimit(n, len(text.split()), _limit(s, cfg)))
         s["text"] = text
@@ -303,7 +304,7 @@ def _fit_questions(draft, edits, allowed, cfg):
     for n, entry in by_line.items():
         scene = scenes[n - 1]
         text = " ".join(entry["text"].split())
-        if scene.get("role") == "context" or len(text.split()) <= _limit(scene, cfg):
+        if scene.get("role") in ("context", "bridge") or len(text.split()) <= _limit(scene, cfg):
             continue
         clip = scenes[n] if n < len(scenes) and scenes[n]["kind"] == "clip" else None
         if clip and (clip.get("role") == "context" or clip.get("q") != scene.get("q")):
@@ -354,6 +355,8 @@ def _question_edits(ask, model, script, allowed, pair, base, rows, cfg):
             anchor = "السياق الموثق"
         else:
             hint = "سؤال قصير بصيغة الغائب عن تجربة الشاهد وحده بصفته المثبتة. لا تخاطبه كأنك أجريت المقابلة."
+            if scene.get("role") == "bridge":
+                hint = "وصلة خبرية تنتهي بنقطة بلا أرقام، استعمل لفظًا من الشاهد دون استباق قوله."
             anchor = next((s for s in scenes[i:] if s["kind"] == "clip" and s.get("role") != "context"), None)
             if not anchor:
                 raise RevisionStop(f"لا يوجد شاهد للسؤال [{i}].")
@@ -363,7 +366,7 @@ def _question_edits(ask, model, script, allowed, pair, base, rows, cfg):
         anchors[key] = anchor
     reply = ask("edit", model, "اكتب أسئلة عربية جديدة بمقدمات يثبتها الشاهد المحدد لكل حقل. "
                 "سؤال الافتتاح يُقرأ مرة واحدة قبل السياق ثم تأتي الإجابة مباشرة. "
-                "لا تنقل توصيفات المصدر الإخباري إلى كلام الضيف. اكتب نص السؤال فقط منتهيًا بعلامة ؟.",
+                "لا تنقل توصيفات المصدر الإخباري إلى كلام الضيف. اختم الأسئلة بعلامة ؟ والوصلات الخبرية بنقطة.",
                 dict(context=context, event=rows, anchors=anchors), "source_questions", fields)
     if not isinstance(reply, dict) or reply.keys() != fields.keys():
         raise RevisionStop("لم تكتمل أسئلة الشواهد.")

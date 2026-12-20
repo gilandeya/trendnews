@@ -52,6 +52,66 @@ class StorySelection(unittest.TestCase):
         self.assertLess(reel_decision.timings(final, self.cfg)[1], reel_decision.timings(before, self.cfg)[1])
         self.assertIn("3 من 3", reel_council.review_lines(final, reel_script.scene_durations(final, self.cfg), self.cfg)[2])
 
+    def test_connected_arc_keeps_clips_and_survives_revision(self):
+        from src import reel_revision
+        link = "لكن المفاوضات بشأن الأجور مستمرة."
+        arc = dict(self.best, questions=[self.best["hook"], link])
+        result = reel_stories.select(self.script, [self.best, arc], self.cfg)
+        self.assertTrue(result["story_arc"])
+        self.assertEqual(result["scenes"][0]["hook_q"], 0)
+        self.assertFalse(any(s.get("role") == "question" for s in result["scenes"]))
+        self.assertEqual(result["scenes"][3]["role"], "bridge")
+        self.assertEqual([s for _, s in reel_council.answer_scenes(result)],
+                         [s for _, s in reel_council.answer_scenes(self.script)])
+        self.assertEqual(self.script["scenes"][4]["role"], "question")
+        valid = [dict(point_id=k, speaker_name=k) for k in "ab"]
+        self.assertEqual(reel_script.validate_v2(result, valid, self.cfg), [])
+        with patch.object(reel_decision, "problems", return_value=[]):
+            draft = dict(script=result)
+            revised = reel_revision._apply(draft, [dict(n=4, text="وتستمر المفاوضات بشأن الأجور.")], {4}, self.cfg)
+            self.assertEqual(revised["script"]["scenes"][3]["role"], "bridge")
+            with self.assertRaises(reel_revision.RevisionStop):
+                reel_revision._apply(draft, [dict(n=4, text="ماذا عن المفاوضات؟")], {4}, self.cfg)
+
+    def test_disconnected_or_fabricated_link_falls_back(self):
+        for link in ["وهنا المفاجأة الكبرى.", "دخلت المفاوضات يومها 30.", "المفاوضات؟.", ""]:
+            arc = dict(self.best, questions=[self.best["hook"], link])
+            result = reel_stories.select(self.script, [arc, self.best], self.cfg)
+            self.assertFalse(result.get("story_arc"))
+            self.assertEqual(result["story_selection"]["selected"], 3)
+
+    def test_non_answer_evidence_is_indexed_without_reopening_exclusions(self):
+        topic = dict(title="إغلاق الميناء", auto_editorial=True, qa=dict(excluded=[dict(bite_id="out")]))
+        def clip(key, **kw):
+            return dict(dict(bite_id=key, heard=True, audio=dict(status="ok"), speaker=key,
+                             text_ar="إغلاق الميناء يعطل الشحن", on_screen="most", start=1, end=8,
+                             speaker_kind="guest", type="opinion"), **kw)
+        bites = [clip(k) for k in ("weak", "out", "old", "context", "witness")]
+        bites += [clip("silent", heard=False), clip("host", is_host=True), clip("other", text_ar="أسعار القمح")]
+        priv = dict(bites=bites, questions=[dict(text="لماذا؟", answers=[dict(bite_id="weak", fit="weak")])],
+                    context=[dict(bite_id="context")])
+        pool = reel_board.story_pool(topic, priv, {b["bite_id"] for b in bites} - {"old"}, self.cfg)
+        self.assertEqual(len(priv["questions"]), 1)
+        self.assertEqual([a["bite_id"] for a in pool["questions"][-1]["answers"]], ["witness"])
+
+    def test_witness_can_extend_but_not_replace_opening_evidence(self):
+        topic = dict(title="إغلاق الميناء", auto_editorial=True)
+        def clip(bid, name, text):
+            return dict(bite_id=bid, speaker=name, text_ar=text, type="opinion", heard=True,
+                        audio=dict(status="ok"), on_screen="most", start=1, end=15)
+        priv = dict(titles=["كيف يؤثر إغلاق الميناء على السكان؟"],
+                    questions=[dict(text="كيف تغيرت الأسعار؟", answers=[dict(bite_id="a", supports=[1])])],
+                    bites=[clip("a", "سالم", "ارتفعت أسعار السلع في المدينة"),
+                           clip("b", "خالد", "إغلاق الميناء عطّل شحن السلع"),
+                           clip("c", "محمود", "إغلاق الميناء أثر في الصيد")])
+        pool = reel_board.story_pool(topic, priv, {"a", "b", "c"}, self.cfg)
+        marks, reason = reel_board.choose(topic, pool, self.cfg)
+        self.assertFalse(reason)
+        _, clips = meta_script.selected_material(marks, pool, self.cfg)
+        self.assertEqual([b["bite_id"] for b in clips], ["a", "b"])
+        topic["qa"] = dict(excluded=[dict(bite_id="a")])
+        self.assertFalse(reel_board.choose(topic, pool, self.cfg)[0])
+
     def test_invalid_variants(self):
         for invalid in [None, dict(clip="b"), dict(self.best, clip="a"), dict(self.best, questions=["لماذا؟"]),
                         dict(self.best, context=["تغلق السلطات رصيفين."]), dict(self.best, context=["قد يغلق 3 دون موعد."]),
