@@ -22,6 +22,10 @@ RULES = (
 def frame_tool(base):
     schema = base["input_schema"]
     fields = dict(schema["properties"])
+    fields["hook_question"] = {"type": "string", "description": "السؤال الأول من openings حرفيًا، يشمل الموضوع ويجيب عنه شاهد الافتتاح."}
+    fields["openings"] = {
+        "type": "array", "minItems": 3, "maxItems": 3, "items": {"type": "string"},
+        "description": "ثلاث صيغ مختلفة لسؤال واحد تجيب عنه أول شهادة. رتّبها واختر الأولى في hook_question. عند غياب الشاهد استخدم title_gap."}
     fields["hook_quote"] = {"type": "string", "description":
                             "انسخ حرفيًا أربع كلمات متصلة على الأقل من ترجمة إجابة تحليلية تجيب السؤال، مع النفي والشرط. إن غابت اشرح في title_gap."}
     fields["event_status"] = {"type": "string", "enum": list(STATUS),
@@ -31,7 +35,21 @@ def frame_tool(base):
         "items": {"type": "object", "properties": {"video_id": {"type": "string"}, "quote": {"type": "string"}},
                   "required": ["video_id", "quote"]}}
     return {**base, "input_schema": {**schema, "properties": fields,
-                                    "required": [*schema["required"], "event_status", "event_evidence", "hook_quote"]}}
+                                    "required": [*schema["required"], "event_status", "event_evidence", "hook_quote", "openings", "hook_question"]}}
+
+
+def supplements(library, terms, known, day):
+    """مصادر سياق إضافية من المكتبة اليومية. لا تُضاف إلى مقاطع التحليل."""
+    if len(terms) < 2:
+        return []
+    matches = []
+    for vid, meta in library.items():
+        if vid in known or meta.get("live") or not reel_window.in_window(reel_window.publication(meta), day):
+            continue
+        hits = terms & reel_discovery._terms(meta.get("title") or "")
+        if len(hits) >= max(2, (len(terms) + 1) // 2):
+            matches.append((len(hits), vid))
+    return [dict(video_id=v) for _, v in sorted(matches, reverse=True)[:12]]
 
 
 def collect(topic, day, bites, cfg):
@@ -45,7 +63,10 @@ def collect(topic, day, bites, cfg):
     length = min(420, int(cfg.path("youtube.meta_topics.max_desc_chars", 600)))
     if limit <= 0 or length <= 0:
         return []
-    for item in [*(topic.get("videos") or []), *bites]:
+    primary = [*(topic.get("videos") or []), *bites]
+    known = {item.get("video_id") for item in primary}
+    extra = supplements(library, terms, known, day) if topic.get("auto_editorial") else []
+    for item in primary + extra:
         vid = item.get("video_id")
         if not re.fullmatch(r"[A-Za-z0-9_-]{11}", str(vid or "")) or vid in pool:
             continue
@@ -60,9 +81,11 @@ def collect(topic, day, bites, cfg):
             continue
         hits = terms & reel_discovery._terms(desc)
         strong = relevance.get(vid) == 3
+        if vid not in known and len(hits) < 2:
+            continue
         if not hits and not strong and vid not in chosen:
             continue
-        score = (bool(hits), vid in chosen, len(terms & reel_discovery._terms(desc[:140])), len(hits), strong, published)
+        score = (vid in known, bool(hits), vid in chosen, len(terms & reel_discovery._terms(desc[:140])), len(hits), strong, published)
         pool[vid] = (score, dict(video_id=vid, channel=channel, published=published, description=desc))
     rows = []
     for _, row in sorted(pool.values(), key=lambda pair: pair[0], reverse=True):
@@ -107,13 +130,21 @@ def assess(data, rows):
         note = "لا يكفي عدد الشواهد النصية المختلفة للجزم بوقوع الحدث. راجع السياق وتوقيت الأفعال."
     elif status in ("disputed", "unclear") or not refs:
         note = "راجع صيغة الحدث المركزي. الأوصاف متعارضة أو لا تكفي للحسم."
-    return dict(status=status, sources=refs, note=note)
+    record = dict(status=status, sources=refs, note=note)
+    options = data.get("openings")
+    if (isinstance(options, list) and len(options) == 3 and all(isinstance(q, str) for q in options)
+            and len({_fold(q) for q in options if q.strip().endswith("؟")}) == 3
+            and options[0] == data.get("hook_question")):
+        record["compared"] = 3
+    return record
 
 
 def review_lines(record):
     if not record:
         return []
     lines = ["**أدلة السياق من أوصاف الناشرين** · تقدير الكاتب — " + STATUS[record["status"]]]
+    if record.get("compared"):
+        lines.append("قارن الكاتب ثلاث افتتاحيات قبل مراجعة المحرر.")
     for ref in record["sources"]:
         lines.append(f"- [{ref['channel']}](https://www.youtube.com/watch?v={ref['video_id']}) · نُشر {ref['published']}")
     if record["note"]:

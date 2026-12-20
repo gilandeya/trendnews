@@ -23,6 +23,27 @@ def _lost_limits(original, text):
     return [term for term in terms if f" {_fold(term)} " in before and f" {_fold(term)} " not in after]
 
 
+def editorial_lines(draft):
+    """لا تُعِد تحرير سطر تغيّر بالفعل أو نُسبت إليه ملاحظة ملتبسة."""
+    scenes = draft["script"]["scenes"]
+    result = {}
+    for note in (draft.get("editor_review") or {}).get("notes") or []:
+        if note.get("severity") != "low" or not note.get("original"):
+            continue
+        matches = [i for i, s in enumerate(scenes, 1) if s.get("text")
+                   and _fold(s["text"]) == _fold(note["original"])]
+        if len(matches) != 1:
+            continue
+        i = matches[0]
+        scene = scenes[i - 1]
+        message = _fold(note.get("note") or "")
+        if scene.get("kind") == "question" and re.search(r"ثنائي|حصري|يحصر|خيارين|متحدث واحد|ضيف واحد", message):
+            result[i] = "اكتب ختامًا مفتوحًا عن أثر يربط الشهادات. لا تحصر النتيجة في خيارين أو رأي ضيف."
+        elif scene.get("role") == "question" and re.search(r"حاسم|حسم|ترجيح|لا تؤكد|لا يستبعد|يفترض|يوحي", message):
+            result[i] = "استبدل طلب الحسم بسؤال مفتوح يربط ما سبق بما تضيفه الإجابة التالية."
+    return result
+
+
 def flags(draft):
     script = draft.get("script") or {}
     if not draft.get("editorial_date") or not script.get("hook_quote"):
@@ -30,7 +51,15 @@ def flags(draft):
     scenes = script.get("scenes") or []
     hook = _fold(script.get("title") or "")
     first = next(reel_council.answer_scenes(script), (0, None))[0]
-    result = {}
+    result = editorial_lines(draft)
+    if result and any(f.get("code") == "first_answer" for f in draft.get("decision_findings") or []):
+        # استثمر نداء التحرير المطلوب أصلًا. أبقِ هذا التحسين اختياريًا ولا تُسقط قيدًا لتوفير الزمن.
+        support = reel_council.hook_support(script)
+        if support and support[0] == first and scenes[0].get("kind") == "title_card":
+            result[1] = "قارن ثلاث صيغ واختر سؤالًا قصيرًا عن المفارقة في الإجابة الأولى. ميّز القدرة من النية."
+            for n, scene in enumerate(scenes[:first - 1], 1):
+                if scene.get("kind") == "narration" and scene.get("role") == "context":
+                    result[n] = "اشرح ما تغير وأهميته في جملتين قصيرتين من الأدلة، أو أبق النص إن نقص الدليل."
     modal = r"^هل (?:يستطيع|يمكن|تستطيع|يملك|تملك|بامكان) "
     prior = (draft.get("editor_revision") or {}).get("before") or []
     for i, s in enumerate(scenes, 1):
@@ -146,11 +175,15 @@ def _apply(draft, changes, allowed, cfg):
             script["title"] = text
         if s["kind"] == "question":
             script["question"] = text
+    required = editorial_lines(draft)
+    for n, reason in required.items():
+        if n in allowed and _fold(script["scenes"][n - 1]["text"]) == _fold(draft["script"]["scenes"][n - 1]["text"]):
+            raise RevisionStop(f"بقي السطر [{n}] دون تصحيح. {reason}")
     fitting = bool(runtime_budget(draft, cfg))
     for n in allowed:
         source = draft["script"]["scenes"][n - 1]
         if source.get("role") == "context":
-            if fitting:
+            if fitting or (n in seen and required):
                 original = source.get("text") or ""
                 revised = script["scenes"][n - 1]["text"]
                 missing = _lost_limits(original, revised)
@@ -340,8 +373,9 @@ def _spoken_key(script):
 def _judge_view(result, script, pair, proofs):
     # حافظ على الترقيم قبل دمج سؤال الافتتاح، ولا تغيّر مدخل بصمة التحرير القديمة.
     final = _view(result["script"])
+    removed = pair or next((i for i, s in enumerate(script["scenes"], 1) if s.get("role") == "question"), None)
     for row, scene in zip(final, result["script"]["scenes"]):
-        if pair and len(final) == len(script["scenes"]) - 1 and row["n"] >= pair:
+        if removed and len(final) == len(script["scenes"]) - 1 and row["n"] >= removed:
             row["n"] += 1
         if scene.get("kind") == "clip" and scene.get("point_id") in proofs:
             row["speaker_proof"] = proofs[scene["point_id"]]
@@ -441,6 +475,8 @@ def correct(draft, cfg, client=None, rows=None, *, runtime=None):
                    max_words={i: _limit(script["scenes"][i - 1], cfg) for i in allowed},
                    event=rows or [], original=[x.get("original") for x in
                    (draft.get("editor_revision") or {}).get("before") or []])
+    if mandatory := editorial_lines(draft):
+        payload["must_change"] = sorted(mandatory)
     if runtime:
         payload["runtime"] = runtime
     key = reel_checkpoint.digest([reel_checkpoint.POLICY, settings, draft["editorial_date"],
@@ -561,6 +597,11 @@ def correct(draft, cfg, client=None, rows=None, *, runtime=None):
                       "استهدف أقل من max_words بكلمتين. اختصر التركيب ولا تبتر الجملة. "
                       "سمّ موضوع الخبر في الهوك. انتقل للشاهد بصفته المثبتة واسأل عن تجربته وحده. "
                       "لا تنسب لأي طرف انتماءً أو دوافع من غير دليل. اختم بسؤال عن الأثر بلا افتراضات.")
+            if mandatory:
+                prompt = ("غيّر كل سطر في must_change. استعمل الشهادات مجتمعة في الختام. "
+                           "اجعل الانتقال عن المعلومة الجديدة دون فرض جواب حاسم أو تسمية المتحدث. "
+                           "إن كان الهوك في allowed فقارن ثلاث صيغ وأعد الأقوى فقط مع شرح موجز للسياق. "
+                           "لا تعدل خارج allowed. التزم بحدود max_words. لا تغير أقوال الضيوف.")
             if runtime:
                 prompt = (f"اختصر السرد كله من {runtime['current']} كلمة منطوقة إلى نحو {runtime['target']}، "
                           f"والسقف {runtime['maximum']} كلمة تشمل الهوك والسياق والأسئلة والختام معًا. "
@@ -654,13 +695,18 @@ def correct(draft, cfg, client=None, rows=None, *, runtime=None):
         result = _apply(draft, state["edits"], allowed, cfg)
     if (draft.get("revision_of") or runtime) and prior_cost:
         result["cost_script_previous"] = costs.merge(draft.get("cost_script_previous"), prior_cost)
+    resolved = {_fold(draft["script"]["scenes"][n - 1]["text"]) for n in editorial_lines(draft)}
+    if resolved:
+        report = result["editor_review"]
+        report["notes"] = [note for note in report["notes"] if note.get("severity") != "low"
+                           or _fold(note.get("original") or "") not in resolved]
     result["revision_checked"] = dict(key=key, lines=sorted(x["n"] for x in state["edits"]))
     return result
 
 
 def pending(old, did, cfg, topic, data):
     """احتفظ بالمادة ونتائج البحث والاقتباس. لا ترث الموافقات أو مراجع المشاهد القديمة."""
-    from . import reel_broll, reel_cartoon, reel_event
+    from . import reel_broll, reel_cartoon, reel_event, reel_graphic, reel_quote
     draft = deepcopy(old)
     draft.update(id=did, status="pending", revision_of=old["id"], publish_on_render=False)
     draft["warnings"] = [w for w in draft.get("warnings") or [] if not w.startswith(("⏱️", "✏️"))]
@@ -683,16 +729,24 @@ def pending(old, did, cfg, topic, data):
         plan = repaired.get("broll_plan") or []
         if len(repaired["script"]["scenes"]) != len(old["script"]["scenes"]):
             # بعد دمج السؤال لا تنتقل أوصاف المشهد المحذوف إلى الشاهد التالي.
-            indices = {s["text"]: i for i, s in enumerate(repaired["script"]["scenes"]) if s.get("text")}
-            plan = [dict(e, scene=indices[e["text"]]) for e in plan if e.get("text") in indices]
+            removed = next(i for i, s in enumerate(old["script"]["scenes"]) if s.get("role") == "question")
+            plan = [dict(e, scene=e["scene"] - int(e["scene"] > removed)) for e in plan
+                    if isinstance(e.get("scene"), int) and e["scene"] != removed]
         repaired["broll_plan"] = reel_broll.sync_plan(repaired["script"], plan, cfg)
         for k in ("reel_quote", "hook_cartoon"):
             (repaired.get(k) or {}).pop("approved", None)
+        quote = repaired.get("reel_quote") or {}
+        if quote.get("status") == "ready" and not reel_quote.suitable(quote, repaired["script"]):
+            repaired["reel_quote"] = {"status": "none", "tried": []}
         if not reel_cartoon.source_matches(repaired.get("hook_cartoon") or {}, repaired["script"]):
             old_art = repaired.pop("hook_cartoon", None) or {}
-            if not old_art.get("brief") and reel_cartoon.neutral_candidate(old_art):
-                repaired["hook_cartoon"] = old_art
-            reel_cartoon.plan(repaired, cfg)
+            if old_art.get("neutral_retry") and old_art.get("status") == "none":
+                # استُنفدت ميزانية الرسم في النسخة السابقة. كلفتها محسوبة في cost_script_previous.
+                repaired["hook_cartoon"] = reel_graphic.fallback(repaired, cfg, dict(old_art, cost_usd=0))
+            else:
+                if not old_art.get("brief") and reel_cartoon.neutral_candidate(old_art):
+                    repaired["hook_cartoon"] = old_art
+                reel_cartoon.plan(repaired, cfg)
     reel_decision.refresh_timing(repaired, cfg)
     repaired.update(usage)
     return repaired

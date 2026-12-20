@@ -8,7 +8,7 @@ from . import costs, reel_discovery
 from .config import ROOT
 
 # يتغير عند تعديل قواعد القرار، لا عند كل إيداع بيانات في المستودع.
-POLICY = 6
+POLICY = 7
 
 
 def digest(value):
@@ -18,6 +18,10 @@ def digest(value):
 def material_key(topic, day, priv):
     videos = {b["video_id"] for b in [*topic.get("videos", []), *priv["bites"]] if b.get("video_id")}
     library = reel_discovery._library(day) if videos else {}
+    if library and topic.get("auto_editorial"):
+        from . import reel_event
+        terms = reel_discovery._terms(topic["title"])
+        videos.update(r["video_id"] for r in reel_event.supplements(library, terms, videos, day))
     evidence = {v: [library[v].get(k) for k in ("published", "title", "description", "channel", "live")]
                 for v in videos if v in library}
     qa = topic.get("qa") or {}

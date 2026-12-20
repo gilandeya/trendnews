@@ -595,6 +595,14 @@ def neutral_candidate(rec):
 
 
 def plan(draft: dict, cfg: Any, client=None) -> dict | None:
+    from . import reel_graphic
+    record = _plan_art(draft, cfg, client)
+    if record and record.get("status") == "none" and draft.get("decision_pass"):
+        return reel_graphic.fallback(draft, cfg, record)
+    return record
+
+
+def _plan_art(draft: dict, cfg: Any, client=None) -> dict | None:
     """يكتب الفكرة بقطعها ويرسم كل قطعة وحدها ويحفظها PNG شفافة بجوار المسودة (drafts/<اليوم>/<id>-cartoon-<k>.png) ومعاينتها
     (…-cartoon.png، في path) فيودِعها publish.yml مع drafts وتُعرض في القضية. draft["hook_cartoon"] = {status: ready|none, idea_ar,
     basis_ar, prompt_en, pieces: [{name_ar, x, y, width, enter, path}], path, model, cost_usd, error}. أقل من min_pieces قطعة ناجحة
@@ -793,6 +801,8 @@ def review_lines(d: dict, cfg, image_url: str = "") -> list[str]:
         return [f"  {t.get('none', '🎨 لا كاريكاتير للهوك')}: {rec.get('error', '')}", *idea, *brief_review_lines(rec, cfg), ""]
     out = [f"  {t.get('header', '🎨 كاريكاتير مقترح للهوك')}: {rec.get('idea_ar', '')}",
            f"  <sub>{t.get('basis', 'الأساس')}: {rec.get('basis_ar', '')}</sub>"]
+    if rec.get("mode") == "graphic":
+        out[0] = "  🗺️ بديل بصري للهوك · " + rec["idea_ar"]
     names = [p.get("name_ar") for p in rec.get("pieces") or [] if isinstance(p, dict) and p.get("name_ar")]
     if rec.get("mode") in ("scene", "whole"):
         out += scene_review_lines(rec, cfg)

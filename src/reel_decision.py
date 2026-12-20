@@ -50,16 +50,17 @@ def repair_lead(draft, cfg):
         # احتفظ بالسؤال المتخصص. يمكن للهوك وحده تقديم جواب موثق إذا كانت البطاقة تمهيدًا عامًا.
         support = reel_council.hook_support(script)
         target = float(cfg.path("reel.script.pacing.first_answer_seconds", 15))
-        generic = re.fullmatch(r"(?:ما (?:المسار|الخطوة|الخطوات|التطورات|النتائج)|ماذا (?:بعد|يعني ذلك))[^؟?]*[؟?]", question)
+        generic = re.fullmatch(r"(?:ما (?:طبيعة|المسار|الخطوة|الخطوات|التطورات|النتائج)|ماذا (?:بعد|يعني ذلك))[^؟?]*[؟?]", question)
         if (generic and support and support[0] == first + 2
                 and not re.search(r"\b(?:ليس|لن|لم|لا|إلا|إذا|دون|غير|إن|ما لم)\b", question)):
             from .meta_original import _fold
             shared = _fold(" ".join(s.get("text") or "" for s in scenes[:first]))
-            filler = set(_fold("ما المسار القانوني المتوقع بعد سريان هذا هذه ذلك الخطوات الخطوة التالية التطورات "
+            filler = set(_fold("ما طبيعة الجارية بشأن حول المسار القانوني المتوقع بعد سريان هذا هذه ذلك الخطوات الخطوة التالية التطورات "
                                "النتائج المتوقعة ماذا يعني الآن القادمة القانون").split())
             words = {"ا" + w[1:] if w.startswith("لل") else w for w in _fold(question).split()}
             known = set(shared.split()) | {"ال" + w for w in shared.split()} | filler
-            merge = words <= known and (timings(script, cfg)[1] or 0) > target
+            # «تحضيرات» في السياق مقابل «التحضيرات» في السؤال، والنسبة أو حرف الجر لا يضيفان زاوية.
+            merge = words <= known and (question.startswith("ما طبيعة ") or (timings(script, cfg)[1] or 0) > target)
     if (not hook or not merge
             or card.get("kind") != "narration" or card.get("q") is None
             or clip.get("kind") != "clip" or clip.get("role") == "context" or clip.get("q") != card["q"]):

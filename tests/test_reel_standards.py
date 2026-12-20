@@ -1,3 +1,5 @@
+from pathlib import Path
+from tempfile import TemporaryDirectory
 import os
 import unittest
 from unittest.mock import patch
@@ -12,6 +14,11 @@ class EditorialStandards(unittest.TestCase):
         cls.cfg = load_config()
 
     def setUp(self):
+        folder = TemporaryDirectory()
+        self.addCleanup(folder.cleanup)
+        output = patch("src.store.draft_dir", return_value=Path(folder.name))
+        output.start()
+        self.addCleanup(output.stop)
         self.title = "هل يدفع أنصاره إلى الشارع لتفادي محاكمته؟"
         self.clip = dict(kind="clip", q=0, point_id="a", start=1, end=15, language="tr",
                          video_published="2026-12-18T18:00:05Z", library_audited=True,
