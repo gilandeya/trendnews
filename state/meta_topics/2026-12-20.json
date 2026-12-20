@@ -1321,7 +1321,611 @@
    ],
    "qa_requested_at": "2026-12-20T09:24:19.240305+00:00",
    "selected_from": 2253,
-   "auto_editorial": true
+   "auto_editorial": true,
+   "qa": {
+    "attempts": 1,
+    "at": "2026-12-20T09:37:52.849721+00:00",
+    "videos": [
+     {
+      "video_id": "lTIc7tej90A",
+      "channel": "الجزيرة",
+      "bloc": "arabic",
+      "minutes": 59.8,
+      "bites": 2,
+      "rejected": 0
+     },
+     {
+      "video_id": "a4dE2-EVGiw",
+      "channel": "BBC Persian",
+      "bloc": "persian",
+      "minutes": 14.6,
+      "bites": 3,
+      "rejected": 3,
+      "rejected_why": {
+       "ترجمة صوتية بلغة غير العربية فوق المتحدث": 3
+      }
+     },
+     {
+      "video_id": "6OKrbHWRxPg",
+      "channel": "SÖZCÜ",
+      "bloc": "turkish",
+      "minutes": 5.0,
+      "bites": 1,
+      "rejected": 0
+     },
+     {
+      "video_id": "46x6QTq2zWo",
+      "channel": "الميادين",
+      "bloc": "arabic",
+      "minutes": 14.4,
+      "bites": 1,
+      "rejected": 0
+     },
+     {
+      "video_id": "JEnEsSB_WgU",
+      "channel": "الجزيرة",
+      "bloc": "arabic",
+      "minutes": 12.4,
+      "bites": 1,
+      "rejected": 0
+     },
+     {
+      "video_id": "ILfDZRI_frM",
+      "channel": "SÖZCÜ",
+      "bloc": "turkish",
+      "minutes": 2.6,
+      "bites": 3,
+      "rejected": 0
+     }
+    ],
+    "video_scores": {
+     "a4dE2-EVGiw": 3,
+     "ILfDZRI_frM": 2,
+     "6OKrbHWRxPg": 2,
+     "JEnEsSB_WgU": 3,
+     "46x6QTq2zWo": 1,
+     "lTIc7tej90A": 3
+    },
+    "gemini_cost": 0.47,
+    "gemini_rejected": 3,
+    "channels": 4,
+    "answer_channels": 3,
+    "originals": [
+     {
+      "bite_id": "46x6QTq2zWo:g626",
+      "source_channel": "",
+      "found": false,
+      "queries": [
+       "غادي آيزنكوت ترامب فلوريدا إيران",
+       "Gadi Eisenkot Trump Florida Iran meeting",
+       "גדי איזנקוט טראמפ פלורידה איראן מסיבה עיתונאית",
+       "Gadi Eisenkot"
+      ],
+      "candidate": "AYebuStV-IE",
+      "candidates": [
+       "UoJy7Qm-N4U",
+       "gr6AtigJN5U",
+       "AYebuStV-IE"
+      ],
+      "reason": "لم يُعثر على الكلام"
+     }
+    ],
+    "originals_found": 0,
+    "read_dropped": 1,
+    "read_dropped_speakers": [
+     "غادي آيزنكوت"
+    ],
+    "source": "gemini",
+    "failures": [],
+    "not_analysts": {
+     "kind": 1
+    },
+    "unproven": 0,
+    "audit": {
+     "checked": 9,
+     "errors": 0,
+     "dropped": []
+    },
+    "plan": {
+     "attempts": [
+      {
+       "model": "claude-sonnet-5",
+       "stop_reason": "tool_use",
+       "bites": 9,
+       "rows": 5,
+       "raw_type": "list",
+       "answers": 15,
+       "bad_n": 0,
+       "error": ""
+      }
+     ]
+    },
+    "audio_misses": {
+     "SÖZCÜ": 1
+    },
+    "verify": {
+     "checked": 4,
+     "ok": 0,
+     "no_match": 1,
+     "failed": 3,
+     "no_text": 0,
+     "left": 5,
+     "audio_seconds": 56,
+     "skipped": "",
+     "audio_fallbacks": 6,
+     "unit_log": [
+      {
+       "unit": "lTIc7tej90A@2730",
+       "seconds": 57,
+       "cut": false,
+       "kb": 0,
+       "sections": 0,
+       "audio_fallback": true
+      },
+      {
+       "unit": "a4dE2-EVGiw@386",
+       "seconds": 142,
+       "cut": false,
+       "kb": 0,
+       "sections": 0,
+       "audio_fallback": true
+      },
+      {
+       "unit": "6OKrbHWRxPg@915",
+       "seconds": 267,
+       "cut": false,
+       "kb": 256,
+       "sections": 1,
+       "audio_fallback": true
+      },
+      {
+       "unit": "ILfDZRI_frM@345",
+       "seconds": 481,
+       "cut": true,
+       "kb": 256,
+       "sections": 0,
+       "deadline": true,
+       "audio_fallback": true
+      },
+      {
+       "unit": "JEnEsSB_WgU@1117",
+       "seconds": 481,
+       "cut": true,
+       "kb": 256,
+       "sections": 0,
+       "deadline": true,
+       "audio_fallback": true
+      },
+      {
+       "unit": "lTIc7tej90A@2846",
+       "seconds": 481,
+       "cut": true,
+       "kb": 0,
+       "sections": 0,
+       "deadline": true,
+       "audio_fallback": true
+      }
+     ],
+     "cut_off": 3,
+     "units": 6,
+     "download_error": "DownloadError: ERROR: [youtube] lTIc7tej90A: Sign in to confirm you’re not a bot. This helps protect our community. Use --cookies-from-",
+     "seconds": 481
+    },
+    "capped": 1,
+    "selected_seconds": 112.0,
+    "source_trial": {
+     "limit": 5,
+     "later_sources": 1,
+     "selected_answers": 1,
+     "selected_context": 0
+    },
+    "cartoon_options": [
+     {
+      "idea_ar": "ترامب جالس إلى طاولة يضرب بإصبعه على خريطة إيران بإصرار (يمين الشاشة) وآيزنكوت جالس قبالته يسحب نحوه خريطة قطاع غزة على الطاولة نفسها (يسار الشاشة)",
+      "basis_ar": "الإجابة 1 و8 (أديبيلي: تركيز ترامب كله على إيران) مقابل الإجابة 2 (مصطفى: الملف الملحّ هو غزة)، ومعهما الإجابة 3 (الزويري: واشنطن تريد بحث الملف الإيراني)، دون حسم أي الملفين يتصدر",
+      "title_n": 1,
+      "title": "ما الملف الذي يتصدر لقاء ترامب وآيزنكوت في فلوريدا؟",
+      "parts": [
+       {
+        "desc_ar": "ترامب جالس إلى طاولة يضرب بإصبعه على خريطة إيران بإصرار",
+        "side": "right"
+       },
+       {
+        "desc_ar": "آيزنكوت جالس قبالته يسحب نحوه خريطة قطاع غزة على الطاولة نفسها",
+        "side": "left"
+       }
+      ]
+     },
+     {
+      "idea_ar": "ترامب واقف يشير بيده اليمنى إلى جهة وبيده اليسرى إلى الجهة المقابلة في وقت واحد (يمين الشاشة) وآيزنكوت يحتضن مجسمًا صغيرًا لمنشأة نووية وينظر إلى يدَي ترامب حائرًا لا يعرف أيهما يتبع (يسار الشاشة)",
+      "basis_ar": "الإجابة 6 و9 (زياد ماجد: التوجه المشترك غير واضح بسبب تناقض التصريحات الأمريكية، وآيزنكوت يركز على الملف النووي لا تغيير النظام)، والإجابة 4 و7 (جنيدي: ترامب قد لا يمانع عمليات محدودة إذا تعثرت الدبلوماسية)، دون حسم الاتفاق على ضربة",
+      "title_n": 2,
+      "title": "هل يتفق ترامب وآيزنكوت على ضربة جديدة لإيران؟",
+      "parts": [
+       {
+        "desc_ar": "ترامب واقف يشير بيده اليمنى إلى جهة وبيده اليسرى إلى الجهة المقابلة في وقت واحد",
+        "side": "right"
+       },
+       {
+        "desc_ar": "آيزنكوت يحتضن مجسمًا صغيرًا لمنشأة نووية وينظر إلى يدَي ترامب حائرًا لا يعرف أيهما يتبع",
+        "side": "left"
+       }
+      ]
+     },
+     {
+      "idea_ar": "ترامب واقف على باب بيته ينقر على ساعة يده بنفاد صبر ويلوّح بيده الأخرى مستعجلًا (يمين الشاشة) وآيزنكوت يركض نحوه لاهثًا حاملًا حقيبة سفر ورابطة عنقه تتطاير (يسار الشاشة)",
+      "basis_ar": "الإجابة 11 (جنيدي: اللقاء في فلوريدا جاء بطلب ملح من ترامب)، دون افتراض سبب للعجلة لم تذكره الإجابات",
+      "title_n": 3,
+      "title": "لماذا تعجّل ترامب عقد اللقاء مع آيزنكوت قبل يناير؟",
+      "parts": [
+       {
+        "desc_ar": "ترامب واقف على باب بيته ينقر على ساعة يده بنفاد صبر ويلوّح بيده الأخرى مستعجلًا",
+        "side": "right"
+       },
+       {
+        "desc_ar": "آيزنكوت يركض نحوه لاهثًا حاملًا حقيبة سفر ورابطة عنقه تتطاير",
+        "side": "left"
+       }
+      ]
+     }
+    ],
+    "status": "ready",
+    "titles": [
+     "ما الملف الذي يتصدر لقاء ترامب وآيزنكوت في فلوريدا؟",
+     "هل يتفق ترامب وآيزنكوت على ضربة جديدة لإيران؟",
+     "لماذا تعجّل ترامب عقد اللقاء مع آيزنكوت قبل يناير؟"
+    ],
+    "questions": [
+     {
+      "text": "ما الملف الأكثر إلحاحًا على طاولة لقاء ترامب وآيزنكوت؟",
+      "answers": [
+       {
+        "n": 6,
+        "fit": "direct",
+        "supports": [
+         1,
+         2
+        ],
+        "view": "إيران الشغل الشاغل لترامب",
+        "side": "الولايات المتحدة",
+        "view_count": 1,
+        "selected": true,
+        "bite_id": "ILfDZRI_frM:g365"
+       },
+       {
+        "n": 2,
+        "fit": "direct",
+        "supports": [
+         1
+        ],
+        "view": "غزة أكثر إلحاحًا من إيران",
+        "side": "الولايات المتحدة",
+        "view_count": 1,
+        "selected": true,
+        "bite_id": "lTIc7tej90A:g2866"
+       },
+       {
+        "n": 1,
+        "fit": "weak",
+        "supports": [
+         1
+        ],
+        "view": "واشنطن تبحث مسارًا مشتركًا تجاه إيران",
+        "side": "الولايات المتحدة",
+        "view_count": 1,
+        "selected": true,
+        "bite_id": "lTIc7tej90A:g2750"
+       }
+      ]
+     },
+     {
+      "text": "هل يتفق ترامب وآيزنكوت على خيارات مشتركة تجاه إيران؟",
+      "answers": [
+       {
+        "n": 4,
+        "fit": "weak",
+        "supports": [
+         2
+        ],
+        "view": "ترامب لا يمانع عمليات محدودة مشتركة",
+        "side": "الولايات المتحدة",
+        "view_count": 1,
+        "selected": true,
+        "bite_id": "a4dE2-EVGiw:g463"
+       },
+       {
+        "n": 1,
+        "fit": "direct",
+        "supports": [
+         2
+        ],
+        "view": "واشنطن تستكشف توافقًا مع آيزنكوت",
+        "side": "الولايات المتحدة",
+        "view_count": 1,
+        "selected": false,
+        "bite_id": "lTIc7tej90A:g2750"
+       },
+       {
+        "n": 5,
+        "fit": "direct",
+        "supports": [
+         2
+        ],
+        "view": "لا وضوح بسبب تناقض التصريحات الأمريكية",
+        "view_count": 1,
+        "selected": true,
+        "bite_id": "JEnEsSB_WgU:g1137"
+       }
+      ]
+     },
+     {
+      "text": "ما الموقف المتوقع لترامب من ضربة عسكرية جديدة ضد إيران؟",
+      "answers": [
+       {
+        "n": 4,
+        "fit": "direct",
+        "supports": [
+         2
+        ],
+        "view": "لا يمانع ضربات محدودة إن تعثرت الدبلوماسية",
+        "side": "الولايات المتحدة",
+        "view_count": 1,
+        "selected": false,
+        "bite_id": "a4dE2-EVGiw:g463"
+       },
+       {
+        "n": 6,
+        "fit": "direct",
+        "supports": [
+         2
+        ],
+        "view": "يركز على توجيه ضربة محتملة لإيران",
+        "side": "الولايات المتحدة",
+        "view_count": 1,
+        "selected": false,
+        "bite_id": "ILfDZRI_frM:g365"
+       },
+       {
+        "n": 5,
+        "fit": "weak",
+        "supports": [
+         2
+        ],
+        "view": "آيزنكوت يركز على الملف النووي لا تغيير النظام",
+        "side": "إسرائيل",
+        "view_count": 1,
+        "selected": false,
+        "bite_id": "JEnEsSB_WgU:g1137"
+       }
+      ]
+     },
+     {
+      "text": "هل سيحظى آيزنكوت بدعم أمريكي كامل رغم محاولات نتنياهو لإسقاط حكومته؟",
+      "answers": [
+       {
+        "n": 7,
+        "fit": "direct",
+        "supports": [],
+        "view": "واشنطن تدعم أي رئيس وزراء إسرائيلي",
+        "side": "إسرائيل",
+        "view_count": 1,
+        "selected": false,
+        "bite_id": "ILfDZRI_frM:g384"
+       }
+      ]
+     },
+     {
+      "text": "لماذا يُعقد اللقاء الآن بإلحاح من ترامب بدل يناير؟",
+      "answers": [
+       {
+        "n": 3,
+        "fit": "direct",
+        "supports": [
+         3
+        ],
+        "view": "ترامب أصرّ على تعجيل الزيارة",
+        "side": "الولايات المتحدة",
+        "view_count": 1,
+        "selected": false,
+        "bite_id": "a4dE2-EVGiw:g406"
+       },
+       {
+        "n": 5,
+        "fit": "weak",
+        "supports": [
+         3
+        ],
+        "view": "ربما رهان على الوقت لا حرب جديدة",
+        "view_count": 1,
+        "selected": false,
+        "bite_id": "JEnEsSB_WgU:g1137"
+       }
+      ]
+     }
+    ],
+    "context": [],
+    "bites": [
+     {
+      "bite_id": "lTIc7tej90A:g2750",
+      "video_id": "lTIc7tej90A",
+      "channel": "الجزيرة",
+      "bloc": "arabic",
+      "orientation": "قطري",
+      "speaker": "د. محجوب الزويري",
+      "speaker_original": "د. محجوب الزويري",
+      "speaker_role": "خبير في القضايا الاستراتيجية وتحليل السياسات",
+      "is_host": false,
+      "type": "opinion",
+      "start": 2750.0,
+      "end": 2773.0,
+      "summary_ar": "يرى الزويري أن واشنطن معنية خلال لقاء رئيس الوزراء الإسرائيلي غادي آيزنكوت ببحث خيارات التعامل مع الملف الإيراني وإمكانية التوافق على مسار مشترك.",
+      "setting": "studio",
+      "source_channel": "",
+      "voice": "analyst",
+      "original_of": null,
+      "heard": null,
+      "speaker_proof": "chyron",
+      "audited": true,
+      "on_screen": "most",
+      "delivery": "own"
+     },
+     {
+      "bite_id": "lTIc7tej90A:g2866",
+      "video_id": "lTIc7tej90A",
+      "channel": "الجزيرة",
+      "bloc": "arabic",
+      "orientation": "قطري",
+      "speaker": "د. مهند مصطفى",
+      "speaker_original": "د. مهند مصطفى",
+      "speaker_role": "أكاديمي وخبير بالشؤون الإسرائيلية",
+      "is_host": false,
+      "type": "opinion",
+      "start": 2866.0,
+      "end": 2882.0,
+      "summary_ar": "يرى مصطفى أن الملف الملحّ على طاولة لقاء الرئيس الأمريكي دونالد ترامب وغادي آيزنكوت هو قطاع غزة وليس الملف الإيراني.",
+      "setting": "studio",
+      "source_channel": "",
+      "voice": "analyst",
+      "original_of": null,
+      "heard": null,
+      "speaker_proof": "chyron",
+      "audited": true,
+      "on_screen": "most",
+      "delivery": "own"
+     },
+     {
+      "bite_id": "a4dE2-EVGiw:g406",
+      "video_id": "a4dE2-EVGiw",
+      "channel": "BBC Persian",
+      "bloc": "persian",
+      "orientation": "بريطاني عام",
+      "speaker": "خشايار جنيدي",
+      "speaker_original": "خشایار جنیدی",
+      "speaker_role": "مراسل بي بي سي في واشنطن",
+      "is_host": false,
+      "type": "fact",
+      "start": 406.0,
+      "end": 426.0,
+      "summary_ar": "يوضح مراسل بي بي سي في واشنطن خشایار جنیدی أن لقاء رئيس الوزراء الإسرائيلي غادي آيزنكوت بالرئيس الأمريكي دونالد ترامب في فلوريدا جاء بطلب ملح من ترامب.",
+      "setting": "studio",
+      "source_channel": "",
+      "voice": "analyst",
+      "original_of": null,
+      "heard": null,
+      "speaker_proof": "chyron",
+      "audited": true,
+      "on_screen": "most",
+      "delivery": "own"
+     },
+     {
+      "bite_id": "a4dE2-EVGiw:g463",
+      "video_id": "a4dE2-EVGiw",
+      "channel": "BBC Persian",
+      "bloc": "persian",
+      "orientation": "بريطاني عام",
+      "speaker": "خشايار جنيدي",
+      "speaker_original": "خشایار جنیدی",
+      "speaker_role": "مراسل بي بي سي في واشنطن",
+      "is_host": false,
+      "type": "forecast",
+      "start": 463.0,
+      "end": 480.0,
+      "summary_ar": "يفيد مراسل بي بي سي في واشنطن خشایار جنیدی بأن ترامب قد لا يمانع شن عمليات عسكرية محدودة مشتركة مع إسرائيل ضد إيران إذا تعثرت الدبلوماسية.",
+      "setting": "studio",
+      "source_channel": "",
+      "voice": "analyst",
+      "original_of": null,
+      "heard": null,
+      "speaker_proof": "chyron",
+      "audited": true,
+      "on_screen": "most",
+      "delivery": "own"
+     },
+     {
+      "bite_id": "JEnEsSB_WgU:g1137",
+      "video_id": "JEnEsSB_WgU",
+      "channel": "الجزيرة",
+      "bloc": "arabic",
+      "orientation": "قطري",
+      "speaker": "زياد ماجد",
+      "speaker_original": "زياد ماجد",
+      "speaker_role": "أستاذ العلوم السياسية بالجامعة الأمريكية في باريس",
+      "is_host": false,
+      "type": "opinion",
+      "start": 1137.0,
+      "end": 1177.0,
+      "summary_ar": "يرى أستاذ العلوم السياسية بالجامعة الأمريكية في باريس زياد ماجد أن التوجه المشترك بين ترامب وآيزنكوت بشأن إيران غير واضح بسبب تناقض التصريحات الأمريكية، مرجحًا توافق آيزنكوت مع المقترحات الأمريكية بتركيزه على الملف النووي لا تغيير النظام.",
+      "setting": "studio",
+      "source_channel": "",
+      "voice": "analyst",
+      "original_of": null,
+      "heard": null,
+      "speaker_proof": "chyron",
+      "audited": true,
+      "on_screen": "most",
+      "delivery": "own"
+     },
+     {
+      "bite_id": "ILfDZRI_frM:g365",
+      "video_id": "ILfDZRI_frM",
+      "channel": "SÖZCÜ",
+      "bloc": "turkish",
+      "orientation": "معارض",
+      "speaker": "باريش أديبيلي",
+      "speaker_original": "Barış Adıbelli",
+      "speaker_role": "عضو هيئة تدريس بجامعة دوملوبينار التركية",
+      "is_host": false,
+      "type": "opinion",
+      "start": 365.0,
+      "end": 381.0,
+      "summary_ar": "أديبيلي يرى أن ترامب غير مهتم بغزة أو الضفة الغربية وإنما ينصب تركيزه بالكامل على إيران وإمكانية شن عملية ضدها.",
+      "setting": "studio",
+      "source_channel": "",
+      "voice": "analyst",
+      "original_of": null,
+      "heard": null,
+      "speaker_proof": "chyron",
+      "audited": true,
+      "on_screen": "most",
+      "delivery": "own"
+     },
+     {
+      "bite_id": "ILfDZRI_frM:g384",
+      "video_id": "ILfDZRI_frM",
+      "channel": "SÖZCÜ",
+      "bloc": "turkish",
+      "orientation": "معارض",
+      "speaker": "باريش أديبيلي",
+      "speaker_original": "Barış Adıbelli",
+      "speaker_role": "عضو هيئة تدريس بجامعة دوملوبينار التركية",
+      "is_host": false,
+      "type": "opinion",
+      "start": 384.0,
+      "end": 404.0,
+      "summary_ar": "أديبيلي يوضح أن واشنطن ستدعم آيزنكوت كما دعمت نتنياهو لأن أمريكا تدعم أي رئيس وزراء إسرائيلي.",
+      "setting": "studio",
+      "source_channel": "",
+      "voice": "analyst",
+      "original_of": null,
+      "heard": null,
+      "speaker_proof": "chyron",
+      "audited": true,
+      "on_screen": "most",
+      "delivery": "own"
+     }
+    ],
+    "error": "",
+    "extracted": 9,
+    "cost": {
+     "claude": {
+      "claude-haiku-5-5": 0.00167,
+      "claude-sonnet-5": 0.02927,
+      "claude-opus-5-5": 0.02103
+     },
+     "gemini": 0.47,
+     "proxy_bytes": 343202
+    }
+   }
   },
   {
    "id": "c2eb9c4d127f",
