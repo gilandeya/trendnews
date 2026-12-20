@@ -218,7 +218,1043 @@
    ],
    "qa_requested_at": "2026-12-20T07:11:11.372765+00:00",
    "selected_from": 2252,
-   "auto_editorial": true
+   "auto_editorial": true,
+   "qa": {
+    "attempts": 1,
+    "at": "2026-12-20T07:13:46.434734+00:00",
+    "videos": [
+     {
+      "video_id": "Xtx0bQYsdp8",
+      "channel": "سكاي نيوز عربية",
+      "bloc": "arabic",
+      "minutes": 10.9,
+      "bites": 4,
+      "rejected": 0
+     },
+     {
+      "video_id": "ynejeXPWK6U",
+      "channel": "CNN",
+      "bloc": "english",
+      "minutes": 7.8,
+      "bites": 7,
+      "rejected": 0
+     },
+     {
+      "video_id": "Tcwz1v3WH30",
+      "channel": "SÖZCÜ",
+      "bloc": "turkish",
+      "minutes": 2.6,
+      "bites": 1,
+      "rejected": 0
+     },
+     {
+      "video_id": "VnWhFpn5Cyo",
+      "channel": "العربية",
+      "bloc": "arabic",
+      "minutes": 5.3,
+      "bites": 12,
+      "rejected": 0
+     },
+     {
+      "video_id": "bOZDYUIcA-8",
+      "channel": "CNN",
+      "bloc": "english",
+      "minutes": 8.5,
+      "bites": 6,
+      "rejected": 0
+     },
+     {
+      "video_id": "YrbsUdAvi7w",
+      "channel": "العربية",
+      "bloc": "arabic",
+      "minutes": 23.0,
+      "bites": 4,
+      "rejected": 0
+     },
+     {
+      "video_id": "p8AHDNDG-gs",
+      "channel": "Дождь",
+      "bloc": "russian",
+      "minutes": 10.9,
+      "bites": 3,
+      "rejected": 0
+     }
+    ],
+    "video_scores": {
+     "bOZDYUIcA-8": 1,
+     "ynejeXPWK6U": 3,
+     "Tcwz1v3WH30": 1,
+     "p8AHDNDG-gs": 0,
+     "YrbsUdAvi7w": 2,
+     "VnWhFpn5Cyo": 3,
+     "Xtx0bQYsdp8": 3
+    },
+    "gemini_cost": 0.7594,
+    "gemini_rejected": 0,
+    "channels": 5,
+    "answer_channels": 4,
+    "originals": [
+     {
+      "bite_id": "Xtx0bQYsdp8:g365",
+      "source_channel": "",
+      "found": false,
+      "queries": [
+       "Robert Rabil Cuba Florida Atlantic University",
+       "Robert Rabil Cuba regime change negotiations interview",
+       "Robert Rabil"
+      ],
+      "reason": "لا مرشّح"
+     },
+     {
+      "bite_id": "ynejeXPWK6U:g302",
+      "source_channel": "",
+      "found": false,
+      "queries": [
+       "Mike Waltz Cuba military operation UN ambassador",
+       "Mike Waltz Cuba Venezuela Maduro failed state",
+       "مايك والتز كوبا الأمم المتحدة تصريح",
+       "Mike Waltz"
+      ],
+      "candidate": "BaQPPv95oHw",
+      "candidates": [
+       "VHsivxUH1Iw",
+       "3YcOcshCBdw",
+       "BaQPPv95oHw"
+      ],
+      "reason": "لم يُعثر على الكلام"
+     },
+     {
+      "bite_id": "Tcwz1v3WH30:g345",
+      "source_channel": "",
+      "found": false,
+      "queries": [
+       "declaración Gobierno cubano amenazas militares Estados Unidos discurso",
+       "Gobierno de Cuba"
+      ],
+      "candidate": "2x6ZBq9rLnc",
+      "candidates": [
+       "Nbf5Z3BqVq0",
+       "480LWkaFIxE",
+       "2x6ZBq9rLnc"
+      ],
+      "reason": "لم يُعثر على الكلام"
+     },
+     {
+      "bite_id": "VnWhFpn5Cyo:g18",
+      "source_channel": "",
+      "found": false,
+      "queries": [
+       "Marco Rubio Cuba rogue illegitimate regime 100 miles",
+       "Marco Rubio"
+      ],
+      "candidate": "wjr6yX8j_7I",
+      "candidates": [
+       "1O6ATMYEKHs",
+       "7uDQpjYNRE0",
+       "wjr6yX8j_7I"
+      ],
+      "reason": "لم يُعثر على الكلام"
+     }
+    ],
+    "originals_found": 0,
+    "read_dropped": 5,
+    "read_dropped_speakers": [
+     "السلطات الكوبية",
+     "روبرت رابيل",
+     "سيرغي لافروف",
+     "ماركو روبيو",
+     "مايك والتز"
+    ],
+    "source": "gemini",
+    "failures": [],
+    "unproven": 0,
+    "audit": {
+     "checked": 32,
+     "errors": 0,
+     "dropped": []
+    },
+    "plan": {
+     "attempts": [
+      {
+       "model": "claude-sonnet-5",
+       "stop_reason": "tool_use",
+       "bites": 28,
+       "rows": 5,
+       "raw_type": "list",
+       "answers": 24,
+       "bad_n": 0,
+       "error": ""
+      }
+     ]
+    },
+    "audio_misses": {
+     "سكاي نيوز عربية": 1
+    },
+    "verify": {
+     "checked": 28,
+     "ok": 13,
+     "no_match": 1,
+     "failed": 14,
+     "no_text": 0,
+     "left": 0,
+     "audio_seconds": 707,
+     "skipped": "",
+     "audio_fallbacks": 5,
+     "unit_log": [
+      {
+       "unit": "Xtx0bQYsdp8@212",
+       "seconds": 37,
+       "cut": false,
+       "kb": 1024,
+       "sections": 1
+      },
+      {
+       "unit": "ynejeXPWK6U@0",
+       "seconds": 85,
+       "cut": false,
+       "kb": 1024,
+       "sections": 1
+      },
+      {
+       "unit": "VnWhFpn5Cyo@437",
+       "seconds": 115,
+       "cut": false,
+       "kb": 0,
+       "sections": 1
+      },
+      {
+       "unit": "ynejeXPWK6U@642",
+       "seconds": 115,
+       "cut": false,
+       "kb": 7168,
+       "sections": 1
+      },
+      {
+       "unit": "VnWhFpn5Cyo@80",
+       "seconds": 132,
+       "cut": false,
+       "kb": 0,
+       "sections": 0,
+       "audio_fallback": true
+      },
+      {
+       "unit": "bOZDYUIcA-8@2200",
+       "seconds": 130,
+       "cut": false,
+       "kb": 3840,
+       "sections": 1
+      },
+      {
+       "unit": "Xtx0bQYsdp8@530",
+       "seconds": 65,
+       "cut": false,
+       "kb": 0,
+       "sections": 1
+      },
+      {
+       "unit": "bOZDYUIcA-8@2406",
+       "seconds": 204,
+       "cut": true,
+       "kb": 0,
+       "sections": 0,
+       "audio_fallback": true
+      },
+      {
+       "unit": "ynejeXPWK6U@121",
+       "seconds": 47,
+       "cut": false,
+       "kb": 0,
+       "sections": 1
+      },
+      {
+       "unit": "ynejeXPWK6U@230",
+       "seconds": 47,
+       "cut": false,
+       "kb": 0,
+       "sections": 1
+      },
+      {
+       "unit": "YrbsUdAvi7w@1214",
+       "seconds": 165,
+       "cut": false,
+       "kb": 1536,
+       "sections": 1
+      },
+      {
+       "unit": "YrbsUdAvi7w@1345",
+       "seconds": 194,
+       "cut": true,
+       "kb": 0,
+       "sections": 0,
+       "audio_fallback": true
+      },
+      {
+       "unit": "VnWhFpn5Cyo@564",
+       "seconds": 211,
+       "cut": true,
+       "kb": 0,
+       "sections": 0,
+       "audio_fallback": true
+      },
+      {
+       "unit": "p8AHDNDG-gs@2820",
+       "seconds": 161,
+       "cut": true,
+       "kb": 0,
+       "sections": 0,
+       "audio_fallback": true
+      }
+     ],
+     "cut_off": 4,
+     "units": 14,
+     "download_error": "DownloadError: ERROR: [youtube] VnWhFpn5Cyo: Sign in to confirm you’re not a bot. This helps protect our community. Use --cookies-from-",
+     "seconds": 350
+    },
+    "capped": 7,
+    "selected_seconds": 89.2,
+    "source_trial": {
+     "limit": 5,
+     "later_sources": 2,
+     "selected_answers": 1,
+     "selected_context": 0
+    },
+    "cartoon_options": [
+     {
+      "idea_ar": "ترامب جالس إلى طاولة مفاوضات يمدّ يده للمصافحة بابتسامة نحو كرسي فارغ أمامه (يمين الشاشة) وروبيو واقف خلف ترامب يفرد خلف ظهره خريطة عسكرية كبيرة لجزيرة كوبا ويشير إليها بحماس (يسار الشاشة)",
+      "basis_ar": "(4) بليك عن إبقاء التهديد العسكري قائمًا، و(5) رابيل عن المفاضلة بين التدخل والمفاوضات، و(6) الطرزي عن التضليل في المسار الدبلوماسي، و(14) فيلدمان عن أن روبيو أكبر داعم للعملية",
+      "title_n": 1,
+      "title": "هل تحضّر واشنطن فعلاً لعملية عسكرية ضد كوبا؟",
+      "parts": [
+       {
+        "desc_ar": "ترامب جالس إلى طاولة مفاوضات يمدّ يده للمصافحة بابتسامة نحو كرسي فارغ أمامه",
+        "side": "right"
+       },
+       {
+        "desc_ar": "روبيو واقف خلف ترامب يفرد خلف ظهره خريطة عسكرية كبيرة لجزيرة كوبا ويشير إليها بحماس",
+        "side": "left"
+       }
+      ]
+     },
+     {
+      "idea_ar": "مادورو جالسًا مهمومًا فوق قطعة دومينو كبيرة سقطت أرضًا (يمين الشاشة) وقطعة دومينو قائمة على شكل جزيرة كوبا هي التالية في الصف، وتميل قليلًا ولا شيء خلفها يسندها (وسط الشاشة) وترامب يتأمّل قطعة كوبا ويده تقترب منها بإصبع ممدود وهو يفكر (يسار الشاشة)",
+      "basis_ar": "(8) اللدن عن أن سقوط النظام الفنزويلي يجعل التدخل في كوبا مسألة وقت مع غياب حليف يحميها، و(7) ماركس عن استغلال الكارثة الاقتصادية، و(9) مسعي عن سقوط قيد تعهد 1962",
+      "title_n": 2,
+      "title": "لماذا تبدو كوبا الهدف التالي بعد سقوط مادورو؟",
+      "parts": [
+       {
+        "desc_ar": "مادورو جالسًا مهمومًا فوق قطعة دومينو كبيرة سقطت أرضًا",
+        "side": "right"
+       },
+       {
+        "desc_ar": "قطعة دومينو قائمة على شكل جزيرة كوبا هي التالية في الصف، وتميل قليلًا ولا شيء خلفها يسندها",
+        "side": "center"
+       },
+       {
+        "desc_ar": "ترامب يتأمّل قطعة كوبا ويده تقترب منها بإصبع ممدود وهو يفكر",
+        "side": "left"
+       }
+      ]
+     },
+     {
+      "idea_ar": "ترامب يحرّك ذراع لعبة الرافعة ذات المخلب (الملقاط) في صالة ألعاب، والمخلب ينزل فوق مجسّم صغير لجزيرة كوبا (يمين الشاشة) وروبيو بجانبه ينحني على زجاج اللعبة ويشير بأصابعه إلى عدة مواضع في الجزيرة كأنه يعدّ أكثر من هدف (يسار الشاشة)",
+      "basis_ar": "(10) ماركس عن مهمة احتجاز خاطفة لكبار القادة، و(11) مسعي عن عملية خاطفة لا حرب، و(12) الطرزي عن ملاحقة نظام فيه شخصيات متعددة لا شخص واحد",
+      "title_n": 3,
+      "title": "ما الشكل الذي قد تتخذه ضربة أمريكية محتملة في كوبا؟",
+      "parts": [
+       {
+        "desc_ar": "ترامب يحرّك ذراع لعبة الرافعة ذات المخلب (الملقاط) في صالة ألعاب، والمخلب ينزل فوق مجسّم صغير لجزيرة كوبا",
+        "side": "right"
+       },
+       {
+        "desc_ar": "روبيو بجانبه ينحني على زجاج اللعبة ويشير بأصابعه إلى عدة مواضع في الجزيرة كأنه يعدّ أكثر من هدف",
+        "side": "left"
+       }
+      ]
+     }
+    ],
+    "status": "ready",
+    "titles": [
+     "هل تحضّر واشنطن فعلاً لعملية عسكرية ضد كوبا؟",
+     "لماذا تبدو كوبا الهدف التالي بعد سقوط مادورو؟",
+     "ما الشكل الذي قد تتخذه ضربة أمريكية محتملة في كوبا؟"
+    ],
+    "questions": [
+     {
+      "text": "ما طبيعة التحضيرات الأمريكية الجارية بشأن كوبا؟",
+      "answers": [
+       {
+        "n": 10,
+        "fit": "direct",
+        "supports": [
+         1,
+         3
+        ],
+        "view": "لا حشد جديد لتوفر موارد قائمة",
+        "view_count": 1,
+        "selected": true,
+        "bite_id": "bOZDYUIcA-8:g2279"
+       },
+       {
+        "n": 1,
+        "fit": "direct",
+        "supports": [
+         1
+        ],
+        "view": "جهّزت طواقم أمنية وطبية للاستقرار",
+        "view_count": 1,
+        "selected": true,
+        "bite_id": "Xtx0bQYsdp8:g232"
+       },
+       {
+        "n": 6,
+        "fit": "direct",
+        "supports": [
+         1,
+         3
+        ],
+        "view": "كوبا مطوقة مسبقًا فلا تحضيرات جديدة",
+        "view_count": 1,
+        "selected": true,
+        "bite_id": "VnWhFpn5Cyo:g238"
+       }
+      ]
+     },
+     {
+      "text": "هل يُستبعد خيار التدخل العسكري الأمريكي ضد كوبا في ظل المفاوضات الجارية؟",
+      "answers": [
+       {
+        "n": 3,
+        "fit": "direct",
+        "supports": [
+         1
+        ],
+        "view": "التهديد أداة ضغط لا يقين بالتنفيذ",
+        "side": "الولايات المتحدة",
+        "view_count": 1,
+        "selected": true,
+        "bite_id": "ynejeXPWK6U:g141"
+       },
+       {
+        "n": 2,
+        "fit": "direct",
+        "supports": [
+         1
+        ],
+        "view": "القرار بين هجوم أو مفاوضات",
+        "side": "الولايات المتحدة",
+        "view_count": 1,
+        "selected": false,
+        "bite_id": "Xtx0bQYsdp8:g255"
+       },
+       {
+        "n": 15,
+        "fit": "weak",
+        "supports": [
+         1
+        ],
+        "view": "الحديث عن الدبلوماسية تضليل استراتيجي",
+        "side": "الولايات المتحدة",
+        "view_count": 1,
+        "selected": true,
+        "bite_id": "YrbsUdAvi7w:g1365"
+       }
+      ]
+     },
+     {
+      "text": "لماذا تبدو مهمة واشنطن في كوبا أسهل بعد سقوط نظام مادورو في فنزويلا؟",
+      "answers": [
+       {
+        "n": 12,
+        "fit": "direct",
+        "supports": [
+         2
+        ],
+        "view": "الانهيار الاقتصادي الداخلي يسهّل التغيير",
+        "side": "كوبا",
+        "view_count": 1,
+        "selected": false,
+        "bite_id": "bOZDYUIcA-8:g2494"
+       },
+       {
+        "n": 14,
+        "fit": "direct",
+        "supports": [
+         2
+        ],
+        "view": "غياب تدخل روسي أو صيني يسهّل الحسم",
+        "side": "الولايات المتحدة",
+        "view_count": 1,
+        "selected": false,
+        "bite_id": "YrbsUdAvi7w:g1234"
+       },
+       {
+        "n": 7,
+        "fit": "weak",
+        "supports": [
+         2
+        ],
+        "view": "تعهد تاريخي بعدم تغيير السلطة بالقوة",
+        "side": "كوبا",
+        "view_count": 1,
+        "selected": false,
+        "bite_id": "VnWhFpn5Cyo:g457"
+       }
+      ]
+     },
+     {
+      "text": "ما الشكل العسكري المحتمل للتحرك الأمريكي ضد قادة كوبا؟",
+      "answers": [
+       {
+        "n": 11,
+        "fit": "direct",
+        "supports": [
+         3
+        ],
+        "view": "عملية خاطفة لاحتجاز كبار القادة",
+        "side": "الولايات المتحدة",
+        "view_count": 1,
+        "selected": false,
+        "bite_id": "bOZDYUIcA-8:g2426"
+       },
+       {
+        "n": 9,
+        "fit": "direct",
+        "supports": [
+         3
+        ],
+        "view": "عملية خاطفة لا حرب كاملة",
+        "side": "الولايات المتحدة",
+        "view_count": 1,
+        "selected": false,
+        "bite_id": "VnWhFpn5Cyo:g584"
+       },
+       {
+        "n": 4,
+        "fit": "direct",
+        "supports": [
+         2,
+         3
+        ],
+        "view": "ملاحقة نظام متعدد لا شخص واحد",
+        "side": "كوبا",
+        "view_count": 1,
+        "selected": false,
+        "bite_id": "VnWhFpn5Cyo:g100"
+       }
+      ]
+     },
+     {
+      "text": "لماذا تسعى إدارة ترامب للتحرك ضد كوبا في هذا التوقيت تحديدًا؟",
+      "answers": [
+       {
+        "n": 13,
+        "fit": "direct",
+        "supports": [
+         2
+        ],
+        "view": "استباق النفوذ الصيني والروسي",
+        "side": "الولايات المتحدة",
+        "view_count": 1,
+        "selected": false,
+        "bite_id": "bOZDYUIcA-8:g2522"
+       },
+       {
+        "n": 16,
+        "fit": "direct",
+        "supports": [
+         2
+        ],
+        "view": "روبيو الداعم الأكبر لدوافع شخصية",
+        "side": "الولايات المتحدة",
+        "view_count": 1,
+        "selected": false,
+        "bite_id": "p8AHDNDG-gs:g2840"
+       },
+       {
+        "n": 8,
+        "fit": "direct",
+        "supports": [
+         2
+        ],
+        "view": "ترامب يريد تسجيل إنجاز شخصي",
+        "side": "الولايات المتحدة",
+        "view_count": 1,
+        "selected": false,
+        "bite_id": "VnWhFpn5Cyo:g506"
+       },
+       {
+        "n": 5,
+        "fit": "weak",
+        "supports": [
+         2
+        ],
+        "view": "لا إجماع في الكونغرس على الأولوية",
+        "side": "الولايات المتحدة",
+        "view_count": 1,
+        "selected": false,
+        "bite_id": "VnWhFpn5Cyo:g160"
+       }
+      ]
+     }
+    ],
+    "context": [
+     {
+      "n": 17,
+      "selected": true,
+      "bite_id": "ynejeXPWK6U:g12"
+     },
+     {
+      "n": 18,
+      "selected": true,
+      "bite_id": "ynejeXPWK6U:g703"
+     }
+    ],
+    "bites": [
+     {
+      "bite_id": "Xtx0bQYsdp8:g232",
+      "video_id": "Xtx0bQYsdp8",
+      "channel": "سكاي نيوز عربية",
+      "bloc": "arabic",
+      "orientation": "إماراتي",
+      "speaker": "روبرت رابيل",
+      "speaker_original": "Robert Rabil",
+      "speaker_role": "أستاذ العلوم السياسية بجامعة فلوريدا أتلانتيك",
+      "is_host": false,
+      "type": "fact",
+      "start": 232.08,
+      "end": 251.52,
+      "summary_ar": "يؤكد أن واشنطن لم تقتصر على التخطيط العسكري بل جهزت طواقم أمنية وطبية لإرساء الاستقرار في هافانا.",
+      "setting": "studio",
+      "source_channel": "",
+      "voice": "analyst",
+      "original_of": null,
+      "heard": true,
+      "speaker_proof": "chyron",
+      "audited": true,
+      "on_screen": "most",
+      "delivery": "own"
+     },
+     {
+      "bite_id": "Xtx0bQYsdp8:g255",
+      "video_id": "Xtx0bQYsdp8",
+      "channel": "سكاي نيوز عربية",
+      "bloc": "arabic",
+      "orientation": "إماراتي",
+      "speaker": "روبرت رابيل",
+      "speaker_original": "Robert Rabil",
+      "speaker_role": "أستاذ العلوم السياسية بجامعة فلوريدا أتلانتيك",
+      "is_host": false,
+      "type": "opinion",
+      "start": 254.6,
+      "end": 272.18,
+      "summary_ar": "يوضح أن الإدارة الأمريكية تفاضل بين التدخل العسكري المباشر والمفاوضات الجارية مع مسؤولين كوبيين.",
+      "setting": "studio",
+      "source_channel": "",
+      "voice": "analyst",
+      "original_of": null,
+      "heard": true,
+      "speaker_proof": "chyron",
+      "audited": true,
+      "on_screen": "most",
+      "delivery": "own"
+     },
+     {
+      "bite_id": "ynejeXPWK6U:g141",
+      "video_id": "ynejeXPWK6U",
+      "channel": "CNN",
+      "bloc": "english",
+      "orientation": "أمريكي ليبرالي",
+      "speaker": "آرون بليك",
+      "speaker_original": "Aaron Blake",
+      "speaker_role": "كبير المراسلين السياسيين في سي إن إن",
+      "is_host": false,
+      "type": "opinion",
+      "start": 141.08,
+      "end": 163.8,
+      "summary_ar": "بليك يرى أن إدارة ترامب تحرص على إبقاء تهديد العملية العسكرية ماثلًا أمام قادة كوبا لدفعهم إلى التراجع.",
+      "setting": "studio",
+      "source_channel": "",
+      "voice": "analyst",
+      "original_of": null,
+      "heard": true,
+      "speaker_proof": "chyron",
+      "audited": true,
+      "on_screen": "most",
+      "delivery": "own"
+     },
+     {
+      "bite_id": "VnWhFpn5Cyo:g100",
+      "video_id": "VnWhFpn5Cyo",
+      "channel": "العربية",
+      "bloc": "arabic",
+      "orientation": "سعودي",
+      "speaker": "حسن الطرزي",
+      "speaker_original": "حسن الطرزي",
+      "speaker_role": "صحفي في شبكة العربية",
+      "is_host": false,
+      "type": "opinion",
+      "start": 100.0,
+      "end": 126.0,
+      "summary_ar": "أوضح الصحفي حسن الطرزي أن واشنطن تتعامل في كوبا مع ملاحقة نظام متعدد الشخصيات بخلاف تركيزها على شخص مادورو في فنزويلا.",
+      "setting": "studio",
+      "source_channel": "",
+      "voice": "analyst",
+      "original_of": null,
+      "heard": null,
+      "speaker_proof": "chyron",
+      "audited": true,
+      "on_screen": "most",
+      "delivery": "own"
+     },
+     {
+      "bite_id": "VnWhFpn5Cyo:g160",
+      "video_id": "VnWhFpn5Cyo",
+      "channel": "العربية",
+      "bloc": "arabic",
+      "orientation": "سعودي",
+      "speaker": "حسن الطرزي",
+      "speaker_original": "حسن الطرزي",
+      "speaker_role": "صحفي في شبكة العربية",
+      "is_host": false,
+      "type": "opinion",
+      "start": 160.0,
+      "end": 179.0,
+      "summary_ar": "أفاد الصحفي حسن الطرزي بعدم وجود اتفاق أو جاهزية في الكونغرس الأمريكي لاعتبار تغيير النظام في كوبا أولوية حالية.",
+      "setting": "studio",
+      "source_channel": "",
+      "voice": "analyst",
+      "original_of": null,
+      "heard": null,
+      "speaker_proof": "chyron",
+      "audited": true,
+      "on_screen": "most",
+      "delivery": "own"
+     },
+     {
+      "bite_id": "VnWhFpn5Cyo:g238",
+      "video_id": "VnWhFpn5Cyo",
+      "channel": "العربية",
+      "bloc": "arabic",
+      "orientation": "سعودي",
+      "speaker": "عبد الجليل مسعي",
+      "speaker_original": "عبد الجليل مسعي",
+      "speaker_role": "صحفي في شبكة العربية",
+      "is_host": false,
+      "type": "fact",
+      "start": 238.0,
+      "end": 253.0,
+      "summary_ar": "أكد الصحفي عبد الجليل مسعي أن كوبا مطوقة مسبقاً بالقواعد والقوات الأمريكية بما فيها قاعدة غوانتانامو داخل الجزيرة.",
+      "setting": "studio",
+      "source_channel": "",
+      "voice": "analyst",
+      "original_of": null,
+      "heard": null,
+      "speaker_proof": "chyron",
+      "audited": true,
+      "on_screen": "most",
+      "delivery": "own"
+     },
+     {
+      "bite_id": "VnWhFpn5Cyo:g457",
+      "video_id": "VnWhFpn5Cyo",
+      "channel": "العربية",
+      "bloc": "arabic",
+      "orientation": "سعودي",
+      "speaker": "عبد الجليل مسعي",
+      "speaker_original": "عبد الجليل مسعي",
+      "speaker_role": "صحفي في شبكة العربية",
+      "is_host": false,
+      "type": "fact",
+      "start": 456.8,
+      "end": 482.1,
+      "summary_ar": "أوضح الصحفي عبد الجليل مسعي أن تعهد واشنطن لموسكو عام 1962 بعدم تغيير سلطة كوبا بالقوة كان سبب تأجيل حسم ملفها لعقود.",
+      "setting": "studio",
+      "source_channel": "",
+      "voice": "analyst",
+      "original_of": null,
+      "heard": true,
+      "speaker_proof": "chyron",
+      "audited": true,
+      "on_screen": "most",
+      "delivery": "own"
+     },
+     {
+      "bite_id": "VnWhFpn5Cyo:g506",
+      "video_id": "VnWhFpn5Cyo",
+      "channel": "العربية",
+      "bloc": "arabic",
+      "orientation": "سعودي",
+      "speaker": "عبادة اللدن",
+      "speaker_original": "عبادة اللدن",
+      "speaker_role": "صحفي في شبكة العربية",
+      "is_host": false,
+      "type": "forecast",
+      "start": 504.34,
+      "end": 520.34,
+      "summary_ar": "توقع الصحفي عبادة اللدن أن يسعى ترامب لحسم ملف كوبا وتسجيله كإنجاز شخصي قبل انتهاء ولايته الرئاسية.",
+      "setting": "studio",
+      "source_channel": "",
+      "voice": "analyst",
+      "original_of": null,
+      "heard": true,
+      "speaker_proof": "chyron",
+      "audited": true,
+      "on_screen": "most",
+      "delivery": "own"
+     },
+     {
+      "bite_id": "VnWhFpn5Cyo:g584",
+      "video_id": "VnWhFpn5Cyo",
+      "channel": "العربية",
+      "bloc": "arabic",
+      "orientation": "سعودي",
+      "speaker": "عبد الجليل مسعي",
+      "speaker_original": "عبد الجليل مسعي",
+      "speaker_role": "صحفي في شبكة العربية",
+      "is_host": false,
+      "type": "opinion",
+      "start": 584.0,
+      "end": 611.0,
+      "summary_ar": "أوضح الصحفي عبد الجليل مسعي أن سيناريو واشنطن تجاه كوبا سيتخذ طابع عملية خاطفة وليس حرباً لتفادي موجات لجوء بحرية ضخمة.",
+      "setting": "studio",
+      "source_channel": "",
+      "voice": "analyst",
+      "original_of": null,
+      "heard": null,
+      "speaker_proof": "chyron",
+      "audited": true,
+      "on_screen": "most",
+      "delivery": "own"
+     },
+     {
+      "bite_id": "bOZDYUIcA-8:g2279",
+      "video_id": "bOZDYUIcA-8",
+      "channel": "CNN",
+      "bloc": "english",
+      "orientation": "أمريكي ليبرالي",
+      "speaker": "كايلي أتوود",
+      "speaker_original": "Kylie Atwood",
+      "speaker_role": "مراسلة شؤون الأمن القومي في شبكة سي إن إن",
+      "is_host": false,
+      "type": "fact",
+      "start": 2279.0,
+      "end": 2300.14,
+      "summary_ar": "كايلي أتوود توضح أن الولايات المتحدة قد لا تحتاج إلى حشد عسكري جديد لتنفيذ عمليتها ضد كوبا لتوفر موارد كافية في المنطقة.",
+      "setting": "studio",
+      "source_channel": "",
+      "voice": "analyst",
+      "original_of": null,
+      "heard": true,
+      "speaker_proof": "chyron",
+      "audited": true,
+      "on_screen": "most",
+      "delivery": "own"
+     },
+     {
+      "bite_id": "bOZDYUIcA-8:g2426",
+      "video_id": "bOZDYUIcA-8",
+      "channel": "CNN",
+      "bloc": "english",
+      "orientation": "أمريكي ليبرالي",
+      "speaker": "جيمس ماركس",
+      "speaker_original": "James \"Spider\" Marks",
+      "speaker_role": "لواء متقاعد في الجيش الأمريكي ومحلل عسكري",
+      "is_host": false,
+      "type": "opinion",
+      "start": 2426.0,
+      "end": 2457.0,
+      "summary_ar": "جيمس ماركس يرجح أن تستهدف العملية الأمريكية المحتملة في كوبا كبار قادة النظام عبر مهمة احتجاز خاطفة تتجاوز قدرات القوات الخاصة وحدها.",
+      "setting": "studio",
+      "source_channel": "",
+      "voice": "analyst",
+      "original_of": null,
+      "heard": null,
+      "speaker_proof": "chyron",
+      "audited": true,
+      "on_screen": "most",
+      "delivery": "own"
+     },
+     {
+      "bite_id": "bOZDYUIcA-8:g2494",
+      "video_id": "bOZDYUIcA-8",
+      "channel": "CNN",
+      "bloc": "english",
+      "orientation": "أمريكي ليبرالي",
+      "speaker": "جيمس ماركس",
+      "speaker_original": "James \"Spider\" Marks",
+      "speaker_role": "لواء متقاعد في الجيش الأمريكي ومحلل عسكري",
+      "is_host": false,
+      "type": "opinion",
+      "start": 2494.0,
+      "end": 2520.0,
+      "summary_ar": "جيمس ماركس يوضح أن الاستراتيجية الأمريكية قد تسعى لتغيير النظام الكوبي مستغلة الكارثة الاقتصادية الحادة التي تعيشها البلاد.",
+      "setting": "studio",
+      "source_channel": "",
+      "voice": "analyst",
+      "original_of": null,
+      "heard": null,
+      "speaker_proof": "chyron",
+      "audited": true,
+      "on_screen": "most",
+      "delivery": "own"
+     },
+     {
+      "bite_id": "bOZDYUIcA-8:g2522",
+      "video_id": "bOZDYUIcA-8",
+      "channel": "CNN",
+      "bloc": "english",
+      "orientation": "أمريكي ليبرالي",
+      "speaker": "جيمس ماركس",
+      "speaker_original": "James \"Spider\" Marks",
+      "speaker_role": "لواء متقاعد في الجيش الأمريكي ومحلل عسكري",
+      "is_host": false,
+      "type": "opinion",
+      "start": 2522.0,
+      "end": 2542.0,
+      "summary_ar": "جيمس ماركس يشير إلى رغبة واشنطن في استباق النفوذ الصيني والروسي في كوبا بالتدخل لحل الكارثة الإنسانية القائمة.",
+      "setting": "studio",
+      "source_channel": "",
+      "voice": "analyst",
+      "original_of": null,
+      "heard": null,
+      "speaker_proof": "chyron",
+      "audited": true,
+      "on_screen": "most",
+      "delivery": "own"
+     },
+     {
+      "bite_id": "YrbsUdAvi7w:g1234",
+      "video_id": "YrbsUdAvi7w",
+      "channel": "العربية",
+      "bloc": "arabic",
+      "orientation": "سعودي",
+      "speaker": "عبادة اللدن",
+      "speaker_original": "Obada Al-Ladan",
+      "speaker_role": "صحفي في شبكة العربية",
+      "is_host": false,
+      "type": "opinion",
+      "start": 1234.02,
+      "end": 1258.56,
+      "summary_ar": "يرى اللدن أن إسقاط النظام الفنزويلي يجعل التدخل الأمريكي ضد كوبا مسألة وقت في ظل غياب أي حليف دولي يحميها.",
+      "setting": "studio",
+      "source_channel": "",
+      "voice": "analyst",
+      "original_of": null,
+      "heard": true,
+      "speaker_proof": "chyron",
+      "audited": true,
+      "on_screen": "partly",
+      "delivery": "own"
+     },
+     {
+      "bite_id": "YrbsUdAvi7w:g1365",
+      "video_id": "YrbsUdAvi7w",
+      "channel": "العربية",
+      "bloc": "arabic",
+      "orientation": "سعودي",
+      "speaker": "حسن الطرزي",
+      "speaker_original": "Hassan Tarzi",
+      "speaker_role": "صحفي في شبكة العربية",
+      "is_host": false,
+      "type": "opinion",
+      "start": 1365.0,
+      "end": 1376.0,
+      "summary_ar": "يعتبر الطرزي تأكيد وزير الخارجية الأمريكي لروسيا بشأن المسار الدبلوماسي مع كوبا نوعًا من التضليل الاستراتيجي.",
+      "setting": "studio",
+      "source_channel": "",
+      "voice": "analyst",
+      "original_of": null,
+      "heard": null,
+      "speaker_proof": "chyron",
+      "audited": true,
+      "on_screen": "most",
+      "delivery": "own"
+     },
+     {
+      "bite_id": "p8AHDNDG-gs:g2840",
+      "video_id": "p8AHDNDG-gs",
+      "channel": "Дождь",
+      "bloc": "russian",
+      "orientation": "معارض في المنفى",
+      "speaker": "يفغيني فيلدمان",
+      "speaker_original": "Евгений Фельдман",
+      "speaker_role": "صحفي",
+      "is_host": false,
+      "type": "opinion",
+      "start": 2840.0,
+      "end": 2856.0,
+      "summary_ar": "يرى يفغيني فيلدمان أن وزير الخارجية الأمريكي ماركو روبيو هو الداعم الأكبر لتنفيذ عملية عسكرية أمريكية محتملة ضد كوبا.",
+      "setting": "studio",
+      "source_channel": "",
+      "voice": "analyst",
+      "original_of": null,
+      "heard": null,
+      "speaker_proof": "chyron",
+      "audited": true,
+      "on_screen": "most",
+      "delivery": "own"
+     },
+     {
+      "bite_id": "ynejeXPWK6U:g12",
+      "video_id": "ynejeXPWK6U",
+      "channel": "CNN",
+      "bloc": "english",
+      "orientation": "أمريكي ليبرالي",
+      "speaker": "دونالد ترامب",
+      "speaker_original": "Donald Trump",
+      "speaker_role": "الرئيس الأمريكي",
+      "is_host": false,
+      "type": "forecast",
+      "start": 11.86,
+      "end": 28.34,
+      "summary_ar": "ترامب يرجح سقوط النظام في كوبا وحدوث تطور دراماتيكي وإيجابي هناك خلال أقل من عامين.",
+      "setting": "external",
+      "source_channel": "",
+      "voice": "actor",
+      "original_of": null,
+      "heard": true,
+      "speaker_proof": "chyron",
+      "audited": true,
+      "on_screen": "most",
+      "delivery": "own"
+     },
+     {
+      "bite_id": "ynejeXPWK6U:g703",
+      "video_id": "ynejeXPWK6U",
+      "channel": "CNN",
+      "bloc": "english",
+      "orientation": "أمريكي ليبرالي",
+      "speaker": "نيكول ماليوتاكيس",
+      "speaker_original": "Nicole Malliotakis",
+      "speaker_role": "عضوة مجلس النواب الأمريكي",
+      "is_host": false,
+      "type": "opinion",
+      "start": 703.24,
+      "end": 733.2,
+      "summary_ar": "ماليوتاكيس تؤيد عملية عسكرية دقيقة لاعتقال قيادات النظام الكوبي على غرار ما جرى في فنزويلا.",
+      "setting": "studio",
+      "source_channel": "",
+      "voice": "actor",
+      "original_of": null,
+      "heard": true,
+      "speaker_proof": "chyron",
+      "audited": true,
+      "on_screen": "most",
+      "delivery": "own"
+     }
+    ],
+    "error": "",
+    "extracted": 28,
+    "cost": {
+     "claude": {
+      "claude-haiku-5-5": 0.0056,
+      "claude-sonnet-5": 0.04873,
+      "claude-opus-5-5": 0.02329
+     },
+     "gemini": 0.7594,
+     "proxy_bytes": 31161244
+    }
+   }
   },
   {
    "id": "35818eaacb0a",
