@@ -1,0 +1,552 @@
+{
+  "id": "058c44758426",
+  "created_at": "2026-12-20T07:31:27.599529+00:00",
+  "status": "pending",
+  "origin": "analysis",
+  "format": "reel",
+  "script_status": "ready",
+  "title": "التخطيط العسكري الأمريكي لعملية محتملة ضد كوبا",
+  "event": "التخطيط العسكري الأمريكي لعملية محتملة ضد كوبا",
+  "tier": 4,
+  "blocs": [
+    "arabic",
+    "english",
+    "russian",
+    "turkish"
+  ],
+  "channels": [
+    "CNN",
+    "SÖZCÜ",
+    "Дождь",
+    "العربية",
+    "سكاي نيوز عربية"
+  ],
+  "agreement": "",
+  "score": 0,
+  "warnings": [
+    "✏️ صيغ السؤال 2 ليتصل بالسياق: كان «هل يُستبعد خيار التدخل العسكري الأمريكي ضد كوبا في ظل المفاوضات الجارية؟» صار «هل يُستبعد الخيار العسكري في ظل هذه المفاوضات؟»",
+    "أول مصدر عند 18.5 ث.",
+    "أول إجابة عند 18.5 ث ضمن الوقت المقبول."
+  ],
+  "run_date": "2026-12-20",
+  "topic_date": "2026-12-20",
+  "arabic": {
+    "post_title": "هل تحضّر واشنطن فعلاً لعملية عسكرية ضد كوبا؟",
+    "urgent": false,
+    "category": "تحليل"
+  },
+  "source": {
+    "link": "",
+    "publishers": [
+      "CNN",
+      "SÖZCÜ",
+      "Дождь",
+      "العربية",
+      "سكاي نيوز عربية"
+    ]
+  },
+  "source_videos": [],
+  "meta_topic_id": "dcf0d5920231",
+  "meta_issue": null,
+  "hook_pick": 3,
+  "cost_qa": {
+    "claude": {
+      "claude-haiku-5-5": 0.0056,
+      "claude-sonnet-5": 0.04873,
+      "claude-opus-5-5": 0.02329
+    },
+    "gemini": 0.7594,
+    "proxy_bytes": 31161244
+  },
+  "editorial_date": "2026-12-20",
+  "editorial_note": "",
+  "clip_audit": {
+    "error": "",
+    "rows": [],
+    "library": 2
+  },
+  "speaker_identities": {
+    "69021f45fb16": {
+      "original": "Kylie Atwood",
+      "arabic": "كايلي أتوود",
+      "source": "chyron",
+      "role": "مراسلة شؤون الأمن القومي في شبكة سي إن إن",
+      "decision": "sound"
+    },
+    "062e378ec89e": {
+      "original": "Robert Rabil",
+      "arabic": "روبرت رابيل",
+      "source": "chyron",
+      "role": "أستاذ العلوم السياسية بجامعة فلوريدا أتلانتيك",
+      "decision": "sound"
+    }
+  },
+  "event_review": {
+    "status": "expected",
+    "sources": [
+      {
+        "video_id": "YrbsUdAvi7w",
+        "channel": "العربية",
+        "published": "2026-12-19T18:03:49Z"
+      }
+    ],
+    "note": ""
+  },
+  "headlines": [
+    "هل تتجنب واشنطن حشدًا عسكريًا جديدًا قبل أي عملية ضد كوبا؟"
+  ],
+  "headline_selected": 0,
+  "script": {
+    "version": 2,
+    "narrator": "female",
+    "title": "هل تتجنب واشنطن حشدًا عسكريًا جديدًا قبل أي عملية ضد كوبا؟",
+    "question": "أي الخيارين يحسم مصير كوبا: ضربة أمريكية أم صفقة مع قادة في هافانا؟",
+    "event": "",
+    "scenes": [
+      {
+        "kind": "title_card",
+        "text": "هل تتجنب واشنطن حشدًا عسكريًا جديدًا قبل أي عملية ضد كوبا؟"
+      },
+      {
+        "kind": "narration",
+        "role": "context",
+        "text": "بعد العملية العسكرية الأمريكية في فنزويلا، تتحدث مصادر عن تحضيرات أمريكية لعملية محتملة ضد كوبا، بالتوازي مع مفاوضات مع مسؤولين كوبيين."
+      },
+      {
+        "kind": "narration",
+        "role": "question",
+        "qrole": "",
+        "q": 0,
+        "text": "ما طبيعة التحضيرات الأمريكية الجارية بشأن كوبا؟"
+      },
+      {
+        "kind": "clip",
+        "point_id": "69021f45fb16",
+        "q": 0,
+        "stance": "",
+        "angle": "",
+        "repeats": false,
+        "video_url": "https://www.youtube.com/watch?v=bOZDYUIcA-8",
+        "start": 2278.0,
+        "end": 2300.1,
+        "speaker_name": "كايلي أتوود",
+        "speaker_role": "مراسلة شؤون الأمن القومي في شبكة سي إن إن",
+        "speaker_verified": true,
+        "speaker_verified_from": "gemini",
+        "speaker_name_latin": "Kylie Atwood",
+        "channel_display": "سي إن إن",
+        "channel_original": "CNN",
+        "quote_arabic": "يجب أن تأخذوا في الحسبان أنه لم يحدث هذا الحشد العسكري في منطقة الكاريبي الذي شهدناه في الفترة التي سبقت العملية العسكرية الأمريكية في فنزويلا. وتفيد المصادر بأنهم قد لا يحتاجون إلى ذلك، إذ توجد هنا موارد عسكرية في القيادة الجنوبية، وفي غوانتانامو، وفي بورتوريكو، يمكنهم الاستفادة منها.",
+        "quote_original": "Now, you have to also consider that there hasn't been this military buildup in the region, in the Caribbean, that we saw in the lead up to the U.S. military operation in Cuba, excuse me, in Venezuela. Sources say that they might not have to do that though, that there are the military resources in Southern Command, in Guantanamo Bay, in Puerto Rico, that they could utilize here.",
+        "language": "en",
+        "video_published": "2026-12-19T13:00:40Z",
+        "relay": "",
+        "relay_source": "",
+        "exclusive": true,
+        "speaker_name_locked": "Kylie Atwood",
+        "speaker_original_only": ""
+      },
+      {
+        "kind": "narration",
+        "role": "question",
+        "qrole": "",
+        "q": 1,
+        "text": "هل يُستبعد الخيار العسكري في ظل هذه المفاوضات؟"
+      },
+      {
+        "kind": "clip",
+        "point_id": "062e378ec89e",
+        "q": 1,
+        "stance": "",
+        "angle": "",
+        "repeats": false,
+        "video_url": "https://www.youtube.com/watch?v=Xtx0bQYsdp8",
+        "start": 253.6,
+        "end": 272.2,
+        "speaker_name": "روبرت رابيل",
+        "speaker_role": "أستاذ العلوم السياسية بجامعة فلوريدا أتلانتيك",
+        "speaker_verified": true,
+        "speaker_verified_from": "gemini",
+        "speaker_name_latin": "Robert Rabil",
+        "channel_display": "سكاي نيوز عربية",
+        "channel_original": "سكاي نيوز عربية",
+        "quote_arabic": "القرار الآن إما بشن هجوم على كوبا وتكرار سيناريو فنزويلا، وإما المضي في المفاوضات؛ فهناك مفاوضات جارية منذ شهرين أو ثلاثة بين الولايات المتحدة الأمريكية وبعض القادة في كوبا.",
+        "quote_original": "عندك هلا اتخاذ القرار والقرار هو تهجمي على كوبا وتعملي مثل فنزويلا أو نجري بالمفاوضات، لأن صار عندك هلا مدة في عندك شهرين ثلاثة عم بيصير مفاوضات بين الولايات المتحدة وبين بعض الزعماء بكوبا.",
+        "language": "ar",
+        "video_published": "2026-12-19T19:00:29Z",
+        "relay": "",
+        "relay_source": "",
+        "exclusive": true,
+        "speaker_name_locked": "Robert Rabil",
+        "speaker_original_only": ""
+      },
+      {
+        "kind": "question",
+        "text": "أي الخيارين يحسم مصير كوبا: ضربة أمريكية أم صفقة مع قادة في هافانا؟"
+      },
+      {
+        "kind": "outro"
+      }
+    ],
+    "trimmed": [],
+    "hook_quote": "قد لا يحتاجون إلى ذلك، إذ توجد هنا موارد عسكرية",
+    "narrator_voices": [
+      {
+        "id": "s7VusoUfleDWGRQNqsF6",
+        "name": "Woman2",
+        "gender": "female"
+      },
+      {
+        "id": "imSStoespHEDicyPMZ3i",
+        "name": "Man2",
+        "gender": "male"
+      }
+    ]
+  },
+  "editor_revision": {
+    "at": "2026-12-20T07:31:38.581135+00:00",
+    "applied": true,
+    "error": null,
+    "before": [
+      {
+        "category": "other",
+        "severity": "high",
+        "location": "h1",
+        "original": "هل تحضّر واشنطن فعلاً لعملية عسكرية ضد كوبا؟",
+        "fix": "",
+        "note": "العنوان (الهوك) مطابق حرفيًا لسؤال السطر [3] ما طبيعة التحضيرات الأمريكية الجارية بشأن كوبا؟ إضافة إلى ذلك، إجابة [4] (كايلي أتوود) لا تثبت أن واشنطن 'تحضّر فعلاً' بل تتحدث عن عدم وجود حشد عسكري جديد وتوفر موارد عسكرية قائمة في المنطقة، وهو أضعف من جزم العنوان. يفضَّل تضييق الهوك إلى ما يسنده المقطع 4 بدل سؤال عام يتكرر مع السطر [3].",
+        "sources": []
+      },
+      {
+        "category": "other",
+        "severity": "low",
+        "location": "body",
+        "original": "ما طبيعة التحضيرات الأمريكية الجارية بشأن كوبا؟",
+        "fix": "",
+        "note": "هذا السؤال التحليلي (سطر 3) يكرر صياغة الهوك h1 تقريبًا من حيث الموضوع (هل/ما طبيعة التحضيرات)، ما يجعل الافتتاح يكرر نفسه؛ يفضَّل توحيد الصياغة أو تمييزها بوضوح بحيث يحيل الهوك إلى زاوية محددة من إجابة [4] (توفر الموارد دون حشد جديد) بدل تكرار عموم السؤال نفسه.",
+        "sources": []
+      },
+      {
+        "category": "other",
+        "severity": "low",
+        "location": "body",
+        "original": "هل يُستبعد الخيار العسكري في ظل هذه المفاوضات؟",
+        "fix": "",
+        "note": "إجابة [6] (رابيل) لا تستبعد ولا تؤكد؛ تعرض الخيارين كقرار مفتوح (إما هجوم وإما مفاوضات) دون ترجيح، فالسؤال بصيغته الحالية يفترض ضمنيًا أن أحد الخيارين قد يُحسم بينما الجواب يكتفي بعرض الاحتمالين معًا، وهذا متسق مع الجواب فعليًا ولا يستدعي تصحيحًا جوهريًا، لكن يُنبَّه إلى أن الصياغة 'يُستبعد' توحي بإجابة حاسمة لم ترد.",
+        "sources": []
+      },
+      {
+        "category": "other",
+        "severity": "low",
+        "location": "body",
+        "original": "أي الخيارين يحسم مصير كوبا: ضربة أمريكية أم صفقة مع قادة في هافانا؟",
+        "fix": "",
+        "note": "سؤال الختام يفترض وجود خيارين حصريين بالفعل (ثنائية ضربة/صفقة)، وهذا مستفاد من كلام رابيل في [6] فقط لا من إجابة أتوود في [4]؛ هو مقبول كسؤال ختامي مفتوح لكنه أقرب لتلخيص رأي متحدث واحد بدل سؤال محايد عن أثر لم يُحسم بعامة الحدث.",
+        "sources": []
+      }
+    ],
+    "unresolved": [
+      {
+        "n": 3,
+        "reason": "السؤال التحليلي في [3] هو مسار محمي بحدود كلمات وسؤال تحليل تجيب عنه المقاطع التالية؛ لا يمكن تعديله دون تكرار العنوان من جديد، وتضييق الهوك وحده (كما طُبّق في h1) يكفي لحل التكرار دون المساس بالسطر [3] الذي يخدم وظيفته كسؤال عام يفتح المجال لإجابتي [4] و[6] معًا."
+      },
+      {
+        "n": 4,
+        "reason": "تعديل سؤال الختام [7] ليخرج عن ثنائية (ضربة/صفقة) المستفادة من رابيل فقط يتطلب صياغة سؤال أثر محايد جديد، لكن لا تتوفر في المصادر المرفقة زاوية أثر غير محسوم غير هذه الثنائية نفسها؛ أي تعديل سيكون تخمينًا غير مسند، لذا أُبقي السطر كما هو مع التنبيه."
+      }
+    ]
+  },
+  "editor_review": {
+    "at": "2026-12-20T07:31:38.581135+00:00",
+    "applied": [],
+    "notes": [
+      {
+        "category": "other",
+        "severity": "low",
+        "location": "body",
+        "original": "هل يُستبعد الخيار العسكري في ظل هذه المفاوضات؟",
+        "fix": "",
+        "note": "إجابة [6] (رابيل) لا تستبعد ولا تؤكد؛ تعرض الخيارين كقرار مفتوح (إما هجوم وإما مفاوضات) دون ترجيح، فالسؤال بصيغته الحالية يفترض ضمنيًا أن أحد الخيارين قد يُحسم بينما الجواب يكتفي بعرض الاحتمالين معًا، وهذا متسق مع الجواب فعليًا ولا يستدعي تصحيحًا جوهريًا، لكن يُنبَّه إلى أن الصياغة 'يُستبعد' توحي بإجابة حاسمة لم ترد.",
+        "sources": []
+      },
+      {
+        "category": "other",
+        "severity": "low",
+        "location": "body",
+        "original": "أي الخيارين يحسم مصير كوبا: ضربة أمريكية أم صفقة مع قادة في هافانا؟",
+        "fix": "",
+        "note": "سؤال الختام يفترض وجود خيارين حصريين بالفعل (ثنائية ضربة/صفقة)، وهذا مستفاد من كلام رابيل في [6] فقط لا من إجابة أتوود في [4]؛ هو مقبول كسؤال ختامي مفتوح لكنه أقرب لتلخيص رأي متحدث واحد بدل سؤال محايد عن أثر لم يُحسم بعامة الحدث.",
+        "sources": []
+      }
+    ],
+    "error": null,
+    "searches": 0,
+    "search_skipped": null,
+    "speaker_unresolved": []
+  },
+  "decision_findings": [
+    {
+      "code": "first_source",
+      "message": "أول مصدر عند 18.5 ث.",
+      "severity": "warning",
+      "seconds": 18.507283,
+      "target": 8.0
+    },
+    {
+      "code": "first_answer",
+      "message": "أول إجابة عند 18.5 ث ضمن الوقت المقبول.",
+      "severity": "warning",
+      "seconds": 18.507283,
+      "target": 15.0,
+      "limit": 25.0
+    }
+  ],
+  "decision_pass": 1,
+  "reel_quote": {
+    "status": "ready",
+    "tried": [
+      {
+        "name": "توماس شيلينغ",
+        "lang": "ar",
+        "reason": "لا صفحة"
+      },
+      {
+        "name": "توماس شيلينغ",
+        "lang": "en",
+        "reason": "طول الاقتباس 60 كلمة خارج الحد"
+      },
+      {
+        "name": "نيكولو مكيافيلli",
+        "lang": "ar",
+        "reason": "لا صفحة"
+      },
+      {
+        "name": "نيكولو مكيافيلli",
+        "lang": "en",
+        "reason": "طول الاقتباس 38 كلمة خارج الحد"
+      },
+      {
+        "name": "ابن خلدون",
+        "lang": "en",
+        "reason": "لم يجد النموذج جملة تناسب"
+      },
+      {
+        "name": "كارل فون كلاوزفيتز",
+        "lang": "ar",
+        "reason": "لا صفحة"
+      },
+      {
+        "name": "كارل فون كلاوزفيتز",
+        "lang": "en",
+        "reason": "طول الاقتباس 78 كلمة خارج الحد"
+      }
+    ],
+    "candidates": 3,
+    "speaker_ar": "ابن خلدون",
+    "speaker_en": "Ibn Khaldun",
+    "url": "https://ar.wikiquote.org/wiki/ابن_خلدون",
+    "why": "تجنّب حشد عسكري ظاهر قبل العملية هو بالضبط الخداع والمفاجأة اللذان يراهما ابن خلدون أنفع وسائل الظفر في الحرب",
+    "quote": "الظفر في الحروب إنما يقع بأمور نفسانية وهمية، وإن كان السلاح والقتال كفيلاً به، لذلك كان الخداع من أنفع ما يستعمل في الحرب ويُظفر به.",
+    "text_ar": "الظفر في الحروب إنما يقع بأمور نفسانية وهمية، وإن كان السلاح والقتال كفيلاً به، لذلك كان الخداع من أنفع ما يستعمل في الحرب ويُظفر به.",
+    "lang": "ar",
+    "fit": 3
+  },
+  "hook_cartoon": {
+    "status": "none",
+    "neutral_retry": true,
+    "scene_error": "استبدل الميزان أو شد الحبل برمزين مستقلين لا يوحيان بغالب ومغلوب.",
+    "cost_usd": 0.0439,
+    "error": "لم يُرسم المشهد: استبدل الميزان أو شد الحبل برمزين مستقلين لا يوحيان بغالب ومغلوب."
+  },
+  "reel_bg": {
+    "url": "https://sana.sy/wp-content/uploads/2026/12/photo_2026-12-19_15-27-57.jpg",
+    "kind": "news_photo",
+    "publisher": "سانا",
+    "shows": "مبنى البنتاغون في واشنطن من الجو، مع الطرق والمواقف المحيطة",
+    "text_checked": true,
+    "judged": true
+  },
+  "hook_candidates": [
+    {
+      "video_id": "Zrts4uje_5k",
+      "title": "U.S. military plans to send troops to Guantanamo Bay in Cuba",
+      "channel": "NBC News",
+      "views": 228893,
+      "duration": 196,
+      "published": "2026-12-16T00:16:50Z",
+      "views_per_hour": 2215.5,
+      "gemini": {
+        "start": 7,
+        "end": 10,
+        "impact": 1,
+        "desc": "مدخل قاعدة معسكر غوانتانامو في كوبا مع رفع الأعلام فوق الجدار والأسلاك الشائكة."
+      }
+    },
+    {
+      "video_id": "m7bTsNqwpw8",
+      "title": "Pentagon to send hundreds of troops to Guantanamo Bay base in Cuba for training, officials say",
+      "channel": "CBS News",
+      "views": 99209,
+      "duration": 157,
+      "published": "2026-12-17T00:02:44Z",
+      "views_per_hour": 1247.2
+    },
+    {
+      "video_id": "Zc_GpqPSJbs",
+      "title": "US military preparing for potential operation in Cuba: Report",
+      "channel": "CNN",
+      "views": 536665,
+      "duration": 564,
+      "published": "2026-12-18T16:57:17Z",
+      "views_per_hour": 13889.2
+    },
+    {
+      "video_id": "RhCMtFKR8Jo",
+      "title": "Could the US military target Cuba?",
+      "channel": "CNN",
+      "views": 261271,
+      "duration": 81,
+      "published": "2026-12-19T03:00:26Z",
+      "views_per_hour": 9139.6
+    }
+  ],
+  "hook_search": {
+    "attempts": [
+      {
+        "broad": false,
+        "window": [
+          "2026-12-18T00:00:00Z",
+          "2026-12-22T00:00:00Z"
+        ],
+        "queries": [
+          {
+            "query": "مواطنون كوبيون في هافانا يتحدثون",
+            "raw": 0,
+            "channel_ok": 0
+          },
+          {
+            "query": "Cuban citizens Havana street daily life",
+            "raw": 30,
+            "channel_ok": 2
+          },
+          {
+            "query": "La Habana calles ciudadanos cubanos",
+            "raw": 5,
+            "channel_ok": 0
+          }
+        ],
+        "duration_ok": 2,
+        "judged_ok": 0,
+        "rejected_channels": [
+          "Cuba Walking Tours",
+          "The World Explained by Leo",
+          "Watch The Hand",
+          "Canada On The Road",
+          "Cuba sin Censura",
+          "AFS TRAVELS",
+          "AixaTravel",
+          "The Marrow"
+        ]
+      },
+      {
+        "broad": true,
+        "window": [
+          "2026-12-16T00:00:00Z",
+          "2026-12-23T00:00:00Z"
+        ],
+        "queries": [
+          {
+            "query": "التخطيط العسكري الأمريكي كوبا",
+            "raw": 30,
+            "channel_ok": 7
+          },
+          {
+            "query": "US military Cuba operation",
+            "raw": 30,
+            "channel_ok": 5
+          },
+          {
+            "query": "Estados Unidos Cuba operación militar",
+            "raw": 30,
+            "channel_ok": 2
+          }
+        ],
+        "duration_ok": 14,
+        "judged_ok": 14,
+        "rejected_channels": [
+          "AlQahera News -  القاهرة الإخبارية",
+          "WPLG Local 10",
+          "RAFIK",
+          "قراءة المشهد",
+          "Mackinder Insights",
+          "Dr. Alfredo Didier, Ex Oficial Naval Geopolítica",
+          "ERM Digital",
+          "Intereconomía News"
+        ]
+      }
+    ],
+    "gemini_vet": {
+      "checked": 4,
+      "ok": 1,
+      "rejected": [
+        {
+          "video_id": "m7bTsNqwpw8",
+          "reason": "لا توجد لقطات ميدانية كاملة الإطار لمدة 3 ثوانٍ متصلة؛ فجميع المشاهد تظهر المذيعة أو المراسلة في الأستوديو أو عبر شاشة منقسمة مع ظهور دائم للمتحدثين."
+        },
+        {
+          "video_id": "Zc_GpqPSJbs",
+          "reason": "الفيديو بالكامل مقتصر على مذيعين ومقابلات مع مراسلين وضيوف عبر شاشات الأستوديو وخرائط ورسوم بيانية، ولا يشتمل على أي لقطات ميدانية حقيقية."
+        },
+        {
+          "video_id": "RhCMtFKR8Jo",
+          "reason": "لا توجد لقطة ميدانية متصلة تبلغ 3 ثوانٍ على الأقل؛ فالفيديو يعتمد على حديث المراسل وصور ثابتة، واللقطات لمدينة هافانا متقطعة وقصيرة جداً مدة كل منها ثانيتان فقط"
+        }
+      ],
+      "errors": 0,
+      "cost": 0.0356
+    },
+    "picked": [
+      "Zrts4uje_5k",
+      "m7bTsNqwpw8",
+      "Zc_GpqPSJbs",
+      "RhCMtFKR8Jo"
+    ]
+  },
+  "broll_plan": [
+    {
+      "scene": 1,
+      "sentence": 0,
+      "text": "بعد العملية العسكرية الأمريكية في فنزويلا، تتحدث مصادر عن تحضيرات أمريكية لعملية محتملة ضد كوبا، بالتوازي مع مفاوضات مع مسؤولين كوبيين.",
+      "visual": "",
+      "map": {
+        "countries": [
+          "فنزويلا",
+          "كوبا"
+        ]
+      }
+    },
+    {
+      "scene": 2,
+      "sentence": 0,
+      "text": "ما طبيعة التحضيرات الأمريكية الجارية بشأن كوبا؟",
+      "visual": ""
+    },
+    {
+      "scene": 4,
+      "sentence": 0,
+      "text": "هل يُستبعد الخيار العسكري في ظل هذه المفاوضات؟",
+      "visual": ""
+    }
+  ],
+  "cost_script": {
+    "claude": {
+      "claude-haiku-5-5": 0.00223,
+      "claude-opus-5": 0.18435,
+      "claude-sonnet-5": 0.40441,
+      "claude-opus-5-5": 0.01046
+    },
+    "gemini": 0.0795
+  },
+  "review_issue": 2254,
+  "stage2_issue": 2254
+}
