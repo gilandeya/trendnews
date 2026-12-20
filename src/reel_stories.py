@@ -1,7 +1,7 @@
 """قارن السرد مع تثبيت المقاطع والشواهد. تبقى البدائل خارج المسودة المنشورة."""
 import re
 
-from . import reel_council, reel_decision, reel_script, reel_standards
+from . import reel_council, reel_decision, reel_script, reel_spoken, reel_standards
 from .meta_original import _fold
 
 
@@ -126,7 +126,7 @@ def score(script, cfg):
                                                   or first > reel_decision.answer_limit(pace))):
         return None
     return (bool(hook & texts[0]), not questions, min(2, anchors), first <= float(pace.get("first_answer_seconds", 15)),
-            bridges, -reel_script.spoken_words_v2(script, cfg))
+            -reel_spoken.friction(script), bridges, -reel_script.spoken_words_v2(script, cfg))
 
 
 def select(script, options, cfg):

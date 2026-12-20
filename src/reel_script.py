@@ -1771,8 +1771,9 @@ def storyboard_lines(draft: dict, cfg: Any, *, visuals: dict[int, list[str]] | N
         evidence, analysis, _ = reel_decision.timings(script, cfg)
     first_evidence = _mmss(evidence) if evidence is not None else "لا يوجد مقتطف"
     first_analysis = _mmss(analysis) if analysis is not None else "لا توجد إجابة"
-    from . import reel_council
+    from . import reel_council, reel_spoken
     return [*reel_council.scope_lines(draft), *reel_council.review_lines(script, scene_durations(script, cfg), cfg),
+            *reel_spoken.reading_lines(draft, cfg),
             "**معاينة ترتيب الريل**", "",
             f"أول مقتطف مصدر **{first_evidence}** · أول إجابة تحليلية **{first_analysis}** · التوقيت تقديري قبل التركيب.", "",
             "| من | المشهد | ما يُسمع أو يُكتب | ما يُرى |", "|---|---|---|---|", *rows, ""]
