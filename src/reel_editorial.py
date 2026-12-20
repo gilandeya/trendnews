@@ -212,7 +212,7 @@ def replace_pending(path, draft, issue_number, cfg):
     local = not review and not draft.get("revision_checked") and reel_revision.flags(draft)
     key = reel_checkpoint.fingerprint(material, cfg)
     if local:
-        key = reel_checkpoint.digest([key, "revision-speaker-proof-v7"])
+        key = reel_checkpoint.digest([key, "revision-context-evidence-v8"])
     if draft.get("repair_stopped") and draft.get("repair_key") == key:
         return draft["repair_stopped"]
     retry = dict(topic, script_redo=int(topic.get("script_redo") or 0) + 1,
