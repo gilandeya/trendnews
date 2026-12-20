@@ -288,6 +288,20 @@ def choose(cands: list[dict], ranks: list[dict] | None, cfg) -> tuple[dict | Non
     return {**cands[best[0] - 1], "fit": best[1], "why": best[2] or cands[best[0] - 1].get("why", "")}, ""
 
 
+def suitable(candidate, script):
+    from .reel_standards import biased_quote
+    from .meta_original import _fold
+    text = candidate.get("text_ar") or ""
+    if biased_quote(text):
+        return False
+    # لا تُلمح المقولة إلى خداع أو تآمر لم يذكره أحد في الشهادات.
+    evidence = _fold(" ".join(s.get("quote_arabic") or "" for s in script.get("scenes", []) if s.get("kind") == "clip"))
+    for term in ("خداع", "خديعه", "مؤامره", "خيانه"):
+        if term in _fold(text) and term not in evidence:
+            return False
+    return True
+
+
 def plan(draft: dict, cfg: Any, client=None) -> dict | None:
     """يقترح اقتباسًا ويحفظه في draft["reel_quote"] ({status: ready|none, speaker_ar, speaker_en, quote, text_ar, lang, url,
     why, fit, tried, candidates}). المرشّحون من صفحات المفكرين المقترحين ومن البحث في نصوص ويكي الاقتباس كله بآلية الحدث (قضية 2007:
@@ -344,8 +358,7 @@ def plan(draft: dict, cfg: Any, client=None) -> dict | None:
                 continue
             cands.append({"speaker_ar": speaker_ar, "speaker_en": speaker_en, "url": url, "why": reason, **ok})
         if draft.get("editorial_date"):
-            from .reel_standards import biased_quote
-            cands = [c for c in cands if not biased_quote(c.get("text_ar"))]
+            cands = [c for c in cands if suitable(c, draft["script"])]
         rec["candidates"] = len(cands)
         best, why = choose(cands, rank(subject, cands, client, cfg) if cands else [], cfg)
         if best:
