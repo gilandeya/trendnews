@@ -29,6 +29,7 @@ from PIL import Image, ImageDraw
 
 from . import imaging, notify, reel_bgtrack, reel_broll, reel_clash, reel_clips, reel_figures, reel_hook_search, reel_map, reel_quality, reel_script, reel_spark, reel_spoken, store, tts
 from . import gemini_speakers as gemini_speakers_mod, reel_director
+from . import reel_cinematic_audio, reel_cinema_window, reel_cinematic
 from .config import MUSIC_DIR, REELS_DIR, load_config
 
 log = logging.getLogger("trendnews.reel_render")
@@ -3301,7 +3302,7 @@ def pick_music(draft: dict, cfg) -> str | None:
     return files[(files.index(last) + 1) % len(files)] if last in files else files[0]
 
 
-def _music_mix(cfg, music: Path, seconds: float, bed_lufs=None) -> tuple[list[str], str]:
+def _music_mix(cfg, music: Path, seconds: float, bed_lufs=None, *, envelope: str = "") -> tuple[list[str], str]:
     """(مدخل المقطوعة، مرشحات الصوت في filter_complex). المرشحات مطابقة للمزج الذي سمعه صاحب المشروع: الموسيقى
     loudnorm إلى bed_lufs بظهور/اختفاء تدريجيين، ومفتاح الضغط الجانبي هو نسخة من الصوت فتنخفض تحت أي كلام، ثم المزج
     فـloudnorm النهائي كما كان. -stream_loop -1 يكرّر المقطوعة إن كان الريل أطول منها، وamix duration=first يقصّ الصوت
@@ -3313,7 +3314,7 @@ def _music_mix(cfg, music: Path, seconds: float, bed_lufs=None) -> tuple[list[st
     start = max(seconds - fade_out, 0.0)
     rate = cfg.path("reel.render.audio_rate", 48000)
     audio = (f"[2:a]aresample={rate},aformat=channel_layouts=stereo,loudnorm=I={bed_lufs}:TP=-3:LRA=11,"
-             f"afade=t=in:d={m['fade_in']},afade=t=out:st={_fmt(start)}:d={m['fade_out']}[music];"
+             f"afade=t=in:d={m['fade_in']},afade=t=out:st={_fmt(start)}:d={m['fade_out']}{envelope}[music];"
              f"[0:a]asplit=2[voice][key];"
              f"[music][key]sidechaincompress=threshold={dk['threshold']}:ratio={dk['ratio']}:attack={dk['attack']}:"
              f"release={dk['release']}:makeup=1[bed];"
@@ -6878,6 +6879,8 @@ def _clip_layers(i: int, scene: dict, clip: dict, cfg, deps: Deps, tmp: Path, sp
     mode = "line" if str(lang or "ar").lower() not in ("ar", "ara", "arabic", "") else "word"
     # Keep foreign-language translations, but leave Arabic voice-only cards free of text.
     quiet_card = bool(clip.get("audio_only")) and mode == "word"
+    if cfg.path("reel.render.cinematic.enabled"):
+        mode = "line"
     if qtext and not quiet_card:
         segs = clip.get("segs") or []
         times = quote_word_times(len(qtext.split()), clip["seconds"], segs, clip.get("wstart", 0.0), cfg, visible_end)
@@ -7682,7 +7685,8 @@ def _panel_scene_once(members: list[tuple[int, dict]], clips: dict, out: Path, c
     on_track = n >= 2 and nar_bg is not None and nar_plan is not None and not panel_tiles(cfg)
     if on_track and cfg.path("reel.render.panel.segment_members", False):
         return _panel_segments(members, clips, out, cfg, deps, tmp, speakers, notes, nar_bg, nar_plan, bg_start, progress)
-    pop = n >= 2 and not on_track
+    cinema = bool(cfg.path("reel.render.cinematic.enabled"))
+    pop = n >= 2 and not on_track and not cinema
     # لوحة n ≥ 2 تبدأ بـintro صامتة تُعرَّف فيها القنوات على البلاطات قبل أي كلام؛ n = 1 بلا مقدمة فتبقى حرفًا كما كانت
     intro = float(cfg.path("reel.render.panel.intro")) if pop else 0.0
     grow = float(cfg.path("reel.render.panel.pop.grow")) if pop else 0.0
@@ -7709,6 +7713,9 @@ def _panel_scene_once(members: list[tuple[int, dict]], clips: dict, out: Path, c
     spark = {k: (reel_spark.spark_times(clips[i]["seconds"], clips[i].get("gate"), cfg) if lux[k] and not steady else None)
              for k, (i, _) in enumerate(members)}
     # عند طرفي اللوحة وحدهما. الوصلة بين ضيفين لها حركة مستقلة بالفعل.
+    if cinema:
+        spark = dict.fromkeys(range(n))
+        lux = dict.fromkeys(range(n), False)
     if blink_active:
         for k, (i, _) in enumerate(members):
             spark[k] = reel_spark.edge_times(float(clips[i]["seconds"]), lead, cfg,
@@ -7759,11 +7766,20 @@ def _panel_scene_once(members: list[tuple[int, dict]], clips: dict, out: Path, c
     cur = "base"
     fidx = []
     spark_fx: list = []
-    border = border_frames(cfg, fw, fh, tmp)
+    reveals = {}
+    border = None if cinema else border_frames(cfg, fw, fh, tmp)
     for k, (i, _) in enumerate(members):
         a, bb = _fmt(starts[k]), _fmt(starts[k] + float(clips[i]["seconds"]))
         fi = add("-i", str(clips[i]["file"]))
         fidx.append(fi)
+        if cinema:
+            seconds = float(clips[i]["seconds"])
+            cur, reveals[k] = reel_cinema_window.window(
+                vg, cur, k, fi, _video_prefix(clips[i]) + prepared[k][1], starts[k], seconds, lay["frame"], cfg)
+            begin = sfx_offset + starts[k]
+            sfx_note(sfx_out or out, begin, "enter", cfg)
+            sfx_note(sfx_out or out, begin + seconds - reveals[k], "exit", cfg)
+            continue
         if not pop and spark[k]:
             pk = members[k - 1] if k else prev
             prev_text = _spark_text(pk[1], clips[pk[0]]) if pk else ""
@@ -7819,7 +7835,9 @@ def _panel_scene_once(members: list[tuple[int, dict]], clips: dict, out: Path, c
                       f"[{cur}][r{k}]overlay=x='{sx}+({fx}-{sx})*{kx}-{bw}*{sx_e}':y='{sy}+({fy}-{sy})*{kx}-{bw}*{sy_e}':"
                       f"enable='between(t,{a},{bb})'[ob{k}]")
             cur = f"ob{k}"
-    slide = float(rcfg.get("band", {}).get("slide_seconds", 0) or 0)
+    if cinema:
+        cur = reel_cinematic.overlay(vg, add, cur, members, clips, starts, lay["frame"], cfg)
+    slide = 0 if cinema else float(rcfg.get("band", {}).get("slide_seconds", 0) or 0)
     for k, (i, _) in enumerate(members):
         a, bb = _fmt(starts[k]), _fmt(starts[k] + float(clips[i]["seconds"]))
         # في الانبثاق لا شريط ولا ترجمة والإطار يتحرك: الطبقات محصورة بين انتهاء الكبر وبدء العودة
@@ -7853,14 +7871,15 @@ def _panel_scene_once(members: list[tuple[int, dict]], clips: dict, out: Path, c
         bi = add("-loop", "1", "-framerate", str(fps), "-i", str(band_png))
         t0 = starts[k] + grow if pop else (starts[k] + lgrow if lux[k] else (lead if k == 0 else starts[k]))
         pos = (f"x='W*pow(1-min(max((t-{_fmt(t0)})/{_fmt(slide)},0),1),3)':y=0" if slide > 0 and not spark[k] and k not in follow else "0:0")
-        vg.append(f"[{bi}:v]fps={fps},format=rgba,setpts=PTS-STARTPTS+{a}/TB[bd{k}];[{cur}][bd{k}]overlay={pos}:{en}[bd{k}o]")
+        fade_band = reel_cinema_window.band_filter(float(clips[i]["seconds"]), reveals[k]) if cinema else ""
+        vg.append(f"[{bi}:v]fps={fps},format=rgba,{fade_band}setpts=PTS-STARTPTS+{a}/TB[bd{k}];[{cur}][bd{k}]overlay={pos}:{en}[bd{k}o]")
         cur = f"bd{k}o"
     for j, (st0, lst) in enumerate(spark_fx):
         xi = add("-f", "concat", "-safe", "0", "-i", str(lst))
         vg.append(f"[{xi}:v]fps={fps},format=rgba,setpts=PTS-STARTPTS+{_fmt(st0)}/TB[sx{j}];[{cur}][sx{j}]overlay=0:0:eof_action=pass[sxo{j}]")
         cur = f"sxo{j}"
     pcfg = lc.get("progress") or {}
-    if progress and (any(lux.values()) or follow) and pcfg.get("enabled"):
+    if not cinema and progress and (any(lux.values()) or follow) and pcfg.get("enabled"):
         dots = _save(frame_progress(cfg, *progress), tmp / f"panel_progress_{members[0][0]}.png")
         di = add("-loop", "1", "-framerate", str(fps), "-i", str(dots))
         vg.append(f"[{di}:v]fps={fps},format=rgba[pg];[{cur}][pg]overlay=0:0[pgo]")
@@ -7875,7 +7894,7 @@ def _panel_scene_once(members: list[tuple[int, dict]], clips: dict, out: Path, c
         ai = _audio_input(add, clips[i]["file"], cfg, fidx[k])
         ag.append(f"[{ai}:a]aresample={rate},aformat=channel_layouts=stereo,"
                   f"{_audio_prefix(clips[i]) or f'atrim=duration={sec},asetpts=PTS-STARTPTS,'}"
-                  f"{_gate_filter(clips[i], cfg)}apad=whole_dur={sec}[am{k}]")
+                  f"{_gate_filter(clips[i], cfg)}{reel_cinematic_audio.speech_edges(float(sec), cfg)}apad=whole_dur={sec}[am{k}]")
     ag.append(("[am_s]" if pop else "") + "".join(f"[am{k}]" for k in range(n)) + f"concat=n={n + (1 if pop else 0)}:v=0:a=1,{_loudnorm(cfg)}[a]")
     deps.run(_base(*inputs, "-filter_complex", ";".join(vg + ag), "-map", "[v]", "-map", "[a]", "-t", _fmt(total),
                    *_enc(rcfg), str(out)))
@@ -7926,6 +7945,8 @@ def _panel_blink(previous: Path, current: Path, previous_seconds: float, out: Pa
 
 
 def _panel_blink_frames(cfg) -> int:
+    if cfg.path("reel.render.cinematic.enabled"):
+        return 0
     lc = lux_cfg(cfg)
     seconds = float(lc.get("blink_seconds", 0) or 0) if lc.get("steady_handoff") else 0.0
     return max(5, round(seconds * float(cfg.path("reel.render.fps")))) if seconds > 0 else 0
@@ -8334,7 +8355,8 @@ def _echo_scene(seq: list[dict], members: list[tuple[int, dict]], clips: dict, o
     for k, x in enumerate(seq):
         clip, sec = clips[x["i"]], _fmt(x["seconds"])
         if x["role"] == "plain":
-            body = (f"{_audio_prefix(clip) or f'atrim=duration={sec},asetpts=PTS-STARTPTS,'}{_gate_filter(clip, cfg)}")
+            body = (f"{_audio_prefix(clip) or f'atrim=duration={sec},asetpts=PTS-STARTPTS,'}{_gate_filter(clip, cfg)}"
+                    f"{reel_cinematic_audio.speech_edges(float(sec), cfg)}")
         else:
             # حواف القطعة تلاشٍ قصير فلا تُسمع طقطقة القطع بين الأم وصداها
             body = (f"atrim=start={_fmt(x['src0'])}:end={_fmt(x['src1'])},asetpts=PTS-STARTPTS,"
@@ -8391,15 +8413,18 @@ def _check_frame_faces(out: Path, spans: list, frame: tuple, members: list, clip
     times = [k / fps for k in range(len(boxes_list or []))]
     t = cfg.path("reel.render.texts")
     for i, a, b in spans:
+        def check(*args):
+            return reel_cinematic.exclude_cutaway(lost_spans(*args), clips[i], cfg)
+
         if clips[i].get("split_screen"):
-            failed = reel_director.recover_shots(clips[i], a, times, boxes_list, frame, cfg, lost_spans)
+            failed = reel_director.recover_shots(clips[i], a, times, boxes_list, frame, cfg, check)
             if failed:
                 clips[i]["lost_shots"] = failed
             continue
         if clips[i].get("audio_only"):
             continue
         idx = [k for k, tk in enumerate(times) if a <= tk <= b]
-        lost = lost_spans([times[k] - a for k in idx], [boxes_list[k] for k in idx], int(frame[2]), int(frame[3]), cfg)
+        lost = check([times[k] - a for k in idx], [boxes_list[k] for k in idx], int(frame[2]), int(frame[3]), cfg)
         if isinstance(clips[i].get("crop"), dict):
             clips[i]["crop"]["frame_check"] = {"samples": len(idx), "lost": lost}
         if lost:
@@ -10442,6 +10467,7 @@ def _assemble(script: dict, clips: dict, cfg, deps: Deps, tmp: Path, voice: str,
               crops: dict | None = None, broll: dict | None = None,
               sources_out: list | None = None, dropped: list | None = None,
               pre_entries: list | None = None, meta: dict | None = None) -> tuple[list[Path], list[str], list[float]]:
+    cfg = reel_cinema_window.profile(cfg)
     cfg = uniform_text_cfg(script, cfg, notes)
     rcfg = cfg.path("reel.render")
     lead = transition_seconds(cfg)
@@ -10552,6 +10578,11 @@ def _assemble(script: dict, clips: dict, cfg, deps: Deps, tmp: Path, voice: str,
         for ch in broll.get("channels", []):
             if ch.casefold() not in (n.casefold() for n in names):
                 names.append(ch)
+    if groups and cfg.path("reel.render.cinematic.enabled") and not budget_over(cfg, "maps", notes):
+        guests = {i: clips[i] for group in groups.values() for i in group
+                  if not script["scenes"][i].get("echo")}
+        reel_cinematic.direct(script, guests, scene_broll, cfg, deps, tmp, notes, meta,
+                              quote_word_times, panel_layout(1, cfg)["frame"])
     track_ctx: dict = {}
     if cont:
         track = None
@@ -10594,7 +10625,7 @@ def _assemble(script: dict, clips: dict, cfg, deps: Deps, tmp: Path, voice: str,
         if i in absorbed:
             continue
         # بداية المشهد في الريل المضموم: كل انتقال يأكل lead (كما يحسب _join)، فالمشهدان المتجاوران يأخذان الخلفية نفسها في التلاشي
-        g = sum(durs) - lead * len(durs)
+        g = sum(durs) - _overlap([*kinds, "panel" if i in groups else kind], cfg)
         if cont_bg is not None:
             nar_t = g
         stage_mark("scene", f"{i} {kind}")
@@ -10717,7 +10748,8 @@ def _assemble(script: dict, clips: dict, cfg, deps: Deps, tmp: Path, voice: str,
         if (meta is not None and scene.get("kind") == "clip" and scene.get("role") != "context"
                 and "analysis_slot" not in meta):
             intro = 0.0
-            if kind == "panel" and not seq and len(members) > 1 and not on_bg:
+            if (kind == "panel" and not seq and len(members) > 1 and not on_bg
+                    and not cfg.path("reel.render.cinematic.enabled")):
                 intro = float(cfg.path("reel.render.panel.intro", 0))
             meta["analysis_slot"] = (len(scene_files), intro)
         scene_files.append(out)
@@ -10819,6 +10851,16 @@ def _require_join_duration(joined: Path, info: dict, cfg, deps: Deps) -> None:
         raise reel_quality.ReelQualityError(f"الضمّ أقصر من المتوقع: {short:.1f} ث بدل {expected:.1f} ث — {detail}")
 
 
+def _overlap(kinds, cfg):
+    """Limit overlap of two independently speaking guests to one video frame."""
+    normal = max(0., transition_seconds(cfg))
+    if not cfg.path("reel.render.cinematic.enabled"):
+        return normal * max(0, len(kinds) - 1)
+    frame = 1 / float(cfg.path("reel.render.fps"))
+    return sum(min(normal, frame) if a == b == "panel" else normal
+               for a, b in zip(kinds, kinds[1:]))
+
+
 def _join(scene_files: list[Path], kinds: list[str], durs: list[float], cfg, deps: Deps, tmp: Path,
           info: dict | None = None) -> Path:
     """يضمّ ملفات المشاهد: بانتقالات xfade/acrossfade بأمر واحد، أو concat -c copy حين لا انتقال (seconds=0 أو مشهد واحد).
@@ -10832,9 +10874,8 @@ def _join(scene_files: list[Path], kinds: list[str], durs: list[float], cfg, dep
     report: list = []
     scene_files, real = _unify_scenes(scene_files, durs, cfg, deps, tmp, report)
     info["scenes"] = report
-    step = max(secs, 0.0) if len(real) > 1 else 0.0
-    info["expected"] = sum(real) - step * max(len(real) - 1, 0)
-    info["starts"] = [sum(real[:k]) - k * step for k in range(len(real))]
+    info["expected"] = sum(real) - _overlap(kinds, cfg)
+    info["starts"] = [sum(real[:k]) - _overlap(kinds[:k+1], cfg) for k in range(len(real))]
     if secs <= 0 or len(scene_files) < 2:
         lst = tmp / "scenes.txt"
         lst.write_text("".join(f"file '{f}'\n" for f in scene_files), encoding="utf-8")
@@ -10844,12 +10885,13 @@ def _join(scene_files: list[Path], kinds: list[str], durs: list[float], cfg, dep
             _require_join_duration(joined, info, cfg, deps)
         return joined
     vparts, aparts = [], []
-    vprev, aprev, acc = "0:v", "0:a", 0.0
+    curves = ":c1=qsin:c2=qsin" if cfg.path("reel.render.cinematic.enabled") else ""
+    vprev, aprev = "0:v", "0:a"
     for k in range(1, len(scene_files)):
-        acc += real[k - 1]
+        overlap = _overlap(kinds[k-1:k+1], cfg)
         kind = _transition_kind(cfg, kinds[k])
-        vparts.append(f"[{vprev}][{k}:v]xfade=transition={kind}:duration={_fmt(secs)}:offset={_fmt(acc - k * secs)}[v{k}]")
-        aparts.append(f"[{aprev}][{k}:a]acrossfade=d={_fmt(secs)}[a{k}]")
+        vparts.append(f"[{vprev}][{k}:v]xfade=transition={kind}:duration={_fmt(overlap)}:offset={_fmt(info['starts'][k])}[v{k}]")
+        aparts.append(f"[{aprev}][{k}:a]acrossfade=d={_fmt(overlap)}{curves}[a{k}]")
         vprev, aprev = f"v{k}", f"a{k}"
     last = len(scene_files) - 1
     inputs = [x for f in scene_files for x in ("-i", str(f))]
@@ -11150,7 +11192,7 @@ RENDER_META_KEYS = (("render_roster", "roster"), ("render_roster_source", "roste
                     ("render_gemini_speakers", "gemini_speakers"), ("render_gemini_errors", "gemini_errors"),
                     ("render_gemini_cost", "gemini_cost"), ("render_bg_track", "bg_track"),
                     ("render_context_rebuild", "context_rebuild"), ("render_library_trusted", "library_trusted"),
-                    ("render_screen_check", "screen_check"))
+                    ("render_screen_check", "screen_check"), ("render_cinematic_inserts", "cinematic_inserts"))
 RENDER_KEYS = tuple(k for k, _ in RENDER_META_KEYS) + ("render_exact_selfcheck", "render_budget", "render_timing", "render_sfx",
                                                        "render_join", "render_answer_start")
 
@@ -11188,6 +11230,9 @@ def _place_file(src: Path, dest: Path) -> None:
 
 def _render(path: Path, draft: dict, cfg, deps: Deps, reels_dir: Path, tmp: Path, dropped: list,
             approx: list, notes: list | None = None) -> dict:
+    # Both assembly and the final logo pass must see the same closing clock.
+    if cfg.path("reel.render.cinematic.enabled") and not pick_music(draft, cfg):
+        cfg = reel_cinematic_audio.quiet_closing(cfg)
     rcfg, scfg = cfg.path("reel.render"), cfg.path("reel.script")
     budget_start(cfg)   # ساعة الميزانية تبدأ مع التركيب نفسه (#1922)
     sfx_reset()
@@ -11287,6 +11332,10 @@ def _render(path: Path, draft: dict, cfg, deps: Deps, reels_dir: Path, tmp: Path
     stage_mark("final")
     sfx_events = sfx_events_pre if sfx_events_pre is not None else sfx_timeline(scene_files, join_info.get("starts") or [])
     adjustments = {"speed": speed} if speed > 1 else {}
+    if cfg.path("reel.render.cinematic.enabled"):
+        sfx_events = reel_cinematic_audio.movement_cues(sfx_events)
+        if join_info.get("starts"):
+            adjustments["music_starts"] = join_info["starts"]
     level = deps.speech_level(joined) if deps.speech_level else None
     if level is not None and level <= -69:
         raise reel_quality.ReelQualityError("مسار الكلام صامت قبل إضافة الموسيقى")
@@ -11357,8 +11406,8 @@ def _outro_start(kinds: list[str], durs: list[float], cfg) -> float | None:
     if kinds[-1] == "closing":
         # الشعار ينزل عند plan[logo] من بداية مشهد الختام لا عند انتهاء انتقاله (Issue #1602)؛ بدايته في المجمَّع = مجموع ما قبله
         # ناقص الانتقالات كلها
-        return sum(durs[:-1]) - transition_seconds(cfg) * (len(kinds) - 1) + closing_logo_offset(durs[-1], cfg)
-    return sum(durs[:-1]) - transition_seconds(cfg) * (len(kinds) - 2)
+        return sum(durs[:-1]) - _overlap(kinds, cfg) + closing_logo_offset(durs[-1], cfg)
+    return sum(durs[:-1]) - _overlap(kinds[:-1], cfg)
 
 
 def shine_frames(cfg, logo: Path, tmp: Path) -> list[tuple[Path, float]]:
@@ -11463,6 +11512,9 @@ def sfx_audio(events: list[tuple[float, str]], first_index: int, cfg, src: str =
         times = [t for t, e in used if e == effect]
         inputs += ["-i", str(files[effect])]
         base = f"[{idx}:a]aresample={rate},aformat=channel_layouts=stereo,volume={_fmt(float(vols.get(effect, -12)))}dB"
+        if cfg.path("reel.render.cinematic.enabled"):
+            # Roll off the bright sweep and lower the configured movement level.
+            base += ",lowpass=f=900:p=2,volume=-7dB"
         names = [f"x{idx}_{j}" for j in range(len(times))]
         parts.append(base + (f",asplit={len(times)}" + "".join(f"[{n}]" for n in names) if len(times) > 1 else f"[{names[0]}]"))
         for n, t in zip(names, times):
@@ -11476,7 +11528,7 @@ def sfx_audio(events: list[tuple[float, str]], first_index: int, cfg, src: str =
 
 def _final_pass(joined: Path, final: Path, kinds: list[str], durs: list[float], cfg, deps: Deps, tmp: Path,
                 draft: dict, sfx: list | None = None, speed: float = 1.0,
-                bed_lufs: float | None = None) -> str | None:
+                bed_lufs: float | None = None, music_starts: list[float] | None = None) -> str | None:
     """التمريرة الأخيرة (الشعار والموسيقى) مستخرجة من _render لتُختبر وحدها (Issue #1592، R5h). تمرّر outro_start إلى
     logo_state/_logo_exprs: عند الختام ينتقل الشعار من الزاوية إلى موضع عبارة «تابعوا الموجز» المحذوفة بتيار مدخل ثانٍ
     للشعار مزاح زمنيًا (setpts) ومكرَّر آخر إطاره (eof_action=repeat) فيثبت إلى النهاية."""
@@ -11564,8 +11616,9 @@ def _final_pass(joined: Path, final: Path, kinds: list[str], durs: list[float], 
     tempo = f",atempo={speed:.8f}" if speed > 1 else ""
     if music:
         # المدة المقيسة للمجمَّع تحدد بداية الاختفاء التدريجي؛ فشل القياس ← مجموع المدد ناقص الانتقالات
-        seconds = deps.probe(joined) or (sum(durs) - transition_seconds(cfg) * max(len(durs) - 1, 0))
-        music_in, audio_f = _music_mix(cfg, Path(MUSIC_DIR) / music, float(seconds), bed_lufs)
+        seconds = deps.probe(joined) or (sum(durs) - _overlap(kinds, cfg))
+        envelope = reel_cinematic_audio.music_envelope(kinds, music_starts or []) if cfg.path("reel.render.cinematic.enabled") else ""
+        music_in, audio_f = _music_mix(cfg, Path(MUSIC_DIR) / music, float(seconds), bed_lufs, envelope=envelope)
         pre = ["-i", str(joined), *logo_in, "-i", str(logo), *music_in, *logo_static, *outro_in, *shine_in]
         # المؤثرات تُمزج في صوت الريل قبل الموسيقى، فيخفض الضغط الجانبي الموسيقى تحتها كما تحت الكلام
         sfx_in, sfx_f = sfx_audio(sfx or [], pre.count("-i"), cfg)

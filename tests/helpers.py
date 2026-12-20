@@ -69,6 +69,7 @@ def load_config(path=None):
     # المشاهد وأوامرها ونداءاتها في اختبارات قديمة؛ test_reel_notes_0912 يعيدها
     rr = cfg.get("reel") if isinstance(cfg.get("reel"), dict) else {}
     if isinstance(rr.get("render"), dict):
+        rr["render"]["cinematic"] = {"enabled": False}  # legacy render fixtures
         rr["render"]["speech_hold"] = 0
         for key in ("language_guard", "screen_check"):
             if isinstance(rr["render"].get(key), dict):
