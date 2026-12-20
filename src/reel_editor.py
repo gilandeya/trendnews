@@ -8,7 +8,7 @@ from __future__ import annotations
 from datetime import datetime
 from typing import Any
 
-from . import editor, reel_council, reel_identity, reel_script
+from . import editor, reel_council, reel_identity, reel_script, reel_spoken
 
 
 def _create(client, **kwargs):
@@ -63,6 +63,7 @@ class ReelAdapter(editor.Adapter):
             lines.append("الأسماء الأجنبية في شريط التعريف من المصدر نفسه. عند غياب تعريب موثوق يجوز عرض الأصل مع "
                          "الصفة العربية. لا تخمن تهجئة أو تُعد تعذّر التعريب وحده عيبًا في الهوية. استخدم الصفة في السرد.")
         if reel_script.is_v2(script):
+            lines.append(reel_spoken.STYLE)
             lines.extend(reel_council.scope_lines(draft))
             if draft.get("editorial_date"):
                 lines.append("صحّح مباشرة أي سؤال يطلب حسمًا لا تقدمه الإجابة. فرّق بين القدرة والنية. "

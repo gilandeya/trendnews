@@ -27,7 +27,7 @@ from typing import Any, Callable
 
 from PIL import Image, ImageDraw
 
-from . import imaging, notify, reel_bgtrack, reel_broll, reel_clash, reel_clips, reel_figures, reel_hook_search, reel_map, reel_quality, reel_script, reel_spark, store, tts
+from . import imaging, notify, reel_bgtrack, reel_broll, reel_clash, reel_clips, reel_figures, reel_hook_search, reel_map, reel_quality, reel_script, reel_spark, reel_spoken, store, tts
 from . import gemini_speakers as gemini_speakers_mod, reel_director
 from .config import MUSIC_DIR, REELS_DIR, load_config
 
@@ -1613,6 +1613,7 @@ class Deps:
     # تشكيل كل عَلَم كما عرفه الريل أول مرة (21/11: «الحديدة» شُكّلت مختلفة بين مشهدين): {العلم بلا تشكيل: كلماته مشكولة}
     word_forms: dict = field(default_factory=dict)
     speaker_names: tuple = ()
+    speech_context: dict = field(default_factory=dict)
     # (ملف المقطع، نِسب العيّنات) ← (عرض المصدر، ارتفاعه، مراكز أكبر وجه أفقيًا لكل لقطة فيها وجه)
     faces: Callable[[Any, list], tuple[int, int, list[float]]] | None = None
     # (ملف المقطع، cfg) ← (عرض المصدر، ارتفاعه، إطارات رمادية، صناديق كل وجه في كل إطار) لاختيار الوجه المتكلم (Issue #1427)؛
@@ -4596,7 +4597,9 @@ def _speech(text: str, voice: str, cfg, deps: Deps, tmp: Path, tag: str) -> tupl
             seen.extend(p for p in used if p not in seen)
         if session is not None and hasattr(session, "context"):
             # كل جملة نداء مستقل (لقياس مدتها)، فتُعطى جارتيها كي لا تُقرأ كل جملة كأنها نص وحدها (21/11)
-            session.context = (lines[k - 1][0] if k else "", lines[k + 1][0] if k + 1 < len(lines) else "")
+            before, after = getattr(deps, "speech_context", {}).get(tag, ("", ""))
+            session.context = (lines[k - 1][0] if k else before,
+                               lines[k + 1][0] if k + 1 < len(lines) else after)
         res = deps.synthesize(spoken, voice)
         if not res.get("ok"):
             raise RuntimeError("تعذّر توليد الصوت: " + str(res.get("error") or res.get("skipped") or "?")[:120])
@@ -6252,12 +6255,7 @@ def fog_layer(cfg) -> Image.Image:
 def closing_question_text(q: str, cfg) -> str:
     """نص سؤال الختام المعروض والمقروء معًا: تُحذف واو العطف من أوله إن تبعتها مباشرةً إحدى أدوات reel.closing.question_words،
     لأن السؤال يأتي بعد «برأيك..» فلا معطوف عليه. كلمة تبدأ بالواو ولا تعقبها أداة كاملة («وزير») لا تُمسّ."""
-    from . import reel_council
-    text = reel_council.clean_closing(str(q or ""))
-    words = list(cfg.path("reel.closing.question_words", []) or [])
-    if text.startswith("و") and text[1:].split(" ", 1)[0].rstrip("؟?،,.!") in words:
-        return text[1:]
-    return text
+    return reel_spoken.closing_question_text(q, cfg)
 
 
 def closing_plan(question_seconds: float, cfg, lead: float, label_seconds: float = 0.0) -> dict:
@@ -10474,6 +10472,9 @@ def _assemble(script: dict, clips: dict, cfg, deps: Deps, tmp: Path, voice: str,
     hooks = [x for x in order if x[1].get("kind") == "title_card"][:1]
     hook_idx = hooks[0][0] if hooks else None
     order = hooks + [x for x in order if x[0] != hook_idx]
+    deps.speech_context = (reel_spoken.neighbours(script, order, cfg)
+                           if (draft or {}).get("editorial_date") and cfg.path("reel.tts.elevenlabs.sentence_context")
+                           else {})
     # لوحات إجابات السؤال (P2c-1، سيناريو v2 وحده): مقاطع q الواحد مشهد واحد؛ كل فهرس مقطع في run يُتخطى ما عدا أول الحاضرين
     groups = _panel_groups(order, script, clips)
     panel_skip = {i for run in _iter_runs(order) for i in run} if reel_script.is_v2(script) else set()

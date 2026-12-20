@@ -3,7 +3,7 @@ from copy import deepcopy
 import json
 import re
 
-from . import costs, llm, meta_qa, meta_topics, reel_checkpoint, reel_council, reel_decision, reel_script
+from . import costs, llm, meta_qa, meta_topics, reel_checkpoint, reel_council, reel_decision, reel_script, reel_spoken
 from .meta_original import _fold
 
 RULES = (
@@ -94,7 +94,8 @@ def _ask(cfg, client, model, prompt, data, name, properties, *, retry=False):
         limit = min(4096, int(cfg.path("reel.script.v2.max_tokens_retry", 7000)))
     tool = dict(name=name, description=prompt, input_schema=dict(
         type="object", properties=properties, required=list(properties), additionalProperties=False))
-    resp = llm.create(client, cfg=cfg, model=model, max_tokens=limit, system=RULES + " " + prompt,
+    style = "" if name == "verify_lines" else reel_spoken.STYLE
+    resp = llm.create(client, cfg=cfg, model=model, max_tokens=limit, system=" ".join((RULES, style, prompt)),
                       tools=[tool], tool_choice=dict(type="tool", name=name),
                       messages=[dict(role="user", content=json.dumps(data, ensure_ascii=False))])
     if getattr(resp, "stop_reason", "") == "max_tokens":
