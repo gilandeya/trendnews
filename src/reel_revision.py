@@ -146,6 +146,30 @@ def _merge_edits(base, patch):
     return [e for e in base if e["n"] not in changed] + patch
 
 
+def _lost_context_guard(before, after):
+    # لا يكفي بقاء عدد الكلمات. لا تحذف النفي أو الاحتمال أو الشرط لتلبية الحد.
+    groups = (r"لم|لن|لا|ليس[توا]*|دون|غير|نفي|ينفي", r"اذا|ان كان|ما لم|بشرط|في حال",
+              r"قد|ربما|يحتمل|محتمل[هة]?|احتمال|يمكن|من المرجح")
+    for group in groups:
+        pattern = rf"\b[وف]?(?:{group})\b"
+        if re.search(pattern, _fold(before)) and not re.search(pattern, _fold(after)):
+            return True
+    return False
+
+
+def _context_limit(scenes, cfg):
+    clips = sum(s.get("kind") == "clip" and s.get("role") == "context" for s in scenes)
+    return int(cfg.path("reel.script.v2.context_max_words", 25)) + clips * int(
+        cfg.path("youtube.meta_topics.script.words_per_context_clip", 0) or 0)
+
+
+def _remaining_context(scenes, base, line, cfg):
+    saved = {e["n"]: e["text"] for e in base}
+    used = sum(len(saved.get(i, s.get("text", "")).split()) for i, s in enumerate(scenes, 1)
+               if i != line and s.get("kind") == "narration" and s.get("role") == "context")
+    return _context_limit(scenes, cfg) - used
+
+
 def _apply(draft, changes, allowed, cfg):
     result = deepcopy(draft)
     script = result["script"]
@@ -186,6 +210,8 @@ def _apply(draft, changes, allowed, cfg):
             if fitting or (n in seen and required):
                 original = source.get("text") or ""
                 revised = script["scenes"][n - 1]["text"]
+                if n in seen and _lost_context_guard(original, revised):
+                    raise RevisionStop(f"أعد النفي أو الشرط أو الاحتمال في السطر [{n}].")
                 missing = _lost_limits(original, revised)
                 if missing:
                     raise MissingLimit(n, missing)
@@ -201,9 +227,7 @@ def _apply(draft, changes, allowed, cfg):
                      if row.get("kind") == "narration" and row.get("role") == "context"]
     changed = [i for i in context_lines if i in seen]
     if changed:
-        clips = sum(row.get("kind") == "clip" and row.get("role") == "context" for row in script["scenes"])
-        limit = int(cfg.path("reel.script.v2.context_max_words", 25)) + clips * int(
-            cfg.path("youtube.meta_topics.script.words_per_context_clip", 0) or 0)
+        limit = _context_limit(script["scenes"], cfg)
         count = sum(len(script["scenes"][i - 1]["text"].split()) for i in context_lines)
         if count > limit:
             line = max(changed, key=lambda i: len(script["scenes"][i - 1]["text"].split()))
@@ -471,6 +495,62 @@ def _resume_scope(old, script, allowed, proof_key):
                 feedback=dict(reason="راجع جملة السياق وحدها أمام الشواهد الإضافية. انسب التوقع إلى مصدره ولا تجزم بقرار."))
 
 
+def _recover_context(state, draft, allowed, cfg):
+    """فرصة واحدة لسياق تجاوز الحد قبل التحكيم. لا تُفتح جولة جديدة بعد رفض المحكّم."""
+    n = state.get("scope_line")
+    turn = state.get("round", 0)
+    calls = state.get("calls", {})
+    if (not n or n not in allowed or not state.get("over_limit") or state.get("context_fit")
+            or state.get("approved") or "edits" in state or turn != _rounds(state)
+            or not calls.get(f"{turn - 1}edit") or calls.get(f"{turn - 1}judge")):
+        return False
+    previous = (state.get("feedback") or {}).get("previous")
+    try:
+        _apply(draft, previous, allowed, cfg)
+    except WordLimit as exc:
+        if exc.context and exc.line == n:
+            state["context_fit"] = True
+            return True
+    except ValueError:
+        pass
+    return False
+
+
+def _context_edit(ask, model, data, draft, base, allowed, n, cfg):
+    scenes = draft["script"]["scenes"]
+    left = _remaining_context(scenes, base, n, cfg)
+    if left < 1:
+        raise RevisionStop("استنفدت جمل السياق الأخرى حد الكلمات. بقيت المقاطع محفوظة.")
+    target = max(1, left - 4)
+    prompt = (f"حرّر سطر السياق [{n}] وحده. الحد الصارم {left} كلمة محسوبة بالمسافات. استهدف {target} كلمة. "
+              "أعد جملة مكتملة في text وبديلًا أقصر في short. دون مقدمة أو تعداد. "
+              "اقرأ الوصف كاملًا واعزل الخبر المعني. انسب المعلومة باختصار دون تعداد المصادر. "
+              "عرّف الحدث ولا تستبق تفاصيل التحليل. لا تحوّل الاحتمال إلى قرار. احفظ النفي والشرط والقيود والأرقام.")
+    request = dict(data, must_change=[n], allowed={n: allowed[n]}, max_words={n: left})
+    proposal = ask("edit", model, prompt, request, "repair_context",
+                   dict(text=dict(type="string"), short=dict(type="string")))
+    if not isinstance(proposal, dict):
+        raise RevisionStop("لم يكتمل تصحيح جملة السياق.")
+    fallback = None
+    for field in ("text", "short"):
+        text = proposal.get(field)
+        if not isinstance(text, str) or not text.strip():
+            continue
+        changes = [dict(n=n, text=text)]
+        if fallback is None or len(text.split()) > left:
+            fallback = changes
+        try:
+            _apply(draft, _merge_edits(base, changes), allowed, cfg)
+        except ValueError:
+            continue
+        else:
+            return changes
+    if fallback is not None:
+        # مرّر المقترح إلى مسار تسجيل الفشل المعتاد، فلا يُدفع ثمنه مرة أخرى.
+        return fallback
+    raise RevisionStop("لم يكتمل تصحيح جملة السياق.")
+
+
 def correct(draft, cfg, client=None, rows=None, *, runtime=None):
     """نداء تحرير محدود ثم تحكيم مستقل. لا تعاد محاولة مدفوعة لمجرد إعادة تسليم القضية."""
     allowed = flags(draft)
@@ -602,7 +682,9 @@ def correct(draft, cfg, client=None, rows=None, *, runtime=None):
     prior_cost = costs.merge(*(row.get("cost") for row in state.get("expenses", [])))
     while not state.get("approved"):
         identity_retry = False
-        budget = _rounds(state) + int(bool(state.get("restore_line")))
+        if not runtime and _recover_context(state, draft, allowed, cfg):
+            journal.save()
+        budget = _rounds(state) + int(bool(state.get("restore_line"))) + int(bool(state.get("context_fit")))
         if state.get("round", 0) >= budget and state.get("source_pass") != state.get("round", 0):
             if proofs and state.get("base_edits") and not state.get("identity_attempt"):
                 saved = _apply(draft, state["base_edits"], allowed, cfg)
@@ -627,15 +709,7 @@ def correct(draft, cfg, client=None, rows=None, *, runtime=None):
                            "إن كان الهوك في allowed فقارن ثلاث صيغ وأعد الأقوى فقط مع شرح موجز للسياق. "
                            "لا تعدل خارج allowed. التزم بحدود max_words. لا تغير أقوال الضيوف.")
             if state.get("scope_line"):
-                n = state["scope_line"]
-                prompt = ("استعد base_edits كما هي وحرّر سطر السياق المحدد وحده. اقرأ كل الوصف فقد يجمع أخبارًا. "
-                          "انسب التخطيط إلى مصدره. فرّق بين رأي الضيف والحدث والتوقع، ولا تجعل الاستعداد قرارًا. "
-                          "أعد السطر كاملًا دون مقدمة، والتزم بالحد والقيود والأرقام.")
-                proposal = ask_once("edit", model, prompt, dict(data, must_change=[n], allowed={n: allowed[n]}),
-                                    "repair_context", dict(text=dict(type="string")))
-                if not isinstance(proposal, dict) or not isinstance(proposal.get("text"), str):
-                    raise RevisionStop("لم يكتمل تصحيح جملة السياق.")
-                changes = [dict(n=n, text=proposal["text"])]
+                changes = _context_edit(ask_once, model, data, draft, base, allowed, state["scope_line"], cfg)
             elif runtime:
                 prompt = (f"اختصر السرد كله من {runtime['current']} كلمة منطوقة إلى نحو {runtime['target']}، "
                           f"والسقف {runtime['maximum']} كلمة تشمل الهوك والسياق والأسئلة والختام معًا. "
