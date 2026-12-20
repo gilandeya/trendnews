@@ -1183,11 +1183,21 @@ def validate_v2(script: dict, valid: list[dict], cfg: Any) -> list[str]:
     # 3) الأسئلة وأدوارها
     qs = [s for s in scenes if s.get("kind") == "narration" and s.get("role") == "question"]
     qn = int(_v2(cfg, "max_questions", 3))
-    if not 1 <= len(qs) <= qn:
+    arc = script.get("story_arc") and not qs and scenes and scenes[0].get("hook_q") is not None
+    if arc:
+        from . import reel_council
+        out.extend(reel_council.story_problems(script))
+        links = [s for s in scenes if s.get("role") == "bridge"]
+        groups = [scenes[0]["hook_q"], *(s.get("q") for s in links)]
+        actual = [s.get("q") for _, s in reel_council.answer_scenes(script)]
+        if len(groups) > qn or list(dict.fromkeys(actual)) != groups:
+            out.append("تسلسل الشهادات لا يطابق وصلات القصة")
+        qs = [dict(q=groups[0], text=main), *links]
+    elif not 1 <= len(qs) <= qn:
         out.append(f"عدد الأسئلة {len(qs)} والمسموح من 1 إلى {qn}")
     order = list(_v2(cfg, "question_roles", ["core", "why_now", "where_next"]))
-    roles = [q.get("qrole") for q in qs]
-    if qs and roles[0] != "core":
+    roles = [] if arc else [q.get("qrole") for q in qs]
+    if roles and roles[0] != "core":
         out.append(f"أول سؤال يجب أن يكون core لا «{roles[0]}»")
     if len(set(roles)) != len(roles):
         out.append("دور سؤال مكرر")
@@ -1202,9 +1212,11 @@ def validate_v2(script: dict, valid: list[dict], cfg: Any) -> list[str]:
         if not t.strip():
             out.append(f"السؤال {n} فارغ")
             continue
+        if arc and n == 1:
+            continue
         if _words(t) > qmax:
             out.append(f"السؤال {n} أطول من {qmax} كلمات ({_words(t)})")
-        if not _ends_q(t):
+        if not arc and not _ends_q(t):
             out.append(f"السؤال {n} لا يُختم بـ«؟»")
     for text in [q.get("text", "") for q in qs] + [ctx]:
         if any(p.search(text) for p in banned):
@@ -1236,7 +1248,7 @@ def validate_v2(script: dict, valid: list[dict], cfg: Any) -> list[str]:
         if dup:
             out.append(f"إجابة تكرر زاوية سابقة في سؤال «{q.get('text', '')}»")
     # 6) السؤال الأول: طيف من متحدثَين مختلفَين إن أمكن
-    if qs and len({_speaker_identity(c) for c in valid}) >= 2:
+    if qs and not arc and len({_speaker_identity(c) for c in valid}) >= 2:
         first = [by_id[s["point_id"]] for s in clips if s.get("q") == qs[0].get("q") and s.get("point_id") in by_id]
         if len({_speaker_identity(c) for c in first}) < 2:
             out.append("السؤال الأول (core) يحتاج إجابتين على الأقل من متحدثَين مختلفَين")
@@ -1735,7 +1747,7 @@ def storyboard_lines(draft: dict, cfg: Any, *, visuals: dict[int, list[str]] | N
             if url := video_link(scene):
                 source = f" · [المصدر]({url})"
         elif kind == "narration":
-            label = {"opening": "تمهيد", "context": "سياق", "question": "سؤال التحليل", "quote": "اقتباس"}.get(role, "راوٍ")
+            label = {"opening": "تمهيد", "context": "سياق", "question": "سؤال التحليل", "bridge": "وصلة سردية", "quote": "اقتباس"}.get(role, "راوٍ")
             heard = text
             planned = list(dict.fromkeys(visuals.get(i, [])))
             seen = "بطاقة السؤال" if role == "question" else ("مقترح: " + "، ".join(planned[:2]) if planned else "الخلفية المعتمدة")
