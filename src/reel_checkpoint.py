@@ -30,7 +30,7 @@ def material_key(topic, day, priv):
 
 
 def fingerprint(material, cfg):
-    return digest([POLICY, 'runtime-budget-v2', material, cfg.path("reel.script"), cfg.path("reel.identity"),
+    return digest([POLICY, 'story-selection-v1', material, cfg.path("reel.script"), cfg.path("reel.identity"),
                    cfg.path("youtube.meta_topics.script"), cfg.path("editor.path_overrides.reel")])
 
 

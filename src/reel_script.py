@@ -2297,6 +2297,14 @@ def _write_for_draft(draft: dict, topic: dict, member_points: list[dict], articl
         script, reason = builder(valid, narrator, info)
     else:
         script, reason = write_script(topic, article_text, valid, narrator, cfg, client, member_points=member_points, info=info)
+    event = draft.get("event_review") or {}
+    alternatives = event.pop("_alternatives", None)
+    if script and alternatives is not None and topic.get("auto_editorial") and not event.get("note"):
+        from . import reel_stories
+        script = reel_stories.select(script, alternatives, cfg)
+        if script.get("story_selection"):
+            event.pop("compared", None)
+            info["headlines"] = [script["title"]]
     if info.get("attempts"):
         draft["script_attempts"] = info["attempts"]  # أسباب كل محاولة رُفضت (Q8): تظهر للمراجع عند الفشل
     if info.get("raw"):
