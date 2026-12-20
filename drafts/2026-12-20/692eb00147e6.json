@@ -251,7 +251,8 @@
     "publisher": "سانا",
     "shows": "مبنى البنتاغون في واشنطن من الجو، مع الطرق والمواقف المحيطة",
     "text_checked": true,
-    "judged": true
+    "judged": true,
+    "layout": "A"
   },
   "hook_candidates": [
     {
@@ -394,10 +395,7 @@
       "cost": 0.0356
     },
     "picked": [
-      "Zrts4uje_5k",
-      "m7bTsNqwpw8",
-      "Zc_GpqPSJbs",
-      "RhCMtFKR8Jo"
+      "Zrts4uje_5k"
     ]
   },
   "broll_plan": [
@@ -486,12 +484,11 @@
   },
   "review_issue": 2258,
   "stage2_issue": 2258,
-  "render_status": "failed",
+  "render_status": "rendered",
   "approved_script_at": "2026-12-20T09:10:29.823547+00:00",
   "hook_picked": 0,
-  "render_error": "بقي 1 مقطعًا من 2 بعد الحذف والأدنى المطلوب 2",
   "render_timing": {
-    "minutes": 20.2,
+    "minutes": 17.7,
     "stages": [
       [
         "clips",
@@ -499,632 +496,956 @@
       ],
       [
         "clip 3 سي إن إن",
-        0.3
+        0.1
       ],
       [
         "clip 5 سكاي نيوز عربية",
-        18.2
+        1.0
+      ],
+      [
+        "background",
+        1.1
+      ],
+      [
+        "hook_scan",
+        1.1
+      ],
+      [
+        "broll",
+        1.1
+      ],
+      [
+        "assemble",
+        10.2
+      ],
+      [
+        "speakers",
+        10.2
+      ],
+      [
+        "maps",
+        10.8
+      ],
+      [
+        "figures",
+        11.2
+      ],
+      [
+        "scene 0 title_card",
+        14.9
+      ],
+      [
+        "scene 1 narration",
+        15.1
+      ],
+      [
+        "scene 2 narration",
+        15.3
+      ],
+      [
+        "scene 3 clip",
+        15.3
+      ],
+      [
+        "scene 4 narration",
+        16.0
+      ],
+      [
+        "scene 5 clip",
+        16.1
+      ],
+      [
+        "scene 6 question",
+        16.6
+      ],
+      [
+        "join",
+        16.9
+      ],
+      [
+        "final",
+        17.3
+      ],
+      [
+        "quality",
+        17.6
+      ],
+      [
+        "gif",
+        17.7
       ]
     ],
-    "left_minutes": 32.3,
+    "left_minutes": 20.2,
     "resources": {
-      "min_mem_free_mb": 13536,
-      "min_disk_free_mb": 81813,
+      "min_mem_free_mb": 8511,
+      "min_disk_free_mb": 85021,
       "last": {
-        "mem_free_mb": 14062,
-        "mem_used_mb": 1921,
+        "mem_free_mb": 13762,
+        "mem_used_mb": 1939,
         "swap_used_mb": 0,
-        "proc_rss_mb": 865,
-        "ffmpeg_rss_mb": 227,
-        "disk_free_mb": 81813,
-        "stage": "clip",
-        "minute": 20.0
+        "proc_rss_mb": 1107,
+        "disk_free_mb": 85251,
+        "stage": "gif",
+        "minute": 17.7
       },
       "samples": [
         {
-          "mem_free_mb": 14248,
-          "mem_used_mb": 1735,
+          "mem_free_mb": 13781,
+          "mem_used_mb": 1919,
           "swap_used_mb": 0,
-          "proc_rss_mb": 853,
-          "disk_free_mb": 81813,
-          "stage": "clip",
-          "minute": 0.7
-        },
-        {
-          "mem_free_mb": 14052,
-          "mem_used_mb": 1931,
-          "swap_used_mb": 0,
-          "proc_rss_mb": 853,
-          "disk_free_mb": 81813,
-          "stage": "clip",
-          "minute": 1.0
-        },
-        {
-          "mem_free_mb": 14244,
-          "mem_used_mb": 1739,
-          "swap_used_mb": 0,
-          "proc_rss_mb": 853,
+          "proc_rss_mb": 1076,
           "ffmpeg_rss_mb": 37,
-          "disk_free_mb": 81813,
-          "stage": "clip",
-          "minute": 1.3
-        },
-        {
-          "mem_free_mb": 14252,
-          "mem_used_mb": 1731,
-          "swap_used_mb": 0,
-          "proc_rss_mb": 853,
-          "ffmpeg_rss_mb": 37,
-          "disk_free_mb": 81813,
-          "stage": "clip",
-          "minute": 1.7
-        },
-        {
-          "mem_free_mb": 14181,
-          "mem_used_mb": 1802,
-          "swap_used_mb": 0,
-          "proc_rss_mb": 856,
-          "ffmpeg_rss_mb": 31,
-          "disk_free_mb": 81813,
-          "stage": "clip",
-          "minute": 2.0
-        },
-        {
-          "mem_free_mb": 14245,
-          "mem_used_mb": 1738,
-          "swap_used_mb": 0,
-          "proc_rss_mb": 856,
-          "ffmpeg_rss_mb": 31,
-          "disk_free_mb": 81813,
-          "stage": "clip",
-          "minute": 2.3
-        },
-        {
-          "mem_free_mb": 14243,
-          "mem_used_mb": 1740,
-          "swap_used_mb": 0,
-          "proc_rss_mb": 860,
-          "ffmpeg_rss_mb": 31,
-          "disk_free_mb": 81813,
-          "stage": "clip",
-          "minute": 2.7
-        },
-        {
-          "mem_free_mb": 14245,
-          "mem_used_mb": 1738,
-          "swap_used_mb": 0,
-          "proc_rss_mb": 860,
-          "disk_free_mb": 81813,
-          "stage": "clip",
+          "disk_free_mb": 85258,
+          "stage": "broll",
           "minute": 3.0
         },
         {
-          "mem_free_mb": 14245,
-          "mem_used_mb": 1738,
+          "mem_free_mb": 13768,
+          "mem_used_mb": 1933,
           "swap_used_mb": 0,
-          "proc_rss_mb": 861,
-          "disk_free_mb": 81813,
-          "stage": "clip",
+          "proc_rss_mb": 1076,
+          "ffmpeg_rss_mb": 56,
+          "disk_free_mb": 85246,
+          "stage": "broll",
           "minute": 3.3
         },
         {
-          "mem_free_mb": 14201,
-          "mem_used_mb": 1782,
+          "mem_free_mb": 13788,
+          "mem_used_mb": 1913,
           "swap_used_mb": 0,
-          "proc_rss_mb": 861,
-          "ffmpeg_rss_mb": 31,
-          "disk_free_mb": 81813,
-          "stage": "clip",
+          "proc_rss_mb": 1076,
+          "disk_free_mb": 85244,
+          "stage": "broll",
           "minute": 3.7
         },
         {
-          "mem_free_mb": 14236,
-          "mem_used_mb": 1747,
+          "mem_free_mb": 13680,
+          "mem_used_mb": 2021,
           "swap_used_mb": 0,
-          "proc_rss_mb": 861,
-          "ffmpeg_rss_mb": 37,
-          "disk_free_mb": 81813,
-          "stage": "clip",
+          "proc_rss_mb": 1076,
+          "disk_free_mb": 85244,
+          "stage": "broll",
           "minute": 4.0
         },
         {
-          "mem_free_mb": 14236,
-          "mem_used_mb": 1747,
+          "mem_free_mb": 13718,
+          "mem_used_mb": 1983,
           "swap_used_mb": 0,
-          "proc_rss_mb": 861,
-          "ffmpeg_rss_mb": 38,
-          "disk_free_mb": 81813,
-          "stage": "clip",
+          "proc_rss_mb": 1076,
+          "ffmpeg_rss_mb": 32,
+          "disk_free_mb": 85244,
+          "stage": "broll",
           "minute": 4.3
         },
         {
-          "mem_free_mb": 14002,
-          "mem_used_mb": 1981,
+          "mem_free_mb": 13778,
+          "mem_used_mb": 1923,
           "swap_used_mb": 0,
-          "proc_rss_mb": 861,
-          "ffmpeg_rss_mb": 291,
-          "disk_free_mb": 81813,
-          "stage": "clip",
+          "proc_rss_mb": 1076,
+          "ffmpeg_rss_mb": 37,
+          "disk_free_mb": 85244,
+          "stage": "broll",
           "minute": 4.7
         },
         {
-          "mem_free_mb": 14002,
-          "mem_used_mb": 1981,
+          "mem_free_mb": 13778,
+          "mem_used_mb": 1923,
           "swap_used_mb": 0,
-          "proc_rss_mb": 861,
-          "ffmpeg_rss_mb": 291,
-          "disk_free_mb": 81813,
-          "stage": "clip",
+          "proc_rss_mb": 1076,
+          "ffmpeg_rss_mb": 37,
+          "disk_free_mb": 85244,
+          "stage": "broll",
           "minute": 5.0
         },
         {
-          "mem_free_mb": 14002,
-          "mem_used_mb": 1981,
+          "mem_free_mb": 13779,
+          "mem_used_mb": 1922,
           "swap_used_mb": 0,
-          "proc_rss_mb": 861,
-          "ffmpeg_rss_mb": 291,
-          "disk_free_mb": 81813,
-          "stage": "clip",
+          "proc_rss_mb": 1076,
+          "ffmpeg_rss_mb": 37,
+          "disk_free_mb": 85244,
+          "stage": "broll",
           "minute": 5.3
         },
         {
-          "mem_free_mb": 14002,
-          "mem_used_mb": 1981,
+          "mem_free_mb": 13790,
+          "mem_used_mb": 1911,
           "swap_used_mb": 0,
-          "proc_rss_mb": 861,
-          "ffmpeg_rss_mb": 291,
-          "disk_free_mb": 81813,
-          "stage": "clip",
+          "proc_rss_mb": 1076,
+          "disk_free_mb": 85244,
+          "stage": "broll",
           "minute": 5.7
         },
         {
-          "mem_free_mb": 14002,
-          "mem_used_mb": 1981,
+          "mem_free_mb": 13682,
+          "mem_used_mb": 2018,
           "swap_used_mb": 0,
-          "proc_rss_mb": 861,
-          "ffmpeg_rss_mb": 291,
-          "disk_free_mb": 81813,
-          "stage": "clip",
+          "proc_rss_mb": 1076,
+          "ffmpeg_rss_mb": 27,
+          "disk_free_mb": 85244,
+          "stage": "broll",
           "minute": 6.0
         },
         {
-          "mem_free_mb": 14002,
-          "mem_used_mb": 1981,
+          "mem_free_mb": 13781,
+          "mem_used_mb": 1920,
           "swap_used_mb": 0,
-          "proc_rss_mb": 861,
-          "ffmpeg_rss_mb": 291,
-          "disk_free_mb": 81813,
-          "stage": "clip",
+          "proc_rss_mb": 1076,
+          "ffmpeg_rss_mb": 37,
+          "disk_free_mb": 85244,
+          "stage": "broll",
           "minute": 6.3
         },
         {
-          "mem_free_mb": 14120,
-          "mem_used_mb": 1863,
+          "mem_free_mb": 13781,
+          "mem_used_mb": 1920,
           "swap_used_mb": 0,
-          "proc_rss_mb": 861,
-          "disk_free_mb": 81813,
-          "stage": "clip",
+          "proc_rss_mb": 1076,
+          "ffmpeg_rss_mb": 37,
+          "disk_free_mb": 85244,
+          "stage": "broll",
           "minute": 6.7
         },
         {
-          "mem_free_mb": 14241,
-          "mem_used_mb": 1742,
+          "mem_free_mb": 13781,
+          "mem_used_mb": 1920,
           "swap_used_mb": 0,
-          "proc_rss_mb": 861,
+          "proc_rss_mb": 1076,
           "ffmpeg_rss_mb": 37,
-          "disk_free_mb": 81813,
-          "stage": "clip",
+          "disk_free_mb": 85244,
+          "stage": "broll",
           "minute": 7.0
         },
         {
-          "mem_free_mb": 14241,
-          "mem_used_mb": 1742,
+          "mem_free_mb": 13648,
+          "mem_used_mb": 2053,
           "swap_used_mb": 0,
-          "proc_rss_mb": 861,
-          "ffmpeg_rss_mb": 38,
-          "disk_free_mb": 81813,
-          "stage": "clip",
+          "proc_rss_mb": 1076,
+          "disk_free_mb": 85244,
+          "stage": "broll",
           "minute": 7.3
         },
         {
-          "mem_free_mb": 14241,
-          "mem_used_mb": 1742,
+          "mem_free_mb": 13774,
+          "mem_used_mb": 1927,
           "swap_used_mb": 0,
-          "proc_rss_mb": 861,
-          "ffmpeg_rss_mb": 38,
-          "disk_free_mb": 81813,
-          "stage": "clip",
+          "proc_rss_mb": 1076,
+          "ffmpeg_rss_mb": 30,
+          "disk_free_mb": 85244,
+          "stage": "broll",
           "minute": 7.7
         },
         {
-          "mem_free_mb": 14242,
-          "mem_used_mb": 1741,
+          "mem_free_mb": 13776,
+          "mem_used_mb": 1924,
           "swap_used_mb": 0,
-          "proc_rss_mb": 861,
-          "ffmpeg_rss_mb": 38,
-          "disk_free_mb": 81813,
-          "stage": "clip",
+          "proc_rss_mb": 1076,
+          "ffmpeg_rss_mb": 30,
+          "disk_free_mb": 85244,
+          "stage": "broll",
           "minute": 8.0
         },
         {
-          "mem_free_mb": 14238,
-          "mem_used_mb": 1745,
+          "mem_free_mb": 13776,
+          "mem_used_mb": 1924,
           "swap_used_mb": 0,
-          "proc_rss_mb": 861,
-          "ffmpeg_rss_mb": 53,
-          "disk_free_mb": 81813,
-          "stage": "clip",
+          "proc_rss_mb": 1076,
+          "ffmpeg_rss_mb": 30,
+          "disk_free_mb": 85244,
+          "stage": "broll",
           "minute": 8.3
         },
         {
-          "mem_free_mb": 14134,
-          "mem_used_mb": 1849,
+          "mem_free_mb": 13785,
+          "mem_used_mb": 1916,
           "swap_used_mb": 0,
-          "proc_rss_mb": 861,
-          "ffmpeg_rss_mb": 160,
-          "disk_free_mb": 81813,
-          "stage": "clip",
+          "proc_rss_mb": 1076,
+          "disk_free_mb": 85244,
+          "stage": "broll",
           "minute": 8.7
         },
         {
-          "mem_free_mb": 14134,
-          "mem_used_mb": 1849,
+          "mem_free_mb": 13656,
+          "mem_used_mb": 2044,
           "swap_used_mb": 0,
-          "proc_rss_mb": 861,
-          "ffmpeg_rss_mb": 160,
-          "disk_free_mb": 81813,
-          "stage": "clip",
+          "proc_rss_mb": 1076,
+          "disk_free_mb": 85244,
+          "stage": "broll",
           "minute": 9.0
         },
         {
-          "mem_free_mb": 14134,
-          "mem_used_mb": 1849,
+          "mem_free_mb": 13741,
+          "mem_used_mb": 1960,
           "swap_used_mb": 0,
-          "proc_rss_mb": 861,
-          "ffmpeg_rss_mb": 160,
-          "disk_free_mb": 81813,
-          "stage": "clip",
+          "proc_rss_mb": 1076,
+          "ffmpeg_rss_mb": 90,
+          "disk_free_mb": 85241,
+          "stage": "broll",
           "minute": 9.3
         },
         {
-          "mem_free_mb": 14035,
-          "mem_used_mb": 1948,
+          "mem_free_mb": 13792,
+          "mem_used_mb": 1909,
           "swap_used_mb": 0,
-          "proc_rss_mb": 861,
-          "disk_free_mb": 81813,
-          "stage": "clip",
+          "proc_rss_mb": 1076,
+          "disk_free_mb": 85214,
+          "stage": "broll",
           "minute": 9.7
         },
         {
-          "mem_free_mb": 14226,
-          "mem_used_mb": 1757,
+          "mem_free_mb": 13799,
+          "mem_used_mb": 1902,
           "swap_used_mb": 0,
-          "proc_rss_mb": 861,
-          "ffmpeg_rss_mb": 37,
-          "disk_free_mb": 81813,
-          "stage": "clip",
+          "proc_rss_mb": 1076,
+          "disk_free_mb": 85214,
+          "stage": "broll",
           "minute": 10.0
         },
         {
-          "mem_free_mb": 14226,
-          "mem_used_mb": 1757,
+          "mem_free_mb": 13797,
+          "mem_used_mb": 1903,
           "swap_used_mb": 0,
-          "proc_rss_mb": 861,
-          "ffmpeg_rss_mb": 37,
-          "disk_free_mb": 81813,
-          "stage": "clip",
+          "proc_rss_mb": 1076,
+          "disk_free_mb": 85214,
+          "stage": "assemble",
+          "minute": 10.2
+        },
+        {
+          "mem_free_mb": 13797,
+          "mem_used_mb": 1903,
+          "swap_used_mb": 0,
+          "proc_rss_mb": 1080,
+          "disk_free_mb": 85214,
+          "stage": "speakers",
+          "minute": 10.2
+        },
+        {
+          "mem_free_mb": 13758,
+          "mem_used_mb": 1942,
+          "swap_used_mb": 0,
+          "proc_rss_mb": 1080,
+          "ffmpeg_rss_mb": 71,
+          "disk_free_mb": 85214,
+          "stage": "speakers",
           "minute": 10.3
         },
         {
-          "mem_free_mb": 14227,
-          "mem_used_mb": 1756,
+          "mem_free_mb": 13772,
+          "mem_used_mb": 1929,
           "swap_used_mb": 0,
-          "proc_rss_mb": 861,
-          "ffmpeg_rss_mb": 37,
-          "disk_free_mb": 81813,
-          "stage": "clip",
+          "proc_rss_mb": 1085,
+          "disk_free_mb": 85190,
+          "stage": "speakers",
           "minute": 10.7
         },
         {
-          "mem_free_mb": 14226,
-          "mem_used_mb": 1757,
+          "mem_free_mb": 13750,
+          "mem_used_mb": 1951,
           "swap_used_mb": 0,
-          "proc_rss_mb": 861,
-          "ffmpeg_rss_mb": 37,
-          "disk_free_mb": 81813,
-          "stage": "clip",
+          "proc_rss_mb": 1085,
+          "disk_free_mb": 85167,
+          "stage": "maps",
+          "minute": 10.8
+        },
+        {
+          "mem_free_mb": 13675,
+          "mem_used_mb": 2025,
+          "swap_used_mb": 0,
+          "proc_rss_mb": 1198,
+          "disk_free_mb": 85119,
+          "stage": "maps",
           "minute": 11.0
         },
         {
-          "mem_free_mb": 14230,
-          "mem_used_mb": 1753,
+          "mem_free_mb": 13733,
+          "mem_used_mb": 1967,
           "swap_used_mb": 0,
-          "proc_rss_mb": 861,
-          "ffmpeg_rss_mb": 38,
-          "disk_free_mb": 81813,
-          "stage": "clip",
+          "proc_rss_mb": 1091,
+          "disk_free_mb": 85095,
+          "stage": "figures",
+          "minute": 11.2
+        },
+        {
+          "mem_free_mb": 13677,
+          "mem_used_mb": 2024,
+          "swap_used_mb": 0,
+          "proc_rss_mb": 1097,
+          "disk_free_mb": 85095,
+          "stage": "figures",
           "minute": 11.3
         },
         {
-          "mem_free_mb": 14230,
-          "mem_used_mb": 1753,
+          "mem_free_mb": 13599,
+          "mem_used_mb": 2102,
           "swap_used_mb": 0,
-          "proc_rss_mb": 861,
-          "ffmpeg_rss_mb": 38,
-          "disk_free_mb": 81813,
-          "stage": "clip",
+          "proc_rss_mb": 1097,
+          "disk_free_mb": 85095,
+          "stage": "figures",
           "minute": 11.7
         },
         {
-          "mem_free_mb": 14230,
-          "mem_used_mb": 1753,
+          "mem_free_mb": 13758,
+          "mem_used_mb": 1942,
           "swap_used_mb": 0,
-          "proc_rss_mb": 861,
-          "ffmpeg_rss_mb": 38,
-          "disk_free_mb": 81813,
-          "stage": "clip",
+          "proc_rss_mb": 1097,
+          "ffmpeg_rss_mb": 37,
+          "disk_free_mb": 85095,
+          "stage": "figures",
           "minute": 12.0
         },
         {
-          "mem_free_mb": 14230,
-          "mem_used_mb": 1753,
+          "mem_free_mb": 13766,
+          "mem_used_mb": 1934,
           "swap_used_mb": 0,
-          "proc_rss_mb": 861,
-          "ffmpeg_rss_mb": 39,
-          "disk_free_mb": 81813,
-          "stage": "clip",
+          "proc_rss_mb": 1097,
+          "disk_free_mb": 85094,
+          "stage": "figures",
           "minute": 12.3
         },
         {
-          "mem_free_mb": 14230,
-          "mem_used_mb": 1753,
+          "mem_free_mb": 13770,
+          "mem_used_mb": 1930,
           "swap_used_mb": 0,
-          "proc_rss_mb": 861,
-          "ffmpeg_rss_mb": 39,
-          "disk_free_mb": 81813,
-          "stage": "clip",
+          "proc_rss_mb": 1097,
+          "disk_free_mb": 85094,
+          "stage": "figures",
           "minute": 12.7
         },
         {
-          "mem_free_mb": 14230,
-          "mem_used_mb": 1753,
+          "mem_free_mb": 13769,
+          "mem_used_mb": 1931,
           "swap_used_mb": 0,
-          "proc_rss_mb": 861,
-          "ffmpeg_rss_mb": 39,
-          "disk_free_mb": 81813,
-          "stage": "clip",
+          "proc_rss_mb": 1097,
+          "disk_free_mb": 85094,
+          "stage": "figures",
           "minute": 13.0
         },
         {
-          "mem_free_mb": 14230,
-          "mem_used_mb": 1753,
+          "mem_free_mb": 13711,
+          "mem_used_mb": 1990,
           "swap_used_mb": 0,
-          "proc_rss_mb": 861,
-          "ffmpeg_rss_mb": 39,
-          "disk_free_mb": 81813,
-          "stage": "clip",
+          "proc_rss_mb": 1097,
+          "ffmpeg_rss_mb": 37,
+          "disk_free_mb": 85094,
+          "stage": "figures",
           "minute": 13.3
         },
         {
-          "mem_free_mb": 14230,
-          "mem_used_mb": 1753,
+          "mem_free_mb": 13759,
+          "mem_used_mb": 1941,
           "swap_used_mb": 0,
-          "proc_rss_mb": 861,
-          "ffmpeg_rss_mb": 39,
-          "disk_free_mb": 81813,
-          "stage": "clip",
+          "proc_rss_mb": 1097,
+          "ffmpeg_rss_mb": 38,
+          "disk_free_mb": 85094,
+          "stage": "figures",
           "minute": 13.7
         },
         {
-          "mem_free_mb": 14230,
-          "mem_used_mb": 1753,
+          "mem_free_mb": 13646,
+          "mem_used_mb": 2055,
           "swap_used_mb": 0,
-          "proc_rss_mb": 861,
-          "ffmpeg_rss_mb": 39,
-          "disk_free_mb": 81813,
-          "stage": "clip",
+          "proc_rss_mb": 1097,
+          "disk_free_mb": 85094,
+          "stage": "figures",
           "minute": 14.0
         },
         {
-          "mem_free_mb": 14230,
-          "mem_used_mb": 1753,
+          "mem_free_mb": 13757,
+          "mem_used_mb": 1943,
           "swap_used_mb": 0,
-          "proc_rss_mb": 861,
-          "ffmpeg_rss_mb": 39,
-          "disk_free_mb": 81813,
-          "stage": "clip",
-          "minute": 14.3
+          "proc_rss_mb": 1097,
+          "ffmpeg_rss_mb": 37,
+          "disk_free_mb": 85094,
+          "stage": "figures",
+          "minute": 14.4
         },
         {
-          "mem_free_mb": 14229,
-          "mem_used_mb": 1754,
+          "mem_free_mb": 13760,
+          "mem_used_mb": 1940,
           "swap_used_mb": 0,
-          "proc_rss_mb": 861,
-          "ffmpeg_rss_mb": 39,
-          "disk_free_mb": 81813,
-          "stage": "clip",
+          "proc_rss_mb": 1097,
+          "ffmpeg_rss_mb": 38,
+          "disk_free_mb": 85094,
+          "stage": "figures",
           "minute": 14.7
         },
         {
-          "mem_free_mb": 14229,
-          "mem_used_mb": 1754,
+          "mem_free_mb": 13692,
+          "mem_used_mb": 2009,
           "swap_used_mb": 0,
-          "proc_rss_mb": 861,
-          "ffmpeg_rss_mb": 39,
-          "disk_free_mb": 81813,
-          "stage": "clip",
+          "proc_rss_mb": 1097,
+          "disk_free_mb": 85092,
+          "stage": "scene 0 title_card",
+          "minute": 14.9
+        },
+        {
+          "mem_free_mb": 13712,
+          "mem_used_mb": 1989,
+          "swap_used_mb": 0,
+          "proc_rss_mb": 1097,
+          "disk_free_mb": 85076,
+          "stage": "scene",
           "minute": 15.0
         },
         {
-          "mem_free_mb": 14229,
-          "mem_used_mb": 1754,
+          "mem_free_mb": 13490,
+          "mem_used_mb": 2211,
           "swap_used_mb": 0,
-          "proc_rss_mb": 861,
-          "disk_free_mb": 81813,
-          "stage": "clip",
+          "proc_rss_mb": 1097,
+          "disk_free_mb": 85074,
+          "stage": "scene 1 narration",
+          "minute": 15.1
+        },
+        {
+          "mem_free_mb": 13613,
+          "mem_used_mb": 2088,
+          "swap_used_mb": 0,
+          "proc_rss_mb": 1098,
+          "disk_free_mb": 85063,
+          "stage": "scene 2 narration",
           "minute": 15.3
         },
         {
-          "mem_free_mb": 14229,
-          "mem_used_mb": 1754,
+          "mem_free_mb": 13552,
+          "mem_used_mb": 2149,
           "swap_used_mb": 0,
-          "proc_rss_mb": 861,
-          "disk_free_mb": 81813,
-          "stage": "clip",
+          "proc_rss_mb": 1098,
+          "disk_free_mb": 85060,
+          "stage": "scene 3 clip",
+          "minute": 15.3
+        },
+        {
+          "mem_free_mb": 13568,
+          "mem_used_mb": 2132,
+          "swap_used_mb": 0,
+          "proc_rss_mb": 1100,
+          "disk_free_mb": 85058,
+          "stage": "scene",
+          "minute": 15.4
+        },
+        {
+          "mem_free_mb": 8511,
+          "mem_used_mb": 7190,
+          "swap_used_mb": 0,
+          "proc_rss_mb": 1100,
+          "ffmpeg_rss_mb": 5329,
+          "disk_free_mb": 85052,
+          "stage": "scene",
           "minute": 15.7
         },
         {
-          "mem_free_mb": 14230,
-          "mem_used_mb": 1753,
+          "mem_free_mb": 13763,
+          "mem_used_mb": 1938,
           "swap_used_mb": 0,
-          "proc_rss_mb": 861,
-          "disk_free_mb": 81813,
-          "stage": "clip",
+          "proc_rss_mb": 1100,
+          "disk_free_mb": 85051,
+          "stage": "scene",
           "minute": 16.0
         },
         {
-          "mem_free_mb": 14239,
-          "mem_used_mb": 1744,
+          "mem_free_mb": 13763,
+          "mem_used_mb": 1938,
           "swap_used_mb": 0,
-          "proc_rss_mb": 861,
-          "disk_free_mb": 81813,
-          "stage": "clip",
-          "minute": 16.3
+          "proc_rss_mb": 1100,
+          "disk_free_mb": 85051,
+          "stage": "scene 4 narration",
+          "minute": 16.0
         },
         {
-          "mem_free_mb": 14239,
-          "mem_used_mb": 1744,
+          "mem_free_mb": 13633,
+          "mem_used_mb": 2068,
           "swap_used_mb": 0,
-          "proc_rss_mb": 861,
-          "disk_free_mb": 81813,
-          "stage": "clip",
+          "proc_rss_mb": 1100,
+          "disk_free_mb": 85047,
+          "stage": "scene 5 clip",
+          "minute": 16.1
+        },
+        {
+          "mem_free_mb": 9536,
+          "mem_used_mb": 6164,
+          "swap_used_mb": 0,
+          "proc_rss_mb": 1100,
+          "ffmpeg_rss_mb": 4279,
+          "disk_free_mb": 85042,
+          "stage": "scene",
+          "minute": 16.4
+        },
+        {
+          "mem_free_mb": 13479,
+          "mem_used_mb": 2222,
+          "swap_used_mb": 0,
+          "proc_rss_mb": 1100,
+          "disk_free_mb": 85041,
+          "stage": "scene 6 question",
+          "minute": 16.6
+        },
+        {
+          "mem_free_mb": 13498,
+          "mem_used_mb": 2203,
+          "swap_used_mb": 0,
+          "proc_rss_mb": 1100,
+          "ffmpeg_rss_mb": 76,
+          "disk_free_mb": 85039,
+          "stage": "scene",
           "minute": 16.7
         },
         {
-          "mem_free_mb": 14240,
-          "mem_used_mb": 1743,
+          "mem_free_mb": 13378,
+          "mem_used_mb": 2323,
           "swap_used_mb": 0,
-          "proc_rss_mb": 861,
-          "ffmpeg_rss_mb": 31,
-          "disk_free_mb": 81813,
-          "stage": "clip",
+          "proc_rss_mb": 1101,
+          "disk_free_mb": 85024,
+          "stage": "join",
+          "minute": 16.9
+        },
+        {
+          "mem_free_mb": 12812,
+          "mem_used_mb": 2889,
+          "swap_used_mb": 0,
+          "proc_rss_mb": 1101,
+          "ffmpeg_rss_mb": 853,
+          "disk_free_mb": 85021,
+          "stage": "join",
           "minute": 17.0
         },
         {
-          "mem_free_mb": 14241,
-          "mem_used_mb": 1742,
+          "mem_free_mb": 13694,
+          "mem_used_mb": 2006,
           "swap_used_mb": 0,
-          "proc_rss_mb": 861,
-          "ffmpeg_rss_mb": 31,
-          "disk_free_mb": 81813,
-          "stage": "clip",
+          "proc_rss_mb": 1105,
+          "disk_free_mb": 85274,
+          "stage": "final",
           "minute": 17.3
         },
         {
-          "mem_free_mb": 14241,
-          "mem_used_mb": 1742,
+          "mem_free_mb": 12952,
+          "mem_used_mb": 2749,
           "swap_used_mb": 0,
-          "proc_rss_mb": 861,
-          "ffmpeg_rss_mb": 31,
-          "disk_free_mb": 81813,
-          "stage": "clip",
+          "proc_rss_mb": 1107,
+          "ffmpeg_rss_mb": 825,
+          "disk_free_mb": 85271,
+          "stage": "final",
+          "minute": 17.4
+        },
+        {
+          "mem_free_mb": 13704,
+          "mem_used_mb": 1996,
+          "swap_used_mb": 0,
+          "proc_rss_mb": 1107,
+          "disk_free_mb": 85262,
+          "stage": "quality",
+          "minute": 17.6
+        },
+        {
+          "mem_free_mb": 13713,
+          "mem_used_mb": 1987,
+          "swap_used_mb": 0,
+          "proc_rss_mb": 1107,
+          "disk_free_mb": 85262,
+          "stage": "quality",
           "minute": 17.7
         },
         {
-          "mem_free_mb": 14239,
-          "mem_used_mb": 1744,
+          "mem_free_mb": 13762,
+          "mem_used_mb": 1939,
           "swap_used_mb": 0,
-          "proc_rss_mb": 861,
-          "disk_free_mb": 81813,
-          "stage": "clip",
-          "minute": 18.0
-        },
-        {
-          "mem_free_mb": 14239,
-          "mem_used_mb": 1744,
-          "swap_used_mb": 0,
-          "proc_rss_mb": 861,
-          "disk_free_mb": 81813,
-          "stage": "clip 5 سكاي نيوز عربية",
-          "minute": 18.2
-        },
-        {
-          "mem_free_mb": 14124,
-          "mem_used_mb": 1859,
-          "swap_used_mb": 0,
-          "proc_rss_mb": 861,
-          "disk_free_mb": 81813,
-          "stage": "clip",
-          "minute": 18.3
-        },
-        {
-          "mem_free_mb": 14224,
-          "mem_used_mb": 1759,
-          "swap_used_mb": 0,
-          "proc_rss_mb": 861,
-          "ffmpeg_rss_mb": 37,
-          "disk_free_mb": 81813,
-          "stage": "clip",
-          "minute": 18.7
-        },
-        {
-          "mem_free_mb": 14224,
-          "mem_used_mb": 1759,
-          "swap_used_mb": 0,
-          "proc_rss_mb": 861,
-          "ffmpeg_rss_mb": 37,
-          "disk_free_mb": 81813,
-          "stage": "clip",
-          "minute": 19.0
-        },
-        {
-          "mem_free_mb": 14224,
-          "mem_used_mb": 1759,
-          "swap_used_mb": 0,
-          "proc_rss_mb": 861,
-          "ffmpeg_rss_mb": 37,
-          "disk_free_mb": 81813,
-          "stage": "clip",
-          "minute": 19.3
-        },
-        {
-          "mem_free_mb": 14222,
-          "mem_used_mb": 1761,
-          "swap_used_mb": 0,
-          "proc_rss_mb": 865,
-          "ffmpeg_rss_mb": 37,
-          "disk_free_mb": 81813,
-          "stage": "clip",
-          "minute": 19.7
-        },
-        {
-          "mem_free_mb": 14062,
-          "mem_used_mb": 1921,
-          "swap_used_mb": 0,
-          "proc_rss_mb": 865,
-          "ffmpeg_rss_mb": 227,
-          "disk_free_mb": 81813,
-          "stage": "clip",
-          "minute": 20.0
+          "proc_rss_mb": 1107,
+          "disk_free_mb": 85251,
+          "stage": "gif",
+          "minute": 17.7
         }
       ]
     }
   },
-  "render_dropped": [
-    {
-      "point_id": "69021f45fb16",
-      "kind": "clip",
-      "reason": "تعذّر تنزيله فتُرك وحده: فشلت كل الدرجات: ERROR: [youtube] bOZDYUIcA-8: Sign in to confirm you’re not a bot. This helps protect our community. Us",
-      "channel": "سي إن إن",
-      "source": "https://www.youtube.com/watch?v=bOZDYUIcA-8&t=2278"
-    }
-  ],
+  "render_dropped": [],
   "render_approx": [],
-  "rendered_at": "2026-12-20T09:34:29.362609+00:00",
+  "rendered_at": "2026-12-20T10:11:03.852120+00:00",
   "cost_renders": [
     {
       "proxy_bytes": 3793678,
       "at": "2026-12-20T09:34:29.362636+00:00"
+    },
+    {
+      "claude": {
+        "claude-haiku-5-5": 0.01834,
+        "claude-sonnet-5": 0.06389,
+        "claude-opus-5-5": 0.02053
+      },
+      "tts": 0.03878,
+      "proxy_bytes": 52180067,
+      "at": "2026-12-20T10:11:03.852166+00:00"
     }
-  ]
+  ],
+  "render_attempts": 0,
+  "hook_video": {
+    "video_id": "Zrts4uje_5k",
+    "start": 7,
+    "end": 10,
+    "channel": "NBC News",
+    "title": "U.S. military plans to send troops to Guantanamo Bay in Cuba",
+    "source": "auto",
+    "views": 228893,
+    "impact": 1,
+    "pre_ok": false,
+    "strong_start": 7,
+    "reason": "لقطة وجدها Gemini: مدخل قاعدة معسكر غوانتانامو في كوبا مع رفع الأعلام فوق الجدار والأسلاك الشائكة.",
+    "gemini": true,
+    "render_version": 107
+  },
+  "reel_file": "reels/2026-12-20/692eb00147e6.mp4",
+  "reel_gif": "reels/2026-12-20/692eb00147e6.gif",
+  "duration_seconds": 77.6,
+  "render_version": 107,
+  "reel_music": "sigmamusicart-breaking-news-551355.mp3",
+  "render_sources": "سي إن إن، سكاي نيوز عربية، NBC News",
+  "render_crops": {
+    "3": {
+      "source": "split_screen",
+      "panel_q": 0,
+      "tile_crop": null,
+      "frame_crop": null,
+      "speaker_shots": [
+        [
+          0.0,
+          23.14,
+          0.75,
+          0.52,
+          1.0
+        ]
+      ],
+      "quote_sync": "words",
+      "quote_mode": "line"
+    },
+    "5": {
+      "source": "split_screen",
+      "panel_q": 1,
+      "tile_crop": null,
+      "frame_crop": null,
+      "speaker_shots": [
+        [
+          0.0,
+          19.58,
+          0.83,
+          0.635,
+          1.0
+        ]
+      ],
+      "quote_sync": "words",
+      "quote_mode": "word"
+    },
+    "closing": {
+      "source": "continuous"
+    }
+  },
+  "render_speakers": {
+    "3": {
+      "accepted": false,
+      "source": "library"
+    },
+    "5": {
+      "accepted": false,
+      "source": "library"
+    }
+  },
+  "render_maps": [
+    {
+      "scene": 1,
+      "sentence": 0,
+      "map": "فنزويلا · كوبا"
+    }
+  ],
+  "render_library_trusted": {
+    "69021f45fb16": "chyron",
+    "062e378ec89e": "chyron"
+  },
+  "render_screen_check": [
+    {
+      "point_id": "69021f45fb16",
+      "verdict": "shown",
+      "yes": 5,
+      "split": 5,
+      "no": 0,
+      "n": 5,
+      "what": ""
+    },
+    {
+      "point_id": "062e378ec89e",
+      "verdict": "shown",
+      "yes": 5,
+      "split": 5,
+      "no": 0,
+      "n": 5,
+      "what": ""
+    }
+  ],
+  "render_exact_selfcheck": {
+    "ok": true,
+    "reason": ""
+  },
+  "render_sfx": [
+    {
+      "t": 16.65,
+      "effect": "riser"
+    },
+    {
+      "t": 21.81,
+      "effect": "enter"
+    },
+    {
+      "t": 22.27,
+      "effect": "shine"
+    },
+    {
+      "t": 43.6,
+      "effect": "riser"
+    },
+    {
+      "t": 43.79,
+      "effect": "exit"
+    },
+    {
+      "t": 48.79,
+      "effect": "enter"
+    },
+    {
+      "t": 49.25,
+      "effect": "shine"
+    },
+    {
+      "t": 67.21,
+      "effect": "exit"
+    }
+  ],
+  "render_answer_start": 21.46,
+  "render_broll": [
+    {
+      "scene": 1,
+      "sentence": 0,
+      "map": true
+    },
+    {
+      "scene": 2,
+      "sentence": 0,
+      "video_id": "Zrts4uje_5k",
+      "start": 78.045,
+      "end": 81.955,
+      "channel": "NBC News",
+      "desc": "سياج وبرج مراقبة في غوانتانامو مع شريط شائك، يملأ الإطار تقريبًا · سياج شائك ومبنى محصّن في غوانتانامو، مشهد هادئ · سياج شائك ومبنى محصّن أخضر في غوانتانامو",
+      "fallback": true
+    },
+    {
+      "scene": 4,
+      "sentence": 0,
+      "video_id": "Zrts4uje_5k",
+      "start": 130.03,
+      "end": 133.97,
+      "channel": "NBC News",
+      "desc": "جنود بزي عسكري يمشون في الإطار · منظر جوي لقاعدة غوانتانامو الساحلية · أقدام جنود بأحذية سوداء في مسيرة",
+      "fallback": true
+    }
+  ],
+  "broll_scan": {
+    "videos": {
+      "Zrts4uje_5k": {
+        "downloaded": 196,
+        "classified": 196,
+        "sheets": 9,
+        "kinds": {
+          "anchor": 108,
+          "event_footage": 28,
+          "studio": 40,
+          "graphic": 20
+        },
+        "footage_relevant": 28,
+        "footage_other": 0,
+        "chains": 3,
+        "longest": 12
+      },
+      "m7bTsNqwpw8": {
+        "downloaded": 156,
+        "classified": 156,
+        "sheets": 7,
+        "kinds": {
+          "anchor": 124,
+          "graphic": 12,
+          "text_heavy": 6,
+          "event_footage": 6,
+          "studio": 8
+        },
+        "footage_relevant": 6,
+        "footage_other": 0,
+        "chains": 1,
+        "longest": 6
+      },
+      "Zc_GpqPSJbs": {
+        "downloaded": 563,
+        "classified": 336,
+        "sheets": 14,
+        "kinds": {
+          "studio": 36,
+          "anchor": 236,
+          "text_heavy": 26,
+          "graphic": 38
+        },
+        "footage_relevant": 0,
+        "footage_other": 0,
+        "chains": 0,
+        "longest": 0
+      }
+    },
+    "sheets_used": 30,
+    "chains": [
+      {
+        "video_id": "Zrts4uje_5k",
+        "start": 10,
+        "end": 16,
+        "desc": "لافتة Camp Justice وأعلام أمام المعسكر في غوانتانامو · أسلاك شائكة فوق سياج في غوانتانامو",
+        "channel": "NBC News",
+        "relevant": true
+      },
+      {
+        "video_id": "Zrts4uje_5k",
+        "start": 74,
+        "end": 86,
+        "desc": "سياج وبرج مراقبة في غوانتانامو مع شريط شائك، يملأ الإطار تقريبًا · سياج شائك ومبنى محصّن في غوانتانامو، مشهد هادئ · سياج شائك ومبنى محصّن أخضر في غوانتانامو",
+        "channel": "NBC News",
+        "relevant": true
+      },
+      {
+        "video_id": "Zrts4uje_5k",
+        "start": 128,
+        "end": 136,
+        "desc": "جنود بزي عسكري يمشون في الإطار · منظر جوي لقاعدة غوانتانامو الساحلية · أقدام جنود بأحذية سوداء في مسيرة",
+        "channel": "NBC News",
+        "relevant": true
+      },
+      {
+        "video_id": "m7bTsNqwpw8",
+        "start": 66,
+        "end": 72,
+        "desc": "لافتة U.S. NAVAL STATION GUANTANAMO BAY CUBA",
+        "channel": "CBS News",
+        "relevant": true
+      }
+    ],
+    "assign": []
+  },
+  "render_notes": [
+    "### 🎬 تركيب الريل",
+    "- ⏱️ المدة: 77.6 ث",
+    "- 🎞️ [الملف](https://github.com/gilandeya/trendnews-data/blob/main/reels/2026-12-20/692eb00147e6.mp4) · [المعاينة](https://github.com/gilandeya/trendnews-data/blob/main/reels/2026-12-20/692eb00147e6.gif)",
+    "- 🎞️ لقطة الهوك: NBC News — [U.S. military plans to send troops to Guantanamo Bay in Cuba](https://www.youtube.com/watch?v=Zrts4uje_5k&t=7) (7–10 ث) · 228,893 مشاهدة",
+    "- 🛡️ 2 مقاطع قائلها موثَّق في المكتبة وصوتها مطابق قبل الاختيار: لم يُعَد الحكم على قائليها في التركيب",
+    "- 👁️ كايلي أتوود — قُرّبت لقطات المتحدث المؤكدة وبقيت بقية المشاهد كاملة العرض.",
+    "- 👁️ روبرت رابيل — قُرّبت لقطات المتحدث المؤكدة وبقيت بقية المشاهد كاملة العرض.",
+    "- 🗺️ خرائط السياق: 1 — فنزويلا · كوبا",
+    "- ✂️ أُخفي شريط القناة في NBC News: قُصّ أسفل 19%",
+    "- 🎞️ لقطات الحدث: 2 من 3 جمل (منها 2 احتياطية) (NBC News ×2) — 0 بالصورة",
+    "- 🖼️ خلفية واحدة متصلة: الصورة تتحرك ذهابًا وإيابًا طوال الريل (لا لقطات حدث تكفي فيديو)",
+    "- 🎨 قطع الكاريكاتير المعتمد تتجمّع في الهوك (2)",
+    "- ⏱️ يبدأ مقطع التحليل الأول في الفيديو عند 21.5 ث.",
+    "- 🎙️ الصوت: ElevenLabs (554 حرف في هذا الريل؛ الرصيد غير معروف: مفتاح ElevenLabs بلا صلاحية قراءة الاشتراك — فعّل User → Read في إعدادات المفتاح)",
+    "- 💵 كلفة الريل: 1.70$ — المقاطع والأسئلة 0.84$ · السيناريو 0.72$ · التركيب (2 محاولات) 0.14$ (Sonnet 0.55$ · Opus 0.24$ · Haiku 0.03$ · Gemini 0.84$ · صوت 0.04$ · بروكسي 87 MB) · البروكسي خارج المجموع"
+  ],
+  "reel_review_issue": 2261
 }
