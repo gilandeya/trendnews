@@ -86,6 +86,8 @@ class Decisions(unittest.TestCase):
             self.assertTrue(x <= l < r <= x+w and y <= top < bottom <= y+h)
 
     def test_bridge_retries_without_rendering_speakers_again(self):
+        cfg = load_config()
+        cfg.path("reel.render.cinematic")["enabled"] = False  # legacy silent bridge
         members = [(0, {}), (1, {})]
         with tempfile.TemporaryDirectory() as folder:
             work = Path(folder)
@@ -101,7 +103,7 @@ class Decisions(unittest.TestCase):
 
                 with patch.object(rr, "_panel_scene_once", return_value=3) as build, \
                         patch.object(rr, "_panel_blink", side_effect=bridge):
-                    args = (members, {}, work/"scene.mp4", self.cfg, deps, work, {}, [], None, {}, 0, None)
+                    args = (members, {}, work/"scene.mp4", cfg, deps, work, {}, [], None, {}, 0, None)
                     if permanent:
                         with self.assertRaises(reel_quality.ReelQualityError):
                             rr._panel_segments(*args)

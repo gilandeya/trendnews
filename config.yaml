@@ -2566,6 +2566,7 @@ reel:
       TUR: ["تركيا"]
     # أماكن تذكرها الأخبار ولا يحملها Natural Earth بهذا المقياس (أو باسم عربي)؛ الإحداثيات مركز تقريبي
     extra_places:
+      - {ar: "غوانتانامو", lon: -75.15, lat: 19.91, country: CUB}
       - {ar: "رفح", lon: 34.2436, lat: 31.2969, country: PSX}
       - {ar: "خان يونس", aliases: ["خانيونس"], lon: 34.3063, lat: 31.3462, country: PSX}
       - {ar: "قطاع غزة", lon: 34.37, lat: 31.42, country: PSX}
@@ -3256,6 +3257,7 @@ reel:
       لقطة ميدانية تملأ الإطار كله.
       ثانية يغطي فيها نص مكتوب (ترجمة محروقة أو عنوان أو تعليق نصي) جزءًا كبيرًا من الإطار هي text_heavy لا event_footage (Q4).
   render:
+    cinematic: {enabled: true, reveal_seconds: 0.50}
     # ملف workflow التركيب الذي تطلقه publish.main تلقائيًا بعد اعتماد ريل (Issue #1538، W4)؛ --pending يركّب كل المنتظر
     workflow_file: "reel-render.yml"
     max_per_run: 1             # مسودات تُركَّب في التشغيلة الواحدة (الأقدم أولًا)
