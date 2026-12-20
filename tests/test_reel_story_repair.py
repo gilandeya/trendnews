@@ -46,7 +46,7 @@ class StoryRepair(unittest.TestCase):
         d = self.draft
         d["broll_plan"] = [dict(scene=1, sentence=0, text=d["script"]["scenes"][1]["text"],
                                 map=dict(countries=["كوبا", "فنزويلا"]))]
-        self.edits.append(dict(n=2, text="تتحدث مصادر عن تحضيرات أمريكية ضد كوبا. وتتواصل مفاوضات مع مسؤولين كوبيين."))
+        self.edits.append(dict(n=2, text="تتحدث مصادر عن تحضيرات أمريكية لعملية محتملة ضد كوبا. وتتواصل مفاوضات مع مسؤولين كوبيين."))
         self.assertEqual(set(reel_revision.flags(d)), {1, 2, 5, 7})
         with (patch.object(store, "draft_dir", return_value=self.root/"day"),
               patch("src.config.DRAFTS_DIR", self.root),
@@ -175,3 +175,42 @@ class StoryRepair(unittest.TestCase):
             self.assertEqual(len(record["sources"]), 1)
             self.assertNotIn("description", record["compared_sources"][0])
             self.assertIn("للمقارنة فقط", " ".join(reel_event.review_lines(record)))
+
+    def test_scope_budget_counts_other_lines_and_clip_allowance(self):
+        scenes = self.draft["script"]["scenes"]
+        scenes.append(dict(kind="narration", role="context", text="أربع كلمات في السياق"))
+        scenes.append(dict(kind="clip", role="context"))
+        edits = [dict(n=len(scenes)-1, text="نص مختصر")]
+        self.assertEqual(reel_revision._remaining_context(scenes, edits, 2, self.cfg),
+                         self.cfg.path("reel.script.v2.context_max_words") +
+                         self.cfg.path("youtube.meta_topics.script.words_per_context_clip") - 2)
+
+    def test_scope_too_long_then_short_in_same_call(self):
+        long = "محتملة " * 44
+        short = "نشرت القناة تقريرًا عن عملية محتملة في كوبا."
+        reject = dict(approved=False, issue="scope", line=2, reason="scope")
+        with (patch.object(reel_revision.meta_qa, "private_path", return_value=self.root/"qa.json"),
+              patch.object(reel_revision, "_ask", side_effect=[dict(edits=self.edits), reject,
+                           dict(text=long, short=short), dict(approved=True, reason="ok")]) as ask):
+            for _ in range(2):
+                result = reel_revision.correct(self.draft, self.cfg)
+                self.assertEqual(result["script"]["scenes"][1]["text"], short)
+            self.assertEqual(ask.call_count, 4)
+            self.assertEqual(ask.call_args_list[2].args[4]["max_words"], {2: 25})
+            self.assertIn("25", ask.call_args_list[2].args[3])
+
+    def test_scope_budget_retry_once_then_stop(self):
+        long = dict(text="عملية محتملة " * 22, short="عملية محتملة " * 18)
+        reject = dict(approved=False, issue="scope", line=2, reason="scope")
+        with (patch.object(reel_revision.meta_qa, "private_path", return_value=self.root/"qa.json"),
+              patch.object(reel_revision, "_ask", side_effect=[dict(edits=self.edits), reject, long, long]) as ask):
+            for _ in range(2):
+                with self.assertRaisesRegex(reel_revision.RevisionStop, "الحد 25"):
+                    reel_revision.correct(self.draft, self.cfg)
+            self.assertEqual([c.args[5] for c in ask.call_args_list],
+                             ["edit_lines", "verify_lines", "repair_context", "repair_context"])
+
+    def test_no_loss_of_negation_or_condition(self):
+        for cue in ("لم يحصل", "إذا حصل", "قد يحصل"):
+            self.assertTrue(reel_revision._lost_context_guard(cue, "حصل"))
+            self.assertFalse(reel_revision._lost_context_guard(cue, cue))
