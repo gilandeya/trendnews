@@ -2344,6 +2344,9 @@ def _write_for_draft(draft: dict, topic: dict, member_points: list[dict], articl
     else:
         script, reason = write_script(topic, article_text, valid, narrator, cfg, client, member_points=member_points, info=info)
     event = draft.get("event_review") or {}
+    if script and topic.get("auto_editorial") and event:
+        from . import reel_chronology
+        reel_chronology.constrain(event, draft.get("event") or topic.get("title"), topic.get("_event_rows"))
     alternatives = event.pop("_alternatives", None)
     if script and alternatives is not None and topic.get("auto_editorial") and not event.get("note"):
         from . import reel_stories

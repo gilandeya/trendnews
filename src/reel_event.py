@@ -3,7 +3,7 @@ import json
 import re
 from difflib import SequenceMatcher
 
-from . import meta_topics, reel_discovery, reel_window
+from . import meta_topics, reel_chronology, reel_discovery, reel_window
 from .meta_original import _fold
 
 STATUS = {"reported": "تغطية لحدث وقع", "expected": "توقّع أو إعلان نية",
@@ -15,6 +15,8 @@ RULES = (
     "ولا تستنتج من وقوع الحدث أن خطوات لاحقة قد نُفذت. فرّق بين الترشيح ونيل الثقة وتسلّم المنصب. "
     "لا تجزم بوقوع الحدث من الأوصاف إلا إذا صرّح به مصدران مختلفان غير ناقلين عن أصل واحد. "
     "عند نقص الدليل اقتصر على المتيقن أو انسب القول لقائله، وعند التعارض بيّن الخلاف. "
+    "في الزيارات والقمم لا يكفي ذكر الاجتماع أو التحضير له أو اتصال هاتفي لإثبات انعقاده. "
+    "تجنب استنتاج أن لقبًا في خبر اليوم يجعل توقعًا في شهادة أقدم وصفًا دقيقًا للوضع الحالي. "
     "هذه المادة للسياق وحده. لا تستخدمها لتعويض إجابة تحليلية مفقودة."
 )
 
@@ -159,7 +161,10 @@ def assess(data, rows):
         channels.add(channel)
         quotes.add(_fold(quote))
         sources.pop(source["video_id"])
-        refs.append({k: source[k] for k in ("video_id", "channel", "published")})
+        ref = {k: source[k] for k in ("video_id", "channel", "published")}
+        if timing := reel_chronology.cited_signals(source["description"], quote):
+            ref["timing"] = timing
+        refs.append(ref)
     note = ""
     if status == "reported" and len(refs) < 2:
         note = "لا يكفي عدد الشواهد النصية المختلفة للجزم بوقوع الحدث. راجع السياق وتوقيت الأفعال."
@@ -194,6 +199,8 @@ def review_lines(record):
 def context_warning(draft):
     """بعد تصحيح المحرر، راجع شرطًا يعيد تعليق فعل الحدث نفسه على احتمال."""
     record = draft.get("event_review") or {}
+    if not record.get("note") and (warning := reel_chronology.warning(draft)):
+        return warning
     if record.get("note") or record.get("status") != "reported":
         return record.get("note", "")
     subject = _fold(draft.get("event") or "").split()
