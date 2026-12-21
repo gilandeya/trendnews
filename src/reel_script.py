@@ -1944,6 +1944,8 @@ def audit_clips(clips: list[dict], cfg: Any, client=None) -> list[dict]:
               f"  الترجمة العربية: {c.get('quote_arabic', '')}\n  تنبيه للمراجعة: {reel_standards.translation_risk(c)}" for c in clips]
     resp = _audit_create(client, cfg=cfg, model=acfg.get("model", "haiku"), max_tokens=int(acfg.get("max_tokens", 3000)),
                          system=acfg.get("system", "") + " راجع النفي والشرط ودرجة الاحتمال والاتهام. "
+                         "في النفي المزدوج راجع اتجاه المعنى في سياق العبارة. لا تخمّن عند التباس التفريغ. "
+                         "إن بقي الالتباس أعد faithful=false وتصحيحًا فارغًا. لا تضف اسمًا أو منصبًا إلى الاقتباس. "
                          "الاستهداف لا يعني بالضرورة التحريض المباشر. عند التصعيد غير المسند أعد ترجمة كاملة أمينة.",
                          tools=[AUDIT_TOOL],
                          tool_choice={"type": "tool", "name": AUDIT_TOOL["name"]},
@@ -2255,7 +2257,9 @@ def _write_for_draft(draft: dict, topic: dict, member_points: list[dict], articl
     # فحص مبكر بلا نداء (R7): موضوع لا يبلغ الحد قبل الفحص يفشل دون أن نصرف نداءً
     if reason := _insufficient(valid):
         return _fail(reason)
-    from . import reel_standards
+    from . import reel_quote_integrity, reel_standards
+    if topic.get("auto_editorial"):
+        valid = [reel_quote_integrity.restore_arabic(c, cfg) for c in valid]
     draft.pop("translation_reviewed", None)
     sensitive = {c["point_id"] for c in valid if topic.get("auto_editorial") and reel_standards.translation_risk(c)}
     # نداء الفحص الواحد (Issue #1642، Q1): قد يُسقط متحدثًا، فيُعاد فحص R7 بعده
@@ -2291,6 +2295,17 @@ def _write_for_draft(draft: dict, topic: dict, member_points: list[dict], articl
         draft["clip_audit"] = {"error": f"{type(exc).__name__}: {str(exc)[:100]}", "rows": []}
         if sensitive:
             return _fail("تعذّر فحص الترجمة الحساسة قبل الكتابة. بقيت المصادر محفوظة.")
+    if topic.get("auto_editorial"):
+        valid = [reel_quote_integrity.restore_arabic(c, cfg) for c in valid]
+        rejected = reel_quote_integrity.findings(dict(scenes=[dict(c, kind="clip") for c in valid]))
+        present = {c["point_id"] for c in valid}
+        rejected.extend(dict(code="quote_integrity", point_id=pid, severity="block",
+                             message="تعذّر تثبيت الترجمة الحساسة. اختر مقطعًا بديلًا.")
+                        for pid in sorted(sensitive - present))
+        if rejected:
+            reasons = list(dict.fromkeys(f["message"] for f in rejected))
+            draft.update(script_status="blocked", decision_findings=rejected, decision_problems=reasons)
+            return dict(status="blocked", reason="؛ ".join(reasons))
     if reason := _insufficient(valid):
         return _fail(reason)
     if sensitive:

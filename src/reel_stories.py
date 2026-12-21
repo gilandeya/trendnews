@@ -125,7 +125,7 @@ def score(script, cfg):
     if first is None or (pace.get("enabled") and (duration > float(pace.get("max_total_seconds", 90))
                                                   or first > reel_decision.answer_limit(pace))):
         return None
-    return (bool(hook & texts[0]), not questions, min(2, anchors), first <= float(pace.get("first_answer_seconds", 15)),
+    return (not questions, bool(hook & texts[0]), min(2, anchors), first <= float(pace.get("first_answer_seconds", 15)),
             -reel_spoken.friction(script), bridges, -reel_script.spoken_words_v2(script, cfg))
 
 

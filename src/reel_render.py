@@ -4213,6 +4213,10 @@ def _decide_span(scene: dict, point: dict, segs: list, loc: dict, old: tuple[int
     lines_text = " ".join(str(segs[k][1]) for k in range(a, b + 1))
     arabic = reel_clips.is_arabic_audio(lines_text, code, cfg)
     display = reel_clips.resolve_display(raw.get("display_text"), lines_text, arabic)
+    if not arabic and display:
+        from . import reel_quote_integrity
+        if reason := reel_quote_integrity.risk(dict(quote_original=lines_text, quote_arabic=display)):
+            return {"action": "fallback", "rec": {**base, "reason": reason}}
     persian_fallback = False
     if display and reel_clips.has_persian_letters(display):
         # حارس أخير: نص فيه حرف فارسي لا يُعرض على أنه عربي مهما كان مصدره؛ تبقى الترجمة المحفوظة (Issue #1670، Q9)
@@ -7655,6 +7659,10 @@ def _audio_input(add, path, cfg, same: int) -> int:
     return add("-i", str(path)) if separate_audio(cfg) else same
 
 
+def _tile_intro(count, cfg):
+    return count >= 2 and cfg.path("reel.render.continuous_bg.panel_tiles") is True
+
+
 def _panel_scene_once(members: list[tuple[int, dict]], clips: dict, out: Path, cfg, deps: Deps, tmp: Path, speakers: dict,
                       notes: list, nar_bg: Path | None = None, nar_plan: dict | None = None, bg_start: float = 0.0,
                       progress: tuple | None = None, prev: tuple | None = None, sfx_out: Path | None = None,
@@ -7686,6 +7694,9 @@ def _panel_scene_once(members: list[tuple[int, dict]], clips: dict, out: Path, c
     if on_track and cfg.path("reel.render.panel.segment_members", False):
         return _panel_segments(members, clips, out, cfg, deps, tmp, speakers, notes, nar_bg, nar_plan, bg_start, progress)
     cinema = bool(cfg.path("reel.render.cinematic.enabled"))
+    # Respect an explicit tile intro so the delivery clock agrees with panel_intro().
+    if _tile_intro(n, cfg):
+        cinema = False
     pop = n >= 2 and not on_track and not cinema
     # لوحة n ≥ 2 تبدأ بـintro صامتة تُعرَّف فيها القنوات على البلاطات قبل أي كلام؛ n = 1 بلا مقدمة فتبقى حرفًا كما كانت
     intro = float(cfg.path("reel.render.panel.intro")) if pop else 0.0
@@ -10594,7 +10605,7 @@ def _assemble(script: dict, clips: dict, cfg, deps: Deps, tmp: Path, voice: str,
             if ch.casefold() not in (n.casefold() for n in names):
                 names.append(ch)
     if groups and cfg.path("reel.render.cinematic.enabled") and not budget_over(cfg, "maps", notes):
-        guests = {i: clips[i] for group in groups.values() for i in group
+        guests = {i: clips[i] for group in groups.values() if not _tile_intro(len(group), cfg) for i in group
                   if not script["scenes"][i].get("echo")}
         reel_cinematic.direct(script, guests, scene_broll, cfg, deps, tmp, notes, meta,
                               quote_word_times, panel_layout(1, cfg)["frame"])
@@ -10709,7 +10720,8 @@ def _assemble(script: dict, clips: dict, cfg, deps: Deps, tmp: Path, voice: str,
                                    notes if notes is not None else [], nar_bg if on_bg else None, nar_plan if on_bg else None, nar_t,
                                    **_progress_kw(question_progress(script, groups, members[0][1].get("q"))))
                 if cinematic:
-                    reel_sequence.assign(members, clips, len(scene_files))
+                    offset = reel_script.panel_intro(cfg) if _tile_intro(len(members), cfg) else 0.
+                    reel_sequence.assign(members, clips, len(scene_files), offset)
                 if on_bg:
                     background_duration = dur
                     if (len(members) > 1 and cfg.path("reel.render.panel.segment_members")
@@ -11117,7 +11129,7 @@ def _auto_hook(path: Path, draft: dict, script: dict, cfg, deps: Deps, tmp: Path
         if not (draft.get("hook_search") or {}).get("skipped"):
             notes.append(t["comment_hook_none"])
         return
-    gem = reel_hook_search.gemini_hook(cands, cfg)
+    gem = reel_hook_search.gemini_hook(cands, cfg, draft=draft, script=script)
     if gem is not None:
         # قضية 2027: المرشّح المعلَّم بنافذة رآها Gemini فيه (وإلا أول مرشّح قبله Gemini)، بلا فحص أول scan_seconds ثانية وحدها
         draft["hook_video"] = gem
@@ -11198,7 +11210,7 @@ def _drop_stale_auto_hook(path: Path, draft: dict) -> None:
         return
     # Q3: auto بإصدار تركيب أقدم يُعاد اختياره أيضًا لأنه اختير قبل التصنيف الصارم للأستوديو والمقارنة بين المرشّحين
     cur = int(load_config().path("reel.render.version", 0) or 0)
-    if hv.get("source") == "auto_topic" or (hv.get("source") == "auto" and (
+    if reel_hook_search.stale_visual(draft, hv) or hv.get("source") == "auto_topic" or (hv.get("source") == "auto" and (
             "impact" not in hv or int(hv.get("render_version") or 0) < cur)):
         draft.pop("hook_video", None)
         store.update_draft(path, remove=["hook_video"])
@@ -11254,6 +11266,10 @@ def _place_file(src: Path, dest: Path) -> None:
 
 def _render(path: Path, draft: dict, cfg, deps: Deps, reels_dir: Path, tmp: Path, dropped: list,
             approx: list, notes: list | None = None) -> dict:
+    if draft.get("editorial_date"):
+        from . import reel_quote_integrity
+        if errors := reel_quote_integrity.findings(draft.get("script") or {}):
+            raise reel_quality.ReelQualityError(errors[0]["message"])
     # Both assembly and the final logo pass must see the same closing clock.
     if cfg.path("reel.render.cinematic.enabled") and not pick_music(draft, cfg):
         cfg = reel_cinematic_audio.quiet_closing(cfg)

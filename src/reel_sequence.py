@@ -50,8 +50,7 @@ def pan(x, speed, room, start):
     return f"{room/2:.5f}*(1+cos({phase:.8f}+{2*speed/room:.9f}*(t+{start:.3f})))"
 
 
-def assign(members, clips, slot):
-    offset = 0.
+def assign(members, clips, slot, offset=0.):
     for index, _ in members:
         clip = clips[index]
         clip["delivery_slot"] = (slot, offset)

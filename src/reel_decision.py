@@ -1,6 +1,7 @@
 """قرارات المراجعة الموحّدة قبل توليد الرسم والصوت. لا قصّ للإجابات."""
 import re
 
+from . import reel_quote_integrity
 from . import editor, reel_council, reel_event, reel_identity, reel_script, reel_standards, reel_window
 
 
@@ -61,6 +62,8 @@ def repair_lead(draft, cfg):
             known = set(shared.split()) | {"ال" + w for w in shared.split()} | filler
             # «تحضيرات» في السياق مقابل «التحضيرات» في السؤال، والنسبة أو حرف الجر لا يضيفان زاوية.
             merge = words <= known and (question.startswith("ما طبيعة ") or (timings(script, cfg)[1] or 0) > target)
+        if support and support[0] == first + 2 and reel_council.same_opening_question(hook, question):
+            merge = True
     if (not hook or not merge
             or card.get("kind") != "narration" or card.get("q") is None
             or clip.get("kind") != "clip" or clip.get("role") == "context" or clip.get("q") != card["q"]):
@@ -102,6 +105,8 @@ def findings(draft, cfg):
 
     if draft.get("editorial_date") and reel_standards.unsupported_purpose(script):
         add("purpose", reel_standards.PURPOSE_NOTE)
+    if draft.get("editorial_date"):
+        result.extend(reel_quote_integrity.findings(script))
     result.extend(jurisdiction_findings(script))
     result.extend(timing_findings(script, cfg))
     return result
@@ -114,7 +119,8 @@ def needs_domain_review(draft):
     script = draft["script"]
     cartoon = draft.get("hook_cartoon") or {}
     seen = {r.get("code") for r in draft.get("decision_findings") or []}
-    return bool(("jurisdiction" not in seen and jurisdiction_findings(script))
+    return bool(reel_quote_integrity.findings(script)
+                or ("jurisdiction" not in seen and jurisdiction_findings(script))
                 or reel_standards.unsupported_purpose(script)
                 or (cartoon.get("status") == "ready" and reel_standards.authority_symbol(cartoon))
                 or any(reel_standards.translation_risk(c) and c.get("point_id") not in
@@ -200,6 +206,17 @@ def retry_material(priv, draft):
     unresolved.update(r["arabic"] for r in identities if r.get("decision") == "conflict" and r.get("arabic"))
     material = dict(priv, bites=[b for b in priv["bites"] if b.get("speaker") not in unresolved])
     blockers = {row["code"] for row in draft.get("decision_findings") or [] if row["severity"] == "block"}
+    rejected = {f["point_id"] for f in draft.get("decision_findings") or []
+                if f.get("code") == "quote_integrity" and f.get("point_id")}
+    if rejected:
+        # Same stable key as youtube_bites.bites_as_points. Never ban an entire speaker.
+        def allowed(b):
+            return reel_script.point_key_id(dict(video_id=b.get("video_id", ""),
+                                                 statement=b.get("summary_ar", ""))) not in rejected
+        material["bites"] = [b for b in material["bites"] if allowed(b)]
+        if "context" in priv:
+            excluded = {b.get("bite_id") for b in priv["bites"] if not allowed(b)}
+            material["context"] = [b for b in priv.get("context") or [] if b.get("bite_id") not in excluded]
     if blockers & {"first_answer", "duration"}:
         material["context"] = []  # استبعاد مقتطفات التمهيد الاختيارية، مع بقاء شرح الراوي.
     if "duration" in blockers:
