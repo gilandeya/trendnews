@@ -14,6 +14,16 @@ class RecoveryTests(unittest.TestCase):
     def setUpClass(cls):
         cls.cfg = load_config()
 
+    def test_deferred_video_keeps_private_request(self):
+        draft = dict(review_issue=22, repair_request=22, editorial_date="2026-12-18")
+        with (patch.object(store, "pending_drafts", return_value=[("path", draft)]),
+              patch.object(store, "update_draft") as save, patch.object(review, "comment") as note,
+              patch.object(review, "issue_state", return_value="open"),
+              patch.object(reel_editorial, "replace_pending", return_value=None)):
+            reel_recovery.process(self.cfg)
+            save.assert_not_called()
+            self.assertIn("متابعة واحدة", note.call_args.args[1])
+
     def test_defer_repair_until_private_worker_without_render(self):
         draft = dict(review_issue=22, status="pending", editorial_date="2026-12-18", id="original")
         with TemporaryDirectory() as tmp:

@@ -37,13 +37,16 @@ def preflight(bites, day, cfg):
         with tempfile.TemporaryDirectory() as tmp:
             clips, dropped, _ = render._fetch_clips(dict(scenes=scenes), dict(topic_date=day),
                                                      cfg, deps, Path(tmp), preflight=True)
-            if len(clips) != len(scenes) and not dropped:
+            if len(clips) + len(dropped) != len(scenes):
                 return set(), "لم يكتمل فحص المقاطع."
             return {ids[d["point_id"]] for d in dropped}, ""
     except render.ClipDownloadFailed as exc:
         if exc.proxy:
             return set(), "تعذر فحص المقاطع بسبب رصيد البروكسي."
-        return {ids[p] for p in exc.missing}, ""
+        if not exc.missing:
+            return set(), "تعذّر تحديد مقطع التنزيل المتعثر."
+        category = "طلب يوتيوب تسجيل الدخول" if exc.confirmation else "تعذّر تنزيل الفيديو مع الصوت"
+        return {ids[p] for p in exc.missing}, category
     except render.RenderTerminated:
         raise
     except render.RenderTimeout:
@@ -54,29 +57,48 @@ def preflight(bites, day, cfg):
 
 
 def choose(topic, day, priv, cfg):
-    """محاولة بديلة واحدة من المكتبة نفسها، دون تعديل استبعادات المحرر أو المادة الأصلية."""
+    """Replan around failed bites. Every selected clip must have passed video preflight."""
     qa = topic.get("qa") or {}
     excluded = list(qa.get("excluded") or [])
     enabled = os.getenv("TRENDNEWS_REELS_DIR") and cfg.path("reel.render.clip_cache.enabled")
-    for turn in range(2):
+    verified, failed = set(), set()
+    details = []
+    # Limit additional video downloads, not the number of possible speaker pairs.
+    reserve = 3
+    while True:
         marks, reason = reel_board.choose(dict(topic, qa=dict(qa, excluded=excluded)), priv, cfg)
         if not marks:
-            if turn:
-                raise MediaUnavailable("تعذّر تنزيل بعض المقاطع ولم تكفِ البدائل الموثقة.")
+            if failed:
+                break
             return {}, reason
         if not enabled:
             return marks, ""
         _, answers = meta_script.selected_material(marks, priv, cfg)
         selected = answers + meta_script.selected_context(marks, priv, answers)
-        missing, reason = preflight(selected, day, cfg)
-        if reason:
-            raise MediaUnavailable(reason)
+        pending = [b for b in selected if b["bite_id"] not in verified]
+        if not pending:
+            if selected:
+                return marks, ""
+            raise MediaUnavailable("لا توجد مقاطع لفحص الفيديو.")
+        requested = {b["bite_id"] for b in pending}
+        if requested & failed or (failed and len(pending) > reserve):
+            break
+        if failed:
+            reserve -= len(pending)
+        missing, reason = preflight(pending, day, cfg)
         if not missing:
+            if reason:
+                raise MediaUnavailable(reason)
             return marks, ""
-        if len(missing) == len(selected):
-            raise MediaUnavailable("تعذّر تنزيل جميع المقاطع. توقفت المحاولة قبل الكتابة.")
+        if not missing <= requested:
+            raise MediaUnavailable("تعذرت مطابقة معرّفات المقاطع المتعثرة.")
+        verified.update(requested - missing)
+        failed.update(missing)
+        channels = sorted({b.get("channel") or "مصدر" for b in pending if b["bite_id"] in missing})
+        details.append(f"{'، '.join(channels)} ({reason or 'لم يجتز فحص الفيديو'})")
         excluded.extend(dict(bite_id=bid) for bid in sorted(missing))
-    raise MediaUnavailable("تعذّر تنزيل المقاطع البديلة. بقيت المادة محفوظة.")
+    raise MediaUnavailable("لم تكتمل مجموعة الفيديو قبل الكتابة. تعثّر " + "، ".join(details)[:340]
+                           + f". اجتاز الفحص {len(verified)}. بقيت المادة محفوظة.")
 
 
 def reselect(path, draft, missing, cfg):

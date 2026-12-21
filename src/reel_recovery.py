@@ -30,6 +30,9 @@ def process(cfg):
                 store.update_draft(path, remove=["repair_request"])
                 continue
             message = reel_editorial.replace_pending(path, draft, issue, cfg)
+            if message is None:
+                review.comment(issue, "تعذّر فحص الفيديو. بقي طلب المراجعة محفوظًا لمحاولة متابعة واحدة قبل الكتابة.")
+                continue
             store.update_draft(path, remove=["repair_request"])
             review.comment(issue, "### 🎬 نتيجة إعادة التحرير\n" + message)
         except Exception:

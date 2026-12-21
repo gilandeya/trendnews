@@ -63,6 +63,14 @@ class MediaRecovery(unittest.TestCase):
         self.assertEqual(self.calls, ["a", "b", "a"])
         deps.sleep.assert_not_called()
 
+    def test_preflight_classifies_auth_failure_and_checks_other_clip(self):
+        deps = self.deps()
+        with patch.object(render.Deps, "resolved", return_value=deps):
+            missing, reason = reel_media.preflight(self.bites, self.day, self.cfg)
+        self.assertEqual(missing, {"a"})
+        self.assertIn("تسجيل الدخول", reason)
+        self.assertEqual(self.calls, ["a", "b"])
+
     def test_confirmation_stops_tiers(self):
         runner = Mock(side_effect=RuntimeError("Sign in to confirm you're not a bot"))
         with self.assertRaises(reel_clips.ClipDownloadError):
@@ -170,3 +178,37 @@ class MediaRecovery(unittest.TestCase):
             for status, code in [("queued", 0), ("failed", 1), ("rendered", 0)]:
                 run.return_value = dict(render_status=status)
                 self.assertEqual(render.main(["--pending", "--skip-qa"]), code)
+
+
+class VideoReserve(unittest.TestCase):
+    def test_third_pair_keeps_verified_and_never_retries_failed_bites(self):
+        cfg = load_config()
+        topic = dict(qa=dict(excluded=[dict(bite_id="skip")]))
+        priv = dict(bites=[dict(bite_id=i, channel=i, speaker=i) for i in "abcd"],
+                    questions=[dict(text="سؤال")])
+        def choose(work, *_):
+            excluded = {x["bite_id"] for x in work["qa"]["excluded"]}
+            return dict(questions=[1], answers={1: [i for i in "abcd" if i not in excluded][:2]}), ""
+        with (patch.dict(os.environ, TRENDNEWS_REELS_DIR="enabled"),
+              patch.object(reel_media.reel_board, "choose", side_effect=choose),
+              patch.object(reel_media, "preflight", side_effect=[
+                  ({"b"}, ""), ({"c"}, "طلب يوتيوب تسجيل الدخول"), (set(), "")]) as check):
+            marks, _ = reel_media.choose(topic, "day", priv, cfg)
+        self.assertEqual(marks["answers"][1], ["a", "d"])
+        self.assertEqual([[b["bite_id"] for b in call.args[0]] for call in check.call_args_list],
+                         [["a", "b"], ["c"], ["d"]])
+        self.assertEqual(topic["qa"]["excluded"], [dict(bite_id="skip")])
+
+    def test_reserve_is_bounded_even_when_every_download_fails(self):
+        cfg = load_config()
+        priv = dict(bites=[dict(bite_id=i, channel=i, speaker=i) for i in "abcdef"],
+                    questions=[dict(text="سؤال")])
+        def choose(work, *_):
+            excluded = {x["bite_id"] for x in work["qa"]["excluded"]}
+            return dict(questions=[1], answers={1: [i for i in "abcdef" if i not in excluded][:2]}), ""
+        with (patch.dict(os.environ, TRENDNEWS_REELS_DIR="enabled"),
+              patch.object(reel_media.reel_board, "choose", side_effect=choose),
+              patch.object(reel_media, "preflight", side_effect=[({"a", "b"}, ""), ({"c", "d"}, "")]) as check):
+            with self.assertRaisesRegex(reel_media.MediaUnavailable, "اجتاز الفحص 0"):
+                reel_media.choose({}, "day", priv, cfg)
+            self.assertEqual(check.call_count, 2)
