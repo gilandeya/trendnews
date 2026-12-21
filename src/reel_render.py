@@ -4442,7 +4442,7 @@ def _fetch_clips(script: dict, draft: dict, cfg, deps: Deps, tmp: Path, notes: l
                 # نفاد الرصيد يُسقط كل مقطع بعده فالريل كله ينتظر؛ غيره عطل لهذا المقطع وحده فيُترك والريل يمضي (19/11)
                 failure.missing = [scene.get("point_id")]
                 failure.confirmation = reel_clips.requires_confirmation(str(exc))
-                if failure.proxy or not cfg.path("reel.render.drop_failed_clips", False):
+                if failure.proxy or (not preflight and not cfg.path("reel.render.drop_failed_clips", False)):
                     raise failure from exc
                 # ريل 68c94cc15e39 (20/11): نفد وقت التشغيلة فتُركت 4 من 6 مقاطع بحجة «مقطع معيب» وخرج ريل بسؤال بلا إجابات.
                 # بلوغ الموعد ليس عيبًا في المقطع: التركيب يتوقف كمحاولة محسوبة (_on_timeout) والمنزَّل في المخبأ فتكمل التشغيلة التالية
@@ -4549,7 +4549,12 @@ def _fetch_clips(script: dict, draft: dict, cfg, deps: Deps, tmp: Path, notes: l
                 names = "، ".join(dict.fromkeys(c for c in chans if c))
                 notes.append(t["comment_exact_failed_many"].format(n=len(chans), channels=names, reason=why))
     # في السيناريو الموحد لا نحذف شاهدًا من النص المعتمد ولو بقي الحد الأدنى.
-    if download_failed and (preflight or draft.get("editorial_date") or not clips
+    if download_failed and preflight:
+        # Include non-download drops too. No uninspected scene can be marked available.
+        download_failed[0].missing = [row["point_id"] for row in dropped]
+        download_failed[0].confirmation = all(f.confirmation for f in download_failed) and len(dropped) == len(download_failed)
+        raise download_failed[0]
+    if download_failed and (draft.get("editorial_date") or not clips
                             or len(clips) < int(scfg.get("min_clips", 2))):
         download_failed[0].missing = [pid for fail in download_failed for pid in fail.missing]
         raise download_failed[0]

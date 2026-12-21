@@ -84,3 +84,26 @@ class Reserve(unittest.TestCase):
         self.run_write()
         self.verify.assert_called_once()
         self.assertEqual({b["bite_id"] for b in self.writer.call_args.args[5]}, {"a", "c"})
+
+    def test_resume_old_video_stop_once_preserves_verified_speech(self):
+        from src import meta_topics, reel_media, store
+        topic = dict(self.topic, script_issue=22, script_draft="old", qa=dict(status="ready"))
+        data = dict(self.data, topics=[topic])
+        key = reel_checkpoint.fingerprint("same", self.cfg)
+        old = dict(status="pending", id="old", meta_topic_id="topic", editorial_date=self.day,
+                   review_issue=22, repair_request=22, repair_stopped="old stop", repair_key=key)
+        did = meta_script.build_draft(dict(topic, script_redo=1), data, "title")["id"]
+        journal = reel_checkpoint.Journal(self.journal.path.with_name(did + ".json"), "same", key)
+        journal.data["audio_recovery"] = dict(key=key, allowed=["a", "c"], report="ok",
+            passed={"c": dict(self.bites[2], heard=True, audio=dict(status="ok"))})
+        journal.record({}, dict(status="media_unavailable", reason="offline"), {})
+        with (patch.object(meta_topics, "_load_public", return_value=data),
+              patch.object(store, "load_draft", return_value=None),
+              patch.object(store, "update_draft", side_effect=lambda p, **kw: old.update(kw)),
+              patch.object(reel_media, "choose", side_effect=reel_media.MediaUnavailable("offline")) as choose):
+            for _ in range(2):
+                self.assertEqual(reel_editorial.replace_pending("path", old, 22, self.cfg), "offline")
+            choose.assert_called_once()
+            self.assertEqual([x["bite_id"] for x in choose.call_args.args[2]["bites"] if x["heard"]], ["a", "c"])
+            self.writer.assert_not_called()
+            self.verify.assert_not_called()

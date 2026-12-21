@@ -124,11 +124,13 @@ def _write(topic, data, cfg, client):
             retry["_prior_lines"] = reel_script.editable_lines(draft["script"])
         draft, result = _run_attempt(retry, data, material_retry, cfg, client, journal)
     if result["status"] == "media_unavailable":
-        if (journal.path and os.getenv("GITHUB_ENV") and topic.get("selected_from")
+        if (journal.path and os.getenv("GITHUB_ENV") and (topic.get("selected_from") or topic.get("_repair_worker"))
                 and sum(a["key"] == key for a in journal.data["attempts"]) < 2
                 and cfg.path("reel.render.deadline.auto_continue", False)):
             with open(os.environ["GITHUB_ENV"], "a", encoding="utf-8") as env:
                 env.write("TRENDNEWS_MORE_EDITORIAL=1\n")
+            if topic.get("_repair_worker"):
+                topic["_deferred_media"] = result["reason"]
             return None
         pause(topic, result["reason"], retryable=False)
         return None
@@ -274,8 +276,17 @@ def replace_pending(path, draft, issue_number, cfg):
     if local:
         key = reel_checkpoint.digest([key, "revision-context-budget-v9"])
     if draft.get("repair_stopped") and draft.get("repair_key") == key:
-        return draft["repair_stopped"]
-    retry = dict(topic, script_redo=int(topic.get("script_redo") or 0) + 1,
+        # Older workers locked a transient download failure as an editorial rejection.
+        # Resume only an unfinished private media attempt, never a stopped script.
+        did = meta_script.build_draft(dict(topic, script_redo=int(topic.get("script_redo") or 0) + 1),
+                                      data, topic["title"])["id"]
+        saved = reel_checkpoint.Journal(reel_checkpoint.private_file(source, did), material, key).data
+        if (saved.get("key") != key or saved.get("stopped")
+                or (saved.get("result") or {}).get("status") != "media_unavailable"
+                or sum(a["key"] == key for a in saved.get("attempts", [])) != 1):
+            return draft["repair_stopped"]
+    retry = dict(topic, _repair_worker=draft.get("repair_request") == issue_number,
+                 script_redo=int(topic.get("script_redo") or 0) + 1,
                  _previous_cost=costs.merge(draft.get("cost_script_previous"), draft.get("cost_script")))
     if review:
         retry["_prior_lines"] = reel_script.editable_lines(draft["script"])
@@ -300,6 +311,8 @@ def replace_pending(path, draft, issue_number, cfg):
         log.exception("تعذر استئناف إصلاح المراجعة %s", issue_number)
         if not retry.get("script_issue"):
             return "تعذر الاتصال أثناء الإصلاح. بقيت المسودة دون تركيب. أعد الوسم للمحاولة مجددًا."
+    if retry.get("_deferred_media"):
+        return None  # Keep repair_request for the next worker, without locking this revision.
     if not retry.get("script_issue"):
         reason = retry.get("editorial_error") or "تعذر إنشاء مراجعة بديلة. بقيت النسخة محفوظة بلا تركيب."
         store.update_draft(path, repair_stopped=reason, repair_key=key)
