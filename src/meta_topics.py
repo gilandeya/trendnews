@@ -539,6 +539,10 @@ def preview_safe(cfg) -> None:
     if not _mcfg(cfg).get("preview"):
         return
     try:
+        if cfg.path("reel.chat.enabled", True):
+            from . import reel_chat
+            reel_chat.collect_day(cfg)
+            return
         res = run(cfg)
         from . import youtube_transcripts
         path = youtube_transcripts.bites_dir() / "meta_topics" / f"{res['edition_date']}.json"
@@ -648,8 +652,15 @@ def open_selection(cfg, date: str) -> dict | None:
         if existing and existing.get("selection_issue"):
             return None
         path = youtube_transcripts.bites_dir() / "meta_topics" / f"{date}.json"
-        res = json.loads(path.read_text(encoding="utf-8"))
+        from . import reel_chat
+        chat = (reel_chat.root() / date / "topics.json").is_file()
+        if not chat and not path.is_file():
+            return None
+        res = reel_chat.selection(date, cfg) if chat else json.loads(path.read_text(encoding="utf-8"))
         data = slim(res, date)
+        if chat:
+            for topic in data["topics"]:
+                topic["chat_edition"] = True
         if not data["topics"]:
             return None
         t = m.get("texts") or {}
@@ -747,7 +758,10 @@ def finalize(issue_number: int, body: str, cfg) -> int:
             if angles.get(tid):
                 topic["editorial_note"] = angles[tid]
             opened = True
-            lines.append(f"- {topic['title']}{t.get('finalize_pending', ' — يجهّز المجلس السيناريو للمراجعة')}")
+            if topic.get("chat_edition"):
+                lines.append(f"- {topic['title']} — بعد جمع المصادر أرسل رقم القضية #{issue_number} إلى ChatGPT لإعداد السيناريو.")
+            else:
+                lines.append(f"- {topic['title']}{t.get('finalize_pending', ' — يجهّز المجلس السيناريو للمراجعة')}")
         else:
             ensure_topic_issue(topic, data, cfg, topic_body(topic, data, cfg))
             topic["qa_requested_at"] = now_iso

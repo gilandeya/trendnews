@@ -225,7 +225,10 @@ def prepare(topic, data, cfg, client=None):
                 or draft.get("script_status") != "ready" or draft.get("status") != "pending"):
             raise ValueError("مسودة سابقة غير قابلة للاستئناف")
     else:
-        if parent := topic.get("_local_parent"):
+        if topic.get("chat_edition"):
+            from . import reel_chat
+            draft = reel_chat.prepare(topic, data, cfg)
+        elif parent := topic.get("_local_parent"):
             from . import reel_revision
             try:
                 draft = reel_revision.pending(parent, did, cfg, topic, data)
@@ -286,7 +289,14 @@ def replace_pending(path, draft, issue_number, cfg):
     key = reel_checkpoint.fingerprint(material, cfg)
     if local:
         key = reel_checkpoint.digest([key, "revision-context-budget-v9"])
-    if draft.get("repair_stopped") and draft.get("repair_key") == key:
+    from . import reel_chat
+    revision = int(topic.get("script_redo") or 0) + 1
+    chat = draft.get("chat_edition") or topic.get("chat_edition")
+    if reel_chat.has_revision(topic, data["date"], revision):
+        chat = True
+    elif chat:
+        return f"أرسل رقم القضية إلى ChatGPT لإعداد المراجعة {revision} ثم أعد طلب التحرير."
+    if not chat and draft.get("repair_stopped") and draft.get("repair_key") == key:
         # Older workers locked a transient download failure as an editorial rejection.
         # Resume only an unfinished private media attempt, never a stopped script.
         did = meta_script.build_draft(dict(topic, script_redo=int(topic.get("script_redo") or 0) + 1),
@@ -299,7 +309,9 @@ def replace_pending(path, draft, issue_number, cfg):
     retry = dict(topic, _repair_worker=draft.get("repair_request") == issue_number,
                  script_redo=int(topic.get("script_redo") or 0) + 1,
                  _previous_cost=costs.merge(draft.get("cost_script_previous"), draft.get("cost_script")))
-    if review:
+    if chat:
+        retry["chat_edition"] = True
+    elif review:
         retry["_prior_lines"] = reel_script.editable_lines(draft["script"])
         from . import reel_chronology, reel_quote_integrity
         feedback = [r["message"] for r in reel_quote_integrity.findings(draft["script"])]
@@ -325,9 +337,13 @@ def replace_pending(path, draft, issue_number, cfg):
     if retry.get("_deferred_media"):
         return None  # Keep repair_request for the next worker, without locking this revision.
     if not retry.get("script_issue"):
+        if chat:
+            return retry.get("chat_problem") or "راجع ملف الدردشة الخاص."
         reason = retry.get("editorial_error") or "تعذر إنشاء مراجعة بديلة. بقيت النسخة محفوظة بلا تركيب."
         store.update_draft(path, repair_stopped=reason, repair_key=key)
         return reason
+    if chat:
+        topic["chat_edition"] = True
     topic.update(script_issue=retry["script_issue"], script_draft=retry["script_draft"],
                  script_redo=retry["script_redo"])
     meta_topics._save_public(data)
@@ -348,5 +364,5 @@ def process_pending(cfg, now=None, client=None):
                 log.exception("تعذرت مراجعة الموضوع %s", topic["id"])
                 if not topic.get("script_issue"):
                     pause(topic, "تعذّر تجهيز المراجعة الموحّدة. احتفظنا بالمادة المتاحة.")
-            if topic.get("script_issue") or topic.get("editorial_error"):
+            if topic.get("script_issue") or topic.get("editorial_error") or topic.get("chat_problem"):
                 meta_topics._save_public(data)
