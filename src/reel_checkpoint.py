@@ -8,7 +8,7 @@ from . import costs, reel_discovery
 from .config import ROOT
 
 # يتغير عند تعديل قواعد القرار، لا عند كل إيداع بيانات في المستودع.
-POLICY = 8
+POLICY = 9
 
 
 def digest(value):

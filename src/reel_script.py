@@ -1939,7 +1939,8 @@ def audit_clips(clips: list[dict], cfg: Any, client=None) -> list[dict]:
     أو مخرج غير صالح (يلتقطه المستدعي فلا يستبعد شيئًا)."""
     from . import reel_standards
     acfg = cfg.path("reel.script.clip_audit", {}) or {}
-    blocks = [f"- point_id={c['point_id']}\n  القناة: {c.get('channel_display', '')}\n  المتحدث: {c.get('speaker_text', '')}\n"
+    blocks = [("تطابق النفيان مع كلمات الصوت المحفوظة بتوقيتها. افحص الترجمة المقترحة دون اختزال النفي المزدوج.\n"
+               if c.get("timed_negation") else "") + f"- point_id={c['point_id']}\n  القناة: {c.get('channel_display', '')}\n  المتحدث: {c.get('speaker_text', '')}\n"
               f"  ملخّص النقطة: {c.get('statement', '')}\n  الكلام الأصلي ({c.get('language', '')}): {c.get('quote_original', '')}\n"
               f"  الترجمة العربية: {c.get('quote_arabic', '')}\n  تنبيه للمراجعة: {reel_standards.translation_risk(c)}" for c in clips]
     resp = _audit_create(client, cfg=cfg, model=acfg.get("model", "haiku"), max_tokens=int(acfg.get("max_tokens", 3000)),
@@ -2262,6 +2263,14 @@ def _write_for_draft(draft: dict, topic: dict, member_points: list[dict], articl
         valid = [reel_quote_integrity.restore_arabic(c, cfg) for c in valid]
     draft.pop("translation_reviewed", None)
     sensitive = {c["point_id"] for c in valid if topic.get("auto_editorial") and reel_standards.translation_risk(c)}
+    # Compute sensitivity before any proposal so the translation always gets an independent audit.
+    timed = {}
+    if sensitive:
+        points = {point_key_id(p): p for p in member_points}
+        for clip in valid:
+            pid = clip["point_id"]
+            if pid in sensitive and (candidate := reel_quote_integrity.timed_candidate(clip, points.get(pid, {}), cfg)):
+                timed[pid] = candidate
     # نداء الفحص الواحد (Issue #1642، Q1): قد يُسقط متحدثًا، فيُعاد فحص R7 بعده
     try:
         by_ch = {c["point_id"]: c.get("channel_display", "") for c in valid}
@@ -2271,8 +2280,13 @@ def _write_for_draft(draft: dict, topic: dict, member_points: list[dict], articl
         # A cached speaker verification stays locked. Only recheck flagged translations.
         locked = {c["point_id"] for c in valid if c.get("library_audited") and c["point_id"] in sensitive}
         batch = fresh + [c for c in valid if c["point_id"] in locked]
+        batch = [timed.get(c["point_id"], c) for c in batch]
         rows = audit_clips(batch, cfg, client) if batch else []
+        accepted = set()
         for row in rows:
+            if row["point_id"] in timed and row.get("faithful") is True:
+                accepted.add(row["point_id"])
+                row["timed_negation"] = True
             if row["point_id"] in locked:
                 row.update(speaker_said_it="yes", complete=None, other_name="")
         if sensitive:
@@ -2280,12 +2294,16 @@ def _write_for_draft(draft: dict, topic: dict, member_points: list[dict], articl
             if sorted(verified) != sorted(sensitive):
                 return _fail("لم يكتمل فحص الترجمة الحساسة. بقيت المصادر محفوظة.")
             draft["translation_reviewed"] = verified
+        valid = [dict(c, quote_arabic=timed[c["point_id"]]["quote_arabic"]) if c["point_id"] in accepted
+                 else c for c in valid]
         rechecked: list = []
         valid, redone, dropped = apply_audit(valid, rows, cfg, {point_key_id(p): p for p in member_points}, client, rechecked)
         draft["clip_audit"] = {"error": "", "rows": [dict(r, channel=by_ch.get(r["point_id"], "")) for r in rows],
                                "library": lib_n}
         if rechecked:
             draft["clip_rechecked"] = rechecked
+        # Lock the reviewed captions so that render-time span selection cannot replace them.
+        redone.extend(c["point_id"] for c in valid if c["point_id"] in accepted and not c.get("rechecked"))
         if redone:
             draft["quote_retranslated"] = redone
         if dropped:
