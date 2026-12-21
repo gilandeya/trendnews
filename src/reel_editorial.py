@@ -78,20 +78,33 @@ def _write(topic, data, cfg, client):
     if attempts >= 2 and journal.data.get("key") != key:
         pause(topic, "استُنفدت محاولات هذه المادة. نحتاج مصدرًا جديدًا أو تغييرًا في القواعد.", retryable=False)
         return None
+    # A failed fallback has no draft. Retain the preceding rejection on a policy upgrade
+    # only for identical private material, never for new or corrected transcripts.
+    work_topic = topic
+    history = journal.data.get("attempts", [])
+    if (journal.data.get("material") == material and len(history) >= 2
+            and history[-1]["status"] == "failed" and history[-2]["status"] == "blocked"
+            and history[-1]["key"] == history[-2]["key"] and journal.data.get("stopped")):
+        findings = history[-2].get("findings") or []
+        if {f["code"] for f in findings if f["severity"] == "block"} == {"quote_integrity"}:
+            filtered = reel_decision.retry_material(priv, dict(decision_findings=findings))
+            if filtered != priv:
+                priv = filtered
+                work_topic = dict(topic, _quote_retry=True)
     if journal.data.get("key") == key:
         if journal.data.get("stopped"):
             pause(topic, journal.data["stopped"], retryable=False)
             return None
         draft, result = journal.data["draft"], journal.data["result"]
         if result["status"] in ("interrupted", "media_unavailable") and attempts < 2:
-            draft, result = _run_attempt(topic, data, priv, cfg, client, journal)
+            draft, result = _run_attempt(work_topic, data, priv, cfg, client, journal)
     else:
         if resumed := journal.resume_timing(cfg, client):
             return resumed
         handled, resumed = _fit_runtime(topic, journal, cfg, client)
         if handled:
             return resumed
-        draft, result = _run_attempt(topic, data, priv, cfg, client, journal)
+        draft, result = _run_attempt(work_topic, data, priv, cfg, client, journal)
     for attempt in range(2):
         if result["status"] != "blocked":
             break
@@ -100,7 +113,7 @@ def _write(topic, data, cfg, client):
             return resumed
         if attempt or sum(a["key"] == key for a in journal.data["attempts"]) >= 2:
             break
-        retry = dict(topic, _repair=draft["decision_problems"])
+        retry = dict(work_topic, _repair=draft["decision_problems"])
         material_retry = reel_decision.retry_material(priv, draft)
         if any(f.get("code") == "quote_integrity" for f in draft.get("decision_findings") or []):
             if material_retry == priv:
@@ -135,7 +148,27 @@ def _run_attempt(topic, data, priv, cfg, client, journal):
     usage = {}
     try:
         with costs.stage(usage, "cost"):
-            draft, result = _attempt(dict(topic, _previous_cost=previous), data, priv, cfg, client)
+            work = dict(topic, _previous_cost=previous)
+            cache = journal.data.get("audio_recovery") or {}
+            if cache.get("key") == journal.key:
+                priv = dict(priv, bites=[cache["passed"].get(b["bite_id"], b) for b in priv["bites"]
+                                         if b["bite_id"] in cache["allowed"]])
+                work.update(_quote_retry=True, _audio_report=cache["report"])
+            elif topic.get("_quote_retry"):
+                from . import reel_board
+                if not reel_board.choose(topic, priv, cfg)[0]:
+                    with costs.stage(usage, "audio"):
+                        recovered, report = reel_media.recover_audio(topic, data["date"], priv, cfg)
+                    passed = {b["bite_id"]: b for old, b in zip(priv["bites"], recovered["bites"]) if old is not b}
+                    journal.data["audio_recovery"] = dict(
+                        key=journal.key, passed=passed, report=report,
+                        allowed=[b["bite_id"] for b in priv["bites"]])
+                    journal.save()
+                    priv = recovered
+                    work["_audio_report"] = report
+            draft, result = _attempt(work, data, priv, cfg, client)
+            if usage.get("audio"):
+                draft["cost_script"] = costs.merge(usage["audio"], draft.get("cost_script"))
     except Exception:
         journal.record({}, dict(status="interrupted", reason="توقفت محاولة الكتابة إثر عطل تقني."), usage.get("cost", {}))
         raise
@@ -152,8 +185,10 @@ def _attempt(topic, data, priv, cfg, client):
         return {}, dict(status="media_unavailable", reason=str(exc))
     if not marks:
         if topic.get("_quote_retry"):
-            return {}, dict(status="failed", revision_stop=True,
-                            reason="لم تكفِ بدائل موثوقة بعد استبعاد اقتباس ملتبس. حُفظت المصادر دون تركيب.")
+            report = topic.get("_audio_report", "")
+            return dict(cost_script=preflight.get("usage", {})), dict(
+                status="failed", revision_stop=True,
+                reason=f"استُبعد اقتباس ملتبس. {report} {reason} حُفظت المصادر دون تركيب.")
         return {}, {"status": "failed", "reason": reason}
     notes = []
     questions, bites = meta_script.selected_material(marks, priv, cfg, notes)

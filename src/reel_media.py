@@ -123,3 +123,40 @@ def reselect(path, draft, missing, cfg):
     except Exception:
         log.exception("تعذرت مراجعة بدائل المقاطع")
         return fallback
+
+
+def recover_audio(topic, day, priv, cfg):
+    """One bounded independent verification batch on a working copy after quote rejection."""
+    from copy import deepcopy
+    from . import meta_verify, reel_council, reel_quote_integrity, reel_window
+
+    if not topic.get("auto_editorial") or not meta_verify.enabled(cfg):
+        return priv, "فحص البدائل الصوتية غير مفعّل."
+    excluded = {r.get("bite_id") for r in (topic.get("qa") or {}).get("excluded") or []}
+    direct = {a.get("bite_id") for q in priv["questions"] for a in q["answers"] if a.get("fit") == "direct"}
+    direct.difference_update(excluded)
+    candidates = [b for b in priv["bites"] if b["bite_id"] in direct
+                  and reel_window.bite_eligible(b, day) and not b.get("incomplete")
+                  and not meta_qa.not_analyst(b, cfg) and meta_qa.visual_status(b) != "audio_only"
+                  and b.get("text_ar") and not reel_quote_integrity.risk(b)]
+    known = reel_council.speakers([b for b in candidates if b.get("heard")
+                                   and (b.get("audio") or {}).get("status") == "ok"])
+    targets = {}
+    limit = min(3, int(cfg.path("youtube.meta_topics.qa.verify.max_bites", 30)))
+    for b in candidates:
+        audio = b.get("audio") or {}
+        who = reel_council.speakers([b])
+        if (not who or who & known or len(targets) >= limit or b.get("heard")
+                or audio.get("status") != "failed" or audio.get("stage") not in ("download", "timeout")):
+            continue
+        known.update(who)
+        targets[b["bite_id"]] = deepcopy(b)
+    if not targets:
+        return priv, "لا توجد إجابة مباشرة لمتحدث إضافي تعثّر تنزيلها ويمكن إعادة فحصها."
+    meta_verify.verify(list(targets.values()), cfg, independent=True)
+    passed = {bid: b for bid, b in targets.items()
+              if b.get("heard") and (b.get("audio") or {}).get("status") == "ok"}
+    report = f"بدائل التنزيل المختارة للفحص {len(targets)}، المطابقة للصوت {len(passed)}."
+    if not passed:
+        return priv, report
+    return dict(priv, bites=[passed.get(b["bite_id"], b) for b in priv["bites"]]), report
