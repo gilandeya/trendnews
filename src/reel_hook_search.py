@@ -20,7 +20,7 @@ from typing import Callable
 
 from PIL import Image, ImageDraw
 
-from . import imaging, llm
+from . import imaging, llm, reel_map
 
 log = logging.getLogger(__name__)
 
@@ -97,12 +97,64 @@ def reel_event(script: dict, draft: dict) -> str:
     return f"{event}\nسؤال الريل: {subject}" if subject else event
 
 
+_DIRECT_EVENT = (
+    "\nشرط الصلة الحاسم للافتتاحية: يجب أن تخص الحدث نفسه أو تُظهر فعلًا يجيب مباشرة عن السؤال. "
+    "اشتراك اسم شخص أو بلد أو حزب لا يكفي. لا تقبل خبرًا آخر عن أحد الأطراف أو مشهدًا رمزيًا عامًا. "
+    "مثال: شحنة قنابل أو دبابات لا تمثّل لقاءً دبلوماسيًا بين طرفين. قيّم الصلة قبل قوة المشهد."
+)
+# Backstop for cached windows and for a model confusing impact with relevance.
+_CIVIC = re.compile(
+    r"\b[وفبلك]?(?:ال)?(?:لقاء|لقائ|زيار|اجتماع|قم[هة]|محادث|مفاوض|انتخاب|اقتراع|تصويت|برلمان|محاكم|مصافح)\w*"
+    r"|\b(?:meeting|summit|visit|talks|vote|election|trial)s?\b")
+_COMBAT = re.compile(
+    r"\b[وفبلك]?(?:ال)?(?:دباب[ها]|قنبل|قنابل|مدرع|قصف|صواريخ|صاروخ|انفجار|اشتباك|مدفع|غارات|مقاتلات|ذخير)\w*"
+    r"|\b(?:tanks?|missiles?|bombs?|shelling|explosions?|airstrikes?|artillery|warheads?|munitions?)\b")
+_WAR = re.compile(r"\b[وفبلك]?(?:ال)?(?:حرب|عسكري|قتال|تسليح|اسلح|سلاح|هدن|حصار|عدوان|اجتياح|غزو)\w*"
+                  r"|وقف (?:اطلاق )?النار|\b(?:war|military|weapons?|ceasefire|arms)\b")
+
+
+def _conflict_check(script, draft):
+    """Reject a high-risk mismatch, without requiring same-language titles or place names."""
+    topic = reel_map.norm(reel_event(script, draft)).casefold()
+    return bool(_CIVIC.search(topic) and not (_COMBAT.search(topic) or _WAR.search(topic)))
+
+
+def _conflict(text):
+    return bool(_COMBAT.search(reel_map.norm(text).casefold()))
+
+
+def _conflicting_candidate(c, check_conflict):
+    return c.get("visual_conflict") or (check_conflict and (
+        _conflict(c.get("title")) or _conflict((c.get("gemini") or {}).get("desc"))))
+
+
+def stale_visual(draft, hook):
+    if hook.get("source") != "auto":
+        return False
+    check = _conflict_check(draft.get("script") or {}, draft)
+    return bool((check and (_conflict(hook.get("title")) or _conflict(hook.get("reason"))))
+                or any(c.get("video_id") == hook.get("video_id") and _conflicting_candidate(c, check)
+                       for c in draft.get("hook_candidates") or []))
+
+
+def prune_hook_candidates(draft):
+    """Never put a contradictory candidate first in the review, even on a resumed draft."""
+    check_conflict = _conflict_check(draft.get("script") or {}, draft)
+    cands = draft.get("hook_candidates") or []
+    rejected = [c["video_id"] for c in cands if _conflicting_candidate(c, check_conflict)]
+    if rejected:
+        search = draft.setdefault("hook_search", {})
+        search["visual_conflicts"] = rejected
+        draft["hook_candidates"] = [c for c in cands if c["video_id"] not in rejected]
+        search["picked"] = [c["video_id"] for c in draft["hook_candidates"]]
+
+
 def call_judge_titles(items: list[dict], event: str, cfg, client=None) -> dict:
     """نداء Haiku واحد على عناوين الباقين وقنواتهم ← {id: {relevant, footage}}؛ عنوان لم يُحكم عليه يُعدّ مرفوضًا."""
     hcfg = cfg.path("reel.hook_search")
     listing = "\n".join(f"{i['video_id']} | {i.get('channel', '')} | {i.get('title', '')}" for i in items)
     resp = llm.create(client or _client(), cfg=cfg, model=hcfg.get("model", "haiku"), max_tokens=int(hcfg.get("judge_max_tokens", 1200)),
-                      system=hcfg.get("judge_system", ""), tools=[JUDGE_TOOL],
+                      system=hcfg.get("judge_system", "") + _DIRECT_EVENT, tools=[JUDGE_TOOL],
                       tool_choice={"type": "tool", "name": JUDGE_TOOL["name"]},
                       messages=[{"role": "user", "content": f"الحدث: {event}\nالعناوين (المعرّف | القناة | العنوان):\n{listing}"}])
     rows = _tool_input(resp, JUDGE_TOOL["name"]).get("judgments")
@@ -264,6 +316,8 @@ def _attempt(draft: dict, script: dict, topic_date: str, cfg, deps: HookDeps, br
     need_footage = bool(hcfg.get("require_footage_title", True))
     judged = [c for c in short if (verdicts.get(c["video_id"]) or {}).get("relevant") is True
               and (not need_footage or (verdicts.get(c["video_id"]) or {}).get("footage") is True)]
+    if _conflict_check(script, draft):
+        judged = [c for c in judged if not _conflict(c.get("title"))]
     diag["judged_ok"] = len(judged)
     judged = rank_candidates(judged, cfg)
     if not need_footage:
@@ -363,6 +417,7 @@ def pick_hook_candidates(draft: dict, cfg, deps: HookDeps | None = None) -> None
     search["picked"] = [c["video_id"] for c in cands]
     draft["hook_candidates"] = cands
     draft["hook_search"] = search
+    prune_hook_candidates(draft)
 
 
 def _footage_retry(draft: dict, script: dict, topic_date: str, cfg, deps: HookDeps, budget: list, cands: list[dict], vet: dict,
@@ -434,7 +489,7 @@ def call_classify_model(jpeg: bytes, event: str, first_t: int, count: int, cfg, 
                                             "data": base64.b64encode(jpeg).decode("ascii")}},
                {"type": "text", "text": f"الحدث: {event}\n{where}؛ أعد نتيجة لكل ثانية مع desc قصير لما يُرى في اللقطة الميدانية."}]
     resp = llm.create(client or _client(), cfg=cfg, model=hcfg.get("model", "haiku"), max_tokens=int(hcfg.get("classify_max_tokens", 900)),
-                      system=hcfg.get("classify_system", ""), tools=[CLASSIFY_TOOL],
+                      system=hcfg.get("classify_system", "") + _DIRECT_EVENT, tools=[CLASSIFY_TOOL],
                       tool_choice={"type": "tool", "name": CLASSIFY_TOOL["name"]},
                       messages=[{"role": "user", "content": content}])
     secs = _tool_input(resp, CLASSIFY_TOOL["name"]).get("seconds")
@@ -552,12 +607,15 @@ def scan_candidates(draft: dict, script: dict, cands: list[dict], cfg, deps, tmp
     hcfg = cfg.path("reel.hook_search")
     state = state if state is not None else ScanState()
     event = reel_event(script, draft)
+    check_conflict = _conflict_check(script, draft)
     out: dict = {"errors": 0}
     found: list = []
     sheets_left = int(hcfg.get("max_sheets", 12))
     hook_secs = int(hcfg.get("scan_seconds", 180))
     dl_secs = max(hook_secs, int(cfg.path("reel.broll.scan_seconds", 600))) if want_broll else hook_secs
     for c in cands:
+        if _conflicting_candidate(c, check_conflict):
+            continue
         if sheets_left <= 0:
             break
         vid = c["video_id"]
@@ -604,6 +662,8 @@ def scan_candidates(draft: dict, script: dict, cands: list[dict], cfg, deps, tmp
             state.failed.add(vid)
             continue
         step1 = {t: e for t, e in known.items() if e.get("step") == 1}
+        if check_conflict:
+            step1 = {t: e for t, e in step1.items() if not _conflict(e.get("desc"))}
         win = pick_hook_window(step1, cfg)
         if win:
             # نسبة ما صُنّف event_footage من الثواني المصنَّفة في الفيديو: مذيع أمام شاشة فيها حشد يرفع impact نافذة ويُسقط هذه النسبة (Q3)
@@ -696,10 +756,14 @@ def topic_hook(chains: list[dict], cands: list[dict], cfg, deps=None, script: di
     ← لا هوك احتياطي. يعيد (hook_video أو None، السلاسل بعد إزالة نافذته، الردّ الخام للحفظ)."""
     min_h = float(cfg.path("reel.render.hook.min_seconds", 3.5))
     cap = int(cfg.path("reel.render.hook.max_seconds", 7))
-    long_ones = [c for c in chains if c["end"] - c["start"] >= min_h]
+    script, draft = script or {}, draft or {}
+    check_conflict = _conflict_check(script, draft)
+    blocked = {c["video_id"] for c in cands if _conflicting_candidate(c, check_conflict)}
+    long_ones = [c for c in chains if c["end"] - c["start"] >= min_h
+                 and not (draft.get("editorial_date") and c.get("relevant") is False)
+                 and c["video_id"] not in blocked and not (check_conflict and _conflict(c.get("desc")))]
     if not long_ones or deps is None or getattr(deps, "assign_broll", None) is None:
         return None, list(chains), []
-    script, draft = script or {}, draft or {}
     item = {"n": 0, "dur": cap, "text": str(script.get("title") or draft.get("title") or ""), "visual": reel_event(script, draft)}
     try:
         raw = deps.assign_broll([item], long_ones, cfg) or []
@@ -772,6 +836,7 @@ def scan_broll(draft: dict, script: dict, cands: list[dict], cfg, deps, tmp: Pat
     bcfg = cfg.path("reel.broll")
     hcfg = cfg.path("reel.hook_search")
     event = reel_event(script, draft)
+    check_conflict = _conflict_check(script, draft)
     scan_s, step = int(bcfg.get("scan_seconds", 600)), max(int(bcfg.get("step", 2)), 1)
     min_s = int(bcfg.get("min_seconds", 3))
     budget = int(bcfg.get("max_sheets", 30)) - state.sheets_used
@@ -781,7 +846,7 @@ def scan_broll(draft: dict, script: dict, cands: list[dict], cfg, deps, tmp: Pat
     errors = 0
     for c in cands:
         vid = c["video_id"]
-        if vid in state.failed:
+        if vid in state.failed or _conflicting_candidate(c, check_conflict):
             continue
         known = state.classified.setdefault(vid, {})
         room = min(budget, video_cap - state.video_sheets.get(vid, 0))
@@ -906,13 +971,14 @@ VET_SCHEMA = {
     "type": "OBJECT",
     "properties": {
         "has_footage": {"type": "BOOLEAN"},
+        "directly_related": {"type": "BOOLEAN", "description": "هل تصوّر النافذة الحدث المحدد أو ما يجيب عن السؤال مباشرة؟"},
         "start": {"type": "STRING"},
         "end": {"type": "STRING"},
         "impact": {"type": "INTEGER"},
         "describe_ar": {"type": "STRING"},
         "reason_ar": {"type": "STRING"},
     },
-    "required": ["has_footage", "start", "end", "impact", "describe_ar", "reason_ar"],
+    "required": ["has_footage", "directly_related", "start", "end", "impact", "describe_ar", "reason_ar"],
 }
 
 
@@ -920,7 +986,7 @@ def vet_window(data: dict, duration: float | None, cfg) -> dict | None:
     """نافذة Gemini المقبولة (دالة خالصة) أو None: لقطة يقول إنها موجودة، حدّاها زمنان مقروءان داخل الفيديو، ومدتها ≥ min_seconds؛
     تُقصّ إلى hook.max_seconds من أولها (أقوى ثوانيها كما وصفها)."""
     from . import gemini
-    if not isinstance(data, dict) or not data.get("has_footage"):
+    if not isinstance(data, dict) or data.get("has_footage") is not True or data.get("directly_related", True) is not True:
         return None
     a = gemini.parse_clock(data.get("start"), duration)
     b = gemini.parse_clock(data.get("end"), duration)
@@ -943,7 +1009,7 @@ def _vet_request(c: dict, subject: str, cfg) -> dict:
     vc = cfg.path("reel.hook_search.gemini_vet") or {}
     part = gemini.video_part(c["video_id"], float(vc.get("max_minutes", 20) or 0), float(c.get("duration") or 0) or None)
     text = f"موضوع الريل: {subject}\nعنوان الفيديو: {clean_title(c.get('title', ''))}\nالقناة: {c.get('channel', '')}"
-    return {"system_instruction": {"parts": [{"text": str(vc.get("system", ""))}]},
+    return {"system_instruction": {"parts": [{"text": str(vc.get("system", "")) + _DIRECT_EVENT}]},
             "contents": [{"role": "user", "parts": [part, {"text": text}]}],
             "generationConfig": {"responseMimeType": "application/json", "responseSchema": VET_SCHEMA,
                                  "mediaResolution": vc.get("media_resolution", "MEDIA_RESOLUTION_LOW"),
@@ -963,7 +1029,10 @@ def gemini_vet(cands: list[dict], draft: dict, cfg, post=None, key: str | None =
         return {"skipped": "no_key"}
     subject = reel_event(draft.get("script") or {}, draft)
     out: dict = {"checked": 0, "ok": 0, "rejected": [], "errors": 0, "cost": 0.0}
+    check_conflict = _conflict_check(draft.get("script") or {}, draft)
     for c in cands[:int(vc.get("max_videos", 5))]:
+        c.pop("gemini", None)
+        c.pop("visual_conflict", None)
         c.pop("vet_deferred", None)
         out["checked"] += 1
         try:
@@ -982,13 +1051,24 @@ def gemini_vet(cands: list[dict], draft: dict, cfg, post=None, key: str | None =
             import json as _json
             text = "".join(p.get("text", "") for p in (cands_r[0].get("content") or {}).get("parts") or [] if not p.get("thought"))
             data = _json.loads(text)
+            if not isinstance(data, dict):
+                raise ValueError("رد فحص اللقطة غير صالح")
         except Exception as exc:  # noqa: BLE001 -- مرشّح بلا حكم يبقى للفحص البصري
             log.warning("تعذّر فحص Gemini لمرشّح الهوك %s: %s", c.get("video_id"), str(exc)[:150])
             out["errors"] += 1
             continue
+        if draft.get("meta_topic_id") and data.get("has_footage") is True and data.get("directly_related") is not True:
+            c["visual_conflict"] = True
+            out["rejected"].append({"video_id": c["video_id"], "reason": "لم تثبت صلة نافذة الافتتاح بالحدث."})
+            continue
         win = vet_window(data, float(c.get("duration") or 0) or None, cfg)
+        if win and check_conflict and (_conflict(win["desc"]) or _conflict(c.get("title"))):
+            c["visual_conflict"] = True
+            out["rejected"].append({"video_id": c["video_id"], "reason": "المشهد القتالي لا يخص حدث الافتتاحية."})
+            continue
         if win is None:
-            c.pop("gemini", None)
+            if data.get("has_footage") is True and data.get("directly_related") is False:
+                c["visual_conflict"] = True
             out["rejected"].append({"video_id": c["video_id"],
                                     "reason": " ".join(str((data or {}).get("reason_ar") or "").split())[:160]})
             continue
@@ -1006,10 +1086,12 @@ def gemini_vet(cands: list[dict], draft: dict, cfg, post=None, key: str | None =
     return out
 
 
-def gemini_hook(cands: list[dict], cfg) -> dict | None:
+def gemini_hook(cands: list[dict], cfg, *, draft=None, script=None) -> dict | None:
     """hook_video من نافذة Gemini (قضية 2027): المرشّح المعلَّم إن قبل Gemini نافذة فيه، وإلا أول مرشّح مقبول بترتيبه. None ← الفحص
     البصري كما كان."""
-    ok = [c for c in cands if isinstance(c.get("gemini"), dict)]
+    draft = draft or {}
+    check_conflict = _conflict_check(script or draft.get("script") or {}, draft)
+    ok = [c for c in cands if isinstance(c.get("gemini"), dict) and not _conflicting_candidate(c, check_conflict)]
     if not ok or not (cfg.path("reel.hook_search.gemini_vet") or {}).get("use_in_render", True):
         return None
     c = next((x for x in ok if x.get("picked")), ok[0])

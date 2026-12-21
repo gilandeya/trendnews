@@ -75,18 +75,31 @@ def scope_lines(draft):
     lines = ["موضوع الريل · " + scope["topic"]] if "topic" in scope else []
     if scope.get("selected") and scope.get("selected") != scope.get("topic"):
         lines.append("السؤال المختار قبل التحرير · " + scope["selected"])
+    if narrow := narrow_closing(draft):
+        term, number = narrow
+        lines.append(f"⚠️ الختام يعود إلى «{term}» من السؤال [{number}]. "
+                     "هل يعيد السؤال المشاهد إلى القضية كاملة ويستفيد من الشهادات الأخرى؟")
+    return lines
+
+
+def narrow_closing(draft):
+    """Return the detail and the only question that raised it, independent of UI text."""
+    scope = story_scope(draft)
+    if not scope:
+        return None
     scenes = (draft.get("script") or {}).get("scenes") or []
     closing = next((s.get("text") for s in scenes if s.get("kind") == "question"), "")
     questions = [(i, _terms(s.get("text"))) for i, s in enumerate(scenes, 1)
                  if s.get("kind") == "narration" and s.get("role") == "question"]
+    # A merged hook still represents the first analysis question.
+    if scenes and scenes[0].get("hook_q") is not None:
+        questions.insert(0, (1, _terms(scenes[0].get("text"))))
     if len(questions) >= 2:
         for term in sorted(_terms(closing) - _terms(" ".join(scope.values()))):
             hits = [i for i, words in questions if term in words]
             if len(hits) == 1:
-                lines.append(f"⚠️ الختام يعود إلى «{term}» من السؤال [{hits[0]}]. "
-                             "هل يعيد السؤال المشاهد إلى القضية كاملة ويستفيد من الشهادات الأخرى؟")
-                break
-    return lines
+                return term, hits[0]
+    return None
 
 
 _LABEL = re.compile(
@@ -138,6 +151,32 @@ def hook_support(script):
     return None
 
 
+def same_opening_question(hook, question):
+    """Only collapse equivalent requests with the same actor and counterpart.
+
+    The caller separately verifies that the first clip carries the hook evidence.
+    Keep constraints, attribution, numbers, changed participants and negation.
+    """
+    def request(text):
+        words = _fold(text or "")
+        if re.search(r"\d|\b(?:لا|لم|لن|ليس|دون|الا|اذا|ان|غير|ربما|قد|بحسب|وفق|قبل|بعد|فقط)\b", words):
+            return None
+        words = re.sub(r"\bفعلا\b *", "", words)
+        match = re.fullmatch(
+            r"(?:ما الذي|ماذا) (?:يريده?|تريده?|[يت]بحث عنه) (.+?) "
+            r"(?:من لقاء(?:ه|ها)? (?:مع |ب)|من لقائ(?:ه|ها) (?:مع |ب)|من |عند )(.+)", words)
+        return match.groups() if match else None
+
+    target, follow = request(hook), request(question)
+    if not target or not follow or target[1] != follow[1]:
+        return False
+    # The hook may include a first name omitted in the follow-up.
+    actor, short = target[0].split(), follow[0].split()
+    return actor == short or (len(actor) == 2 and short == actor[1:]
+                              and not short[0].startswith("ال")
+                              and actor[0] not in {"رئيس", "حكومه", "وزير", "ابن", "نائب", "زعيم", "قائد"})
+
+
 def repeated_closing(script):
     """تجنّب تكرار سؤال التحليل ولو أضيفت كلمة مثل «مدينة» في الختام."""
     def key(scene):
@@ -183,18 +222,31 @@ def hook_review(script):
     return f"حدّد العبارة التي تجيب عن الهوك في المقاطع {refs} قبل سؤال الختام."
 
 
+def _lead_budget(pace, cfg):
+    if not pace.get("enabled"):
+        return ""
+    from . import reel_script
+    source = float(pace.get("first_source_seconds", 8))
+    answer = float(pace.get("first_answer_seconds", 15))
+    silent = reel_script.scene_duration({"kind": "title_card", "text": ""}, cfg, 2)
+    words = int(max(0, min(source, answer) - silent) * reel_script.narration_wps(cfg))
+    budget = f" نحو {words} كلمة منطوقة للهوك والتمهيد معًا قبل أول مقتطف." if words else ""
+    return (f"استهدف سماع أول مصدر خلال {source:g} ثوانٍ وأول إجابة خلال {answer:g} ثانية إن لم يسبقها تصريح سياق.{budget} "
+            "قدّم فقط ما يلزم لفهم أول مقتطف. أجّل التفصيل المستقل إلى ما بعده حين يسمح الترتيب، "
+            "واحفظ النفي والاحتمال ونسبة الخبر ولو استلزم ذلك تمهيدًا أطول. ")
+
+
 def writer_brief(bites, cfg):
     pace = cfg.path("reel.script.pacing") or {}
     n = len(speakers(bites))
     mode = ("تقرير منسوب لمصدر واحد. لا تصطنع مواجهة أو إجماعًا. انسب الادعاء لصاحبه."
             if n < 2 else "قارن ما يضيفه المتحدثون. ميّز التفسير من الشهادة ولا تصطنع خلافًا.")
     duration = sum(max(0, float(b.get("end") or 0) - float(b.get("start") or 0)) for b in bites)
-    timing = (f"استهدف بدء أول إجابة خلال {pace.get('first_answer_seconds', 15)} ثانية تشمل الهوك والتمهيد والسؤال، "
-              "إلا إذا استلزم فهمها سياقًا أطول. " if pace.get("enabled") else "")
+    timing = _lead_budget(pace, cfg)
     return (f"\nمجلس تحرير الريل. عدد الأسماء في الإجابات {n}. {mode} "
             f"زمن المقتطفات التحليلية نحو {duration:.0f} ثانية من هدف {pace.get('target_seconds', 95)} ثانية. "
             "افتح بسؤال شفهي واحد يحدد الفاعل وما يستطيع فعله أو ما تغيّر، بقدر ما تثبت الإجابة الأولى. "
-            "استبدل العناوين المجردة مثل ما التداعيات بسؤال عن فعل محدد. اشرح في جملتين قصيرتين ما حدث وما كان موضع الخلاف. "
+            "استبدل العناوين المجردة مثل ما التداعيات بسؤال عن فعل محدد. اشرح بجملة قصيرة ماذا حدث دون افتراض خلاف. "
             "إن صلح سؤال الختام لأي خبر آخر فأعد كتابته بتفصيل من القضية وأثر محدد لم تجب عنه المقاطع. "
             "حافظ على الحدث ونطاقه ومن يتأثر به في الهوك والختام. الشهادة الفردية مثال محدود لا تختزل فيها القضية ولا تعمّمها. "
             "ميّز ما حدث عن أثره وعن تفسيره. السؤال الميداني يتناول أثر الحدث على الناس، وسؤال التحليل يضيف ما تفسّره المادة. "
@@ -203,9 +255,11 @@ def writer_brief(bites, cfg):
             f"{timing}إن وصفت المقاطع أثرًا ولم تثبت الدافع، اسأل عن الأثر. ابحث عن مفارقة بين تفصيلين موثّقين "
             "من الشهادات. لا تحوّل التعاقب الزمني إلى سببية أو الرأي إلى حقيقة ولا تخمّن رقمًا أو دافعًا. اذكر المكان باسمه الصريح في السياق إذا احتاجه المشاهد للخريطة. "
             "لا تكرر في الختام سؤال تحليل سبق أن أجاب عنه ضيف. "
-            "لا تكرر الهوك بصيغة أخرى قبل الجواب الأول. عرّف القادم بصفته المثبتة قبل استخدام ضمير يعود إليه. "
+            "لا تكرر الهوك بصيغة أخرى قبل الجواب الأول. «ماذا يريد» و«عَمَّ يبحث» سؤال واحد. "
+            "عرّف القادم بصفة تؤكدها الأدلة. تجاهل أي لقب في عنوان الموضوع يناقض الكلام المسموع. "
             "كاتب السرد يفتح بمفارقة تخص الحدث ككل، يشرح المصطلح والحدث، ثم ينتقل من المعلومة إلى أثرها على الناس. "
-            "اربط كل سؤال بما أضاف الضيف السابق وما يستطيع التالي وحده شرحه. لا تقل ما دلالة هذا الحدث. "
+            "صِل الشهادات كأنك تحكي لشخص واحد. حين يسمح القالب بجملة وصل، استخدم تفصيلًا من المقطع السابق "
+            "يمهّد للجديد في التالي. لا تقل ما دلالة هذا الحدث ولا تجعل كل انتقال استجوابًا. "
             "إن تلا التحليل شاهد فانتقل إلى تجربته دون تعميم أو كشف إجابته. "
             "لا ترتّب الشهادات أو تخترع تعارضًا بين زاويتين متكاملتين. اختم بتبعة ملموسة بقيت مفتوحة. "
             "المخرج يربط الكلام بما في المقاطع، ومحرر الصوت يختار جملًا قصيرة طبيعية للقراءة بنفس واحد. "

@@ -41,6 +41,10 @@ def editorial_lines(draft):
             result[i] = "اكتب ختامًا مفتوحًا عن أثر يربط الشهادات. لا تحصر النتيجة في خيارين أو رأي ضيف."
         elif scene.get("role") == "question" and re.search(r"حاسم|حسم|ترجيح|لا تؤكد|لا يستبعد|يفترض|يوحي", message):
             result[i] = "استبدل طلب الحسم بسؤال مفتوح يربط ما سبق بما تضيفه الإجابة التالية."
+    if draft.get("meta_topic_id") and len(list(reel_council.answer_scenes(draft["script"]))) >= 2:
+        closing = next((i for i, s in enumerate(scenes, 1) if s.get("kind") == "question"), None)
+        if closing and reel_council.narrow_closing(draft):
+            result.setdefault(closing, "أعد الختام إلى القضية المشتركة بين الشهادات. تجنب حصره في تفصيل سؤال واحد أو افتراض نتيجة محسومة.")
     return result
 
 
@@ -52,7 +56,7 @@ def flags(draft):
     hook = _fold(script.get("title") or "")
     first = next(reel_council.answer_scenes(script), (0, None))[0]
     result = editorial_lines(draft)
-    if result and any(f.get("code") == "first_answer" for f in draft.get("decision_findings") or []):
+    if result and any(f.get("code") in ("first_source", "first_answer") for f in draft.get("decision_findings") or []):
         # استثمر نداء التحرير المطلوب أصلًا. أبقِ هذا التحسين اختياريًا ولا تُسقط قيدًا لتوفير الزمن.
         support = reel_council.hook_support(script)
         if support and support[0] == first and scenes[0].get("kind") == "title_card":
@@ -205,6 +209,9 @@ def _apply(draft, changes, allowed, cfg):
     for n, reason in required.items():
         if n in allowed and _fold(script["scenes"][n - 1]["text"]) == _fold(draft["script"]["scenes"][n - 1]["text"]):
             raise RevisionStop(f"بقي السطر [{n}] دون تصحيح. {reason}")
+    if (required and reel_council.narrow_closing(draft) and reel_council.narrow_closing(result)
+            and any(n in allowed and script["scenes"][n-1]["kind"] == "question" for n in required)):
+        raise RevisionStop("بقي الختام محصورًا في تفصيل من سؤال واحد بعد التحرير.")
     fitting = bool(runtime_budget(draft, cfg))
     for n in allowed:
         source = draft["script"]["scenes"][n - 1]
@@ -870,6 +877,8 @@ def pending(old, did, cfg, topic, data):
                 if not old_art.get("brief") and reel_cartoon.neutral_candidate(old_art):
                     repaired["hook_cartoon"] = old_art
                 reel_cartoon.plan(repaired, cfg)
+    from . import reel_hook_search
+    reel_hook_search.prune_hook_candidates(repaired)
     reel_decision.refresh_timing(repaired, cfg)
     repaired.update(usage)
     return repaired

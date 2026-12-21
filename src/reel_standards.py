@@ -31,6 +31,9 @@ def scope(clips, cfg):
 
 
 def translation_risk(clip):
+    from . import reel_quote_integrity
+    if reason := reel_quote_integrity.risk(clip):
+        return reason
     original = (clip.get("quote_original") or clip.get("text_original") or "").casefold()
     text = _fold(clip.get("quote_arabic") or clip.get("text_ar") or "")
     if not original or not text:

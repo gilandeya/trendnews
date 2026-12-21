@@ -102,6 +102,10 @@ def _write(topic, data, cfg, client):
             break
         retry = dict(topic, _repair=draft["decision_problems"])
         material_retry = reel_decision.retry_material(priv, draft)
+        if any(f.get("code") == "quote_integrity" for f in draft.get("decision_findings") or []):
+            if material_retry == priv:
+                break
+            retry["_quote_retry"] = True
         if material_retry == priv and draft.get("script"):
             from . import reel_script
             retry["_prior_lines"] = reel_script.editable_lines(draft["script"])
@@ -147,6 +151,9 @@ def _attempt(topic, data, priv, cfg, client):
     except reel_media.MediaUnavailable as exc:
         return {}, dict(status="media_unavailable", reason=str(exc))
     if not marks:
+        if topic.get("_quote_retry"):
+            return {}, dict(status="failed", revision_stop=True,
+                            reason="لم تكفِ بدائل موثوقة بعد استبعاد اقتباس ملتبس. حُفظت المصادر دون تركيب.")
         return {}, {"status": "failed", "reason": reason}
     notes = []
     questions, bites = meta_script.selected_material(marks, priv, cfg, notes)
@@ -237,8 +244,12 @@ def replace_pending(path, draft, issue_number, cfg):
                  _previous_cost=costs.merge(draft.get("cost_script_previous"), draft.get("cost_script")))
     if review:
         retry["_prior_lines"] = reel_script.editable_lines(draft["script"])
-        retry["_story_feedback"] = [reel_standards.PURPOSE_NOTE,
-            "افحص الترجمة والاختصاص ولا تكرر الهوك. قدّم الجواب الأول بعد سياق موجز وحافظ على القيود."]
+        from . import reel_quote_integrity
+        feedback = [r["message"] for r in reel_quote_integrity.findings(draft["script"])]
+        retry["_story_feedback"] = [
+            *feedback, reel_standards.PURPOSE_NOTE,
+            "افحص الترجمة والاختصاص ولا تكرر الهوك. قدّم الجواب الأول بعد سياق موجز وحافظ على القيود.",
+            "اربط الخاتمة بأثر مشترك للشهادات. لا تقدّم المنصب أو النتيجة المحتملة كأمر محسوم."]
     elif local:
         retry["_local_parent"] = draft
     elif issues := reel_council.story_repairs(draft.get("script") or {}):

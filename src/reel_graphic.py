@@ -5,7 +5,7 @@ import re
 from .meta_original import _fold
 
 
-def _badge(country=None, dialogue=False, question=False):
+def _badge(country=None, dialogue=False, question=False, clock=False):
     from PIL import Image, ImageDraw
     gold, white, ink = "#f7c452", "#fffaf0", "#11213d"
     image = Image.new("RGBA", (640, 640))
@@ -25,6 +25,10 @@ def _badge(country=None, dialogue=False, question=False):
         draw.arc((196, 134, 444, 356), 180, 445, fill=gold, width=50)
         draw.line((330, 331, 330, 398), fill=gold, width=50)
         draw.ellipse((300, 446, 360, 506), fill=white)
+    elif clock:
+        draw.ellipse((115, 115, 525, 525), outline=white, width=24)
+        draw.line([(320, 175), (320, 320), (436, 382)], fill=gold, width=27)
+        draw.ellipse((297, 297, 343, 343), fill=gold)
     elif dialogue:
         for x, y, color, side in [(133, 151, white, 0), (235, 281, gold, 1)]:
             draw.rounded_rectangle((x, y, x+270, y+165), 42, fill=color, outline=ink, width=9)
@@ -62,12 +66,15 @@ def fallback(draft, cfg, previous):
                     country = candidate
         from . import reel_council
         answers = " ".join(s.get("quote_arabic") or "" for _, s in reel_council.answer_scenes(script))
-        talking = re.search(r"مفاوض|حوار|محادث|تفاوض", _fold(" ".join((title, context, answers))))
+        narration = _fold(title + " " + context)
+        talking = re.search(r"مفاوض|حوار|محادث|تفاوض|لقاء|لقائ|اجتماع", _fold(" ".join((title, context, answers))))
         icons = []
         if country:
             icons.append((country["ar"], _badge(country)))
         if talking:
             icons.append(("حوار", _badge(dialogue=True)))
+        if len(icons) < 2 and re.search(r"(?:لقاء|لقائ|زيار[هة]|اجتماع)\w* (?:ال)?(?:خاطف|قصير|سريع)", narration):
+            icons.append(("وقت الزيارة", _badge(clock=True)))
         if not icons:
             icons.append(("سؤال مفتوح", _badge(question=True)))
         if len(icons) == 1:
