@@ -1,0 +1,601 @@
+{
+  "id": "696205a4db1e",
+  "created_at": "2026-12-21T05:17:36.767061+00:00",
+  "status": "pending",
+  "origin": "analysis",
+  "format": "reel",
+  "script_status": "ready",
+  "title": "لقاء رئيس الوزراء الإسرائيلي غادي آيزنكوت مع ترامب",
+  "event": "لقاء رئيس الوزراء الإسرائيلي غادي آيزنكوت مع ترامب",
+  "tier": 4,
+  "blocs": [
+    "arabic",
+    "english",
+    "israeli",
+    "persian"
+  ],
+  "channels": [
+    "DW News",
+    "ILTV",
+    "Iran International",
+    "الجزيرة",
+    "العربية",
+    "الميادين",
+    "سكاي نيوز عربية"
+  ],
+  "agreement": "",
+  "score": 0,
+  "warnings": [
+    "✏️ صيغ السؤال 1 ليتصل بالسياق: كان «ما الذي يريده رئيس الوزراء الإسرائيلي غادي آيزنكوت من لقائه بترامب؟» صار «ما الذي يبحث عنه آيزنكوت عند ترامب؟»",
+    "✏️ صيغ السؤال 2 ليتصل بالسياق: كان «لماذا اختصر آيزنكوت زيارته لواشنطن إلى لقاء خاطف؟» صار «لماذا اختصر آيزنكوت زيارته إلى لقاء خاطف؟»",
+    "✏️ صيغ سؤال الهوك: كان «ماذا يريد آيزنكوت فعلاً من لقائه بترامب؟» صار «ما الذي يريده آيزنكوت فعلاً من لقائه بترامب؟»",
+    "أول مصدر عند 18.0 ث.",
+    "أول إجابة عند 18.0 ث ضمن الوقت المقبول."
+  ],
+  "run_date": "2026-12-21",
+  "topic_date": "2026-12-21",
+  "arabic": {
+    "post_title": "ماذا يريد آيزنكوت فعلاً من لقائه بترامب؟",
+    "urgent": false,
+    "category": "تحليل"
+  },
+  "source": {
+    "link": "",
+    "publishers": [
+      "DW News",
+      "ILTV",
+      "Iran International",
+      "الجزيرة",
+      "العربية",
+      "الميادين",
+      "سكاي نيوز عربية"
+    ]
+  },
+  "source_videos": [],
+  "meta_topic_id": "e391040bbaca",
+  "meta_issue": null,
+  "hook_pick": 3,
+  "cost_qa": {
+    "claude": {
+      "claude-haiku-5-5": 0.00328,
+      "claude-sonnet-5": 0.0318,
+      "claude-opus-5-5": 0.02485
+    },
+    "gemini": 0.5032,
+    "proxy_bytes": 6554600
+  },
+  "editorial_date": "2026-12-21",
+  "editorial_note": "",
+  "clip_audit": {
+    "error": "",
+    "rows": [],
+    "library": 2
+  },
+  "speaker_identities": {
+    "dda51587bc58": {
+      "original": "Miri Eisin",
+      "arabic": "ميري إيسين",
+      "source": "chyron",
+      "role": "زميلة بارزة في المعهد الدولي لمكافحة الإرهاب",
+      "decision": "sound"
+    }
+  },
+  "names_audit": [
+    {
+      "arabic": "عنان وهبة",
+      "latin": ""
+    },
+    {
+      "arabic": "غادي أيزنكوت",
+      "latin": "Eisenkot"
+    },
+    {
+      "arabic": "ترامب",
+      "latin": "Trump"
+    },
+    {
+      "arabic": "نتنياهو",
+      "latin": "Netanyahu"
+    },
+    {
+      "arabic": "دونالد ترامب",
+      "latin": "Donald Trump"
+    }
+  ],
+  "event_review": {
+    "status": "reported",
+    "sources": [
+      {
+        "video_id": "XG1sfalqcoc",
+        "channel": "العربية",
+        "published": "2026-12-20T21:10:57Z"
+      },
+      {
+        "video_id": "H-7liRoFOFI",
+        "channel": "الميادين",
+        "published": "2026-12-20T22:36:11Z"
+      }
+    ],
+    "note": ""
+  },
+  "headlines": [
+    "ما الذي يريده غادي آيزنكوت فعلاً من لقائه بترامب؟"
+  ],
+  "headline_selected": 0,
+  "name_corrections": [
+    {
+      "from": "آيزنكوت",
+      "to": "غادي أيزنكوت",
+      "latin": "Eisenkot",
+      "sources": [
+        "wikipedia.org",
+        "alaraby.co.uk",
+        "egypttelegraph.com",
+        "alghad.tv"
+      ],
+      "kind": "بحث"
+    }
+  ],
+  "script": {
+    "version": 2,
+    "narrator": "female",
+    "title": "ما الذي يريده غادي آيزنكوت فعلاً من لقائه بترامب؟",
+    "question": "ما الذي يحسمه آيزنكوت بهذا اللقاء الخاطف؟",
+    "event": "",
+    "scenes": [
+      {
+        "kind": "title_card",
+        "text": "ما الذي يريده غادي آيزنكوت فعلاً من لقائه بترامب؟"
+      },
+      {
+        "kind": "narration",
+        "role": "context",
+        "text": "غادي آيزنكوت يزور واشنطن في لقاء خاطف مع الرئيس الأمريكي دونالد ترامب، في ظل حديث عن توليه رئاسة الحكومة الإسرائيلية خلفًا لنتنياهو."
+      },
+      {
+        "kind": "narration",
+        "role": "question",
+        "qrole": "",
+        "q": 0,
+        "text": "ما الذي يبحث عنه آيزنكوت عند ترامب؟"
+      },
+      {
+        "kind": "clip",
+        "point_id": "d5494555fb96",
+        "q": 0,
+        "stance": "",
+        "angle": "",
+        "repeats": false,
+        "video_url": "https://www.youtube.com/watch?v=Am8gWKgSpQg",
+        "start": 87.1,
+        "end": 110.7,
+        "speaker_name": "عنان وهبة",
+        "speaker_role": "باحث في مجلس الأمن القومي الإسرائيلي",
+        "speaker_verified": true,
+        "speaker_verified_from": "gemini",
+        "speaker_name_latin": "عنان وهبة",
+        "channel_display": "سكاي نيوز عربية",
+        "channel_original": "سكاي نيوز عربية",
+        "quote_arabic": "يريد رئيس الوزراء الإسرائيلي غادي آيزنكوت أن ينال الشرعية الداخلية، والاعتراف والشرعية الخارجية خاصة من الولايات المتحدة الأمريكية؛ والرئيس الأمريكي دونالد ترامب نوه بأنه تحدث إليه مستقرئًا توليه رئاسة الحكومة، حيث تتعامل واشنطن مع إسرائيل ببراغماتية.",
+        "quote_original": "ولكنه يريد أن ينال الشرعية الداخلية، وأن ينال الاعتراف والشرعية الخارجية، خاصة من الصديقة الأولى لإسرائيل، أمريكا. وكان قد نوه الرئيس الأمريكي بأنه تحدث إلى آيزنكوت، كان يعني استقراء بأنه ربما سيكون رئيس حكومة، وأمريكا تتعامل مع إسرائيل بشكل براغماتي.",
+        "language": "ar",
+        "video_published": "2026-12-20T16:30:07Z",
+        "relay": "",
+        "relay_source": "",
+        "exclusive": true,
+        "speaker_name_locked": "",
+        "speaker_original_only": ""
+      },
+      {
+        "kind": "narration",
+        "role": "question",
+        "qrole": "",
+        "q": 1,
+        "text": "لماذا اختصر آيزنكوت زيارته إلى لقاء خاطف؟"
+      },
+      {
+        "kind": "clip",
+        "point_id": "dda51587bc58",
+        "q": 1,
+        "stance": "",
+        "angle": "",
+        "repeats": false,
+        "video_url": "https://www.youtube.com/watch?v=DePQV2gRGI8",
+        "start": 760.2,
+        "end": 787.9,
+        "speaker_name": "ميري إيسين",
+        "speaker_role": "زميلة بارزة في المعهد الدولي لمكافحة الإرهاب",
+        "speaker_verified": true,
+        "speaker_verified_from": "gemini",
+        "speaker_name_latin": "Miri Eisin",
+        "channel_display": "ILTV",
+        "channel_original": "ILTV",
+        "quote_arabic": "إنه ينظر إلى الجبهة الداخلية. لا يريد أن يكون هنا في عطلة نهاية الأسبوع، في السبت. لذلك هو ذاهب، يلتقي الرئيس ترامب، وهو أهم لقاء لإسرائيل وللإسرائيليين، ثم يعود ليكون حيث يحتاج أن يكون داخل إسرائيل، لا يبقى هناك ولا يلتقي أعضاء آخرين في الكونغرس. أقصد، هناك أشياء كثيرة كان يمكنه أن يفعلها، وأنا أقدّر حقًا أنه الآن يركز على جانبنا من المحيط مع لقاء الرئيس ترامب بوصفه الحليف الأهم.",
+        "quote_original": "He's looking at the domestic front. He doesn't not want to be here on a weekend, on a Shabbat. So he's going, he's meeting President Trump, it's the most important meeting for Israel and Israelis, and he's coming back to be where he needs to be inside Israel, not staying on, not meeting other members of Congress. I mean, there's so many things he could have done, and I actually appreciate the fact that right now he's focusing on our side of the ocean together with meeting President Trump as the most important ally.",
+        "language": "en",
+        "video_published": "2026-12-20T15:43:50Z",
+        "relay": "",
+        "relay_source": "",
+        "exclusive": true,
+        "speaker_name_locked": "Miri Eisin",
+        "speaker_original_only": ""
+      },
+      {
+        "kind": "question",
+        "text": "ما الذي يحسمه آيزنكوت بهذا اللقاء الخاطف؟"
+      },
+      {
+        "kind": "outro"
+      }
+    ],
+    "trimmed": [],
+    "hook_quote": "يريد رئيس الوزراء الإسرائيلي غادي آيزنكوت أن ينال الشرعية الداخلية، والاعتراف والشرعية الخارجية خاصة من الولايات المتحدة الأمريكية",
+    "story_selection": {
+      "eligible": 1,
+      "selected": 1
+    },
+    "narrator_voices": [
+      {
+        "id": "s7VusoUfleDWGRQNqsF6",
+        "name": "Woman2",
+        "gender": "female"
+      },
+      {
+        "id": "imSStoespHEDicyPMZ3i",
+        "name": "Man2",
+        "gender": "male"
+      }
+    ]
+  },
+  "editor_revision": {
+    "at": "2026-12-21T05:17:57.793897+00:00",
+    "applied": true,
+    "error": null,
+    "before": [
+      {
+        "category": "name_doubtful",
+        "severity": "high",
+        "location": "body",
+        "original": "غادي أيزنكوت تولى رئاسة الحكومة الإسرائيلية خلفًا لنتنياهو",
+        "fix": "",
+        "note": "الاسم الصحيح لرئيس الأركان الإسرائيلي الأسبق هو «غادي آيزنكوت» (Gadi Eisenkot)، لكن لا يوجد أي مصدر مرفق يذكر أنه «تولى رئاسة الحكومة الإسرائيلية خلفًا لنتنياهو». جميع المصادر المرفقة (سكاي نيوز، الجزيرة، العربية، الميادين، ILTV) تتحدث عن لقائه المرتقب بترامب بصفته شخصية سياسية/عسكرية، وبعضها يتساءل عن «تولي رئاسة الحكومة» كاحتمال مستقبلي أو موضوع نقاش (\"ما الذي سيتغير مع تولي غادي آيزنكوت رئاسة الحكومة\")، لا كواقعة مؤكدة وقعت. كما أن اقتباس [4] نفسه يصف وهبة الأمر بأنه ترامب \"نوه بأنه تحدث إليه مستقرئًا توليه رئاسة الحكومة\" أي أنه لا يزال تكهنًا/استقراءً لا واقعة محسومة. وصف آيزنكوت في المقال بأنه \"رئيس الوزراء الإسرائيلي\" الفعلي يتجاوز ما تسنده المصادر؛ يحتاج توثيق مستقل يؤكد تسلمه المنصب فعليًا قبل اعتماد هذه الصفة في السرد والعناوين.",
+        "sources": [],
+        "video": ""
+      },
+      {
+        "category": "headline_overclaims",
+        "severity": "high",
+        "location": "h1",
+        "original": "ما الذي يريده غادي أيزنكوت فعلاً من لقائه بترامب؟",
+        "fix": "",
+        "note": "العنوان وبقية المقال يصفان آيزنكوت بصفة «رئيس الوزراء الإسرائيلي» الحاسمة رغم أن المصادر تشير إلى أن تولي المنصب ما زال موضع استقراء/توقع لا واقعة مؤكدة بمصدرين مستقلين. يلزم تعديل الصفة إلى ما تسنده المصادر فعليًا (مثل مرشح لرئاسة الحكومة أو حسب ما تثبته مصادر موثوقة إضافية).",
+        "sources": []
+      },
+      {
+        "category": "other",
+        "severity": "high",
+        "location": "body",
+        "original": "غادي غادي أيزنكوت تولى رئاسة الحكومة الإسرائيلية خلفًا لنتنياهو، ويزور واشنطن في لقاء خاطف مع الرئيس الأمريكي دونالد ترامب.",
+        "fix": "غادي آيزنكوت يزور واشنطن في لقاء خاطف مع الرئيس الأمريكي دونالد ترامب، في ظل حديث عن توليه رئاسة الحكومة الإسرائيلية خلفًا لنتنياهو.",
+        "note": "تكرار اسم «غادي» مرتين بالخطأ المطبعي، ويصف السياق \"تولى رئاسة الحكومة\" كحدث مكتمل وواقعة محسومة بدل وصف ما حدث فعلاً وهو التوجه للقاء ترامب، بينما طبيعة تولي المنصب غير مؤكدة بمصدرين مستقلين كما ورد أعلاه.",
+        "sources": []
+      },
+      {
+        "category": "other",
+        "severity": "low",
+        "location": "body",
+        "original": "ماذا يكسب غادي أيزنكوت أكثر: دعم ترامب أم رضا الإسرائيليين؟",
+        "fix": "ما الذي يحسمه آيزنكوت بهذا اللقاء الخاطف؟",
+        "note": "سؤال الختام يحصر النتيجة في خيارين اثنين (دعم ترامب/رضا الإسرائيليين) بينما التعليمات تطلب تجنب اختراع خيارين وتفضيل سؤال مفتوح يجمع الشهادات، خصوصًا أن شهادة ميري إيسين [6] تتحدث عن تركيزه على الجبهة الداخلية لا عن مفاضلة بين الطرفين بوصفها تنافسًا.",
+        "sources": []
+      }
+    ],
+    "unresolved": []
+  },
+  "editor_review": {
+    "at": "2026-12-21T05:17:57.793897+00:00",
+    "applied": [],
+    "notes": [],
+    "error": null,
+    "searches": 0,
+    "search_skipped": null,
+    "speaker_unresolved": []
+  },
+  "decision_findings": [
+    {
+      "code": "first_source",
+      "message": "أول مصدر عند 18.0 ث.",
+      "severity": "warning",
+      "seconds": 18.04043,
+      "target": 8.0
+    },
+    {
+      "code": "first_answer",
+      "message": "أول إجابة عند 18.0 ث ضمن الوقت المقبول.",
+      "severity": "warning",
+      "seconds": 18.04043,
+      "target": 15.0,
+      "limit": 25.0
+    }
+  ],
+  "decision_pass": 1,
+  "reel_quote": {
+    "status": "none",
+    "tried": [
+      {
+        "name": "نيكولو مكيافيلli",
+        "lang": "ar",
+        "reason": "لا صفحة"
+      },
+      {
+        "name": "نيكولو مكيافيلli",
+        "lang": "en",
+        "reason": "طول الاقتباس 38 كلمة خارج الحد"
+      },
+      {
+        "name": "هنري كيسنجر",
+        "lang": "ar",
+        "reason": "لم يجد النموذج جملة تناسب"
+      },
+      {
+        "name": "ماكس فيبر",
+        "lang": "ar",
+        "reason": "لا صفحة"
+      },
+      {
+        "name": "ماكس فيبر",
+        "lang": "en",
+        "reason": "لم يجد النموذج جملة تناسب"
+      },
+      {
+        "name": "توماس شيلينغ",
+        "lang": "ar",
+        "reason": "لا صفحة"
+      },
+      {
+        "name": "توماس شيلينغ",
+        "lang": "en",
+        "reason": "لم يجد النموذج جملة تناسب"
+      },
+      {
+        "name": "ابن خلدون",
+        "lang": "en",
+        "reason": "لم يجد النموذج جملة تناسب"
+      },
+      {
+        "name": "—",
+        "lang": "",
+        "reason": "أقوى صلة 0 دون 2"
+      }
+    ],
+    "candidates": 1
+  },
+  "hook_cartoon": {
+    "status": "ready",
+    "mode": "graphic",
+    "model": "local",
+    "pieces": [
+      {
+        "name_ar": "سؤال مفتوح",
+        "cue_ar": "سؤال مفتوح",
+        "x": 0.26,
+        "y": 0.58,
+        "width": 0.43,
+        "enter": "left",
+        "path": "drafts/2026-12-21/696205a4db1e-cartoon-0.png"
+      },
+      {
+        "name_ar": "تدقيق",
+        "cue_ar": "تدقيق",
+        "x": 0.74,
+        "y": 0.58,
+        "width": 0.43,
+        "enter": "right",
+        "path": "drafts/2026-12-21/696205a4db1e-cartoon-1.png"
+      }
+    ],
+    "cost_usd": 0,
+    "neutral_retry": true,
+    "path": "drafts/2026-12-21/696205a4db1e-cartoon.png",
+    "source_checked": true,
+    "source_digest": "3ded0ab4a9b3da80724cb1b7f00afe3c437aaf84cb54d768c0f8864ecb3fd949",
+    "idea_ar": "رسم توضيحي محلي · سؤال مفتوح وتدقيق",
+    "basis_ar": "رموز من مادة الريل، دون تصوير نتيجة مفترضة."
+  },
+  "reel_bg": {
+    "url": "",
+    "kind": "none",
+    "publisher": "",
+    "judged": true
+  },
+  "hook_candidates": [
+    {
+      "video_id": "UAJHfNrhJGc",
+      "title": "ترمب يستغل عطلة الكونغرس ويرسل 60 ألف قنبلة ورأس حربي إلى إسرائيل",
+      "channel": "Alghad TV - قناة الغد",
+      "views": 7933,
+      "duration": 129,
+      "published": "2026-12-19T12:46:53Z",
+      "views_per_hour": 195.6,
+      "gemini": {
+        "start": 94,
+        "end": 98,
+        "impact": 2,
+        "desc": "دبابات عسكرية إسرائيلية تتحرك في الميدان وتثير سحب الغبار"
+      }
+    },
+    {
+      "video_id": "dTs66iEUC4M",
+      "title": "Donald Trump tourne la page Benjamin Netanyahou et mise sur Eisenkot",
+      "channel": "i24NEWS Français",
+      "views": 10880,
+      "duration": 149,
+      "published": "2026-12-17T16:16:55Z",
+      "views_per_hour": 127.9
+    },
+    {
+      "video_id": "mZNeh1NP4VY",
+      "title": "قبل زيارته إلى واشنطن.. \"هدايا\" ترمب لآيزنكوت",
+      "channel": "AlHadath الحدث",
+      "views": 3812,
+      "duration": 155,
+      "published": "2026-12-19T20:50:13Z",
+      "views_per_hour": 117.3
+    },
+    {
+      "video_id": "ZfLqtc_p6l8",
+      "title": "ما تفاصيل أول لقاء بين آيزنكوت وترامب؟ • فرانس 24 / FRANCE 24",
+      "channel": "فرانس 24 / FRANCE 24 Arabic",
+      "views": 2782,
+      "duration": 132,
+      "published": "2026-12-17T14:25:00Z",
+      "views_per_hour": 32.0
+    }
+  ],
+  "hook_search": {
+    "attempts": [
+      {
+        "broad": false,
+        "window": [
+          "2026-12-19T00:00:00Z",
+          "2026-12-23T00:00:00Z"
+        ],
+        "queries": [
+          {
+            "query": "غادي آيزنكوت يصل إلى واشنطن",
+            "raw": 2,
+            "channel_ok": 0
+          },
+          {
+            "query": "Eisenkot arrives Washington Trump meeting footage",
+            "raw": 19,
+            "channel_ok": 2
+          },
+          {
+            "query": "Eisenkot Washington visit White House motorcade",
+            "raw": 0,
+            "channel_ok": 0
+          }
+        ],
+        "duration_ok": 2,
+        "judged_ok": 0,
+        "rejected_channels": [
+          "Reality Check TV",
+          "Настоящие Новости",
+          "BorderLines",
+          "Strategic Lens Defence",
+          "Vanguard World",
+          "The USA Brief",
+          "News Explained Daily",
+          "World From Here"
+        ]
+      },
+      {
+        "broad": true,
+        "window": [
+          "2026-12-17T00:00:00Z",
+          "2026-12-24T00:00:00Z"
+        ],
+        "queries": [
+          {
+            "query": "لقاء آيزنكوت ترامب",
+            "raw": 30,
+            "channel_ok": 10
+          },
+          {
+            "query": "Eisenkot Trump meeting Washington",
+            "raw": 30,
+            "channel_ok": 3
+          },
+          {
+            "query": "Eisenkot Trump Washington visit",
+            "raw": 30,
+            "channel_ok": 3
+          }
+        ],
+        "duration_ok": 16,
+        "judged_ok": 14,
+        "rejected_channels": [
+          "المصدر بلس",
+          "Al Moujiz | الموجز",
+          "29snews",
+          "Roayah News",
+          "Cross World News",
+          "India Today Global",
+          "NewsX World",
+          "Roya News English"
+        ]
+      }
+    ],
+    "gemini_vet": {
+      "checked": 4,
+      "ok": 1,
+      "rejected": [
+        {
+          "video_id": "dTs66iEUC4M",
+          "reason": "الفيديو عبارة عن حوار بين المذيعة والمراسل مع لقطات أرشيفية معروضة فقط داخل نافذة مقتطعة بجانب المراسل دون أي لقطة ميدانية تملأ كامل الشاشة."
+        },
+        {
+          "video_id": "mZNeh1NP4VY",
+          "reason": "الفيديو بالكامل مقتصر على المذيعة في الأستوديو وشاشات العرض والرسوم البيانية، ولا يتضمن أي لقطات ميدانية حقيقية."
+        },
+        {
+          "video_id": "ZfLqtc_p6l8",
+          "reason": "لا توجد لقطات تملأ كامل الإطار، فالفيديو يعتمد بالكامل على الاستوديو وشاشة منقسمة تظهر فيها المراسلة طوال الوقت."
+        }
+      ],
+      "errors": 0,
+      "cost": 0.021
+    },
+    "picked": [
+      "UAJHfNrhJGc",
+      "dTs66iEUC4M",
+      "mZNeh1NP4VY",
+      "ZfLqtc_p6l8"
+    ]
+  },
+  "broll_plan": [
+    {
+      "scene": 1,
+      "sentence": 0,
+      "text": "غادي آيزنكوت يزور واشنطن في لقاء خاطف مع الرئيس الأمريكي دونالد ترامب، في ظل حديث عن توليه رئاسة الحكومة الإسرائيلية خلفًا لنتنياهو.",
+      "visual": "طائرة رئاسية تهبط في واشنطن",
+      "map": {
+        "places": [
+          "واشنطن"
+        ],
+        "countries": [
+          "الولايات المتحدة"
+        ]
+      },
+      "person": {
+        "name_ar": "غادي آيزنكوت",
+        "name_en": "Gadi Eisenkot"
+      }
+    },
+    {
+      "scene": 2,
+      "sentence": 0,
+      "text": "ما الذي يبحث عنه آيزنكوت عند ترامب؟",
+      "visual": ""
+    },
+    {
+      "scene": 4,
+      "sentence": 0,
+      "text": "لماذا اختصر آيزنكوت زيارته إلى لقاء خاطف؟",
+      "visual": ""
+    }
+  ],
+  "cost_script": {
+    "proxy_bytes": 9770059,
+    "claude": {
+      "claude-haiku-5-5": 0.00231,
+      "claude-sonnet-5": 0.33038,
+      "claude-opus-5": 0.27458,
+      "claude-opus-5-5": 0.00723
+    },
+    "gemini": 0.021
+  },
+  "review_issue": 2269,
+  "stage2_issue": 2269
+}
