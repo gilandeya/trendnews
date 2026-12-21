@@ -12145,6 +12145,30 @@ def continue_pending(cfg, dispatch=None) -> list[str]:
 
 
 def main(argv: list[str] | None = None) -> int:
+    import json
+    # Isolated review branch. Only fetch selected excerpts to the private reel cache.
+    from . import reel_clips, youtube_transcripts
+    from .config import load_config
+    cfg = load_config()
+    base = youtube_transcripts.bites_dir() / "reel_chat/2026-12-21/407d3e6a4106"
+    rows = json.loads((base / "sources.json").read_text())["videos"]
+    work = base / "inspection"
+    work.mkdir(exist_ok=True)
+    deps = Deps().resolved(cfg)
+    for idx, start, stop in [(0,2088,2112),(1,286,320),(3,887,908),(0,371,395),(5,634,666)]:
+        row = rows[idx]
+        assert row["video_id"] in {"bJkCARhyKsg","m4ZLwWpgGhk","yXY__cDtC54","3KeATwXeYyU"}
+        out = work / f"{idx}-{start}.mp4"
+        try:
+            video = _download_with_retries(deps, dict(cfg.path("reel.render"), clip_height=480, download_retries=0),
+                                           row["video_id"], start, stop, out)
+            if not video:
+                continue
+            words = reel_clips.transcribe_words(video, row["language"], cfg)
+            out.with_suffix(".json").write_text(json.dumps(words, ensure_ascii=False))
+        except Exception as exc:
+            print("Review",idx,type(exc).__name__)
+    return 0
     ap = argparse.ArgumentParser(description="تركيب الريل mp4 من السيناريو المعتمد (بلا نشر)")
     ap.add_argument("--pending", action="store_true", help="ركّب المنتظر (حتى reel.render.max_per_run)")
     ap.add_argument("--retry", metavar="ID", help="أعد ريلًا failed إلى queued")
