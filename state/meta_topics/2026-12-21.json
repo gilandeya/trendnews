@@ -1771,7 +1771,12 @@
    ],
    "auto_editorial": true,
    "chat_edition": true,
-   "qa_requested_at": "2026-12-21T13:11:35.936252+00:00"
+   "qa_requested_at": "2026-12-21T13:11:35.936252+00:00",
+   "qa": {
+    "source": "chat",
+    "at": "2026-12-21T13:15:20.172900+00:00",
+    "status": "ready"
+   }
   }
  ],
  "selection_issue": 2268
