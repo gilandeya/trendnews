@@ -1692,6 +1692,86 @@
      "published": "2026-12-20T12:00:32Z"
     }
    ]
+  },
+  {
+   "id": "407d3e6a4106",
+   "title": "احتجاجات بيروت.. من يملك قرار السلاح في لبنان؟",
+   "blocs": [
+    "arabic",
+    "french"
+   ],
+   "orientations": 5,
+   "minutes": 718,
+   "channels": [
+    "FRANCE 24",
+    "الجزيرة",
+    "العربية",
+    "الميادين",
+    "سكاي نيوز عربية"
+   ],
+   "reach": 75.83,
+   "episodes": 23,
+   "videos": [
+    {
+     "video_id": "m4ZLwWpgGhk",
+     "channel": "FRANCE 24",
+     "bloc": "french",
+     "orientation": "فرنسي حكومي",
+     "minutes": 14.45,
+     "published": "2026-12-20T21:16:42Z"
+    },
+    {
+     "video_id": "wr8oDkAsiDA",
+     "channel": "الجزيرة",
+     "bloc": "arabic",
+     "orientation": "قطري",
+     "minutes": 15.783333333333333,
+     "published": "2026-12-20T09:51:07Z"
+    },
+    {
+     "video_id": "kjmJPAc9q6o",
+     "channel": "الجزيرة",
+     "bloc": "arabic",
+     "orientation": "قطري",
+     "minutes": 11.383333333333333,
+     "published": "2026-12-20T16:15:05Z"
+    },
+    {
+     "video_id": "yXY__cDtC54",
+     "channel": "العربية",
+     "bloc": "arabic",
+     "orientation": "سعودي",
+     "minutes": 21.033333333333335,
+     "published": "2026-12-20T22:00:14Z"
+    },
+    {
+     "video_id": "bJkCARhyKsg",
+     "channel": "الميادين",
+     "bloc": "arabic",
+     "orientation": "مقربة من النظام الإيراني",
+     "minutes": 51.6,
+     "published": "2026-12-20T22:50:51Z"
+    },
+    {
+     "video_id": "3KeATwXeYyU",
+     "channel": "الميادين",
+     "bloc": "arabic",
+     "orientation": "مقربة من النظام الإيراني",
+     "minutes": 26.466666666666665,
+     "published": "2026-12-20T23:58:34Z"
+    },
+    {
+     "video_id": "SDyQX6AWDKI",
+     "channel": "سكاي نيوز عربية",
+     "bloc": "arabic",
+     "orientation": "إماراتي",
+     "minutes": 29.366666666666667,
+     "published": "2026-12-20T17:30:38Z"
+    }
+   ],
+   "auto_editorial": true,
+   "chat_edition": true,
+   "qa_requested_at": "2026-12-21T13:11:35.936252+00:00"
   }
  ],
  "selection_issue": 2268
