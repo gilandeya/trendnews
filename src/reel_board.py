@@ -10,7 +10,7 @@ from .meta_original import _fold
 
 def brief(topic: dict) -> str:
     """تعليمات ثابتة. يمرّ عنوان الموضوع وتوجيه المحرّر في بيانات المستخدم لا تعليمات النظام."""
-    from . import reel_spoken, reel_stories
+    from . import reel_chronology, reel_spoken, reel_stories
     subject = _fold(" ".join((topic.get("title") or "", topic.get("editorial_note") or "")))
     domains = [
         ("قانون وقضاء", r"قانون|محكمه|قضاء|قضائي|فيتو|كونغرس|تشريع|استئناف"),
@@ -25,7 +25,7 @@ def brief(topic: dict) -> str:
     roles = [role for role, pattern in domains if re.search(pattern, subject)]
     focus = "، ".join(roles[:2]) or "الشأن المحلي ومجال الحدث"
     return (
-        f"{reel_spoken.STYLE} "
+        f"{reel_spoken.STYLE} {reel_chronology.brief(topic)} "
         f"تخصصات المراجعة المقترحة لهذا الموضوع ({focus}). "
         "اجمع خبرة مختص بالمجال والبلد اللذين يحددهما موضوع اليوم مع محرر دولي ومدقق أدلة ومخرج. "
         "ابدأ مجلس القصة عند اختيار الموضوع. حدّد ما يعتقده المشاهد أولًا وما يغيّر فهمه وما يبقى مجهولًا. "

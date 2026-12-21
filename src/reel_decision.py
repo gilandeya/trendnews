@@ -1,7 +1,7 @@
 """قرارات المراجعة الموحّدة قبل توليد الرسم والصوت. لا قصّ للإجابات."""
 import re
 
-from . import reel_quote_integrity
+from . import reel_chronology, reel_quote_integrity
 from . import editor, reel_council, reel_event, reel_identity, reel_script, reel_standards, reel_window
 
 
@@ -119,7 +119,7 @@ def needs_domain_review(draft):
     script = draft["script"]
     cartoon = draft.get("hook_cartoon") or {}
     seen = {r.get("code") for r in draft.get("decision_findings") or []}
-    return bool(reel_quote_integrity.findings(script)
+    return bool(reel_chronology.stale(draft) or reel_quote_integrity.findings(script)
                 or ("jurisdiction" not in seen and jurisdiction_findings(script))
                 or reel_standards.unsupported_purpose(script)
                 or (cartoon.get("status") == "ready" and reel_standards.authority_symbol(cartoon))

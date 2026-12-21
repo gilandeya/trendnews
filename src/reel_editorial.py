@@ -244,8 +244,10 @@ def replace_pending(path, draft, issue_number, cfg):
                  _previous_cost=costs.merge(draft.get("cost_script_previous"), draft.get("cost_script")))
     if review:
         retry["_prior_lines"] = reel_script.editable_lines(draft["script"])
-        from . import reel_quote_integrity
+        from . import reel_chronology, reel_quote_integrity
         feedback = [r["message"] for r in reel_quote_integrity.findings(draft["script"])]
+        if reel_chronology.stale(draft):
+            feedback.append("تحقق من توقيت الاجتماع في الأوصاف قبل صياغة أي سؤال ولا تنقل لقب الموضوع إلى السرد.")
         retry["_story_feedback"] = [
             *feedback, reel_standards.PURPOSE_NOTE,
             "افحص الترجمة والاختصاص ولا تكرر الهوك. قدّم الجواب الأول بعد سياق موجز وحافظ على القيود.",
