@@ -12,13 +12,13 @@ _PLAN = re.compile(
     r"|(?:will|set to|scheduled to|plans to|expected to|going to) (?:meet|visit)|ahead of (?:the |a )?(?:meeting|summit|visit))\b")
 _DONE = re.compile(r"\b(?:التقي|التقت|اجتمع|اجتمعت|انعقد الاجتماع|انعقدت القمه|عقدا اجتماعا|اختتم اللقاء|اختتمت القمه|التقيا|عقب اللقاء|بعد الاجتماع|met with|held talks|met yesterday|has met)\b")
 _NEGATED = re.compile(r"\b(?:[وف]?لم يلتق[ي]?ا?|[وف]?لم يجتمع[ا]?|لم ينعقد|لم يعقد|لم يتم اللقاء|نفي انعقاد|لم يحدث اللقاء|did not meet|not (?:yet )?met|never met|cancelled|canceled|الغي اللقاء|اجل اللقاء)\b")
-_SUCCESSION = re.compile(r"\b(?:يخلف|سيخلف|يحل محل|مرشح لرئاسه|تولي[ه]? رئاسه|تسلم[ه]? منصب|اصبح رئيس|تولي المنصب)\b")
+_SUCCESSION = re.compile(r"\b(?:يخلف|سيخلف|يحل محل|مرشح لرئاسه|(?:تولي|تولت|تسلم|تسلمت|يتولي|تتولي|توليه)(?: \w+){0,5} رئاسه الحكومه|تولي[ه]? رئاسه|تسلم[ه]? منصب|اصبح رئيس|تولي المنصب)\b")
 _SPECIFIC = re.compile(r"\b(?:رئيس(?:ه)? (?:الوزراء|الحكومه)|prime minister)\b")
 _PAST = re.compile(r"\b(?:اختصر|اختصرت|انهي|انهت|غادر|غادرت|عاد|عادت|اسفر|اثمر|حقق|حسم|نتج عن|اتفقا|زار|زارت)\b")
 _FUTURE = re.compile(r"\b(?:مرتقب\w*|المرتقب\w*|المقرر\w*|المتوقع\w*|المقبل\w*|يعتزم|مخطط\w*|يخطط|سيلتقي|سيزور|يستعد|عشيه|قبيل|يرتقب|يتوقع|المزمع\w*)\b")
 
 TIME = "اللقاء أو الزيارة مرتقبان بحسب الوصف. اذكر التوقيت صراحة في السياق ولا تفترض في السرد أو الأسئلة أن اللقاء عُقد أو أن الزيارة انتهت."
-OFFICE = "في قصة اللقاء استخدم اسم الشخصية دون لقب رئيس الحكومة. احذف تخمين الخلافة وموعدها. لا تستنتج انتقال السلطة من العنوان أو توقع ضيف."
+OFFICE = "في قصة اللقاء استخدم اسم الشخصية دون لقب رئيس الحكومة. لا تذكر تولّي المنصب أو تاريخه ولا تخمّن الخلافة. ابدأ بسياق اللقاء نفسه. لا تستنتج انتقال السلطة من العنوان أو توقع ضيف."
 
 
 def text(value):
@@ -123,3 +123,37 @@ def stale(draft):
     record = draft.get("event_review") or {}
     return bool(warning(draft) or (record.get("status") == "reported" and not record.get("meeting_checked")
                                   and _MEETING.search(text(draft.get("event")))))
+
+# Only detach a standalone positive appointment clause. The surviving sentence
+# must explicitly name both sides after substitution and retain its time marker.
+_APPOINTMENT = re.compile(
+    r"تولى (?P<name>[ء-ي]+(?: [ء-ي]+){1,3}) رئاسة الحكومة(?: [ء-ي]+)?"
+    r"(?: هذا الشهر| هذا الأسبوع| مؤخرا)?[،,] ومن المرتقب أن يلتقي (?P<rest>[^،,؟!؛.]+)\."
+)
+
+
+def neutral_context(draft):
+    record = draft.get("event_review") or {}
+    if (not record.get("check_office") or record.get("status") != "expected" or record.get("note")
+            or not any("expected" in r.get("timing", []) for r in record.get("sources", []))):
+        return False
+    subject = text(draft.get("event"))
+    contexts = [s for s in draft["script"]["scenes"]
+                if s.get("kind") == "narration" and s.get("role") == "context"]
+    if len(contexts) != 1:
+        return False
+    scene = contexts[0]
+    match = _APPOINTMENT.fullmatch(scene.get("text", ""))
+    if not match:
+        return False
+    name, rest = match.groups()
+    before, sep, after = (" " + subject + " ").partition(" " + text(name) + " ")
+    if not sep or not _SPECIFIC.search(before) or not after.startswith("مع "):
+        return False
+    if re.search(r"\b(?:لم|لن|لا|ليس|اذا|ربما|قد|بحسب|دون|الا|لكن|انما|ان|شرط)\b", text(name)):
+        return False
+    other = after[3:].strip()
+    if not other or " " + other + " " not in " " + text(rest) + " ":
+        return False
+    scene["text"] = f"من المرتقب أن يلتقي {name} {rest}."
+    return True

@@ -107,3 +107,13 @@ class Reserve(unittest.TestCase):
             self.assertEqual([x["bite_id"] for x in choose.call_args.args[2]["bites"] if x["heard"]], ["a", "c"])
             self.writer.assert_not_called()
             self.verify.assert_not_called()
+
+    def test_wording_upgrade_reuses_audio_and_keeps_exclusions(self):
+        self.journal.data.update(key=reel_checkpoint.fingerprint("same", self.cfg, policy=11))
+        self.journal.data["audio_recovery"] = dict(
+            key=self.journal.data["key"], allowed=["a", "c"], report="ok",
+            passed={"c": dict(self.bites[2], heard=True, audio=dict(status="ok"))})
+        self.journal.save()
+        self.run_write()
+        self.verify.assert_not_called()
+        self.assertEqual({b["bite_id"] for b in self.writer.call_args.args[5]}, {"a", "c"})

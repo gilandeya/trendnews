@@ -74,8 +74,19 @@ def _write(topic, data, cfg, client):
     did = meta_script.build_draft(topic, data, topic["title"])["id"]
     key = reel_checkpoint.fingerprint(material, cfg)
     journal = reel_checkpoint.Journal(reel_checkpoint.private_file(source, did), material, key)
-    attempts = sum(a["key"] == key for a in journal.data.get("attempts", []))
-    if attempts >= 2 and journal.data.get("key") != key:
+    # The office wording policy changed, not audio eligibility. Carry over only
+    # the exact previous fingerprint, including exclusions and transcript inputs.
+    cache = journal.data.get("audio_recovery") or {}
+    if (reel_checkpoint.POLICY == 12 and cache and journal.data.get("material") == material and cache.get("key") == journal.data.get("key")
+            and cache.get("key") == reel_checkpoint.fingerprint(material, cfg, policy=11)):
+        cache["key"] = key
+
+    def count(*, media):
+        return sum(a["key"] == key and (a["status"] == "media_unavailable") == media
+                   for a in journal.data.get("attempts", []))
+
+    attempts = count(media=False)
+    if max(attempts, count(media=True)) >= 2 and journal.data.get("key") != key:
         pause(topic, "استُنفدت محاولات هذه المادة. نحتاج مصدرًا جديدًا أو تغييرًا في القواعد.", retryable=False)
         return None
     # A failed fallback has no draft. Retain the preceding rejection on a policy upgrade
@@ -96,7 +107,7 @@ def _write(topic, data, cfg, client):
             pause(topic, journal.data["stopped"], retryable=False)
             return None
         draft, result = journal.data["draft"], journal.data["result"]
-        if result["status"] in ("interrupted", "media_unavailable") and attempts < 2:
+        if result["status"] in ("interrupted", "media_unavailable") and max(attempts, count(media=True)) < 2:
             draft, result = _run_attempt(work_topic, data, priv, cfg, client, journal)
     else:
         if resumed := journal.resume_timing(cfg, client):
@@ -111,7 +122,7 @@ def _write(topic, data, cfg, client):
         handled, resumed = _fit_runtime(topic, journal, cfg, client)
         if handled:
             return resumed
-        if attempt or sum(a["key"] == key for a in journal.data["attempts"]) >= 2:
+        if attempt or count(media=False) >= 2:
             break
         retry = dict(work_topic, _repair=draft["decision_problems"])
         material_retry = reel_decision.retry_material(priv, draft)
@@ -125,7 +136,7 @@ def _write(topic, data, cfg, client):
         draft, result = _run_attempt(retry, data, material_retry, cfg, client, journal)
     if result["status"] == "media_unavailable":
         if (journal.path and os.getenv("GITHUB_ENV") and (topic.get("selected_from") or topic.get("_repair_worker"))
-                and sum(a["key"] == key for a in journal.data["attempts"]) < 2
+                and count(media=True) < 2 and count(media=False) < 2
                 and cfg.path("reel.render.deadline.auto_continue", False)):
             with open(os.environ["GITHUB_ENV"], "a", encoding="utf-8") as env:
                 env.write("TRENDNEWS_MORE_EDITORIAL=1\n")
@@ -283,7 +294,7 @@ def replace_pending(path, draft, issue_number, cfg):
         saved = reel_checkpoint.Journal(reel_checkpoint.private_file(source, did), material, key).data
         if (saved.get("key") != key or saved.get("stopped")
                 or (saved.get("result") or {}).get("status") != "media_unavailable"
-                or sum(a["key"] == key for a in saved.get("attempts", [])) != 1):
+                or sum(a["key"] == key and a["status"] == "media_unavailable" for a in saved.get("attempts", [])) != 1):
             return draft["repair_stopped"]
     retry = dict(topic, _repair_worker=draft.get("repair_request") == issue_number,
                  script_redo=int(topic.get("script_redo") or 0) + 1,

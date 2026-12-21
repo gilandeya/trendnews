@@ -8,7 +8,7 @@ from . import costs, reel_discovery
 from .config import ROOT
 
 # يتغير عند تعديل قواعد القرار، لا عند كل إيداع بيانات في المستودع.
-POLICY = 11
+POLICY = 12
 
 
 def digest(value):
@@ -29,8 +29,8 @@ def material_key(topic, day, priv):
                    qa.get("video_scores"), priv, evidence])
 
 
-def fingerprint(material, cfg):
-    return digest([POLICY, 'story-arc-v2', material, cfg.path("reel.script"), cfg.path("reel.identity"),
+def fingerprint(material, cfg, *, policy=None):
+    return digest([POLICY if policy is None else policy, 'story-arc-v2', material, cfg.path("reel.script"), cfg.path("reel.identity"),
                    cfg.path("youtube.meta_topics.script"), cfg.path("editor.path_overrides.reel")])
 
 

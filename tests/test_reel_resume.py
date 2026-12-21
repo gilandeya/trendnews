@@ -104,3 +104,11 @@ class ResumeTests(unittest.TestCase):
             self.assertEqual(attempt.call_count, 2)
             self.assertEqual(attempt.call_args.args[0]["_previous_cost"]["gemini"], .1)
             self.assertNotIn("offline", self.file.read_text())
+
+    def test_download_outage_does_not_consume_the_editorial_retry(self):
+        miss = ({}, dict(status="media_unavailable", reason="offline"))
+        with patch.object(reel_editorial, "_attempt", side_effect=[
+                miss, (self.draft, self.failed), (dict(ok=True), dict(status="ready"))]) as attempt:
+            self.assertIsNone(self.write())
+            self.assertEqual(self.write(), dict(ok=True))
+            self.assertEqual(attempt.call_count, 3)

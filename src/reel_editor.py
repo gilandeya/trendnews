@@ -108,7 +108,12 @@ class ReelAdapter(editor.Adapter):
             elif scene.get("kind") == "narration" and scene.get("role") == "question":
                 lines.append(f"السطر [{i}] سؤال تحليل تجيب عنه المقاطع التالية.")
         if "event_rows" in (ctx or {}):
-            from . import reel_event
+            from . import reel_event, reel_chronology
+            if (draft.get("event_review") or {}).get("check_office"):
+                lines.append(reel_chronology.OFFICE + " افصل هوية الشخص عن توقيت تسلّمه المنصب. "
+                             "ميّز نقل الضيف لتقدير سابق عن ادعاء الراوي الحالي. "
+                             "لا تغيّر الشاهد أو تحذف ربما. حدّد العبارة المعيبة في السطر الذي وردت فيه "
+                             "وصحّح كلام الراوي مباشرة إن أمكن. إذا بقي تعارض مؤثر فأوقف النص.")
             lines.extend([reel_event.RULES,
                           "دقّق حالة الحدث من نصوص الناشرين بنفسك. لا تعتبر إغفال الضيوف للحدث نفيًا له. "
                           "عنوان الموضوع ليس دليلًا على المنصب. إذا قال الشاهد ربما أو قد، فلا تحول احتمال تولي "
@@ -177,6 +182,11 @@ ADAPTER = ReelAdapter()
 def run(draft: dict, ctx: dict, cfg: Any, client=None, now: datetime | None = None) -> dict:
     """نقطة الدخول: لا ترفع أبدًا. `_create` تُقرأ من هذه الوحدة وقت النداء ليبقى تزييفها ممكنًا."""
     script = draft.get("script") or {}
+    if draft.get("editorial_date") and script:
+        from . import reel_chronology
+        if reel_chronology.neutral_context(draft):
+            ctx = dict(ctx, script=script)
+            draft.setdefault("warnings", []).append("حُذف خبر تولي المنصب من التمهيد قبل تدقيق اللقاء المرتقب.")
     if draft.get("editorial_date") and reel_script.is_v2(script) and cfg.path("reel.script.pacing.enabled"):
         from . import reel_decision
         _, answer, _ = reel_decision.timings(script, cfg)
