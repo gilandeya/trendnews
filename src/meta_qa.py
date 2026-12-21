@@ -1439,6 +1439,9 @@ def _process_topic(topic: dict, data: dict, cfg, client=None, fetch=None, now: d
     qa = dict(topic.get("qa") or {})
     if topic.get("auto_editorial") and qa.get("status") == "ready":
         return "ready"
+    if topic.get("chat_edition"):
+        from . import reel_chat
+        return reel_chat.prepare_sources(topic, data, cfg, fetch, now)
     if qa.get("status") == "ready" and not topic.get("topic_issue"):
         # الأسئلة حُفظت وتعذّر فتح قضيتها (عطل GitHub): تُفتح من الملف المحفوظ بلا استخراج ثانٍ (نداءات Gemini مدفوعة)
         try:
@@ -1750,6 +1753,11 @@ def process_pending(cfg, client=None, fetch=None, now: datetime | None = None) -
         return 0
     now = now or datetime.now(timezone.utc)
     done = 0
+    from . import meta_topics, reel_chat, reel_window
+    for offset in range(int(q.get("days", 3))):
+        day = reel_window.edition_date(now - timedelta(days=offset))
+        if (reel_chat.root() / day / "topics.json").is_file():
+            meta_topics.open_selection(cfg, day)
     queue = pending_topics(cfg, now)
     # لا يحجز طلب قديم بانتظار الرصيد مكان موضوع جديد.
     queue.sort(key=lambda pair: not pair[0].get("auto_editorial"))

@@ -103,6 +103,8 @@ def choose(topic, day, priv, cfg):
 
 def reselect(path, draft, missing, cfg):
     """بعد استنفاد الإعادات فقط. لا تنتقل موافقات المسودة السابقة إلى الأدلة الجديدة."""
+    if draft.get("chat_edition"):
+        return "تعذر تنزيل مقطع. أرسل رقم القضية إلى ChatGPT لمراجعة البدائل."
     from . import reel_editorial, reel_render
     fallback = "بقي السيناريو محفوظًا. لم تُعتمد مادة بديلة."
     if (not missing or not draft.get("meta_topic_id") or draft.get("status") != "approved_script"

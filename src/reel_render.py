@@ -4274,6 +4274,9 @@ def _span_and_gate(clip: dict, span_info: dict | None, scene: dict, segs: list, 
 def _render_points(draft: dict, deps: Deps) -> list[dict]:
     """نقاط مقاطع السيناريو. ريل موضوع العناوين (meta_topic_id) مقاطعه في ملف أسئلته الخاص لا في نافذة نقاط اليوم، فالبحث
     هناك يحذفها كلها (قضية 1850). تعذّر قراءة الملف ← النافذة كما كانت فيُحذف المقطع بسببه المعروف لا باستثناء يُسقط التركيب."""
+    if draft.get("chat_edition"):
+        from . import reel_chat
+        return reel_chat.points(draft)
     if draft.get("meta_topic_id"):
         from . import meta_script
         try:
@@ -11005,6 +11008,15 @@ def _resolve_background(path: Path, draft: dict, cfg, deps: Deps, notes: list) -
     stored = draft.get("reel_bg") if isinstance(draft.get("reel_bg"), dict) and draft["reel_bg"].get("kind") else None
     manual = (draft.get("manual_image") or "").strip()
     draft_date = path.parent.name
+    if draft.get("chat_edition") and manual:
+        stored = dict(kind="manual", url=manual, publisher="")
+    if draft.get("chat_edition") and not manual:
+        from . import reel_cartoon
+        info = dict(kind="chat", url="", publisher="")
+        if not draft.get("chat_background"):
+            return None, info
+        with Image.open(reel_cartoon.local_path(draft["chat_background"])) as img:
+            return prepare_background(cfg, img.convert("RGB")), info
     if stored is not None and not manual and stored.get("url"):
         reason = stale_url_reason(stored["url"], draft_date)
         if not reason:
@@ -11298,6 +11310,9 @@ def _render(path: Path, draft: dict, cfg, deps: Deps, reels_dir: Path, tmp: Path
     deps.speaker_names = tuple(s["speaker_name"] for s in script["scenes"] if s.get("speaker_name"))
     stage_mark("clips")
     clips, drops, approx_found = _fetch_clips(script, draft, cfg, deps, tmp, notes)
+    if draft.get("chat_edition") and (drops or any(
+            not library_trusted(script["scenes"][i], clip, cfg) for i, clip in clips.items())):
+        raise RuntimeError("تعذرت مطابقة المقاطع مع الشواهد الصوتية المعتمدة.")
     dropped.extend(drops)
     approx.extend(approx_found)
     wanted = sum(1 for s in script["scenes"] if s.get("kind") in reel_script.CLIP_KINDS)
@@ -11305,7 +11320,8 @@ def _render(path: Path, draft: dict, cfg, deps: Deps, reels_dir: Path, tmp: Path
     if len(clips) < need:
         raise RuntimeError(f"بقي {len(clips)} مقطعًا من {wanted} بعد الحذف والأدنى المطلوب {need}")
     from . import reel_cartoon
-    reel_cartoon.approved_thinker(path, draft, cfg)
+    if not draft.get("chat_edition"):
+        reel_cartoon.approved_thinker(path, draft, cfg)
     voice = cfg.path(f"reel.tts.narrator_voices.{script.get('narrator', 'female')}")
     # صوت أُخرج من narrator_pairs (قضية 2007) لا يُقرأ به ريل لم يُركَّب بعد: الزوج الحالي بدله
     vscript = reel_script.current_voices(script, cfg)
@@ -11803,7 +11819,12 @@ def render_draft(path: Path, draft: dict, cfg, deps: Deps | None = None, *, reel
                  workdir: Path | None = None) -> dict:
     """يركّب مسودة ريل واحدة ويحدّث حقولها. لا يرفع أبدًا: أي عطل ← render_status="failed" وrender_error بسببه.
     المجلد المؤقت للمقاطع الخام يُحذف نجح التركيب أو فشل."""
-    deps = (deps or Deps()).resolved(cfg)
+    if draft.get("chat_edition"):
+        from . import reel_chat
+        cfg = reel_chat.render_config(cfg)
+        deps = reel_chat.render_deps(deps or Deps(), cfg)
+    else:
+        deps = (deps or Deps()).resolved(cfg)
     reels_dir = Path(reels_dir) if reels_dir else REELS_DIR
     tmp = Path(workdir) if workdir else Path(tempfile.mkdtemp(prefix="reel_render_"))
     tmp.mkdir(parents=True, exist_ok=True)
