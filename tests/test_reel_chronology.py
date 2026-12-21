@@ -76,3 +76,37 @@ class Chronology(unittest.TestCase):
             save.assert_not_called()
         draft["event_review"] = self.check("expected")
         self.assertFalse(reel_decision.needs_domain_review(draft))
+
+    def test_appointment_with_intervening_name_repaired_before_review(self):
+        from src import reel_editor
+        draft = dict(event=self.subject, script=self.script, event_review=self.check("expected"),
+                     editorial_date="2026-12-21")
+        context = self.script["scenes"][1]
+        context["text"] = ("تولى غادي آيزنكوت رئاسة الحكومة الإسرائيلية هذا الشهر، "
+                           "ومن المرتقب أن يلتقي الرئيس الأمريكي دونالد ترامب في واشنطن.")
+        self.assertEqual(clock.warning(draft), clock.OFFICE)
+        expected = "من المرتقب أن يلتقي غادي آيزنكوت الرئيس الأمريكي دونالد ترامب في واشنطن."
+        def inspect(d, adapter, ctx, *args, **kwargs):
+            self.assertEqual(ctx["script"]["scenes"][1]["text"], expected)
+            self.assertIn(clock.OFFICE, " ".join(adapter.context_lines(d, ctx)))
+            self.assertEqual(d["script"]["scenes"][2]["quote_arabic"], "ربما سيكون رئيس حكومة")
+            return {"notes": []}
+        with patch.object(reel_editor.editor, "run", side_effect=inspect) as check:
+            reel_editor.run(draft, {"event_rows": self.rows}, load_config())
+            check.assert_called_once()
+        self.assertFalse(clock.warning(draft))
+
+    def test_no_guessing_actor_condition_or_unconfirmed_timing(self):
+        draft = dict(event=self.subject, script=self.script, event_review=self.check("expected"))
+        ctx = self.script["scenes"][1]
+        original = "تولى غادي آيزنكوت رئاسة الحكومة، ومن المرتقب أن يلتقي ترامب."
+        for line in ("لم يَتولّ غادي آيزنكوت رئاسة الحكومة، ومن المرتقب أن يلتقي ترامب.",
+                     "بحسب المحلل " + original, original.replace("ترامب", "الرئيس"),
+                     original.replace("غادي آيزنكوت", "شخص آخر")):
+            ctx["text"] = line
+            self.assertFalse(clock.neutral_context(draft))
+            self.assertEqual(ctx["text"], line)
+        ctx["text"] = original
+        draft["event_review"]["sources"] = []
+        self.assertFalse(clock.neutral_context(draft))
+        self.assertEqual(clock.warning(draft), clock.OFFICE)
