@@ -1,0 +1,709 @@
+{
+  "id": "01b29e2fe48e",
+  "created_at": "2026-12-21T06:31:58.772439+00:00",
+  "status": "pending",
+  "origin": "analysis",
+  "format": "reel",
+  "script_status": "ready",
+  "title": "لقاء رئيس الوزراء الإسرائيلي غادي آيزنكوت مع ترامب",
+  "event": "لقاء رئيس الوزراء الإسرائيلي غادي آيزنكوت مع ترامب",
+  "tier": 4,
+  "blocs": [
+    "arabic",
+    "english",
+    "israeli",
+    "persian"
+  ],
+  "channels": [
+    "DW News",
+    "ILTV",
+    "Iran International",
+    "الجزيرة",
+    "العربية",
+    "الميادين",
+    "سكاي نيوز عربية"
+  ],
+  "agreement": "",
+  "score": 0,
+  "warnings": [
+    "اسم لم يُحسم: غادي آيزنكوت (Gadi Eisenkot) — الرسم الحالي موثَّق في نطاقات عربية بالقدر نفسه",
+    "✏️ صيغ السؤال 1 ليتصل بالسياق: كان «ما الذي يريده رئيس الوزراء الإسرائيلي غادي آيزنكوت من لقائه بترامب؟» صار «ما الذي يبحث عنه آيزنكوت عند ترامب؟»",
+    "✏️ صيغ السؤال 2 ليتصل بالسياق: كان «لماذا اختصر آيزنكوت زيارته لواشنطن إلى لقاء خاطف؟» صار «لماذا اختصر آيزنكوت زيارته إلى لقاء خاطف؟»",
+    "✏️ صيغ سؤال الهوك: كان «ماذا يريد آيزنكوت فعلاً من لقائه بترامب؟» صار «ما الذي يريده آيزنكوت فعلاً من لقائه بترامب؟»",
+    "اكتُفي بالهوك بدل السؤال التمهيدي العام لتقديم الإجابة.",
+    "أول مصدر عند 14.3 ث."
+  ],
+  "run_date": "2026-12-21",
+  "topic_date": "2026-12-21",
+  "arabic": {
+    "post_title": "ماذا يريد آيزنكوت فعلاً من لقائه بترامب؟",
+    "urgent": false,
+    "category": "تحليل"
+  },
+  "source": {
+    "link": "",
+    "publishers": [
+      "DW News",
+      "ILTV",
+      "Iran International",
+      "الجزيرة",
+      "العربية",
+      "الميادين",
+      "سكاي نيوز عربية"
+    ]
+  },
+  "source_videos": [],
+  "meta_topic_id": "e391040bbaca",
+  "meta_issue": null,
+  "hook_pick": 3,
+  "cost_qa": {
+    "claude": {
+      "claude-haiku-5-5": 0.00328,
+      "claude-sonnet-5": 0.0318,
+      "claude-opus-5-5": 0.02485
+    },
+    "gemini": 0.5032,
+    "proxy_bytes": 6554600
+  },
+  "editorial_date": "2026-12-21",
+  "cost_script_previous": {
+    "claude": {
+      "claude-haiku-5-5": 0.00266,
+      "claude-sonnet-5": 0.33038,
+      "claude-opus-5": 0.27458,
+      "claude-opus-5-5": 0.00723
+    },
+    "gemini": 0.021,
+    "proxy_bytes": 9770059
+  },
+  "editorial_note": "",
+  "cartoon_brief": {
+    "source": "option",
+    "text": "الفكرة عن العنوان «ماذا يريد آيزنكوت فعلاً من لقائه بترامب؟»: رئيس الوزراء الإسرائيلي غادي آيزنكوت يمدّ يده للمصافحة بابتسامة متلهفة وينحني قليلًا إلى الأمام (يسار الشاشة) والرئيس الأمريكي دونالد ترامب جالس على كرسيه، يده على ذقنه ويتفحّص آيزنكوت من رأسه إلى قدميه قبل أن يمد يده (يمين الشاشة) (يقوم على: الإجابة 1 لميري إيسين والإجابة 9 لها (بناء تفاهم شخصي مع ترامب)، والإجابة 2 لعنان وهبة (السعي إلى اعتراف وشرعية من واشنطن)، والإجابة 10 لميراف زونسزين (لقاء تعارف في ظل غموض موقف ترامب))"
+  },
+  "translation_reviewed": [
+    "dda51587bc58"
+  ],
+  "clip_audit": {
+    "error": "",
+    "rows": [
+      {
+        "point_id": "dda51587bc58",
+        "speaker_said_it": "yes",
+        "other_name": "",
+        "faithful": false,
+        "quote_arabic_fixed": "إنه ينظر إلى الجبهة الداخلية. لا يريد ألّا يكون هنا في عطلة نهاية الأسبوع، في السبت. لذلك هو ذاهب، يلتقي الرئيس ترامب، وهو أهم لقاء لإسرائيل وللإسرائيليين، ثم يعود ليكون حيث يحتاج أن يكون داخل إسرائيل، لا يبقى هناك ولا يلتقي أعضاء آخرين في الكونغرس. أقصد، هناك أشياء كثيرة كان يمكنه أن يفعلها، وأنا أقدّر حقًا أنه الآن يركز على جانبنا من المحيط مع لقاء الرئيس ترامب بوصفه الحليف الأهم.",
+        "complete": null,
+        "incomplete_reason": "",
+        "channel": "ILTV"
+      }
+    ],
+    "library": 2
+  },
+  "quote_retranslated": [
+    "dda51587bc58"
+  ],
+  "speaker_identities": {
+    "dda51587bc58": {
+      "original": "Miri Eisin",
+      "arabic": "ميري إيسين",
+      "source": "chyron",
+      "role": "زميلة بارزة في المعهد الدولي لمكافحة الإرهاب",
+      "decision": "sound"
+    }
+  },
+  "names_audit": [
+    {
+      "arabic": "عنان وهبة",
+      "latin": ""
+    },
+    {
+      "arabic": "غادي آيزنكوت",
+      "latin": "Gadi Eisenkot"
+    },
+    {
+      "arabic": "دونالد ترامب",
+      "latin": "Donald Trump"
+    }
+  ],
+  "event_review": {
+    "status": "reported",
+    "sources": [
+      {
+        "video_id": "XG1sfalqcoc",
+        "channel": "العربية",
+        "published": "2026-12-20T21:10:57Z"
+      },
+      {
+        "video_id": "DePQV2gRGI8",
+        "channel": "ILTV",
+        "published": "2026-12-20T15:43:50Z"
+      }
+    ],
+    "note": ""
+  },
+  "headlines": [
+    "ماذا يريد آيزنكوت فعلاً من لقائه بترامب؟"
+  ],
+  "headline_selected": 0,
+  "name_unresolved": [
+    {
+      "arabic": "غادي آيزنكوت",
+      "latin": "Gadi Eisenkot",
+      "reason": "الرسم الحالي موثَّق في نطاقات عربية بالقدر نفسه"
+    }
+  ],
+  "script": {
+    "version": 2,
+    "narrator": "female",
+    "title": "ماذا يريد آيزنكوت فعلاً من لقائه بترامب؟",
+    "question": "هل يكفي لقاء واحد مع ترامب ليمنح آيزنكوت شرعية داخل إسرائيل؟",
+    "event": "",
+    "scenes": [
+      {
+        "kind": "title_card",
+        "text": "ماذا يريد آيزنكوت فعلاً من لقائه بترامب؟",
+        "hook_q": 0
+      },
+      {
+        "kind": "narration",
+        "role": "context",
+        "text": "آيزنكوت يزور واشنطن في لقاء خاطف مع الرئيس الأمريكي دونالد ترامب، وسط حديث عن احتمال أن يخلف نتنياهو قريبًا في رئاسة الحكومة الإسرائيلية."
+      },
+      {
+        "kind": "clip",
+        "point_id": "d5494555fb96",
+        "q": 0,
+        "stance": "",
+        "angle": "",
+        "repeats": false,
+        "video_url": "https://www.youtube.com/watch?v=Am8gWKgSpQg",
+        "start": 87.1,
+        "end": 110.7,
+        "speaker_name": "عنان وهبة",
+        "speaker_role": "باحث في مجلس الأمن القومي الإسرائيلي",
+        "speaker_verified": true,
+        "speaker_verified_from": "gemini",
+        "speaker_name_latin": "عنان وهبة",
+        "channel_display": "سكاي نيوز عربية",
+        "channel_original": "سكاي نيوز عربية",
+        "quote_arabic": "ولكنه يريد أن ينال الشرعية الداخلية، وأن ينال الاعتراف والشرعية الخارجية، خاصة من الصديقة الأولى لإسرائيل، أمريكا. وكان قد نوه الرئيس الأمريكي بأنه تحدث إلى آيزنكوت، كان يعني استقراء بأنه ربما سيكون رئيس حكومة، وأمريكا تتعامل مع إسرائيل بشكل براغماتي.",
+        "quote_original": "ولكنه يريد أن ينال الشرعية الداخلية، وأن ينال الاعتراف والشرعية الخارجية، خاصة من الصديقة الأولى لإسرائيل، أمريكا. وكان قد نوه الرئيس الأمريكي بأنه تحدث إلى آيزنكوت، كان يعني استقراء بأنه ربما سيكون رئيس حكومة، وأمريكا تتعامل مع إسرائيل بشكل براغماتي.",
+        "language": "ar",
+        "video_published": "2026-12-20T16:30:07Z",
+        "relay": "",
+        "relay_source": "",
+        "exclusive": true,
+        "speaker_name_locked": "",
+        "speaker_original_only": ""
+      },
+      {
+        "kind": "narration",
+        "role": "question",
+        "qrole": "",
+        "q": 1,
+        "text": "لماذا اختصر آيزنكوت زيارته إلى لقاء خاطف؟"
+      },
+      {
+        "kind": "clip",
+        "point_id": "dda51587bc58",
+        "q": 1,
+        "stance": "",
+        "angle": "",
+        "repeats": false,
+        "video_url": "https://www.youtube.com/watch?v=DePQV2gRGI8",
+        "start": 760.2,
+        "end": 787.9,
+        "speaker_name": "ميري إيسين",
+        "speaker_role": "زميلة بارزة في المعهد الدولي لمكافحة الإرهاب",
+        "speaker_verified": true,
+        "speaker_verified_from": "gemini",
+        "speaker_name_latin": "Miri Eisin",
+        "channel_display": "ILTV",
+        "channel_original": "ILTV",
+        "quote_arabic": "إنه ينظر إلى الجبهة الداخلية. لا يريد ألّا يكون هنا في عطلة نهاية الأسبوع، في السبت. لذلك هو ذاهب، يلتقي الرئيس ترامب، وهو أهم لقاء لإسرائيل وللإسرائيليين، ثم يعود ليكون حيث يحتاج أن يكون داخل إسرائيل، لا يبقى هناك ولا يلتقي أعضاء آخرين في الكونغرس. أقصد، هناك أشياء كثيرة كان يمكنه أن يفعلها، وأنا أقدّر حقًا أنه الآن يركز على جانبنا من المحيط مع لقاء الرئيس ترامب بوصفه الحليف الأهم.",
+        "quote_original": "He's looking at the domestic front. He doesn't not want to be here on a weekend, on a Shabbat. So he's going, he's meeting President Trump, it's the most important meeting for Israel and Israelis, and he's coming back to be where he needs to be inside Israel, not staying on, not meeting other members of Congress. I mean, there's so many things he could have done, and I actually appreciate the fact that right now he's focusing on our side of the ocean together with meeting President Trump as the most important ally.",
+        "language": "en",
+        "video_published": "2026-12-20T15:43:50Z",
+        "relay": "",
+        "relay_source": "",
+        "exclusive": true,
+        "speaker_name_locked": "Miri Eisin",
+        "speaker_original_only": "",
+        "translation_fixed": true
+      },
+      {
+        "kind": "question",
+        "text": "هل يكفي لقاء واحد مع ترامب ليمنح آيزنكوت شرعية داخل إسرائيل؟"
+      },
+      {
+        "kind": "outro"
+      }
+    ],
+    "trimmed": [],
+    "hook_quote": "يريد أن ينال الشرعية الداخلية، وأن ينال الاعتراف والشرعية الخارجية",
+    "story_selection": {
+      "eligible": 1,
+      "selected": 1
+    },
+    "narrator_voices": [
+      {
+        "id": "s7VusoUfleDWGRQNqsF6",
+        "name": "Woman2",
+        "gender": "female"
+      },
+      {
+        "id": "imSStoespHEDicyPMZ3i",
+        "name": "Man2",
+        "gender": "male"
+      }
+    ]
+  },
+  "editor_revision": {
+    "at": "2026-12-21T06:32:22.407875+00:00",
+    "applied": true,
+    "error": null,
+    "before": [
+      {
+        "category": "name_doubtful",
+        "severity": "high",
+        "location": "h1",
+        "original": "غادي آيزنكوت",
+        "fix": "استبدال الصفة بما هو متيقن، مثل: 'آيزنكوت' مع الإشارة في السياق إلى أنه مرشح محتمل لرئاسة الحكومة، دون الجزم بتوليه المنصب، إلى حين تأكيد مستقل.",
+        "note": "المقال يصف غادي آيزنكوت بأنه 'رئيس الوزراء الإسرائيلي' ويبني على ذلك السياق والأسئلة كافة. لكن شاهد الهوك نفسه [4] يقول 'ربما سيكون رئيس حكومة' أي باحتمال مستقبلي، وليس جزمًا بأنه تولى المنصب فعلاً. كذلك وصف قناة سكاي نيوز للفيديو يسأل 'ما الذي سيتغير مع تولي غادي آيزنكوت رئاسة الحكومة؟' وهو عنوان ناشر لا دليل مستقل. لا يوجد في المقاطع المعروضة تصريح قاطع من مصدرين مختلفين غير ناقلين عن أصل واحد بأن آيزنكوت تولى فعلاً رئاسة الوزراء، بل كل الإشارات مبنية على ترقّب/احتمال. وصفه بـ'رئيس الوزراء الإسرائيلي' في العنوان والسياق يحوّل احتمالًا (كما ورد في الشاهد: 'ربما سيكون') إلى واقعة مؤكدة.",
+        "sources": [],
+        "video": ""
+      },
+      {
+        "category": "h1_overclaims",
+        "severity": "high",
+        "location": "h1",
+        "original": "ما الذي يريده آيزنكوت فعلاً من لقائه بترامب؟",
+        "fix": "",
+        "note": "نفس إشكالية الصفة تمتد إلى H1 وجميع الأسئلة لأنها تفترض أن آيزنكوت 'رئيس الوزراء' فعلاً وتبني السؤال (شرعية داخلية بعد 'خلافته نتنياهو') على ذلك، بينما الشاهد يتحدث عن احتمال وليس يقينًا.",
+        "sources": []
+      },
+      {
+        "category": "other",
+        "severity": "high",
+        "location": "body",
+        "original": "بعد أسابيع من خلافته نتنياهو",
+        "fix": "رئيس الوزراء الإسرائيلي غادي آيزنكوت يزور واشنطن في لقاء خاطف مع الرئيس الأمريكي دونالد ترامب، وسط حديث عن احتمال خلافته نتنياهو قريبًا.",
+        "note": "جملة السياق [2] تجزم بأن آيزنكوت قد 'خلف' نتنياهو فعلاً في رئاسة الحكومة، وهذا تأكيد لوقوع حدث (تولي المنصب) لا تسنده المقاطع ولا أوصاف الناشرين بشكل قاطع ومزدوج المصدر؛ الشاهد [4] نفسه يقول 'ربما سيكون رئيس حكومة' أي احتمال فقط، ما يجعل جملة السياق متعارضة مع المتن.",
+        "sources": []
+      }
+    ],
+    "unresolved": []
+  },
+  "editor_review": {
+    "at": "2026-12-21T06:32:22.407875+00:00",
+    "applied": [],
+    "notes": [],
+    "error": null,
+    "searches": 0,
+    "search_skipped": null,
+    "speaker_unresolved": []
+  },
+  "decision_findings": [
+    {
+      "code": "first_source",
+      "message": "أول مصدر عند 14.3 ث.",
+      "severity": "warning",
+      "seconds": 14.305602,
+      "target": 8.0
+    }
+  ],
+  "decision_pass": 1,
+  "reel_quote": {
+    "status": "none",
+    "tried": [
+      {
+        "name": "ماكس فيبر",
+        "lang": "ar",
+        "reason": "لا صفحة"
+      },
+      {
+        "name": "ماكس فيبر",
+        "lang": "en",
+        "reason": "لم يجد النموذج جملة تناسب"
+      },
+      {
+        "name": "هنري كيسنجر",
+        "lang": "ar",
+        "reason": "لم يجد النموذج جملة تناسب"
+      },
+      {
+        "name": "نيكولو مكيافيلي",
+        "lang": "ar",
+        "reason": "لم يجد النموذج جملة تناسب"
+      },
+      {
+        "name": "نيكولو مكيافيلي",
+        "lang": "en",
+        "reason": "طول الاقتباس 61 كلمة خارج الحد"
+      },
+      {
+        "name": "ابن خلدون",
+        "lang": "en",
+        "reason": "طول الاقتباس 65 كلمة خارج الحد"
+      },
+      {
+        "name": "جوزيف ناي",
+        "lang": "ar",
+        "reason": "لا صفحة"
+      },
+      {
+        "name": "جوزيف ناي",
+        "lang": "en",
+        "reason": "لم يجد النموذج جملة تناسب"
+      },
+      {
+        "name": "—",
+        "lang": "",
+        "reason": "أقوى صلة 1 دون 2"
+      }
+    ],
+    "candidates": 2
+  },
+  "hook_cartoon": {
+    "status": "ready",
+    "brief": {
+      "source": "option",
+      "text": "الفكرة عن العنوان «ماذا يريد آيزنكوت فعلاً من لقائه بترامب؟»: رئيس الوزراء الإسرائيلي غادي آيزنكوت يمدّ يده للمصافحة بابتسامة متلهفة وينحني قليلًا إلى الأمام (يسار الشاشة) والرئيس الأمريكي دونالد ترامب جالس على كرسيه، يده على ذقنه ويتفحّص آيزنكوت من رأسه إلى قدميه قبل أن يمد يده (يمين الشاشة) (يقوم على: الإجابة 1 لميري إيسين والإجابة 9 لها (بناء تفاهم شخصي مع ترامب)، والإجابة 2 لعنان وهبة (السعي إلى اعتراف وشرعية من واشنطن)، والإجابة 10 لميراف زونسزين (لقاء تعارف في ظل غموض موقف ترامب))"
+    },
+    "idea_ar": "السياسي الإسرائيلي غادي آيزنكوت يمدّ يده للمصافحة بابتسامة متلهفة وينحني قليلًا إلى الأمام (يسار الشاشة)، والرئيس الأمريكي دونالد ترامب جالس على كرسيه ويده على ذقنه، يتفحّصه من رأسه إلى قدميه قبل أن يمد يده (يمين الشاشة).",
+    "basis_ar": "ملاحظة للمراجع: أرقام الإجابات في التعليمات لا تطابق المادة المرفقة. فالمادة فيها إجابتان فقط: [1] لعنان وهبة و[2] لميري إيسين، ولا وجود فيها للإجابتين 9 و10 ولا لإجابة ميراف زونسزين، لذلك يقوم المشهد على [1] و[2] فقط. [1] عنان وهبة: آيزنكوت يريد نيل الاعتراف والشرعية الخارجية من أمريكا، والرئيس الأمريكي ذكر أنه تحدث إليه مستقرئًا أنه ربما يصبح رئيس حكومة، وأمريكا تتعامل مع إسرائيل ببراغماتية، وهذا أساس التفحّص المتحفظ. [2] ميري إيسين: اللقاء مع ترامب هو الأهم لإسرائيل، وآيزنكوت يركّز عليه بوصفه الحليف الأهم، وهذا أساس اليد الممدودة بلهفة. الكرسي عنصر من تعليمات صاحب المشروع لتكوين المشهد، ولا يُبنى عليه معنى خاص. وملاحظة أخرى: التعليمات تصف آيزنكوت بـ«رئيس الوزراء الإسرائيلي»، لكن السياق يقول إنه قد يخلف نتنياهو ولم يتولَّ المنصب بعد، فالأدق أن يوصف في أي نص ظاهر بـ«السياسي الإسرائيلي غادي آيزنكوت».",
+    "prompt_en": "Political cartoon, bold ink lines with flat colors, exaggerated caricature style, no text or lettering anywhere. On the LEFT: Gadi Eisenkot, the Israeli politician and former army chief, caricatured with his recognizable features: a balding head with closely cropped gray hair at the sides, thick dark eyebrows, deep-set eyes and a lean face. He wears a dark suit with a small blue-and-white Israeli flag pin on the lapel. He leans slightly forward with an eager, hopeful wide smile and stretches his right hand far out toward the right for a handshake. On the RIGHT: US President Donald Trump, caricatured with his signature swept golden-blond hair, orange-tinted skin, pursed lips, navy suit, long red tie and a small American flag pin. He sits back in a large ornate gold-and-dark-wood armchair with one leg crossed. His hand rests on his chin, his eyes narrowed and one eyebrow raised as he slowly looks Eisenkot over from head to toe. His other hand stays on the armrest and does not yet reach for the offered hand. A small gap between Eisenkot's outstretched hand and Trump's resting hand is the focal point of the scene. Characters are fully visible and do not overlap.",
+    "relations": [
+      {
+        "a_ar": "آيزنكوت",
+        "verb_ar": "يمدّ يده للمصافحة بلهفة طالبًا الاعتراف من",
+        "b_ar": "ترامب",
+        "basis": [
+          1,
+          2
+        ],
+        "accusatory": false
+      },
+      {
+        "a_ar": "ترامب",
+        "verb_ar": "يتفحّص بتحفّظ براغماتي قبل أن يمد يده إلى",
+        "b_ar": "آيزنكوت",
+        "basis": [
+          1
+        ],
+        "accusatory": true
+      }
+    ],
+    "model": "gemini-3.1-flash-image",
+    "scene_pieces": [
+      {
+        "name_ar": "آيزنكوت",
+        "element_en": "Gadi Eisenkot leaning forward with eager smile and outstretched hand",
+        "trigger_ar": "آيزنكوت",
+        "enter": "left",
+        "z": 3
+      },
+      {
+        "name_ar": "الكرسي",
+        "element_en": "ornate gold-and-dark-wood armchair",
+        "trigger_ar": "لقائه",
+        "enter": "bottom",
+        "z": 1
+      },
+      {
+        "name_ar": "ترامب",
+        "element_en": "Donald Trump seated, hand on chin, scrutinizing",
+        "trigger_ar": "بترامب",
+        "enter": "right",
+        "z": 2
+      }
+    ],
+    "review": {
+      "reviews": [
+        {
+          "approve": true,
+          "seen": "آيزنكوت على اليسار يبتسم بتلهف ويميل قليلًا إلى الأمام مادًّا يده للمصافحة، وترامب على اليمين جالس على كرسي ذهبي مزخرف واضعًا ساقًا على ساق، يده على ذقنه ويرمقه بنظرة متفحّصة، ويده الأخرى على مسند الكرسي لم تمتد بعد.",
+          "issues": "",
+          "prompt_en": ""
+        }
+      ],
+      "draws": 1,
+      "prompts": [
+        "Political cartoon, bold ink lines with flat colors, exaggerated caricature style, no text or lettering anywhere. On the LEFT: Gadi Eisenkot, the Israeli politician and former army chief, caricatured with his recognizable features: a balding head with closely cropped gray hair at the sides, thick dark eyebrows, deep-set eyes and a lean face. He wears a dark suit with a small blue-and-white Israeli flag pin on the lapel. He leans slightly forward with an eager, hopeful wide smile and stretches his right hand far out toward the right for a handshake. On the RIGHT: US President Donald Trump, caricatured with his signature swept golden-blond hair, orange-tinted skin, pursed lips, navy suit, long red tie and a small American flag pin. He sits back in a large ornate gold-and-dark-wood armchair with one leg crossed. His hand rests on his chin, his eyes narrowed and one eyebrow raised as he slowly looks Eisenkot over from head to toe. His other hand stays on the armrest and does not yet reach for the offered hand. A small gap between Eisenkot's outstretched hand and Trump's resting hand is the focal point of the scene. Characters are fully visible and do not overlap."
+      ]
+    },
+    "reading": {
+      "reading": "رجل أصلع منحنٍ يمد يده للمصافحة بابتسامة، بينما رجل آخر بشعر أشقر مميز جالسًا على كرسي فخم يضع يده على ذقنه بنظرة متشككة ومتفكرة، لا يبدو أنه يستجيب للمصافحة فورًا، مما يوحي بتردده أو تفوقه في الموقف",
+      "unknown": "لا يُعرف سبب اللقاء أو الموضوع الذي يتفاوضان أو يتحدثان بشأنه",
+      "verdict": "match",
+      "reason": "المشاهد يفهم أن آيزنكوت يطلب الاعتراف بلهفة بينما ترامب يتفحصه بتحفظ وتفوق قبل أن يستجيب، وهذا يطابق الفكرة المقصودة دون أن ينقلب الدور أو يُنسب لترامب معنى الرفض النهائي، فقط تردد براغماتي مؤقت.",
+      "direction": "supported"
+    },
+    "source_checked": true,
+    "source_digest": "bab9721d03c84d03699c675c81c6eceb17605355fd694bde90712eab9c03c997",
+    "layers": [
+      {
+        "name_ar": "الكرسي",
+        "ok": false,
+        "retried": true,
+        "reasons": [
+          "الطبقة 1 تكاد تكون المشهد كله (1.0)"
+        ]
+      },
+      {
+        "name_ar": "ترامب",
+        "ok": false,
+        "retried": true,
+        "reasons": [
+          "الطبقة 1 تكاد تكون المشهد كله (0.9)"
+        ]
+      },
+      {
+        "name_ar": "آيزنكوت",
+        "ok": true,
+        "retried": false,
+        "reasons": [],
+        "exclusive": {
+          "kept": 0.997,
+          "dup": 0.0,
+          "invented": 0.003
+        }
+      }
+    ],
+    "cost_usd": 0.2611,
+    "scene_path": "drafts/2026-12-21/01b29e2fe48e-cartoon-scene.png",
+    "scene_fallback": "الكرسي: الطبقة 1 تكاد تكون المشهد كله (1.0)؛ ترامب: الطبقة 1 تكاد تكون المشهد كله (0.9)",
+    "mode": "whole",
+    "pieces": [
+      {
+        "name_ar": "المشهد",
+        "person_ar": "",
+        "trigger_ar": "آيزنكوت",
+        "enter": "bottom",
+        "z": 0,
+        "path": "drafts/2026-12-21/01b29e2fe48e-cartoon-scene.png",
+        "canvas": true
+      }
+    ],
+    "path": "drafts/2026-12-21/01b29e2fe48e-cartoon.png"
+  },
+  "reel_bg": {
+    "url": "",
+    "kind": "none",
+    "publisher": "",
+    "judged": true
+  },
+  "hook_candidates": [
+    {
+      "video_id": "wdgasPDC5PY",
+      "title": "Trump to meet new Israeli Prime Minister Gadi Eisenkot next week",
+      "channel": "NewsNation",
+      "views": 3996,
+      "duration": 147,
+      "published": "2026-12-21T00:44:38Z",
+      "views_per_hour": 680.9
+    },
+    {
+      "video_id": "WRHTgsI6iIU",
+      "title": "PM Eisenkot set to meet Trump at the White House on Tuesday in first visit since taking office",
+      "channel": "i24NEWS English",
+      "views": 1460,
+      "duration": 168,
+      "published": "2026-12-20T15:05:31Z",
+      "views_per_hour": 94.1
+    },
+    {
+      "video_id": "QYn-d60af2w",
+      "title": "محلل سياسي: استهداف شرطة غزة يهدف لنشر الفوضى ولا فرق بين نتنياهو وآيزنكوت",
+      "channel": "الجزيرة",
+      "views": 798,
+      "duration": 223,
+      "published": "2026-12-20T14:30:05Z",
+      "source": "topic"
+    },
+    {
+      "video_id": "hPSZaNcgD-8",
+      "title": "تصاعد التحريض ضد العرب والدروز.. هل ينجح آيزنكوت بكبح تيار نتنياهو؟",
+      "channel": "الجزيرة",
+      "views": 15510,
+      "duration": 652,
+      "published": "2026-12-20T07:00:00Z",
+      "source": "topic"
+    },
+    {
+      "video_id": "w-hS_aIeUqc",
+      "title": "Pro-Netanyahu protest in Tel Aviv turns violent | DW News",
+      "channel": "DW News",
+      "views": 433634,
+      "duration": 704,
+      "published": "2026-12-20T12:46:54Z",
+      "source": "topic"
+    },
+    {
+      "video_id": "9OQx871TX10",
+      "title": "كيف تراقب أميركا تصعيد حزب الله في لبنان؟ | #غرفة_الأخبار",
+      "channel": "سكاي نيوز عربية",
+      "views": 5684,
+      "duration": 833,
+      "published": "2026-12-20T22:00:38Z",
+      "source": "topic"
+    }
+  ],
+  "hook_search": {
+    "attempts": [
+      {
+        "broad": false,
+        "window": [
+          "2026-12-19T00:00:00Z",
+          "2026-12-23T00:00:00Z"
+        ],
+        "queries": [
+          {
+            "query": "غادي آيزنكوت يصل واشنطن",
+            "raw": 2,
+            "channel_ok": 0
+          },
+          {
+            "query": "Eisenkot Trump meeting White House",
+            "raw": 30,
+            "channel_ok": 2
+          },
+          {
+            "query": "Eisenkot Washington visit Israeli politicians Hebrew",
+            "raw": 3,
+            "channel_ok": 0
+          }
+        ],
+        "duration_ok": 2,
+        "judged_ok": 2,
+        "rejected_channels": [
+          "Reality Check TV",
+          "Настоящие Новости",
+          "Nate's AI Clone",
+          "ROBZ MEDIA",
+          "Red Label News",
+          "World News Xpress TV",
+          "Nr5 News",
+          "America Briefing"
+        ]
+      },
+      {
+        "broad": "footage",
+        "window": [
+          "2026-12-17T00:00:00Z",
+          "2026-12-24T00:00:00Z"
+        ],
+        "queries": [
+          {
+            "query": "איזנקוט טראמפ פגישה וושינגטון",
+            "raw": 3,
+            "channel_ok": 0
+          },
+          {
+            "query": "Eisenkot Trump meeting Washington footage",
+            "raw": 30,
+            "channel_ok": 1
+          },
+          {
+            "query": "Eisenkot Trump White House press",
+            "raw": 30,
+            "channel_ok": 0
+          }
+        ],
+        "duration_ok": 1,
+        "judged_ok": 0,
+        "rejected_channels": [
+          "India Today Global",
+          "Stock Market Wave",
+          "NDTV World",
+          "Cross World News",
+          "The Big Score",
+          "The USA Brief",
+          "The Global Report",
+          "midday india"
+        ],
+        "footage": true
+      }
+    ],
+    "topic_fallback": [
+      "QYn-d60af2w",
+      "hPSZaNcgD-8",
+      "w-hS_aIeUqc",
+      "9OQx871TX10"
+    ],
+    "gemini_vet": {
+      "checked": 4,
+      "ok": 0,
+      "rejected": [
+        {
+          "video_id": "wdgasPDC5PY",
+          "reason": "لا توجد لقطات ميدانية للحدث نفسه، فالمقابلة مرتقبة ولم تحدث بعد، والمشاهد المتاحة هي لمظاهرات داخلية في تل أبيب، ولقاءات أرشيفية مع نتنياهو، ومذيعين في الأستودي"
+        },
+        {
+          "video_id": "WRHTgsI6iIU",
+          "reason": "لا توجد لقطة ميدانية مناسبة ومرتبطة مباشرة بالحدث؛ فالفيديو يقتصر على لقاءات أستوديو، ومؤتمرات وكلمات سياسية، ولقطات أرشيفية عامة لطائرات وأسلحة لا تمثل اللقاء "
+        },
+        {
+          "video_id": "QYn-d60af2w",
+          "reason": "الفيديو عبارة عن مقابلة تلفزيونية تضم المذيعين والضيف عبر الأقمار الاصطناعية، ولا يتضمن أي لقطات ميدانية تملأ كامل الشاشة."
+        },
+        {
+          "video_id": "hPSZaNcgD-8",
+          "reason": "لا توجد في الفيديو أي مشاهد للقاء آيزنكوت بترامب أو زيارته لواشنطن؛ فالمحتوى عبارة عن حوار استوديو ومشاهد لاحتجاجات وتوترات داخل إسرائيل."
+        }
+      ],
+      "errors": 0,
+      "cost": 0.0403
+    },
+    "footage_vet": {
+      "checked": 2,
+      "ok": 0,
+      "rejected": [
+        {
+          "video_id": "w-hS_aIeUqc",
+          "reason": "الفيديو يغطي احتجاجات وأعمال شغب لمؤيدي نتنياهو في تل أبيب ومقابلة تحليلية، ولا يحتوي على لقطات ميدانية للقاء آيزنكوت مع ترامب."
+        },
+        {
+          "video_id": "9OQx871TX10",
+          "reason": "لا توجد لقطات ميدانية لزيارة آيزنكوت أو لقائه بدونالد ترامب؛ فالمحتوى يقتصر على الاستوديو والضيوف ولقطات لاجتماع حكومي داخلي في إسرائيل."
+        }
+      ],
+      "errors": 0,
+      "cost": 0.0447
+    },
+    "picked": [
+      "wdgasPDC5PY",
+      "WRHTgsI6iIU",
+      "QYn-d60af2w",
+      "hPSZaNcgD-8",
+      "w-hS_aIeUqc",
+      "9OQx871TX10"
+    ]
+  },
+  "broll_plan": [
+    {
+      "scene": 1,
+      "sentence": 0,
+      "text": "آيزنكوت يزور واشنطن في لقاء خاطف مع الرئيس الأمريكي دونالد ترامب، وسط حديث عن احتمال أن يخلف نتنياهو قريبًا في رئاسة الحكومة الإسرائيلية.",
+      "visual": ""
+    },
+    {
+      "scene": 3,
+      "sentence": 0,
+      "text": "لماذا اختصر آيزنكوت زيارته إلى لقاء خاطف؟",
+      "visual": ""
+    }
+  ],
+  "cost_script": {
+    "claude": {
+      "claude-haiku-5-5": 0.0024,
+      "claude-sonnet-5": 0.31167,
+      "claude-opus-5": 0.28519,
+      "claude-opus-5-5": 0.08211
+    },
+    "gemini": 0.3461
+  },
+  "review_issue": 2272,
+  "stage2_issue": 2272
+}
