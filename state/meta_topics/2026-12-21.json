@@ -116,7 +116,726 @@
    ],
    "qa_requested_at": "2026-12-21T05:01:22.176216+00:00",
    "selected_from": 2267,
-   "auto_editorial": true
+   "auto_editorial": true,
+   "qa": {
+    "attempts": 1,
+    "at": "2026-12-21T05:03:30.256203+00:00",
+    "videos": [
+     {
+      "video_id": "DePQV2gRGI8",
+      "channel": "ILTV",
+      "bloc": "israeli",
+      "minutes": 7.4,
+      "bites": 4,
+      "rejected": 0
+     },
+     {
+      "video_id": "XG1sfalqcoc",
+      "channel": "العربية",
+      "bloc": "arabic",
+      "minutes": 24.8,
+      "bites": 2,
+      "rejected": 0
+     },
+     {
+      "video_id": "w-hS_aIeUqc",
+      "channel": "DW News",
+      "bloc": "english",
+      "minutes": 5.9,
+      "bites": 3,
+      "rejected": 0
+     },
+     {
+      "video_id": "H-7liRoFOFI",
+      "channel": "الميادين",
+      "bloc": "arabic",
+      "minutes": 25.8,
+      "bites": 3,
+      "rejected": 0
+     },
+     {
+      "video_id": "Ka9Tkom3cnY",
+      "channel": "الجزيرة",
+      "bloc": "arabic",
+      "minutes": 10.7,
+      "bites": 1,
+      "rejected": 0
+     },
+     {
+      "video_id": "hHCsUMSWRU0",
+      "channel": "ILTV",
+      "bloc": "israeli",
+      "minutes": 9.9,
+      "bites": 2,
+      "rejected": 0
+     },
+     {
+      "video_id": "ecquz0nYgdE",
+      "channel": "ILTV",
+      "bloc": "israeli",
+      "minutes": 12.4,
+      "bites": 2,
+      "rejected": 0
+     },
+     {
+      "video_id": "Am8gWKgSpQg",
+      "channel": "سكاي نيوز عربية",
+      "bloc": "arabic",
+      "minutes": 13.4,
+      "bites": 2,
+      "rejected": 0,
+      "extra": true
+     }
+    ],
+    "video_scores": {
+     "w-hS_aIeUqc": 1,
+     "hHCsUMSWRU0": 2,
+     "DePQV2gRGI8": 3,
+     "ecquz0nYgdE": 1,
+     "NMkP4wAMfJA": 0,
+     "hPSZaNcgD-8": 0,
+     "QYn-d60af2w": 0,
+     "XG1sfalqcoc": 2,
+     "H-7liRoFOFI": 1,
+     "Am8gWKgSpQg": 0,
+     "9OQx871TX10": 0,
+     "1SFmhudgrLY": 0,
+     "Ka9Tkom3cnY": 1
+    },
+    "gemini_cost": 0.5032,
+    "gemini_rejected": 0,
+    "channels": 6,
+    "answer_channels": 4,
+    "originals": [
+     {
+      "bite_id": "H-7liRoFOFI:g141",
+      "source_channel": "",
+      "found": false,
+      "queries": [
+       "Michael Maloof Netanyahu Trump Iran",
+       "Michael Maloof former Pentagon analyst Israel Iran interview",
+       "مايكل معلوف إيران إسرائيل ترامب",
+       "Michael Maloof"
+      ],
+      "reason": "لا مرشّح"
+     },
+     {
+      "bite_id": "Ka9Tkom3cnY:g185",
+      "source_channel": "",
+      "found": false,
+      "queries": [
+       "Marco Rubio Gaza ceasefire Trump meeting Israel",
+       "روبيو غزة وقف إطلاق النار خطاب مؤتمر صحفي",
+       "Marco Rubio"
+      ],
+      "candidate": "vuDlrLqKzWI",
+      "candidates": [
+       "q6E6zEV0qeg",
+       "D_O_SeAvIlo",
+       "vuDlrLqKzWI"
+      ],
+      "reason": "لم يُعثر على الكلام"
+     },
+     {
+      "bite_id": "DePQV2gRGI8:g125",
+      "source_channel": "فوكس نيوز",
+      "found": false,
+      "queries": [
+       "Marco Rubio فوكس نيوز",
+       "Marco Rubio"
+      ],
+      "reason": "لا مرشّح من قناة المصدر"
+     },
+     {
+      "bite_id": "hHCsUMSWRU0:g228",
+      "source_channel": "Fox News",
+      "found": false,
+      "queries": [
+       "Marco Rubio Fox News",
+       "Marco Rubio"
+      ],
+      "candidate": "q3Bv0mlr8Zs",
+      "candidates": [
+       "XES2i8-jcyE",
+       "JeS4336RxCM",
+       "q3Bv0mlr8Zs"
+      ],
+      "reason": "لم يُعثر على الكلام"
+     }
+    ],
+    "originals_found": 0,
+    "read_dropped": 4,
+    "read_dropped_speakers": [
+     "?",
+     "ماركو روبيو",
+     "مايكل معلوف"
+    ],
+    "source": "gemini",
+    "failures": [],
+    "unproven": 0,
+    "audit": {
+     "checked": 15,
+     "errors": 0,
+     "dropped": []
+    },
+    "plan": {
+     "attempts": [
+      {
+       "model": "claude-sonnet-5",
+       "stop_reason": "tool_use",
+       "bites": 10,
+       "rows": 5,
+       "raw_type": "list",
+       "answers": 15,
+       "bad_n": 0,
+       "error": ""
+      }
+     ]
+    },
+    "audio_misses": {},
+    "verify": {
+     "checked": 15,
+     "ok": 5,
+     "no_match": 0,
+     "failed": 10,
+     "no_text": 0,
+     "left": 0,
+     "audio_seconds": 270,
+     "skipped": "",
+     "audio_fallbacks": 4,
+     "unit_log": [
+      {
+       "unit": "DePQV2gRGI8@105",
+       "seconds": 20,
+       "cut": false,
+       "kb": 0,
+       "sections": 0,
+       "audio_fallback": true
+      },
+      {
+       "unit": "w-hS_aIeUqc@486",
+       "seconds": 22,
+       "cut": false,
+       "kb": 0,
+       "sections": 0,
+       "audio_fallback": true
+      },
+      {
+       "unit": "ecquz0nYgdE@764",
+       "seconds": 16,
+       "cut": false,
+       "kb": 0,
+       "sections": 0,
+       "audio_fallback": true
+      },
+      {
+       "unit": "DePQV2gRGI8@740",
+       "seconds": 53,
+       "cut": false,
+       "kb": 1630,
+       "sections": 1
+      },
+      {
+       "unit": "Am8gWKgSpQg@69",
+       "seconds": 113,
+       "cut": false,
+       "kb": 2560,
+       "sections": 1
+      },
+      {
+       "unit": "hHCsUMSWRU0@208",
+       "seconds": 135,
+       "cut": false,
+       "kb": 1792,
+       "sections": 1
+      },
+      {
+       "unit": "DePQV2gRGI8@290",
+       "seconds": 251,
+       "cut": true,
+       "kb": 256,
+       "sections": 0,
+       "audio_fallback": true
+      },
+      {
+       "unit": "H-7liRoFOFI@121",
+       "seconds": 240,
+       "cut": true,
+       "kb": 256,
+       "sections": 0
+      }
+     ],
+     "cut_off": 2,
+     "units": 8,
+     "download_error": "DownloadError: ERROR: [youtube] DePQV2gRGI8: Sign in to confirm you’re not a bot. This helps protect our community. Use --cookies-from-",
+     "seconds": 262
+    },
+    "capped": 5,
+    "selected_seconds": 81.6,
+    "source_trial": {
+     "limit": 5,
+     "later_sources": 3,
+     "selected_answers": 1,
+     "selected_context": 1
+    },
+    "cartoon_options": [
+     {
+      "idea_ar": "رئيس الوزراء الإسرائيلي السابق بنيامين نتنياهو يشمّر عن ساعديه ويندفع نحو خريطة إيران المعلقة (يمين الشاشة) ورئيس الوزراء الإسرائيلي غادي آيزنكوت واقف بهدوء يرفع كفه في إشارة تمهّل وينظر إلى نتنياهو (يسار الشاشة)",
+      "basis_ar": "الإجابة 3 لميراف زونسزين (نهج آيزنكوت أكثر اتزانًا، ولا يرى إمكانية تغيير النظام في إيران كما اعتقد نتنياهو) والإجابة 4 لمايكل معلوف (آيزنكوت لا يريد العودة إلى مواجهة مباشرة مع إيران)",
+      "title_n": 1,
+      "title": "هل يختلف آيزنكوت عن نتنياهو في ملف إيران؟",
+      "parts": [
+       {
+        "desc_ar": "رئيس الوزراء الإسرائيلي السابق بنيامين نتنياهو يشمّر عن ساعديه ويندفع نحو خريطة إيران المعلقة",
+        "side": "right"
+       },
+       {
+        "desc_ar": "رئيس الوزراء الإسرائيلي غادي آيزنكوت واقف بهدوء يرفع كفه في إشارة تمهّل وينظر إلى نتنياهو",
+        "side": "left"
+       }
+      ]
+     },
+     {
+      "idea_ar": "رئيس الوزراء الإسرائيلي غادي آيزنكوت يمدّ يده للمصافحة بابتسامة متلهفة وينحني قليلًا إلى الأمام (يسار الشاشة) والرئيس الأمريكي دونالد ترامب جالس على كرسيه، يده على ذقنه ويتفحّص آيزنكوت من رأسه إلى قدميه قبل أن يمد يده (يمين الشاشة)",
+      "basis_ar": "الإجابة 1 لميري إيسين والإجابة 9 لها (بناء تفاهم شخصي مع ترامب)، والإجابة 2 لعنان وهبة (السعي إلى اعتراف وشرعية من واشنطن)، والإجابة 10 لميراف زونسزين (لقاء تعارف في ظل غموض موقف ترامب)",
+      "title_n": 2,
+      "title": "ماذا يريد آيزنكوت فعلاً من لقائه بترامب؟",
+      "parts": [
+       {
+        "desc_ar": "رئيس الوزراء الإسرائيلي غادي آيزنكوت يمدّ يده للمصافحة بابتسامة متلهفة وينحني قليلًا إلى الأمام",
+        "side": "left"
+       },
+       {
+        "desc_ar": "الرئيس الأمريكي دونالد ترامب جالس على كرسيه، يده على ذقنه ويتفحّص آيزنكوت من رأسه إلى قدميه قبل أن يمد يده",
+        "side": "right"
+       }
+      ]
+     },
+     {
+      "idea_ar": "الرئيس الأمريكي دونالد ترامب يصافح بيد ممدودة ويبدو مستغربًا (يمين الشاشة) ورئيس الوزراء الإسرائيلي غادي آيزنكوت يصافح ترامب بيد، ويحمل حقيبة سفر بالأخرى، وقدماه في وضع الركض بعيدًا عن ترامب، ويلتفت إلى الخلف (وسط الشاشة) وبيت متشقق الجدران يتصاعد منه الدخان، وآيزنكوت يتجه نحوه (يسار الشاشة)",
+      "basis_ar": "الإجابة 7 لميري إيسين (اختصار الزيارة للتركيز على الجبهة الداخلية) والإجابة 8 لمايكل معلوف (أزمات آيزنكوت الداخلية)",
+      "title_n": 3,
+      "title": "لماذا اختصر آيزنكوت زيارته لواشنطن؟",
+      "parts": [
+       {
+        "desc_ar": "الرئيس الأمريكي دونالد ترامب يصافح بيد ممدودة ويبدو مستغربًا",
+        "side": "right"
+       },
+       {
+        "desc_ar": "رئيس الوزراء الإسرائيلي غادي آيزنكوت يصافح ترامب بيد، ويحمل حقيبة سفر بالأخرى، وقدماه في وضع الركض بعيدًا عن ترامب، ويلتفت إلى الخلف",
+        "side": "center"
+       },
+       {
+        "desc_ar": "بيت متشقق الجدران يتصاعد منه الدخان، وآيزنكوت يتجه نحوه",
+        "side": "left"
+       }
+      ]
+     }
+    ],
+    "status": "ready",
+    "titles": [
+     "هل يختلف آيزنكوت عن نتنياهو في ملف إيران؟",
+     "ماذا يريد آيزنكوت فعلاً من لقائه بترامب؟",
+     "لماذا اختصر آيزنكوت زيارته لواشنطن؟"
+    ],
+    "questions": [
+     {
+      "text": "ما الذي يريده رئيس الوزراء الإسرائيلي غادي آيزنكوت من لقائه بترامب؟",
+      "answers": [
+       {
+        "n": 1,
+        "fit": "weak",
+        "supports": [
+         2
+        ],
+        "view": "بناء تفاهم شخصي مع ترامب",
+        "view_count": 1,
+        "selected": true,
+        "bite_id": "DePQV2gRGI8:g310"
+       },
+       {
+        "n": 8,
+        "fit": "direct",
+        "supports": [
+         2
+        ],
+        "view": "ينشد اعترافاً وشرعية من واشنطن",
+        "view_count": 1,
+        "selected": true,
+        "bite_id": "Am8gWKgSpQg:g89"
+       }
+      ]
+     },
+     {
+      "text": "كيف يختلف موقف آيزنكوت عن نتنياهو من المواجهة مع إيران؟",
+      "answers": [
+       {
+        "n": 5,
+        "fit": "direct",
+        "supports": [
+         1
+        ],
+        "view": "نهج أكثر اتزاناً يرفض الحرب المتكررة",
+        "view_count": 1,
+        "selected": true,
+        "bite_id": "w-hS_aIeUqc:g524"
+       },
+       {
+        "n": 7,
+        "fit": "direct",
+        "supports": [
+         1
+        ],
+        "view": "غير راغب بمواجهة مباشرة الآن",
+        "view_count": 1,
+        "selected": true,
+        "bite_id": "H-7liRoFOFI:g141"
+       }
+      ]
+     },
+     {
+      "text": "ما الملفات الإقليمية المطروحة على جدول لقاء آيزنكوت وترامب؟",
+      "answers": [
+       {
+        "n": 6,
+        "fit": "direct",
+        "supports": [
+         2
+        ],
+        "view": "دفع تنفيذ خطة غزة وإغلاق جبهتي سوريا ولبنان",
+        "view_count": 1,
+        "selected": false,
+        "bite_id": "w-hS_aIeUqc:g539"
+       },
+       {
+        "n": 9,
+        "fit": "direct",
+        "supports": [
+         2
+        ],
+        "view": "ترتيبات أمنية ومسار الاتفاقيات الإبراهيمية",
+        "view_count": 1,
+        "selected": false,
+        "bite_id": "Am8gWKgSpQg:g152"
+       }
+      ]
+     },
+     {
+      "text": "لماذا اختصر آيزنكوت زيارته لواشنطن إلى لقاء خاطف؟",
+      "answers": [
+       {
+        "n": 3,
+        "fit": "direct",
+        "supports": [
+         3
+        ],
+        "view": "تركيزه على الجبهة الداخلية الإسرائيلية",
+        "view_count": 1,
+        "selected": false,
+        "bite_id": "DePQV2gRGI8:g760"
+       },
+       {
+        "n": 7,
+        "fit": "weak",
+        "supports": [
+         3
+        ],
+        "view": "يواجه أزمات داخلية متعددة",
+        "view_count": 1,
+        "selected": false,
+        "bite_id": "H-7liRoFOFI:g141"
+       }
+      ]
+     },
+     {
+      "text": "ما معيار نجاح هذا اللقاء الأول بين آيزنكوت وترامب؟",
+      "answers": [
+       {
+        "n": 2,
+        "fit": "direct",
+        "supports": [
+         2
+        ],
+        "view": "التفاهم الشخصي داخل الغرفة",
+        "view_count": 1,
+        "selected": false,
+        "bite_id": "DePQV2gRGI8:g342"
+       },
+       {
+        "n": 4,
+        "fit": "direct",
+        "supports": [
+         2
+        ],
+        "view": "لقاء تعارفي يؤكد استمرار التحالف",
+        "view_count": 1,
+        "selected": false,
+        "bite_id": "w-hS_aIeUqc:g506"
+       }
+      ]
+     }
+    ],
+    "context": [
+     {
+      "n": 10,
+      "selected": true,
+      "bite_id": "hHCsUMSWRU0:g250"
+     }
+    ],
+    "bites": [
+     {
+      "bite_id": "DePQV2gRGI8:g310",
+      "video_id": "DePQV2gRGI8",
+      "channel": "ILTV",
+      "bloc": "israeli",
+      "orientation": "يمين",
+      "speaker": "ميري إيسين",
+      "speaker_original": "Miri Eisin",
+      "speaker_role": "زميلة بارزة في المعهد الدولي لمكافحة الإرهاب",
+      "is_host": false,
+      "type": "opinion",
+      "start": 310.0,
+      "end": 329.0,
+      "summary_ar": "تؤكد الخبيرة الأمنية ميري إيسين أن أولوية رئيس الوزراء الإسرائيلي غادي آيزنكوت في اللقاء يجب أن تكون بناء تفاهم شخصي مع ترامب.",
+      "setting": "studio",
+      "source_channel": "",
+      "voice": "analyst",
+      "original_of": null,
+      "heard": null,
+      "speaker_proof": "chyron",
+      "audited": true,
+      "on_screen": "most",
+      "delivery": "own"
+     },
+     {
+      "bite_id": "DePQV2gRGI8:g342",
+      "video_id": "DePQV2gRGI8",
+      "channel": "ILTV",
+      "bloc": "israeli",
+      "orientation": "يمين",
+      "speaker": "ميري إيسين",
+      "speaker_original": "Miri Eisin",
+      "speaker_role": "زميلة بارزة في المعهد الدولي لمكافحة الإرهاب",
+      "is_host": false,
+      "type": "opinion",
+      "start": 342.0,
+      "end": 365.0,
+      "summary_ar": "توضح ميري إيسين أن التفاهم الشخصي في الغرفة بين آيزنكوت وترامب هو الأهم للحفاظ على التحالف الاستراتيجي لإسرائيل.",
+      "setting": "studio",
+      "source_channel": "",
+      "voice": "analyst",
+      "original_of": null,
+      "heard": null,
+      "speaker_proof": "chyron",
+      "audited": true,
+      "on_screen": "most",
+      "delivery": "own"
+     },
+     {
+      "bite_id": "DePQV2gRGI8:g760",
+      "video_id": "DePQV2gRGI8",
+      "channel": "ILTV",
+      "bloc": "israeli",
+      "orientation": "يمين",
+      "speaker": "ميري إيسين",
+      "speaker_original": "Miri Eisin",
+      "speaker_role": "زميلة بارزة في المعهد الدولي لمكافحة الإرهاب",
+      "is_host": false,
+      "type": "opinion",
+      "start": 761.18,
+      "end": 787.94,
+      "summary_ar": "تشيد ميري إيسين باختصار رئيس الوزراء الإسرائيلي زيارته إلى واشنطن للتركيز على الجبهة الداخلية بعد لقاء ترامب.",
+      "setting": "studio",
+      "source_channel": "",
+      "voice": "analyst",
+      "original_of": null,
+      "heard": true,
+      "speaker_proof": "chyron",
+      "audited": true,
+      "on_screen": "partly",
+      "delivery": "own"
+     },
+     {
+      "bite_id": "w-hS_aIeUqc:g506",
+      "video_id": "w-hS_aIeUqc",
+      "channel": "DW News",
+      "bloc": "english",
+      "orientation": "ألماني حكومي",
+      "speaker": "ميراف زونسزين",
+      "speaker_original": "Mairav Zonszein",
+      "speaker_role": "محللة أولى للشؤون الإسرائيلية في مجموعة الأزمات الدولية",
+      "is_host": false,
+      "type": "opinion",
+      "start": 506.0,
+      "end": 524.0,
+      "summary_ar": "توضح أن لقاء آيزنكوت وترامب يهدف إلى التعارف وإظهار استمرار التحالف في ظل غموض موقف ترامب من إيران.",
+      "setting": "studio",
+      "source_channel": "",
+      "voice": "analyst",
+      "original_of": null,
+      "heard": null,
+      "speaker_proof": "chyron",
+      "audited": true,
+      "on_screen": "most",
+      "delivery": "own"
+     },
+     {
+      "bite_id": "w-hS_aIeUqc:g524",
+      "video_id": "w-hS_aIeUqc",
+      "channel": "DW News",
+      "bloc": "english",
+      "orientation": "ألماني حكومي",
+      "speaker": "ميراف زونسزين",
+      "speaker_original": "Mairav Zonszein",
+      "speaker_role": "محللة أولى للشؤون الإسرائيلية في مجموعة الأزمات الدولية",
+      "is_host": false,
+      "type": "opinion",
+      "start": 524.0,
+      "end": 539.0,
+      "summary_ar": "تشير إلى أن آيزنكوت يتبنى نهجاً أكثر اتزاناً إزاء إيران ولا يرى إمكانية تغيير النظام كما كان يعتقد نتنياهو.",
+      "setting": "studio",
+      "source_channel": "",
+      "voice": "analyst",
+      "original_of": null,
+      "heard": null,
+      "speaker_proof": "chyron",
+      "audited": true,
+      "on_screen": "most",
+      "delivery": "own"
+     },
+     {
+      "bite_id": "w-hS_aIeUqc:g539",
+      "video_id": "w-hS_aIeUqc",
+      "channel": "DW News",
+      "bloc": "english",
+      "orientation": "ألماني حكومي",
+      "speaker": "ميراف زونسزين",
+      "speaker_original": "Mairav Zonszein",
+      "speaker_role": "محللة أولى للشؤون الإسرائيلية في مجموعة الأزمات الدولية",
+      "is_host": false,
+      "type": "forecast",
+      "start": 539.0,
+      "end": 560.0,
+      "summary_ar": "تتوقع أن يدفع ترامب آيزنكوت لتنفيذ خطة غزة وأن يبحثا إمكانية إنهاء جبهتي سوريا ولبنان.",
+      "setting": "studio",
+      "source_channel": "",
+      "voice": "analyst",
+      "original_of": null,
+      "heard": null,
+      "speaker_proof": "chyron",
+      "audited": true,
+      "on_screen": "most",
+      "delivery": "own"
+     },
+     {
+      "bite_id": "H-7liRoFOFI:g141",
+      "video_id": "H-7liRoFOFI",
+      "channel": "الميادين",
+      "bloc": "arabic",
+      "orientation": "مقربة من النظام الإيراني",
+      "speaker": "مايكل معلوف",
+      "speaker_original": "Michael Maloof",
+      "speaker_role": "محلل سابق لدى وزارة الحرب الأمريكية",
+      "is_host": false,
+      "type": "forecast",
+      "start": 141.0,
+      "end": 166.0,
+      "summary_ar": "يتوقع مايكل معلوف أن يبلغ رئيس الوزراء الإسرائيلي غادي آيزنكوت الرئيس الأمريكي دونالد ترامب بعدم رغبته في العودة إلى مواجهة مباشرة مع إيران بسبب أزماته الداخلية.",
+      "setting": "studio",
+      "source_channel": "",
+      "voice": "analyst",
+      "original_of": null,
+      "heard": null,
+      "speaker_proof": "chyron",
+      "audited": true,
+      "on_screen": "most",
+      "delivery": "own"
+     },
+     {
+      "bite_id": "Am8gWKgSpQg:g89",
+      "video_id": "Am8gWKgSpQg",
+      "channel": "سكاي نيوز عربية",
+      "bloc": "arabic",
+      "orientation": "إماراتي",
+      "speaker": "عنان وهبة",
+      "speaker_original": "عنان وهبة",
+      "speaker_role": "باحث في مجلس الأمن القومي الإسرائيلي",
+      "is_host": false,
+      "type": "opinion",
+      "start": 88.06,
+      "end": 110.7,
+      "summary_ar": "يوضح وهبة سعي رئيس الوزراء الإسرائيلي غادي آيزنكوت لنيل اعتراف وشرعية من واشنطن في لقائه بالرئيس الأمريكي دونالد ترامب.",
+      "setting": "studio",
+      "source_channel": "",
+      "voice": "analyst",
+      "original_of": null,
+      "heard": true,
+      "speaker_proof": "chyron",
+      "audited": true,
+      "on_screen": "most",
+      "delivery": "own"
+     },
+     {
+      "bite_id": "Am8gWKgSpQg:g152",
+      "video_id": "Am8gWKgSpQg",
+      "channel": "سكاي نيوز عربية",
+      "bloc": "arabic",
+      "orientation": "إماراتي",
+      "speaker": "عنان وهبة",
+      "speaker_original": "عنان وهبة",
+      "speaker_role": "باحث في مجلس الأمن القومي الإسرائيلي",
+      "is_host": false,
+      "type": "forecast",
+      "start": 152.16,
+      "end": 170.94,
+      "summary_ar": "يتوقع وهبة تركيز لقاء آيزنكوت وترامب على الترتيبات الأمنية والاعتراف بالحكومة ودفع مسار الاتفاقيات الإبراهيمية.",
+      "setting": "studio",
+      "source_channel": "",
+      "voice": "analyst",
+      "original_of": null,
+      "heard": true,
+      "speaker_proof": "chyron",
+      "audited": true,
+      "on_screen": "most",
+      "delivery": "own"
+     },
+     {
+      "bite_id": "hHCsUMSWRU0:g250",
+      "video_id": "hHCsUMSWRU0",
+      "channel": "ILTV",
+      "bloc": "israeli",
+      "orientation": "يمين",
+      "speaker": "ماركو روبيو",
+      "speaker_original": "Marco Rubio",
+      "speaker_role": "وزير الخارجية الأمريكي",
+      "is_host": false,
+      "type": "opinion",
+      "start": 249.8,
+      "end": 267.88,
+      "summary_ar": "وزير الخارجية الأمريكي ماركو روبيو يوضح أن لقاء ترامب وآيزنكوت لن يحل جميع الملفات دفعة واحدة، مشيرًا إلى صعوبة التقدم وسط الضبابية السياسية في إسرائيل.",
+      "setting": "other_channel",
+      "source_channel": "Fox News",
+      "voice": "actor",
+      "original_of": null,
+      "heard": true,
+      "speaker_proof": "introduced",
+      "audited": true,
+      "on_screen": "most",
+      "delivery": "own"
+     }
+    ],
+    "error": "",
+    "extracted": 10,
+    "cost": {
+     "claude": {
+      "claude-haiku-5-5": 0.00328,
+      "claude-sonnet-5": 0.0318,
+      "claude-opus-5-5": 0.02485
+     },
+     "gemini": 0.5032,
+     "proxy_bytes": 6554600
+    }
+   }
   },
   {
    "id": "cfd48e9a5241",
