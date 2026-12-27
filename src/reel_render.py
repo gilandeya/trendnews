@@ -4594,13 +4594,13 @@ def _speech(text: str, voice: str, cfg, deps: Deps, tmp: Path, tag: str) -> tupl
     latin_on = bool(cfg.path("reel.tts.latin_names.enabled")) and session is not None and session.multilingual()
     wavs, parts = [], []
     # ريل 1913: أسماء الأشخاص الأجنبية تُنطق برسمها الأصلي، و21/11: الأرقام بالكلمات؛ المعروض (parts أدناه) كما هو
-    from .reel_pronunciation import connected_speech, pause_filter, spoken_names
+    from .reel_pronunciation import connected_speech, narration_forms, pause_filter, spoken_names
     lines = []
     # لا يُستبدل طه بتهجئة لاتينية ولو أخطأ نموذج التشكيل في تصنيف الاسم.
     speech_nouns = [n for n in nouns or [] if "طه" not in tts.strip_tashkeel(n.get("text") or "").split()]
     names = list(nouns or []) + [{"text": name, "kind": "person"} for name in getattr(deps, "speaker_names", ())]
     for sentence in sentences:
-        spoken, used = tts.spoken_line(sentence, speech_nouns, cfg, latin=latin_on)
+        spoken, used = tts.spoken_line(narration_forms(sentence), speech_nouns, cfg, latin=latin_on)
         spoken = spoken_names(spoken, names, forms, cfg, provider=provider)
         lines.append((connected_speech(spoken) if provider == "elevenlabs" else spoken, used))
     for k, sentence in enumerate(sentences):
