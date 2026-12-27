@@ -36,4 +36,28 @@ class NameEndingTests(unittest.TestCase):
     def test_other_names_and_words(self):
         names = [{"text": "علي"}, {"text": "محمد"}, {"text": "موسى"}]
         self.assertEqual(spoken_names("رَدَّ عَلِيٌّ ومُحَمَّدٌ على مُوسَى.", names, {}, self.cfg,
-                                      provider="elevenlabs"), "رَدَّ عَلِيّْ ومُحَمَّدْ على مُوسَى.")
+                                      provider="elevenlabs"), "رَدَّ عَلِيْ ومُحَمَّدْ على مُوسَى.")
+
+    def test_context_people_and_titles(self):
+        for title, name, expected in [
+            ("رئيس الوزراء الْعِرَاقِيُّ", "عَلِيُّ الزَّيْدِيُّ", "رئيس الوزراء الْعِرَاقِيْ عَلِيْ الزَّيْدِيْ"),
+            ("الوزير الْمِصْرِيُّ", "هَانِي سَعْدٌ", "الوزير الْمِصْرِيْ هَانِيْ سَعْدْ"),
+        ]:
+            people = [dict(kind="person", text=tts.strip_tashkeel(name))]
+            self.assertEqual(spoken_names(title+" "+name, people, {}, self.cfg, provider="elevenlabs"), expected)
+        for text in ["الجيش الْعِرَاقِيُّ يتحرك", "الوزير الْمِصْرِيُّ أعلن القرار"]:
+            self.assertEqual(spoken_names(text, [], {}, self.cfg, provider="elevenlabs"), text)
+        self.assertEqual(spoken_names("رئيس الوزراء الْعِرَاقِيُّ عَلِيّْ الزَّيْدِيّْ", [], {}, self.cfg,
+                                      provider="elevenlabs"), "رئيس الوزراء الْعِرَاقِيْ عَلِيْ الزَّيْدِيْ")
+
+    def test_bound_phrases(self):
+        from src.reel_pronunciation import connected_speech, pause_filter
+        self.assertEqual(connected_speech("لَكِنْ بَعْدَ اعْتِقَالِ عَنَاصِرَ"),
+                         "لَكِنْ بَعْدَعْتِقَالِ عَنَاصِرَ")
+        self.assertEqual(connected_speech("قَبْلَ اِجْتِمَاعِ"), "قَبْلَجْتِمَاعِ")
+        for text in ("بَعْدَ، اعْتِقَالِ", "بَعْدَ إِعْلَانِ", "بَعْدَ أَشْهُرٍ", "بَعْدَ انتهاء", "بَعْدَ الجلسة"):
+            self.assertEqual(connected_speech(text), text)
+        pause = [(.8, 1.2)]
+        self.assertIn("aselect", pause_filter(pause, 2.4, .35, sentence="لكن بعد اعتقال عناصر، عاد"))
+        self.assertNotIn("aselect", pause_filter(pause, 2.4, .35, sentence="لكن بعد، اعتقال عناصر"))
+        self.assertNotIn("aselect", pause_filter([(1.8, 2.2)], 2.6, .35, sentence="لكن بعد اعتقال عناصر، عاد"))
