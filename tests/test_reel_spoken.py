@@ -34,6 +34,10 @@ class SpokenArabic(unittest.TestCase):
                     reel_revision._ask(self.cfg, None, "model", "task", {}, name, {})
                 self.assertEqual(reel_spoken.STYLE in create.call_args.kwargs["system"], name != "verify_lines")
 
+    def test_vocalized_closing_preserves_marks_after_conjunction(self):
+        scene = dict(kind="question", text="وَكَيْفَ نَعْرِفُ؟")
+        self.assertEqual(reel_spoken.line({}, scene, self.cfg), "بِرَأْيِكَ، كَيْفَ نَعْرِفُ؟")
+
     def test_read_aloud_matches_closing_and_omits_guest_text(self):
         before = deepcopy(self.script)
         text = "\n".join(reel_spoken.reading_lines(self.draft, self.cfg))

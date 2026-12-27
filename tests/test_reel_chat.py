@@ -65,6 +65,8 @@ class Chat(unittest.TestCase):
         with patch.object(reel_discovery, "_library", return_value=dict(zip(ids, videos))), \
                 patch.object(meta_qa, "get_segments", return_value=([dict(text="private words")], "en", False)):
             self.assertEqual(meta_qa.process_topic(topic, self.data, self.cfg, fetch=object(), now=self.now), "ready")
+        self.assertEqual(json.loads((chat.folder(topic, self.day) / "sources.json").read_text())["narration"],
+                         "fully_vocalized_ar")
         self.assertNotIn("private words", json.dumps(topic))
         self.assertIn("private words", (chat.folder(topic, self.day) / "sources.json").read_text())
 
@@ -113,6 +115,24 @@ class Chat(unittest.TestCase):
             self.assertEqual(len(reel_cartoon.usable(draft, self.cfg)), 2)
             with self.assertRaises(ValueError):
                 chat.image_asset(self.base, "../shape.png", draft, "piece")
+
+    def test_vocalized_narration_and_legacy_sources(self):
+        fields = ["مَنْ يَقْرَأُ؟", "هَذَا خَبَرٌ.", "كَيْفَ قَرَأَ لِقَاءْ مَكِّيّْ؟", "مَاذَا تَغَيَّرَ؟"]
+        hook, context, question, closing = fields
+        chat.check_narration(hook, context, [question], closing)
+        for i in range(4):
+            edited = fields.copy()
+            edited[i] = "هل تَغَيَّرَ؟"
+            with self.assertRaisesRegex(ValueError, f"السطر {i+1}"):
+                chat.check_narration(*edited[:2], [edited[2]], edited[3])
+        story = dict(hook=hook, context="سياق", closing=closing, clips=[dict(question=question)])
+        path = self.path.parent / "sources.json"
+        chat.write(path, dict(narration="fully_vocalized_ar"))
+        with self.assertRaisesRegex(ValueError, "السطر 2"):
+            chat.build(self.topic, self.data, self.cfg, story)
+        chat.write(path, {})
+        with self.assertRaisesRegex(ValueError, "المراجعة غير مكتملة"):
+            chat.build(self.topic, self.data, self.cfg, dict(story, review={}))
 
     def test_local_render(self):
         cfg = chat.render_config(self.cfg)

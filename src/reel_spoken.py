@@ -41,9 +41,17 @@ def closing_question_text(q, cfg):
     from . import reel_council
     text = reel_council.clean_closing(str(q or ""))
     words = cfg.path("reel.closing.question_words", []) or []
-    if text.startswith("و") and text[1:].split(" ", 1)[0].rstrip("؟?،,.!") in words:
-        return text[1:]
+    from . import tts
+    if text.startswith("و") and tts.strip_tashkeel(text[1:]).split(" ", 1)[0].rstrip("؟?،,.!") in words:
+        return re.sub(r"^و[ً-ْٰ]*", "", text)
     return text
+
+
+def closing_label(cfg, question):
+    label = str(cfg.path("reel.texts.closing_label") or "").strip(" .…")
+    if label == "برأيك" and re.search("[ً-ْٰ]", question):
+        return "بِرَأْيِكَ"
+    return label
 
 
 def line(script, scene, cfg):
@@ -52,7 +60,7 @@ def line(script, scene, cfg):
     if kind == "title_card":
         return script.get("title") or text
     if kind == "question":
-        label = str(cfg.path("reel.texts.closing_label") or "").strip(" .…")
+        label = closing_label(cfg, text)
         return (label + "، " if label else "") + closing_question_text(text, cfg)
     return text if kind == "narration" else ""
 

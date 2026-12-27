@@ -3461,6 +3461,7 @@ def word_layout(cfg, text: str, top: int, size_key: str = "hook") -> dict:
     يعيد {words، font، lh، lines، tiles} وtiles بلاطة RGBA بهامش لكل كلمة مع موضع لصقها."""
     import numpy as np
     p = _Pen(cfg, [], transparent=True)
+    text = tts.strip_tashkeel(text)
     fpath, fw = p.face(text, "display")
     start, minimum = size_pair(cfg, size_key)
     lf = float(cfg.path("reel.render.fonts.line_factor"))
@@ -6658,7 +6659,7 @@ def _closing_scene(i: int, scene: dict, channels: str, credit: str, hook_info: d
     w, h, fps = int(rcfg["width"]), int(rcfg["height"]), rcfg["fps"]
     text = closing_question_text(scene.get("text", ""), cfg)
     # Q5: «برأيك» تُقرأ أولًا ثم وقفة label_pause ثم السؤال؛ صوتاهما يُوصلان بصمت الوقفة في ملف واحد يبدأ عند plan[voice]
-    label_text = str(cfg.path("reel.texts.closing_label") or "").strip(" .…")
+    label_text = reel_spoken.closing_label(cfg, text)
     label_audio, lab_s = None, 0.0
     # قضية 2027: «برأيك» نداءً وحدها كلمة واحدة بلا جارة ولا علامة، فقطع مولّد الصوت نصفها الثاني («برأ…»). مع closing.label_joined
     # تُقرأ في نداء السؤال نفسه («برأيك، السؤال؟») فتأخذ نبرة الجملة ووقفتها الطبيعية عند الفاصلة، وزمن ظهورها أول كلمة من الجملة
@@ -10782,7 +10783,7 @@ def _assemble(script: dict, clips: dict, cfg, deps: Deps, tmp: Path, voice: str,
                     durs.append(dur)
                     continue
             else:
-                png = _save(frame_question(cfg, scene.get("text", "")), tmp / f"q_{i}.png")
+                png = _save(frame_question(cfg, tts.strip_tashkeel(scene.get("text", ""))), tmp / f"q_{i}.png")
                 frames = [(png, sum(d for _, d in parts))]
                 tail = float(rcfg["question_tail_seconds"])
             dur = _timed_scene(frames, audio, out, cfg, deps, tmp, tail, lead)
