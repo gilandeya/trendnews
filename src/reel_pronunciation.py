@@ -1,5 +1,6 @@
 """قواعد نطق الأعلام في الريل، على نسخة الصوت وحدها."""
 import re
+from copy import deepcopy
 
 from . import tts
 
@@ -144,46 +145,82 @@ def connected_speech(text: str) -> str:
     return "".join(out) + text[pos:]
 
 
-def _linked_positions(sentence):
-    """Estimate boundaries by spoken letter count. Protect nearby punctuation."""
+def sentence_end(text):
+    """Recheck waqf after name and number expansion, preserving visible punctuation."""
+    match = re.search(r'([ء-ي][ء-يً-ْٰ]*)([.؟?!…»”"\]\s)]*)$', text)
+    if not match:
+        return text
+    word, suffix = match.groups()
+    # An explicit sukun plus a trailing case mark can survive apply_waqf.
+    clean = re.sub(r"ْ[ً-ِ]+$", "ْ", word)
+    final = tts._waqf_word(clean)
+    return text[:match.start()] + final + suffix
+
+
+def is_question(text):
+    return bool(re.search(r'[؟?][؟?!»”"\]\s)]*$', text))
+
+
+def synthesize_line(synthesize, session, spoken, voice):
+    """Use a sentence-local settings copy so the next narration and cache stay independent."""
+    if not (is_question(spoken) and getattr(session, "provider", None) == "elevenlabs"
+            and isinstance(session, tts.VoiceSession) and getattr(synthesize, "__self__", None) is session
+            and session.cfg.path("reel.tts.elevenlabs.model") == "eleven_multilingual_v2"):
+        return synthesize(spoken, voice)
+    original = session.cfg
+    local = deepcopy(original)
+    el = local.path("reel.tts.elevenlabs")
+    el["voice_settings"] = {"stability": .36, "style": .27, "similarity_boost": .75,
+                            **(el.get("voice_settings") or {})}
+    try:
+        session.cfg = local
+        return synthesize(spoken, voice)
+    finally:
+        session.cfg = original
+
+
+def _clause_stops(sentence):
+    """Approximate punctuation on the voiced timeline, excluding sentence edges."""
     bare = tts.strip_tashkeel(sentence)
-    matches = list(tts._WORD_RE.finditer(bare))
-    positions = []
-    for left, right in zip(matches, matches[1:]):
-        if not _bound_time(left.group()) or not bare[left.end():right.start()].isspace():
-            continue
-        positions.append(left.end() / len(bare))
-    stops = [m.start() / len(bare) for m in re.finditer("[،,؛;:…!?؟.]", bare)]
-    return positions, stops
+    words = list(re.finditer(r"\w+", bare))
+    total = sum(len(w.group()) for w in words)
+    count, stops = 0, []
+    for left, right in zip(words, words[1:]):
+        count += len(left.group())
+        gap = bare[left.end():right.start()]
+        if gap.strip():
+            stops.append(count / total)
+    return stops, len(words)
 
 
 def pause_filter(pauses, duration, silence, *, sentence=""):
     """Remove only the middle of excessive silences. Keep both phoneme boundaries."""
     filters = []
     tail = 0.0
-    linked, stops = _linked_positions(sentence)
-    for start, end in pauses:
-        if not (0 <= start < end <= duration + .03):
-            continue
+    stops, words = _clause_stops(sentence)
+    valid = [(a, min(b, duration)) for a, b in pauses if 0 <= a < b <= duration + .03 and a < duration]
+    voiced = duration - sum(b - a for a, b in valid)
+    elapsed = 0.0
+    for start, end in valid:
         keep = max(.30, silence)
-        # Without word timestamps shorten only a measured silence near a predicted
-        # bound phrase, never the entire sentence or an adjacent comma pause.
-        voiced_span = duration - (end - start)
-        if linked and voiced_span > 0 and start > .08 and end < duration - .08:
-            distance = min(abs(start - voiced_span * p) for p in linked)
-            if distance <= min(.50, voiced_span * .15) and all(
-                    abs(start - voiced_span * p) > distance + .12 for p in stops):
-                keep = .14
+        # Remove all measured gaps from the time estimate, including trailing
+        # silence. Preserve breathing room around possible punctuation.
+        position = start - elapsed
+        elapsed += end - start
+        inside = start >= .08 and end < duration - .08
+        if words >= 2 and inside and voiced > 0:
+            if all(abs(position - voiced * p) > min(.55, voiced * .26) for p in stops):
+                keep = .040
         if start >= .08 and abs(duration - end) <= .03:
             tail = duration - start
-        elif end - start > 2 * keep and end < duration - .05:
-            # Audio frames, not samples: leave a generous margin on both sides.
+        elif end - start >= max(.115, 2 * keep) and inside:
+            # Cut only the centre of detected silence, in small frames (5 ms at 48 kHz).
             filters.append(f"between(t,{start+keep/2:.5f},{end-keep/2:.5f})")
     chain = []
     if tail > silence + .01:
         chain.append(f"atrim=end={duration-tail+silence:.5f}")
     if filters:
-        chain += ["aselect='not(" + "+".join(filters) + ")'", "asetpts=N/SR/TB"]
+        chain += ["asetnsamples=n=240:p=0", "aselect='not(" + "+".join(filters) + ")'", "asetpts=N/SR/TB"]
     if tail <= silence + .01:
         chain.append(f"apad=pad_dur={max(0, silence-tail):.5f}")
     return ",".join(chain)

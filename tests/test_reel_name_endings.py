@@ -61,3 +61,40 @@ class NameEndingTests(unittest.TestCase):
         self.assertIn("aselect", pause_filter(pause, 2.4, .35, sentence="لكن بعد اعتقال عناصر، عاد"))
         self.assertNotIn("aselect", pause_filter(pause, 2.4, .35, sentence="لكن بعد، اعتقال عناصر"))
         self.assertNotIn("aselect", pause_filter([(1.8, 2.2)], 2.6, .35, sentence="لكن بعد اعتقال عناصر، عاد"))
+
+    def test_short_unpunctuated_gaps_anywhere_in_speech(self):
+        from src.reel_pronunciation import pause_filter
+        for text in ("لكن بعد اعتقال عناصر من المجموعة.", "وصلت قوات إضافية إلى المدينة."):
+            self.assertIn("aselect", pause_filter([(1, 1.128)], 3, .35, sentence=text))
+            self.assertNotIn("aselect", pause_filter([(1, 1.06)], 3, .35, sentence=text))
+        self.assertNotIn("aselect", pause_filter([(0, .2), (1, 1.128), (2, 2.35)], 2.35, .35,
+                                                sentence="قال الوزير، ثم تابع."))
+
+    def test_question_settings_are_local_to_its_request(self):
+        from src.reel_pronunciation import synthesize_line
+        bodies = []
+        def post(url, headers, body, timeout):
+            bodies.append(body)
+            return b"sample"
+        session = tts.VoiceSession(self.cfg, post=post)
+        session.provider = "elevenlabs"
+        session.voice_id = "test"
+        with patch.dict("os.environ", {"TRENDNEWS_REEL_AUDIO_CACHE": ""}):
+            for line in ["ما القرارْ؟", "«متى يعودْ؟»", "عاد الرئيسْ."]:
+                synthesize_line(session.synthesize, session, line, "")
+                self.assertIs(session.cfg, self.cfg)
+        self.assertEqual(bodies[0]["voice_settings"], bodies[1]["voice_settings"])
+        self.assertNotIn("voice_settings", bodies[-1])
+
+    def test_final_case_is_rechecked_after_expansion(self):
+        from src.reel_pronunciation import sentence_end
+        for text, expected in [
+            ("هَذَا التَّحْذِيرُ؟", "هَذَا التَّحْذِيرْ؟"),
+            ("«مَا الْقَرَارُ؟»", "«مَا الْقَرَارْ؟»"),
+            ("وَصَلَ الْخَبَرُْ.", "وَصَلَ الْخَبَرْ."),
+            ("مَتَى؟", "مَتَى؟"),
+            ("بِيَدِ الدَّوْلَهْ؟", "بِيَدِ الدَّوْلَهْ؟"),
+            ("الْقَرَارُ وَاضِحٌ.", "الْقَرَارُ وَاضِحْ."),
+        ]:
+            self.assertEqual(sentence_end(text), expected)
+            self.assertEqual(sentence_end(expected), expected)

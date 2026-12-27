@@ -4595,7 +4595,8 @@ def _speech(text: str, voice: str, cfg, deps: Deps, tmp: Path, tag: str) -> tupl
     latin_on = bool(cfg.path("reel.tts.latin_names.enabled")) and session is not None and session.multilingual()
     wavs, parts = [], []
     # ريل 1913: أسماء الأشخاص الأجنبية تُنطق برسمها الأصلي، و21/11: الأرقام بالكلمات؛ المعروض (parts أدناه) كما هو
-    from .reel_pronunciation import connected_speech, narration_forms, pause_filter, spoken_names
+    from .reel_pronunciation import (connected_speech, is_question, narration_forms, pause_filter,
+                                     sentence_end, spoken_names, synthesize_line)
     lines = []
     # لا يُستبدل طه بتهجئة لاتينية ولو أخطأ نموذج التشكيل في تصنيف الاسم.
     speech_nouns = [n for n in nouns or [] if "طه" not in tts.strip_tashkeel(n.get("text") or "").split()]
@@ -4603,7 +4604,7 @@ def _speech(text: str, voice: str, cfg, deps: Deps, tmp: Path, tag: str) -> tupl
     for sentence in sentences:
         spoken, used = tts.spoken_line(narration_forms(sentence), speech_nouns, cfg, latin=latin_on)
         spoken = spoken_names(spoken, names, forms, cfg, provider=provider)
-        lines.append((connected_speech(spoken) if provider == "elevenlabs" else spoken, used))
+        lines.append((sentence_end(connected_speech(spoken)) if provider == "elevenlabs" else spoken, used))
     for k, sentence in enumerate(sentences):
         spoken, used = lines[k]
         seen = getattr(deps, "spoken_names", None)
@@ -4614,13 +4615,14 @@ def _speech(text: str, voice: str, cfg, deps: Deps, tmp: Path, tag: str) -> tupl
             before, after = getattr(deps, "speech_context", {}).get(tag, ("", ""))
             session.context = (lines[k - 1][0] if k else before,
                                lines[k + 1][0] if k + 1 < len(lines) else after)
-        res = deps.synthesize(spoken, voice)
+        res = synthesize_line(deps.synthesize, session, spoken, voice)
         if not res.get("ok"):
             raise RuntimeError("تعذّر توليد الصوت: " + str(res.get("error") or res.get("skipped") or "?")[:120])
         mp3 = tmp / f"{tag}_{k}.mp3"
         mp3.write_bytes(res["audio"])
         wav = tmp / f"{tag}_{k}.wav"
-        filters = (f"{_tempo(cfg)}aresample={rcfg.get('audio_rate', 48000)},"
+        question = provider == "elevenlabs" and is_question(spoken)
+        filters = (f"{_tempo(cfg, question=question)}aresample={rcfg.get('audio_rate', 48000)},"
                    f"aformat=channel_layouts=stereo,{_loudnorm(cfg)}")
         natural_pause = (getattr(session, "provider", None) == "elevenlabs" and
                          cfg.path("reel.tts.elevenlabs.balance_sentence_silence", False) and
@@ -4641,7 +4643,7 @@ def _speech(text: str, voice: str, cfg, deps: Deps, tmp: Path, tag: str) -> tupl
                 from .reel_audio_cache import refresh_sentence
                 token = refresh_sentence.set(True)
                 try:
-                    retry = deps.synthesize(spoken, voice)
+                    retry = synthesize_line(deps.synthesize, session, spoken, voice)
                 finally:
                     refresh_sentence.reset(token)
                 if not retry.get("ok") or not retry.get("audio"):
@@ -4735,11 +4737,13 @@ def settle_word_times(times: list[float], seconds: float, drop: float, reserve: 
     return [t * limit / last for t in times]
 
 
-def _tempo(cfg) -> str:
+def _tempo(cfg, *, question=False) -> str:
     """سرعة صوت الراوي (ملاحظة صاحب المشروع 16/11: القراءة بطيئة): atempo يسرّع بلا تغيير طبقة الصوت، ويُطبَّق على ملف كل
     جملة قبل قياس مدتها فتتبعه كل التوقيتات (نزول الكلمات والمشاهد). في ffmpeg لا عند المزوّد كي يستوي ElevenLabs وGoogle.
     1 ← لا فلتر (الأمر كما كان)."""
     speed = float(cfg.path("reel.tts.speed", 1) or 1)
+    if question:
+        speed = min(speed, 1.10)
     return "" if abs(speed - 1) < 1e-6 else f"atempo={speed:g},"
 
 
