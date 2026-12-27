@@ -1,0 +1,247 @@
+{
+  "id": "c0586ac1091f",
+  "created_at": "2026-12-27T13:06:03.291025+00:00",
+  "status": "pending",
+  "origin": "analysis",
+  "format": "reel",
+  "script_status": "ready",
+  "title": "من يملك قرار السلاح في العراق؟ كيف تحوّلت الاعتقالات إلى مواجهة في بغداد؟",
+  "event": "من يملك قرار السلاح في العراق؟ كيف تحوّلت الاعتقالات إلى مواجهة في بغداد؟",
+  "tier": 3,
+  "blocs": [
+    "arabic",
+    "kurdish",
+    "persian"
+  ],
+  "channels": [
+    "BBC Persian",
+    "Iran International",
+    "Rudaw English",
+    "الجزيرة",
+    "العربية",
+    "الميادين",
+    "سكاي نيوز عربية"
+  ],
+  "agreement": "",
+  "score": 0,
+  "warnings": [
+    "أول مصدر عند 18.0 ث.",
+    "أول إجابة عند 18.0 ث ضمن الوقت المقبول.",
+    "تحرير ومراجعة عبر الدردشة. راجع الشواهد والتوقيت قبل الموافقة."
+  ],
+  "run_date": "2026-12-27",
+  "topic_date": "2026-12-27",
+  "arabic": {
+    "post_title": "ستة أشهر لحصر السلاح، فلماذا استنفر الجيش العراقي الآن؟",
+    "urgent": false,
+    "category": "تحليل"
+  },
+  "source": {
+    "link": "",
+    "publishers": [
+      "BBC Persian",
+      "Iran International",
+      "Rudaw English",
+      "الجزيرة",
+      "العربية",
+      "الميادين",
+      "سكاي نيوز عربية"
+    ]
+  },
+  "source_videos": [],
+  "meta_topic_id": "97fab49e28ac",
+  "meta_issue": null,
+  "hook_pick": 3,
+  "chat_edition": true,
+  "editorial_date": "2026-12-27",
+  "script": {
+    "version": 2,
+    "narrator": "female",
+    "title": "ستة أشهر لحصر السلاح، فلماذا استنفر الجيش العراقي الآن؟",
+    "question": "كيف نعرف بعد ستة أشهر أن قرار السلاح صار بيد الدولة؟",
+    "event": "",
+    "scenes": [
+      {
+        "kind": "title_card",
+        "text": "ستة أشهر لحصر السلاح، فلماذا استنفر الجيش العراقي الآن؟"
+      },
+      {
+        "kind": "narration",
+        "role": "context",
+        "text": "وعد رئيس الوزراء العراقي علي الزيدي بحصر السلاح بيد الدولة. لكن بعد اعتقال عناصر من كتائب حزب الله العراقية، وجّهت الكتائب تحذيرًا للزيدي."
+      },
+      {
+        "kind": "narration",
+        "role": "question",
+        "qrole": "",
+        "q": 0,
+        "text": "كيف قرأ لقاء مكي هذا التحذير؟"
+      },
+      {
+        "kind": "clip",
+        "point_id": "7f7add018187",
+        "q": 0,
+        "stance": "",
+        "angle": "",
+        "repeats": false,
+        "video_url": "https://www.youtube.com/watch?v=rqYDoYIRnOY",
+        "start": 318.7,
+        "end": 339.3,
+        "speaker_name": "لقاء مكي",
+        "speaker_role": "الباحث الأول بمركز الجزيرة للدراسات",
+        "speaker_verified": true,
+        "speaker_verified_from": "introduced",
+        "speaker_name_latin": "لقاء مكي",
+        "channel_display": "الجزيرة",
+        "channel_original": "الجزيرة",
+        "quote_arabic": "واعتُبر تهديد له، وهذا الأمر طبعًا فيه أيضًا انتقاص من هيبة الدولة وهيبة رئيس الوزراء والقائد العام وإلى آخره. فصار عملية الإعلان عن الإنذار الأقصى للجيش والقوات المسلحة، وصدرت بيانات من كل الكيانات الأمنية لدعم الدولة.",
+        "quote_original": "واعتُبر تهديد له، وهذا الأمر طبعًا فيه أيضًا انتقاص من هيبة الدولة وهيبة رئيس الوزراء والقائد العام وإلى آخره. فصار عملية الإعلان عن الإنذار الأقصى للجيش والقوات المسلحة، وصدرت بيانات من كل الكيانات الأمنية لدعم الدولة.",
+        "language": "ar",
+        "video_published": "2026-12-26T21:30:00Z",
+        "relay": "",
+        "relay_source": "",
+        "exclusive": false,
+        "speaker_name_locked": "",
+        "speaker_original_only": ""
+      },
+      {
+        "kind": "narration",
+        "role": "question",
+        "qrole": "",
+        "q": 1,
+        "text": "وسط هذا الاستنفار، مَن يتحدث مع الطرفين؟"
+      },
+      {
+        "kind": "clip",
+        "point_id": "4bf7306c3d9a",
+        "q": 1,
+        "stance": "",
+        "angle": "",
+        "repeats": false,
+        "video_url": "https://www.youtube.com/watch?v=JQzuQ-w53Kg",
+        "start": 1641.9,
+        "end": 1654.8,
+        "speaker_name": "إبراهيم السراج",
+        "speaker_role": "رئيس منتدى بغداد للكتّاب والمحللين السياسيين",
+        "speaker_verified": true,
+        "speaker_verified_from": "introduced",
+        "speaker_name_latin": "ابراهيم السراج",
+        "channel_display": "سكاي نيوز عربية",
+        "channel_original": "سكاي نيوز عربية",
+        "quote_arabic": "قد تكون هناك اختلاف في وجهات النظر بين كتائب حزب الله وبين السيد الزيدي، ولكن هذه مقدور عليها. إن السيد هادي العامري يجري اتصالات يومية مع الطرفين.",
+        "quote_original": "قد تكون هناك اختلاف في وجهات النظر بين كتائب حزب الله وبين السيد الزيدي، ولكن هذه مقدور عليها. إن السيد هادي العامري يجري اتصالات يومية مع الطرفين.",
+        "language": "ar",
+        "video_published": "2026-12-26T02:58:49Z",
+        "relay": "",
+        "relay_source": "",
+        "exclusive": false,
+        "speaker_name_locked": "",
+        "speaker_original_only": ""
+      },
+      {
+        "kind": "question",
+        "text": "كيف نعرف بعد ستة أشهر أن قرار السلاح صار بيد الدولة؟"
+      },
+      {
+        "kind": "outro"
+      }
+    ],
+    "trimmed": [],
+    "narrator_voices": [
+      {
+        "id": "s7VusoUfleDWGRQNqsF6",
+        "name": "Woman2",
+        "gender": "female"
+      },
+      {
+        "id": "imSStoespHEDicyPMZ3i",
+        "name": "Man2",
+        "gender": "male"
+      }
+    ],
+    "hook_quote": "انتقاص من هيبة الدولة وهيبة رئيس الوزراء"
+  },
+  "headlines": [
+    "ستة أشهر لحصر السلاح، فلماذا استنفر الجيش العراقي الآن؟"
+  ],
+  "headline_selected": 0,
+  "event_review": {
+    "status": "reported",
+    "sources": [
+      {
+        "video_id": "JQzuQ-w53Kg",
+        "channel": "سكاي نيوز عربية",
+        "published": "2026-12-26T02:58:49Z"
+      },
+      {
+        "video_id": "rqYDoYIRnOY",
+        "channel": "الجزيرة",
+        "published": "2026-12-26T21:30:00Z"
+      }
+    ],
+    "note": ""
+  },
+  "decision_pass": 1,
+  "editor_review": {
+    "source": "chat",
+    "checks": {
+      "identity": true,
+      "translation": true,
+      "facts": true,
+      "story": true
+    },
+    "notes": [],
+    "speaker_unresolved": [],
+    "error": ""
+  },
+  "decision_findings": [
+    {
+      "code": "first_source",
+      "message": "أول مصدر عند 18.0 ث.",
+      "severity": "warning",
+      "seconds": 18.04043,
+      "target": 8.0
+    },
+    {
+      "code": "first_answer",
+      "message": "أول إجابة عند 18.0 ث ضمن الوقت المقبول.",
+      "severity": "warning",
+      "seconds": 18.04043,
+      "target": 15.0,
+      "limit": 25.0
+    }
+  ],
+  "hook_cartoon": {
+    "status": "ready",
+    "approved": false,
+    "pieces": [
+      {
+        "name_ar": "تقويم المهلة",
+        "cue_ar": "ستة أشهر",
+        "path": "drafts/2026-12-27/c0586ac1091f-cartoon-0.png",
+        "x": 0.25,
+        "y": 0.58,
+        "width": 0.43,
+        "enter": "left"
+      },
+      {
+        "name_ar": "بندقية وسلسلة",
+        "cue_ar": "السلاح",
+        "path": "drafts/2026-12-27/c0586ac1091f-cartoon-1.png",
+        "x": 0.75,
+        "y": 0.58,
+        "width": 0.43,
+        "enter": "right"
+      }
+    ],
+    "model": "chat",
+    "idea_ar": "هل تكفي ستة أشهر لحصر السلاح؟",
+    "basis_ar": "وعد الزيدي بحصر السلاح خلال ستة أشهر كما نقلته سكاي نيوز عربية.",
+    "path": "drafts/2026-12-27/c0586ac1091f-cartoon.png",
+    "source_checked": true,
+    "source_digest": "e49dce2f9c6828f240708996cf88d99e939525785d9fe224991d41c9bb7acaff"
+  },
+  "chat_digest": "867186c5eb886fea1f6845a44ce7a753e1c358af5d01d7bab5024aa92882ebe3",
+  "review_issue": 2283,
+  "stage2_issue": 2283
+}
