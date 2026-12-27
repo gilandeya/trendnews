@@ -1,14 +1,13 @@
 """قواعد نطق الأعلام في الريل، على نسخة الصوت وحدها."""
+import re
+
 from . import tts
 
 
 def _name_end(word: str, provider: str | None) -> str:
-    """في #2201 سُمعت حركة رغم إرسال «تَعِزّْ». نجرّب السكون وحده على الحرف الأخير
-    للصوتين في ElevenLabs، دون تغيير شدة داخلية أو قلب نهاية مثل «عَلِيّ» إلى مدّ.
-    ننظّف العلامات المزدوجة قبل الوقف لأن _waqf_word يُبقي الكلمة إن وجد سكونًا.
-    """
+    """لا نجمع الشدة والسكون في آخر الكلمة لدى ElevenLabs. الشدة الداخلية تبقى."""
     word = tts._waqf_word(tts._bare_end(word))
-    if provider == "elevenlabs" and word.endswith("ّْ") and word[-3] not in "وي":
+    if provider == "elevenlabs" and word.endswith("ّْ"):
         return word[:-2] + "ْ"
     return word
 
@@ -32,7 +31,7 @@ def spoken_names(text: str, nouns: list, memory: dict, cfg, *, provider: str | N
     names.update(n["text"] for n in nouns or [] if n.get("text") and n.get("kind") != "number")
     words = list(tts._WORD_RE.finditer(text))
     bare = [tts.strip_tashkeel(m.group()) for m in words]
-    ends, internal = set(), set()
+    ends, internal, people_starts = set(), set(), set()
     for name in names:
         tokens = tts.strip_tashkeel(name).split()
         if not tokens:
@@ -46,9 +45,27 @@ def spoken_names(text: str, nouns: list, memory: dict, cfg, *, provider: str | N
                     first in ("ل" + tokens[0], "ول" + tokens[0], "فل" + tokens[0])):
                 ends.add(j)
                 if name in people:
+                    people_starts.add(i)
                     ends.update(range(i, j))
                 else:
                     internal.update(range(i, j))
+
+    if provider == "elevenlabs":
+        for i, m in enumerate(words):
+            # Explicit waqf survives even if the person is only mentioned in narration.
+            if m.group().endswith(("ّْ", "ّْ")):
+                ends.add(i)
+            if i + 1 == len(words) or text[m.end():words[i + 1].start()].strip():
+                continue
+            # A definite nisba after an office, immediately before a name.
+            # Do not silence the same adjective in ordinary connected speech.
+            if not (bare[i].startswith("ال") and bare[i].endswith("ي") and "ّ" in tts._GROUP_RE.findall(m.group())[-1]):
+                continue
+            if not i or bare[i - 1] not in {"الوزراء", "الرئيس", "الوزير", "المتحدث", "السفير", "النائب", "المحلل", "الكاتب", "الخبير"}:
+                continue
+            if i + 1 in people_starts or (i + 2 < len(words) and words[i + 1].group().endswith(("ْ", "ّْ"))
+                                         and words[i + 2].group().endswith(("ْ", "ّْ"))):
+                ends.add(i)
 
     out, pos = [], 0
     for i, m in enumerate(words):
@@ -76,6 +93,10 @@ _WASL_VERBS = {
 }
 
 
+def _bound_time(word):
+    return tts.strip_tashkeel(word) in {"بعد", "وبعد", "فبعد", "قبل", "وقبل", "فقبل"}
+
+
 def connected_speech(text: str) -> str:
     """وصل تراكيب مأمونة في مدخل ElevenLabs دون عبور علامات الوقف أو تغيير النص المرئي."""
     words = list(tts._WORD_RE.finditer(text))
@@ -85,7 +106,12 @@ def connected_speech(text: str) -> str:
         if left.start() < pos or not gap or gap.strip(" \t"):
             continue
         first, second = (tts.strip_tashkeel(m.group()) for m in (left, right))
-        if first in ("لماذا", "ولماذا", "فلماذا", "كيف", "وكيف", "فكيف") and second in _WASL_VERBS:
+        # Fully marked hamzat al-wasl (اِعْتِقَال / اعْتِقَال) after a vowel.
+        # A bare alif alone is insufficient evidence. Never join across punctuation.
+        if (_bound_time(left.group()) and left.group().endswith(("َ", "ِ", "ُ"))
+                and re.match(r"^اِ?[ء-ي]ْ", right.group()) and not second.startswith("ال")):
+            joined = left.group() + re.sub("^اِ?", "", right.group())
+        elif first in ("لماذا", "ولماذا", "فلماذا", "كيف", "وكيف", "فكيف") and second in _WASL_VERBS:
             prefix = {"و": "وَ", "ف": "فَ"}.get(first[0], "")
             question = "كَيْفَ" if first.endswith("كيف") else "لِمَاذَ"
             groups = tts._GROUP_RE.findall(right.group())
@@ -118,14 +144,36 @@ def connected_speech(text: str) -> str:
     return "".join(out) + text[pos:]
 
 
-def pause_filter(pauses, duration, silence):
+def _linked_positions(sentence):
+    """Estimate boundaries by spoken letter count. Protect nearby punctuation."""
+    bare = tts.strip_tashkeel(sentence)
+    matches = list(tts._WORD_RE.finditer(bare))
+    positions = []
+    for left, right in zip(matches, matches[1:]):
+        if not _bound_time(left.group()) or not bare[left.end():right.start()].isspace():
+            continue
+        positions.append(left.end() / len(bare))
+    stops = [m.start() / len(bare) for m in re.finditer("[،,؛;:…!?؟.]", bare)]
+    return positions, stops
+
+
+def pause_filter(pauses, duration, silence, *, sentence=""):
     """Remove only the middle of excessive silences. Keep both phoneme boundaries."""
     filters = []
     tail = 0.0
-    keep = max(.30, silence)
+    linked, stops = _linked_positions(sentence)
     for start, end in pauses:
         if not (0 <= start < end <= duration + .03):
             continue
+        keep = max(.30, silence)
+        # Without word timestamps shorten only a measured silence near a predicted
+        # bound phrase, never the entire sentence or an adjacent comma pause.
+        voiced_span = duration - (end - start)
+        if linked and voiced_span > 0 and start > .08 and end < duration - .08:
+            distance = min(abs(start - voiced_span * p) for p in linked)
+            if distance <= min(.50, voiced_span * .15) and all(
+                    abs(start - voiced_span * p) > distance + .12 for p in stops):
+                keep = .14
         if start >= .08 and abs(duration - end) <= .03:
             tail = duration - start
         elif end - start > 2 * keep and end < duration - .05:

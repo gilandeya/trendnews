@@ -5,7 +5,8 @@ Chat supplies topics.json {date, events: [{title, videos: [video_id, ...]}]}.
 After selection the worker exports <topic_id>/sources.json with cleaned segments.
 Chat returns <topic_id>/story-<revision>.json using read_story/build fields.
 Fully vocalize hook, context, each clip question and closing in Arabic, including
-sukun on each spoken name component. Leave verbatim evidence unchanged.
+sukun on each spoken name component. Supply narration_people (names mentioned
+in narration, including non-guests), mark title endings at breath boundaries. Leave verbatim evidence unchanged.
 Clip lines are zero-based, end exclusive. PNG filenames are local to this folder.
 Run reel-render after each handoff. Never put these files in public state.
 """
@@ -117,6 +118,7 @@ def prepare_sources(topic, data, cfg, fetch, now):
                              published=reel_window.publication(meta), segments=segments, language=language if segments else ""))
         write(path, dict(date=day, topic_id=key(topic), title=topic["title"], videos=rows,
                          narration="fully_vocalized_ar",
+                         narration_people_hint="أدرج أسماء الأشخاص المذكورين في السرد ضمن narration_people وسكّن آخر اللقب عند الوقف. صِل بعد وقبل بما يليهما.",
                          angle=topic.get("editorial_note", ""),
                          evidence=reel_event_rows(topic, day, rows, cfg)))
     qa = dict(topic.get("qa") or {}, source="chat", at=now.isoformat())
@@ -305,6 +307,10 @@ def build(topic, data, cfg, story):
     if (reel_council.hook_support(script) or (None,))[0] != next(reel_council.answer_scenes(script))[0]:
         raise ValueError("شاهد الافتتاحية لا يطابق المقطع الأول")
     draft = meta_script.build_draft(topic, data, hook)
+    people = story.get("narration_people", [])
+    if not isinstance(people, list):
+        raise ValueError("أسماء السرد تحتاج قائمة")
+    draft["narration_people"] = [line(person) for person in people]
     draft.update(chat_edition=True, editorial_date=day, script=script, headlines=[hook], headline_selected=0,
                  event_review=record, decision_pass=1, editor_review=dict(source="chat", checks=review,
                  notes=[], speaker_unresolved=[], error=""), script_status="ready")

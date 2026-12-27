@@ -4647,7 +4647,7 @@ def _speech(text: str, voice: str, cfg, deps: Deps, tmp: Path, tag: str) -> tupl
                 if not retry.get("ok") or not retry.get("audio"):
                     raise reel_quality.ReelQualityError(f"تعذرت إعادة جملة الراوي الصامتة {tag}/{k+1}")
                 mp3.write_bytes(retry["audio"])
-            duration_filter = pause_filter(pauses, duration, silence)
+            duration_filter = pause_filter(pauses, duration, silence, sentence=sentence)
             deps.run(_base("-i", str(measured), "-af", duration_filter, str(wav)))
         else:
             deps.run(_base("-i", str(mp3), "-af", filters + f",apad=pad_dur={silence}", str(wav)))
@@ -11309,6 +11309,7 @@ def _render(path: Path, draft: dict, cfg, deps: Deps, reels_dir: Path, tmp: Path
         if problems := list(reel_identity.concerns(draft)):
             raise RuntimeError("، ".join(problems))
     deps.speaker_names = tuple(s["speaker_name"] for s in script["scenes"] if s.get("speaker_name"))
+    deps.speaker_names += tuple(draft.get("narration_people") or ())
     stage_mark("clips")
     clips, drops, approx_found = _fetch_clips(script, draft, cfg, deps, tmp, notes)
     if draft.get("chat_edition") and (drops or any(
