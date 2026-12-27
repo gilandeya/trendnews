@@ -21,10 +21,8 @@ def profile(cfg):
     frame = dict(panel["frame"], width=width, height=size, top=top, radius=0)
     panel = dict(panel, frame=frame, border=dict(panel["border"], enabled=False))
     band = dict(rc["band"], attach_to_frame=True, edge=7)
-    if band.get("like_button"):
-        button = band["like_button"]
-        band["like_button"] = dict(button, x=min(button["x"], width - safe.get("right_col_width", 0)
-                                               + button["r"] - band["edge"] - 8))
+    # The measured like_button anchor already accounts for Facebook's side crop.
+    # Applying the generic controls column again shifts the bar and text left.
     render = dict(rc, panel=panel, band=band)
     return Config({**cfg, "reel": dict(cfg["reel"], render=render)})
 

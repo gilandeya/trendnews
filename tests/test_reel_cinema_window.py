@@ -3,7 +3,7 @@ import subprocess
 import unittest
 
 from src.config import load_config
-from src import reel_cinema_window as cinema, reel_render as render
+from src import reel_cinema_window as cinema, reel_render as render, reel_spark
 
 
 class CinemaWindow(unittest.TestCase):
@@ -23,6 +23,25 @@ class CinemaWindow(unittest.TestCase):
         cfg.path("reel.render.cinematic")["enabled"] = False
         self.assertIs(cinema.profile(cfg), cfg)
         self.assertGreater(render._panel_blink_frames(cfg), 0)
+
+    def test_speaker_bar_touches_like_circle_in_phone_crop(self):
+        cfg = load_config()
+        active = cinema.profile(cfg)
+        b = cfg.path("reel.render.band")
+        anchor = b["like_button"]["x"] - b["like_button"]["r"]
+        bar, _ = reel_spark.band_boxes(active)
+        self.assertEqual(bar[0], anchor)
+        self.assertEqual(render.band_text_right(active), anchor - b["text_gap"])
+        # 590 px phone viewport, 1163 px visible video height, centred cover.
+        right = 590 / 2 + (bar[2] - 1080 / 2) * 1163 / 1920
+        self.assertAlmostEqual(right, 524, delta=1)
+        for verified in (True, False):
+            scene = dict(speaker_verified=verified, speaker_name="لقاء مكي", channel="الجزيرة")
+            _, layer = render.frame_clip_layers(active, scene)
+            y = (bar[1] + bar[3]) // 2
+            color = layer.getpixel((bar[0], y))
+            self.assertEqual(layer.getpixel((bar[2], y)), color)
+            self.assertNotEqual(layer.getpixel((bar[2]+1, y)), color)
 
     @unittest.skipUnless(shutil.which("ffmpeg"), "requires FFmpeg")
     def test_aperture_reveals_center_and_returns_to_background(self):
