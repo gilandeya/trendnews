@@ -244,7 +244,702 @@
   "chat_digest": "867186c5eb886fea1f6845a44ce7a753e1c358af5d01d7bab5024aa92882ebe3",
   "review_issue": 2283,
   "stage2_issue": 2283,
-  "render_status": "queued",
+  "render_status": "rendered",
   "approved_script_at": "2026-12-27T13:56:21.762209+00:00",
-  "publish_on_render": false
+  "publish_on_render": false,
+  "reel_file": "reels/2026-12-27/c0586ac1091f.mp4",
+  "reel_gif": "reels/2026-12-27/c0586ac1091f.gif",
+  "duration_seconds": 67.4,
+  "render_version": 107,
+  "render_attempts": 0,
+  "reel_music": "kulakovka-financial-news-614884.mp3",
+  "render_sources": "الجزيرة، سكاي نيوز عربية",
+  "reel_bg": {
+    "kind": "chat",
+    "url": "",
+    "publisher": "",
+    "layout": "A"
+  },
+  "render_crops": {
+    "3": {
+      "x": 389,
+      "source": "face",
+      "tracks": 2,
+      "gate": {
+        "start": 0.96,
+        "end": 20.72,
+        "source": "edges",
+        "edges": [
+          "valley",
+          "valley"
+        ],
+        "fade": 0.03
+      },
+      "exact": {
+        "t0": 319.7,
+        "t1": 339.34,
+        "ratio": 0.972,
+        "source": "words",
+        "saved": true
+      },
+      "panel_q": 0,
+      "tile_crop": null,
+      "frame_crop": {
+        "x": 162,
+        "y": 0,
+        "w": 860,
+        "h": 720,
+        "mode": "full_height"
+      },
+      "bars": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "ticker": false,
+      "quote_sync": "words",
+      "quote_mode": "line",
+      "frame_check": {
+        "samples": 43,
+        "lost": []
+      }
+    },
+    "5": {
+      "x": 400,
+      "source": "speaker",
+      "speaker_score": 1.41,
+      "tracks": 1,
+      "gate": {
+        "start": 1.0,
+        "end": 12.94,
+        "source": "edges",
+        "edges": [
+          "neighbor",
+          "neighbor"
+        ],
+        "fade": 0.03
+      },
+      "exact": {
+        "t0": 1642.92,
+        "t1": 1654.8,
+        "ratio": 0.741,
+        "source": "words",
+        "saved": true
+      },
+      "faces": {
+        "samples": [
+          [
+            1.213,
+            591
+          ],
+          [
+            1.597,
+            594
+          ],
+          [
+            1.98,
+            583
+          ],
+          [
+            2.363,
+            581
+          ],
+          [
+            2.747,
+            584
+          ],
+          [
+            3.13,
+            591
+          ],
+          [
+            3.513,
+            588
+          ],
+          [
+            3.897,
+            600
+          ],
+          [
+            4.28,
+            600
+          ],
+          [
+            4.663,
+            598
+          ],
+          [
+            5.047,
+            590
+          ],
+          [
+            5.43,
+            587
+          ],
+          [
+            5.813,
+            587
+          ],
+          [
+            6.197,
+            585
+          ],
+          [
+            6.58,
+            599
+          ],
+          [
+            6.963,
+            599
+          ],
+          [
+            7.347,
+            603
+          ],
+          [
+            7.73,
+            602
+          ],
+          [
+            8.113,
+            606
+          ],
+          [
+            8.497,
+            633
+          ],
+          [
+            8.88,
+            654
+          ],
+          [
+            9.263,
+            654
+          ],
+          [
+            9.647,
+            653
+          ],
+          [
+            10.03,
+            643
+          ],
+          [
+            10.413,
+            652
+          ],
+          [
+            10.797,
+            660
+          ],
+          [
+            11.18,
+            664
+          ],
+          [
+            11.563,
+            663
+          ],
+          [
+            11.947,
+            655
+          ],
+          [
+            12.33,
+            654
+          ],
+          [
+            12.713,
+            652
+          ]
+        ],
+        "cuts": [],
+        "identity": {
+          "ref": 60,
+          "matched": 60,
+          "path": 0,
+          "single": 0
+        }
+      },
+      "panel_q": 1,
+      "tile_crop": null,
+      "frame_crop": {
+        "x": 172,
+        "y": 0,
+        "w": 860,
+        "h": 720,
+        "mode": "full_height"
+      },
+      "bars": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "ticker": false,
+      "quote_sync": "words",
+      "quote_mode": "line",
+      "frame_check": {
+        "samples": 28,
+        "lost": []
+      }
+    },
+    "closing": {
+      "source": "continuous"
+    }
+  },
+  "render_speakers": {
+    "3": {
+      "accepted": false,
+      "source": "library"
+    },
+    "5": {
+      "accepted": false,
+      "source": "library"
+    }
+  },
+  "render_library_trusted": {
+    "7f7add018187": "introduced",
+    "4bf7306c3d9a": "introduced"
+  },
+  "render_timeline": [
+    {
+      "at": 0.0,
+      "kind": "hook",
+      "label": "الافتتاحية"
+    },
+    {
+      "at": 5.42,
+      "kind": "narration",
+      "label": "السرد"
+    },
+    {
+      "at": 15.6,
+      "kind": "narration",
+      "label": "السرد"
+    },
+    {
+      "at": 18.72,
+      "kind": "panel",
+      "label": "لقاء مكي"
+    },
+    {
+      "at": 40.01,
+      "kind": "narration",
+      "label": "السرد"
+    },
+    {
+      "at": 43.97,
+      "kind": "panel",
+      "label": "إبراهيم السراج"
+    },
+    {
+      "at": 57.5,
+      "kind": "closing",
+      "label": "سؤال الختام"
+    }
+  ],
+  "render_exact_selfcheck": {
+    "ok": true,
+    "reason": ""
+  },
+  "render_sfx": [
+    {
+      "t": 0.0,
+      "effect": "opening"
+    },
+    {
+      "t": 18.717,
+      "effect": "enter"
+    },
+    {
+      "t": 39.857,
+      "effect": "exit"
+    },
+    {
+      "t": 43.967,
+      "effect": "enter"
+    },
+    {
+      "t": 57.347,
+      "effect": "exit"
+    },
+    {
+      "t": 63.467,
+      "effect": "logo"
+    }
+  ],
+  "render_answer_start": 18.72,
+  "render_timing": {
+    "minutes": 2.5,
+    "stages": [
+      [
+        "clips",
+        0.0
+      ],
+      [
+        "clip 3 الجزيرة",
+        0.1
+      ],
+      [
+        "clip 5 سكاي نيوز عربية",
+        0.1
+      ],
+      [
+        "background",
+        0.2
+      ],
+      [
+        "hook_scan",
+        0.2
+      ],
+      [
+        "broll",
+        0.2
+      ],
+      [
+        "assemble",
+        0.2
+      ],
+      [
+        "speakers",
+        0.2
+      ],
+      [
+        "figures",
+        0.3
+      ],
+      [
+        "scene 0 title_card",
+        0.3
+      ],
+      [
+        "scene 1 narration",
+        0.4
+      ],
+      [
+        "scene 2 narration",
+        0.5
+      ],
+      [
+        "scene 3 clip",
+        0.5
+      ],
+      [
+        "scene 4 narration",
+        1.1
+      ],
+      [
+        "scene 5 clip",
+        1.2
+      ],
+      [
+        "scene 6 question",
+        1.6
+      ],
+      [
+        "join",
+        1.8
+      ],
+      [
+        "final",
+        2.1
+      ],
+      [
+        "quality",
+        2.4
+      ],
+      [
+        "gif",
+        2.5
+      ]
+    ],
+    "left_minutes": 51.5,
+    "resources": {
+      "min_mem_free_mb": 10961,
+      "min_disk_free_mb": 81693,
+      "last": {
+        "mem_free_mb": 13818,
+        "mem_used_mb": 2165,
+        "swap_used_mb": 0,
+        "proc_rss_mb": 1354,
+        "disk_free_mb": 81812,
+        "stage": "gif",
+        "minute": 2.5
+      },
+      "samples": [
+        {
+          "mem_free_mb": 14374,
+          "mem_used_mb": 1609,
+          "swap_used_mb": 0,
+          "proc_rss_mb": 153,
+          "disk_free_mb": 82305,
+          "stage": "clips",
+          "minute": 0.0
+        },
+        {
+          "mem_free_mb": 13482,
+          "mem_used_mb": 2501,
+          "swap_used_mb": 0,
+          "proc_rss_mb": 841,
+          "disk_free_mb": 81841,
+          "stage": "clip 3 الجزيرة",
+          "minute": 0.1
+        },
+        {
+          "mem_free_mb": 13471,
+          "mem_used_mb": 2512,
+          "swap_used_mb": 0,
+          "proc_rss_mb": 842,
+          "disk_free_mb": 81835,
+          "stage": "clip 5 سكاي نيوز عربية",
+          "minute": 0.1
+        },
+        {
+          "mem_free_mb": 13178,
+          "mem_used_mb": 2805,
+          "swap_used_mb": 0,
+          "proc_rss_mb": 878,
+          "disk_free_mb": 81831,
+          "stage": "background",
+          "minute": 0.2
+        },
+        {
+          "mem_free_mb": 13139,
+          "mem_used_mb": 2844,
+          "swap_used_mb": 0,
+          "proc_rss_mb": 997,
+          "disk_free_mb": 81831,
+          "stage": "hook_scan",
+          "minute": 0.2
+        },
+        {
+          "mem_free_mb": 13139,
+          "mem_used_mb": 2844,
+          "swap_used_mb": 0,
+          "proc_rss_mb": 997,
+          "disk_free_mb": 81831,
+          "stage": "broll",
+          "minute": 0.2
+        },
+        {
+          "mem_free_mb": 13139,
+          "mem_used_mb": 2844,
+          "swap_used_mb": 0,
+          "proc_rss_mb": 997,
+          "disk_free_mb": 81831,
+          "stage": "assemble",
+          "minute": 0.2
+        },
+        {
+          "mem_free_mb": 13116,
+          "mem_used_mb": 2867,
+          "swap_used_mb": 0,
+          "proc_rss_mb": 1023,
+          "disk_free_mb": 81831,
+          "stage": "speakers",
+          "minute": 0.2
+        },
+        {
+          "mem_free_mb": 13217,
+          "mem_used_mb": 2766,
+          "swap_used_mb": 0,
+          "proc_rss_mb": 1042,
+          "disk_free_mb": 81796,
+          "stage": "figures",
+          "minute": 0.3
+        },
+        {
+          "mem_free_mb": 13217,
+          "mem_used_mb": 2766,
+          "swap_used_mb": 0,
+          "proc_rss_mb": 1045,
+          "disk_free_mb": 81796,
+          "stage": "scene 0 title_card",
+          "minute": 0.3
+        },
+        {
+          "mem_free_mb": 12965,
+          "mem_used_mb": 3018,
+          "swap_used_mb": 0,
+          "proc_rss_mb": 1046,
+          "ffmpeg_rss_mb": 659,
+          "disk_free_mb": 81781,
+          "stage": "scene",
+          "minute": 0.3
+        },
+        {
+          "mem_free_mb": 13413,
+          "mem_used_mb": 2570,
+          "swap_used_mb": 0,
+          "proc_rss_mb": 1046,
+          "disk_free_mb": 81780,
+          "stage": "scene 1 narration",
+          "minute": 0.4
+        },
+        {
+          "mem_free_mb": 13596,
+          "mem_used_mb": 2387,
+          "swap_used_mb": 0,
+          "proc_rss_mb": 1046,
+          "disk_free_mb": 81768,
+          "stage": "scene 2 narration",
+          "minute": 0.5
+        },
+        {
+          "mem_free_mb": 13514,
+          "mem_used_mb": 2469,
+          "swap_used_mb": 0,
+          "proc_rss_mb": 1046,
+          "disk_free_mb": 81765,
+          "stage": "scene 3 clip",
+          "minute": 0.5
+        },
+        {
+          "mem_free_mb": 13399,
+          "mem_used_mb": 2584,
+          "swap_used_mb": 0,
+          "proc_rss_mb": 1389,
+          "disk_free_mb": 81728,
+          "stage": "scene",
+          "minute": 0.7
+        },
+        {
+          "mem_free_mb": 10961,
+          "mem_used_mb": 5022,
+          "swap_used_mb": 0,
+          "proc_rss_mb": 1349,
+          "ffmpeg_rss_mb": 2481,
+          "disk_free_mb": 81724,
+          "stage": "scene",
+          "minute": 1.0
+        },
+        {
+          "mem_free_mb": 13316,
+          "mem_used_mb": 2667,
+          "swap_used_mb": 0,
+          "proc_rss_mb": 1349,
+          "disk_free_mb": 81722,
+          "stage": "scene 4 narration",
+          "minute": 1.1
+        },
+        {
+          "mem_free_mb": 13234,
+          "mem_used_mb": 2749,
+          "swap_used_mb": 0,
+          "proc_rss_mb": 1349,
+          "disk_free_mb": 81719,
+          "stage": "scene 5 clip",
+          "minute": 1.2
+        },
+        {
+          "mem_free_mb": 13395,
+          "mem_used_mb": 2588,
+          "swap_used_mb": 0,
+          "proc_rss_mb": 1349,
+          "disk_free_mb": 81719,
+          "stage": "scene",
+          "minute": 1.3
+        },
+        {
+          "mem_free_mb": 13289,
+          "mem_used_mb": 2694,
+          "swap_used_mb": 0,
+          "proc_rss_mb": 1351,
+          "disk_free_mb": 81716,
+          "stage": "scene 6 question",
+          "minute": 1.6
+        },
+        {
+          "mem_free_mb": 12616,
+          "mem_used_mb": 3367,
+          "swap_used_mb": 0,
+          "proc_rss_mb": 1352,
+          "ffmpeg_rss_mb": 896,
+          "disk_free_mb": 81700,
+          "stage": "scene",
+          "minute": 1.7
+        },
+        {
+          "mem_free_mb": 13317,
+          "mem_used_mb": 2666,
+          "swap_used_mb": 0,
+          "proc_rss_mb": 1352,
+          "disk_free_mb": 81699,
+          "stage": "join",
+          "minute": 1.8
+        },
+        {
+          "mem_free_mb": 12885,
+          "mem_used_mb": 3098,
+          "swap_used_mb": 0,
+          "proc_rss_mb": 1352,
+          "ffmpeg_rss_mb": 931,
+          "disk_free_mb": 81693,
+          "stage": "join",
+          "minute": 2.0
+        },
+        {
+          "mem_free_mb": 13771,
+          "mem_used_mb": 2212,
+          "swap_used_mb": 0,
+          "proc_rss_mb": 1352,
+          "disk_free_mb": 81831,
+          "stage": "final",
+          "minute": 2.1
+        },
+        {
+          "mem_free_mb": 13038,
+          "mem_used_mb": 2945,
+          "swap_used_mb": 0,
+          "proc_rss_mb": 1354,
+          "ffmpeg_rss_mb": 829,
+          "disk_free_mb": 81822,
+          "stage": "final",
+          "minute": 2.3
+        },
+        {
+          "mem_free_mb": 13798,
+          "mem_used_mb": 2185,
+          "swap_used_mb": 0,
+          "proc_rss_mb": 1354,
+          "disk_free_mb": 81821,
+          "stage": "quality",
+          "minute": 2.4
+        },
+        {
+          "mem_free_mb": 13818,
+          "mem_used_mb": 2165,
+          "swap_used_mb": 0,
+          "proc_rss_mb": 1354,
+          "disk_free_mb": 81812,
+          "stage": "gif",
+          "minute": 2.5
+        }
+      ]
+    }
+  },
+  "render_dropped": [],
+  "render_approx": [],
+  "rendered_at": "2026-12-27T14:01:02.292179+00:00",
+  "cost_renders": [
+    {
+      "tts": 0.02303,
+      "at": "2026-12-27T14:01:02.292221+00:00"
+    }
+  ],
+  "render_notes": [
+    "### 🎬 تركيب الريل",
+    "- ⏱️ المدة: 67.4 ث",
+    "- 🎞️ [الملف](https://github.com/gilandeya/trendnews-data/blob/main/reels/2026-12-27/c0586ac1091f.mp4) · [المعاينة](https://github.com/gilandeya/trendnews-data/blob/main/reels/2026-12-27/c0586ac1091f.gif)",
+    "- 🟦 لا صورة صالحة لخلفية الراوي — خلفية كحلية تُركَّب فوقها الخرائط ولقطات الحدث",
+    "- 🛡️ 2 مقاطع قائلها موثَّق في المكتبة وصوتها مطابق قبل الاختيار: لم يُعَد الحكم على قائليها في التركيب",
+    "- 🖼️ خلفية واحدة متصلة: الصورة تتحرك ذهابًا وإيابًا طوال الريل (لا لقطات حدث تكفي فيديو)",
+    "- 🎨 قطع الكاريكاتير المعتمد تتجمّع في الهوك (2)",
+    "- 🎯 مقطع الجزيرة: 2 وجوه — المتكلم أكبر وجه",
+    "- 🎙️ الصوت: ElevenLabs (329 حرف في هذا الريل؛ الرصيد غير معروف: مفتاح ElevenLabs بلا صلاحية قراءة الاشتراك — فعّل User → Read في إعدادات المفتاح)",
+    "- 💵 كلفة الريل: 0.02$ — التركيب 0.02$ (صوت 0.02$)"
+  ],
+  "reel_review_issue": 2284
 }
