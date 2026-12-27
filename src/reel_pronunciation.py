@@ -13,12 +13,22 @@ def _name_end(word: str, provider: str | None) -> str:
     return word
 
 
+def narration_forms(text: str) -> str:
+    """اضبط المفرد قبل الوقف الذي يحوّل التاء المربوطة إلى هاء في الصوت."""
+    def replace(match):
+        word = match.group()
+        return tts.force_form(word, "الدَّوْلَة") or word
+
+    return tts._WORD_RE.sub(replace, text)
+
+
 def spoken_names(text: str, nouns: list, memory: dict, cfg, *, provider: str | None = None) -> str:
-    """سكّن نهاية العلم ولو غاب من تحليل هذه الجملة، مع إبقاء المدّ والوصل داخل الاسم."""
+    """سكّن كل جزء من اسم الشخص، واكتفِ بنهاية الأعلام الأخرى مع إبقاء المدّ."""
     cc = cfg.path("reel.tts.consistent_forms") or {}
     names = set(memory or {})
     if cc.get("enabled"):
         names.update(cc.get("fixed") or {})
+    people = {n["text"] for n in nouns or [] if n.get("text") and n.get("kind") == "person"}
     names.update(n["text"] for n in nouns or [] if n.get("text") and n.get("kind") != "number")
     words = list(tts._WORD_RE.finditer(text))
     bare = [tts.strip_tashkeel(m.group()) for m in words]
@@ -35,7 +45,10 @@ def spoken_names(text: str, nouns: list, memory: dict, cfg, *, provider: str | N
             if (tts.force_form(first, tokens[0]) is not None or
                     first in ("ل" + tokens[0], "ول" + tokens[0], "فل" + tokens[0])):
                 ends.add(j)
-                internal.update(range(i, j))
+                if name in people:
+                    ends.update(range(i, j))
+                else:
+                    internal.update(range(i, j))
 
     out, pos = [], 0
     for i, m in enumerate(words):

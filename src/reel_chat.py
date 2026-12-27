@@ -4,6 +4,8 @@ Under youtube_bites/reel_chat/YYYY-MM-DD the collector exports sources.json.
 Chat supplies topics.json {date, events: [{title, videos: [video_id, ...]}]}.
 After selection the worker exports <topic_id>/sources.json with cleaned segments.
 Chat returns <topic_id>/story-<revision>.json using read_story/build fields.
+Fully vocalize hook, context, each clip question and closing in Arabic, including
+sukun on each spoken name component. Leave verbatim evidence unchanged.
 Clip lines are zero-based, end exclusive. PNG filenames are local to this folder.
 Run reel-render after each handoff. Never put these files in public state.
 """
@@ -114,6 +116,7 @@ def prepare_sources(topic, data, cfg, fetch, now):
             rows.append(dict(video_id=vid, channel=meta["channel"], title=meta.get("title"),
                              published=reel_window.publication(meta), segments=segments, language=language if segments else ""))
         write(path, dict(date=day, topic_id=key(topic), title=topic["title"], videos=rows,
+                         narration="fully_vocalized_ar",
                          angle=topic.get("editorial_note", ""),
                          evidence=reel_event_rows(topic, day, rows, cfg)))
     qa = dict(topic.get("qa") or {}, source="chat", at=now.isoformat())
@@ -238,12 +241,29 @@ def clips_for(topic, day, story, cfg):
     return bites
 
 
+def check_narration(hook, context, questions, closing):
+    """كشف الكلمات التي سقط تشكيلها، دون تخمين الإعراب أو تغيير الشواهد."""
+    from . import tts
+    marked = re.compile("[ً-ِْٰ]").search
+    for index, text in enumerate([hook, context, *questions, closing], 1):
+        for word in tts._WORD_RE.findall(text):
+            groups = tts._GROUP_RE.findall(word)
+            # المد وألف الوصل ولام التعريف قد تُكتب بلا حركة.
+            required = [g for i, g in enumerate(groups) if g[0] not in "اوىي"
+                        and not (g[0] == "ل" and i and groups[i-1][0] == "ا")]
+            if not marked(word) or sum(not marked(g) for g in required) > 1:
+                raise ValueError(f"أكمل تشكيل السرد في السطر {index}: {word}")
+
+
 def build(topic, data, cfg, story):
     from . import (meta_script, reel_chronology, reel_council, reel_decision, reel_event,
                    reel_media, reel_revision, reel_script, reel_standards)
     day = data["date"]
     hook, context, closing = (line(story[k]) for k in ("hook", "context", "closing"))
     questions = [line(row["question"]) for row in story["clips"]]
+    source = folder(topic, day) / "sources.json"
+    if source.exists() and json.loads(source.read_text()).get("narration") == "fully_vocalized_ar":
+        check_narration(hook, context, questions, closing)
     for question in [hook, closing, *questions]:
         if not question.endswith("؟") or question.count("؟") != 1:
             raise ValueError("صيغة السؤال")

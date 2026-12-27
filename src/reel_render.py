@@ -3461,6 +3461,7 @@ def word_layout(cfg, text: str, top: int, size_key: str = "hook") -> dict:
     يعيد {words، font، lh، lines، tiles} وtiles بلاطة RGBA بهامش لكل كلمة مع موضع لصقها."""
     import numpy as np
     p = _Pen(cfg, [], transparent=True)
+    text = tts.strip_tashkeel(text)
     fpath, fw = p.face(text, "display")
     start, minimum = size_pair(cfg, size_key)
     lf = float(cfg.path("reel.render.fonts.line_factor"))
@@ -4594,13 +4595,13 @@ def _speech(text: str, voice: str, cfg, deps: Deps, tmp: Path, tag: str) -> tupl
     latin_on = bool(cfg.path("reel.tts.latin_names.enabled")) and session is not None and session.multilingual()
     wavs, parts = [], []
     # ريل 1913: أسماء الأشخاص الأجنبية تُنطق برسمها الأصلي، و21/11: الأرقام بالكلمات؛ المعروض (parts أدناه) كما هو
-    from .reel_pronunciation import connected_speech, pause_filter, spoken_names
+    from .reel_pronunciation import connected_speech, narration_forms, pause_filter, spoken_names
     lines = []
     # لا يُستبدل طه بتهجئة لاتينية ولو أخطأ نموذج التشكيل في تصنيف الاسم.
     speech_nouns = [n for n in nouns or [] if "طه" not in tts.strip_tashkeel(n.get("text") or "").split()]
     names = list(nouns or []) + [{"text": name, "kind": "person"} for name in getattr(deps, "speaker_names", ())]
     for sentence in sentences:
-        spoken, used = tts.spoken_line(sentence, speech_nouns, cfg, latin=latin_on)
+        spoken, used = tts.spoken_line(narration_forms(sentence), speech_nouns, cfg, latin=latin_on)
         spoken = spoken_names(spoken, names, forms, cfg, provider=provider)
         lines.append((connected_speech(spoken) if provider == "elevenlabs" else spoken, used))
     for k, sentence in enumerate(sentences):
@@ -6658,7 +6659,7 @@ def _closing_scene(i: int, scene: dict, channels: str, credit: str, hook_info: d
     w, h, fps = int(rcfg["width"]), int(rcfg["height"]), rcfg["fps"]
     text = closing_question_text(scene.get("text", ""), cfg)
     # Q5: «برأيك» تُقرأ أولًا ثم وقفة label_pause ثم السؤال؛ صوتاهما يُوصلان بصمت الوقفة في ملف واحد يبدأ عند plan[voice]
-    label_text = str(cfg.path("reel.texts.closing_label") or "").strip(" .…")
+    label_text = reel_spoken.closing_label(cfg, text)
     label_audio, lab_s = None, 0.0
     # قضية 2027: «برأيك» نداءً وحدها كلمة واحدة بلا جارة ولا علامة، فقطع مولّد الصوت نصفها الثاني («برأ…»). مع closing.label_joined
     # تُقرأ في نداء السؤال نفسه («برأيك، السؤال؟») فتأخذ نبرة الجملة ووقفتها الطبيعية عند الفاصلة، وزمن ظهورها أول كلمة من الجملة
@@ -10782,7 +10783,7 @@ def _assemble(script: dict, clips: dict, cfg, deps: Deps, tmp: Path, voice: str,
                     durs.append(dur)
                     continue
             else:
-                png = _save(frame_question(cfg, scene.get("text", "")), tmp / f"q_{i}.png")
+                png = _save(frame_question(cfg, tts.strip_tashkeel(scene.get("text", ""))), tmp / f"q_{i}.png")
                 frames = [(png, sum(d for _, d in parts))]
                 tail = float(rcfg["question_tail_seconds"])
             dur = _timed_scene(frames, audio, out, cfg, deps, tmp, tail, lead)

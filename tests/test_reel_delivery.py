@@ -8,7 +8,7 @@ from unittest.mock import patch
 
 from src import publish, reel_cartoon, reel_render as render, reel_review
 from src.config import load_config
-from src.reel_pronunciation import spoken_names
+from src.reel_pronunciation import narration_forms, spoken_names
 
 
 class DeliveryTests(unittest.TestCase):
@@ -32,6 +32,26 @@ class DeliveryTests(unittest.TestCase):
         self.assertIn("طَاهَا صَالِحْ في تَعِزْ", calls[1][0])
         self.assertEqual(calls[0][1][1], calls[1][0])
         self.assertEqual(parts[1][0], "ماذا رأى طه صالح في تعز اليوم؟")
+
+    def test_state_singular_keeps_prefix_and_case(self):
+        self.assertEqual(narration_forms("الدُوَلِةُ وَالدولةِ لِلدولةِ الدول الدولية دولة"),
+                         "الدَّوْلَةُ وَالدَّوْلَةِ لِلدَّوْلَةِ الدول الدولية دولة")
+
+    def test_speaker_and_state_in_voice_only(self):
+        calls = []
+        def synth(text, voice):
+            calls.append(text)
+            return {"ok": True, "audio": b"mock"}
+        deps = render.Deps(run=lambda cmd: None, probe=lambda path: 2, synthesize=synth,
+                           diacritize=lambda text: (text, None, []))
+        deps.speaker_names = ("لقاء مكي",)
+        deps.voice_session = SimpleNamespace(provider="elevenlabs", multilingual=lambda: True, context=None)
+        with tempfile.TemporaryDirectory() as folder:
+            _, parts = render._speech("كيف قرأ لقاءُ مكيٌّ بيان الدُوَلِة؟", "voice",
+                                      self.cfg, deps, Path(folder), "sample")
+        self.assertIn("لقاءْ مكيّْ", calls[0])
+        self.assertIn("الدَّوْلَهْ", calls[0])
+        self.assertEqual(parts[0][0], "كيف قرأ لقاء مكي بيان الدولة؟")
 
     def test_prefixes_and_repeated_names(self):
         text = "وسطه وطه طهارة وبِتَعِزِّ لِحَلَبَ وسميرٌ"
