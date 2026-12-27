@@ -95,3 +95,19 @@ class DeliveryTests(unittest.TestCase):
             frames = render.quote_frames(self.cfg, "ومع ذلك", [.1, .5], 2., Path(folder), "words")
         self.assertEqual(len(frames), 2)
         self.assertAlmostEqual(frames[0][1], .5)
+
+    def test_vocalized_context_before_synthesis(self):
+        calls = []
+        def synth(text, voice):
+            calls.append(text)
+            return {"ok": True, "audio": b"mock"}
+        deps = render.Deps(run=lambda cmd: None, probe=lambda path: 2, synthesize=synth,
+                           diacritize=lambda text: (text, None, []))
+        deps.voice_session = SimpleNamespace(provider="elevenlabs", multilingual=lambda: True, context=None)
+        deps.speaker_names = ("علي الزيدي",)
+        with tempfile.TemporaryDirectory() as folder:
+            _, parts = render._speech("رئيس الوزراء الْعِرَاقِيُّ عَلِيّْ الزَّيْدِيّْ تحدّث بَعْدَ اعْتِقَالِ عناصر.",
+                                      "voice", self.cfg, deps, Path(folder), "s01")
+        self.assertIn("الْعِرَاقِيْ عَلِيْ الزَّيْدِيْ", calls[0])
+        self.assertIn("بَعْدَعْتِقَالِ", calls[0])
+        self.assertEqual(parts[0][0], "رئيس الوزراء العراقي علي الزيدي تحدث بعد اعتقال عناصر.")

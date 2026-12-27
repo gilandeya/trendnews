@@ -168,3 +168,16 @@ class Media(unittest.TestCase):
                         "-af", reel_pronunciation.pause_filter([(.5, 1.5)], 2, .35), str(wav)], check=True)
         self.assertAlmostEqual(rr.probe_duration(wav), 1.70, delta=.05)
         self.assertEqual(len(rr._real_speech_pauses(wav, self.cfg)), 2)
+
+    def test_bound_phrase_shortens_the_gap_not_the_comma(self):
+        def measure(text, name):
+            wav = self.work / name
+            subprocess.run(["ffmpeg", "-v", "error", "-f", "lavfi", "-i",
+                            "sine=d=0.5,apad=pad_dur=0.4[a];sine=f=800:d=1[b];[a][b]concat=n=2:v=0:a=1",
+                            "-af", reel_pronunciation.pause_filter([(.5, .9)], 1.9, .35, sentence=text),
+                            str(wav)], check=True)
+            return rr.probe_duration(wav), rr._real_speech_pauses(wav, self.cfg)
+        duration, gaps = measure("لَكِنْ بَعْدَ اعْتِقَالِ عَنَاصِرَ.", "linked.wav")
+        self.assertAlmostEqual(duration, 1.5 + .14 + .35, delta=.05)
+        self.assertAlmostEqual(gaps[-1][0], 1.64, delta=.05)
+        self.assertAlmostEqual(measure("قال الضيف، ثم تابع.", "comma.wav")[0], 2.25, delta=.05)
