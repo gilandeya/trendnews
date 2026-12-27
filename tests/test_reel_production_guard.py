@@ -178,6 +178,6 @@ class Media(unittest.TestCase):
                             str(wav)], check=True)
             return rr.probe_duration(wav), rr._real_speech_pauses(wav, self.cfg)
         duration, gaps = measure("لَكِنْ بَعْدَ اعْتِقَالِ عَنَاصِرَ.", "linked.wav")
-        self.assertAlmostEqual(duration, 1.5 + .14 + .35, delta=.05)
-        self.assertAlmostEqual(gaps[-1][0], 1.64, delta=.05)
+        self.assertAlmostEqual(duration, 1.5 + .04 + .35, delta=.01)
+        self.assertAlmostEqual(gaps[-1][0], 1.54, delta=.01)
         self.assertAlmostEqual(measure("قال الضيف، ثم تابع.", "comma.wav")[0], 2.25, delta=.05)
