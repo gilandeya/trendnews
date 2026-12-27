@@ -1,0 +1,601 @@
+{
+ "date": "2026-12-27",
+ "generated_at": "2026-12-27T11:10:56.405392+00:00",
+ "topics": [
+  {
+   "id": "97fab49e28ac",
+   "title": "من يملك قرار السلاح في العراق؟ كيف تحوّلت الاعتقالات إلى مواجهة في بغداد؟",
+   "blocs": [
+    "arabic",
+    "kurdish",
+    "persian"
+   ],
+   "orientations": 7,
+   "minutes": 755,
+   "channels": [
+    "BBC Persian",
+    "Iran International",
+    "Rudaw English",
+    "الجزيرة",
+    "العربية",
+    "الميادين",
+    "سكاي نيوز عربية"
+   ],
+   "reach": 91.25,
+   "episodes": 21,
+   "videos": [
+    {
+     "video_id": "-3maXlHJbNo",
+     "channel": "BBC Persian",
+     "bloc": "persian",
+     "orientation": "بريطاني عام",
+     "minutes": 28.35,
+     "published": "2026-12-26T15:00:48Z"
+    },
+    {
+     "video_id": "edDlzSGqpqo",
+     "channel": "BBC Persian",
+     "bloc": "persian",
+     "orientation": "بريطاني عام",
+     "minutes": 26.866666666666667,
+     "published": "2026-12-26T17:02:42Z"
+    },
+    {
+     "video_id": "d7BQJCvL2ys",
+     "channel": "BBC Persian",
+     "bloc": "persian",
+     "orientation": "بريطاني عام",
+     "minutes": 56.43333333333333,
+     "published": "2026-12-26T19:32:02Z"
+    },
+    {
+     "video_id": "YLrpYGgyvWw",
+     "channel": "Iran International",
+     "bloc": "persian",
+     "orientation": "معارض للنظام",
+     "minutes": 43.93333333333333,
+     "published": "2026-12-26T18:14:59Z"
+    },
+    {
+     "video_id": "-a2CbRPeIz8",
+     "channel": "Iran International",
+     "bloc": "persian",
+     "orientation": "معارض للنظام",
+     "minutes": 12.0,
+     "published": "2026-12-26T22:12:32Z"
+    },
+    {
+     "video_id": "xQ7se2DI0VY",
+     "channel": "Rudaw English",
+     "bloc": "kurdish",
+     "orientation": "إقليم كردستان",
+     "minutes": 18.5,
+     "published": "2026-12-26T20:57:57Z"
+    },
+    {
+     "video_id": "hsouwRqXTyE",
+     "channel": "الجزيرة",
+     "bloc": "arabic",
+     "orientation": "قطري",
+     "minutes": 21.616666666666667,
+     "published": "2026-12-26T15:45:37Z"
+    },
+    {
+     "video_id": "rqYDoYIRnOY",
+     "channel": "الجزيرة",
+     "bloc": "arabic",
+     "orientation": "قطري",
+     "minutes": 29.983333333333334,
+     "published": "2026-12-26T21:30:00Z"
+    },
+    {
+     "video_id": "CC54-x9whuo",
+     "channel": "الجزيرة",
+     "bloc": "arabic",
+     "orientation": "قطري",
+     "minutes": 10.716666666666667,
+     "published": "2026-12-27T01:40:16Z"
+    },
+    {
+     "video_id": "jVzU97C0R50",
+     "channel": "العربية",
+     "bloc": "arabic",
+     "orientation": "سعودي",
+     "minutes": 12.283333333333333,
+     "published": "2026-12-26T11:53:41Z"
+    },
+    {
+     "video_id": "RWZc7sKQ9Kg",
+     "channel": "العربية",
+     "bloc": "arabic",
+     "orientation": "سعودي",
+     "minutes": 21.983333333333334,
+     "published": "2026-12-26T14:30:35Z"
+    },
+    {
+     "video_id": "_xM0yMQrBmE",
+     "channel": "العربية",
+     "bloc": "arabic",
+     "orientation": "سعودي",
+     "minutes": 17.8,
+     "published": "2026-12-26T15:35:09Z"
+    },
+    {
+     "video_id": "8byjqKBgtoc",
+     "channel": "العربية",
+     "bloc": "arabic",
+     "orientation": "سعودي",
+     "minutes": 14.1,
+     "published": "2026-12-26T17:01:18Z"
+    },
+    {
+     "video_id": "-lrGSazZSXU",
+     "channel": "العربية",
+     "bloc": "arabic",
+     "orientation": "سعودي",
+     "minutes": 60.5,
+     "published": "2026-12-26T17:34:05Z"
+    },
+    {
+     "video_id": "-gDtS-6w2bs",
+     "channel": "العربية",
+     "bloc": "arabic",
+     "orientation": "سعودي",
+     "minutes": 59.85,
+     "published": "2026-12-26T18:08:28Z"
+    },
+    {
+     "video_id": "G0RS4MVUtLM",
+     "channel": "العربية",
+     "bloc": "arabic",
+     "orientation": "سعودي",
+     "minutes": 14.45,
+     "published": "2026-12-26T22:00:07Z"
+    },
+    {
+     "video_id": "PtzQ3WXXUEA",
+     "channel": "الميادين",
+     "bloc": "arabic",
+     "orientation": "مقربة من النظام الإيراني",
+     "minutes": 51.85,
+     "published": "2026-12-26T17:19:49Z"
+    },
+    {
+     "video_id": "JQzuQ-w53Kg",
+     "channel": "سكاي نيوز عربية",
+     "bloc": "arabic",
+     "orientation": "إماراتي",
+     "minutes": 174.26666666666668,
+     "published": "2026-12-26T02:58:49Z"
+    },
+    {
+     "video_id": "FgZY8LAobQ0",
+     "channel": "سكاي نيوز عربية",
+     "bloc": "arabic",
+     "orientation": "إماراتي",
+     "minutes": 54.166666666666664,
+     "published": "2026-12-26T09:00:15Z"
+    },
+    {
+     "video_id": "IMAaxlSSQcY",
+     "channel": "سكاي نيوز عربية",
+     "bloc": "arabic",
+     "orientation": "إماراتي",
+     "minutes": 14.2,
+     "published": "2026-12-26T18:03:18Z"
+    },
+    {
+     "video_id": "L1KYi767_i0",
+     "channel": "سكاي نيوز عربية",
+     "bloc": "arabic",
+     "orientation": "إماراتي",
+     "minutes": 11.55,
+     "published": "2026-12-26T23:30:09Z"
+    }
+   ],
+   "chat_edition": true
+  },
+  {
+   "id": "d87337651e9a",
+   "title": "لماذا وصل الخلاف على القضاء في لبنان إلى طريق مطار بيروت؟",
+   "blocs": [
+    "arabic",
+    "persian",
+    "turkish"
+   ],
+   "orientations": 6,
+   "minutes": 707,
+   "channels": [
+    "CNN Türk",
+    "Iran International",
+    "الجزيرة",
+    "العربية",
+    "الميادين",
+    "سكاي نيوز عربية"
+   ],
+   "reach": 82.04,
+   "episodes": 17,
+   "videos": [
+    {
+     "video_id": "rS9QA_w7B00",
+     "channel": "CNN Türk",
+     "bloc": "turkish",
+     "orientation": "قريب من الحكومة",
+     "minutes": 12.066666666666666,
+     "published": "2026-12-26T19:00:17Z"
+    },
+    {
+     "video_id": "HfnSSGO3nrA",
+     "channel": "CNN Türk",
+     "bloc": "turkish",
+     "orientation": "قريب من الحكومة",
+     "minutes": 7.841666666666667,
+     "published": "2026-12-26T20:30:15Z"
+    },
+    {
+     "video_id": "fncvFQthl4Q",
+     "channel": "CNN Türk",
+     "bloc": "turkish",
+     "orientation": "قريب من الحكومة",
+     "minutes": 222.26666666666668,
+     "published": "2026-12-26T22:08:12Z"
+    },
+    {
+     "video_id": "-a2CbRPeIz8",
+     "channel": "Iran International",
+     "bloc": "persian",
+     "orientation": "معارض للنظام",
+     "minutes": 12.0,
+     "published": "2026-12-26T22:12:32Z"
+    },
+    {
+     "video_id": "12vCWsJ9X-Q",
+     "channel": "الجزيرة",
+     "bloc": "arabic",
+     "orientation": "قطري",
+     "minutes": 11.566666666666666,
+     "published": "2026-12-26T14:30:16Z"
+    },
+    {
+     "video_id": "8751136b2hk",
+     "channel": "الجزيرة",
+     "bloc": "arabic",
+     "orientation": "قطري",
+     "minutes": 27.666666666666668,
+     "published": "2026-12-26T15:30:18Z"
+    },
+    {
+     "video_id": "MMynJPz58hc",
+     "channel": "الجزيرة",
+     "bloc": "arabic",
+     "orientation": "قطري",
+     "minutes": 14.066666666666666,
+     "published": "2026-12-26T21:00:22Z"
+    },
+    {
+     "video_id": "rqYDoYIRnOY",
+     "channel": "الجزيرة",
+     "bloc": "arabic",
+     "orientation": "قطري",
+     "minutes": 29.983333333333334,
+     "published": "2026-12-26T21:30:00Z"
+    },
+    {
+     "video_id": "quq2SoTmfnE",
+     "channel": "العربية",
+     "bloc": "arabic",
+     "orientation": "سعودي",
+     "minutes": 29.5,
+     "published": "2026-12-26T14:02:10Z"
+    },
+    {
+     "video_id": "ouDLh-c0kcg",
+     "channel": "العربية",
+     "bloc": "arabic",
+     "orientation": "سعودي",
+     "minutes": 15.166666666666666,
+     "published": "2026-12-26T16:01:13Z"
+    },
+    {
+     "video_id": "mENCdCRoHZw",
+     "channel": "العربية",
+     "bloc": "arabic",
+     "orientation": "سعودي",
+     "minutes": 26.266666666666666,
+     "published": "2026-12-26T22:34:33Z"
+    },
+    {
+     "video_id": "UAqulM6KSkA",
+     "channel": "الميادين",
+     "bloc": "arabic",
+     "orientation": "مقربة من النظام الإيراني",
+     "minutes": 57.81666666666667,
+     "published": "2026-12-26T15:58:45Z"
+    },
+    {
+     "video_id": "yCXamKLkBS0",
+     "channel": "الميادين",
+     "bloc": "arabic",
+     "orientation": "مقربة من النظام الإيراني",
+     "minutes": 55.53333333333333,
+     "published": "2026-12-26T16:15:40Z"
+    },
+    {
+     "video_id": "GUpchLl6HkY",
+     "channel": "الميادين",
+     "bloc": "arabic",
+     "orientation": "مقربة من النظام الإيراني",
+     "minutes": 84.5,
+     "published": "2026-12-26T19:48:32Z"
+    },
+    {
+     "video_id": "YPbuLHJtoF0",
+     "channel": "الميادين",
+     "bloc": "arabic",
+     "orientation": "مقربة من النظام الإيراني",
+     "minutes": 52.5,
+     "published": "2026-12-27T00:43:04Z"
+    },
+    {
+     "video_id": "Z3wS1jjfT5Q",
+     "channel": "سكاي نيوز عربية",
+     "bloc": "arabic",
+     "orientation": "إماراتي",
+     "minutes": 24.6,
+     "published": "2026-12-26T14:30:32Z"
+    },
+    {
+     "video_id": "IgNbLrP89r8",
+     "channel": "سكاي نيوز عربية",
+     "bloc": "arabic",
+     "orientation": "إماراتي",
+     "minutes": 23.266666666666666,
+     "published": "2026-12-26T19:01:20Z"
+    }
+   ],
+   "chat_edition": true
+  },
+  {
+   "id": "4f054d331570",
+   "title": "هدنة الميلاد في أوكرانيا.. لماذا تعثّر وقف النار حتى ليومين؟",
+   "blocs": [
+    "arabic",
+    "english",
+    "french",
+    "russian"
+   ],
+   "orientations": 5,
+   "minutes": 150,
+   "channels": [
+    "DW News",
+    "FRANCE 24",
+    "Дождь",
+    "Настоящее Время",
+    "العربية"
+   ],
+   "reach": 70.56,
+   "episodes": 7,
+   "videos": [
+    {
+     "video_id": "lcIUdJdpAmY",
+     "channel": "DW News",
+     "bloc": "english",
+     "orientation": "ألماني حكومي",
+     "minutes": 10.916666666666666,
+     "published": "2026-12-26T13:31:12Z"
+    },
+    {
+     "video_id": "DNJLm1Jl-nU",
+     "channel": "FRANCE 24",
+     "bloc": "french",
+     "orientation": "فرنسي حكومي",
+     "minutes": 12.0,
+     "published": "2026-12-26T10:11:31Z"
+    },
+    {
+     "video_id": "lKBW9dQTwjc",
+     "channel": "FRANCE 24",
+     "bloc": "french",
+     "orientation": "فرنسي حكومي",
+     "minutes": 14.333333333333334,
+     "published": "2026-12-26T14:38:44Z"
+    },
+    {
+     "video_id": "jZbwZTVE_ec",
+     "channel": "Дождь",
+     "bloc": "russian",
+     "orientation": "معارض في المنفى",
+     "minutes": 26.533333333333335,
+     "published": "2026-12-26T11:28:27Z"
+    },
+    {
+     "video_id": "KIA0Yq4oWzc",
+     "channel": "Дождь",
+     "bloc": "russian",
+     "orientation": "معارض في المنفى",
+     "minutes": 49.833333333333336,
+     "published": "2026-12-26T15:52:37Z"
+    },
+    {
+     "video_id": "d38QVreoH5o",
+     "channel": "Настоящее Время",
+     "bloc": "russian",
+     "orientation": "أمريكي حكومي",
+     "minutes": 30.65,
+     "published": "2026-12-26T08:00:09Z"
+    },
+    {
+     "video_id": "phHTZUe_CqU",
+     "channel": "العربية",
+     "bloc": "arabic",
+     "orientation": "سعودي",
+     "minutes": 5.991666666666666,
+     "published": "2026-12-26T12:01:16Z"
+    }
+   ],
+   "chat_edition": true
+  },
+  {
+   "id": "f777b548d2ab",
+   "title": "بين تهديد واشنطن واستعداد هافانا.. ما الذي قد يشعل مواجهة مع كوبا؟",
+   "blocs": [
+    "arabic",
+    "french",
+    "turkish"
+   ],
+   "orientations": 3,
+   "minutes": 142,
+   "channels": [
+    "BFMTV",
+    "CNN Türk",
+    "العربية"
+   ],
+   "reach": 50.99,
+   "episodes": 8,
+   "videos": [
+    {
+     "video_id": "WYASxjzYRUQ",
+     "channel": "BFMTV",
+     "bloc": "french",
+     "orientation": "خاص (وسط)",
+     "minutes": 17.433333333333334,
+     "published": "2026-12-26T12:53:01Z"
+    },
+    {
+     "video_id": "y5JsSwivXcI",
+     "channel": "CNN Türk",
+     "bloc": "turkish",
+     "orientation": "قريب من الحكومة",
+     "minutes": 16.516666666666666,
+     "published": "2026-12-26T06:30:03Z"
+    },
+    {
+     "video_id": "bZwY-90111o",
+     "channel": "CNN Türk",
+     "bloc": "turkish",
+     "orientation": "قريب من الحكومة",
+     "minutes": 28.583333333333332,
+     "published": "2026-12-26T07:00:39Z"
+    },
+    {
+     "video_id": "qvNL9ace7Zc",
+     "channel": "CNN Türk",
+     "bloc": "turkish",
+     "orientation": "قريب من الحكومة",
+     "minutes": 13.3,
+     "published": "2026-12-26T16:00:11Z"
+    },
+    {
+     "video_id": "57WSulx9G2U",
+     "channel": "CNN Türk",
+     "bloc": "turkish",
+     "orientation": "قريب من الحكومة",
+     "minutes": 12.55,
+     "published": "2026-12-26T17:00:37Z"
+    },
+    {
+     "video_id": "kh-56ShutNU",
+     "channel": "العربية",
+     "bloc": "arabic",
+     "orientation": "سعودي",
+     "minutes": 35.36666666666667,
+     "published": "2026-12-26T10:58:36Z"
+    },
+    {
+     "video_id": "2tYY_XiI114",
+     "channel": "العربية",
+     "bloc": "arabic",
+     "orientation": "سعودي",
+     "minutes": 12.216666666666667,
+     "published": "2026-12-26T11:31:04Z"
+    },
+    {
+     "video_id": "phHTZUe_CqU",
+     "channel": "العربية",
+     "bloc": "arabic",
+     "orientation": "سعودي",
+     "minutes": 5.991666666666666,
+     "published": "2026-12-26T12:01:16Z"
+    }
+   ],
+   "chat_edition": true
+  },
+  {
+   "id": "3fb3945b288b",
+   "title": "احتجاجات إسرائيل.. لماذا عاد الصراع على السلطة إلى الشارع؟",
+   "blocs": [
+    "israeli",
+    "turkish"
+   ],
+   "orientations": 2,
+   "minutes": 95,
+   "channels": [
+    "CNN Türk",
+    "Habertürk",
+    "ערוץ 14"
+   ],
+   "reach": 37.33,
+   "episodes": 7,
+   "videos": [
+    {
+     "video_id": "HfnSSGO3nrA",
+     "channel": "CNN Türk",
+     "bloc": "turkish",
+     "orientation": "قريب من الحكومة",
+     "minutes": 7.841666666666667,
+     "published": "2026-12-26T20:30:15Z"
+    },
+    {
+     "video_id": "RdhjW68_shs",
+     "channel": "CNN Türk",
+     "bloc": "turkish",
+     "orientation": "قريب من الحكومة",
+     "minutes": 15.8,
+     "published": "2026-12-26T21:30:26Z"
+    },
+    {
+     "video_id": "XQ-L4diHPMA",
+     "channel": "CNN Türk",
+     "bloc": "turkish",
+     "orientation": "قريب من الحكومة",
+     "minutes": 10.166666666666666,
+     "published": "2026-12-26T22:00:15Z"
+    },
+    {
+     "video_id": "iNZQ7xAMPjE",
+     "channel": "CNN Türk",
+     "bloc": "turkish",
+     "orientation": "قريب من الحكومة",
+     "minutes": 15.016666666666667,
+     "published": "2026-12-26T22:30:33Z"
+    },
+    {
+     "video_id": "Mge9gArwIH0",
+     "channel": "CNN Türk",
+     "bloc": "turkish",
+     "orientation": "قريب من الحكومة",
+     "minutes": 13.816666666666666,
+     "published": "2026-12-26T23:00:02Z"
+    },
+    {
+     "video_id": "wXDvjxCUQiA",
+     "channel": "Habertürk",
+     "bloc": "turkish",
+     "orientation": "قريب من الحكومة",
+     "minutes": 18.716666666666665,
+     "published": "2026-12-26T21:00:29Z"
+    },
+    {
+     "video_id": "nnWitzjm2TI",
+     "channel": "ערוץ 14",
+     "bloc": "israeli",
+     "orientation": "يمين",
+     "minutes": 13.216666666666667,
+     "published": "2026-12-26T19:08:33Z"
+    }
+   ],
+   "chat_edition": true
+  }
+ ],
+ "selection_issue": 2282
+}
