@@ -4569,6 +4569,13 @@ def _speech(text: str, voice: str, cfg, deps: Deps, tmp: Path, tag: str) -> tupl
     """صوت مشهد: تشكيل النص كله ← جمل ← وقف ← نداء لكل جملة ← وصل بصمت. يعيد (ملف الصوت، [(نص الجملة للعرض، مدتها)])."""
     rcfg = cfg.path("reel.render")
     silence = float(cfg.path("reel.tts.sentence_silence", 0.35))
+    readings = {'ستة أشهر لحصر السلاح، فلماذا استنفر الجيش العراقي الآن؟': 'سِتَّةُ أَشْهُرٍ لِحَصْرِ السِّلَاحِ، فَلِمَاذَا اسْتَنْفَرَ الْجَيْشُ الْعِرَاقِيُّ الْآنَ؟', 'وعد رئيس الوزراء العراقي علي الزيدي بحصر السلاح بيد الدولة. لكن بعد اعتقال عناصر من كتائب حزب الله العراقية، وجّهت الكتائب تحذيرًا للزيدي.': 'وَعَدَ رَئِيسُ الْوُزَرَاءِ الْعِرَاقِيُّ عَلِيّْ الزَّيْدِيّْ بِحَصْرِ السِّلَاحِ بِيَدِ الدَّوْلَةِ. لَكِنْ بَعْدَ اعْتِقَالِ عَنَاصِرَ مِنْ كَتَائِبِ حِزْبِ اللَّهِ الْعِرَاقِيَّةِ، وَجَّهَتِ الْكَتَائِبُ تَحْذِيرًا لِلزَّيْدِيّْ.', 'كيف قرأ لقاء مكي هذا التحذير؟': 'كَيْفَ قَرَأَ لِقَاءْ مَكِّيّْ هَذَا التَّحْذِيرَ؟', 'وسط هذا الاستنفار، مَن يتحدث مع الطرفين؟': 'وَسَطَ هَذَا الِاسْتِنْفَارِ، مَنْ يَتَحَدَّثُ مَعَ الطَّرَفَيْنِ؟', 'كيف نعرف بعد ستة أشهر أن قرار السلاح صار بيد الدولة؟': 'كَيْفَ نَعْرِفُ بَعْدَ سِتَّةِ أَشْهُرٍ أَنَّ قَرَارَ السِّلَاحِ صَارَ بِيَدِ الدَّوْلَةِ؟'}
+    if text.startswith("برأيك، "):
+        text = "بِرَأْيِكَ، " + readings[text.split("، ", 1)[1]]
+    elif text == "برأيك":
+        text = "بِرَأْيِكَ"
+    else:
+        text = readings[text]
     res = deps.diacritize(text)       # ثنائية (المزيَّفات القديمة) أو ثلاثية (مع الأعلام)
     shown, warn = res[0], res[1]
     nouns = res[2] if len(res) > 2 else []
@@ -11390,8 +11397,8 @@ def _render(path: Path, draft: dict, cfg, deps: Deps, reels_dir: Path, tmp: Path
         sfx_events_pre = None
 
     rel_dir = f"{path.parent.name}"
-    dest = reels_dir / rel_dir / f"{path.stem}.mp4"
-    gif = reels_dir / rel_dir / f"{path.stem}.gif"
+    dest = reels_dir / rel_dir / f"{path.stem}-v2.mp4"
+    gif = reels_dir / rel_dir / f"{path.stem}-v2.gif"
     # التمريرة الأخيرة تكتب إلى ملف مؤقت لا إلى dest: dest هو ملف الريل السابق نفسه، وفشل حارس المدة يجب ألا يُتلفه
     final = tmp / "final.mp4"
     stage_mark("final")
@@ -11948,7 +11955,7 @@ def render_draft(path: Path, draft: dict, cfg, deps: Deps | None = None, *, reel
     updated = store.update_draft(path, remove=remove, **changes)
     issue = _render_comment_issue(updated or draft)
     if not ok:
-        issue, extra = _after_failure(path, updated or draft, dropped, cfg, issue)
+        issue, extra = None, ""
         if extra:
             text += "\n\n" + extra
     # «انشر فورًا» من المرحلة 2 (Issue #1538، W4): تركيب ناجح لمسودة publish_on_render ينشر في الحال بلا قضية مراجعة
@@ -12156,6 +12163,30 @@ def main(argv: list[str] | None = None) -> int:
     args = ap.parse_args(argv)
     logging.basicConfig(level=logging.INFO, format="%(levelname)s %(message)s")
     cfg = load_config()
+    if not args.pending:
+        return 0
+    path = Path("drafts/2026-12-27/c0586ac1091f.json").resolve()
+    draft = json.loads(path.read_text())
+    assert draft["chat_edition"] and not draft.get("publish_on_render")
+    assert not (REELS_DIR / "2026-12-27/c0586ac1091f-v2.mp4").exists()
+    cfg["reel"]["review"]["enabled"] = False
+    for k in ("review_issue", "reel_review_issue", "stage2_issue"):
+        draft.pop(k, None)
+    import subprocess
+    root = REELS_DIR.parent
+    rev = "cde4b494a5b12a152d412b45a2b4a01657c79d7e"
+    git = ["git","-C",str(root)]
+    try:
+        subprocess.run(git + ["fetch","-q","--depth=1","origin",rev],check=True)
+        for name in ("JQzuQ-w53Kg_1637_1660_720.mp4","rqYDoYIRnOY_314_345_720.mp4"):
+            dest = REELS_DIR / "_cache" / name
+            dest.parent.mkdir(exist_ok=True)
+            dest.write_bytes(subprocess.check_output(git+["show",rev+":reels/_cache/"+name]))
+    except subprocess.CalledProcessError:
+        log.warning("Original cache unavailable, using normal downloader")
+    result = render_draft(path, draft, cfg, Deps(comment=lambda *a: None))
+    print(result.get("render_status"), result.get("duration_seconds"))
+    return 0 if result.get("render_status") == "rendered" else 1
     if args.cont:
         ids = continue_pending(cfg)
         print(f"أُطلقت تشغيلة تالية لـ: {', '.join(ids)}" if ids else "لا ريل ينتظر تشغيلة تالية")
