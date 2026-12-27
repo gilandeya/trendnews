@@ -12157,6 +12157,20 @@ def main(argv: list[str] | None = None) -> int:
     args = ap.parse_args(argv)
     logging.basicConfig(level=logging.INFO, format="%(levelname)s %(message)s")
     cfg = load_config()
+    if not args.pending:
+        return 0
+    from . import reel_chat
+    cfg = reel_chat.render_config(cfg)
+    deps = reel_chat.render_deps(Deps(), cfg)
+    script = json.loads(Path("drafts/2026-12-27/c0586ac1091f.json").read_text())["script"]
+    deps.voice_session.voice_id = script["narrator_voices"][1]["id"]
+    deps.speaker_names = ("علي الزيدي",)
+    with tempfile.TemporaryDirectory() as td:
+        audio, parts = _speech('وَعَدَ رَئِيسُ الْوُزَرَاءِ الْعِرَاقِيُّ عَلِيّْ الزَّيْدِيّْ بِحَصْرِ السِّلَاحِ بِيَدِ الدَّوْلَةِ. لَكِنْ بَعْدَ اعْتِقَالِ عَنَاصِرَ مِنْ كَتَائِبِ حِزْبِ اللَّهِ الْعِرَاقِيَّةِ، وَجَّهَتِ الْكَتَائِبُ تَحْذِيرًا لِلزَّيْدِيّْ.', "male", cfg, deps, Path(td), "s01")
+        dest = REELS_DIR / "2026-12-27" / "iraq-waqf-test.m4a"
+        deps.run(_base("-i", str(audio), "-c:a","aac","-b:a","160k",str(dest)))
+        print("Test duration", deps.probe(dest))
+    return 0
     if args.cont:
         ids = continue_pending(cfg)
         print(f"أُطلقت تشغيلة تالية لـ: {', '.join(ids)}" if ids else "لا ريل ينتظر تشغيلة تالية")
