@@ -1,6 +1,6 @@
 {
  "date": "2026-12-27",
- "generated_at": "2026-12-27T11:00:51.987335+00:00",
+ "generated_at": "2026-12-27T11:04:12.405590+00:00",
  "topics": [
   {
    "id": "97fab49e28ac",
@@ -193,9 +193,7 @@
      "published": "2026-12-26T23:30:09Z"
     }
    ],
-   "chat_edition": true,
-   "auto_editorial": true,
-   "qa_requested_at": "2026-12-27T11:00:51.824508+00:00"
+   "chat_edition": true
   },
   {
    "id": "d87337651e9a",
@@ -598,5 +596,6 @@
    ],
    "chat_edition": true
   }
- ]
+ ],
+ "selection_issue": 2280
 }
