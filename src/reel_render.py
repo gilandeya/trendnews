@@ -12155,6 +12155,17 @@ def main(argv: list[str] | None = None) -> int:
     args = ap.parse_args(argv)
     logging.basicConfig(level=logging.INFO, format="%(levelname)s %(message)s")
     cfg = load_config()
+    # Temporary diagnostics only. Populate the private production cache without opening a draft.
+    if args.pending:
+        _cache_open(cfg, Path(os.environ["TRENDNEWS_REELS_DIR"]))
+        with tempfile.TemporaryDirectory() as tmp:
+            try:
+                f = _download_with_retries(Deps().resolved(cfg), cfg.path("reel.render"), "JQzuQ-w53Kg", 1637, 1660, Path(tmp)/"review.mp4")
+                print("Media check:", bool(f))
+            except Exception as exc:
+                from . import reel_clips
+                print("Media check:", type(exc).__name__, "quota" if proxy_exhausted(str(exc), cfg) else "sign-in" if reel_clips.requires_confirmation(str(exc)) else "other")
+    return 0
     if args.cont:
         ids = continue_pending(cfg)
         print(f"أُطلقت تشغيلة تالية لـ: {', '.join(ids)}" if ids else "لا ريل ينتظر تشغيلة تالية")
