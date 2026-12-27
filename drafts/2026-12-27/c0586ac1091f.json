@@ -247,9 +247,9 @@
   "render_status": "rendered",
   "approved_script_at": "2026-12-27T13:56:21.762209+00:00",
   "publish_on_render": false,
-  "reel_file": "reels/2026-12-27/c0586ac1091f.mp4",
-  "reel_gif": "reels/2026-12-27/c0586ac1091f.gif",
-  "duration_seconds": 67.4,
+  "reel_file": "reels/2026-12-27/c0586ac1091f-v4.mp4",
+  "reel_gif": "reels/2026-12-27/c0586ac1091f-v4.gif",
+  "duration_seconds": 69.4,
   "render_version": 107,
   "render_attempts": 0,
   "reel_music": "kulakovka-financial-news-614884.mp3",
@@ -510,32 +510,32 @@
       "label": "الافتتاحية"
     },
     {
-      "at": 5.42,
+      "at": 6.52,
       "kind": "narration",
       "label": "السرد"
     },
     {
-      "at": 15.6,
+      "at": 17.24,
       "kind": "narration",
       "label": "السرد"
     },
     {
-      "at": 18.72,
+      "at": 20.5,
       "kind": "panel",
       "label": "لقاء مكي"
     },
     {
-      "at": 40.01,
+      "at": 41.79,
       "kind": "narration",
       "label": "السرد"
     },
     {
-      "at": 43.97,
+      "at": 45.87,
       "kind": "panel",
       "label": "إبراهيم السراج"
     },
     {
-      "at": 57.5,
+      "at": 59.4,
       "kind": "closing",
       "label": "سؤال الختام"
     }
@@ -550,29 +550,29 @@
       "effect": "opening"
     },
     {
-      "t": 18.717,
+      "t": 20.497,
       "effect": "enter"
     },
     {
-      "t": 39.857,
+      "t": 41.637,
       "effect": "exit"
     },
     {
-      "t": 43.967,
+      "t": 45.87,
       "effect": "enter"
     },
     {
-      "t": 57.347,
+      "t": 59.25,
       "effect": "exit"
     },
     {
-      "t": 63.467,
+      "t": 65.54,
       "effect": "logo"
     }
   ],
-  "render_answer_start": 18.72,
+  "render_answer_start": 20.5,
   "render_timing": {
-    "minutes": 2.5,
+    "minutes": 2.9,
     "stages": [
       [
         "clips",
@@ -580,11 +580,11 @@
       ],
       [
         "clip 3 الجزيرة",
-        0.1
+        0.2
       ],
       [
         "clip 5 سكاي نيوز عربية",
-        0.1
+        0.2
       ],
       [
         "background",
@@ -604,7 +604,7 @@
       ],
       [
         "speakers",
-        0.2
+        0.3
       ],
       [
         "figures",
@@ -620,326 +620,341 @@
       ],
       [
         "scene 2 narration",
-        0.5
+        0.6
       ],
       [
         "scene 3 clip",
-        0.5
+        0.6
       ],
       [
         "scene 4 narration",
-        1.1
+        1.4
       ],
       [
         "scene 5 clip",
-        1.2
+        1.4
       ],
       [
         "scene 6 question",
-        1.6
+        1.9
       ],
       [
         "join",
-        1.8
-      ],
-      [
-        "final",
         2.1
       ],
       [
-        "quality",
+        "final",
         2.4
       ],
       [
+        "quality",
+        2.8
+      ],
+      [
         "gif",
-        2.5
+        2.9
       ]
     ],
-    "left_minutes": 51.5,
+    "left_minutes": 51.1,
     "resources": {
-      "min_mem_free_mb": 10961,
-      "min_disk_free_mb": 81693,
+      "min_mem_free_mb": 11935,
+      "min_disk_free_mb": 81637,
       "last": {
-        "mem_free_mb": 13818,
-        "mem_used_mb": 2165,
+        "mem_free_mb": 13601,
+        "mem_used_mb": 2381,
         "swap_used_mb": 0,
-        "proc_rss_mb": 1354,
-        "disk_free_mb": 81812,
+        "proc_rss_mb": 1471,
+        "disk_free_mb": 81740,
         "stage": "gif",
-        "minute": 2.5
+        "minute": 2.9
       },
       "samples": [
         {
-          "mem_free_mb": 14374,
-          "mem_used_mb": 1609,
+          "mem_free_mb": 14298,
+          "mem_used_mb": 1684,
           "swap_used_mb": 0,
-          "proc_rss_mb": 153,
-          "disk_free_mb": 82305,
+          "proc_rss_mb": 155,
+          "disk_free_mb": 82234,
           "stage": "clips",
           "minute": 0.0
         },
         {
-          "mem_free_mb": 13482,
-          "mem_used_mb": 2501,
+          "mem_free_mb": 13035,
+          "mem_used_mb": 2947,
           "swap_used_mb": 0,
-          "proc_rss_mb": 841,
-          "disk_free_mb": 81841,
+          "proc_rss_mb": 1038,
+          "disk_free_mb": 81770,
           "stage": "clip 3 الجزيرة",
-          "minute": 0.1
+          "minute": 0.2
         },
         {
-          "mem_free_mb": 13471,
-          "mem_used_mb": 2512,
+          "mem_free_mb": 13040,
+          "mem_used_mb": 2942,
           "swap_used_mb": 0,
-          "proc_rss_mb": 842,
-          "disk_free_mb": 81835,
+          "proc_rss_mb": 1039,
+          "disk_free_mb": 81763,
           "stage": "clip 5 سكاي نيوز عربية",
-          "minute": 0.1
+          "minute": 0.2
         },
         {
-          "mem_free_mb": 13178,
-          "mem_used_mb": 2805,
+          "mem_free_mb": 12926,
+          "mem_used_mb": 3056,
           "swap_used_mb": 0,
-          "proc_rss_mb": 878,
-          "disk_free_mb": 81831,
+          "proc_rss_mb": 1040,
+          "disk_free_mb": 81760,
           "stage": "background",
           "minute": 0.2
         },
         {
-          "mem_free_mb": 13139,
-          "mem_used_mb": 2844,
+          "mem_free_mb": 12926,
+          "mem_used_mb": 3056,
           "swap_used_mb": 0,
-          "proc_rss_mb": 997,
-          "disk_free_mb": 81831,
+          "proc_rss_mb": 1091,
+          "disk_free_mb": 81760,
           "stage": "hook_scan",
           "minute": 0.2
         },
         {
-          "mem_free_mb": 13139,
-          "mem_used_mb": 2844,
+          "mem_free_mb": 12926,
+          "mem_used_mb": 3056,
           "swap_used_mb": 0,
-          "proc_rss_mb": 997,
-          "disk_free_mb": 81831,
+          "proc_rss_mb": 1091,
+          "disk_free_mb": 81760,
           "stage": "broll",
           "minute": 0.2
         },
         {
-          "mem_free_mb": 13139,
-          "mem_used_mb": 2844,
+          "mem_free_mb": 12926,
+          "mem_used_mb": 3056,
           "swap_used_mb": 0,
-          "proc_rss_mb": 997,
-          "disk_free_mb": 81831,
+          "proc_rss_mb": 1091,
+          "disk_free_mb": 81760,
           "stage": "assemble",
           "minute": 0.2
         },
         {
-          "mem_free_mb": 13116,
-          "mem_used_mb": 2867,
+          "mem_free_mb": 12942,
+          "mem_used_mb": 3040,
           "swap_used_mb": 0,
-          "proc_rss_mb": 1023,
-          "disk_free_mb": 81831,
+          "proc_rss_mb": 1100,
+          "disk_free_mb": 81760,
           "stage": "speakers",
-          "minute": 0.2
+          "minute": 0.3
         },
         {
-          "mem_free_mb": 13217,
-          "mem_used_mb": 2766,
+          "mem_free_mb": 12963,
+          "mem_used_mb": 3019,
           "swap_used_mb": 0,
-          "proc_rss_mb": 1042,
-          "disk_free_mb": 81796,
+          "proc_rss_mb": 1102,
+          "disk_free_mb": 81744,
           "stage": "figures",
           "minute": 0.3
         },
         {
-          "mem_free_mb": 13217,
-          "mem_used_mb": 2766,
+          "mem_free_mb": 12963,
+          "mem_used_mb": 3019,
           "swap_used_mb": 0,
-          "proc_rss_mb": 1045,
-          "disk_free_mb": 81796,
+          "proc_rss_mb": 1105,
+          "disk_free_mb": 81744,
           "stage": "scene 0 title_card",
           "minute": 0.3
         },
         {
-          "mem_free_mb": 12965,
-          "mem_used_mb": 3018,
+          "mem_free_mb": 13053,
+          "mem_used_mb": 2929,
           "swap_used_mb": 0,
-          "proc_rss_mb": 1046,
-          "ffmpeg_rss_mb": 659,
-          "disk_free_mb": 81781,
+          "proc_rss_mb": 1105,
+          "disk_free_mb": 81726,
           "stage": "scene",
           "minute": 0.3
         },
         {
-          "mem_free_mb": 13413,
-          "mem_used_mb": 2570,
+          "mem_free_mb": 13394,
+          "mem_used_mb": 2588,
           "swap_used_mb": 0,
-          "proc_rss_mb": 1046,
-          "disk_free_mb": 81780,
+          "proc_rss_mb": 1105,
+          "disk_free_mb": 81725,
           "stage": "scene 1 narration",
           "minute": 0.4
         },
         {
-          "mem_free_mb": 13596,
-          "mem_used_mb": 2387,
+          "mem_free_mb": 13572,
+          "mem_used_mb": 2410,
           "swap_used_mb": 0,
-          "proc_rss_mb": 1046,
-          "disk_free_mb": 81768,
+          "proc_rss_mb": 1106,
+          "disk_free_mb": 81713,
           "stage": "scene 2 narration",
-          "minute": 0.5
+          "minute": 0.6
         },
         {
-          "mem_free_mb": 13514,
-          "mem_used_mb": 2469,
+          "mem_free_mb": 13279,
+          "mem_used_mb": 2703,
           "swap_used_mb": 0,
-          "proc_rss_mb": 1046,
-          "disk_free_mb": 81765,
+          "proc_rss_mb": 1106,
+          "disk_free_mb": 81710,
           "stage": "scene 3 clip",
-          "minute": 0.5
+          "minute": 0.6
         },
         {
-          "mem_free_mb": 13399,
-          "mem_used_mb": 2584,
+          "mem_free_mb": 13278,
+          "mem_used_mb": 2704,
           "swap_used_mb": 0,
-          "proc_rss_mb": 1389,
-          "disk_free_mb": 81728,
+          "proc_rss_mb": 1107,
+          "ffmpeg_rss_mb": 108,
+          "disk_free_mb": 81710,
           "stage": "scene",
           "minute": 0.7
         },
         {
-          "mem_free_mb": 10961,
-          "mem_used_mb": 5022,
+          "mem_free_mb": 11935,
+          "mem_used_mb": 4047,
           "swap_used_mb": 0,
-          "proc_rss_mb": 1349,
-          "ffmpeg_rss_mb": 2481,
-          "disk_free_mb": 81724,
+          "proc_rss_mb": 1454,
+          "ffmpeg_rss_mb": 1397,
+          "disk_free_mb": 81671,
           "stage": "scene",
           "minute": 1.0
         },
         {
-          "mem_free_mb": 13316,
-          "mem_used_mb": 2667,
+          "mem_free_mb": 13224,
+          "mem_used_mb": 2758,
           "swap_used_mb": 0,
-          "proc_rss_mb": 1349,
-          "disk_free_mb": 81722,
-          "stage": "scene 4 narration",
-          "minute": 1.1
-        },
-        {
-          "mem_free_mb": 13234,
-          "mem_used_mb": 2749,
-          "swap_used_mb": 0,
-          "proc_rss_mb": 1349,
-          "disk_free_mb": 81719,
-          "stage": "scene 5 clip",
-          "minute": 1.2
-        },
-        {
-          "mem_free_mb": 13395,
-          "mem_used_mb": 2588,
-          "swap_used_mb": 0,
-          "proc_rss_mb": 1349,
-          "disk_free_mb": 81719,
+          "proc_rss_mb": 1454,
+          "disk_free_mb": 81667,
           "stage": "scene",
           "minute": 1.3
         },
         {
-          "mem_free_mb": 13289,
-          "mem_used_mb": 2694,
+          "mem_free_mb": 13247,
+          "mem_used_mb": 2735,
           "swap_used_mb": 0,
-          "proc_rss_mb": 1351,
-          "disk_free_mb": 81716,
-          "stage": "scene 6 question",
-          "minute": 1.6
+          "proc_rss_mb": 1454,
+          "disk_free_mb": 81667,
+          "stage": "scene 4 narration",
+          "minute": 1.4
         },
         {
-          "mem_free_mb": 12616,
-          "mem_used_mb": 3367,
+          "mem_free_mb": 13177,
+          "mem_used_mb": 2805,
           "swap_used_mb": 0,
-          "proc_rss_mb": 1352,
-          "ffmpeg_rss_mb": 896,
-          "disk_free_mb": 81700,
+          "proc_rss_mb": 1454,
+          "disk_free_mb": 81664,
+          "stage": "scene 5 clip",
+          "minute": 1.4
+        },
+        {
+          "mem_free_mb": 12397,
+          "mem_used_mb": 3585,
+          "swap_used_mb": 0,
+          "proc_rss_mb": 1469,
+          "ffmpeg_rss_mb": 931,
+          "disk_free_mb": 81663,
           "stage": "scene",
           "minute": 1.7
         },
         {
-          "mem_free_mb": 13317,
-          "mem_used_mb": 2666,
+          "mem_free_mb": 13082,
+          "mem_used_mb": 2900,
           "swap_used_mb": 0,
-          "proc_rss_mb": 1352,
-          "disk_free_mb": 81699,
-          "stage": "join",
-          "minute": 1.8
+          "proc_rss_mb": 1469,
+          "disk_free_mb": 81661,
+          "stage": "scene 6 question",
+          "minute": 1.9
         },
         {
-          "mem_free_mb": 12885,
-          "mem_used_mb": 3098,
+          "mem_free_mb": 12553,
+          "mem_used_mb": 3429,
           "swap_used_mb": 0,
-          "proc_rss_mb": 1352,
-          "ffmpeg_rss_mb": 931,
-          "disk_free_mb": 81693,
-          "stage": "join",
+          "proc_rss_mb": 1470,
+          "ffmpeg_rss_mb": 839,
+          "disk_free_mb": 81645,
+          "stage": "scene",
           "minute": 2.0
         },
         {
-          "mem_free_mb": 13771,
-          "mem_used_mb": 2212,
+          "mem_free_mb": 13512,
+          "mem_used_mb": 2470,
           "swap_used_mb": 0,
-          "proc_rss_mb": 1352,
-          "disk_free_mb": 81831,
-          "stage": "final",
+          "proc_rss_mb": 1470,
+          "disk_free_mb": 81644,
+          "stage": "join",
           "minute": 2.1
         },
         {
-          "mem_free_mb": 13038,
-          "mem_used_mb": 2945,
+          "mem_free_mb": 12774,
+          "mem_used_mb": 3208,
           "swap_used_mb": 0,
-          "proc_rss_mb": 1354,
-          "ffmpeg_rss_mb": 829,
-          "disk_free_mb": 81822,
-          "stage": "final",
+          "proc_rss_mb": 1470,
+          "ffmpeg_rss_mb": 918,
+          "disk_free_mb": 81637,
+          "stage": "join",
           "minute": 2.3
         },
         {
-          "mem_free_mb": 13798,
-          "mem_used_mb": 2185,
+          "mem_free_mb": 13606,
+          "mem_used_mb": 2376,
           "swap_used_mb": 0,
-          "proc_rss_mb": 1354,
-          "disk_free_mb": 81821,
-          "stage": "quality",
+          "proc_rss_mb": 1470,
+          "disk_free_mb": 81760,
+          "stage": "final",
           "minute": 2.4
         },
         {
-          "mem_free_mb": 13818,
-          "mem_used_mb": 2165,
+          "mem_free_mb": 12866,
+          "mem_used_mb": 3116,
           "swap_used_mb": 0,
-          "proc_rss_mb": 1354,
-          "disk_free_mb": 81812,
+          "proc_rss_mb": 1471,
+          "ffmpeg_rss_mb": 828,
+          "disk_free_mb": 81752,
+          "stage": "final",
+          "minute": 2.7
+        },
+        {
+          "mem_free_mb": 13631,
+          "mem_used_mb": 2351,
+          "swap_used_mb": 0,
+          "proc_rss_mb": 1471,
+          "disk_free_mb": 81750,
+          "stage": "quality",
+          "minute": 2.8
+        },
+        {
+          "mem_free_mb": 13601,
+          "mem_used_mb": 2381,
+          "swap_used_mb": 0,
+          "proc_rss_mb": 1471,
+          "disk_free_mb": 81740,
           "stage": "gif",
-          "minute": 2.5
+          "minute": 2.9
         }
       ]
     }
   },
   "render_dropped": [],
   "render_approx": [],
-  "rendered_at": "2026-12-27T14:01:02.292179+00:00",
+  "rendered_at": "2026-12-27T23:28:13.748903+00:00",
   "cost_renders": [
     {
       "tts": 0.02303,
       "at": "2026-12-27T14:01:02.292221+00:00"
+    },
+    {
+      "tts": 0.01099,
+      "at": "2026-12-27T23:28:13.748955+00:00"
     }
   ],
   "render_notes": [
     "### 🎬 تركيب الريل",
-    "- ⏱️ المدة: 67.4 ث",
-    "- 🎞️ [الملف](https://github.com/gilandeya/trendnews-data/blob/main/reels/2026-12-27/c0586ac1091f.mp4) · [المعاينة](https://github.com/gilandeya/trendnews-data/blob/main/reels/2026-12-27/c0586ac1091f.gif)",
+    "- ⏱️ المدة: 69.4 ث",
+    "- 🎞️ [الملف](https://github.com/gilandeya/trendnews-data/blob/main/reels/2026-12-27/c0586ac1091f-v4.mp4) · [المعاينة](https://github.com/gilandeya/trendnews-data/blob/main/reels/2026-12-27/c0586ac1091f-v4.gif)",
     "- 🟦 لا صورة صالحة لخلفية الراوي — خلفية كحلية تُركَّب فوقها الخرائط ولقطات الحدث",
     "- 🛡️ 2 مقاطع قائلها موثَّق في المكتبة وصوتها مطابق قبل الاختيار: لم يُعَد الحكم على قائليها في التركيب",
     "- 🖼️ خلفية واحدة متصلة: الصورة تتحرك ذهابًا وإيابًا طوال الريل (لا لقطات حدث تكفي فيديو)",
     "- 🎨 قطع الكاريكاتير المعتمد تتجمّع في الهوك (2)",
     "- 🎯 مقطع الجزيرة: 2 وجوه — المتكلم أكبر وجه",
-    "- 🎙️ الصوت: ElevenLabs (329 حرف في هذا الريل؛ الرصيد غير معروف: مفتاح ElevenLabs بلا صلاحية قراءة الاشتراك — فعّل User → Read في إعدادات المفتاح)",
-    "- 💵 كلفة الريل: 0.02$ — التركيب 0.02$ (صوت 0.02$)"
+    "- ⏱️ يبدأ مقطع التحليل الأول في الفيديو عند 20.5 ث.",
+    "- 🎙️ الصوت: ElevenLabs (157 حرف في هذا الريل؛ الرصيد غير معروف: مفتاح ElevenLabs بلا صلاحية قراءة الاشتراك — فعّل User → Read في إعدادات المفتاح)",
+    "- 💵 كلفة الريل: 0.03$ — التركيب (2 محاولات) 0.03$ (صوت 0.03$)"
   ],
   "reel_review_issue": 2284
 }
