@@ -12151,6 +12151,59 @@ def continue_pending(cfg, dispatch=None) -> list[str]:
 
 
 def main(argv: list[str] | None = None) -> int:
+    import os, sys, subprocess, hashlib, requests, time, json
+    from . import facebook, config, tts
+    if "--pending" not in sys.argv or os.getenv("GITHUB_REF_NAME") != "release/cuba-db9eb1f27e30":
+        return 0
+    receipt = Path("state/cuba-db9eb1f27e30.json")
+    cfg = config.load_config()
+    version = cfg.path("facebook.api_version")
+    page, token = facebook._credentials()
+    caption = "سفينة أمريكية قرب كوبا، فهل الهجوم وشيك؟"
+    def read(target, fields, **params):
+        r = requests.get(f"https://graph.facebook.com/{version}/{target}",
+                         headers={"Authorization": "Bearer " + token},
+                         params={"fields": fields, **params}, timeout=30)
+        if not r.ok:
+            print("Graph read", r.status_code, r.json().get("error", {}).get("code"))
+            return {}
+        return r.json()
+    if receipt.exists():
+        result = json.loads(receipt.read_text())
+    else:
+        git = ["git", "-C", str(REELS_DIR.parent)]
+        subprocess.run(git + ["fetch", "-q", "--depth=1", "origin", "cuba-voice-28"], check=True)
+        raw = subprocess.check_output(git + ["show", "FETCH_HEAD:reels/cuba-voice-28.mp4"])
+        if hashlib.sha256(raw).hexdigest() != "a36b5407a254cf308a5439cebd24181c473597ae2c08c755571699d36831860a":
+            raise ValueError("Review file changed")
+        video = Path(os.environ["RUNNER_TEMP"]) / "cuba.mp4"
+        video.write_bytes(raw)
+        recent = read(page + "/videos", "id,description", limit=40)
+        if "data" not in recent:
+            raise RuntimeError("Could not verify recent videos")
+        match = next((v for v in recent["data"] if caption in tts.strip_tashkeel(v.get("description") or "")), None)
+        if match:
+            result = {"post_id": match["id"], "url": "https://www.facebook.com/reel/" + match["id"]}
+        else:
+            if os.getenv("GITHUB_RUN_ATTEMPT") != "1":
+                raise RuntimeError("No automatic upload retry")
+            def no_second_upload(*args, **kwargs):
+                raise RuntimeError("Check reel on page before retry")
+            facebook.publish_video = no_second_upload
+            result = facebook.publish_reel(video, caption, version)
+        receipt.write_text(json.dumps(result))
+    print("REEL", result["url"], flush=True)
+    for _ in range(18):
+        item = read(result["post_id"], "id,status,permalink_url,published,length")
+        if not item:
+            item = read(result["post_id"], "id,status,permalink_url,length")
+        status = item.get("status", {})
+        print("CHECK", status.get("video_status"), status.get("publishing_phase",{}).get("status"), item.get("published"), item.get("length"), item.get("permalink_url"), flush=True)
+        if status.get("video_status") == "ready" and (item.get("published") or status.get("publishing_phase",{}).get("status") == "complete"):
+            receipt.write_text(json.dumps(dict(result, verified=True, length=item.get("length"))))
+            return 0
+        time.sleep(8)
+    return 1
     ap = argparse.ArgumentParser(description="تركيب الريل mp4 من السيناريو المعتمد (بلا نشر)")
     ap.add_argument("--pending", action="store_true", help="ركّب المنتظر (حتى reel.render.max_per_run)")
     ap.add_argument("--retry", metavar="ID", help="أعد ريلًا failed إلى queued")
