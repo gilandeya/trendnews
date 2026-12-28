@@ -1785,6 +1785,15 @@ def process_safe(cfg) -> None:
 
 
 def main(argv: list[str] | None = None) -> int:
+    from . import config, reel_discovery
+    from datetime import datetime, timezone
+    cfg=config.load_config()
+    lib=reel_discovery._library("2026-12-28")
+    for vid in ("hh1JsxmgD4U","UuX8z3k6DLI","PBW-qbuSnQw","tSd5LrMvbDI","JzB9Xtnk3RY","Vrfsoze9tNA","E_BX1mzy8cg"):
+        meta=lib[vid]
+        segs,_,_=get_segments(dict(meta,video_id=vid),meta,cfg,_real_fetch(cfg),datetime.now(timezone.utc))
+        print("Lines",vid,len(segs or []))
+    return 0
     ap = argparse.ArgumentParser(description="أسئلة وإجابات مواضيع قضايا meta-topic")
     ap.add_argument("--process", action="store_true")
     args = ap.parse_args(argv)
