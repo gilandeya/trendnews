@@ -1785,14 +1785,6 @@ def process_safe(cfg) -> None:
 
 
 def main(argv: list[str] | None = None) -> int:
-    # Isolated research run. Do not process issues.
-    from .proxy_config import get_proxy_config
-    from .youtube_extract import fetch_transcript
-    from .youtube_transcripts import bites_dir
-    root=bites_dir()/"reel_chat/2026-12-28/bread"
-    root.mkdir(parents=True,exist_ok=True)
-    t,lang,_=fetch_transcript("KxQ_MCkcBug",get_proxy_config(),backoff_seconds=[2])
-    if t:(root/"soz.txt").write_text(t)
     return 0
 
     ap = argparse.ArgumentParser(description="أسئلة وإجابات مواضيع قضايا meta-topic")
