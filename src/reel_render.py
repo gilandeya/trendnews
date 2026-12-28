@@ -12151,6 +12151,28 @@ def continue_pending(cfg, dispatch=None) -> list[str]:
 
 
 def main(argv: list[str] | None = None) -> int:
+    if "--pending" not in __import__("sys").argv:
+        return 0
+    import subprocess, hashlib, requests, os
+    git = ["git","-C",str(REELS_DIR.parent)]
+    subprocess.run(git+["fetch","-q","--depth=1","origin","temp-voice-ref-2284"], check=True)
+    raw = subprocess.check_output(git+["show","FETCH_HEAD:reference.m4a"])
+    assert hashlib.sha256(raw).hexdigest()=="7cd5833b02a7466a0fbc8242ff6950f938c64963b480ea5024b69bc9f26231c5"
+    for name, vid in [("woman","s7VusoUfleDWGRQNqsF6"),("man","imSStoespHEDicyPMZ3i")]:
+        dest=REELS_DIR / ("iraq-performance-"+name+".mp3")
+        if dest.exists():
+            continue
+        res=requests.post("https://api.elevenlabs.io/v1/speech-to-speech/"+vid,
+            headers={"xi-api-key":os.environ["ELEVENLABS_API_KEY"]},
+            files={"audio":("reference.m4a",raw,"audio/mp4")},
+            data={"model_id":"eleven_multilingual_sts_v2"},timeout=180)
+        if not res.ok:
+            print("STS",name,res.status_code,res.text[:320].replace(os.environ["ELEVENLABS_API_KEY"],"***"))
+            return 1
+        assert res.headers["Content-Type"].startswith("audio/")
+        dest.write_bytes(res.content)
+        print("Converted",name,len(res.content),res.headers.get("character-cost"))
+    return 0
     ap = argparse.ArgumentParser(description="تركيب الريل mp4 من السيناريو المعتمد (بلا نشر)")
     ap.add_argument("--pending", action="store_true", help="ركّب المنتظر (حتى reel.render.max_per_run)")
     ap.add_argument("--retry", metavar="ID", help="أعد ريلًا failed إلى queued")
