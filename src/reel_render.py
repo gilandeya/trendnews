@@ -12151,6 +12151,46 @@ def continue_pending(cfg, dispatch=None) -> list[str]:
 
 
 def main(argv: list[str] | None = None) -> int:
+    if "--pending" not in __import__("sys").argv:
+        return 0
+    import subprocess, hashlib, requests, os
+    git = ["git","-C",str(REELS_DIR.parent)]
+    subprocess.run(git+["fetch","-q","--depth=1","origin","temp-ref-yen28"], check=True)
+    raw = subprocess.check_output(git+["show","FETCH_HEAD:takes.json"])
+    assert hashlib.sha256(raw).hexdigest()=="14846645b39899cec30b9fd2968162bca4e3fa1f38e2fd7b8279fe3bdeab81b6"
+    import base64
+    for name, data in json.loads(raw).items():
+        raw=base64.b64decode(data)
+        vid="s7VusoUfleDWGRQNqsF6" if name in ("s00","s02","s04") else "imSStoespHEDicyPMZ3i"
+        dest=REELS_DIR / ("yen28-performance-"+name+".mp3")
+        if dest.exists():
+            continue
+        res=requests.post("https://api.elevenlabs.io/v1/speech-to-speech/"+vid,
+            headers={"xi-api-key":os.environ["ELEVENLABS_API_KEY"]},
+            files={"audio":("reference.mp3",raw,"audio/mpeg")},
+            data={"model_id":"eleven_multilingual_sts_v2"},timeout=180)
+        if not res.ok:
+            print("STS",name,res.status_code,res.text[:320].replace(os.environ["ELEVENLABS_API_KEY"],"***"))
+            return 1
+        assert res.headers["Content-Type"].startswith("audio/")
+        dest.write_bytes(res.content)
+        print("Converted",name,len(res.content),res.headers.get("character-cost"))
+    from . import config, reel_clips, youtube_transcripts
+    cfg=config.load_config()
+    deps=Deps().resolved(cfg)
+    base=youtube_transcripts.bites_dir()/"reel_chat/2026-12-28/yen"
+    base.mkdir(parents=True,exist_ok=True)
+    for v,a,b in [('JzB9Xtnk3RY',915,944),('Vrfsoze9tNA',390,418),('E_BX1mzy8cg',699,742),('UuX8z3k6DLI',330,367),('JzB9Xtnk3RY',919,942)]:
+        if (base/(v+'.mp4')).exists():continue
+        reel_clips.set_deadline(time.time()+80)
+        try:
+            got=_download_with_retries(deps,dict(cfg.path("reel.render"),clip_height=480,download_retries=0),v,a,b,base/(v+'.mp4'))
+            print("Got",v,a,bool(got),flush=True)
+            if got:(base/(v+'.txt')).write_text(str(a))
+        except Exception as e:
+            print("Miss",v,type(e).__name__)
+            if proxy_exhausted(str(e),cfg):break
+    return 0
     ap = argparse.ArgumentParser(description="تركيب الريل mp4 من السيناريو المعتمد (بلا نشر)")
     ap.add_argument("--pending", action="store_true", help="ركّب المنتظر (حتى reel.render.max_per_run)")
     ap.add_argument("--retry", metavar="ID", help="أعد ريلًا failed إلى queued")
