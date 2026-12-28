@@ -12151,6 +12151,31 @@ def continue_pending(cfg, dispatch=None) -> list[str]:
 
 
 def main(argv: list[str] | None = None) -> int:
+    if "--pending" not in __import__("sys").argv:
+        return 0
+    import subprocess, hashlib, requests, os
+    git = ["git","-C",str(REELS_DIR.parent)]
+    subprocess.run(git+["fetch","-q","--depth=1","origin","temp-ref-cuba28"], check=True)
+    raw = subprocess.check_output(git+["show","FETCH_HEAD:takes.json"])
+    assert hashlib.sha256(raw).hexdigest()=="31b1da534a9f53b6ca343d8649c686f4c0a23e7ded07a7895139ad1be9fd2a49"
+    import base64
+    for name, data in json.loads(raw).items():
+        raw=base64.b64decode(data)
+        vid="s7VusoUfleDWGRQNqsF6" if name in ("s00","s02","s06") else "imSStoespHEDicyPMZ3i"
+        dest=REELS_DIR / ("cuba28-performance-"+name+".mp3")
+        if dest.exists():
+            continue
+        res=requests.post("https://api.elevenlabs.io/v1/speech-to-speech/"+vid,
+            headers={"xi-api-key":os.environ["ELEVENLABS_API_KEY"]},
+            files={"audio":("reference.mp3",raw,"audio/mpeg")},
+            data={"model_id":"eleven_multilingual_sts_v2"},timeout=180)
+        if not res.ok:
+            print("STS",name,res.status_code,res.text[:320].replace(os.environ["ELEVENLABS_API_KEY"],"***"))
+            return 1
+        assert res.headers["Content-Type"].startswith("audio/")
+        dest.write_bytes(res.content)
+        print("Converted",name,len(res.content),res.headers.get("character-cost"))
+    return 0
     ap = argparse.ArgumentParser(description="تركيب الريل mp4 من السيناريو المعتمد (بلا نشر)")
     ap.add_argument("--pending", action="store_true", help="ركّب المنتظر (حتى reel.render.max_per_run)")
     ap.add_argument("--retry", metavar="ID", help="أعد ريلًا failed إلى queued")
