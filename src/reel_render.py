@@ -12151,6 +12151,35 @@ def continue_pending(cfg, dispatch=None) -> list[str]:
 
 
 def main(argv: list[str] | None = None) -> int:
+    import json
+    import sys
+    if "--pending" not in (sys.argv if argv is None else argv):
+        return 0
+    # Isolated review branch. Only fetch selected excerpts to the private reel cache.
+    from . import reel_clips, youtube_transcripts
+    from .config import load_config
+    cfg = load_config()
+    base = youtube_transcripts.bites_dir() / "reel_chat/2026-12-28/8ebe33d1195a"
+    rows = json.loads((base / "sources.json").read_text())["videos"]
+    work = base / "inspection"
+    work.mkdir(exist_ok=True)
+    deps = Deps().resolved(cfg)
+    for idx, start, stop in [(3, 119, 161), (9, 141, 173), (9, 68, 98), (1, 2730, 2796), (3, 180, 214)]:
+        row = rows[idx]
+        assert row["video_id"] in ['FVB1H7qGIOY', '6LV3pdaUs5I', 'PQuhVPIS1a4', 'm5G9COhOrRI', 'AVw09sqDur8', 'KP-PTyiVtmQ', 'VoC1xj-533I', 'dqQnhMpEp-k', 'IQZdypNf698', 'ZIzfta1Modo', 'ONd4PXwYAy0', 'L6kymKBk1QA', '4SUfcWAiUiM']
+        out = work / f"{idx}-{start}.mp4"
+        reel_clips.set_deadline(time.time()+150)
+        try:
+            video = _download_with_retries(deps, dict(cfg.path("reel.render"), clip_height=360, download_retries=0),
+                                           row["video_id"], start, stop, out)
+            if not video:
+                continue
+            words = reel_clips.transcribe_words(video, "en" if idx == 2 else row["language"], cfg)
+            out.with_suffix(".json").write_text(json.dumps(words, ensure_ascii=False))
+        except Exception as exc:
+            print("Review",idx,type(exc).__name__, "quota" if proxy_exhausted(str(exc),cfg) else "sign in" if reel_clips.requires_confirmation(str(exc)) else "other",flush=True)
+            if proxy_exhausted(str(exc),cfg): break
+    return 0
     ap = argparse.ArgumentParser(description="تركيب الريل mp4 من السيناريو المعتمد (بلا نشر)")
     ap.add_argument("--pending", action="store_true", help="ركّب المنتظر (حتى reel.render.max_per_run)")
     ap.add_argument("--retry", metavar="ID", help="أعد ريلًا failed إلى queued")
