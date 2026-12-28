@@ -12166,11 +12166,14 @@ def main(argv: list[str] | None = None) -> int:
         t=int(float(s.get("start",0)))
         if t>95 and t<1750 and any(w in str(s.get("text","")).lower() for w in ("borrow","invoice","soybean","coffee","liquidity","crisis","exchange rate","commodity","commodities","yuan","renminbi","convertible","debt")) and all(abs(t-a)>82 for a in ranges):
             ranges.append(t-14)
-    for a in (ranges[:6] or [300,740,1240]):
+    for a in [190, 223, 225, 192, 928]:
+        if a in (223,225) and (base/"dw190.mp4").exists(): continue
+        if a==225 and (base/"dw223.mp4").exists(): continue
+        if a==192 and (base/"dw190.mp4").exists(): continue
         out=base/f"dw{a}.mp4"
-        reel_clips.set_deadline(time.time()+125)
+        reel_clips.set_deadline(time.time()+78)
         try:
-            got=_download_with_retries(deps, dict(cfg.path("reel.render"),clip_height=360,download_retries=0),vid,a,a+62,out)
+            got=_download_with_retries(deps, dict(cfg.path("reel.render"),clip_height=360,download_retries=0),vid,a,a+(78 if a in (190,192) else 43),out)
             print("Clip",a,bool(got),flush=True)
             if got and not segs:
                 out.with_suffix(".json").write_text(json.dumps(reel_clips.transcribe_words(got,"en",cfg)))
