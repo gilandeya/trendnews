@@ -354,7 +354,12 @@
    ],
    "chat_edition": true,
    "auto_editorial": true,
-   "qa_requested_at": "2026-12-28T11:44:28.028221+00:00"
+   "qa_requested_at": "2026-12-28T11:44:28.028221+00:00",
+   "qa": {
+    "source": "chat",
+    "at": "2026-12-28T11:46:58.330352+00:00",
+    "status": "ready"
+   }
   },
   {
    "id": "b27dd51785d2",
