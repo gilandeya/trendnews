@@ -103,7 +103,7 @@ def prepare_sources(topic, data, cfg, fetch, now):
         library = reel_discovery._library(day)
         pool = dict(topic, videos=reel_discovery.expand(topic, data, cfg))
         rows = []
-        for video in meta_qa.topic_videos(pool, cfg):
+        for video in meta_qa.topic_videos(pool, cfg, cap=15):
             vid = video["video_id"]
             meta = library.get(vid, {})
             if meta.get("live") or not reel_window.in_window(reel_window.publication(meta), day):
