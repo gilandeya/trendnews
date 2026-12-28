@@ -12151,6 +12151,33 @@ def continue_pending(cfg, dispatch=None) -> list[str]:
 
 
 def main(argv: list[str] | None = None) -> int:
+    import sys,json
+    if "--pending" not in sys.argv:
+        return 0
+    from . import youtube_transcripts,config,reel_clips
+    cfg=config.load_config()
+    deps=Deps().resolved(cfg)
+    base=youtube_transcripts.bites_dir()/"reel_chat/2026-12-28/dollar"
+    base.mkdir(parents=True,exist_ok=True)
+    vid="_-JVqeIDBVs"
+    segs=(youtube_transcripts.load(vid) or {}).get("segments",[])
+    ranges=[]
+    for s in segs:
+        t=int(float(s.get("start",0)))
+        if t>95 and t<1750 and any(w in str(s.get("text","")).lower() for w in ("borrow","invoice","soybean","coffee","liquidity","crisis","exchange rate","commodity","commodities","yuan","renminbi","convertible","debt")) and all(abs(t-a)>82 for a in ranges):
+            ranges.append(t-14)
+    for a in (ranges[:6] or [300,740,1240]):
+        out=base/f"dw{a}.mp4"
+        reel_clips.set_deadline(time.time()+125)
+        try:
+            got=_download_with_retries(deps, dict(cfg.path("reel.render"),clip_height=360,download_retries=0),vid,a,a+62,out)
+            print("Clip",a,bool(got),flush=True)
+            if got and not segs:
+                out.with_suffix(".json").write_text(json.dumps(reel_clips.transcribe_words(got,"en",cfg)))
+        except Exception as e:
+            print("Miss",a,type(e).__name__)
+            if proxy_exhausted(str(e),cfg): break
+    return 0
     ap = argparse.ArgumentParser(description="تركيب الريل mp4 من السيناريو المعتمد (بلا نشر)")
     ap.add_argument("--pending", action="store_true", help="ركّب المنتظر (حتى reel.render.max_per_run)")
     ap.add_argument("--retry", metavar="ID", help="أعد ريلًا failed إلى queued")
