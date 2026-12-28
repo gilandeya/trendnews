@@ -12151,6 +12151,28 @@ def continue_pending(cfg, dispatch=None) -> list[str]:
 
 
 def main(argv: list[str] | None = None) -> int:
+    # Private source excerpts only, no rendering or publication.
+    if "--pending" not in __import__("sys").argv:
+        return 0
+    import time
+    from . import config, reel_clips, youtube_transcripts
+    cfg=config.load_config()
+    deps=Deps().resolved(cfg)
+    base=youtube_transcripts.bites_dir()/"reel_chat/2026-12-28/bread"
+    base.mkdir(parents=True,exist_ok=True)
+    for v,a,b in [('H64dCcJWWkk',2,22),('J22hQ8fZEvw',1,20),('TgdpqOMK7PE',5,26),('D8fUySQwAvw',30,53),('Vrfsoze9tNA',389,416),('KxQ_MCkcBug',24,50),('P_v1JYcT40Q',2,18),('9VDXdyrayGw',1,20)]:
+        if (base/(v+'.mp4')).exists():continue
+        reel_clips.set_deadline(time.time()+80)
+        try:
+            got=_download_with_retries(deps,dict(cfg.path("reel.render"),clip_height=480,download_retries=0),v,a,b,base/(v+'.mp4'))
+            print("Got",v,a,bool(got),flush=True)
+            if got:(base/(v+'.txt')).write_text(str(a))
+        except Exception as e:
+            print("Miss",v,type(e).__name__)
+            (base/(v+".mp4.part")).unlink(missing_ok=True)
+            if proxy_exhausted(str(e),cfg):break
+    return 0
+
     ap = argparse.ArgumentParser(description="تركيب الريل mp4 من السيناريو المعتمد (بلا نشر)")
     ap.add_argument("--pending", action="store_true", help="ركّب المنتظر (حتى reel.render.max_per_run)")
     ap.add_argument("--retry", metavar="ID", help="أعد ريلًا failed إلى queued")
