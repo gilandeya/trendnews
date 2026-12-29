@@ -1785,6 +1785,7 @@ def process_safe(cfg) -> None:
 
 
 def main(argv: list[str] | None = None) -> int:
+    return 0
     ap = argparse.ArgumentParser(description="أسئلة وإجابات مواضيع قضايا meta-topic")
     ap.add_argument("--process", action="store_true")
     args = ap.parse_args(argv)

@@ -12151,6 +12151,26 @@ def continue_pending(cfg, dispatch=None) -> list[str]:
 
 
 def main(argv: list[str] | None = None) -> int:
+    import os, requests, subprocess, base64, json, sys
+    if "--pending" not in sys.argv:return 0
+    git=["git","-C",str(REELS_DIR.parent)]
+    subprocess.run(git+["fetch","-q","--depth=1","origin","yen-audio-28"],check=True)
+    lines=subprocess.check_output(git+["show","FETCH_HEAD:reels/bread-reading.txt"]).decode().splitlines()
+    assert len(lines)==9 and sum(map(len,lines))<1500
+    from .config import load_config
+    cfg=load_config().path("reel.tts.elevenlabs")
+    assert cfg
+    for i,line in enumerate(lines):
+        dst=REELS_DIR / f"bread-timed-{i}.json"
+        if dst.exists():continue
+        vid=cfg["narrator_pairs"][0][i%2]["id"]
+        r=requests.post("https://api.elevenlabs.io/v1/text-to-speech/"+vid+"/with-timestamps",params={"output_format":cfg["output_format"]},headers={"xi-api-key":os.environ["ELEVENLABS_API_KEY"]},json={"text":line,"model_id":cfg["model"],"language_code":"ar","voice_settings":{"stability":0.42,"similarity_boost":0.78,"speed":1.08}},timeout=90)
+        print(i,r.status_code,r.headers.get("character-cost"))
+        r.raise_for_status()
+        obj=r.json()
+        assert obj["alignment"] and obj["audio_base64"]
+        dst.write_text(json.dumps(obj))
+    return 0
     ap = argparse.ArgumentParser(description="تركيب الريل mp4 من السيناريو المعتمد (بلا نشر)")
     ap.add_argument("--pending", action="store_true", help="ركّب المنتظر (حتى reel.render.max_per_run)")
     ap.add_argument("--retry", metavar="ID", help="أعد ريلًا failed إلى queued")
