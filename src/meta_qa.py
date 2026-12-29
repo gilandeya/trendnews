@@ -1785,6 +1785,17 @@ def process_safe(cfg) -> None:
 
 
 def main(argv: list[str] | None = None) -> int:
+    from . import config, reel_discovery, youtube_meta_probe
+    from datetime import datetime, timezone
+    cfg=config.load_config()
+    youtube_meta_probe.run_safe(cfg)
+    lib=reel_discovery._library("2026-12-29")
+    for vid in ("RRy4OLQLEA8","mcz4pH5oh_M","RmdFiAGZRUI","GBV-EaqNi40"):
+        meta=lib.get(vid)
+        if not meta:continue
+        segs,_,_=get_segments(dict(meta,video_id=vid),meta,cfg,_real_fetch(cfg),datetime.now(timezone.utc))
+        print("Lines",vid,len(segs or []))
+
     return 0
 
     ap = argparse.ArgumentParser(description="أسئلة وإجابات مواضيع قضايا meta-topic")

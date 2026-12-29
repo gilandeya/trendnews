@@ -12158,9 +12158,16 @@ def main(argv: list[str] | None = None) -> int:
     from . import config, reel_clips, youtube_transcripts
     cfg=config.load_config()
     deps=Deps().resolved(cfg)
-    base=youtube_transcripts.bites_dir()/"reel_chat/2026-12-28/labels"
+    base=youtube_transcripts.bites_dir()/"reel_chat/2026-12-29/bread"
     base.mkdir(parents=True,exist_ok=True)
-    for v,a,b in [('KxQ_MCkcBug',194,218),('KxQ_MCkcBug',195,215)]:
+
+    import re
+    for v in ["RRy4OLQLEA8","mcz4pH5oh_M","RmdFiAGZRUI","GBV-EaqNi40"]:
+        seg=(youtube_transcripts.load(v) or {}).get("segments") or []
+        hits=[q for q in seg if re.search(r"purchasing power|alım gücü|buying power|satın alma|التضخم|سعر الصرف|أسعار الفائدة|اسعار الفائده|قوة الدولار|للدولار|قيمة الدولار|exchange rate|inflation|enflasyon",q["text"],re.I)]
+        a=max(0,int((hits or [{"start":25}])[0]["start"])-19)
+        b=a+60
+
         if (base/(v+'.mp4')).exists():continue
         reel_clips.set_deadline(time.time()+80)
         try:
