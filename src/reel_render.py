@@ -12162,14 +12162,9 @@ def main(argv: list[str] | None = None) -> int:
     base.mkdir(parents=True,exist_ok=True)
 
     import re
-    for v in ["NNIT-DzYyOY","RRy4OLQLEA8","1eUs1F9nEz4","NNIT-DzYyOY","RRy4OLQLEA8"]:
-        if (base.parent/"bread"/(v+".mp4")).is_file():continue
-        seg=(youtube_transcripts.load(v) or {}).get("segments") or []
-        hits=[q for q in seg if re.search("هزینه|cost of production|هزينه|تولیدکنند|قیمت تمام",q["text"])]
-        a=180 if v=="RRy4OLQLEA8" else 65 if v=="1eUs1F9nEz4" else max(0,int((hits or [{"start":50}])[0]["start"])-15)
-        b=a+(27 if v=="RRy4OLQLEA8" else 54)
+    for v,a,b in [("NNIT-DzYyOY",185,203),("NNIT-DzYyOY",183,204),("1eUs1F9nEz4",73,96)]:
         if (base/(v+'.mp4')).exists():continue
-        reel_clips.set_deadline(time.time()+80)
+        reel_clips.set_deadline(time.time()+145)
         try:
             got=_download_with_retries(deps,dict(cfg.path("reel.render"),clip_height=480,download_retries=0),v,a,b,base/(v+'.mp4'))
             print("Got",v,a,bool(got),flush=True)
