@@ -12158,11 +12158,11 @@ def main(argv: list[str] | None = None) -> int:
     from . import config, reel_clips, youtube_transcripts
     cfg=config.load_config()
     deps=Deps().resolved(cfg)
-    base=youtube_transcripts.bites_dir()/"reel_chat/2026-12-28/labels"
+    base=youtube_transcripts.bites_dir()/"reel_chat/2026-12-30/taiz"
     base.mkdir(parents=True,exist_ok=True)
-    for v,a,b in [('KxQ_MCkcBug',194,218),('KxQ_MCkcBug',195,215)]:
+    for v,a,b in [('g3zoiPZgUjA',0,42),('rlKUw4wBrko',0,39),('g3zoiPZgUjA',1,22),('rlKUw4wBrko',1,21),('DLHZ2sr-D9M',3,34),('zh1kU-9RxR4',1,22)]:
         if (base/(v+'.mp4')).exists():continue
-        reel_clips.set_deadline(time.time()+80)
+        reel_clips.set_deadline(time.time()+100)
         try:
             got=_download_with_retries(deps,dict(cfg.path("reel.render"),clip_height=480,download_retries=0),v,a,b,base/(v+'.mp4'))
             print("Got",v,a,bool(got),flush=True)
