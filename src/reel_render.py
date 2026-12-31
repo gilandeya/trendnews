@@ -12155,13 +12155,13 @@ def main(argv: list[str] | None = None) -> int:
     if "--pending" not in sys.argv:return 0
     git=["git","-C",str(REELS_DIR.parent)]
     subprocess.run(git+["fetch","-q","--depth=1","origin","yen-audio-28"],check=True)
-    lines=subprocess.check_output(git+["show","FETCH_HEAD:reels/bread-reading.txt"]).decode().splitlines()
-    assert len(lines)==9 and sum(map(len,lines))<1500
+    lines=subprocess.check_output(git+["show","FETCH_HEAD:reels/potato-reading.txt"]).decode().splitlines()
+    assert len(lines)==5 and sum(map(len,lines))<1500
     from .config import load_config
     cfg=load_config().path("reel.tts.elevenlabs")
     assert cfg
     for i,line in enumerate(lines):
-        dst=REELS_DIR / f"bread-timed-{i}.json"
+        dst=REELS_DIR / f"potato-timed-{i}.json"
         if dst.exists():continue
         vid=cfg["narrator_pairs"][0][i%2]["id"]
         r=requests.post("https://api.elevenlabs.io/v1/text-to-speech/"+vid+"/with-timestamps",params={"output_format":cfg["output_format"]},headers={"xi-api-key":os.environ["ELEVENLABS_API_KEY"]},json={"text":line,"model_id":cfg["model"],"language_code":"ar","voice_settings":{"stability":0.42,"similarity_boost":0.78,"speed":1.08}},timeout=90)
