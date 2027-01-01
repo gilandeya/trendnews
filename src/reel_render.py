@@ -12153,13 +12153,13 @@ def continue_pending(cfg, dispatch=None) -> list[str]:
 def main(argv: list[str] | None = None) -> int:
     import os, sys, subprocess, hashlib, requests, time, json
     from . import facebook, config, tts
-    if "--pending" not in sys.argv or os.getenv("GITHUB_REF_NAME") != "release/cuba-db9eb1f27e30":
+    if "--pending" not in sys.argv or os.getenv("GITHUB_REF_NAME") != "release/potato-5f58324106b7":
         return 0
-    receipt = Path("state/cuba-db9eb1f27e30.json")
+    receipt = Path("state/potato-5f58324106b7.json")
     cfg = config.load_config()
     version = cfg.path("facebook.api_version")
     page, token = facebook._credentials()
-    caption = "سفينة أمريكية قرب كوبا، فهل الهجوم وشيك؟"
+    caption = "كيف يكافئ السوق الأمانة؟ غسل البطاطا حتى لا يبيع التراب بسعرها… فمن المستفيد؟"
     def read(target, fields, **params):
         r = requests.get(f"https://graph.facebook.com/{version}/{target}",
                          headers={"Authorization": "Bearer " + token},
@@ -12172,16 +12172,16 @@ def main(argv: list[str] | None = None) -> int:
         result = json.loads(receipt.read_text())
     else:
         git = ["git", "-C", str(REELS_DIR.parent)]
-        subprocess.run(git + ["fetch", "-q", "--depth=1", "origin", "cuba-voice-28"], check=True)
-        raw = subprocess.check_output(git + ["show", "FETCH_HEAD:reels/cuba-voice-28.mp4"])
-        if hashlib.sha256(raw).hexdigest() != "a36b5407a254cf308a5439cebd24181c473597ae2c08c755571699d36831860a":
+        subprocess.run(git + ["fetch", "-q", "--depth=1", "origin", "review-potato-31"], check=True)
+        raw = subprocess.check_output(git + ["show", "FETCH_HEAD:reels/potato-steady.mp4"])
+        if hashlib.sha256(raw).hexdigest() != "5f58324106b77d3a7ef0b3dcfa2ceedd90f94d0029a2a30b96aacaf20a4c8258":
             raise ValueError("Review file changed")
-        video = Path(os.environ["RUNNER_TEMP"]) / "cuba.mp4"
+        video = Path(os.environ["RUNNER_TEMP"]) / "potato-steady.mp4"
         video.write_bytes(raw)
         recent = read(page + "/videos", "id,description", limit=40)
         if "data" not in recent:
             raise RuntimeError("Could not verify recent videos")
-        match = next((v for v in recent["data"] if caption in tts.strip_tashkeel(v.get("description") or "")), None)
+        match = next((v for v in recent["data"] if "كيف يكافئ السوق الأمانة" in tts.strip_tashkeel(v.get("description") or "")), None)
         if match:
             result = {"post_id": match["id"], "url": "https://www.facebook.com/reel/" + match["id"]}
         else:
