@@ -12157,13 +12157,13 @@ def main(argv: list[str] | None = None) -> int:
     git = ["git","-C",str(REELS_DIR.parent)]
     subprocess.run(git+["fetch","-q","--depth=1","origin","review-potato-31"], check=True)
     import json
-    audio=subprocess.check_output(git+["show","FETCH_HEAD:reels/potato-clear.m4a"])
-    times=[0,8.678,16.745,27.448,45.135,55.978,74.498,91.435]
+    audio=subprocess.check_output(git+["show","FETCH_HEAD:reels/potato-take30.m4a"])
+    times=[0.0, 8.115, 17.155, 33.245, 54.6, 64.378, 88.355, 104.485]
     for i,(a,b) in enumerate(zip(times,times[1:])):
         name=f"s{i:02}"
         raw=subprocess.check_output(["ffmpeg","-v","error","-i","pipe:0","-ss",str(a),"-t",str(b-a),"-ar","44100","-b:a","192k","-f","mp3","-"],input=audio)
         vid="s7VusoUfleDWGRQNqsF6" if name in ("s00","s02","s04","s06") else "imSStoespHEDicyPMZ3i"
-        dest=REELS_DIR / ("potato-sts01-"+name+".mp3")
+        dest=REELS_DIR / ("potato-sts30-"+name+".mp3")
         if dest.exists():
             continue
         res=requests.post("https://api.elevenlabs.io/v1/speech-to-speech/"+vid,
